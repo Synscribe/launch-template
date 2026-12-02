@@ -3,6 +3,19 @@ import Image, { type ImageProps } from "next/image";
 
 import { VISUAL_IDS, type VisualId } from "../../lib/visuals";
 
+import MechanicalActuationVisual from "./visuals/mechanical-actuation.client";
+import MachineAgnosticFitmentVisual from "./visuals/machine-agnostic-fitment.client";
+import TwoHourInstallVisual from "./visuals/two-hour-install.client";
+import ManualOperationPreservedVisual from "./visuals/manual-operation-preserved.client";
+import ForceFeedbackVisual from "./visuals/force-feedback-hydraulic-feel.client";
+import EngineAudioVisual from "./visuals/engine-audio.client";
+import RemoteStartStopVisual from "./visuals/remote-start-stop.client";
+import MultiMachineMultiSiteVisual from "./visuals/multi-machine-multi-site.client";
+import SupervisorTakeoverVisual from "./visuals/supervisor-takeover-safety.client";
+import CameraSensorStackVisual from "./visuals/camera-sensor-stack.client";
+import LowLatencyLinkVisual from "./visuals/low-latency-link.client";
+import LosAndNlosVisual from "./visuals/los-and-nlos.client";
+
 import {
   BuyerJourneysVisual,
   ConversionPathVisual,
@@ -50,6 +63,90 @@ const staticTemplateVisual = {
 } as const;
 
 const visualSources = {
+  "mechanical-actuation": {
+    kind: "component",
+    label: "Mechanical actuation",
+    motionPattern: "mirrored stick",
+    status: "project",
+    component: MechanicalActuationVisual,
+  },
+  "machine-agnostic-fitment": {
+    kind: "component",
+    label: "Machine-agnostic fitment",
+    motionPattern: "text morph",
+    status: "project",
+    component: MachineAgnosticFitmentVisual,
+  },
+  "two-hour-install": {
+    kind: "component",
+    label: "Two-hour install",
+    motionPattern: "drawing rail",
+    status: "project",
+    component: TwoHourInstallVisual,
+  },
+  "manual-operation-preserved": {
+    kind: "component",
+    label: "Manual operation preserved",
+    motionPattern: "channel switch",
+    status: "project",
+    component: ManualOperationPreservedVisual,
+  },
+  "force-feedback-hydraulic-feel": {
+    kind: "component",
+    label: "Force feedback and hydraulic feel",
+    motionPattern: "drawn force trace",
+    status: "project",
+    component: ForceFeedbackVisual,
+  },
+  "engine-audio": {
+    kind: "component",
+    label: "Engine audio",
+    motionPattern: "load-driven waveform",
+    status: "project",
+    component: EngineAudioVisual,
+  },
+  "remote-start-stop": {
+    kind: "component",
+    label: "Remote start and stop",
+    motionPattern: "needle gauge and event log",
+    status: "project",
+    component: RemoteStartStopVisual,
+  },
+  "multi-machine-multi-site": {
+    kind: "component",
+    label: "Multi-machine, multi-site",
+    motionPattern: "control hop",
+    status: "project",
+    component: MultiMachineMultiSiteVisual,
+  },
+  "supervisor-takeover-safety": {
+    kind: "component",
+    label: "Supervisor takeover and safety",
+    motionPattern: "control handoff",
+    status: "project",
+    component: SupervisorTakeoverVisual,
+  },
+  "camera-sensor-stack": {
+    kind: "component",
+    label: "Camera and sensor stack",
+    motionPattern: "opening view cones",
+    status: "project",
+    component: CameraSensorStackVisual,
+  },
+  "low-latency-link": {
+    kind: "component",
+    label: "Low-latency link",
+    motionPattern: "two-way streams and link check",
+    status: "project",
+    component: LowLatencyLinkVisual,
+  },
+  "los-and-nlos": {
+    kind: "component",
+    label: "Line of sight and out of sight",
+    motionPattern: "distance slider",
+    status: "project",
+    component: LosAndNlosVisual,
+  },
   "placeholder-website-migration-overview": {
     ...staticTemplateVisual,
     kind: "image",

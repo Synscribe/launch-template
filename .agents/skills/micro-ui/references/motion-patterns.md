@@ -72,3 +72,23 @@ If none of the twenty fits, build a new one rather than bending a close-enough p
 write it into this table afterwards, with the claim it carries and the component that
 demonstrates it. A pattern that is not written down here gets rebuilt slightly differently next
 time, and the set stops feeling like a set.
+
+## RemoteOperative feature inventory (added 2 Dec 2026)
+
+Twelve more patterns, one per feature ID in `src/lib/visuals.ts`. Source files live in
+`src/components/visuals/visuals/<id>.client.tsx`.
+
+| Pattern                            | The claim it carries                                 | Feature ID                      |
+| ---------------------------------- | ---------------------------------------------------- | ------------------------------- |
+| **Mirrored stick**                 | the kit moves the machine's own control to match     | `mechanical-actuation`          |
+| **Text morph** (make/model/year)   | one kit fits every machine in a mixed fleet          | `machine-agnostic-fitment`      |
+| **Drawing rail**                   | a short install that ends in "ready"                 | `two-hour-install`              |
+| **Channel switch**                 | control passes between remote and cab, no lock-out   | `manual-operation-preserved`    |
+| **Drawn force trace**              | the joystick pushes back when the bucket meets rock  | `force-feedback-hydraulic-feel` |
+| **Load-driven waveform**           | the operator hears the engine load up                | `engine-audio`                  |
+| **Needle gauge and event log**     | start and stop without walking to the cab            | `remote-start-stop`             |
+| **Control hop**                    | one station moves between machines on several sites  | `multi-machine-multi-site`      |
+| **Control handoff**                | a supervisor takes control mid-task                  | `supervisor-takeover-safety`    |
+| **Opening view cones**             | several camera angles around the machine             | `camera-sensor-stack`           |
+| **Two-way streams and link check** | controls, video and feedback share one checked link  | `low-latency-link`              |
+| **Distance slider**                | the operator moves from within sight to out of sight | `los-and-nlos`                  |

@@ -30,6 +30,10 @@
   --secondary: var(--tint);
   --secondary-foreground: var(--ink);
   --muted: #ffd65a;
+  /* Derived steps for the feature visuals in src/components/visuals/visuals. */
+  --tint-deep: #6b4f00;
+  --signal-soft: #ffdcc8;
+  --ink-soft: #c8b779;
   --muted-foreground: var(--ink-muted);
   --accent: var(--tint);
   --accent-foreground: var(--ink);
