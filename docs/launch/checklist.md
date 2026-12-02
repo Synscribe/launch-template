@@ -583,13 +583,20 @@ Check Search Console, analytics, uptime/error monitoring, and field performance 
 
 ## P1 — project-specific launch checks
 
-### FEATURE-01 — mechanical actuation proof and buyer answers are approved
+### FEATURE-01 — feature proof and buyer answers are approved
 
 - [ ] **Todo**
 
-Add an approved cab-install photo or video when real footage is available; keep the current schematic instead of using placeholder proof.
-Confirm the fit-check process, installation responsibility, connection requirements, link-loss behavior, warranty impact, and pricing before publishing those answers.
-Review /feature/mechanical-actuation after the approved inputs arrive and keep its visible answers and FAQ structured data in sync.
+Add approved cab-install, operator-station, camera-view, and multi-site photos or video when real footage is available; keep the current live diagrams instead of using placeholder proof.
+Confirm the fit-check process, installation responsibility, force-feedback performance, start-stop integration, supervisor takeover behavior, detection response, connection requirements, link-loss safe state, warranty impact, and pricing before publishing those answers.
+Review the /feature hub and every /feature/* detail after the approved inputs arrive. Keep visible answers, operating boundaries, metadata, and FAQ structured data in sync.
+
+### BLOG-01 — blog content is approved and product-relevant
+
+- [ ] **Todo**
+
+Replace the current Wisp travel-demo articles with approved excavator teleoperation content before launch. The placeholder feed conflicts with the blog index topic and would confuse readers and search engines.
+Review each article title, description, body, image, author, publication date, canonical URL, social metadata, related links, and conversion path after the production publication is connected.
 
 ## P2 — later enhancements
 

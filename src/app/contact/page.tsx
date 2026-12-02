@@ -60,7 +60,7 @@ export default async function ContactPage({
               Book a demo
             </p>
             <h1 className="mt-5 max-w-2xl text-balance font-display text-5xl leading-[0.96] tracking-[-0.035em] sm:text-6xl">
-              Tell us about your excavator.
+              Tell us about your fleet
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-8 text-ink-muted">
               We will show you the kit and the operator station, and tell you

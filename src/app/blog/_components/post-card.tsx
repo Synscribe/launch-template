@@ -15,10 +15,12 @@ export function PostCard({
   post,
   label = null,
   headingLevel = 2,
+  eager = false,
 }: {
   post: BlogCardPost;
   label?: string | null;
   headingLevel?: 2 | 3;
+  eager?: boolean;
 }) {
   const Heading = `h${headingLevel}` as "h2" | "h3";
 
@@ -36,6 +38,7 @@ export function PostCard({
             src={post.image}
             alt=""
             fill
+            loading={eager ? "eager" : "lazy"}
             sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
           />
         </Link>

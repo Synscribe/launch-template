@@ -65,11 +65,18 @@ export function useLoop(phases: number, phaseMs = 1100) {
   const inView = useInView(ref, { margin: "200px" });
   const reduce = useReducedMotion();
 
-  const [phase, setPhase] = useState(reduce ? phases - 1 : 0);
+  // Keep the server and first client render identical. Reduced-motion users
+  // move to the resolved state after hydration instead of hydrating a
+  // different SVG pose from the one the server rendered.
+  const [phase, setPhase] = useState(0);
   const [cycle, setCycle] = useState(0);
 
   useEffect(() => {
-    if (reduce || !inView) return;
+    if (reduce) {
+      const id = window.setTimeout(() => setPhase(phases - 1), 0);
+      return () => window.clearTimeout(id);
+    }
+    if (!inView) return;
     const id = window.setInterval(() => {
       setPhase((p) => {
         if (p + 1 >= phases) {
@@ -187,6 +194,9 @@ export function LiveBadge({
   pulse?: boolean;
 }) {
   const t = TONES[tone];
+  const reduce = useReducedMotion();
+  const shouldPulse = pulse && !reduce;
+
   return (
     <span
       className="inline-flex items-center gap-[7px] rounded-full px-2.5 py-1 text-[10.5px] font-semibold tracking-[0.08em]"
@@ -196,8 +206,16 @@ export function LiveBadge({
         <motion.i
           className="h-1.5 w-1.5 rounded-full"
           style={{ background: "currentColor" }}
-          animate={{ opacity: [1, 0.35, 1], scale: [1, 0.8, 1] }}
-          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+          animate={
+            shouldPulse
+              ? { opacity: [1, 0.35, 1], scale: [1, 0.8, 1] }
+              : { opacity: 1, scale: 1 }
+          }
+          transition={
+            shouldPulse
+              ? { duration: 1.8, repeat: Infinity, ease: "easeInOut" }
+              : { duration: 0 }
+          }
         />
       )}
       {children}

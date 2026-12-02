@@ -27,9 +27,9 @@ type BlogPageProps = {
 
 export const metadata: Metadata = {
   ...createPageMetadata({
-    title: "Blog",
+    title: "Excavator Teleoperation Guides",
     description:
-      "Read practical articles from the publication connected to this website.",
+      "Excavator teleoperation guides for contractors covering remote operation, retrofit fitment, operator feedback, site planning, and existing excavator fleets.",
     path: "/blog",
   }),
   alternates: {
@@ -131,8 +131,9 @@ async function BlogResults({ searchParams }: BlogPageProps) {
 
           {featuredPosts.length > 0 ? (
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {featuredPosts.map((post) => (
+              {featuredPosts.map((post, index) => (
                 <PostCard
+                  eager={!hero && index < 3}
                   key={post.id}
                   label={labelForBlogTags(post.tags)}
                   post={post}
@@ -143,8 +144,8 @@ async function BlogResults({ searchParams }: BlogPageProps) {
         </section>
       ) : null}
 
-      <div className="mb-9 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-        {BLOG_FILTERS.length > 0 ? (
+      {BLOG_FILTERS.length > 0 ? (
+        <div className="mb-9">
           <nav aria-label="Filter articles by tag">
             <ul className="flex flex-wrap gap-3">
               <li>
@@ -180,34 +181,8 @@ async function BlogResults({ searchParams }: BlogPageProps) {
               ))}
             </ul>
           </nav>
-        ) : (
-          <span />
-        )}
-
-        <form action="/blog" className="relative w-full sm:w-72" role="search">
-          {category !== "all" ? (
-            <input name="category" type="hidden" value={category} />
-          ) : null}
-          <label className="sr-only" htmlFor="blog-search">
-            Search articles
-          </label>
-          <SearchIcon
-            className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-ink-faint"
-            aria-hidden="true"
-          />
-          <input
-            className={styles.searchInput}
-            defaultValue={query}
-            id="blog-search"
-            name="query"
-            placeholder="Search articles"
-            type="search"
-          />
-          <button className="sr-only" type="submit">
-            Search
-          </button>
-        </form>
-      </div>
+        </div>
+      ) : null}
 
       {query || category !== "all" ? (
         <div
@@ -233,8 +208,9 @@ async function BlogResults({ searchParams }: BlogPageProps) {
 
       {posts.length > 0 ? (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {posts.map((post) => (
+          {posts.map((post, index) => (
             <PostCard
+              eager={!hero && featuredPosts.length === 0 && index < 3}
               key={post.id}
               label={labelForBlogTags(post.tags)}
               post={post}
@@ -263,28 +239,62 @@ async function BlogResults({ searchParams }: BlogPageProps) {
 }
 
 export default async function BlogPage({ searchParams }: BlogPageProps) {
+  const rawParams = await searchParams;
+  const query = firstValue(rawParams.query).trim().slice(0, 120);
+  const selectedFilter = getBlogFilter(firstValue(rawParams.category));
+  const category = selectedFilter?.value ?? "all";
   const results = await BlogResults({ searchParams });
 
   return (
     <main id="main-content">
-      <section className={`${styles.hero} border-b border-ink/10`}>
-        <div className="mx-auto w-full max-w-7xl px-5 pt-14 pb-14 sm:px-8 sm:pt-16 sm:pb-16 lg:pt-20 lg:pb-20">
-          <div className="max-w-4xl">
-            <p className="text-sm font-bold tracking-[0.16em] text-signal-strong uppercase">
-              Blog
-            </p>
-            <h1 className="mt-5 max-w-3xl text-balance font-display text-[clamp(3.2rem,6vw,5.6rem)] leading-[0.95] tracking-[-0.04em]">
-              Useful ideas, clearly explained.
+      <section className="bg-canvas">
+        <div className="mx-auto w-full max-w-7xl px-5 py-8 sm:px-8 sm:py-10 lg:py-12">
+          <p className="text-sm font-bold tracking-[0.16em] text-signal-strong uppercase">
+            Blog
+          </p>
+          <div className="mt-4 grid items-end gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(22rem,31rem)] lg:gap-12">
+            <h1 className="max-w-3xl text-balance font-display text-[clamp(2.25rem,4.2vw,4rem)] leading-[0.96] tracking-[-0.04em]">
+              Excavator teleoperation guides
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-ink-muted">
-              The latest articles from the publication connected to this
-              website.
-            </p>
+            <div>
+              <p className="max-w-2xl text-base leading-7 text-ink-muted sm:text-lg sm:leading-8">
+                Excavator teleoperation guides for contractors covering remote
+                operation, retrofit fitment, operator feedback, site planning,
+                and existing excavator fleets.
+              </p>
+              <form
+                action="/blog"
+                className="relative mt-5 w-full max-w-sm"
+                role="search"
+              >
+                {category !== "all" ? (
+                  <input name="category" type="hidden" value={category} />
+                ) : null}
+                <label className="sr-only" htmlFor="blog-search">
+                  Search articles
+                </label>
+                <SearchIcon
+                  className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-ink-faint"
+                  aria-hidden="true"
+                />
+                <input
+                  className={styles.searchInput}
+                  defaultValue={query}
+                  id="blog-search"
+                  name="query"
+                  placeholder="Search articles"
+                  type="search"
+                />
+                <button className="sr-only" type="submit">
+                  Search
+                </button>
+              </form>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="py-14 sm:py-16 lg:py-20">
+      <section className="py-10 sm:py-12 lg:py-16">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">{results}</div>
       </section>
     </main>

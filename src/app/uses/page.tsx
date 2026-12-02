@@ -21,18 +21,22 @@ export default async function UsesPage() {
 
   return (
     <main id="main-content">
-      <section aria-labelledby="uses-title" className="pt-12 pb-16 lg:pt-20">
-        <div className={shell}>
-          <p className="text-xs font-bold tracking-[0.18em] text-signal-strong uppercase">
-            Uses
-          </p>
-          <h1
-            className="mt-5 max-w-4xl font-display text-[clamp(2.6rem,5.4vw,4.8rem)] leading-[0.95] tracking-[-0.04em] text-balance"
-            id="uses-title"
-          >
-            Remote operated excavator uses for contractors
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 font-medium">
+      <section aria-labelledby="uses-title" className="py-8 sm:py-10 lg:py-12">
+        <div
+          className={`${shell} grid gap-5 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-10`}
+        >
+          <div>
+            <p className="text-xs font-bold tracking-[0.18em] text-signal-strong uppercase">
+              Uses
+            </p>
+            <h1
+              className="mt-4 max-w-4xl font-display text-[clamp(2.2rem,4vw,3.75rem)] leading-[0.95] tracking-[-0.04em] text-balance"
+              id="uses-title"
+            >
+              Remote operated excavator uses for contractors
+            </h1>
+          </div>
+          <p className="max-w-2xl text-base leading-7 font-medium sm:text-lg sm:leading-8">
             Each page covers one way contractors put a remote operated excavator
             to work, from teleoperation systems to unmanned digging. The same
             kit fits any make, model or year.
@@ -40,8 +44,10 @@ export default async function UsesPage() {
         </div>
       </section>
 
-      <div aria-hidden="true" className="hazard-stripe" />
-      <section aria-label="All uses" className="bg-paper py-16 lg:py-24">
+      <section
+        aria-label="All uses"
+        className="border-t-2 border-ink bg-paper py-16 lg:py-24"
+      >
         <ul className={cn(shell, "grid gap-5 md:grid-cols-2 lg:grid-cols-3")}>
           {useCases.map((useCase) => {
             const lead = useCase.features.items[0];

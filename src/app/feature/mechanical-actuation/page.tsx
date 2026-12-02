@@ -6,18 +6,24 @@ import { ProjectVisual } from "@/components/visuals/project-visual";
 import { buildFaqJsonLd, createPageMetadata, serializeJsonLd } from "@/lib/seo";
 
 import { ActuationOutcomeMap } from "./_components/actuation-outcome-map";
+import {
+  FeatureHero,
+  FeatureRelatedLinks,
+  FeatureSectionIntro,
+  featureSectionHeadingClass,
+} from "@/app/feature/_components/feature-page-layout";
 import { HydraulicControlPath } from "./_components/hydraulic-control-path";
 
 const pagePath = "/feature/mechanical-actuation";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Excavator Teleoperation Controls",
+  title: "Mechanical Actuation for Excavators",
   description:
-    "Excavator teleoperation controls move existing joysticks and pedals, helping contractors retrofit older machines without CAN-bus access or rewiring.",
+    "Mechanical actuation moves an excavator's joysticks and pedals from a remote station without rewiring its hydraulic controls or using CAN-bus access.",
   path: pagePath,
   imagePath: `${pagePath}/opengraph-image`,
   imageAlt:
-    "Excavator teleoperation controls that move the machine's own joysticks and pedals.",
+    "Mechanical actuation for excavator teleoperation, showing a remote joystick connected to a clamp-on actuator and the machine's own joystick.",
 });
 
 const unchangedParts = [
@@ -114,8 +120,6 @@ const questions = [
 ] as const;
 
 const shell = "mx-auto w-full max-w-7xl px-5 sm:px-8";
-const sectionHeading =
-  "font-display text-4xl leading-[0.98] tracking-[-0.035em] text-balance sm:text-5xl lg:text-6xl";
 
 function DemoButton({ label = "Book a demo" }: { label?: string }) {
   return (
@@ -139,54 +143,16 @@ export default function MechanicalActuationPage() {
         type="application/ld+json"
       />
 
-      <section className="border-b-2 border-ink py-10 sm:py-12 lg:py-16">
-        <div className={shell}>
-          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-14">
-            <div>
-              <p className="text-xs font-bold tracking-[0.18em] text-signal-strong uppercase">
-                Mechanical actuation
-              </p>
-              <h1 className="mt-4 font-display text-[clamp(2.55rem,4.2vw,4.5rem)] leading-[0.94] tracking-[-0.04em] text-balance">
-                Excavator teleoperation using its own controls
-              </h1>
-              <p className="mt-5 max-w-xl text-lg leading-8 font-medium sm:text-xl sm:leading-8">
-                RemoteOperative mounts actuators inside the cab to move the
-                excavator&apos;s existing joysticks and pedals from a remote
-                station. Your hydraulic controls stay intact, with no cutting,
-                splicing or reprogramming required.
-              </p>
-              <ul className="mt-5 grid gap-3 text-sm font-semibold sm:grid-cols-2">
-                {[
-                  "Works without CAN-bus access",
-                  "Manual cab use stays available",
-                ].map((item) => (
-                  <li className="flex items-start gap-2.5" key={item}>
-                    <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-ink text-canvas">
-                      <CheckIcon
-                        aria-hidden="true"
-                        className="size-3"
-                        strokeWidth={3}
-                      />
-                    </span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-7">
-                <DemoButton label="Check your excavator" />
-              </div>
-            </div>
-
-            <div className="rounded-[2rem] border-2 border-ink bg-paper/70 p-4 sm:p-6">
-              <ProjectVisual id="mechanical-actuation" />
-              <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-ink-muted">
-                Orange marks the clamp-on actuator. Grey marks the
-                excavator&apos;s original control.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <FeatureHero
+        ctaHref="/contact"
+        ctaLabel="Check your excavator"
+        description="RemoteOperative mounts actuators inside the cab. Each remote joystick movement becomes the same movement at the excavator's existing joystick or pedal. The hydraulic controls stay intact, with no cutting, splicing or reprogramming."
+        eyebrow="Excavator teleoperation"
+        points={["No CAN-bus access", "Manual cab use stays available"]}
+        title="Mechanical actuation moves the machine's own controls"
+        visual={<ProjectVisual id="mechanical-actuation" />}
+        visualCaption="Orange marks the clamp-on actuator. Grey marks the excavator's original control."
+      />
 
       <section
         aria-labelledby="hydraulic-title"
@@ -195,7 +161,7 @@ export default function MechanicalActuationPage() {
         <div className={shell}>
           <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-16">
             <h2
-              className={`${sectionHeading} text-canvas`}
+              className={`${featureSectionHeadingClass} text-canvas`}
               id="hydraulic-title"
             >
               Why the joystick matters
@@ -223,21 +189,12 @@ export default function MechanicalActuationPage() {
         id="how-it-works"
       >
         <div className={shell}>
-          <div className="max-w-3xl">
-            <p className="text-xs font-bold tracking-[0.18em] text-signal-strong uppercase">
-              How it works
-            </p>
-            <h2
-              className={`${sectionHeading} mt-4`}
-              id="control-path-section-title"
-            >
-              From remote joystick to bucket movement
-            </h2>
-            <p className="mt-6 text-lg leading-8 text-ink-muted">
-              The remote command becomes physical movement inside the cab. The
-              excavator then responds through its original hydraulic controls.
-            </p>
-          </div>
+          <FeatureSectionIntro
+            description="The remote command becomes physical movement inside the cab. The excavator then responds through its original hydraulic controls."
+            eyebrow="How it works"
+            title="From remote joystick to bucket movement"
+            titleId="control-path-section-title"
+          />
           <div className="mt-12">
             <HydraulicControlPath />
           </div>
@@ -249,18 +206,13 @@ export default function MechanicalActuationPage() {
         className="border-y-2 border-ink bg-paper py-20 lg:py-28"
       >
         <div className={shell}>
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-bold tracking-[0.18em] text-signal-strong uppercase">
-              Why it matters
-            </p>
-            <h2 className={`${sectionHeading} mt-4`} id="benefits-title">
-              Keep more of the excavator you already own
-            </h2>
-            <p className="mt-6 text-lg leading-8 text-ink-muted">
-              Moving the physical controls keeps the original machine available
-              while adding a remote way to operate it.
-            </p>
-          </div>
+          <FeatureSectionIntro
+            align="center"
+            description="Moving the physical controls keeps the original machine available while adding a remote way to operate it."
+            eyebrow="Why it matters"
+            title="Keep more of the excavator you already own"
+            titleId="benefits-title"
+          />
 
           <div className="mt-10">
             <ActuationOutcomeMap />
@@ -270,18 +222,13 @@ export default function MechanicalActuationPage() {
 
       <section aria-labelledby="boundary-title" className="py-20 lg:py-28">
         <div className={shell}>
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-bold tracking-[0.18em] text-signal-strong uppercase">
-              Retrofit boundary
-            </p>
-            <h2 className={`${sectionHeading} mt-4`} id="boundary-title">
-              What changes inside the cab
-            </h2>
-            <p className="mt-6 text-lg leading-8 text-ink-muted">
-              The kit sits over the existing controls. The hydraulics, control
-              layout and manual cab operation stay in place.
-            </p>
-          </div>
+          <FeatureSectionIntro
+            align="center"
+            description="The kit sits over the existing controls. The hydraulics, control layout and manual cab operation stay in place."
+            eyebrow="Retrofit boundary"
+            title="What changes inside the cab"
+            titleId="boundary-title"
+          />
 
           <div className="mt-12 grid overflow-hidden rounded-[2rem] border-2 border-ink bg-paper lg:grid-cols-2">
             <section className="p-7 sm:p-10 lg:border-r-2 lg:border-ink">
@@ -338,23 +285,14 @@ export default function MechanicalActuationPage() {
         className="border-y-2 border-ink bg-night py-20 text-paper lg:py-28"
       >
         <div className={shell}>
-          <div className="max-w-4xl">
-            <p className="text-xs font-bold tracking-[0.18em] text-canvas uppercase">
-              Control approaches
-            </p>
-            <h2
-              className={`${sectionHeading} mt-4 text-canvas`}
-              id="comparison-title"
-            >
-              Mechanical actuation compared with electronic integration
-            </h2>
-            <p className="mt-6 max-w-3xl text-lg leading-8 text-paper/80">
-              Remote systems can enter an excavator&apos;s control path in
-              different places. The exact installation varies by supplier and
-              machine. The important difference is what the retrofit needs from
-              the excavator before it can work.
-            </p>
-          </div>
+          <FeatureSectionIntro
+            description="Remote systems can enter an excavator's control path in different places. The exact installation varies by supplier and machine. The important difference is what the retrofit needs from the excavator before it can work."
+            eyebrow="Control approaches"
+            maxWidth="four"
+            title="Mechanical actuation compared with electronic integration"
+            titleId="comparison-title"
+            tone="dark"
+          />
 
           <div className="mt-10 md:overflow-x-auto md:rounded-[1.5rem] md:border-2 md:border-paper/35">
             <table className="block w-full text-left md:table md:min-w-[860px] md:border-collapse">
@@ -432,7 +370,10 @@ export default function MechanicalActuationPage() {
               <p className="text-xs font-bold tracking-[0.18em] text-signal-strong uppercase">
                 From fit check to first operation
               </p>
-              <h2 className={`${sectionHeading} mt-4`} id="installation-title">
+              <h2
+                className={`${featureSectionHeadingClass} mt-4`}
+                id="installation-title"
+              >
                 What an installation involves
               </h2>
               <p className="mt-6 max-w-xl text-lg leading-8 text-ink-muted">
@@ -481,7 +422,10 @@ export default function MechanicalActuationPage() {
             <p className="text-xs font-bold tracking-[0.18em] text-signal-strong uppercase">
               Mechanical actuation FAQ
             </p>
-            <h2 className={`${sectionHeading} mt-4`} id="questions-title">
+            <h2
+              className={`${featureSectionHeadingClass} mt-4`}
+              id="questions-title"
+            >
               Questions contractors ask
             </h2>
             <p className="mt-6 max-w-xl text-lg leading-8 text-ink-muted">
@@ -511,6 +455,28 @@ export default function MechanicalActuationPage() {
           </div>
         </div>
       </section>
+
+      <FeatureRelatedLinks
+        features={[
+          {
+            title: "Machine-agnostic fitment",
+            description:
+              "See how the same approach reaches mixed excavator fleets.",
+            href: "/feature/machine-agnostic-fitment",
+          },
+          {
+            title: "Two-hour install",
+            description: "Review the on-site path from fit check to operation.",
+            href: "/feature/two-hour-install",
+          },
+          {
+            title: "Force feedback and hydraulic feel",
+            description:
+              "Follow resistance from the machine back to the operator.",
+            href: "/feature/force-feedback-hydraulic-feel",
+          },
+        ]}
+      />
 
       <section className="bg-signal py-16 text-white lg:py-20">
         <div
