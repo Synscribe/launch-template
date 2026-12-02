@@ -209,25 +209,28 @@ export default function HomePage() {
       />
 
       {/* 1. Hero */}
-      <section aria-labelledby="hero-title" className="pt-12 sm:pt-16 lg:pt-20">
-        <div className={shell}>
-          <p className={cn(eyebrow, "text-signal-strong")}>
-            Retrofit kit for hydraulic excavators
-          </p>
-          <h1
-            className="mt-5 max-w-6xl font-display text-[clamp(2.4rem,5.4vw,4.75rem)] leading-[0.96] tracking-[-0.04em] text-balance"
-            id="hero-title"
-          >
-            Remote operated excavator retrofit for the machine you already own
-          </h1>
-          <div className="mt-8 grid gap-7 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-14">
-            <p className="max-w-3xl text-lg leading-8 font-medium sm:text-xl sm:leading-9">
-              RemoteOperative is a retrofit kit and software that lets your
-              operator run a hydraulic excavator from a site trailer, an office,
-              or another state. It fits any make, model or year, installs in
-              about two hours, and the machine still works by hand.
+      <section aria-labelledby="hero-title" className="pt-10 sm:pt-14 lg:pt-16">
+        <div
+          className={cn(
+            shell,
+            "grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-14",
+          )}
+        >
+          <div>
+            <p className={cn(eyebrow, "text-signal-strong")}>
+              Retrofit kit for hydraulic excavators
             </p>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-4 lg:justify-end">
+            <h1
+              className="mt-5 font-display text-[clamp(2.4rem,4.4vw,4.1rem)] leading-[0.96] tracking-[-0.04em] text-balance"
+              id="hero-title"
+            >
+              Remote operated excavator retrofit for the machine you already own
+            </h1>
+            <p className="mt-6 max-w-xl text-xl leading-8 font-medium">
+              Run your excavator from an office or another state. The kit fits
+              any make, model or year and installs in about two hours.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
               <DemoButton />
               <a
                 className="inline-flex items-center gap-2 text-base font-bold underline decoration-2 underline-offset-4"
@@ -238,22 +241,15 @@ export default function HomePage() {
               </a>
             </div>
           </div>
-        </div>
-        <div className={cn(shell, "mt-12 lg:mt-16")}>
           <div
             className={cn(
               styles.stage,
               styles.stageNight,
               styles.grid,
-              "p-3 sm:p-6",
+              "p-3 sm:p-5",
             )}
           >
-            <div className="hidden md:block">
-              <LinkedRig />
-            </div>
-            <div className="md:hidden">
-              <LinkedRig layout="stacked" />
-            </div>
+            <LinkedRig layout="stacked" />
           </div>
         </div>
         <div aria-hidden="true" className="mt-12 hazard-stripe lg:mt-16" />

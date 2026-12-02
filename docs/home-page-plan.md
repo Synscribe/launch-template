@@ -50,7 +50,7 @@ Ten sections, which is the top of the recipe's budget. Do not add an eleventh wi
 
 - **Eyebrow:** Retrofit kit for hydraulic excavators
 - **H1:** Remote operated excavator retrofit for the machine you already own
-- **Paragraph:** RemoteOperative is a retrofit kit and software that lets your operator run a hydraulic excavator from a site trailer, an office, or another state. It fits any make, model or year, installs in about two hours, and the machine still works by hand.
+- **Paragraph:** Run your excavator from an office or another state. The kit fits any make, model or year and installs in about two hours. (Shortened on 2 December 2026 at the owner's request. Text sits left, the stacked operator-and-machine animation sits right.)
 - **Primary button:** Book a demo → `/contact`
 - **Secondary link:** See how it works → `#how-it-works`
 - **Visual:** the "Empty seat" hero loop (see Animation).
