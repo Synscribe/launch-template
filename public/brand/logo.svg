@@ -8,11 +8,18 @@
 >
   <title id="logo-title">RemoteOperative</title>
   <desc id="logo-desc">
-    TEMPLATE_PLACEHOLDER_LOGO — proposed mark, not yet approved. Replace with the
-    client's approved logo before launch.
+    A joystick with an orange knob sending a signal, on a black tile.
   </desc>
   <rect width="48" height="48" rx="13" fill="#17140c" />
-  <path d="M31 36V13" fill="none" stroke="#ffc61a" stroke-linecap="round" stroke-width="5" />
-  <path d="M13 33l8-14 10 5" fill="none" stroke="#e8430a" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" />
-  <circle cx="13" cy="33" r="5" fill="#e8430a" />
+  <rect x="9" y="35" width="22" height="5" rx="2.5" fill="#ffc61a" />
+  <path d="M15 35l3-5h6l3 5z" fill="#ffc61a" />
+  <path d="M21 31l5-14" stroke="#ffc61a" stroke-linecap="round" stroke-width="3.5" />
+  <circle cx="27" cy="15" r="5" fill="#e8430a" />
+  <path
+    d="M31.5 8.1A8 8 0 0 1 35 15M33.5 4.2A12.5 12.5 0 0 1 39.5 15"
+    fill="none"
+    stroke="#e8430a"
+    stroke-linecap="round"
+    stroke-width="2.5"
+  />
 </svg>

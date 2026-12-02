@@ -81,7 +81,7 @@ export function renderContactEmail(submission: ContactSubmission): {
     ["Name", submission.name],
     ["Email", submission.email],
     ["Company", display(submission.company)],
-    ["Website", display(submission.website)],
+    ["Phone", display(submission.phone)],
     ["Message", submission.message],
   ];
   const contextRows = attributionRows(submission);
@@ -97,10 +97,10 @@ export function renderContactEmail(submission: ContactSubmission): {
       .join("");
 
   return {
-    subject: `New website enquiry — ${safeSubjectValue(submission.name)}`,
-    text: `${siteConfig.name} received a new website enquiry.\n\n${textRows}`,
+    subject: `New demo request — ${safeSubjectValue(submission.name)}`,
+    text: `${siteConfig.name} received a new demo request.\n\n${textRows}`,
     html: [
-      `<h1 style="font:600 24px/1.3 sans-serif">New website enquiry</h1>`,
+      `<h1 style="font:600 24px/1.3 sans-serif">New demo request</h1>`,
       `<table style="border-collapse:collapse;font:14px/1.5 sans-serif"><tbody>${htmlRows(formRows)}</tbody></table>`,
       `<h2 style="font:600 18px/1.3 sans-serif;margin-top:32px">Attribution</h2>`,
       `<table style="border-collapse:collapse;font:14px/1.5 sans-serif"><tbody>${htmlRows(contextRows)}</tbody></table>`,

@@ -28,7 +28,7 @@ const steps = [
   },
   {
     title: "The kit goes on in about two hours",
-    text: "Actuators clamp over the joysticks and pedals. Cameras mount on the machine. The kit comes off again the same way.",
+    text: "Actuators clamp over the joysticks and pedals, and cameras mount on the machine.",
   },
   {
     title: "Your operator's hand moves the real joystick",
@@ -70,7 +70,7 @@ const fitPoints = [
   },
   {
     title: "Nothing permanent",
-    text: "Take the kit off and the machine is back to stock.",
+    text: "Unclamp the kit and the machine is back to stock.",
   },
 ];
 
@@ -130,12 +130,12 @@ const startSteps = [
 ];
 
 // Only questions with a confirmed answer are published. Range, connection
-// loss, warranty and pricing wait on the client (docs/home-page-plan.md).
+// loss and warranty wait on the client (docs/home-page-plan.md).
 const questions = [
   {
     question: "Can excavators be remote controlled?",
     answer:
-      "Yes. Some manufacturers sell remote control for their own newer machines. RemoteOperative is a retrofit kit that adds remote operation to a hydraulic excavator of any make, model or year.",
+      "Yes. Some manufacturers sell remote control for their own newer machines. RemoteOperative is a retrofit kit that adds remote control, also called teleoperation, to the hydraulic excavator you already own.",
   },
   {
     question: "Will it work on my make and model?",
@@ -144,8 +144,7 @@ const questions = [
   },
   {
     question: "How long does installation take?",
-    answer:
-      "About two hours per machine. The kit is removable and leaves the machine as it was.",
+    answer: "About two hours per machine.",
   },
   {
     question: "Can the machine still be operated by hand?",
@@ -161,6 +160,11 @@ const questions = [
     question: "What does the operator need?",
     answer:
       "Either a laptop and a pair of joysticks on a desk, or the wearable control unit for operating within sight of the machine.",
+  },
+  {
+    question: "How much does the excavator retrofit kit cost?",
+    answer:
+      "Pricing depends on how many machines you fit. Book a demo and we will quote for your fleet.",
   },
 ];
 
@@ -288,22 +292,6 @@ export default function HomePage() {
       </section>
       <div aria-hidden="true" className="hazard-stripe" />
 
-      {/* 3. What RemoteOperative is */}
-      <section aria-labelledby="what-title" className="py-20 lg:py-28">
-        <div className={shell}>
-          <h2 className={cn(eyebrow, "text-signal-strong")} id="what-title">
-            What RemoteOperative is
-          </h2>
-          <p className="mt-6 max-w-6xl font-display text-3xl leading-[1.08] tracking-[-0.03em] sm:text-4xl lg:text-5xl">
-            RemoteOperative is a remote operated excavator retrofit kit for
-            contractors that fits any make, model or year and installs in about
-            two hours. The kit moves the machine&apos;s own joysticks and
-            pedals. Your operator works from a laptop and joysticks, feels the
-            machine push back, and hears the engine.
-          </p>
-        </div>
-      </section>
-
       {/* 4. How it works */}
       <section
         aria-labelledby="how-title"
@@ -316,8 +304,9 @@ export default function HomePage() {
               How remote excavator operation works
             </h2>
             <p className="mt-6 text-lg leading-8 text-ink-muted">
-              The kit works the controls the way a hand does. Here is what
-              happens in the cab.
+              Excavator teleoperation means running the machine from somewhere
+              else. RemoteOperative does it by working the controls the way a
+              hand does. Here is what happens in the cab.
             </p>
           </div>
 
@@ -565,18 +554,7 @@ export default function HomePage() {
               </li>
             ))}
           </ol>
-          <div className="mt-14 flex flex-wrap items-center gap-x-10 gap-y-6 rounded-[1.5rem] border-2 border-ink bg-paper p-8 sm:p-10">
-            <div className="flex-1 basis-80">
-              <h3 className="text-2xl font-bold tracking-tight">
-                What does it cost?
-              </h3>
-              <p className="mt-2 text-base leading-7 text-ink-muted">
-                Pricing depends on how many machines you fit. Book a demo and we
-                will quote for your fleet.
-              </p>
-            </div>
-            <DemoButton />
-          </div>
+          <DemoButton className="mt-12" />
         </div>
       </section>
 

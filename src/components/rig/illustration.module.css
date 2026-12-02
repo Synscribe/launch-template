@@ -248,7 +248,14 @@
   fill: var(--ill-feedback);
 }
 
-.readout {
-  composes: label;
-  font-variant-numeric: tabular-nums;
+/* The stacked scene is drawn on an 800-unit canvas, so its labels need larger
+   units to stay readable once it shrinks onto a phone. */
+.stackedLabels {
+  --ill-label-size: 17px;
+}
+
+@media (max-width: 40rem) {
+  .stackedLabels {
+    --ill-label-size: 26px;
+  }
 }

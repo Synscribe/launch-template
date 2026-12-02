@@ -37,7 +37,7 @@ const initialFields: ContactFields = {
   name: "",
   email: "",
   company: "",
-  website: "",
+  phone: "",
   message: "",
 };
 
@@ -142,10 +142,10 @@ export function ContactForm({
         role="status"
       >
         <h2 className="max-w-lg font-display text-3xl leading-tight tracking-[-0.03em] sm:text-4xl">
-          Thank you. We&apos;ve received your message.
+          Thanks. We have your demo request.
         </h2>
         <p className="mt-4 max-w-md leading-7 text-ink-muted">
-          We&apos;ll get back to you within 1–3 working days.
+          We will be in touch by phone or email to set up a time.
         </p>
 
         <div className="mt-8 border-t border-ink/10 pt-6">
@@ -195,7 +195,7 @@ export function ContactForm({
           />
         </Field>
 
-        <Field id="email" label="Work email" error={fieldErrors.email} required>
+        <Field id="email" label="Email" error={fieldErrors.email} required>
           <input
             aria-invalid={Boolean(fieldErrors.email)}
             aria-describedby={fieldErrors.email ? "email-error" : undefined}
@@ -227,20 +227,19 @@ export function ContactForm({
           />
         </Field>
 
-        <Field id="website" label="Current website" error={fieldErrors.website}>
+        <Field id="phone" label="Phone" error={fieldErrors.phone}>
           <input
-            aria-invalid={Boolean(fieldErrors.website)}
-            aria-describedby={fieldErrors.website ? "website-error" : undefined}
-            autoComplete="url"
+            aria-invalid={Boolean(fieldErrors.phone)}
+            aria-describedby={fieldErrors.phone ? "phone-error" : undefined}
+            autoComplete="tel"
             className={fieldClassName}
-            id="website"
-            inputMode="url"
-            maxLength={CONTACT_LIMITS.website}
-            name="website"
-            onChange={(event) => updateField("website", event.target.value)}
-            placeholder="example.com"
-            type="url"
-            value={fields.website}
+            id="phone"
+            inputMode="tel"
+            maxLength={CONTACT_LIMITS.phone}
+            name="phone"
+            onChange={(event) => updateField("phone", event.target.value)}
+            type="tel"
+            value={fields.phone}
           />
         </Field>
       </div>
@@ -313,7 +312,7 @@ export function ContactForm({
         }
         type="submit"
       >
-        {state === "sending" ? "Sending…" : "Send message"}
+        {state === "sending" ? "Sending…" : "Request a demo"}
         {state !== "sending" ? (
           <ArrowRightIcon data-icon="inline-end" aria-hidden="true" />
         ) : null}

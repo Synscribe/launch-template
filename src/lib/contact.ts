@@ -9,7 +9,7 @@ export const CONTACT_LIMITS = {
   name: 80,
   email: 254,
   company: 120,
-  website: 300,
+  phone: 30,
   message: 3000,
 } as const;
 
@@ -17,7 +17,7 @@ export type ContactFields = {
   name: string;
   email: string;
   company: string;
-  website: string;
+  phone: string;
   message: string;
 };
 
@@ -48,18 +48,13 @@ function validEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
-function normalizedWebsite(value: string): string | null {
-  if (!value) return "";
-  try {
-    const url = new URL(
-      /^https?:\/\//i.test(value) ? value : `https://${value}`,
-    );
-    return url.protocol === "http:" || url.protocol === "https:"
-      ? url.toString()
-      : null;
-  } catch {
-    return null;
-  }
+/** Accepts an optional phone number written with digits, spaces and + ( ) - . */
+function validPhone(value: string): boolean {
+  if (!value) return true;
+  const digits = value.replace(/\D/g, "");
+  return (
+    /^[+\d\s().-]+$/.test(value) && digits.length >= 7 && digits.length <= 15
+  );
 }
 
 export function validateContactFields(fields: ContactFields): {
@@ -70,7 +65,7 @@ export function validateContactFields(fields: ContactFields): {
     name: fields.name.trim(),
     email: fields.email.trim().toLowerCase(),
     company: fields.company.trim(),
-    website: fields.website.trim(),
+    phone: fields.phone.trim().replace(/\s+/g, " "),
     message: fields.message.trim(),
   };
   const fieldErrors: ContactFieldErrors = {};
@@ -85,11 +80,8 @@ export function validateContactFields(fields: ContactFields): {
     fieldErrors.company = `Keep the company name under ${CONTACT_LIMITS.company} characters.`;
   }
 
-  const website = normalizedWebsite(values.website);
-  if (website === null || website.length > CONTACT_LIMITS.website) {
-    fieldErrors.website = "Enter a valid website URL.";
-  } else {
-    values.website = website;
+  if (values.phone.length > CONTACT_LIMITS.phone || !validPhone(values.phone)) {
+    fieldErrors.phone = "Enter a phone number, or leave this blank.";
   }
 
   if (
@@ -206,7 +198,7 @@ export function parseContactPayload(
     "name",
     "email",
     "company",
-    "website",
+    "phone",
     "message",
     "attribution",
     "elapsedMs",
@@ -221,7 +213,7 @@ export function parseContactPayload(
     name: stringValue(source.name),
     email: stringValue(source.email),
     company: stringValue(source.company),
-    website: stringValue(source.website),
+    phone: stringValue(source.phone),
     message: stringValue(source.message),
   });
 

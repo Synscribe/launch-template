@@ -11,7 +11,10 @@ This is the plan and draft copy for `/`. Checklist status still lives only in `d
 - **Primary action:** "Book a demo", going to `/contact`. Same label and destination in the header, hero, mid-page and close.
 - **Flywheel AI is a competitor.** Nothing of theirs is used: no backers, founders, customer count, awards, quotes, dataset or testimonials.
 - **No proof strip.** There is no approved proof yet. The animation and the interactive controls do the convincing.
-- **Product claims confirmed by the owner (2 Dec 2026):** installs in about two hours, fits any make, model or year, gives the operator force feedback, and never blocks manual operation.
+- **Product claims confirmed by the owner (2 Dec 2026):** installs in about two hours, fits any make, model or year, gives the operator force feedback, never blocks manual operation, streams engine sound to the operator, and shows how each operator is performing.
+- **Logo:** the "signal stick" joystick mark, chosen 2 Dec 2026. Concepts are kept on `/brand#logo`.
+- **Section 3 ("What RemoteOperative is") removed** on 2 Dec 2026 because it repeated the hero. "Teleoperation" is introduced in the How it works intro and the first FAQ answer instead.
+- **Pricing** moved from section 8 into the FAQ.
 - **Two operator options:** a laptop with desktop joysticks, and a wearable control unit that straps around the operator.
 - **Look:** "Yellow iron", chosen by the owner on 2 December 2026. The page is machine yellow (`canvas`) with near-black text, pale yellow cards (`paper`), black `night` sections edged with a hazard stripe, and Archivo Black headings over Archivo text. Everything the kit adds is drawn in the `signal` orange, which is also the main button. Force feedback is yellow on a dark stage. The stock machine stays neutral.
 

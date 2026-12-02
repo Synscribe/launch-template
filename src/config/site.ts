@@ -10,7 +10,7 @@ export const siteConfig = Object.freeze({
   description:
     "RemoteOperative is a remote operated excavator retrofit kit for contractors that fits any make, model or year and installs in about two hours.",
   url: env.siteUrl,
-  locale: "en-SG",
+  locale: "en-US",
   navigation: [
     { label: "How it works", href: "/#how-it-works" },
     { label: "Fit", href: "/#fit" },

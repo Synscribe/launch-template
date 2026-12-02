@@ -335,30 +335,6 @@ const logoConcepts = [
   },
 ] as const;
 
-function BrandMark({ className }: { className?: string }) {
-  return (
-    <svg aria-hidden="true" className={className} viewBox="0 0 48 48">
-      <rect fill="var(--night)" height="48" rx="13" width="48" />
-      <path
-        d="M31 36V13"
-        fill="none"
-        stroke="var(--canvas)"
-        strokeLinecap="round"
-        strokeWidth="5"
-      />
-      <path
-        d="M13 33l8-14 10 5"
-        fill="none"
-        stroke="var(--signal)"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="4"
-      />
-      <circle cx="13" cy="33" fill="var(--signal)" r="5" />
-    </svg>
-  );
-}
-
 function SectionHeading({
   eyebrow,
   id,
@@ -506,15 +482,16 @@ export default function BrandPage() {
           <div className="mt-10 grid gap-5 lg:grid-cols-[1.3fr_1fr]">
             <div className="flex min-h-56 flex-col justify-between rounded-[1.5rem] border border-ink/10 bg-paper p-8">
               <div className="flex items-center gap-3 sm:gap-4">
-                <BrandMark className="size-11 shrink-0 sm:size-14" />
+                <MarkSignalStick className="size-11 shrink-0 sm:size-14" />
                 <span className="min-w-0 text-[1.7rem] font-semibold tracking-[-0.035em] sm:text-5xl">
                   RemoteOperative
                 </span>
               </div>
               <p className="mt-8 text-sm leading-6 text-ink-muted">
-                Proposed mark: the joystick in ink, and the kit&apos;s actuator
-                arm in signal orange. It is a proposal for review, not an
-                approved logo.
+                The mark is a joystick sending a signal: the controls an
+                operator already knows, used from somewhere else. The stick is
+                machine yellow and the knob and signal are orange, the colour of
+                the kit.
               </p>
             </div>
             <div className="rounded-[1.5rem] border border-ink/10 bg-paper p-8">
@@ -574,11 +551,11 @@ export default function BrandPage() {
           <SectionHeading
             eyebrow="Logo concepts"
             id="logo-title"
-            title="Four joystick marks to choose from"
+            title="The joystick mark, and the options we considered"
           >
-            Each mark is drawn from the brand colours: black and yellow for the
-            machine, orange for the part we add. They are shown large, at
-            favicon size, and beside the name.
+            A, the signal stick, was chosen on 2 December 2026. It is the logo,
+            the favicon and the mark on the share image. The other three stay
+            here for reference.
           </SectionHeading>
           <ul className="mt-10 grid gap-5 md:grid-cols-2">
             {logoConcepts.map(({ id, name, note, Mark }) => (
@@ -610,6 +587,11 @@ export default function BrandPage() {
                 <div>
                   <p className="text-xl font-bold tracking-tight">
                     {id}. {name}
+                    {id === "A" ? (
+                      <span className="ml-3 rounded-full bg-signal px-3 py-1 align-middle text-xs font-bold tracking-wide text-white uppercase">
+                        Chosen
+                      </span>
+                    ) : null}
                   </p>
                   <p className="mt-2 text-base leading-7 text-ink-muted">
                     {note}

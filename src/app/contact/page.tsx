@@ -66,6 +66,12 @@ export default async function ContactPage({
               We will show you the kit and the operator station, and tell you
               what an install on your machine involves.
             </p>
+            {excavator ? (
+              <p className="mt-5 max-w-xl rounded-2xl border-2 border-ink bg-paper px-5 py-4 text-base leading-7 font-semibold">
+                Your {excavator} is already in the message. Add your name and
+                email, and we will tell you what an install involves.
+              </p>
+            ) : null}
 
             <div className="mt-10 hidden border-t border-ink/15 pt-7 lg:block">
               <p className="text-sm font-semibold">It helps to include:</p>

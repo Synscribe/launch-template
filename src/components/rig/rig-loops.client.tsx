@@ -10,7 +10,7 @@
  */
 
 import { useAnimationFrame, useInView, useReducedMotion } from "framer-motion";
-import { useRef, type CSSProperties, type RefObject } from "react";
+import { useRef, type RefObject } from "react";
 
 import {
   ActuatorCloseup,
@@ -75,10 +75,6 @@ function useRigClock(
   });
 }
 
-function degrees(value: number) {
-  return `${Math.round(value)}°`;
-}
-
 function linkAttrs(pose: Pose, seconds: number): RigAttrs {
   const command = Math.max(Math.abs(pose.stickL), Math.abs(pose.stickR));
   return {
@@ -100,7 +96,7 @@ function linkAttrs(pose: Pose, seconds: number): RigAttrs {
 const LINKED_LAYOUTS = {
   wide: {
     viewBox: "0 44 1200 556",
-    labelSize: 11,
+    labelClass: undefined,
     room: { x: 40, y: 214, width: 410, height: 306, rx: 14 },
     station: "translate(70 520)",
     machine: "translate(500 520)",
@@ -113,13 +109,12 @@ const LINKED_LAYOUTS = {
     feedbackLabel: { x: 420, y: 196 },
     seat: { leader: "M 668 346 L 610 300 L 520 300", x: 668, y: 346 },
     seatLabel: { x: 520, y: 290 },
-    readout: { label: 1010, value: 1150, y: 84, gap: 20 },
   },
   // The machine fills the frame. The operator is a small inset above the cab,
   // and the two lines run straight down to the antenna, side by side.
   stacked: {
     viewBox: "0 0 800 780",
-    labelSize: 14,
+    labelClass: styles.stackedLabels,
     room: { x: 100, y: 56, width: 246, height: 184, rx: 10 },
     station: "translate(118 240) scale(0.6)",
     machine: "translate(34 700) scale(1.1)",
@@ -131,7 +126,6 @@ const LINKED_LAYOUTS = {
     feedbackLabel: { x: 254, y: 318 },
     seat: { leader: "M 219 509 L 180 464 L 40 464", x: 219, y: 509 },
     seatLabel: { x: 40, y: 452 },
-    readout: { label: 590, value: 760, y: 76, gap: 24 },
   },
 } as const;
 
@@ -153,28 +147,22 @@ export function LinkedRig({
     write(index, excavatorAttrs(pose));
     write(index, stationAttrs(pose));
     write(index, linkAttrs(pose, seconds));
-    const readout = (name: string, value: number) => {
-      const element = index.get(name)?.[0];
-      if (element) element.textContent = degrees(value);
-    };
-    readout("read-boom", -pose.boom);
-    readout("read-arm", pose.arm);
-    readout("read-bucket", pose.bucket);
   });
 
   return (
     <svg
       aria-label="An operator at a desk moves two joysticks. In the excavator's empty cab, actuators move the machine's own joysticks the same way, and the boom, arm and bucket dig."
-      className={className ? `${styles.svg} ${className}` : styles.svg}
+      className={[styles.svg, place.labelClass, className]
+        .filter(Boolean)
+        .join(" ")}
       ref={ref}
       role="img"
-      style={{ "--ill-label-size": `${place.labelSize}px` } as CSSProperties}
       viewBox={place.viewBox}
     >
       {/* The operator's room. */}
       <rect className={styles.thin} {...place.room} />
       <text className={styles.label} x={place.room.x + 4} y={place.room.y - 14}>
-        Operator station
+        Site trailer or office
       </text>
       <g transform={place.station}>
         <StationProfile attrs={stationAttrs(still)} />
@@ -219,36 +207,6 @@ export function LinkedRig({
       <text className={styles.label} {...place.seatLabel}>
         Empty seat
       </text>
-
-      {/* Live joint angles. */}
-      <g aria-hidden="true">
-        {(
-          [
-            ["Boom", "read-boom", -still.boom],
-            ["Arm", "read-arm", still.arm],
-            ["Bucket", "read-bucket", still.bucket],
-          ] as const
-        ).map(([label, name, value], row) => (
-          <g key={name}>
-            <text
-              className={styles.label}
-              x={place.readout.label}
-              y={place.readout.y + row * place.readout.gap}
-            >
-              {label}
-            </text>
-            <text
-              className={styles.readout}
-              data-rig={name}
-              textAnchor="end"
-              x={place.readout.value}
-              y={place.readout.y + row * place.readout.gap}
-            >
-              {degrees(value)}
-            </text>
-          </g>
-        ))}
-      </g>
     </svg>
   );
 }

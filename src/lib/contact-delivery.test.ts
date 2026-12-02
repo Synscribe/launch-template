@@ -8,7 +8,7 @@ const submission: ContactSubmission = {
   name: "Raymond <script>alert(1)</script>",
   email: "raymond@example.com",
   company: "Synscribe",
-  website: "https://example.com/",
+  phone: "+1 555 010 2030",
   message: "Please rebuild <b>this website</b>.",
   attribution: {
     referrerUrl: "https://google.com/",

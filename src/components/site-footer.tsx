@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-import { usesDefaultSiteUrl } from "@/config/env";
 import { siteConfig } from "@/config/site";
 
 export function SiteFooter() {
@@ -40,9 +39,6 @@ export function SiteFooter() {
 
         <p className="text-xs text-ink-faint md:col-span-2">
           © {new Date().getFullYear()} {siteConfig.name}.
-          {usesDefaultSiteUrl
-            ? " Replace this identity before production."
-            : ""}
         </p>
       </div>
     </footer>
