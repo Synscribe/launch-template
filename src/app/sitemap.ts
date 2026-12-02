@@ -21,7 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/",
     "/feature/mechanical-actuation",
     "/uses",
-    ...useCases.map((useCase) => `/uses/${useCase.metadata.slug}`),
+    ...useCases.map((useCase) => `/uses/${useCase.slug}`),
     "/blog",
     "/contact",
   ];

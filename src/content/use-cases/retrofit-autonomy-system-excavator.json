@@ -1,0 +1,156 @@
+{
+  "keyword": "retrofit autonomy system for excavator",
+  "slug": "retrofit-autonomy-system-excavator",
+  "anchor": "Retrofit Autonomy System for Excavator",
+  "title": "Retrofit Autonomy System for Excavator | Any Fleet | RemoteOperative",
+  "description": "Retrofit autonomy system for excavator fleets using RemoteOperative on any make. Install in two hours without electronic access or losing manual control.",
+  "h1": "Retrofit Autonomy System for Excavator Fleets",
+  "paragraph": "Seeking a retrofit autonomy system for excavator fleets? The RemoteOperative retrofit kit fits any make in two hours without CAN-bus access.",
+  "category": null,
+  "data": {
+    "cta": {
+      "title": "Put Your Operator Out of the Cab",
+      "buttonText": "Talk to an engineer",
+      "description": "Tell us about your fleet and we will show you how the retrofit fits your machines, your sites and your crew."
+    },
+    "faq": [
+      {
+        "answer": "No. RemoteOperative is not an autonomous system. A human operator is in control at all times. What changes is where that operator sits: outside the cab, at a laptop and joystick station, rather than in the seat. The machine does not make decisions on its own. If you are searching for autonomy because you need to fill operator seats or get people out of hazardous positions, this product addresses both of those problems while keeping a person in the loop.",
+        "question": "Is this an autonomous excavator system that operates without an operator?"
+      },
+      {
+        "answer": "Yes. The kit mechanically actuates the machine's own joysticks and pedals instead of connecting to its electronic control bus. Most excavators have no electronic control layer to intercept at all. Because the retrofit works at the mechanical control level, it is compatible across makes, models and years within the excavator class, including older iron and machines bought at auction. A mixed fleet with multiple brands is fully addressable with one kit class.",
+        "question": "Will this retrofit kit fit my older or mixed-brand excavator fleet?"
+      },
+      {
+        "answer": "Installation takes roughly two hours, carried out on site by the crew already there. The retrofit is fully reversible: when removed, the machine returns to its stock condition. Manual operation is never blocked and remains available throughout. There is no permanent modification, no conversion, and nothing that disqualifies the machine from being run by a ground operator at any point during or after the retrofit.",
+        "question": "How long does the installation take and is it reversible?"
+      },
+      {
+        "answer": "Yes. Because the kit physically moves the machine's own hydraulic controls, the native hydraulic feel of the machine is preserved. Resistance and torque from the machine return to the operator's joysticks over the internet, giving genuine bilateral haptic force feedback. The operator feels the bucket load up, the ground resistance change, and the tracks slip, the same way an in-cab operator would. Engine audio is also streamed to the operator station.",
+        "question": "Does the remote operator still feel what the machine is doing?"
+      },
+      {
+        "answer": "Yes. The software layer allows one operator to control multiple machines and multiple sites from a single station. A supervisor can also take over any machine at any time. The minimum setup is a laptop and a pair of joysticks, and the same interface scales to a full command station covering several machines across different locations.",
+        "question": "Can one operator run multiple excavators or multiple job sites?"
+      },
+      {
+        "answer": "Yes. The operator can work from directly over the shoulder of the machine in line of sight, or from a control room located anywhere. The system runs over standard low-latency connectivity. Link quality is reported to the operator before they begin a session, so they know the connection state before moving the machine.",
+        "question": "Does the system work without line of sight to the excavator?"
+      }
+    ],
+    "hero": {
+      "title": "Retrofit Autonomy System for Excavator Fleets",
+      "description": "This is not an autonomous machine. The RemoteOperative retrofit kit puts your operator out of the cab and still in full control, across any make or model in your fleet."
+    },
+    "features": {
+      "items": [
+        {
+          "id": "machine-agnostic-fitment",
+          "title": "One Kit Fits Any Excavator Make",
+          "eyebrow": "Fleet coverage",
+          "highlights": [
+            "Any make or year",
+            "Mixed fleets covered",
+            "No CAN-bus needed"
+          ],
+          "description": "Because the kit physically moves the machine's own controls rather than intercepting its electronics, it works across mixed-brand and mixed-vintage excavator fleets. Older iron bought at auction is as addressable as a current-model machine."
+        },
+        {
+          "id": "mechanical-actuation",
+          "title": "No Electronic Access Required",
+          "eyebrow": "How it works",
+          "highlights": [
+            "No CAN-bus access",
+            "Works on older iron",
+            "No drive-by-wire"
+          ],
+          "description": "Most excavators have no electronic control layer to intercept. The kit actuates the joysticks and pedals directly, so it works where drive-by-wire retrofits cannot even start. No spoofing, no single-brand dependency."
+        },
+        {
+          "id": "two-hour-install",
+          "title": "Installed in About Two Hours",
+          "eyebrow": "Installation",
+          "highlights": [
+            "Roughly two hours on site",
+            "Fully reversible",
+            "No specialist contractor"
+          ],
+          "description": "The retrofit goes on site, fitted by the crew already there, in roughly two hours. It is fully reversible, so the machine returns to stock condition whenever needed. No downtime commitment, no conversion risk."
+        },
+        {
+          "id": "manual-operation-preserved",
+          "title": "Manual Control Always Available",
+          "eyebrow": "Reversibility",
+          "highlights": [
+            "No lockout ever",
+            "Stock controls intact",
+            "No reset required"
+          ],
+          "description": "The machine stays fully operable by hand at all times. Nothing is locked out, nothing is converted. A ground operator can step in and run the machine in its normal mode without removing or resetting anything."
+        },
+        {
+          "id": "force-feedback-hydraulic-feel",
+          "title": "Real Hydraulic Feel Over the Internet",
+          "eyebrow": "Operator feel",
+          "highlights": [
+            "Haptic feedback over internet",
+            "Native hydraulic feel",
+            "Not seat vibration"
+          ],
+          "description": "Because the actuator moves the actual hydraulic control, resistance and torque return to the remote operator's joysticks over the internet. The operator feels the bucket hit rock and the tracks slip, the same way they would in the cab."
+        }
+      ],
+      "title": "Why This Fits Any Excavator Fleet",
+      "description": "These five capabilities answer the questions a contractor with a mixed excavator fleet needs answered before committing to a retrofit."
+    },
+    "problems": {
+      "items": [
+        {
+          "title": "Not enough operators to go around",
+          "description": "Work is available but seats are empty. Turning down contracts because you cannot staff the cab is a revenue problem, not an equipment problem."
+        },
+        {
+          "title": "Mixed fleet with no single fix",
+          "description": "Your excavators span several brands and decades. A retrofit that only works on one make or one generation solves the problem on one machine and leaves the rest untouched."
+        },
+        {
+          "title": "No room for a long, complex install",
+          "description": "A system that takes weeks to integrate and locks out manual operation turns a working machine into a project. That cost is invisible on the spec sheet but real on the job site."
+        }
+      ],
+      "title": "Why Contractors Search for Autonomy",
+      "description": "Most teams searching for excavator autonomy are really solving one of these three things."
+    },
+    "solution": {
+      "title": "Remote Control That Works Across Your Whole Fleet",
+      "description": "RemoteOperative mechanically actuates the machine's own joysticks and pedals instead of intercepting its electronic control bus. Because it moves the controls the machine was built around, it fits any make, model and year within excavators, installs in roughly two hours, and leaves manual operation fully intact."
+    },
+    "metaTitle": "Retrofit Autonomy System for Excavator | Any Fleet | RemoteOperative",
+    "metaDescription": "Retrofit autonomy system for excavator fleets using RemoteOperative on any make. Install in two hours without electronic access or losing manual control."
+  },
+  "searchIntent": {
+    "keyword": "retrofit autonomy system for excavator",
+    "searchIntents": [
+      "A construction manager struggling to find enough qualified operators for excavators, looking for a solution to retrofit existing machines so they can be remotely operated without the need for expensive new equipment.",
+      "An excavation contractor with a mixed fleet of excavators wanting to upgrade their equipment for remote operation, but searching for a system that works across various makes and models without needing electronic control access.",
+      "A safety officer in charge of compliance who's interested in solutions that allow for remote operation of excavators during hazardous conditions, needing a retrofit that keeps the existing manual controls functional and doesn't require a complex installation process.",
+      "A project manager in the demolition sector needing a quick and effective way to adapt their older excavators for remote operation to meet increasing job demands, while ensuring the operators maintain the 'feel' of the machinery and can monitor their performance easily."
+    ]
+  },
+  "seoMetadata": {
+    "h1": "Retrofit Autonomy System for Excavator Fleets",
+    "metaTitle": "Retrofit Autonomy System for Excavator | Any Fleet | RemoteOperative",
+    "h1Paragraph": "Seeking a retrofit autonomy system for excavator fleets? The RemoteOperative retrofit kit fits any make in two hours without CAN-bus access.",
+    "metaDescription": "Retrofit autonomy system for excavator fleets using RemoteOperative on any make. Install in two hours without electronic access or losing manual control."
+  },
+  "finalMetadata": {
+    "slug": "retrofit-autonomy-system-excavator",
+    "anchor": "Retrofit Autonomy System for Excavator",
+    "category": null,
+    "generatedAt": "2026-12-02T13:45:19.027Z"
+  },
+  "id": "cmx66chpy0009l307tpq1jk9i",
+  "createdAt": "2026-12-02T13:41:24.791Z",
+  "updatedAt": "2026-12-02T13:45:19.029Z"
+}

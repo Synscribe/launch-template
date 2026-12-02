@@ -3,12 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ProjectVisual } from "@/components/visuals/project-visual";
-import {
-  buildBreadcrumbJsonLd,
-  buildFaqJsonLd,
-  createPageMetadata,
-  serializeJsonLd,
-} from "@/lib/seo";
+import { buildFaqJsonLd, createPageMetadata, serializeJsonLd } from "@/lib/seo";
 
 import { ActuationOutcomeMap } from "./_components/actuation-outcome-map";
 import { HydraulicControlPath } from "./_components/hydraulic-control-path";
@@ -18,32 +13,12 @@ const pagePath = "/feature/mechanical-actuation";
 export const metadata: Metadata = createPageMetadata({
   title: "Excavator Teleoperation Controls",
   description:
-    "Excavator teleoperation controls move the machine's own joysticks and pedals, helping contractors retrofit older machines without reprogramming them.",
+    "Excavator teleoperation controls move existing joysticks and pedals, helping contractors retrofit older machines without CAN-bus access or rewiring.",
   path: pagePath,
+  imagePath: `${pagePath}/opengraph-image`,
+  imageAlt:
+    "Excavator teleoperation controls that move the machine's own joysticks and pedals.",
 });
-
-const benefits = [
-  {
-    title: "Reach older hydraulic excavators",
-    description:
-      "Many excavators do not expose a compatible electronic control layer. Moving the physical controls gives the retrofit another way in.",
-  },
-  {
-    title: "Keep the original control path",
-    description:
-      "The machine's joysticks, pedals, pilot circuit and main hydraulics keep doing the jobs they were designed to do.",
-  },
-  {
-    title: "Use the cab whenever you need it",
-    description:
-      "The kit does not lock the controls. A local operator can climb in and run the excavator by hand.",
-  },
-  {
-    title: "Try one machine without a permanent conversion",
-    description:
-      "The clamp-on hardware is removable. Take it off and the excavator returns to stock condition.",
-  },
-] as const;
 
 const unchangedParts = [
   "The machine's original joysticks and pedals",
@@ -96,7 +71,7 @@ const installationSteps = [
   {
     title: "Fit the kit on site",
     description:
-      "Actuators clamp over the joysticks and pedals. Cameras and sensors mount on the excavator. Installation takes about two hours.",
+      "Your on-site crew clamps actuators over the joysticks and pedals, then mounts the cameras and sensors. Installation takes about two hours.",
   },
   {
     title: "Operate remotely or from the cab",
@@ -112,19 +87,9 @@ const installationSteps = [
 
 const questions = [
   {
-    question: "What is mechanical actuation on an excavator?",
+    question: "Does the retrofit change the hydraulics or need CAN-bus access?",
     answer:
-      "Mechanical actuation means using a motor, linkage and clamp to move the excavator's existing joystick or pedal. RemoteOperative uses that movement to operate the machine from a remote station while keeping the original controls in place.",
-  },
-  {
-    question: "Does RemoteOperative change the excavator's hydraulics?",
-    answer:
-      "No. The kit moves the controls that already operate the pilot hydraulic circuit. It does not replace the pilot circuit, the main hydraulic circuit or the machine's cylinders.",
-  },
-  {
-    question: "Does the retrofit need CAN-bus access?",
-    answer:
-      "No. The retrofit works by moving the joysticks and pedals directly, so it does not need a compatible electronic control layer or CAN-bus access to command the machine.",
+      "No. The actuator moves the joysticks and pedals that already operate the machine. The pilot circuit, main hydraulic circuit and cylinders stay in place, and the retrofit does not need CAN-bus access.",
   },
   {
     question: "Can the excavator still be operated from the cab?",
@@ -165,60 +130,35 @@ function DemoButton({ label = "Book a demo" }: { label?: string }) {
 }
 
 export default function MechanicalActuationPage() {
-  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-    { name: "Home", path: "/" },
-    { name: "Mechanical actuation", path: pagePath },
-  ]);
   const faqJsonLd = buildFaqJsonLd(questions);
 
   return (
     <main id="main-content">
       <script
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
-        type="application/ld+json"
-      />
-      <script
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }}
         type="application/ld+json"
       />
 
-      <section className="border-b-2 border-ink py-12 sm:py-16 lg:py-24">
+      <section className="border-b-2 border-ink py-10 sm:py-12 lg:py-16">
         <div className={shell}>
-          <nav aria-label="Breadcrumb" className="text-sm font-semibold">
-            <ol className="flex flex-wrap items-center gap-2 text-ink-muted">
-              <li>
-                <Link className="underline-offset-4 hover:underline" href="/">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li aria-current="page" className="text-ink">
-                Mechanical actuation
-              </li>
-            </ol>
-          </nav>
-
-          <div className="mt-10 grid gap-12 lg:grid-cols-[0.94fr_1.06fr] lg:items-center lg:gap-16">
+          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-14">
             <div>
               <p className="text-xs font-bold tracking-[0.18em] text-signal-strong uppercase">
                 Mechanical actuation
               </p>
-              <h1 className="mt-5 font-display text-[clamp(2.65rem,5vw,5.3rem)] leading-[0.92] tracking-[-0.045em] text-balance">
-                Excavator teleoperation that moves the real controls
+              <h1 className="mt-4 font-display text-[clamp(2.55rem,4.2vw,4.5rem)] leading-[0.94] tracking-[-0.04em] text-balance">
+                Excavator teleoperation using its own controls
               </h1>
-              <p className="mt-7 max-w-2xl text-lg leading-8 font-medium sm:text-xl sm:leading-9">
-                RemoteOperative mounts actuators inside the cab. When your
-                operator moves a joystick at the remote station, the actuator
-                moves the machine&apos;s own joystick the same way. Your
-                hydraulic controls stay intact. Nothing is cut, spliced or
-                reprogrammed.
+              <p className="mt-5 max-w-xl text-lg leading-8 font-medium sm:text-xl sm:leading-8">
+                RemoteOperative mounts actuators inside the cab to move the
+                excavator&apos;s existing joysticks and pedals from a remote
+                station. Your hydraulic controls stay intact, with no cutting,
+                splicing or reprogramming required.
               </p>
-              <ul className="mt-7 grid gap-3 text-sm font-semibold sm:grid-cols-2">
+              <ul className="mt-5 grid gap-3 text-sm font-semibold sm:grid-cols-2">
                 {[
                   "Works without CAN-bus access",
-                  "Manual cab operation stays available",
-                  "Installs on site in about two hours",
-                  "Removable and reversible",
+                  "Manual cab use stays available",
                 ].map((item) => (
                   <li className="flex items-start gap-2.5" key={item}>
                     <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-ink text-canvas">
@@ -232,24 +172,16 @@ export default function MechanicalActuationPage() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <div className="mt-7">
                 <DemoButton label="Check your excavator" />
-                <a
-                  className="inline-flex items-center gap-2 font-bold underline decoration-2 underline-offset-4"
-                  href="#how-it-works"
-                >
-                  Follow the control path
-                  <ChevronDownIcon aria-hidden="true" className="size-4" />
-                </a>
               </div>
             </div>
 
-            <div className="rounded-[2rem] border-2 border-ink bg-paper/70 p-4 sm:p-7">
+            <div className="rounded-[2rem] border-2 border-ink bg-paper/70 p-4 sm:p-6">
               <ProjectVisual id="mechanical-actuation" />
-              <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-ink-muted">
-                The orange hardware is the retrofit. It clamps onto the
-                excavator&apos;s unmodified joystick and moves it to match the
-                operator station.
+              <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-ink-muted">
+                Orange marks the clamp-on actuator. Grey marks the
+                excavator&apos;s original control.
               </p>
             </div>
           </div>
@@ -266,18 +198,18 @@ export default function MechanicalActuationPage() {
               className={`${sectionHeading} text-canvas`}
               id="hydraulic-title"
             >
-              Many excavators take commands through hydraulics
+              Why the joystick matters
             </h2>
             <div className="space-y-5 text-lg leading-8 text-paper/80">
               <p>
-                Inside a hydraulic excavator, the joysticks often operate a
-                pilot hydraulic circuit. That circuit tells the main hydraulics
-                how far and how fast to move the boom, arm, bucket and tracks.
+                On many excavators, the joystick operates a pilot hydraulic
+                circuit. That circuit tells the main hydraulics how far and how
+                fast to move the boom, arm, bucket and tracks.
               </p>
               <p>
-                A compatible electronic control layer may not be available for a
-                retrofit. RemoteOperative starts where the operator&apos;s hand
-                normally starts: at the joystick or pedal.
+                Many machines have no electronic control layer for a retrofit to
+                access. The actuator starts where the operator&apos;s hand
+                starts: at the joystick or pedal.
               </p>
             </div>
           </div>
@@ -299,12 +231,11 @@ export default function MechanicalActuationPage() {
               className={`${sectionHeading} mt-4`}
               id="control-path-section-title"
             >
-              The operator moves the machine from the same control point
+              From remote joystick to bucket movement
             </h2>
             <p className="mt-6 text-lg leading-8 text-ink-muted">
-              The remote command becomes physical movement inside the cab. From
-              that point onward, the excavator responds through its original
-              hydraulic control path.
+              The remote command becomes physical movement inside the cab. The
+              excavator then responds through its original hydraulic controls.
             </p>
           </div>
           <div className="mt-12">
@@ -318,43 +249,20 @@ export default function MechanicalActuationPage() {
         className="border-y-2 border-ink bg-paper py-20 lg:py-28"
       >
         <div className={shell}>
-          <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16">
-            <div className="lg:sticky lg:top-24">
-              <p className="text-xs font-bold tracking-[0.18em] text-signal-strong uppercase">
-                Why it matters
-              </p>
-              <h2 className={`${sectionHeading} mt-4`} id="benefits-title">
-                Retrofit the excavator you already own
-              </h2>
-              <p className="mt-6 max-w-xl text-lg leading-8 text-ink-muted">
-                Mechanical actuation makes the machine&apos;s physical controls
-                the common interface. That helps a contractor cover more of a
-                mixed fleet without rebuilding each excavator around a new
-                control system.
-              </p>
-            </div>
-
-            <ol className="grid gap-4 sm:grid-cols-2">
-              {benefits.map((benefit, index) => (
-                <li
-                  className="flex min-h-64 flex-col rounded-[1.5rem] border-2 border-ink bg-canvas p-6 sm:p-7"
-                  key={benefit.title}
-                >
-                  <span className="grid size-10 place-items-center rounded-full bg-ink text-sm font-bold text-canvas">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="mt-auto pt-10 text-2xl leading-7 font-bold tracking-tight">
-                    {benefit.title}
-                  </h3>
-                  <p className="mt-3 text-base leading-7 text-ink-muted">
-                    {benefit.description}
-                  </p>
-                </li>
-              ))}
-            </ol>
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-bold tracking-[0.18em] text-signal-strong uppercase">
+              Why it matters
+            </p>
+            <h2 className={`${sectionHeading} mt-4`} id="benefits-title">
+              Keep more of the excavator you already own
+            </h2>
+            <p className="mt-6 text-lg leading-8 text-ink-muted">
+              Moving the physical controls keeps the original machine available
+              while adding a remote way to operate it.
+            </p>
           </div>
 
-          <div className="mt-16">
+          <div className="mt-10">
             <ActuationOutcomeMap />
           </div>
         </div>
@@ -367,12 +275,11 @@ export default function MechanicalActuationPage() {
               Retrofit boundary
             </p>
             <h2 className={`${sectionHeading} mt-4`} id="boundary-title">
-              The kit adds remote movement. Your machine stays familiar.
+              What changes inside the cab
             </h2>
             <p className="mt-6 text-lg leading-8 text-ink-muted">
-              The actuator sits over the existing control. It does not replace
-              the machine&apos;s hydraulic system or take away the controls an
-              operator already knows.
+              The kit sits over the existing controls. The hydraulics, control
+              layout and manual cab operation stay in place.
             </p>
           </div>
 
@@ -578,9 +485,8 @@ export default function MechanicalActuationPage() {
               Questions contractors ask
             </h2>
             <p className="mt-6 max-w-xl text-lg leading-8 text-ink-muted">
-              These answers explain the control method. Fit still needs to be
-              confirmed for the make, model, year and cab layout of your
-              excavator.
+              Fit still needs to be confirmed for your excavator&apos;s make,
+              model, year and cab layout.
             </p>
           </div>
 

@@ -1,139 +1,77 @@
-import { ArrowDownIcon, ArrowRightIcon } from "lucide-react";
+import { ArrowRightIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { buttonVariants } from "@/components/ui/button";
-import {
-  buildBreadcrumbJsonLd,
-  createPageMetadata,
-  serializeJsonLd,
-} from "@/lib/seo";
-import { getGroupedUseCases } from "@/lib/use-cases";
-
-import styles from "./uses.module.css";
+import { getVisualSource } from "@/components/visuals/project-visual";
+import { createPageMetadata } from "@/lib/seo";
+import { getAllUseCases } from "@/lib/use-cases";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Use cases for launches, rebuilds, and growth",
+  title: "Remote Operated Excavator Uses and Systems",
   description:
-    "See how to plan website migrations, SaaS rebuilds, startup launches, and SEO landing pages without missing the work that matters.",
+    "Remote operated excavator uses for contractors: teleoperation systems, force feedback, unmanned work and retrofit kits for the excavators you already own.",
   path: "/uses",
 });
 
+const shell = "mx-auto w-full max-w-7xl px-5 sm:px-8";
+
 export default async function UsesPage() {
-  const groups = await getGroupedUseCases();
-  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-    { name: "Home", path: "/" },
-    { name: "Uses", path: "/uses" },
-  ]);
+  const useCases = await getAllUseCases();
 
   return (
     <main id="main-content">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
-      />
-
-      <section className={`${styles.hero} border-b border-ink/10`}>
-        <div className="mx-auto w-full max-w-7xl px-5 pt-14 pb-16 sm:px-8 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
-          <div className="max-w-5xl">
-            <h1 className="max-w-4xl text-balance font-display text-[clamp(3.1rem,6.6vw,6rem)] leading-[0.94] tracking-[-0.04em]">
-              Start with the job your website needs to do.
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-ink-muted sm:text-xl sm:leading-9">
-              Choose the project closest to yours. Each use case shows the
-              problems, the work, and what should be ready before launch.
-            </p>
-            <Link
-              href="#all-uses"
-              className={buttonVariants({
-                size: "lg",
-                className:
-                  "mt-8 h-auto rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-paper hover:-translate-y-0.5 hover:bg-ink/85",
-              })}
-            >
-              Find your starting point
-              <ArrowDownIcon data-icon="inline-end" aria-hidden="true" />
-            </Link>
-          </div>
+      <section aria-labelledby="uses-title" className="pt-12 pb-16 lg:pt-20">
+        <div className={shell}>
+          <p className="text-xs font-bold tracking-[0.18em] text-signal-strong uppercase">
+            Uses
+          </p>
+          <h1
+            className="mt-5 max-w-4xl font-display text-[clamp(2.6rem,5.4vw,4.8rem)] leading-[0.95] tracking-[-0.04em] text-balance"
+            id="uses-title"
+          >
+            Remote operated excavator uses for contractors
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg leading-8 font-medium">
+            Each page covers one way contractors put a remote operated excavator
+            to work, from teleoperation systems to unmanned digging. The same
+            kit fits any make, model or year.
+          </p>
         </div>
       </section>
 
-      <div id="all-uses" className="scroll-mt-20">
-        {groups.map((group) => (
-          <section
-            className="border-b border-ink/10 py-20 sm:py-24"
-            id={group.slug}
-            key={group.slug}
-          >
-            <div className="mx-auto grid w-full max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.68fr_1.32fr] lg:gap-20">
-              <div>
-                <h2 className="max-w-md text-balance font-display text-3xl leading-[1] tracking-[-0.03em] sm:text-4xl">
-                  {group.name}
-                </h2>
-                <p className="mt-4 max-w-md text-sm leading-7 text-ink-muted sm:text-base">
-                  {group.description}
-                </p>
-              </div>
-
-              <ul className="border-t border-ink/15">
-                {group.useCases.map((useCase) => (
-                  <li
-                    className="border-b border-ink/15"
-                    key={useCase.metadata.slug}
-                  >
-                    <Link
-                      className={`${styles.useRow} group grid gap-5 py-7 sm:grid-cols-[1fr_auto] sm:items-center sm:px-5 sm:py-8`}
-                      href={`/uses/${useCase.metadata.slug}`}
-                    >
-                      <article>
-                        <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">
-                          {useCase.metadata.anchor}
-                        </h3>
-                        <p className="mt-3 max-w-2xl text-sm leading-7 text-ink-muted sm:text-base">
-                          {useCase.hero.summary}
-                        </p>
-                      </article>
-
-                      <span className="inline-flex items-center gap-2 text-sm font-semibold text-signal-strong">
-                        View use case
-                        <ArrowRightIcon
-                          className="size-4 transition-transform group-hover:translate-x-1"
-                          aria-hidden="true"
-                        />
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        ))}
-      </div>
-
-      <section className="py-20 sm:py-24">
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-5 sm:px-8 md:flex-row md:items-end md:justify-between">
-          <div>
-            <h2 className="max-w-2xl text-balance font-display text-3xl leading-[1] tracking-[-0.03em] sm:text-4xl">
-              The page can change. The launch checks stay.
-            </h2>
-            <p className="mt-4 max-w-2xl text-base leading-7 text-ink-muted">
-              Use the same checklist for a migration, rebuild, or brand-new
-              site.
-            </p>
-          </div>
-          <Link
-            href="/#workflow"
-            className={buttonVariants({
-              variant: "outline",
-              size: "lg",
-              className:
-                "h-auto shrink-0 rounded-full border-ink/15 bg-paper px-6 py-3.5 text-sm font-semibold hover:border-ink/30 hover:bg-paper",
-            })}
-          >
-            See the launch workflow
-            <ArrowRightIcon data-icon="inline-end" aria-hidden="true" />
-          </Link>
-        </div>
+      <div aria-hidden="true" className="hazard-stripe" />
+      <section aria-label="All uses" className="bg-paper py-16 lg:py-24">
+        <ul className={cn(shell, "grid gap-5 md:grid-cols-2 lg:grid-cols-3")}>
+          {useCases.map((useCase) => {
+            const lead = useCase.features.items[0];
+            return (
+              <li key={useCase.slug}>
+                <Link
+                  className="group flex h-full flex-col rounded-[1.5rem] border-2 border-ink bg-canvas p-7 transition-transform hover:-translate-y-1"
+                  href={`/uses/${useCase.slug}`}
+                >
+                  <p className="text-xs font-bold tracking-[0.14em] text-signal-strong uppercase">
+                    {getVisualSource(lead.id).label}
+                  </p>
+                  <h2 className="mt-4 font-display text-2xl leading-[1.05] tracking-[-0.02em] text-balance">
+                    {useCase.anchor}
+                  </h2>
+                  <p className="mt-4 flex-1 text-base leading-7 text-ink-muted">
+                    {useCase.hero.description}
+                  </p>
+                  <span className="mt-6 inline-flex items-center gap-2 text-base font-bold">
+                    Read more
+                    <ArrowRightIcon
+                      aria-hidden="true"
+                      className="size-4 transition-transform group-hover:translate-x-1"
+                    />
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </section>
     </main>
   );

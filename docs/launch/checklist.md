@@ -581,6 +581,16 @@ PostHog is included by default but inactive without a token. Verify the producti
 
 Check Search Console, analytics, uptime/error monitoring, and field performance after launch. Decide how often to review them and what should trigger rollback or remediation.
 
+## P1 — project-specific launch checks
+
+### FEATURE-01 — mechanical actuation proof and buyer answers are approved
+
+- [ ] **Todo**
+
+Add an approved cab-install photo or video when real footage is available; keep the current schematic instead of using placeholder proof.
+Confirm the fit-check process, installation responsibility, connection requirements, link-loss behavior, warranty impact, and pricing before publishing those answers.
+Review /feature/mechanical-actuation after the approved inputs arrive and keep its visible answers and FAQ structured data in sync.
+
 ## P2 — later enhancements
 
 ### LLM-01 — `llms.txt` is client-specific, useful, and current

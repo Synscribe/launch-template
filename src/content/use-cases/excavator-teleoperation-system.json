@@ -1,0 +1,156 @@
+{
+  "keyword": "excavator teleoperation system",
+  "slug": "excavator-teleoperation-system",
+  "anchor": "Excavator Teleoperation System",
+  "title": "Excavator Teleoperation System | Any Make | RemoteOperative",
+  "description": "Excavator teleoperation system solutions convert mixed fleets into remote-controlled iron. RemoteOperative installs in hours and preserves native hydraulic feel.",
+  "h1": "Excavator Teleoperation System for Mixed Fleets",
+  "paragraph": "Retrofit any make or model with an excavator teleoperation system. RemoteOperative moves OEM controls mechanically, keeping older iron productive.",
+  "category": null,
+  "data": {
+    "cta": {
+      "title": "See the System on Your Machine",
+      "buttonText": "Talk to an engineer",
+      "description": "Tell us what excavators you run and we will show you exactly how the kit fits your fleet and what the operator experiences from the station."
+    },
+    "faq": [
+      {
+        "answer": "A drive-by-wire or CAN bus system intercepts the machine's electronic control signals, which requires a compatible electronic layer and ties the solution to specific manufacturers and generations. RemoteOperative's kit physically moves the machine's own joysticks and pedals instead. That means it works on excavators with no electronic control layer at all, preserves the native hydraulic feel, and makes genuine bilateral force feedback possible over the internet rather than synthesising it.",
+        "question": "How does a mechanical teleoperation system differ from a drive-by-wire system?"
+      },
+      {
+        "answer": "Yes. Because the kit actuates the mechanical controls rather than intercepting electronics, it is not dependent on any manufacturer's control architecture. It works across makes, models and years within the hydraulic excavator class, covering standard, wheeled and compact machines from roughly 1.5 to 90 tonnes. Mixed fleets and older machines that other systems cannot address are precisely the use case this was designed for.",
+        "question": "Will this teleoperation system work on my older or mixed-brand excavators?"
+      },
+      {
+        "answer": "No. This is the core technical difference from most teleoperation systems. Because the actuator physically moves the hydraulic control the machine was designed around, resistance and torque from the main hydraulic circuit return to the operator's joysticks over the internet. The operator feels the bucket load up and the tracks slip, the same way they would in the cab. Engine audio is also streamed to the operator station.",
+        "question": "Does the operator lose feel and feedback operating remotely?"
+      },
+      {
+        "answer": "Installation takes roughly two hours on site, done by the crew already there. No specialist integration team is required and the machine does not need to leave the jobsite. The retrofit is fully reversible, so the machine returns to stock condition when the kit is removed, and manual operation remains available throughout the entire time the kit is fitted.",
+        "question": "How long does it take to install the system on a machine?"
+      },
+      {
+        "answer": "Yes. The software layer allows one operator to control several machines across one or multiple jobsites from a single station. A supervisor can take over any machine at any time. The minimum operator setup is a laptop and a pair of joysticks, and the station scales to a full command centre configuration.",
+        "question": "Can one operator run multiple excavators or sites with this system?"
+      },
+      {
+        "answer": "No. RemoteOperative is not an autonomy product. A human operator is in control of the machine at all times. What changes is where that operator sits: instead of in the cab, they operate from a station that can be anywhere. The machine does not make decisions independently. The tagline is accurate: your machine, your operator, a different room.",
+        "question": "Is this an autonomous excavator system?"
+      }
+    ],
+    "hero": {
+      "title": "Excavator Teleoperation System for Mixed Fleets",
+      "description": "Retrofit any excavator you already own with a teleoperation system and keep your operator in control from anywhere. RemoteOperative works across every make, model and year without touching the machine's electronics."
+    },
+    "features": {
+      "items": [
+        {
+          "id": "mechanical-actuation",
+          "title": "Mechanical Actuation Not CAN Bus",
+          "eyebrow": "Core technology",
+          "highlights": [
+            "No electronic bus access",
+            "Works with pilot hydraulics",
+            "No tuning required"
+          ],
+          "description": "The kit physically moves the joysticks and pedals the machine was built around instead of intercepting its electronic control bus. Most excavators have no electronic layer to intercept anyway, so a CAN bus approach simply cannot reach them."
+        },
+        {
+          "id": "machine-agnostic-fitment",
+          "title": "Every Make Model and Year",
+          "eyebrow": "Fleet compatibility",
+          "highlights": [
+            "Any brand covered",
+            "Older iron included",
+            "Mixed fleets supported"
+          ],
+          "description": "Because actuation is mechanical rather than electronic, the kit is not tied to any manufacturer's control architecture. Mixed-brand fleets, older iron and auction-bought machines are all addressable with the same kit class."
+        },
+        {
+          "id": "force-feedback-hydraulic-feel",
+          "title": "Real Hydraulic Feel Over the Internet",
+          "eyebrow": "Operator experience",
+          "highlights": [
+            "Bilateral haptic feedback",
+            "Feels load through sticks",
+            "Native hydraulics preserved"
+          ],
+          "description": "Resistance and torque from the machine's own hydraulic circuit return to the operator's joysticks over the internet. Your operator feels the bucket hit rock and the tracks slip, because the actuator is moving the same control the hydraulics respond to."
+        },
+        {
+          "id": "two-hour-install",
+          "title": "Installed in About Two Hours",
+          "eyebrow": "Deployment",
+          "highlights": [
+            "On site installation",
+            "Fully reversible",
+            "No specialist crew needed"
+          ],
+          "description": "The kit goes on the machine by the crew already on site, in roughly two hours, without taking the excavator offsite. It comes off just as easily, returning the machine to stock condition with no trace of conversion."
+        },
+        {
+          "id": "multi-machine-multi-site",
+          "title": "Many Machines From One Station",
+          "eyebrow": "Scale",
+          "highlights": [
+            "One station many machines",
+            "Multi site control",
+            "Supervisor takeover anytime"
+          ],
+          "description": "One operator station controls several excavators across one or multiple jobsites from the same interface. A supervisor can take over any machine at any moment, with observation and action data captured alongside the control stream."
+        }
+      ],
+      "title": "Why This System Fits Your Fleet",
+      "description": "Five capabilities that separate a true teleoperation system from a single-brand electronic workaround."
+    },
+    "problems": {
+      "items": [
+        {
+          "title": "Works on one brand only",
+          "description": "Most systems intercept electronic controls, which locks them to a single manufacturer's machines. A mixed fleet means you can retrofit one excavator and leave the rest sitting."
+        },
+        {
+          "title": "Operator loses machine feel",
+          "description": "Drive-by-wire retrofits cut the hydraulic feedback loop. Your operator is flying blind, guessing bucket load from a screen instead of feeling it through the sticks."
+        },
+        {
+          "title": "Months of downtime to install",
+          "description": "Hardwired electronic conversions take weeks or months and require the machine to leave the site. A short job window means the machine misses the work it was supposed to do."
+        }
+      ],
+      "title": "Why Teleoperation Systems Fall Short",
+      "description": "Most teleoperation systems force you to choose between fitment, feel and flexibility."
+    },
+    "solution": {
+      "title": "One Kit That Fits the Excavators You Own",
+      "description": "RemoteOperative physically moves the machine's own joysticks and pedals from inside the cab. No electronic bus interception, no brand restrictions. The same kit covers your mixed fleet, installs in roughly two hours on site, and keeps manual operation available at all times."
+    },
+    "metaTitle": "Excavator Teleoperation System | Any Make | RemoteOperative",
+    "metaDescription": "Excavator teleoperation system solutions convert mixed fleets into remote-controlled iron. RemoteOperative installs in hours and preserves native hydraulic feel."
+  },
+  "searchIntent": {
+    "keyword": "excavator teleoperation system",
+    "searchIntents": [
+      "A construction site manager looking for a way to operate excavators remotely because they can't find enough qualified operators, and they need to keep projects on schedule without investing in new machines.",
+      "An excavation contractor frustrated with rising labor costs and operator shortages who wants a scalable solution to operate multiple excavators from a distance without compromising control or safety.",
+      "A fleet owner seeking a teleoperation solution that can work with a mixed fleet of older and newer excavators, as existing systems only provide solutions for specific brands or models.",
+      "An operations supervisor needing to monitor and manage excavation work from a remote location to improve efficiency and safety, while ensuring that they can take over controls at any moment to maintain operational integrity."
+    ]
+  },
+  "seoMetadata": {
+    "h1": "Excavator Teleoperation System for Mixed Fleets",
+    "metaTitle": "Excavator Teleoperation System | Any Make | RemoteOperative",
+    "h1Paragraph": "Retrofit any make or model with an excavator teleoperation system. RemoteOperative moves OEM controls mechanically, keeping older iron productive.",
+    "metaDescription": "Excavator teleoperation system solutions convert mixed fleets into remote-controlled iron. RemoteOperative installs in hours and preserves native hydraulic feel."
+  },
+  "finalMetadata": {
+    "slug": "excavator-teleoperation-system",
+    "anchor": "Excavator Teleoperation System",
+    "category": null,
+    "generatedAt": "2026-12-02T13:44:01.366Z"
+  },
+  "id": "cmx66chm40005l307h0bioivh",
+  "createdAt": "2026-12-02T13:41:24.653Z",
+  "updatedAt": "2026-12-02T13:44:01.367Z"
+}

@@ -1,0 +1,156 @@
+{
+  "keyword": "aftermarket kit autonomous excavator",
+  "slug": "aftermarket-kit-autonomous-excavator",
+  "anchor": "Aftermarket Kit Autonomous Excavator",
+  "title": "Aftermarket Kit Autonomous Excavator | ROI | RemoteOperative",
+  "description": "Aftermarket kit autonomous excavator hardware from RemoteOperative turns idle machines into remote rigs in hours. Solve labor shortages while keeping OEM feel.",
+  "h1": "Aftermarket Kit Autonomous Excavator Retrofit for Mixed Fleets",
+  "paragraph": "End labor shortages with an aftermarket kit autonomous excavator. RemoteOperative's Excavator Retrofit Kit mechanically moves controls in hours.",
+  "category": null,
+  "data": {
+    "cta": {
+      "title": "Get Your Excavator Running Remotely",
+      "buttonText": "Talk to the team",
+      "description": "Tell us about your fleet and we will show you exactly how the kit fits the machines you already own."
+    },
+    "faq": [
+      {
+        "answer": "No. RemoteOperative is not an autonomous system and does not sell one. A human operator is in control of the machine at every moment. What changes is where that operator sits — they leave the cab and work from a remote station, but their hands are on the joysticks and their decisions move the machine. The word autonomous in the search category is common but it describes cab removal, not self-operation.",
+        "question": "Is this an autonomous excavator kit that runs without an operator?"
+      },
+      {
+        "answer": "Yes, and this is the core reason contractors choose RemoteOperative over alternatives. Because the kit physically moves the machine's own joysticks and pedals rather than intercepting an electronic control bus, it works across makes, models and years within the hydraulic excavator class. Older machines that have no electronic control layer — the majority of excavators in the field — are fully addressable. One kit class covers your whole yard.",
+        "question": "Will this aftermarket kit fit my older or mixed-brand excavator fleet?"
+      },
+      {
+        "answer": "Installation takes roughly two hours and can be done on site by the crew already there. The kit is reversible — removing it returns the machine to its stock condition. There is no permanent modification, no specialist factory visit and no extended machine downtime. You can fit a machine in the morning and have it running remotely by midday.",
+        "question": "How long does it actually take to install the kit on a machine?"
+      },
+      {
+        "answer": "Yes, always. Manual operation is preserved at all times. The kit does not lock out the cab, convert the machine to a remote-only state or require any mode change before a person can climb in and operate normally. Nothing is removed or blocked. If you pull the operator back to the seat for any reason, the machine works exactly as it did before the kit was fitted.",
+        "question": "Can my operator still get in the cab and run the machine the normal way?"
+      },
+      {
+        "answer": "The operator receives a live camera view of the machine and its working area, streamed engine audio so they can hear the engine load up and the tracks slip, and bilateral haptic force feedback through their joysticks. That force feedback is genuine — it returns resistance and torque from the machine's own hydraulic circuit, not a vibration substitute. The operator sits at a minimum of a laptop and a pair of joysticks, either in line of sight of the machine or from anywhere with a suitable connection.",
+        "question": "What does the remote operator actually see and feel from the station?"
+      },
+      {
+        "answer": "Yes. The software lets one operator control multiple machines, and those machines can be on different sites. A supervisor can take over any machine at any moment from the same interface. This is how contractors using RemoteOperative stretch a single experienced operator across work that would otherwise require several people in several cabs.",
+        "question": "Can one operator run more than one excavator or work across multiple job sites?"
+      }
+    ],
+    "hero": {
+      "title": "Aftermarket Kit Autonomous Excavator Retrofit for Mixed Fleets",
+      "description": "An aftermarket kit for your existing excavator is not autonomous — a person stays in control, just from a different room. RemoteOperative's retrofit installs in hours and works across every make and model you already own."
+    },
+    "features": {
+      "items": [
+        {
+          "id": "machine-agnostic-fitment",
+          "title": "Works on Every Excavator You Own",
+          "eyebrow": "Fleet Coverage",
+          "highlights": [
+            "Any make or model",
+            "Older iron included",
+            "No per-brand engineering"
+          ],
+          "description": "Because the kit moves the machine's own mechanical controls rather than intercepting electronics, it fits across brands, vintages and sizes without custom engineering. Mixed fleets, older iron and auction-bought machines are all addressable with the same kit class."
+        },
+        {
+          "id": "two-hour-install",
+          "title": "On Site in About Two Hours",
+          "eyebrow": "Installation",
+          "highlights": [
+            "About two hours on site",
+            "Fully reversible",
+            "No permanent modification"
+          ],
+          "description": "A crew already on the yard can fit the kit in roughly two hours. The machine returns to stock condition when the kit comes off — no permanent modification, no downtime commitment beyond the install window."
+        },
+        {
+          "id": "mechanical-actuation",
+          "title": "Moves the Joysticks Not the Electronics",
+          "eyebrow": "How It Works",
+          "highlights": [
+            "No CAN bus access needed",
+            "Moves OEM controls directly",
+            "Works where others cannot"
+          ],
+          "description": "The kit sits in the cab and physically actuates the machine's own joysticks and pedals. It never intercepts the electronic control bus — which is why it works on excavators that have no electronics to intercept, covering machines other retrofit approaches cannot reach."
+        },
+        {
+          "id": "manual-operation-preserved",
+          "title": "Manual Operation Always Available",
+          "eyebrow": "Machine Access",
+          "highlights": [
+            "No lock-out ever",
+            "Cab access unchanged",
+            "Switch modes instantly"
+          ],
+          "description": "The machine stays fully operable by a person in the cab at all times. There is no lock-out, no conversion state and nothing to undo at the end of a shift. Your operators can jump in and run it the same way they always have."
+        },
+        {
+          "id": "force-feedback-hydraulic-feel",
+          "title": "Native Hydraulic Feel Over the Internet",
+          "eyebrow": "Operator Feel",
+          "highlights": [
+            "Real bilateral force feedback",
+            "Feels the bucket load",
+            "Not synthesised vibration"
+          ],
+          "description": "Because the actuator moves the actual hydraulic control, resistance and torque from the machine travel back to the remote operator's joysticks over the internet. Your operator feels the bucket load up, the ground resist, and the tracks slip — the same feedback they get in the cab."
+        }
+      ],
+      "title": "Why This Kit Fits Any Fleet",
+      "description": "These five capabilities decide whether a retrofit works on your mixed fleet without locking out your crew or changing how the machine feels."
+    },
+    "problems": {
+      "items": [
+        {
+          "title": "Seats empty, iron cold",
+          "description": "You have machines on the yard and work on the books but not enough operators to run both. Projects slip and competitors fill the gap you left."
+        },
+        {
+          "title": "New iron means new debt",
+          "description": "Buying purpose-built remote machines means capital outlay on equipment you do not need, for a fleet you have already paid for."
+        },
+        {
+          "title": "Different brands, no single fix",
+          "description": "Your fleet is Komatsu, Hitachi, Caterpillar and older iron bought at auction. Most retrofit kits only solve one brand, so nothing fits your whole yard."
+        }
+      ],
+      "title": "Why Your Fleet Keeps Sitting Idle",
+      "description": "Operator shortages do not fix themselves, and the machines you already own are the ones paying the price."
+    },
+    "solution": {
+      "title": "One Kit That Works Across Your Whole Fleet",
+      "description": "RemoteOperative's aftermarket kit physically moves the joysticks and pedals the machine was already built around, without touching any electronic control bus. Because it works on the hydraulic controls themselves, it fits any make, model, or year of hydraulic excavator you already own — and installs in roughly two hours."
+    },
+    "metaTitle": "Aftermarket Kit Autonomous Excavator | ROI | RemoteOperative",
+    "metaDescription": "Aftermarket kit autonomous excavator hardware from RemoteOperative turns idle machines into remote rigs in hours. Solve labor shortages while keeping OEM feel."
+  },
+  "searchIntent": {
+    "keyword": "aftermarket kit autonomous excavator",
+    "searchIntents": [
+      "A construction contractor struggling to keep projects running due to a shortage of qualified operators and looking for a retrofitting solution that allows them to remotely operate their existing excavators without needing complex electronic upgrades.",
+      "An equipment manager trying to maximize the utilization of an older excavator fleet, seeking out a cost-effective way to turn them into remotely operable machines without losing the native hydraulic control feel.",
+      "A demolition site supervisor facing operational delays because of operator availability, searching for a quick-install aftermarket kit that can enable remote control of their excavators to keep work on schedule while preserving manual operation capabilities.",
+      "A fleet owner looking for a versatile solution to remotely operate various makes and models of excavators, wanting to avoid the complications of electronic interfaces and ensure they can adapt to a mixed fleet environment."
+    ]
+  },
+  "seoMetadata": {
+    "h1": "Aftermarket Kit Autonomous Excavator Retrofit for Mixed Fleets",
+    "metaTitle": "Aftermarket Kit Autonomous Excavator | ROI | RemoteOperative",
+    "h1Paragraph": "End labor shortages with an aftermarket kit autonomous excavator. RemoteOperative's Excavator Retrofit Kit mechanically moves controls in hours.",
+    "metaDescription": "Aftermarket kit autonomous excavator hardware from RemoteOperative turns idle machines into remote rigs in hours. Solve labor shortages while keeping OEM feel."
+  },
+  "finalMetadata": {
+    "slug": "aftermarket-kit-autonomous-excavator",
+    "anchor": "Aftermarket Kit Autonomous Excavator",
+    "category": null,
+    "generatedAt": "2026-12-02T13:45:23.225Z"
+  },
+  "id": "cmx66ci0k000dl307dw7xuqi0",
+  "createdAt": "2026-12-02T13:41:25.172Z",
+  "updatedAt": "2026-12-02T13:45:23.227Z"
+}

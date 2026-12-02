@@ -7,6 +7,7 @@ export type PageMetadataInput = {
   description: string;
   path: string;
   imagePath?: string;
+  imageAlt?: string;
   noIndex?: boolean;
 };
 
@@ -22,6 +23,7 @@ export function createPageMetadata({
   description,
   path,
   imagePath = "/opengraph-image",
+  imageAlt = shareImageAlt,
   noIndex = false,
 }: PageMetadataInput): Metadata {
   const canonical = absoluteUrl(path);
@@ -39,13 +41,13 @@ export function createPageMetadata({
       siteName: siteConfig.name,
       title,
       description,
-      images: [{ url: image, width: 1200, height: 630, alt: shareImageAlt }],
+      images: [{ url: image, width: 1200, height: 630, alt: imageAlt }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [{ url: image, alt: shareImageAlt }],
+      images: [{ url: image, alt: imageAlt }],
     },
   };
 }

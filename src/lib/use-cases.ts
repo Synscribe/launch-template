@@ -3,88 +3,48 @@ import path from "node:path";
 
 import { VISUAL_IDS, type VisualId } from "./visuals";
 
-type ContentItem = {
+/**
+ * Use-case pages: one JSON file per page in src/content/use-cases.
+ *
+ * Each file holds generated page content under `data`, following the schema in
+ * raw/schema.md, plus the target keyword and page metadata at the top level.
+ * Features select a visual by feature ID; the ID list lives in src/lib/visuals.ts.
+ */
+
+type TextItem = { title: string; description: string };
+
+export type UseCaseFeature = {
+  id: VisualId;
+  eyebrow: string;
   title: string;
   description: string;
+  highlights: [string, string, string];
 };
 
-type MethodStep = ContentItem & {
-  number: string;
-};
-
-export const USE_CASE_VISUAL_IDS = VISUAL_IDS;
-export type UseCaseVisualId = VisualId;
-
-export type UseCaseCapability = {
-  visualId: UseCaseVisualId;
-  category: string;
-  title: string;
-  description: string;
-  highlights: string[];
-};
-
-type FaqItem = {
-  question: string;
-  answer: string;
-};
-
-export type UseCaseGroup = {
-  slug: string;
-  name: string;
-  description: string;
-};
+export type UseCaseFaq = { question: string; answer: string };
 
 export type UseCaseContent = {
-  metadata: {
-    slug: string;
-    anchor: string;
-    group: string;
-    title: string;
-    description: string;
-  };
+  slug: string;
+  keyword: string;
+  /** Short page name for links and breadcrumbs. */
+  anchor: string;
+  metaTitle: string;
+  metaDescription: string;
+  updatedAt: string;
   hero: {
     title: string;
-    summary: string;
-    visualId: UseCaseVisualId;
-  };
-  problem: {
-    title: string;
-    introduction: string;
-    items: ContentItem[];
-  };
-  solution: {
-    title: string;
-    introduction: string;
-    items: UseCaseCapability[];
-  };
-  method: {
-    title: string;
-    introduction: string;
-    steps: MethodStep[];
-  };
-  outcomes: {
-    title: string;
-    items: ContentItem[];
-  };
-  faq: {
-    title: string;
-    introduction: string;
-    items: FaqItem[];
-  };
-  cta: {
-    title: string;
     description: string;
-    label: string;
-    href?: string;
+    media?: { type: "image" | "video"; url: string };
   };
-};
-
-export type GroupedUseCases = UseCaseGroup & {
-  useCases: UseCaseContent[];
+  problems: { title: string; description: string; items: TextItem[] };
+  solution: { title: string; description: string };
+  features: { title: string; description: string; items: UseCaseFeature[] };
+  faq: UseCaseFaq[];
+  cta: { title: string; description: string; buttonText: string };
 };
 
 const contentDirectory = path.join(process.cwd(), "src/content/use-cases");
-const groupsFileName = "groups.json";
+const brandSuffix = /\s*\|\s*RemoteOperative\s*$/i;
 
 function fail(fileName: string, field: string, expectation: string): never {
   throw new Error(`${fileName}: ${field} must be ${expectation}`);
@@ -108,311 +68,184 @@ function text(value: unknown, fileName: string, field: string): string {
   return value.trim();
 }
 
-function slug(value: unknown, fileName: string, field: string): string {
-  const result = text(value, fileName, field);
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(result)) {
-    fail(fileName, field, "a lowercase, hyphenated identifier");
-  }
-  return result;
-}
-
-function visualId(
+function list(
   value: unknown,
   fileName: string,
   field: string,
-): UseCaseVisualId {
-  const result = slug(value, fileName, field);
-  if (!(USE_CASE_VISUAL_IDS as readonly string[]).includes(result)) {
-    fail(fileName, field, `one of ${USE_CASE_VISUAL_IDS.join(", ")}`);
+  min: number,
+  max: number,
+): unknown[] {
+  if (!Array.isArray(value) || value.length < min || value.length > max) {
+    fail(
+      fileName,
+      field,
+      min === max ? `a list of ${min}` : `a list of ${min} to ${max}`,
+    );
   }
-  return result as UseCaseVisualId;
+  return value;
 }
 
-function textList(value: unknown, fileName: string, field: string): string[] {
-  if (!Array.isArray(value) || value.length === 0) {
-    fail(fileName, field, "a non-empty string array");
-  }
-  return value.map((item, index) => text(item, fileName, `${field}[${index}]`));
+function textItem(value: unknown, fileName: string, field: string): TextItem {
+  const item = record(value, fileName, field);
+  return {
+    title: text(item.title, fileName, `${field}.title`),
+    description: text(item.description, fileName, `${field}.description`),
+  };
 }
 
-function contentItems(
+function feature(
   value: unknown,
   fileName: string,
   field: string,
-): ContentItem[] {
-  if (!Array.isArray(value) || value.length === 0) {
-    fail(fileName, field, "a non-empty content-item array");
+): UseCaseFeature {
+  const item = record(value, fileName, field);
+  const id = text(item.id, fileName, `${field}.id`);
+  if (!(VISUAL_IDS as readonly string[]).includes(id)) {
+    fail(fileName, `${field}.id`, `one of ${VISUAL_IDS.join(", ")}`);
   }
-  return value.map((item, index) => {
-    const itemRecord = record(item, fileName, `${field}[${index}]`);
-    return {
-      title: text(itemRecord.title, fileName, `${field}[${index}].title`),
-      description: text(
-        itemRecord.description,
-        fileName,
-        `${field}[${index}].description`,
-      ),
-    };
-  });
+  const highlights = list(
+    item.highlights,
+    fileName,
+    `${field}.highlights`,
+    3,
+    3,
+  ).map((entry, index) =>
+    text(entry, fileName, `${field}.highlights[${index}]`),
+  );
+  return {
+    id: id as VisualId,
+    eyebrow: text(item.eyebrow, fileName, `${field}.eyebrow`),
+    title: text(item.title, fileName, `${field}.title`),
+    description: text(item.description, fileName, `${field}.description`),
+    highlights: highlights as [string, string, string],
+  };
 }
 
-function methodSteps(
-  value: unknown,
-  fileName: string,
-  field: string,
-): MethodStep[] {
-  if (!Array.isArray(value) || value.length === 0) {
-    fail(fileName, field, "a non-empty method-step array");
+function media(value: unknown, fileName: string) {
+  if (value === undefined || value === null) return undefined;
+  const item = record(value, fileName, "data.hero.media");
+  const type = text(item.type, fileName, "data.hero.media.type");
+  if (type !== "image" && type !== "video") {
+    fail(fileName, "data.hero.media.type", '"image" or "video"');
   }
-  return value.map((item, index) => {
-    const itemRecord = record(item, fileName, `${field}[${index}]`);
-    return {
-      number: text(itemRecord.number, fileName, `${field}[${index}].number`),
-      title: text(itemRecord.title, fileName, `${field}[${index}].title`),
-      description: text(
-        itemRecord.description,
-        fileName,
-        `${field}[${index}].description`,
-      ),
-    };
-  });
+  return { type, url: text(item.url, fileName, "data.hero.media.url") } as {
+    type: "image" | "video";
+    url: string;
+  };
 }
 
-function capabilities(
-  value: unknown,
-  fileName: string,
-  field: string,
-): UseCaseCapability[] {
-  if (!Array.isArray(value) || value.length === 0) {
-    fail(fileName, field, "a non-empty capability array");
+export function parseUseCase(value: unknown, fileName: string): UseCaseContent {
+  const file = record(value, fileName, "file");
+  const data = record(file.data, fileName, "data");
+  const slug = text(file.slug, fileName, "slug");
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+    fail(fileName, "slug", "a lowercase, hyphenated identifier");
+  }
+  if (`${slug}.json` !== fileName) {
+    fail(fileName, "slug", `the file name without .json (${fileName})`);
   }
 
-  const items = value.map((item, index) => {
-    const itemField = `${field}[${index}]`;
-    const itemRecord = record(item, fileName, itemField);
+  const hero = record(data.hero, fileName, "data.hero");
+  const problems = record(data.problems, fileName, "data.problems");
+  const solution = record(data.solution, fileName, "data.solution");
+  const features = record(data.features, fileName, "data.features");
+  const cta = record(data.cta, fileName, "data.cta");
 
-    return {
-      visualId: visualId(
-        itemRecord.visualId,
-        fileName,
-        `${itemField}.visualId`,
-      ),
-      category: text(itemRecord.category, fileName, `${itemField}.category`),
-      title: text(itemRecord.title, fileName, `${itemField}.title`),
-      description: text(
-        itemRecord.description,
-        fileName,
-        `${itemField}.description`,
-      ),
-      highlights: textList(
-        itemRecord.highlights,
-        fileName,
-        `${itemField}.highlights`,
-      ),
-    };
-  });
-
-  const ids = items.map((item) => item.visualId);
+  const featureItems = list(
+    features.items,
+    fileName,
+    "data.features.items",
+    5,
+    5,
+  ).map((item, index) =>
+    feature(item, fileName, `data.features.items[${index}]`),
+  );
+  const ids = featureItems.map((item) => item.id);
   if (new Set(ids).size !== ids.length) {
-    fail(fileName, field, "an array with unique visual IDs");
-  }
-  return items;
-}
-
-function faqItems(value: unknown, fileName: string, field: string): FaqItem[] {
-  if (!Array.isArray(value) || value.length === 0) {
-    fail(fileName, field, "a non-empty FAQ-item array");
-  }
-  return value.map((item, index) => {
-    const itemRecord = record(item, fileName, `${field}[${index}]`);
-    return {
-      question: text(
-        itemRecord.question,
-        fileName,
-        `${field}[${index}].question`,
-      ),
-      answer: text(itemRecord.answer, fileName, `${field}[${index}].answer`),
-    };
-  });
-}
-
-function parseUseCase(value: unknown, fileName: string): UseCaseContent {
-  const source = record(value, fileName, "root");
-  const metadata = record(source.metadata, fileName, "metadata");
-  const hero = record(source.hero, fileName, "hero");
-  const problem = record(source.problem, fileName, "problem");
-  const solution = record(source.solution, fileName, "solution");
-  const method = record(source.method, fileName, "method");
-  const outcomes = record(source.outcomes, fileName, "outcomes");
-  const faq = record(source.faq, fileName, "faq");
-  const cta = record(source.cta, fileName, "cta");
-  const useCaseSlug = slug(metadata.slug, fileName, "metadata.slug");
-
-  if (fileName !== `${useCaseSlug}.json`) {
-    throw new Error(`${fileName}: filename must match slug ${useCaseSlug}`);
-  }
-
-  let href: string | undefined;
-  if (cta.href !== undefined) {
-    href = text(cta.href, fileName, "cta.href");
-    if (!href.startsWith("/")) {
-      fail(fileName, "cta.href", "an internal path beginning with /");
-    }
+    fail(fileName, "data.features.items", "five different feature IDs");
   }
 
   return {
-    metadata: {
-      slug: useCaseSlug,
-      anchor: text(metadata.anchor, fileName, "metadata.anchor"),
-      group: slug(metadata.group, fileName, "metadata.group"),
-      title: text(metadata.title, fileName, "metadata.title"),
-      description: text(metadata.description, fileName, "metadata.description"),
-    },
+    slug,
+    keyword: text(file.keyword, fileName, "keyword"),
+    anchor: text(file.anchor, fileName, "anchor"),
+    metaTitle: text(data.metaTitle ?? file.title, fileName, "data.metaTitle")
+      .replace(brandSuffix, "")
+      .trim(),
+    metaDescription: text(
+      data.metaDescription ?? file.description,
+      fileName,
+      "data.metaDescription",
+    ),
+    updatedAt: text(file.updatedAt, fileName, "updatedAt"),
     hero: {
-      title: text(hero.title, fileName, "hero.title"),
-      summary: text(hero.summary, fileName, "hero.summary"),
-      visualId: visualId(hero.visualId, fileName, "hero.visualId"),
+      title: text(hero.title, fileName, "data.hero.title"),
+      description: text(hero.description, fileName, "data.hero.description"),
+      media: media(hero.media, fileName),
     },
-    problem: {
-      title: text(problem.title, fileName, "problem.title"),
-      introduction: text(
-        problem.introduction,
+    problems: {
+      title: text(problems.title, fileName, "data.problems.title"),
+      description: text(
+        problems.description,
         fileName,
-        "problem.introduction",
+        "data.problems.description",
       ),
-      items: contentItems(problem.items, fileName, "problem.items"),
+      items: list(problems.items, fileName, "data.problems.items", 3, 3).map(
+        (item, index) =>
+          textItem(item, fileName, `data.problems.items[${index}]`),
+      ),
     },
     solution: {
-      title: text(solution.title, fileName, "solution.title"),
-      introduction: text(
-        solution.introduction,
+      title: text(solution.title, fileName, "data.solution.title"),
+      description: text(
+        solution.description,
         fileName,
-        "solution.introduction",
+        "data.solution.description",
       ),
-      items: capabilities(solution.items, fileName, "solution.items"),
     },
-    method: {
-      title: text(method.title, fileName, "method.title"),
-      introduction: text(method.introduction, fileName, "method.introduction"),
-      steps: methodSteps(method.steps, fileName, "method.steps"),
+    features: {
+      title: text(features.title, fileName, "data.features.title"),
+      description: text(
+        features.description,
+        fileName,
+        "data.features.description",
+      ),
+      items: featureItems,
     },
-    outcomes: {
-      title: text(outcomes.title, fileName, "outcomes.title"),
-      items: contentItems(outcomes.items, fileName, "outcomes.items"),
-    },
-    faq: {
-      title: text(faq.title, fileName, "faq.title"),
-      introduction: text(faq.introduction, fileName, "faq.introduction"),
-      items: faqItems(faq.items, fileName, "faq.items"),
-    },
+    faq: list(data.faq, fileName, "data.faq", 5, 6).map((item, index) => {
+      const entry = record(item, fileName, `data.faq[${index}]`);
+      return {
+        question: text(entry.question, fileName, `data.faq[${index}].question`),
+        answer: text(entry.answer, fileName, `data.faq[${index}].answer`),
+      };
+    }),
     cta: {
-      title: text(cta.title, fileName, "cta.title"),
-      description: text(cta.description, fileName, "cta.description"),
-      label: text(cta.label, fileName, "cta.label"),
-      ...(href ? { href } : {}),
+      title: text(cta.title, fileName, "data.cta.title"),
+      description: text(cta.description, fileName, "data.cta.description"),
+      buttonText: text(cta.buttonText, fileName, "data.cta.buttonText"),
     },
   };
 }
 
-function parseGroups(value: unknown, fileName: string): UseCaseGroup[] {
-  if (!Array.isArray(value) || value.length === 0) {
-    fail(fileName, "root", "a non-empty group array");
-  }
-
-  const groups = value.map((item, index) => {
-    const itemRecord = record(item, fileName, `root[${index}]`);
-    return {
-      slug: slug(itemRecord.slug, fileName, `root[${index}].slug`),
-      name: text(itemRecord.name, fileName, `root[${index}].name`),
-      description: text(
-        itemRecord.description,
-        fileName,
-        `root[${index}].description`,
-      ),
-    };
-  });
-
-  const slugs = groups.map((group) => group.slug);
-  if (new Set(slugs).size !== slugs.length) {
-    fail(fileName, "root", "an array with unique group slugs");
-  }
-  return groups;
-}
-
-async function readJson(fileName: string): Promise<unknown> {
-  const source = await readFile(path.join(contentDirectory, fileName), "utf8");
-
-  try {
-    return JSON.parse(source) as unknown;
-  } catch (error) {
-    const detail = error instanceof Error ? error.message : String(error);
-    throw new Error(`${fileName}: invalid JSON (${detail})`);
-  }
-}
-
 async function readUseCase(fileName: string): Promise<UseCaseContent> {
-  return parseUseCase(await readJson(fileName), fileName);
+  const raw = await readFile(path.join(contentDirectory, fileName), "utf8");
+  return parseUseCase(JSON.parse(raw) as unknown, fileName);
 }
 
-export async function getUseCaseGroups(): Promise<UseCaseGroup[]> {
-  return parseGroups(await readJson(groupsFileName), groupsFileName);
-}
-
+/** Every use-case page, sorted by name. */
 export async function getAllUseCases(): Promise<UseCaseContent[]> {
   const entries = await readdir(contentDirectory, { withFileTypes: true });
-  const files = entries
-    .filter(
-      (entry) =>
-        entry.isFile() &&
-        entry.name.endsWith(".json") &&
-        entry.name !== groupsFileName,
-    )
-    .map((entry) => entry.name)
-    .sort();
-  const [groups, useCases] = await Promise.all([
-    getUseCaseGroups(),
-    Promise.all(files.map(readUseCase)),
-  ]);
-  const groupSlugs = new Set(groups.map((group) => group.slug));
-  const useCaseSlugs = new Set<string>();
-
-  for (const useCase of useCases) {
-    if (useCaseSlugs.has(useCase.metadata.slug)) {
-      throw new Error(`Duplicate use-case slug: ${useCase.metadata.slug}`);
-    }
-    useCaseSlugs.add(useCase.metadata.slug);
-
-    if (!groupSlugs.has(useCase.metadata.group)) {
-      throw new Error(
-        `${useCase.metadata.slug}.json: metadata.group references unknown group ${useCase.metadata.group}`,
-      );
-    }
-  }
-
-  return useCases.sort((left, right) =>
-    left.metadata.anchor.localeCompare(right.metadata.anchor),
+  const useCases = await Promise.all(
+    entries
+      .filter((entry) => entry.isFile() && entry.name.endsWith(".json"))
+      .map((entry) => readUseCase(entry.name)),
   );
-}
-
-export async function getGroupedUseCases(): Promise<GroupedUseCases[]> {
-  const [groups, useCases] = await Promise.all([
-    getUseCaseGroups(),
-    getAllUseCases(),
-  ]);
-
-  return groups
-    .map((group) => ({
-      ...group,
-      useCases: useCases.filter(
-        (useCase) => useCase.metadata.group === group.slug,
-      ),
-    }))
-    .filter((group) => group.useCases.length > 0);
+  return useCases.sort((a, b) => a.anchor.localeCompare(b.anchor));
 }
 
 export async function getUseCaseBySlug(
-  useCaseSlug: string,
+  slug: string,
 ): Promise<UseCaseContent | undefined> {
   const useCases = await getAllUseCases();
-  return useCases.find((useCase) => useCase.metadata.slug === useCaseSlug);
+  return useCases.find((useCase) => useCase.slug === slug);
 }

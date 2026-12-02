@@ -76,19 +76,29 @@ time, and the set stops feeling like a set.
 ## RemoteOperative feature inventory (added 2 Dec 2026)
 
 Twelve more patterns, one per feature ID in `src/lib/visuals.ts`. Source files live in
-`src/components/visuals/visuals/<id>.client.tsx`.
+`src/components/visuals/visuals/<id>.client.tsx`. They are line-drawn scenes in the style of
+the home page excavator (`src/components/rig/rig-parts.tsx`).
 
-| Pattern                            | The claim it carries                                 | Feature ID                      |
-| ---------------------------------- | ---------------------------------------------------- | ------------------------------- |
-| **Mirrored stick**                 | the kit moves the machine's own control to match     | `mechanical-actuation`          |
-| **Text morph** (make/model/year)   | one kit fits every machine in a mixed fleet          | `machine-agnostic-fitment`      |
-| **Drawing rail**                   | a short install that ends in "ready"                 | `two-hour-install`              |
-| **Channel switch**                 | control passes between remote and cab, no lock-out   | `manual-operation-preserved`    |
-| **Drawn force trace**              | the joystick pushes back when the bucket meets rock  | `force-feedback-hydraulic-feel` |
-| **Load-driven waveform**           | the operator hears the engine load up                | `engine-audio`                  |
-| **Needle gauge and event log**     | start and stop without walking to the cab            | `remote-start-stop`             |
-| **Control hop**                    | one station moves between machines on several sites  | `multi-machine-multi-site`      |
-| **Control handoff**                | a supervisor takes control mid-task                  | `supervisor-takeover-safety`    |
-| **Opening view cones**             | several camera angles around the machine             | `camera-sensor-stack`           |
-| **Two-way streams and link check** | controls, video and feedback share one checked link  | `low-latency-link`              |
-| **Distance slider**                | the operator moves from within sight to out of sight | `los-and-nlos`                  |
+| Pattern                      | The claim it carries                                   | Feature ID                      |
+| ---------------------------- | ------------------------------------------------------ | ------------------------------- |
+| **Mirrored linkage**         | the kit moves the machine's own joystick to match      | `mechanical-actuation`          |
+| **Machine morph, fixed kit** | the machine changes, the kit in the cab stays the same | `machine-agnostic-fitment`      |
+| **Snap-on assembly**         | parts clamp on to "ready", then unclamp back to stock  | `two-hour-install`              |
+| **Seat swap**                | remote and in-seat control hand over with no lock-out  | `manual-operation-preserved`    |
+| **Rock-hit kickback**        | the joystick pushes back when the bucket meets rock    | `force-feedback-hydraulic-feel` |
+| **Playhead sound clip**      | the operator hears the engine load up and tracks slip  | `engine-audio`                  |
+| **Switch and wake**          | the station starts and stops the engine                | `remote-start-stop`             |
+| **Link hop**                 | one station moves between machines on several jobsites | `multi-machine-multi-site`      |
+| **Zone breach and takeover** | a person is detected and the supervisor takes control  | `supervisor-takeover-safety`    |
+| **Camera tune-in**           | several camera angles on one operator screen           | `camera-sensor-stack`           |
+| **Braided streams**          | controls, video and feedback share one checked link    | `low-latency-link`              |
+| **Pull-back zoom**           | the operator moves from within sight to another state  | `los-and-nlos`                  |
+
+Traps found while building them:
+
+- Plain SVG attributes are not a start value for framer keyframes on `cx`, `cy`, `r`, `opacity`
+  or `strokeDashoffset`. Pass `initial={{ … }}`.
+- framer can override a pixel `transformOrigin` on an SVG `motion.g`. Animate line endpoints, or
+  write the `transform` attribute from a motion value.
+- A spring accepts only two keyframes. Use a tween for `[1, 0.9, 1]`.
+- Round computed coordinates, or server and client markup differ and hydration fails.

@@ -16,32 +16,9 @@ import CameraSensorStackVisual from "./visuals/camera-sensor-stack.client";
 import LowLatencyLinkVisual from "./visuals/low-latency-link.client";
 import LosAndNlosVisual from "./visuals/los-and-nlos.client";
 
-import {
-  BuyerJourneysVisual,
-  ConversionPathVisual,
-  InformationArchitectureVisual,
-  InternalLinksVisual,
-  MeasurementPlanVisual,
-  MonitoringVisual,
-  OfferAndAudienceVisual,
-  PageMeaningVisual,
-  ProofAndTrustVisual,
-  ReleaseGatesVisual,
-  ReusablePagesVisual,
-  SaasHeroVisual,
-  SearchIntentVisual,
-  SeoLandingHeroVisual,
-  StartupHeroVisual,
-  UrlDecisionsVisual,
-  UrlInventoryVisual,
-} from "./placeholder-visual-components";
-
-export type VisualStatus = "project" | "template-placeholder";
-
 type VisualMetadata = {
   label: string;
   motionPattern: string | null;
-  status: VisualStatus;
 };
 
 type ComponentVisualSource = VisualMetadata & {
@@ -57,208 +34,80 @@ type ImageVisualSource = VisualMetadata & {
 
 export type VisualSource = ComponentVisualSource | ImageVisualSource;
 
-const staticTemplateVisual = {
-  motionPattern: null,
-  status: "template-placeholder",
-} as const;
-
-const visualSources = {
+const visualSources: Record<VisualId, VisualSource> = {
   "mechanical-actuation": {
     kind: "component",
     label: "Mechanical actuation",
-    motionPattern: "mirrored stick",
-    status: "project",
+    motionPattern: "mirrored linkage",
     component: MechanicalActuationVisual,
   },
   "machine-agnostic-fitment": {
     kind: "component",
     label: "Machine-agnostic fitment",
-    motionPattern: "text morph",
-    status: "project",
+    motionPattern: "machine morph, fixed kit",
     component: MachineAgnosticFitmentVisual,
   },
   "two-hour-install": {
     kind: "component",
     label: "Two-hour install",
-    motionPattern: "drawing rail",
-    status: "project",
+    motionPattern: "snap-on assembly",
     component: TwoHourInstallVisual,
   },
   "manual-operation-preserved": {
     kind: "component",
     label: "Manual operation preserved",
-    motionPattern: "channel switch",
-    status: "project",
+    motionPattern: "seat swap",
     component: ManualOperationPreservedVisual,
   },
   "force-feedback-hydraulic-feel": {
     kind: "component",
     label: "Force feedback and hydraulic feel",
-    motionPattern: "drawn force trace",
-    status: "project",
+    motionPattern: "rock-hit kickback",
     component: ForceFeedbackVisual,
   },
   "engine-audio": {
     kind: "component",
     label: "Engine audio",
-    motionPattern: "load-driven waveform",
-    status: "project",
+    motionPattern: "playhead sound clip",
     component: EngineAudioVisual,
   },
   "remote-start-stop": {
     kind: "component",
     label: "Remote start and stop",
-    motionPattern: "needle gauge and event log",
-    status: "project",
+    motionPattern: "switch and wake",
     component: RemoteStartStopVisual,
   },
   "multi-machine-multi-site": {
     kind: "component",
     label: "Multi-machine, multi-site",
-    motionPattern: "control hop",
-    status: "project",
+    motionPattern: "link hop",
     component: MultiMachineMultiSiteVisual,
   },
   "supervisor-takeover-safety": {
     kind: "component",
     label: "Supervisor takeover and safety",
-    motionPattern: "control handoff",
-    status: "project",
+    motionPattern: "zone breach and takeover",
     component: SupervisorTakeoverVisual,
   },
   "camera-sensor-stack": {
     kind: "component",
     label: "Camera and sensor stack",
-    motionPattern: "opening view cones",
-    status: "project",
+    motionPattern: "camera tune-in",
     component: CameraSensorStackVisual,
   },
   "low-latency-link": {
     kind: "component",
     label: "Low-latency link",
-    motionPattern: "two-way streams and link check",
-    status: "project",
+    motionPattern: "braided streams",
     component: LowLatencyLinkVisual,
   },
   "los-and-nlos": {
     kind: "component",
     label: "Line of sight and out of sight",
-    motionPattern: "distance slider",
-    status: "project",
+    motionPattern: "pull-back zoom",
     component: LosAndNlosVisual,
   },
-  "placeholder-website-migration-overview": {
-    ...staticTemplateVisual,
-    kind: "image",
-    label: "Website migration overview",
-    src: "/media/uses/placeholder-website-migration-overview.svg",
-    alt: "A reviewed route map connecting old website URLs to their launch destinations.",
-  },
-  "saas-rebuild-overview": {
-    ...staticTemplateVisual,
-    kind: "component",
-    label: "SaaS website rebuild overview",
-    component: SaasHeroVisual,
-  },
-  "startup-launch-overview": {
-    ...staticTemplateVisual,
-    kind: "component",
-    label: "Startup launch overview",
-    component: StartupHeroVisual,
-  },
-  "seo-landing-page-overview": {
-    ...staticTemplateVisual,
-    kind: "component",
-    label: "SEO landing-page overview",
-    component: SeoLandingHeroVisual,
-  },
-  "url-inventory": {
-    ...staticTemplateVisual,
-    kind: "component",
-    label: "URL inventory",
-    component: UrlInventoryVisual,
-  },
-  "url-decisions": {
-    kind: "component",
-    label: "URL decisions",
-    motionPattern: "handoff arrow",
-    status: "template-placeholder",
-    component: UrlDecisionsVisual,
-  },
-  "page-meaning": {
-    ...staticTemplateVisual,
-    kind: "component",
-    label: "Page meaning",
-    component: PageMeaningVisual,
-  },
-  "release-gates": {
-    ...staticTemplateVisual,
-    kind: "component",
-    label: "Release gates",
-    component: ReleaseGatesVisual,
-  },
-  "post-launch-monitoring": {
-    kind: "component",
-    label: "Post-launch monitoring",
-    motionPattern: "staggered chart reveal",
-    status: "template-placeholder",
-    component: MonitoringVisual,
-  },
-  "offer-and-audience": {
-    ...staticTemplateVisual,
-    kind: "component",
-    label: "Offer and audience",
-    component: OfferAndAudienceVisual,
-  },
-  "conversion-path": {
-    ...staticTemplateVisual,
-    kind: "component",
-    label: "Conversion path",
-    component: ConversionPathVisual,
-  },
-  "proof-and-trust": {
-    ...staticTemplateVisual,
-    kind: "component",
-    label: "Proof and trust",
-    component: ProofAndTrustVisual,
-  },
-  "measurement-plan": {
-    ...staticTemplateVisual,
-    kind: "component",
-    label: "Measurement plan",
-    component: MeasurementPlanVisual,
-  },
-  "buyer-journeys": {
-    ...staticTemplateVisual,
-    kind: "component",
-    label: "Buyer journeys",
-    component: BuyerJourneysVisual,
-  },
-  "information-architecture": {
-    ...staticTemplateVisual,
-    kind: "component",
-    label: "Information architecture",
-    component: InformationArchitectureVisual,
-  },
-  "reusable-pages": {
-    ...staticTemplateVisual,
-    kind: "component",
-    label: "Reusable pages",
-    component: ReusablePagesVisual,
-  },
-  "search-intent": {
-    ...staticTemplateVisual,
-    kind: "component",
-    label: "Search intent",
-    component: SearchIntentVisual,
-  },
-  "internal-links": {
-    ...staticTemplateVisual,
-    kind: "component",
-    label: "Internal links",
-    component: InternalLinksVisual,
-  },
-} satisfies Record<VisualId, VisualSource>;
+};
 
 export const VISUAL_ENTRIES = VISUAL_IDS.map((id) => ({
   id,

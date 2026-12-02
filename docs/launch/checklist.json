@@ -821,7 +821,20 @@
       ]
     }
   ],
-  "projectItems": [],
+  "projectItems": [
+    {
+      "id": "FEATURE-01",
+      "title": "mechanical actuation proof and buyer answers are approved",
+      "priority": "P1",
+      "group": "project-specific launch checks",
+      "status": "todo",
+      "details": [
+        "Add an approved cab-install photo or video when real footage is available; keep the current schematic instead of using placeholder proof.",
+        "Confirm the fit-check process, installation responsibility, connection requirements, link-loss behavior, warranty impact, and pricing before publishing those answers.",
+        "Review /feature/mechanical-actuation after the approved inputs arrive and keep its visible answers and FAQ structured data in sync."
+      ]
+    }
+  ],
   "primaryReferences": [
     {
       "label": "Next.js Metadata and OG images",

@@ -1,25 +1,22 @@
-import { CheckIcon } from "lucide-react";
+import { ArrowDownIcon, ArrowRightIcon, CheckIcon } from "lucide-react";
 
 const outcomes = [
   {
-    title: "Older machines remain usable",
-    description:
-      "Fit does not depend on a compatible electronic control layer.",
+    title: "Older machines stay eligible",
+    description: "Fit does not depend on an electronic control layer.",
   },
   {
-    title: "The cab stays available",
-    description:
-      "A local operator can still use the original controls by hand.",
+    title: "Cab operation stays available",
+    description: "Use the original controls by hand whenever needed.",
   },
   {
-    title: "The retrofit is reversible",
-    description:
-      "Remove the clamp-on hardware and the machine returns to stock condition.",
+    title: "Removal returns it to stock",
+    description: "Unclamp the hardware. There is no conversion to undo.",
   },
   {
-    title: "Hydraulic feel has a path",
+    title: "Resistance has a path back",
     description:
-      "The physical connection lets resistance at the control travel back toward the operator station.",
+      "The physical connection can carry resistance toward the remote station.",
   },
 ] as const;
 
@@ -27,45 +24,43 @@ export function ActuationOutcomeMap() {
   return (
     <figure
       aria-labelledby="outcome-map-title"
-      className="rounded-[2rem] border-2 border-ink bg-canvas p-5 sm:p-8"
+      className="grid gap-5 rounded-[2rem] border-2 border-ink bg-canvas p-5 sm:p-7 lg:grid-cols-[0.78fr_auto_1.22fr] lg:items-stretch lg:gap-7"
     >
-      <figcaption className="mx-auto max-w-2xl text-center">
-        <p className="text-xs font-bold tracking-[0.18em] text-signal-strong uppercase">
-          One mechanism, four practical results
-        </p>
-        <h3
-          className="mt-3 font-display text-3xl leading-[1.02] tracking-[-0.03em] sm:text-4xl"
-          id="outcome-map-title"
-        >
-          Moving the real control changes what you can retrofit
-        </h3>
+      <figcaption className="sr-only" id="outcome-map-title">
+        Mechanical actuation and four practical results
       </figcaption>
 
-      <div className="mx-auto mt-8 max-w-sm rounded-[1.35rem] border-2 border-ink bg-night px-6 py-5 text-center text-paper">
-        <p className="text-[11px] font-bold tracking-[0.14em] text-paper/65 uppercase">
-          Mechanical actuation
+      <div className="flex min-h-44 flex-col justify-center rounded-[1.35rem] border-2 border-ink bg-night px-6 py-7 text-paper sm:px-8">
+        <p className="text-xs font-bold tracking-[0.16em] text-paper/60 uppercase">
+          One physical change
         </p>
-        <p className="mt-2 text-xl leading-6 font-bold">
-          The actuator moves the machine&apos;s own joystick
+        <p className="mt-3 text-2xl leading-7 font-bold tracking-tight">
+          Move the machine&apos;s own joystick
         </p>
       </div>
 
-      <div aria-hidden="true" className="mx-auto h-8 w-0.5 bg-ink" />
+      <div
+        aria-hidden="true"
+        className="grid place-items-center self-center justify-self-center rounded-full border-2 border-ink bg-paper p-3"
+      >
+        <ArrowDownIcon className="size-6 lg:hidden" strokeWidth={2.5} />
+        <ArrowRightIcon className="hidden size-6 lg:block" strokeWidth={2.5} />
+      </div>
 
-      <ul className="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:before:absolute lg:before:top-0 lg:before:right-[12.5%] lg:before:left-[12.5%] lg:before:h-0.5 lg:before:bg-ink">
+      <ul className="grid gap-4 sm:grid-cols-2">
         {outcomes.map((outcome) => (
           <li
-            className="relative rounded-[1.35rem] border-2 border-ink bg-paper p-5 lg:before:absolute lg:before:-top-4 lg:before:left-1/2 lg:before:h-4 lg:before:w-0.5 lg:before:-translate-x-1/2 lg:before:bg-ink"
+            className="rounded-[1.35rem] border-2 border-ink bg-paper p-5"
             key={outcome.title}
           >
-            <span className="grid size-9 place-items-center rounded-full bg-signal text-white">
+            <span className="grid size-8 place-items-center rounded-full bg-signal text-white">
               <CheckIcon
                 aria-hidden="true"
-                className="size-5"
+                className="size-4"
                 strokeWidth={3}
               />
             </span>
-            <p className="mt-5 text-lg leading-6 font-bold tracking-tight">
+            <p className="mt-4 text-lg leading-6 font-bold tracking-tight">
               {outcome.title}
             </p>
             <p className="mt-2 text-sm leading-6 text-ink-muted">

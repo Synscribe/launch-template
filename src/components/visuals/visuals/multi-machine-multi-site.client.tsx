@@ -1,180 +1,402 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import {
+  AnimatePresence,
+  animate,
+  motion,
+  useMotionValue,
+  useMotionValueEvent,
+  type MotionValue,
+} from "framer-motion";
 
 import {
+  BRAND,
   EASE,
   FAINT,
   INK,
   INSET,
+  LINE,
   LiveBadge,
   MUTED,
   Plate,
   PlateHead,
-  SPRING,
   TONES,
   VisualFrame,
   useLoop,
 } from "./_kit";
 
-const STATION = { x: 46, y: 104 };
+/* Drawing roles, matching the home page illustration: machine yellow, kit in signal. */
+const PAPER = BRAND.surface;
+const SHADE = "color-mix(in srgb, var(--ink) 9%, var(--paper))";
+const PANEL = "color-mix(in srgb, var(--ink) 5%, var(--paper))";
+const DEEP = "color-mix(in srgb, var(--ink) 22%, var(--paper))";
+const KIT = TONES.human.solid;
+
+const SCALE = 0.35;
+const GROUND = 112;
+const BUS = 160;
+const STATION = { x: 190, y: 186 };
 const SITES = [
-  { label: "Site 1", x: 150, y: 20 },
-  { label: "Site 2", x: 150, y: 112 },
+  { label: "Jobsite 1", x: 6 },
+  { label: "Jobsite 2", x: 194 },
 ];
 const MACHINES = [
-  { site: 0, label: "Excavator A", x: 196, y: 64 },
-  { site: 0, label: "Excavator B", x: 270, y: 64 },
-  { site: 1, label: "Excavator C", x: 196, y: 156 },
-  { site: 1, label: "Excavator D", x: 270, y: 156 },
+  { label: "Excavator 1", site: 0, x: 14 },
+  { label: "Excavator 2", site: 0, x: 100 },
+  { label: "Excavator 3", site: 1, x: 202 },
+  { label: "Excavator 4", site: 1, x: 288 },
 ];
-/** Which machine the operator is on, per phase. */
-const ORDER = [0, 1, 3, 2, 0, 3];
+/** Which machine the operator is on, per phase. Each hop crosses to the other jobsite. */
+const ORDER = [0, 2, 1, 3, 0, 2];
 
-function Excavator({ x, y, color }: { x: number; y: number; color: string }) {
+/** Where a machine's link lands: under its cab. */
+const anchor = (x: number) => x + 34;
+
+/** From the station up to the shared run, along it, then up to one machine. */
+function linkPath(x: number) {
+  const end = anchor(x);
+  const turn = end < STATION.x ? -8 : 8;
+  return `M ${STATION.x} ${STATION.y} V ${BUS + 8} Q ${STATION.x} ${BUS} ${STATION.x + turn} ${BUS} H ${end - turn} Q ${end} ${BUS} ${end} ${BUS - 8} V ${GROUND + 5}`;
+}
+
+/**
+ * Side view, facing right, ground at y = 0, about 220 × 122 units.
+ * Copied from remote-start-stop.client.tsx, with the boom, arm and bucket grouped so they can move.
+ */
+function Excavator({
+  paint,
+  line,
+  swing,
+}: {
+  paint: string;
+  line: number;
+  /** Boom angle in degrees. Written to the SVG transform attribute, which carries its own pivot. */
+  swing: MotionValue<number>;
+}) {
+  const boom = useRef<SVGGElement>(null);
+  const turn = (degrees: number) =>
+    `rotate(${Math.round(degrees * 100) / 100} 124 -38)`;
+  useMotionValueEvent(swing, "change", (degrees) => {
+    boom.current?.setAttribute("transform", turn(degrees));
+  });
+  const outline = {
+    stroke: INK,
+    strokeLinejoin: "round" as const,
+    strokeWidth: line,
+  };
   return (
-    <g
-      fill="none"
-      stroke={color}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth="2"
-    >
-      <rect height="7" rx="3.5" width="28" x={x - 18} y={y - 2} />
-      <path d={`M ${x - 14} ${y - 2} v -11 h 12 v 11`} />
+    <g>
+      <g ref={boom} transform={turn(swing.get())}>
+        <path
+          d="M 118 -40 L 152 -110 Q 157 -118 166 -114 L 192 -100 L 188 -92 L 164 -104 L 130 -34 Z"
+          fill={paint}
+          {...outline}
+        />
+        <path
+          d="M 140 -34 L 168 -88"
+          stroke={INK}
+          strokeLinecap="round"
+          strokeWidth={line * 1.3}
+        />
+        <path
+          d="M 182 -100 L 194 -102 L 212 -48 L 204 -45 Z"
+          fill={paint}
+          {...outline}
+        />
+        <path
+          d="M 200 -48 L 214 -50 L 220 -30 Q 210 -18 196 -28 Q 202 -36 200 -48 Z"
+          fill={DEEP}
+          {...outline}
+        />
+      </g>
+      <rect
+        fill={SHADE}
+        height="26"
+        rx="13"
+        width="124"
+        x="8"
+        y="-26"
+        {...outline}
+      />
+      <rect
+        fill={PAPER}
+        height="12"
+        rx="6"
+        stroke={INK}
+        strokeWidth={line * 0.6}
+        width="104"
+        x="18"
+        y="-19"
+      />
+      <rect fill={DEEP} height="6" width="40" x="50" y="-32" {...outline} />
+      <rect
+        fill={SHADE}
+        height="14"
+        rx="1.5"
+        width="6"
+        x="49.5"
+        y="-88"
+        {...outline}
+      />
       <path
-        d={`M ${x - 2} ${y - 9} L ${x + 9} ${y - 20} L ${x + 16} ${y - 6}`}
+        d="M 6 -32 L 6 -62 Q 6 -72 16 -72 L 72 -75 L 72 -32 Z"
+        fill={paint}
+        {...outline}
+      />
+      <path
+        d="M 72 -32 L 72 -100 Q 72 -106 78 -106 L 108 -106 Q 113 -106 115 -101 L 124 -68 L 124 -32 Z"
+        fill={paint}
+        {...outline}
+      />
+      <path
+        d="M 79 -58 L 79 -99 L 106 -99 L 116 -67 L 116 -58 Z"
+        fill={PAPER}
+        stroke={INK}
+        strokeLinejoin="round"
+        strokeOpacity="0.55"
+        strokeWidth={line * 0.6}
       />
     </g>
   );
 }
 
-/** One station, four machines on two sites: the operator's link hops between them. */
+/**
+ * One station at the bottom, four excavators on two jobsites above. The live link
+ * redraws to one machine at a time, and only that machine is painted and moving.
+ */
 export default function MultiMachineMultiSiteVisual() {
-  const { ref, phase } = useLoop(ORDER.length, 1250);
+  const { ref, phase, running } = useLoop(ORDER.length, 1350);
   const active = ORDER[phase];
   const target = MACHINES[active];
+  const status = `${target.label}, ${SITES[target.site].label}`;
+
+  /* The machine being operated works its boom once per phase, and is back at rest before the hop. */
+  const dig = useMotionValue(0);
+  const still = useMotionValue(0);
+  useEffect(() => {
+    if (!running) {
+      dig.set(0);
+      return;
+    }
+    const controls = animate(dig, [0, -5, 0, 3, 0], {
+      duration: 1.25,
+      ease: "easeInOut",
+    });
+    return () => controls.stop();
+  }, [dig, phase, running]);
 
   return (
     <VisualFrame innerRef={ref}>
       <Plate>
         <PlateHead
-          badge={<LiveBadge tone="system">ONE STATION</LiveBadge>}
-          title="Machines across your sites"
+          badge={<LiveBadge tone="human">ONE STATION</LiveBadge>}
+          title="Several jobsites"
         />
 
-        <svg
-          aria-hidden="true"
-          className="w-full"
-          style={{ height: 190 }}
-          viewBox="0 0 320 190"
-        >
+        <svg aria-hidden="true" className="block w-full" viewBox="0 0 380 228">
           {SITES.map((site) => (
             <g key={site.label}>
               <rect
-                fill={INSET}
-                height="70"
-                rx="12"
-                width="160"
+                fill={PANEL}
+                height="128"
+                rx="14"
+                stroke={LINE}
+                width="180"
                 x={site.x}
-                y={site.y}
+                y="6"
               />
               <text
-                fill={MUTED}
-                fontSize="10"
+                fill={INK}
+                fontSize="12"
                 fontWeight="700"
-                x={site.x + 10}
-                y={site.y + 15}
+                x={site.x + 14}
+                y="27"
               >
                 {site.label}
               </text>
+              <path
+                d={`M ${site.x + 8} ${GROUND} H ${site.x + 172}`}
+                stroke={INK}
+                strokeLinecap="round"
+                strokeOpacity="0.3"
+                strokeWidth="1.5"
+              />
             </g>
           ))}
 
+          {/* Every machine has a kit, so every machine has a path back to the station. */}
           {MACHINES.map((machine) => (
-            <line
-              key={`line-${machine.label}`}
+            <path
+              d={linkPath(machine.x)}
+              fill="none"
+              key={machine.label}
               stroke={FAINT}
-              strokeDasharray="2 5"
-              x1={STATION.x + 22}
-              x2={machine.x - 20}
-              y1={STATION.y}
-              y2={machine.y}
+              strokeDasharray="1.5 5"
+              strokeLinecap="round"
+              strokeWidth="1.75"
             />
           ))}
-          <motion.line
-            animate={{ x2: target.x - 20, y2: target.y }}
-            stroke={TONES.system.fg}
-            strokeLinecap="round"
-            strokeWidth="2.4"
-            transition={{ duration: 0.6, ease: EASE }}
-            x1={STATION.x + 22}
-            x2={target.x - 20}
-            y1={STATION.y}
-            y2={target.y}
-          />
+          {running ? (
+            <motion.path
+              animate={{ pathLength: 1 }}
+              d={linkPath(target.x)}
+              fill="none"
+              initial={{ pathLength: 0 }}
+              key={phase}
+              stroke={KIT}
+              strokeLinecap="round"
+              strokeWidth="2.6"
+              transition={{ duration: 0.75, ease: EASE }}
+            />
+          ) : (
+            <path
+              d={linkPath(target.x)}
+              fill="none"
+              stroke={KIT}
+              strokeLinecap="round"
+              strokeWidth="2.6"
+            />
+          )}
 
-          {MACHINES.map((machine, index) => (
-            <g key={machine.label}>
-              <Excavator
-                color={index === active ? INK : MUTED}
-                x={machine.x}
-                y={machine.y}
+          {MACHINES.map((machine, index) => {
+            const on = index === active;
+            const place = `translate(${machine.x} ${GROUND}) scale(${SCALE})`;
+            return (
+              <g key={machine.label}>
+                <g opacity="0.5" transform={place}>
+                  <Excavator
+                    line={4.6}
+                    paint={PAPER}
+                    swing={on ? dig : still}
+                  />
+                </g>
+                <g
+                  style={{
+                    opacity: on ? 1 : 0,
+                    transition: "opacity 0.45s ease",
+                  }}
+                >
+                  <g transform={place}>
+                    <Excavator
+                      swing={on ? dig : still}
+                      line={4.6}
+                      paint={INSET}
+                    />
+                  </g>
+                </g>
+                <circle
+                  cx={anchor(machine.x)}
+                  cy={GROUND + 5}
+                  fill={on ? KIT : PAPER}
+                  r="3.6"
+                  stroke={on ? INK : FAINT}
+                  strokeWidth="1.5"
+                  style={{ transition: "fill 0.3s ease, stroke 0.3s ease" }}
+                />
+                <text
+                  fontSize="10.5"
+                  fontWeight="700"
+                  style={{
+                    fill: on ? INK : MUTED,
+                    transition: "fill 0.3s ease",
+                  }}
+                  x={machine.x + 2}
+                  y="60"
+                >
+                  {machine.label}
+                </text>
+              </g>
+            );
+          })}
+
+          {/* The operator station: a laptop and two joysticks. */}
+          {[-44, 44].map((offset) => (
+            <g key={offset}>
+              <path
+                d={`M ${STATION.x + offset - 9} 220 H ${STATION.x + offset + 9}`}
+                stroke={INK}
+                strokeLinecap="round"
+                strokeWidth="4"
               />
-              <text
-                fill={index === active ? INK : MUTED}
-                fontSize="9.5"
-                fontWeight="600"
-                textAnchor="middle"
-                x={machine.x}
-                y={machine.y + 20}
-              >
-                {machine.label}
-              </text>
+              <path
+                d={`M ${STATION.x + offset} 218 L ${STATION.x + offset + offset / 11} 201`}
+                stroke={INK}
+                strokeLinecap="round"
+                strokeWidth="3"
+              />
+              <circle
+                cx={STATION.x + offset + offset / 11}
+                cy="198"
+                fill={KIT}
+                r="5"
+                stroke={INK}
+                strokeWidth="1.5"
+              />
             </g>
           ))}
-
           <rect
             fill={INK}
-            height="44"
-            rx="10"
-            width="44"
-            x={STATION.x - 22}
-            y={STATION.y - 22}
+            height="30"
+            rx="5"
+            width="46"
+            x={STATION.x - 23}
+            y={STATION.y}
+          />
+          <rect
+            fill={PAPER}
+            height="20"
+            rx="2"
+            width="36"
+            x={STATION.x - 18}
+            y={STATION.y + 5}
           />
           <path
-            d={`M ${STATION.x - 10} ${STATION.y + 10} h 20 M ${STATION.x} ${STATION.y + 10} V ${STATION.y - 6}`}
-            stroke="#fff"
+            d={`M ${STATION.x - 12} ${STATION.y + 20} l 6 -6 l 5 3 l 8 -8 l 5 4`}
+            fill="none"
+            stroke={INK}
             strokeLinecap="round"
-            strokeWidth="3"
+            strokeLinejoin="round"
+            strokeOpacity="0.55"
+            strokeWidth="1.5"
           />
-          <motion.circle
-            key={`hop-${phase}`}
-            animate={{ scale: 1, opacity: 1 }}
+          <path
+            d={`M ${STATION.x - 30} 220 H ${STATION.x + 30}`}
+            stroke={INK}
+            strokeLinecap="round"
+            strokeWidth="4"
+          />
+          <circle
             cx={STATION.x}
-            cy={STATION.y - 9}
-            fill={TONES.human.solid}
-            initial={{ scale: 0.4, opacity: 0.4 }}
-            r="4.5"
-            style={{ transformBox: "fill-box", transformOrigin: "center" }}
-            transition={SPRING}
+            cy={STATION.y}
+            fill={KIT}
+            r="3.6"
+            stroke={INK}
+            strokeWidth="1.5"
           />
-          <text
-            fill={MUTED}
-            fontSize="10"
-            fontWeight="700"
-            textAnchor="middle"
-            x={STATION.x}
-            y={STATION.y + 38}
-          >
-            Operator
-          </text>
         </svg>
 
-        <p className="m-0 text-[12px] font-semibold" style={{ color: MUTED }}>
-          Now running{" "}
-          <span style={{ color: INK }}>
-            {target.label}, {SITES[target.site].label}
+        <p
+          className="m-0 mt-3 flex items-center justify-center gap-1.5 text-[12.5px] font-semibold"
+          style={{ color: MUTED }}
+        >
+          <span className="flex-none">Now operating</span>
+          <span
+            className="relative block h-[18px] w-[150px] overflow-hidden"
+            style={{ color: INK }}
+          >
+            <AnimatePresence initial={false} mode="wait">
+              <motion.span
+                animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
+                className="absolute inset-0 leading-[18px] whitespace-nowrap"
+                exit={{ filter: "blur(6px)", opacity: 0, y: -6 }}
+                initial={{ filter: "blur(6px)", opacity: 0, y: 6 }}
+                key={status}
+                transition={{ duration: 0.25, ease: EASE }}
+              >
+                {status}
+              </motion.span>
+            </AnimatePresence>
           </span>
         </p>
       </Plate>

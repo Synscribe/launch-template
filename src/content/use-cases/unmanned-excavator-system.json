@@ -1,0 +1,156 @@
+{
+  "keyword": "unmanned excavator system",
+  "slug": "unmanned-excavator-system",
+  "anchor": "Unmanned Excavator System",
+  "title": "Unmanned Excavator System | Safe Control | RemoteOperative",
+  "description": "Unmanned excavator system retrofits from RemoteOperative remove operators from hazardous cabs in hours. Retain true hydraulic haptic feedback across mixed fleets.",
+  "h1": "Unmanned Excavator System for Safe Remote Fleet Control",
+  "paragraph": "Run an unmanned excavator system with RemoteOperative. Our fast retrofit keeps operators safe while preserving genuine haptic force feedback.",
+  "category": null,
+  "data": {
+    "cta": {
+      "title": "Get your operator out of the cab",
+      "buttonText": "Book a site consultation",
+      "description": "Tell us what machines you are running and where. We will show you how the unmanned retrofit fits your specific fleet and safety requirements."
+    },
+    "faq": [
+      {
+        "answer": "No. RemoteOperative is not an autonomous system. A human operator is in control of the machine at all times. What changes is location: the operator moves from the cab to a remote station. The machine does not make decisions, plan paths, or move without a person directing it. If you are looking for a self-operating machine, that is not what this is. If you want your operator out of a hazardous cab and still fully in control, this is exactly what it is.",
+        "question": "Is an unmanned excavator system the same as an autonomous excavator?"
+      },
+      {
+        "answer": "Yes, across make, model and year within hydraulic excavators from roughly 1.5 to 90 tonnes. The kit mechanically actuates the machine's own joysticks and pedals rather than intercepting an electronic control bus, which is why it fits machines that have no electronic control layer at all. Mixed-brand fleets and older iron are both addressable. Loaders, dozers and other machine classes are outside the current scope.",
+        "question": "Will this unmanned system fit my current excavator fleet?"
+      },
+      {
+        "answer": "Roughly two hours, on site, with your existing crew. The install is reversible: the machine returns to stock condition and remains fully manually operable throughout. There is no downtime beyond the install window, and no specialist contractor required to remove it.",
+        "question": "How long does it take to install on a machine?"
+      },
+      {
+        "answer": "Yes. A supervisor can take control of the machine at any moment during operation without needing to notify the operator first. Object and human detection runs as a safety layer over the remote control stream. This is not a certified safety system, but it gives the person with authority a direct line to the controls at all times.",
+        "question": "Can a supervisor intervene if something goes wrong?"
+      },
+      {
+        "answer": "No. Because the kit physically moves the machine's own joysticks and pedals, the machine's native hydraulic feel is preserved and returned to the operator's joysticks over the internet as bilateral haptic force feedback. The operator feels resistance when the bucket hits rock or the tracks lose grip. Engine audio is streamed to the station as well, so the operator hears the machine load up the same way they would in the cab.",
+        "question": "Does the operator lose feel for the machine when working unmanned?"
+      },
+      {
+        "answer": "Yes. The software lets one operator control multiple machines and multiple sites from a single station. A supervisor can monitor all machines and take over any one of them at any time. This is particularly useful for contractors running reduced crews across several active contracts who need to centralize control without reducing machine hours.",
+        "question": "Can one operator run multiple unmanned excavators across different sites?"
+      }
+    ],
+    "hero": {
+      "title": "Unmanned Excavator System for Safe Remote Control",
+      "description": "RemoteOperative retrofits your existing excavator into an unmanned machine your operator runs from a different room. Keep your crew out of hazardous cabs without losing a single hour of production."
+    },
+    "features": {
+      "items": [
+        {
+          "id": "supervisor-takeover-safety",
+          "title": "Supervisor control at any moment",
+          "eyebrow": "Safety layer",
+          "highlights": [
+            "Instant supervisor override",
+            "Human detection layered in",
+            "No delay in takeover"
+          ],
+          "description": "A supervisor can take over any machine mid-operation without warning the operator. Object and human detection runs as a safety layer over the control stream, so someone with authority is always one step from the controls."
+        },
+        {
+          "id": "camera-sensor-stack",
+          "title": "Full site view from the station",
+          "eyebrow": "Operator visibility",
+          "highlights": [
+            "Depth cues preserved",
+            "Replaces the cab window",
+            "Operator judges clearance remotely"
+          ],
+          "description": "The camera and sensor array replaces what a cab window gives an operator, set up to preserve depth cues so the operator can judge reach and clearance the same way they would on site."
+        },
+        {
+          "id": "los-and-nlos",
+          "title": "On site or anywhere else",
+          "eyebrow": "Where the operator sits",
+          "highlights": [
+            "Line of sight supported",
+            "Control room anywhere",
+            "No kit change needed"
+          ],
+          "description": "The operator can sit over the shoulder of the machine in line of sight, or in a control room located anywhere. The same kit supports both without modification, so you choose the setup that fits your safety plan."
+        },
+        {
+          "id": "manual-operation-preserved",
+          "title": "Machine stays manually operable",
+          "eyebrow": "No lock out",
+          "highlights": [
+            "Manual always available",
+            "No conversion required",
+            "Stock condition maintained"
+          ],
+          "description": "The retrofit does not convert the machine. Any qualified operator can climb in and run it by hand at any time. Nothing is locked out, nothing is disabled, and nothing needs to be undone at the end of a shift."
+        },
+        {
+          "id": "mechanical-actuation",
+          "title": "Works on any excavator you own",
+          "eyebrow": "Why it fits your machines",
+          "highlights": [
+            "No CAN bus required",
+            "Mixed fleets covered",
+            "Older iron addressed"
+          ],
+          "description": "The kit physically moves the machine's own joysticks and pedals rather than intercepting its electronic control bus. Most excavators have no electronic layer to intercept. This is why the system fits mixed-brand fleets and older iron that no drive-by-wire retrofit can touch."
+        }
+      ],
+      "title": "How an unmanned excavator stays under control",
+      "description": "These five capabilities decide whether an unmanned excavator system is safe, usable, and deployable on your fleet today."
+    },
+    "problems": {
+      "items": [
+        {
+          "title": "People get hurt near machines",
+          "description": "Struck-by incidents account for roughly 16 percent of construction fatalities. Putting an operator inside a cab on a demolition or remediation site is the single largest exposure you control."
+        },
+        {
+          "title": "Work refused over safety risk",
+          "description": "Some contracts require removing personnel from hazardous zones entirely. If your machines cannot operate unmanned, you cannot bid those jobs and a competitor takes them."
+        },
+        {
+          "title": "Supervisors cannot see everything",
+          "description": "When an operator is buried in a cab, your site supervisor has no visibility into what is happening, no ability to intervene, and no record of what was done."
+        }
+      ],
+      "title": "When the cab is the hazard",
+      "description": "Keeping operators in the cab costs more than a seat on a machine."
+    },
+    "solution": {
+      "title": "Remove the operator from the cab not the machine",
+      "description": "RemoteOperative fits a kit to your existing excavator in roughly two hours. The operator moves to a room. The machine keeps working. Your crew stays out of the swing radius, out of demolition dust, and out of the cab entirely, while genuine hydraulic force feedback keeps the operator in control."
+    },
+    "metaTitle": "Unmanned Excavator System | Safe Control | RemoteOperative",
+    "metaDescription": "Unmanned excavator system retrofits from RemoteOperative remove operators from hazardous cabs in hours. Retain true hydraulic haptic feedback across mixed fleets."
+  },
+  "searchIntent": {
+    "keyword": "unmanned excavator system",
+    "searchIntents": [
+      "A construction site manager struggling to find enough qualified operators for their excavators, looking for a solution that allows them to operate machines remotely without needing to recruit more labor.",
+      "An excavation contractor who has lost jobs due to operator shortages, seeking a way to maximize machine usage by controlling excavators from a distance with minimal installation time and maintenance.",
+      "A fleet manager wanting to optimize operational efficiency by enabling remote operation of mixed-brand excavators, needing a system that can work across different machine makes and models without requiring complex electronic modifications.",
+      "A safety director at a demolition firm wanting to improve worker safety by reducing the need for operators in hazardous environments, seeking an unmanned system that retains authentic control feedback while keeping operators safely distanced from the site."
+    ]
+  },
+  "seoMetadata": {
+    "h1": "Unmanned Excavator System for Safe Remote Fleet Control",
+    "metaTitle": "Unmanned Excavator System | Safe Control | RemoteOperative",
+    "h1Paragraph": "Run an unmanned excavator system with RemoteOperative. Our fast retrofit keeps operators safe while preserving genuine haptic force feedback.",
+    "metaDescription": "Unmanned excavator system retrofits from RemoteOperative remove operators from hazardous cabs in hours. Retain true hydraulic haptic feedback across mixed fleets."
+  },
+  "finalMetadata": {
+    "slug": "unmanned-excavator-system",
+    "anchor": "Unmanned Excavator System",
+    "category": null,
+    "generatedAt": "2026-12-02T13:44:19.444Z"
+  },
+  "id": "cmx66chy5000bl307saeoen56",
+  "createdAt": "2026-12-02T13:41:25.085Z",
+  "updatedAt": "2026-12-02T13:44:19.445Z"
+}

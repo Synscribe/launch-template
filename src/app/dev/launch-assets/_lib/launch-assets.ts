@@ -18,51 +18,45 @@ export type LaunchAsset = {
 
 const MARKETPLACE_SIZE = { width: 1270, height: 760 } as const;
 
-// TEMPLATE_PLACEHOLDER_LAUNCH_ASSETS: replace or remove these examples for a client.
 export const LAUNCH_ASSETS = [
   {
-    id: "search-foundation",
-    eyebrow: "SEO and AI-search foundation",
-    title: "Get found by",
-    accent: "Google and ChatGPT.",
+    id: "any-excavator",
+    eyebrow: "Remote operated excavator retrofit kit",
+    title: "Run the excavator",
+    accent: "you already own.",
     description:
-      "Ship crawlable pages, canonical metadata, structured data, llms.txt, and launch checks in one owned Next.js codebase.",
-    proof: [
-      "Metadata + canonicals",
-      "HTML-first content",
-      "llms.txt validation",
-    ],
+      "The kit fits any make, model or year. Your operator runs the machine from a site trailer, an office or another state.",
+    proof: ["Any make, model or year", "Mixed fleets", "Machine stays stock"],
     tone: "signal",
-    visualId: "search-intent",
-    visualLabel: "Search intent organized into clear landing-page targets",
+    visualId: "machine-agnostic-fitment",
+    visualLabel:
+      "Excavators of different makes and years, each fitted with the same kit",
     ...MARKETPLACE_SIZE,
   },
   {
-    id: "migration-system",
-    eyebrow: "1:1 website migrations",
-    title: "Migrate without",
-    accent: "starting over.",
+    id: "two-hour-install",
+    eyebrow: "Installs on site",
+    title: "Remote ready",
+    accent: "in about two hours.",
     description:
-      "Inventory every URL, preserve useful design and content, map redirects, and verify the new site before cutover.",
-    proof: ["URL map first", "Screenshot comparison", "Redirect verification"],
+      "Actuators clamp over the joysticks and pedals, and cameras mount on the machine. Unclamp the kit and the machine is back to stock.",
+    proof: ["About two hours", "Nothing cut or spliced", "Still works by hand"],
     tone: "tint",
-    visualId: "url-decisions",
-    visualLabel:
-      "Old URLs receiving reviewed preserve, redirect, or remove decisions",
+    visualId: "two-hour-install",
+    visualLabel: "The install steps ticking off to ready to operate",
     ...MARKETPLACE_SIZE,
   },
   {
-    id: "agent-ready",
-    eyebrow: "A repository agents can operate",
-    title: "Let agents ship",
-    accent: "with guardrails.",
+    id: "force-feedback",
+    eyebrow: "Force feedback",
+    title: "Feel the machine",
+    accent: "from somewhere else.",
     description:
-      "Explicit App Router pages, canonical project instructions, typed boundaries, and production launch checks keep every change inspectable.",
-    proof: ["Route-local composition", "Typed visual IDs", "Production audit"],
+      "The kit moves the machine's own hydraulic controls, so the operator feels the bucket meet rock through the joysticks.",
+    proof: ["Force feedback", "Engine sound", "Hydraulic feel"],
     tone: "signal",
-    visualId: "release-gates",
-    visualLabel:
-      "A release gate showing the production checks required before launch",
+    visualId: "force-feedback-hydraulic-feel",
+    visualLabel: "Resistance rising in the joystick as the bucket hits rock",
     ...MARKETPLACE_SIZE,
   },
 ] as const satisfies readonly LaunchAsset[];
