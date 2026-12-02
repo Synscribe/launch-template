@@ -41,7 +41,7 @@
  * globals.css before first use — do not define them here, because other
  * components will want them too:
  *
- *   --mint-deep   a dark mint that passes contrast on paper   (~#2f6b52)
+ *   --tint-deep   a dark tint that passes contrast on paper   (~#2f6b52)
  *   --signal-soft a pale signal wash for tint fills           (~#fbe4dc)
  *   --ink-soft    a step lighter than --ink-faint, for
  *                 inactive state and connector lines          (~#b9beba)
@@ -66,11 +66,11 @@ export const BRAND: {
   plate: { maxWidth: string; radius: string; shadow: string };
 } = {
   accents: {
-    // mint family — completion and supporting emphasis
+    // tint family — completion and supporting emphasis
     positive: {
-      fg: "var(--mint-deep)", // TODO_CLIENT_TOKEN: add --mint-deep to globals.css
-      tint: "var(--mint)",
-      solid: "var(--mint-strong)",
+      fg: "var(--tint-deep)", // TODO_CLIENT_TOKEN: add --tint-deep to globals.css
+      tint: "var(--tint)",
+      solid: "var(--tint-strong)",
     },
     // ink family — routing, coverage, infrastructure
     system: {

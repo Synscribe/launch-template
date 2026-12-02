@@ -6,8 +6,8 @@ const validFields = {
   name: "Raymond Yeh",
   email: "raymond@example.com",
   company: "Synscribe",
-  website: "example.com",
-  message: "We need to rebuild our website before the next launch.",
+  phone: "+1 (555) 010-2030",
+  message: "We run three excavators and want to try remote operation.",
 };
 
 describe("contact validation", () => {
@@ -17,7 +17,16 @@ describe("contact validation", () => {
     const result = validateContactFields(validFields);
 
     expect(result.fieldErrors).toEqual({});
-    expect(result.data?.website).toBe("https://example.com/");
+    expect(result.data?.phone).toBe("+1 (555) 010-2030");
+  });
+
+  it("accepts a blank phone number and rejects a malformed one", () => {
+    expect(
+      validateContactFields({ ...validFields, phone: "" }).fieldErrors,
+    ).toEqual({});
+    expect(
+      validateContactFields({ ...validFields, phone: "call me" }).fieldErrors,
+    ).toMatchObject({ phone: expect.any(String) });
   });
 
   it("returns field-specific errors", () => {

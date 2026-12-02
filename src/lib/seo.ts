@@ -7,6 +7,7 @@ export type PageMetadataInput = {
   description: string;
   path: string;
   imagePath?: string;
+  imageAlt?: string;
   noIndex?: boolean;
 };
 
@@ -14,11 +15,15 @@ export function absoluteUrl(path = "/"): string {
   return new URL(path, `${siteConfig.url}/`).toString();
 }
 
+/** Alt text for the shared social image, used by both the image and page tags. */
+export const shareImageAlt = `${siteConfig.name}: a remote operated excavator retrofit kit. Your operator runs the machine from somewhere else.`;
+
 export function createPageMetadata({
   title,
   description,
   path,
   imagePath = "/opengraph-image",
+  imageAlt = shareImageAlt,
   noIndex = false,
 }: PageMetadataInput): Metadata {
   const canonical = absoluteUrl(path);
@@ -36,13 +41,13 @@ export function createPageMetadata({
       siteName: siteConfig.name,
       title,
       description,
-      images: [{ url: image, width: 1200, height: 630 }],
+      images: [{ url: image, width: 1200, height: 630, alt: imageAlt }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [image],
+      images: [{ url: image, alt: imageAlt }],
     },
   };
 }

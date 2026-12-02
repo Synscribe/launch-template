@@ -17,10 +17,12 @@ describe("launch checklist", () => {
     );
 
     expect(checklist.items).toHaveLength(44);
-    expect(checklist.projectItems).toEqual([]);
+    expect(checklist.projectItems).toContainEqual(
+      expect.objectContaining({ id: "FEATURE-01", priority: "P1" }),
+    );
     expect(
       new Set(allChecklistItems(checklist).map((item) => item.id)).size,
-    ).toBe(44);
+    ).toBe(44 + checklist.projectItems.length);
     expect(checklist.items.find((item) => item.id === "SEO-02")?.priority).toBe(
       "P0",
     );

@@ -32,7 +32,7 @@ export function FeaturedPost({
 
       <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
         {label ? (
-          <Badge className="bg-mint/55 px-3 py-1 text-ink hover:bg-mint/55">
+          <Badge className="bg-tint/55 px-3 py-1 text-ink hover:bg-tint/55">
             {label}
           </Badge>
         ) : null}

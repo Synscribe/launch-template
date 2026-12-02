@@ -67,7 +67,7 @@ Use the current semantic palette rather than copying literal colors from another
 - canvas/paper for surfaces;
 - ink/ink-muted for hierarchy;
 - signal for the primary accent;
-- mint/mint-strong for completion and supporting emphasis;
+- tint/tint-strong for completion and supporting emphasis;
 - night for dark stages.
 
 Read the actual values before rendering an image because clients may replace every token.

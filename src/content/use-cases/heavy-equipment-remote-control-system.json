@@ -1,0 +1,156 @@
+{
+  "keyword": "heavy equipment remote control system",
+  "slug": "heavy-equipment-remote-control-system",
+  "anchor": "Heavy Equipment Remote Control System",
+  "title": "Heavy Equipment Remote Control System | Retrofit | RemoteOperative",
+  "description": "Heavy equipment remote control system retrofits from RemoteOperative convert existing excavators. Operate mixed fleets safely while retaining manual cab control.",
+  "h1": "Heavy Equipment Remote Control System for Excavator Fleets",
+  "paragraph": "RemoteOperative installs a heavy equipment remote control system on older excavators in hours, preserving manual control and native feel.",
+  "category": null,
+  "data": {
+    "cta": {
+      "title": "Put Your Existing Excavators to Work",
+      "buttonText": "Talk to an engineer",
+      "description": "Tell us what machines you are running. We will show you how the retrofit fits your fleet and walk through what remote operation looks like for your sites."
+    },
+    "faq": [
+      {
+        "answer": "No. RemoteOperative retrofits the excavators you already own. The kit installs in roughly two hours and is fully reversible, so your existing machines — whatever brand, age or mix — become remotely operable without replacement. The whole point is to make capital you have already spent start earning again.",
+        "question": "Do I have to buy new excavators to use a remote control system?"
+      },
+      {
+        "answer": "Yes, and that is the core engineering difference. Most remote control systems require access to the machine's electronic control bus. Most excavators — especially older models — do not have one, or have one that is proprietary to a single brand and generation. Because RemoteOperative mechanically actuates the machine's own joysticks and pedals, it is agnostic across make, model and year within hydraulic excavators. Mixed fleets and older iron are fully addressable.",
+        "question": "Will this remote control system work on my older or mixed-brand excavators?"
+      },
+      {
+        "answer": "Yes. Because the actuator physically moves the hydraulic controls the machine was designed around, the machine's native hydraulic feel is preserved and returned to the operator's joysticks as genuine bilateral haptic force feedback over the internet. The operator feels resistance when the bucket hits dense material and feels the load shift as they swing. This is not a vibration motor — it is the actual force from the machine's hydraulic circuit.",
+        "question": "Does the operator still feel the machine when using the remote control system?"
+      },
+      {
+        "answer": "Installation takes roughly two hours, on site. The machine does not need to go to a dealer or specialist facility. When the kit is removed, the machine returns to full stock condition with no permanent modification. Manual operation continues to work throughout — the machine is not taken out of service during or after the install.",
+        "question": "How long does it take to install the retrofit kit on an excavator?"
+      },
+      {
+        "answer": "No. RemoteOperative is not an autonomous system. A human operator is in control of the machine at all times. What changes is where that operator sits — out of the cab and into a safer or more convenient location. The machine does nothing on its own. A supervisor can take control at any point, but the machine is always under direct human command.",
+        "question": "Is this system autonomous? Does the excavator operate itself?"
+      },
+      {
+        "answer": "Yes. The software layer lets one operator handle multiple machines, including machines on different sites, from a single station. The minimum setup is a laptop and a pair of joysticks. A supervisor can monitor all activity and take control of any machine at any moment. Operator performance data is also captured alongside the control stream.",
+        "question": "Can one operator run multiple excavators or manage machines on different job sites?"
+      }
+    ],
+    "hero": {
+      "title": "Heavy Equipment Remote Control System for Your Excavators",
+      "description": "RemoteOperative retrofits your existing excavators into remotely operated machines — no new iron, no CAN-bus access required. Your operator runs the machine from a different room, with full control."
+    },
+    "features": {
+      "items": [
+        {
+          "id": "machine-agnostic-fitment",
+          "title": "Works Across Every Excavator You Own",
+          "eyebrow": "Fleet coverage",
+          "highlights": [
+            "Any make or model",
+            "Older iron included",
+            "Mixed fleets covered"
+          ],
+          "description": "Because the kit mechanically actuates the existing controls rather than intercepting electronics, it fits mixed-brand fleets and older iron alike. If it is a hydraulic excavator between roughly 1.5 and 90 tonnes, it is addressable."
+        },
+        {
+          "id": "mechanical-actuation",
+          "title": "No Electronic Control Access Needed",
+          "eyebrow": "How it works",
+          "highlights": [
+            "No CAN-bus required",
+            "Stock hydraulics untouched",
+            "No tuning or coding"
+          ],
+          "description": "Most excavators have no electronic control layer to intercept. The kit moves the joysticks and pedals the machine was built around, which drives the pilot hydraulic circuit exactly as a human hand would. No CAN-bus access, no spoofing, no compatibility risk."
+        },
+        {
+          "id": "two-hour-install",
+          "title": "On Your Site in About Two Hours",
+          "eyebrow": "Installation",
+          "highlights": [
+            "About two hours on site",
+            "Fully reversible removal",
+            "No downtime commitment"
+          ],
+          "description": "The install happens on site, by the crew already there, in roughly two hours. The machine returns to full stock condition when removed. There is no trial period risk — if it is not right, it comes off cleanly."
+        },
+        {
+          "id": "manual-operation-preserved",
+          "title": "Manual Operation Never Goes Away",
+          "eyebrow": "Flexibility",
+          "highlights": [
+            "Cab access unchanged",
+            "No lockout ever",
+            "Switches between modes freely"
+          ],
+          "description": "A regular operator can climb in and run the machine the same way they always have. Nothing is locked out or converted. Remote and manual mode coexist on the same machine, every shift."
+        },
+        {
+          "id": "multi-machine-multi-site",
+          "title": "One Station Many Machines Many Sites",
+          "eyebrow": "Supervision",
+          "highlights": [
+            "Multiple machines one screen",
+            "Cross-site operation",
+            "Supervisor override anytime"
+          ],
+          "description": "A single operator station can run several excavators, including machines spread across different jobsites, from one interface. A supervisor can take control of any machine at any moment."
+        }
+      ],
+      "title": "Why This Fits Any Excavator Fleet",
+      "description": "These five capabilities decide whether a remote control system works on your machines, for your operators, across your sites."
+    },
+    "problems": {
+      "items": [
+        {
+          "title": "Seats you cannot fill",
+          "description": "Open operator positions mean machines sit idle. Idle iron does not bill, and turned-down work goes to a competitor who found a body to put in a cab."
+        },
+        {
+          "title": "New equipment is not the answer",
+          "description": "Buying a newer remotely operable excavator means capital you may not have and a machine that does not match your existing fleet. The excavators you own are already paid for."
+        },
+        {
+          "title": "Mixed fleets block most retrofit kits",
+          "description": "Most remote control systems require electronic access to the machine. Older iron and mixed-brand fleets have no common control bus, leaving a large portion of your fleet unaddressable."
+        }
+      ],
+      "title": "You Already Own the Machines",
+      "description": "The problem is not equipment — it is getting a qualified person into the seat every morning."
+    },
+    "solution": {
+      "title": "Retrofit What You Own and Keep Digging",
+      "description": "RemoteOperative bolts onto the excavators you already have. The kit physically moves the machine's own joysticks and pedals, so it works across every make, model and age of hydraulic excavator in your fleet. Your operator moves out of the cab. Everything else stays the same."
+    },
+    "metaTitle": "Heavy Equipment Remote Control System | Retrofit | RemoteOperative",
+    "metaDescription": "Heavy equipment remote control system retrofits from RemoteOperative convert existing excavators. Operate mixed fleets safely while retaining manual cab control."
+  },
+  "searchIntent": {
+    "keyword": "heavy equipment remote control system",
+    "searchIntents": [
+      "A construction site manager struggling to fill operator positions who needs a reliable remote control system for their existing fleet of excavators to maintain productivity without incurring additional hiring costs.",
+      "An environmental contractor looking for a way to operate their excavators remotely as they face limitations due to labor shortages; they want a solution that integrates with their mixed-brand equipment while preserving the machine's native feel.",
+      "A project supervisor at a demolition company trying to oversee multiple job sites simultaneously, needing a remote control system to operate excavators from a distance and ensure safety without losing control of the machinery.",
+      "A fleet owner dealing with older excavators that lack modern electronic controls, seeking a remote operation system that can retrofit their existing machines while allowing for manual operation and keeping costs down."
+    ]
+  },
+  "seoMetadata": {
+    "h1": "Heavy Equipment Remote Control System for Excavator Fleets",
+    "metaTitle": "Heavy Equipment Remote Control System | Retrofit | RemoteOperative",
+    "h1Paragraph": "RemoteOperative installs a heavy equipment remote control system on older excavators in hours, preserving manual control and native feel.",
+    "metaDescription": "Heavy equipment remote control system retrofits from RemoteOperative convert existing excavators. Operate mixed fleets safely while retaining manual cab control."
+  },
+  "finalMetadata": {
+    "slug": "heavy-equipment-remote-control-system",
+    "anchor": "Heavy Equipment Remote Control System",
+    "category": null,
+    "generatedAt": "2026-12-02T13:46:09.667Z"
+  },
+  "id": "cmx66ci2p000hl307fu86zl8g",
+  "createdAt": "2026-12-02T13:41:25.249Z",
+  "updatedAt": "2026-12-02T13:46:09.669Z"
+}

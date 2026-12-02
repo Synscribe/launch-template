@@ -3,32 +3,22 @@ import Image, { type ImageProps } from "next/image";
 
 import { VISUAL_IDS, type VisualId } from "../../lib/visuals";
 
-import {
-  BuyerJourneysVisual,
-  ConversionPathVisual,
-  InformationArchitectureVisual,
-  InternalLinksVisual,
-  MeasurementPlanVisual,
-  MonitoringVisual,
-  OfferAndAudienceVisual,
-  PageMeaningVisual,
-  ProofAndTrustVisual,
-  ReleaseGatesVisual,
-  ReusablePagesVisual,
-  SaasHeroVisual,
-  SearchIntentVisual,
-  SeoLandingHeroVisual,
-  StartupHeroVisual,
-  UrlDecisionsVisual,
-  UrlInventoryVisual,
-} from "./placeholder-visual-components";
-
-export type VisualStatus = "project" | "template-placeholder";
+import MechanicalActuationVisual from "./visuals/mechanical-actuation.client";
+import MachineAgnosticFitmentVisual from "./visuals/machine-agnostic-fitment.client";
+import TwoHourInstallVisual from "./visuals/two-hour-install.client";
+import ManualOperationPreservedVisual from "./visuals/manual-operation-preserved.client";
+import ForceFeedbackVisual from "./visuals/force-feedback-hydraulic-feel.client";
+import EngineAudioVisual from "./visuals/engine-audio.client";
+import RemoteStartStopVisual from "./visuals/remote-start-stop.client";
+import MultiMachineMultiSiteVisual from "./visuals/multi-machine-multi-site.client";
+import SupervisorTakeoverVisual from "./visuals/supervisor-takeover-safety.client";
+import CameraSensorStackVisual from "./visuals/camera-sensor-stack.client";
+import LowLatencyLinkVisual from "./visuals/low-latency-link.client";
+import LosAndNlosVisual from "./visuals/los-and-nlos.client";
 
 type VisualMetadata = {
   label: string;
   motionPattern: string | null;
-  status: VisualStatus;
 };
 
 type ComponentVisualSource = VisualMetadata & {
@@ -44,124 +34,80 @@ type ImageVisualSource = VisualMetadata & {
 
 export type VisualSource = ComponentVisualSource | ImageVisualSource;
 
-const staticTemplateVisual = {
-  motionPattern: null,
-  status: "template-placeholder",
-} as const;
-
-const visualSources = {
-  "placeholder-website-migration-overview": {
-    ...staticTemplateVisual,
-    kind: "image",
-    label: "Website migration overview",
-    src: "/media/uses/placeholder-website-migration-overview.svg",
-    alt: "A reviewed route map connecting old website URLs to their launch destinations.",
-  },
-  "saas-rebuild-overview": {
-    ...staticTemplateVisual,
+const visualSources: Record<VisualId, VisualSource> = {
+  "mechanical-actuation": {
     kind: "component",
-    label: "SaaS website rebuild overview",
-    component: SaasHeroVisual,
+    label: "Mechanical actuation",
+    motionPattern: "mirrored linkage",
+    component: MechanicalActuationVisual,
   },
-  "startup-launch-overview": {
-    ...staticTemplateVisual,
+  "machine-agnostic-fitment": {
     kind: "component",
-    label: "Startup launch overview",
-    component: StartupHeroVisual,
+    label: "Machine-agnostic fitment",
+    motionPattern: "machine morph, fixed kit",
+    component: MachineAgnosticFitmentVisual,
   },
-  "seo-landing-page-overview": {
-    ...staticTemplateVisual,
+  "two-hour-install": {
     kind: "component",
-    label: "SEO landing-page overview",
-    component: SeoLandingHeroVisual,
+    label: "Two-hour install",
+    motionPattern: "snap-on assembly",
+    component: TwoHourInstallVisual,
   },
-  "url-inventory": {
-    ...staticTemplateVisual,
+  "manual-operation-preserved": {
     kind: "component",
-    label: "URL inventory",
-    component: UrlInventoryVisual,
+    label: "Manual operation preserved",
+    motionPattern: "seat swap",
+    component: ManualOperationPreservedVisual,
   },
-  "url-decisions": {
+  "force-feedback-hydraulic-feel": {
     kind: "component",
-    label: "URL decisions",
-    motionPattern: "handoff arrow",
-    status: "template-placeholder",
-    component: UrlDecisionsVisual,
+    label: "Force feedback and hydraulic feel",
+    motionPattern: "rock-hit kickback",
+    component: ForceFeedbackVisual,
   },
-  "page-meaning": {
-    ...staticTemplateVisual,
+  "engine-audio": {
     kind: "component",
-    label: "Page meaning",
-    component: PageMeaningVisual,
+    label: "Engine audio",
+    motionPattern: "playhead sound clip",
+    component: EngineAudioVisual,
   },
-  "release-gates": {
-    ...staticTemplateVisual,
+  "remote-start-stop": {
     kind: "component",
-    label: "Release gates",
-    component: ReleaseGatesVisual,
+    label: "Remote start and stop",
+    motionPattern: "switch and wake",
+    component: RemoteStartStopVisual,
   },
-  "post-launch-monitoring": {
+  "multi-machine-multi-site": {
     kind: "component",
-    label: "Post-launch monitoring",
-    motionPattern: "staggered chart reveal",
-    status: "template-placeholder",
-    component: MonitoringVisual,
+    label: "Multi-machine, multi-site",
+    motionPattern: "link hop",
+    component: MultiMachineMultiSiteVisual,
   },
-  "offer-and-audience": {
-    ...staticTemplateVisual,
+  "supervisor-takeover-safety": {
     kind: "component",
-    label: "Offer and audience",
-    component: OfferAndAudienceVisual,
+    label: "Supervisor takeover and safety",
+    motionPattern: "zone breach and takeover",
+    component: SupervisorTakeoverVisual,
   },
-  "conversion-path": {
-    ...staticTemplateVisual,
+  "camera-sensor-stack": {
     kind: "component",
-    label: "Conversion path",
-    component: ConversionPathVisual,
+    label: "Camera and sensor stack",
+    motionPattern: "camera tune-in",
+    component: CameraSensorStackVisual,
   },
-  "proof-and-trust": {
-    ...staticTemplateVisual,
+  "low-latency-link": {
     kind: "component",
-    label: "Proof and trust",
-    component: ProofAndTrustVisual,
+    label: "Low-latency link",
+    motionPattern: "braided streams",
+    component: LowLatencyLinkVisual,
   },
-  "measurement-plan": {
-    ...staticTemplateVisual,
+  "los-and-nlos": {
     kind: "component",
-    label: "Measurement plan",
-    component: MeasurementPlanVisual,
+    label: "Line of sight and out of sight",
+    motionPattern: "pull-back zoom",
+    component: LosAndNlosVisual,
   },
-  "buyer-journeys": {
-    ...staticTemplateVisual,
-    kind: "component",
-    label: "Buyer journeys",
-    component: BuyerJourneysVisual,
-  },
-  "information-architecture": {
-    ...staticTemplateVisual,
-    kind: "component",
-    label: "Information architecture",
-    component: InformationArchitectureVisual,
-  },
-  "reusable-pages": {
-    ...staticTemplateVisual,
-    kind: "component",
-    label: "Reusable pages",
-    component: ReusablePagesVisual,
-  },
-  "search-intent": {
-    ...staticTemplateVisual,
-    kind: "component",
-    label: "Search intent",
-    component: SearchIntentVisual,
-  },
-  "internal-links": {
-    ...staticTemplateVisual,
-    kind: "component",
-    label: "Internal links",
-    component: InternalLinksVisual,
-  },
-} satisfies Record<VisualId, VisualSource>;
+};
 
 export const VISUAL_ENTRIES = VISUAL_IDS.map((id) => ({
   id,
@@ -194,7 +140,7 @@ export function ProjectVisual({
 
   return (
     <figure
-      className="relative aspect-[4/3] min-w-0 overflow-hidden rounded-[1.75rem] border border-ink/10 bg-paper shadow-[0_24px_70px_rgba(29,41,38,0.07)]"
+      className="relative aspect-[4/3] min-w-0 overflow-hidden rounded-[1.75rem] border border-ink/10 bg-paper shadow-[0_24px_70px_rgba(23,20,12,0.07)]"
       data-visual-id={id}
     >
       <Image

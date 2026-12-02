@@ -1,97 +1,85 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  getAllUseCases,
-  getGroupedUseCases,
-  getUseCaseBySlug,
-  getUseCaseGroups,
-} from "./use-cases";
+import { getAllUseCases, parseUseCase } from "./use-cases";
+
+function validFile() {
+  const feature = (id: string) => ({
+    id,
+    eyebrow: "Core technology",
+    title: "A feature title",
+    description: "What the feature does for this page.",
+    highlights: ["One", "Two", "Three"],
+  });
+  return {
+    slug: "example-page",
+    keyword: "example keyword",
+    anchor: "Example Page",
+    title: "Example | RemoteOperative",
+    description: "Example description.",
+    updatedAt: "2026-12-02T13:44:01.367Z",
+    data: {
+      metaTitle: "Example Page | Any Make | RemoteOperative",
+      metaDescription: "Example meta description.",
+      hero: { title: "Example hero", description: "Hero description." },
+      problems: {
+        title: "Problems",
+        description: "Why it hurts.",
+        items: [1, 2, 3].map((n) => ({
+          title: `Problem ${n}`,
+          description: "Detail.",
+        })),
+      },
+      solution: { title: "Solution", description: "How it helps." },
+      features: {
+        title: "Features",
+        description: "Five features.",
+        items: [
+          feature("mechanical-actuation"),
+          feature("machine-agnostic-fitment"),
+          feature("two-hour-install"),
+          feature("manual-operation-preserved"),
+          feature("engine-audio"),
+        ],
+      },
+      faq: [1, 2, 3, 4, 5].map((n) => ({
+        question: `Question ${n}?`,
+        answer: "Answer.",
+      })),
+      cta: { title: "CTA", description: "Next step.", buttonText: "Book" },
+    },
+  };
+}
 
 describe("use-case content", () => {
-  it("loads every drop-in JSON file as validated content", async () => {
-    const useCases = await getAllUseCases();
-
-    expect(useCases).toHaveLength(4);
-    expect(useCases.map((useCase) => useCase.metadata.slug)).toEqual([
-      "saas-website-rebuilds",
-      "seo-landing-pages",
-      "startup-launches",
-      "website-migrations",
-    ]);
-
-    const websiteMigration = useCases.find(
-      (useCase) => useCase.metadata.slug === "website-migrations",
-    );
-    expect(websiteMigration).toMatchObject({
-      metadata: {
-        slug: "website-migrations",
-        anchor: "Website migrations",
-        group: "migrations-and-rebuilds",
-        title: "Website migrations that protect SEO and working URLs",
-      },
-      cta: {
-        label: "See the launch workflow",
-      },
-    });
-    expect(websiteMigration).not.toHaveProperty("order");
-    expect(websiteMigration).not.toHaveProperty("seo");
-    expect(websiteMigration).not.toHaveProperty("risks");
-    expect(websiteMigration).not.toHaveProperty("closing");
-    expect(websiteMigration?.cta).not.toHaveProperty("href");
-    expect(websiteMigration?.hero.visualId).toBe(
-      "placeholder-website-migration-overview",
-    );
-    expect(websiteMigration?.solution.items).toHaveLength(5);
-    expect(
-      websiteMigration?.solution.items.map((item) => item.visualId),
-    ).toEqual([
-      "url-inventory",
-      "url-decisions",
-      "page-meaning",
-      "release-gates",
-      "post-launch-monitoring",
-    ]);
-    expect(websiteMigration?.solution.items[0]).not.toHaveProperty("evidence");
-    expect(websiteMigration?.faq.items).toHaveLength(4);
-
-    for (const useCase of useCases) {
-      expect(useCase.hero.visualId).toBeTruthy();
-      expect(useCase.solution.items).toHaveLength(5);
-      expect(useCase.faq.items).toHaveLength(4);
-    }
+  it("parses a valid page and strips the brand from the meta title", () => {
+    const page = parseUseCase(validFile(), "example-page.json");
+    expect(page.metaTitle).toBe("Example Page | Any Make");
+    expect(page.features.items).toHaveLength(5);
   });
 
-  it("uses the group manifest order and resolves group memberships", async () => {
-    const groups = await getUseCaseGroups();
-    const groupedUseCases = await getGroupedUseCases();
-
-    expect(groups.map((group) => group.slug)).toEqual([
-      "migrations-and-rebuilds",
-      "startup-launches",
-      "technical-seo",
-    ]);
-    expect(
-      groupedUseCases.map((group) => ({
-        slug: group.slug,
-        useCases: group.useCases.map((useCase) => useCase.metadata.slug),
-      })),
-    ).toEqual([
-      {
-        slug: "migrations-and-rebuilds",
-        useCases: ["saas-website-rebuilds", "website-migrations"],
-      },
-      {
-        slug: "startup-launches",
-        useCases: ["startup-launches"],
-      },
-      {
-        slug: "technical-seo",
-        useCases: ["seo-landing-pages"],
-      },
-    ]);
+  it("rejects an unknown feature ID", () => {
+    const file = validFile();
+    file.data.features.items[0].id = "workflow-autonomy";
+    expect(() => parseUseCase(file, "example-page.json")).toThrow(
+      /features\.items\[0\]\.id/,
+    );
   });
 
-  it("returns undefined for a slug that has no JSON document", async () => {
-    await expect(getUseCaseBySlug("missing-use-case")).resolves.toBeUndefined();
+  it("rejects a repeated feature ID", () => {
+    const file = validFile();
+    file.data.features.items[1].id = "mechanical-actuation";
+    expect(() => parseUseCase(file, "example-page.json")).toThrow(
+      /five different feature IDs/,
+    );
+  });
+
+  it("requires the slug to match the file name", () => {
+    expect(() => parseUseCase(validFile(), "other.json")).toThrow(/slug/);
+  });
+
+  it("loads every page in the content folder", async () => {
+    const pages = await getAllUseCases();
+    expect(pages.length).toBeGreaterThan(0);
+    expect(new Set(pages.map((page) => page.slug)).size).toBe(pages.length);
   });
 });

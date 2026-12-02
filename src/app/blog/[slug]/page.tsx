@@ -106,7 +106,7 @@ async function Article({ params }: BlogPostPageProps) {
           >
             <div>
               {category ? (
-                <Badge className="bg-mint px-3 py-1 text-ink hover:bg-mint">
+                <Badge className="bg-tint px-3 py-1 text-ink hover:bg-tint">
                   {category}
                 </Badge>
               ) : null}

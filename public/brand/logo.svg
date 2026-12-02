@@ -1,25 +1,25 @@
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  viewBox="0 0 512 512"
+  viewBox="0 0 48 48"
   width="512"
   height="512"
   role="img"
   aria-labelledby="logo-title logo-desc"
 >
-  <title id="logo-title">Launch Template</title>
+  <title id="logo-title">RemoteOperative</title>
   <desc id="logo-desc">
-    TEMPLATE_PLACEHOLDER_LOGO — template brand mark. Replace with the client's
-    approved logo before launch.
+    A joystick with an orange knob sending a signal, on a black tile.
   </desc>
-  <rect width="512" height="512" rx="144" fill="#17201f" />
+  <rect width="48" height="48" rx="13" fill="#17140c" />
+  <rect x="9" y="35" width="22" height="5" rx="2.5" fill="#ffc61a" />
+  <path d="M15 35l3-5h6l3 5z" fill="#ffc61a" />
+  <path d="M21 31l5-14" stroke="#ffc61a" stroke-linecap="round" stroke-width="3.5" />
+  <circle cx="27" cy="15" r="5" fill="#e8430a" />
   <path
-    d="M104 452q148 8 240-100"
+    d="M31.5 8.1A8 8 0 0 1 35 15M33.5 4.2A12.5 12.5 0 0 1 39.5 15"
     fill="none"
-    stroke="#bfe3d1"
-    stroke-width="20"
+    stroke="#e8430a"
     stroke-linecap="round"
-    opacity="0.75"
+    stroke-width="2.5"
   />
-  <path d="M136 152h240v64H288v176h-64V216H136z" fill="#f5f2ea" />
-  <circle cx="376" cy="376" r="56" fill="#df5028" />
 </svg>

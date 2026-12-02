@@ -8,8 +8,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { buttonVariants } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import styles from "@/components/rig/illustration.module.css";
+import { LinkedRig } from "@/components/rig/rig-loops.client";
+import { StationFront, WearableUnit } from "@/components/rig/rig-parts";
 import {
   buildBreadcrumbJsonLd,
   buildFaqJsonLd,
@@ -17,9 +18,9 @@ import {
   serializeJsonLd,
 } from "@/lib/seo";
 import { getAllUseCases, getUseCaseBySlug } from "@/lib/use-cases";
+import { cn } from "@/lib/utils";
 
 import { UseCaseVisual } from "./_components/use-case-visual";
-import styles from "./use-case.module.css";
 
 type UseCasePageProps = {
   params: Promise<{ slug: string }>;
@@ -29,7 +30,7 @@ export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const useCases = await getAllUseCases();
-  return useCases.map((useCase) => ({ slug: useCase.metadata.slug }));
+  return useCases.map((useCase) => ({ slug: useCase.slug }));
 }
 
 export async function generateMetadata({
@@ -40,10 +41,56 @@ export async function generateMetadata({
   if (!useCase) notFound();
 
   return createPageMetadata({
-    title: useCase.metadata.title,
-    description: useCase.metadata.description,
-    path: `/uses/${useCase.metadata.slug}`,
+    title: useCase.metaTitle,
+    description: useCase.metaDescription,
+    path: `/uses/${useCase.slug}`,
   });
+}
+
+/** The operator station is the same on every page, so it is fixed here rather than in content. */
+const operatorOptions = [
+  {
+    title: "Laptop and joysticks",
+    text: "Set up on any desk, in a site trailer or an office.",
+    label:
+      "A laptop showing the view from the cab camera, with a joystick on each side.",
+    viewBox: "0 0 520 320",
+    Drawing: StationFront,
+  },
+  {
+    title: "Wearable control unit",
+    text: "Strap it on and operate standing up, within sight of the machine.",
+    label:
+      "A person in a hard hat wearing a control unit at the waist, with a hand on each of its two joysticks.",
+    viewBox: "0 0 520 420",
+    Drawing: WearableUnit,
+  },
+];
+
+const heading =
+  "font-display text-4xl leading-[1] tracking-[-0.03em] text-balance sm:text-5xl lg:text-6xl";
+const eyebrow = "text-xs font-bold tracking-[0.18em] uppercase";
+const shell = "mx-auto w-full max-w-7xl px-5 sm:px-8";
+
+function CtaButton({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <Link
+      className={cn(
+        "inline-flex items-center gap-2 rounded-full bg-signal px-7 py-4 text-base font-bold text-white transition-transform hover:-translate-y-0.5 hover:bg-signal-strong",
+        className,
+      )}
+      href="/contact"
+    >
+      {children}
+      <ArrowRightIcon aria-hidden="true" className="size-4" />
+    </Link>
+  );
 }
 
 export default async function UseCasePage({ params }: UseCasePageProps) {
@@ -51,230 +98,259 @@ export default async function UseCasePage({ params }: UseCasePageProps) {
   const useCase = await getUseCaseBySlug(slug);
   if (!useCase) notFound();
 
-  const path = `/uses/${useCase.metadata.slug}`;
-  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-    { name: "Home", path: "/" },
-    { name: "Uses", path: "/uses" },
-    { name: useCase.metadata.anchor, path },
-  ]);
-  const faqJsonLd = buildFaqJsonLd(useCase.faq.items);
+  const path = `/uses/${useCase.slug}`;
+  const jsonLd = [
+    buildBreadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Uses", path: "/uses" },
+      { name: useCase.anchor, path },
+    ]),
+    buildFaqJsonLd(useCase.faq),
+  ];
 
   return (
     <main id="main-content">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
-      <section className={`${styles.hero} border-b border-ink/10`}>
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pt-14 pb-24 sm:px-8 sm:pt-16 sm:pb-28 lg:pt-20">
-          <div className="grid items-start gap-14 lg:grid-cols-[1.18fr_0.82fr] lg:gap-20">
-            <div>
-              <h1 className="max-w-4xl text-balance font-display text-[clamp(3rem,5.6vw,5.5rem)] leading-[0.94] tracking-[-0.04em]">
-                {useCase.hero.title}
-              </h1>
-              <p className="mt-6 max-w-2xl text-lg leading-8 font-medium text-ink sm:text-xl sm:leading-9">
-                {useCase.hero.summary}
-              </p>
-
-              <div className="mt-8">
-                <Link
-                  href="#solution"
-                  className={buttonVariants({
-                    size: "lg",
-                    className:
-                      "h-auto rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-paper hover:-translate-y-0.5 hover:bg-ink/85",
-                  })}
-                >
-                  See what gets delivered
-                  <ArrowDownIcon data-icon="inline-end" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-
-            <UseCaseVisual id={useCase.hero.visualId} priority />
-          </div>
-        </div>
-      </section>
-
-      <section id="problem" className="scroll-mt-24 bg-paper py-24 sm:py-32">
-        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-          <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-24">
-            <div>
-              <h2 className="max-w-xl text-balance font-display text-4xl leading-[1] tracking-[-0.035em] sm:text-5xl">
-                {useCase.problem.title}
-              </h2>
-            </div>
-            <p className="max-w-2xl self-end text-lg leading-8 text-ink-muted">
-              {useCase.problem.introduction}
-            </p>
-          </div>
-
-          <div className="mt-16 grid border-y border-ink/10 md:grid-cols-3">
-            {useCase.problem.items.map((item) => (
-              <article
-                className="border-b border-ink/10 py-8 last:border-b-0 md:border-r md:border-b-0 md:px-8 md:py-10 md:last:border-r-0 md:first:pl-0"
-                key={item.title}
-              >
-                <h3 className="text-lg font-semibold tracking-tight">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm leading-6 text-ink-muted">
-                  {item.description}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="solution"
-        className={`${styles.solution} scroll-mt-24 border-y border-ink/10 py-24 sm:py-32`}
-      >
-        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
-            <div>
-              <h2 className="max-w-3xl text-balance font-display text-4xl leading-[1] tracking-[-0.035em] sm:text-5xl">
-                {useCase.solution.title}
-              </h2>
-            </div>
-            <p className="max-w-2xl self-end text-lg leading-8 text-ink-muted">
-              {useCase.solution.introduction}
-            </p>
-          </div>
-
-          <div className="mt-20 border-t border-ink/10">
-            {useCase.solution.items.map((capability) => (
-              <article
-                className={`${styles.capabilityRow} scroll-mt-24 py-20 sm:py-28`}
-                id={capability.visualId}
-                key={capability.visualId}
-              >
-                <div className={styles.capabilityCopy}>
-                  <h3 className="max-w-xl text-balance font-display text-3xl leading-[1.04] tracking-[-0.03em] sm:text-4xl">
-                    {capability.title}
-                  </h3>
-                  <p className="mt-4 text-xs font-bold tracking-[0.14em] text-signal-strong uppercase">
-                    {capability.category}
-                  </p>
-                  <p className="mt-5 max-w-xl text-base leading-8 text-ink-muted">
-                    {capability.description}
-                  </p>
-                  <ul className="mt-7 space-y-4">
-                    {capability.highlights.map((highlight) => (
-                      <li
-                        className="flex max-w-xl gap-3 text-sm leading-6 text-ink"
-                        key={highlight}
-                      >
-                        <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-mint text-ink">
-                          <CheckIcon className="size-3" aria-hidden="true" />
-                        </span>
-                        {highlight}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <UseCaseVisual id={capability.visualId} />
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="method"
-        className={`${styles.method} scroll-mt-24 py-24 text-paper sm:py-32`}
-      >
-        <div className="mx-auto grid w-full max-w-7xl gap-16 px-5 sm:px-8 lg:grid-cols-[0.76fr_1.24fr] lg:gap-24">
+      {/* Hero */}
+      <section aria-labelledby="hero-title" className="pt-8 sm:pt-12 lg:pt-14">
+        <div
+          className={cn(
+            shell,
+            "grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-14",
+          )}
+        >
           <div>
-            <h2 className="max-w-xl text-balance font-display text-4xl leading-[1] tracking-[-0.035em] sm:text-5xl">
-              {useCase.method.title}
+            <nav aria-label="Breadcrumb">
+              <ol className="flex flex-wrap items-center gap-2 text-sm font-semibold text-ink-muted">
+                <li>
+                  <Link className="hover:text-ink" href="/uses">
+                    Uses
+                  </Link>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li aria-current="page" className="text-signal-strong">
+                  {useCase.anchor}
+                </li>
+              </ol>
+            </nav>
+            <h1
+              className="mt-5 font-display text-[clamp(2.4rem,4.2vw,3.9rem)] leading-[0.96] tracking-[-0.04em] text-balance"
+              id="hero-title"
+            >
+              {useCase.hero.title}
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-8 font-medium">
+              {useCase.hero.description}
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <CtaButton>{useCase.cta.buttonText}</CtaButton>
+              <a
+                className="inline-flex items-center gap-2 text-base font-bold underline decoration-2 underline-offset-4"
+                href="#features"
+              >
+                See the features
+                <ArrowDownIcon aria-hidden="true" className="size-4" />
+              </a>
+            </div>
+          </div>
+          <div
+            className={cn(
+              styles.stage,
+              styles.stageNight,
+              styles.grid,
+              "p-3 sm:p-5",
+            )}
+          >
+            <LinkedRig layout="stacked" />
+          </div>
+        </div>
+        <div aria-hidden="true" className="mt-12 hazard-stripe lg:mt-16" />
+      </section>
+
+      {/* Problems */}
+      <section
+        aria-labelledby="problems-title"
+        className="bg-night py-20 text-paper lg:py-28"
+      >
+        <div className={shell}>
+          <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-14">
+            <h2 className={cn(heading, "text-canvas")} id="problems-title">
+              {useCase.problems.title}
             </h2>
-            <p className="mt-5 max-w-xl text-base leading-7 text-white/70">
-              {useCase.method.introduction}
+            <p className="text-lg leading-8 text-paper/85">
+              {useCase.problems.description}
             </p>
           </div>
-
-          <ol className="border-t border-white/15">
-            {useCase.method.steps.map((step) => (
+          <ol className="mt-12 grid gap-4 md:grid-cols-3">
+            {useCase.problems.items.map((problem, index) => (
               <li
-                className="grid grid-cols-[3.5rem_1fr] gap-4 border-b border-white/15 py-7 sm:grid-cols-[4.5rem_0.7fr_1fr] sm:gap-7 sm:py-8"
-                key={step.number}
+                className="flex flex-col rounded-[1.5rem] border-2 border-paper/35 p-7"
+                key={problem.title}
               >
-                <span className="font-display text-3xl text-mint sm:text-4xl">
-                  {step.number}
+                <span
+                  aria-hidden="true"
+                  className="font-display text-4xl leading-none text-signal"
+                >
+                  {String(index + 1).padStart(2, "0")}
                 </span>
-                <h3 className="text-base font-semibold sm:pt-1.5">
-                  {step.title}
+                <h3 className="mt-5 text-xl leading-7 font-bold text-canvas">
+                  {problem.title}
                 </h3>
-                <p className="col-start-2 text-sm leading-6 text-white/70 sm:col-start-3 sm:pt-1.5">
-                  {step.description}
+                <p className="mt-3 text-base leading-7 text-paper/80">
+                  {problem.description}
                 </p>
               </li>
             ))}
           </ol>
         </div>
       </section>
+      <div aria-hidden="true" className="hazard-stripe" />
 
-      <section id="outcomes" className="scroll-mt-24 py-24 sm:py-32">
-        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-          <div className="max-w-4xl">
-            <h2 className="text-balance font-display text-4xl leading-[1] tracking-[-0.035em] sm:text-5xl">
-              {useCase.outcomes.title}
+      {/* Solution and the operator station */}
+      <section
+        aria-labelledby="solution-title"
+        className="border-b-2 border-ink bg-paper py-20 lg:py-28"
+      >
+        <div className={shell}>
+          <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-14">
+            <h2 className={heading} id="solution-title">
+              {useCase.solution.title}
             </h2>
+            <p className="text-lg leading-8 text-ink-muted">
+              {useCase.solution.description}
+            </p>
           </div>
-
-          <div className="mt-14 grid overflow-hidden rounded-2xl border border-ink/10 bg-paper md:grid-cols-3">
-            {useCase.outcomes.items.map((item) => (
-              <article
-                className="border-b border-ink/10 p-8 last:border-0 md:border-r md:border-b-0 md:p-9 md:last:border-r-0"
-                key={item.title}
-              >
-                <h3 className="text-lg font-semibold tracking-tight">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm leading-6 text-ink-muted">
-                  {item.description}
+          <h3 className="mt-16 font-display text-3xl tracking-[-0.03em]">
+            Two ways to operate
+          </h3>
+          <ul className="mt-8 grid gap-6 md:grid-cols-2">
+            {operatorOptions.map(({ title, text, label, viewBox, Drawing }) => (
+              <li className="flex min-w-0 flex-col" key={title}>
+                <div
+                  className={cn(
+                    styles.stage,
+                    styles.grid,
+                    "flex flex-1 items-center border-2 border-ink p-4 sm:p-6",
+                  )}
+                >
+                  <svg
+                    aria-label={label}
+                    className={styles.svg}
+                    role="img"
+                    viewBox={viewBox}
+                  >
+                    <Drawing />
+                  </svg>
+                </div>
+                <p className="mt-4 text-xl font-bold tracking-tight">{title}</p>
+                <p className="mt-1 text-base leading-7 text-ink-muted">
+                  {text}
                 </p>
-              </article>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
+      {/* Features */}
       <section
-        id="faq"
-        className={`${styles.faq} scroll-mt-24 border-y border-ink/10 py-24 sm:py-32`}
+        aria-labelledby="features-title"
+        className="scroll-mt-16 py-20 lg:py-28"
+        id="features"
       >
-        <div className="mx-auto grid w-full max-w-7xl gap-16 px-5 sm:px-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-24">
-          <div>
-            <h2 className="max-w-xl text-balance font-display text-4xl leading-[1] tracking-[-0.035em] sm:text-5xl">
-              {useCase.faq.title}
+        <div className={shell}>
+          <div className="max-w-3xl">
+            <h2 className={heading} id="features-title">
+              {useCase.features.title}
             </h2>
-            <p className="mt-5 max-w-lg text-base leading-7 text-ink-muted">
-              {useCase.faq.introduction}
+            <p className="mt-6 text-lg leading-8 text-ink-muted">
+              {useCase.features.description}
             </p>
           </div>
 
-          <div className="border-t border-ink/15">
-            {useCase.faq.items.map((item) => (
-              <details className={styles.faqItem} key={item.question}>
-                <summary className="grid cursor-pointer grid-cols-[1fr_1.5rem] gap-4 py-5 sm:py-6">
-                  <span className="text-base leading-7 font-semibold sm:text-lg">
-                    {item.question}
-                  </span>
+          <ol className="mt-14 grid gap-6 lg:gap-8">
+            {useCase.features.items.map((feature, index) => (
+              <li
+                className="grid overflow-hidden rounded-[2rem] border-2 border-ink bg-paper lg:grid-cols-2"
+                key={feature.id}
+              >
+                <div
+                  className={cn(
+                    "flex flex-col justify-center p-7 sm:p-10 lg:p-12",
+                    index % 2 === 1 && "lg:order-2",
+                  )}
+                >
+                  <p className={cn(eyebrow, "flex items-center gap-3")}>
+                    <span className="font-display text-2xl tracking-normal text-signal">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-signal-strong">
+                      {feature.eyebrow}
+                    </span>
+                  </p>
+                  <h3 className="mt-4 font-display text-3xl leading-[1.02] tracking-[-0.03em] text-balance sm:text-4xl">
+                    {feature.title}
+                  </h3>
+                  <p className="mt-5 max-w-lg text-base leading-7 text-ink-muted">
+                    {feature.description}
+                  </p>
+                  <ul className="mt-7 grid gap-3">
+                    {feature.highlights.map((highlight) => (
+                      <li
+                        className="flex items-center gap-3 text-base font-semibold"
+                        key={highlight}
+                      >
+                        <span className="grid size-6 shrink-0 place-items-center rounded-full bg-ink text-canvas">
+                          <CheckIcon aria-hidden="true" className="size-3.5" />
+                        </span>
+                        {highlight}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div
+                  className={cn(
+                    "flex items-center justify-center border-t-2 border-ink bg-canvas p-6 sm:p-10 lg:border-t-0",
+                    index % 2 === 1 ? "lg:border-r-2" : "lg:border-l-2",
+                  )}
+                >
+                  <div className="w-full max-w-[420px]">
+                    <UseCaseVisual id={feature.id} />
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Questions */}
+      <section
+        aria-labelledby="questions-title"
+        className="border-t-2 border-ink bg-paper py-20 lg:py-28"
+      >
+        <div className={cn(shell, "grid gap-10 lg:grid-cols-[1fr_1.4fr]")}>
+          <h2 className={heading} id="questions-title">
+            Questions contractors ask
+          </h2>
+          <div className="border-t-2 border-ink">
+            {useCase.faq.map((item) => (
+              <details
+                className="group border-b-2 border-ink"
+                key={item.question}
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-xl font-bold tracking-tight [&::-webkit-details-marker]:hidden">
+                  <h3>{item.question}</h3>
                   <PlusIcon
-                    className={`${styles.faqIcon} mt-1 size-5 text-ink-faint`}
                     aria-hidden="true"
+                    className="size-6 shrink-0 transition-transform group-open:rotate-45"
                   />
                 </summary>
-                <p className="max-w-2xl pr-8 pb-6 text-sm leading-7 text-ink-muted sm:text-base sm:leading-8">
+                <p className="max-w-2xl pb-7 text-base leading-7 text-ink-muted">
                   {item.answer}
                 </p>
               </details>
@@ -283,33 +359,23 @@ export default async function UseCasePage({ params }: UseCasePageProps) {
         </div>
       </section>
 
-      <section className="py-24 sm:py-28">
-        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-          <Card
-            className={`${styles.closingCard} gap-0 rounded-2xl border-0 p-7 py-7 text-white ring-0 sm:p-10 sm:py-10`}
+      {/* Closing action */}
+      <div aria-hidden="true" className="hazard-stripe" />
+      <section
+        aria-labelledby="closing-title"
+        className="bg-night py-20 text-paper lg:py-28"
+      >
+        <div className={cn(shell, "text-center")}>
+          <h2
+            className="mx-auto max-w-4xl font-display text-5xl leading-[0.96] tracking-[-0.04em] text-balance text-canvas sm:text-6xl lg:text-7xl"
+            id="closing-title"
           >
-            <CardContent className="grid gap-10 px-0 lg:grid-cols-[1fr_auto] lg:items-end">
-              <div>
-                <h2 className="max-w-4xl text-balance font-display text-3xl leading-[1.02] tracking-[-0.035em] sm:text-5xl">
-                  {useCase.cta.title}
-                </h2>
-                <p className="mt-5 max-w-2xl text-base leading-7 text-white">
-                  {useCase.cta.description}
-                </p>
-              </div>
-              <Link
-                href={useCase.cta.href ?? "/contact"}
-                className={buttonVariants({
-                  size: "lg",
-                  className:
-                    "h-auto rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-signal-strong hover:-translate-y-0.5 hover:bg-white/90",
-                })}
-              >
-                {useCase.cta.label}
-                <ArrowRightIcon data-icon="inline-end" aria-hidden="true" />
-              </Link>
-            </CardContent>
-          </Card>
+            {useCase.cta.title}
+          </h2>
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-paper/85">
+            {useCase.cta.description}
+          </p>
+          <CtaButton className="mt-9">{useCase.cta.buttonText}</CtaButton>
         </div>
       </section>
     </main>

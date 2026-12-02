@@ -72,3 +72,33 @@ If none of the twenty fits, build a new one rather than bending a close-enough p
 write it into this table afterwards, with the claim it carries and the component that
 demonstrates it. A pattern that is not written down here gets rebuilt slightly differently next
 time, and the set stops feeling like a set.
+
+## RemoteOperative feature inventory (added 2 Dec 2026)
+
+Twelve more patterns, one per feature ID in `src/lib/visuals.ts`. Source files live in
+`src/components/visuals/visuals/<id>.client.tsx`. They are line-drawn scenes in the style of
+the home page excavator (`src/components/rig/rig-parts.tsx`).
+
+| Pattern                      | The claim it carries                                   | Feature ID                      |
+| ---------------------------- | ------------------------------------------------------ | ------------------------------- |
+| **Mirrored linkage**         | the kit moves the machine's own joystick to match      | `mechanical-actuation`          |
+| **Machine morph, fixed kit** | the machine changes, the kit in the cab stays the same | `machine-agnostic-fitment`      |
+| **Snap-on assembly**         | parts clamp on to "ready", then unclamp back to stock  | `two-hour-install`              |
+| **Seat swap**                | remote and in-seat control hand over with no lock-out  | `manual-operation-preserved`    |
+| **Rock-hit kickback**        | the joystick pushes back when the bucket meets rock    | `force-feedback-hydraulic-feel` |
+| **Playhead sound clip**      | the operator hears the engine load up and tracks slip  | `engine-audio`                  |
+| **Switch and wake**          | the station starts and stops the engine                | `remote-start-stop`             |
+| **Link hop**                 | one station moves between machines on several jobsites | `multi-machine-multi-site`      |
+| **Zone breach and takeover** | a person is detected and the supervisor takes control  | `supervisor-takeover-safety`    |
+| **Camera tune-in**           | several camera angles on one operator screen           | `camera-sensor-stack`           |
+| **Braided streams**          | controls, video and feedback share one checked link    | `low-latency-link`              |
+| **Pull-back zoom**           | the operator moves from within sight to another state  | `los-and-nlos`                  |
+
+Traps found while building them:
+
+- Plain SVG attributes are not a start value for framer keyframes on `cx`, `cy`, `r`, `opacity`
+  or `strokeDashoffset`. Pass `initial={{ … }}`.
+- framer can override a pixel `transformOrigin` on an SVG `motion.g`. Animate line endpoints, or
+  write the `transform` attribute from a motion value.
+- A spring accepts only two keyframes. Use a tween for `[1, 0.9, 1]`.
+- Round computed coordinates, or server and client markup differ and hydration fails.

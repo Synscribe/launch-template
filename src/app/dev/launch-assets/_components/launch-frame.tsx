@@ -7,10 +7,10 @@ import { defaultOrganizationLogoPath } from "@/lib/seo";
 import type { LaunchAsset } from "../_lib/launch-assets";
 
 const toneClasses = {
-  mint: {
+  tint: {
     accent: "text-ink",
-    ornament: "bg-mint/55",
-    wash: "bg-mint/30",
+    ornament: "bg-tint/55",
+    wash: "bg-tint/30",
   },
   signal: {
     accent: "text-signal-strong",
@@ -91,7 +91,7 @@ export function LaunchFrame({ asset }: { asset: LaunchAsset }) {
 
           <div
             aria-label={asset.visualLabel}
-            className={`relative flex min-h-[500px] items-center justify-center rounded-[34px] border border-white/80 p-9 shadow-[0_28px_80px_rgba(29,41,38,0.10)] ${tone.wash}`}
+            className={`relative flex min-h-[500px] items-center justify-center rounded-[34px] border border-white/80 p-9 shadow-[0_28px_80px_rgba(23,20,12,0.10)] ${tone.wash}`}
             role="img"
           >
             <div

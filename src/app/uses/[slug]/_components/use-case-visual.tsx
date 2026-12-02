@@ -1,12 +1,7 @@
 import { ProjectVisual } from "@/components/visuals/project-visual";
-import type { UseCaseVisualId } from "@/lib/use-cases";
+import type { VisualId } from "@/lib/visuals";
 
-export function UseCaseVisual({
-  id,
-  priority = false,
-}: {
-  id: UseCaseVisualId;
-  priority?: boolean;
-}) {
-  return <ProjectVisual id={id} priority={priority} />;
+/** Places a feature's visual on a use-case page. The visual itself comes from the shared resolver. */
+export function UseCaseVisual({ id }: { id: VisualId }) {
+  return <ProjectVisual id={id} />;
 }

@@ -5,7 +5,6 @@ import {
   ProjectVisual,
   VISUAL_ENTRIES,
 } from "@/components/visuals/project-visual";
-import { getAllUseCases } from "@/lib/use-cases";
 import type { VisualId } from "@/lib/visuals";
 
 type VisualPlacement = {
@@ -13,25 +12,9 @@ type VisualPlacement = {
   label: string;
 };
 
-export default async function VisualInventoryPage() {
-  const useCases = await getAllUseCases();
+export default function VisualInventoryPage() {
+  // Placements are rebuilt from the new use-case content with the /uses pages.
   const placements = new Map<VisualId, VisualPlacement[]>();
-
-  for (const useCase of useCases) {
-    const href = `/uses/${useCase.metadata.slug}`;
-    const heroPlacements = placements.get(useCase.hero.visualId) ?? [];
-    heroPlacements.push({ href, label: `${useCase.metadata.anchor} hero` });
-    placements.set(useCase.hero.visualId, heroPlacements);
-
-    for (const capability of useCase.solution.items) {
-      const capabilityPlacements = placements.get(capability.visualId) ?? [];
-      capabilityPlacements.push({
-        href,
-        label: `${useCase.metadata.anchor}: ${capability.title}`,
-      });
-      placements.set(capability.visualId, capabilityPlacements);
-    }
-  }
 
   return (
     <main className="bg-canvas px-5 py-14 sm:px-8 lg:py-20" id="main-content">
@@ -52,14 +35,13 @@ export default async function VisualInventoryPage() {
             Feature and illustration inventory
           </h1>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-ink-muted">
-            This page renders the one typed visual source map used by the site
-            and launch assets. Replace every template placeholder, inspect
-            motion in the browser, and separately emulate reduced motion before
-            approval.
+            One visual per feature ID in the use-case pages. The same visual
+            appears wherever a page selects that feature. Check the loop in the
+            browser, then check it again with reduced motion turned on.
           </p>
         </header>
 
-        <div className="mt-12 grid gap-x-7 gap-y-12 lg:grid-cols-2">
+        <div className="mt-10 grid gap-x-7 gap-y-12 lg:grid-cols-2">
           {VISUAL_ENTRIES.map((entry, index) => {
             const visualPlacements = placements.get(entry.id) ?? [];
             return (
@@ -80,11 +62,6 @@ export default async function VisualInventoryPage() {
                   <div className="flex flex-wrap justify-end gap-2">
                     <span className="rounded-full border border-ink/10 bg-paper px-3 py-1.5 text-[10px] font-bold tracking-[0.1em] text-ink-muted uppercase">
                       {entry.kind}
-                    </span>
-                    <span className="rounded-full border border-signal/15 bg-signal/5 px-3 py-1.5 text-[10px] font-bold tracking-[0.1em] text-signal-strong uppercase">
-                      {entry.status === "template-placeholder"
-                        ? "Template placeholder"
-                        : "Project visual"}
                     </span>
                   </div>
                 </div>

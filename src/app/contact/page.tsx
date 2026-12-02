@@ -13,19 +13,36 @@ import { ContactForm } from "./_components/contact-form";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Contact",
+  title: "Book a Demo",
   description:
-    "Tell us about the website you want to migrate, rebuild, or launch.",
+    "Book a demo of the RemoteOperative excavator retrofit kit. Tell us the make, model and year of your machine and we will show you what an install involves.",
   path: "/contact",
 });
 
 const usefulDetails = [
-  "What you are building or changing",
-  "Your current website, if there is one",
-  "Any launch date or constraint that matters",
+  "The make, model and year of your excavator",
+  "How many machines you want to fit",
+  "The kind of work you want to run remotely",
 ];
 
-export default function ContactPage() {
+/** Reads one short value from the home page's "Check your excavator" form. */
+function shortValue(value: string | string[] | undefined) {
+  const text = Array.isArray(value) ? value[0] : value;
+  return (text ?? "").replace(/\s+/g, " ").trim().slice(0, 60);
+}
+
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const params = await searchParams;
+  const excavator = [params.year, params.make, params.model]
+    .map(shortValue)
+    .filter(Boolean)
+    .join(" ");
+  const initialMessage = excavator ? `My excavator: ${excavator}.\n\n` : "";
+
   const deliveryConfigured = isContactDeliveryConfigured();
   const turnstile = turnstileConfiguration();
 
@@ -40,15 +57,21 @@ export default function ContactPage() {
         <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
           <div>
             <p className="text-sm font-semibold tracking-[0.16em] text-signal-strong uppercase">
-              Start a project
+              Book a demo
             </p>
-            <h1 className="mt-5 max-w-2xl text-balance font-display text-5xl leading-[0.96] tracking-[-0.045em] sm:text-6xl lg:text-7xl">
-              Tell us what you&apos;re building.
+            <h1 className="mt-5 max-w-2xl text-balance font-display text-5xl leading-[0.96] tracking-[-0.035em] sm:text-6xl">
+              Tell us about your fleet
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-8 text-ink-muted">
-              Moving an old site? Rebuilding one? Starting fresh? Share the
-              basics so we can understand the work.
+              We will show you the kit and the operator station, and tell you
+              what an install on your machine involves.
             </p>
+            {excavator ? (
+              <p className="mt-5 max-w-xl rounded-2xl border-2 border-ink bg-paper px-5 py-4 text-base leading-7 font-semibold">
+                Your {excavator} is already in the message. Add your name and
+                email, and we will tell you what an install involves.
+              </p>
+            ) : null}
 
             <div className="mt-10 hidden border-t border-ink/15 pt-7 lg:block">
               <p className="text-sm font-semibold">It helps to include:</p>
@@ -58,7 +81,7 @@ export default function ContactPage() {
                     className="flex items-start gap-3 text-sm leading-6 text-ink-muted"
                     key={detail}
                   >
-                    <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-mint text-ink">
+                    <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-tint text-ink">
                       <CheckIcon className="size-3" aria-hidden="true" />
                     </span>
                     {detail}
@@ -71,6 +94,7 @@ export default function ContactPage() {
           <div className="self-start overflow-hidden rounded-[var(--radius-card)] border border-ink/10 bg-paper p-5 shadow-[var(--shadow-card)] sm:p-8 lg:p-10">
             <ContactForm
               deliveryConfigured={deliveryConfigured}
+              initialMessage={initialMessage}
               turnstileAction={
                 turnstile.enabled ? TURNSTILE_CONTACT_ACTION : undefined
               }

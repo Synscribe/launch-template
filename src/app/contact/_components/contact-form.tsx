@@ -25,6 +25,8 @@ import { elapsedSince } from "@/lib/form-timing";
 
 type ContactFormProps = {
   deliveryConfigured: boolean;
+  /** Starting text for the message, such as the excavator from the home page form. */
+  initialMessage?: string;
   turnstileAction?: string;
   turnstileSiteKey?: string;
 };
@@ -35,7 +37,7 @@ const initialFields: ContactFields = {
   name: "",
   email: "",
   company: "",
-  website: "",
+  phone: "",
   message: "",
 };
 
@@ -44,10 +46,14 @@ const fieldClassName =
 
 export function ContactForm({
   deliveryConfigured,
+  initialMessage = "",
   turnstileAction,
   turnstileSiteKey,
 }: ContactFormProps) {
-  const [fields, setFields] = useState<ContactFields>(initialFields);
+  const [fields, setFields] = useState<ContactFields>({
+    ...initialFields,
+    message: initialMessage,
+  });
   const [fieldErrors, setFieldErrors] = useState<ContactFieldErrors>({});
   const [state, setState] = useState<SubmissionState>("idle");
   const [formError, setFormError] = useState("");
@@ -132,14 +138,14 @@ export function ContactForm({
   if (state === "success") {
     return (
       <div
-        className="-m-5 bg-mint/25 p-5 sm:-m-8 sm:p-8 lg:-m-10 lg:p-10"
+        className="-m-5 bg-tint/25 p-5 sm:-m-8 sm:p-8 lg:-m-10 lg:p-10"
         role="status"
       >
         <h2 className="max-w-lg font-display text-3xl leading-tight tracking-[-0.03em] sm:text-4xl">
-          Thank you. We&apos;ve received your message.
+          Thanks. We have your demo request.
         </h2>
         <p className="mt-4 max-w-md leading-7 text-ink-muted">
-          We&apos;ll get back to you within 1–3 working days.
+          We will be in touch by phone or email to set up a time.
         </p>
 
         <div className="mt-8 border-t border-ink/10 pt-6">
@@ -189,7 +195,7 @@ export function ContactForm({
           />
         </Field>
 
-        <Field id="email" label="Work email" error={fieldErrors.email} required>
+        <Field id="email" label="Email" error={fieldErrors.email} required>
           <input
             aria-invalid={Boolean(fieldErrors.email)}
             aria-describedby={fieldErrors.email ? "email-error" : undefined}
@@ -221,20 +227,19 @@ export function ContactForm({
           />
         </Field>
 
-        <Field id="website" label="Current website" error={fieldErrors.website}>
+        <Field id="phone" label="Phone" error={fieldErrors.phone}>
           <input
-            aria-invalid={Boolean(fieldErrors.website)}
-            aria-describedby={fieldErrors.website ? "website-error" : undefined}
-            autoComplete="url"
+            aria-invalid={Boolean(fieldErrors.phone)}
+            aria-describedby={fieldErrors.phone ? "phone-error" : undefined}
+            autoComplete="tel"
             className={fieldClassName}
-            id="website"
-            inputMode="url"
-            maxLength={CONTACT_LIMITS.website}
-            name="website"
-            onChange={(event) => updateField("website", event.target.value)}
-            placeholder="example.com"
-            type="url"
-            value={fields.website}
+            id="phone"
+            inputMode="tel"
+            maxLength={CONTACT_LIMITS.phone}
+            name="phone"
+            onChange={(event) => updateField("phone", event.target.value)}
+            type="tel"
+            value={fields.phone}
           />
         </Field>
       </div>
@@ -242,7 +247,7 @@ export function ContactForm({
       <div className="mt-5">
         <Field
           id="message"
-          label="What do you need?"
+          label="Your excavator and what you need"
           error={fieldErrors.message}
           required
         >
@@ -258,7 +263,7 @@ export function ContactForm({
             maxLength={CONTACT_LIMITS.message}
             name="message"
             onChange={(event) => updateField("message", event.target.value)}
-            placeholder="Tell us what you are launching, rebuilding, or moving."
+            placeholder="Tell us the make, model and year of your excavator, and what you want to use it for."
             required
             value={fields.message}
           />
@@ -299,7 +304,7 @@ export function ContactForm({
       ) : null}
 
       <Button
-        className="mt-7 h-auto w-full rounded-full bg-signal px-6 py-3.5 text-base font-semibold text-white shadow-[0_8px_28px_rgba(224,78,34,0.2)] hover:bg-signal-strong sm:w-auto"
+        className="mt-7 h-auto w-full rounded-full bg-signal px-6 py-3.5 text-base font-semibold text-white shadow-[0_8px_28px_rgba(232,67,10,0.2)] hover:bg-signal-strong sm:w-auto"
         disabled={
           !deliveryConfigured ||
           state === "sending" ||
@@ -307,7 +312,7 @@ export function ContactForm({
         }
         type="submit"
       >
-        {state === "sending" ? "Sending…" : "Send message"}
+        {state === "sending" ? "Sending…" : "Request a demo"}
         {state !== "sending" ? (
           <ArrowRightIcon data-icon="inline-end" aria-hidden="true" />
         ) : null}
