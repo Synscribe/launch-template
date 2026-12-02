@@ -12,6 +12,8 @@ Do not edit `docs/launch/checklist.md` directly or create a second SEO guide or 
 
 ## Brand voice
 
+Use [concise-product-copy](.agents/skills/concise-product-copy/SKILL.md) when writing or auditing public page copy. Review SEO, customer problems, proof and clarity together; record launch findings in the existing checklist.
+
 Use plain English, short sentences, and concrete outcomes. The reader should understand a heading on the first pass.
 
 - Lead with the reader's problem, desired result, or next action. Explain the implementation after the value is clear.
