@@ -18,6 +18,7 @@ import {
 
 const sections = [
   { id: "name", label: "Name" },
+  { id: "logo", label: "Logo" },
   { id: "voice", label: "Voice" },
   { id: "words", label: "Words" },
   { id: "claims", label: "Claims" },
@@ -201,6 +202,136 @@ const motionRules = [
   {
     title: "A composed still",
     text: "With reduced motion on, or without JavaScript, each drawing holds a finished mid-dig frame.",
+  },
+] as const;
+
+/* ── Logo concepts. Each is a 48 × 48 mark built from the brand tokens. ── */
+
+type MarkProps = { className?: string };
+
+/** A: one joystick, tilted, with signal arcs leaving the knob. */
+function MarkSignalStick({ className }: MarkProps) {
+  return (
+    <svg aria-hidden="true" className={className} viewBox="0 0 48 48">
+      <rect fill="var(--night)" height="48" rx="13" width="48" />
+      <rect fill="var(--canvas)" height="5" rx="2.5" width="22" x="9" y="35" />
+      <path d="M15 35l3-5h6l3 5z" fill="var(--canvas)" />
+      <path
+        d="M21 31l5-14"
+        stroke="var(--canvas)"
+        strokeLinecap="round"
+        strokeWidth="3.5"
+      />
+      <circle cx="27" cy="15" fill="var(--signal)" r="5" />
+      <path
+        d="M31.5 8.1A8 8 0 0 1 35 15M33.5 4.2A12.5 12.5 0 0 1 39.5 15"
+        fill="none"
+        stroke="var(--signal)"
+        strokeLinecap="round"
+        strokeWidth="2.5"
+      />
+    </svg>
+  );
+}
+
+/** B: the excavator's own pilot grip, with an orange thumb button. */
+function MarkGrip({ className }: MarkProps) {
+  return (
+    <svg aria-hidden="true" className={className} viewBox="0 0 48 48">
+      <rect fill="var(--canvas)" height="48" rx="13" width="48" />
+      <rect fill="var(--ink)" height="5" rx="2.5" width="24" x="12" y="36" />
+      <path d="M17 36l3-4h8l3 4z" fill="var(--ink)" />
+      <g transform="rotate(14 24 33)">
+        <rect fill="var(--ink)" height="10" rx="1.5" width="4" x="22" y="23" />
+        <rect
+          fill="var(--ink)"
+          height="20"
+          rx="6.5"
+          width="13"
+          x="17.5"
+          y="6"
+        />
+        <circle cx="24" cy="11.5" fill="var(--signal)" r="2.8" />
+        <rect
+          fill="var(--canvas)"
+          height="5"
+          rx="1"
+          width="2"
+          x="19.5"
+          y="16"
+        />
+      </g>
+    </svg>
+  );
+}
+
+/** C: the pair of joysticks every excavator cab has, both pushed. */
+function MarkTwinSticks({ className }: MarkProps) {
+  return (
+    <svg aria-hidden="true" className={className} viewBox="0 0 48 48">
+      <rect fill="var(--night)" height="48" rx="13" width="48" />
+      <rect fill="var(--canvas)" height="5" rx="2.5" width="32" x="8" y="35" />
+      <path
+        d="M17 35l-4-17M31 35l4-17"
+        stroke="var(--canvas)"
+        strokeLinecap="round"
+        strokeWidth="3.5"
+      />
+      <circle cx="12.5" cy="15" fill="var(--signal)" r="5" />
+      <circle cx="35.5" cy="15" fill="var(--signal)" r="5" />
+    </svg>
+  );
+}
+
+/** D: a stick pushed to the edge of its gate, which doubles as the O. */
+function MarkGate({ className }: MarkProps) {
+  return (
+    <svg aria-hidden="true" className={className} viewBox="0 0 48 48">
+      <rect fill="var(--night)" height="48" rx="13" width="48" />
+      <circle
+        cx="24"
+        cy="24"
+        fill="none"
+        r="14.5"
+        stroke="var(--canvas)"
+        strokeWidth="4"
+      />
+      <path
+        d="M24 28l5-11"
+        stroke="var(--canvas)"
+        strokeLinecap="round"
+        strokeWidth="3.5"
+      />
+      <circle cx="24" cy="28" fill="var(--canvas)" r="3.5" />
+      <circle cx="30" cy="15" fill="var(--signal)" r="5" />
+    </svg>
+  );
+}
+
+const logoConcepts = [
+  {
+    id: "A",
+    name: "Signal stick",
+    note: "One joystick sending a signal. Says remote and controls in one shape, and stays clear as a 16px favicon.",
+    Mark: MarkSignalStick,
+  },
+  {
+    id: "B",
+    name: "Pilot grip",
+    note: "The grip an operator holds in the cab, thumb button in orange. The most recognisable to people who run excavators.",
+    Mark: MarkGrip,
+  },
+  {
+    id: "C",
+    name: "Twin sticks",
+    note: "Both joysticks pushed at once, the way an excavator is actually driven. Symmetrical and bold, less specific to remote.",
+    Mark: MarkTwinSticks,
+  },
+  {
+    id: "D",
+    name: "Gate",
+    note: "A stick pushed against its gate, which reads as the O in Operative. The most abstract, and the easiest to pair with the name.",
+    Mark: MarkGate,
   },
 ] as const;
 
@@ -432,6 +563,61 @@ export default function BrandPage() {
               </dd>
             </div>
           </dl>
+        </section>
+
+        {/* Logo concepts */}
+        <section
+          aria-labelledby="logo-title"
+          className="scroll-mt-24"
+          id="logo"
+        >
+          <SectionHeading
+            eyebrow="Logo concepts"
+            id="logo-title"
+            title="Four joystick marks to choose from"
+          >
+            Each mark is drawn from the brand colours: black and yellow for the
+            machine, orange for the part we add. They are shown large, at
+            favicon size, and beside the name.
+          </SectionHeading>
+          <ul className="mt-10 grid gap-5 md:grid-cols-2">
+            {logoConcepts.map(({ id, name, note, Mark }) => (
+              <li
+                className="flex flex-col gap-6 rounded-[1.5rem] border border-ink/10 bg-paper p-7"
+                key={id}
+              >
+                <div className="flex items-end gap-5">
+                  <Mark className="size-28 shrink-0" />
+                  <div className="flex items-end gap-3 pb-1">
+                    <Mark className="size-8" />
+                    <Mark className="size-4" />
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+                  <div className="flex min-w-0 items-center gap-2.5 rounded-xl bg-canvas px-4 py-3">
+                    <Mark className="size-7 shrink-0" />
+                    <span className="truncate font-semibold tracking-tight">
+                      RemoteOperative
+                    </span>
+                  </div>
+                  <div className="flex min-w-0 items-center gap-2.5 rounded-xl bg-night px-4 py-3 text-paper">
+                    <Mark className="size-7 shrink-0" />
+                    <span className="truncate font-semibold tracking-tight">
+                      RemoteOperative
+                    </span>
+                  </div>
+                </div>
+                <div>
+                  <p className="text-xl font-bold tracking-tight">
+                    {id}. {name}
+                  </p>
+                  <p className="mt-2 text-base leading-7 text-ink-muted">
+                    {note}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* Voice */}

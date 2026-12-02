@@ -10,7 +10,7 @@
  */
 
 import { useAnimationFrame, useInView, useReducedMotion } from "framer-motion";
-import { useRef, type RefObject } from "react";
+import { useRef, type CSSProperties, type RefObject } from "react";
 
 import {
   ActuatorCloseup,
@@ -100,29 +100,38 @@ function linkAttrs(pose: Pose, seconds: number): RigAttrs {
 const LINKED_LAYOUTS = {
   wide: {
     viewBox: "0 44 1200 556",
-    room: { x: 40, y: 214, width: 410, height: 306 },
+    labelSize: 11,
+    room: { x: 40, y: 214, width: 410, height: 306, rx: 14 },
     station: "translate(70 520)",
     machine: "translate(500 520)",
-    command: "M 262 310 C 262 96 672 40 672 250",
-    feedback: "M 282 310 C 282 136 652 80 652 250",
+    command: "M 262 310 C 262 96 672 40 672 238",
+    feedback: "M 282 322 C 282 136 652 80 652 250",
+    // Arrowheads: the command arrives at the machine, feedback at the operator.
+    commandHead: "666,236 678,236 672,247",
+    feedbackHead: "276,312 288,312 282,323",
     commandLabel: { x: 376, y: 96 },
     feedbackLabel: { x: 420, y: 196 },
     seat: { leader: "M 668 346 L 610 300 L 520 300", x: 668, y: 346 },
     seatLabel: { x: 520, y: 290 },
-    readout: { label: 1010, value: 1150, y: 84 },
+    readout: { label: 1010, value: 1150, y: 84, gap: 20 },
   },
+  // The machine fills the frame. The operator is a small inset above the cab,
+  // and the two lines run straight down to the antenna, side by side.
   stacked: {
-    viewBox: "0 0 800 820",
-    room: { x: 185, y: 40, width: 410, height: 306 },
-    station: "translate(215 346)",
-    machine: "translate(50 760)",
-    command: "M 250 346 C 250 420 222 420 222 490",
-    feedback: "M 290 346 C 290 430 202 430 202 490",
-    commandLabel: { x: 120, y: 404 },
-    feedbackLabel: { x: 300, y: 404 },
-    seat: { leader: "M 218 586 L 160 540 L 60 540", x: 218, y: 586 },
-    seatLabel: { x: 60, y: 530 },
-    readout: { label: 640, value: 780, y: 60 },
+    viewBox: "0 0 800 780",
+    labelSize: 14,
+    room: { x: 100, y: 56, width: 246, height: 184, rx: 10 },
+    station: "translate(118 240) scale(0.6)",
+    machine: "translate(34 700) scale(1.1)",
+    command: "M 208 240 L 208 372",
+    feedback: "M 238 254 L 238 386",
+    commandHead: "201,370 215,370 208,384",
+    feedbackHead: "231,256 245,256 238,242",
+    commandLabel: { x: 194, y: 318, textAnchor: "end" },
+    feedbackLabel: { x: 254, y: 318 },
+    seat: { leader: "M 219 509 L 180 464 L 40 464", x: 219, y: 509 },
+    seatLabel: { x: 40, y: 452 },
+    readout: { label: 590, value: 760, y: 76, gap: 24 },
   },
 } as const;
 
@@ -159,10 +168,11 @@ export function LinkedRig({
       className={className ? `${styles.svg} ${className}` : styles.svg}
       ref={ref}
       role="img"
+      style={{ "--ill-label-size": `${place.labelSize}px` } as CSSProperties}
       viewBox={place.viewBox}
     >
       {/* The operator's room. */}
-      <rect className={styles.thin} rx={14} {...place.room} />
+      <rect className={styles.thin} {...place.room} />
       <text className={styles.label} x={place.room.x + 4} y={place.room.y - 14}>
         Operator station
       </text>
@@ -185,6 +195,8 @@ export function LinkedRig({
         data-rig="feedback"
         opacity={stillLink.feedback.opacity}
       />
+      <polygon className={styles.commandHead} points={place.commandHead} />
+      <polygon className={styles.feedbackHead} points={place.feedbackHead} />
       <text className={styles.labelKit} {...place.commandLabel}>
         Command
       </text>
@@ -221,7 +233,7 @@ export function LinkedRig({
             <text
               className={styles.label}
               x={place.readout.label}
-              y={place.readout.y + row * 20}
+              y={place.readout.y + row * place.readout.gap}
             >
               {label}
             </text>
@@ -230,7 +242,7 @@ export function LinkedRig({
               data-rig={name}
               textAnchor="end"
               x={place.readout.value}
-              y={place.readout.y + row * 20}
+              y={place.readout.y + row * place.readout.gap}
             >
               {degrees(value)}
             </text>

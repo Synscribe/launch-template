@@ -221,14 +221,16 @@ export default function HomePage() {
               Retrofit kit for hydraulic excavators
             </p>
             <h1
-              className="mt-5 font-display text-[clamp(2.4rem,4.4vw,4.1rem)] leading-[0.96] tracking-[-0.04em] text-balance"
+              className="mt-5 font-display text-[clamp(2.4rem,4.2vw,3.9rem)] leading-[0.96] tracking-[-0.04em] text-balance"
               id="hero-title"
             >
-              Remote operated excavator retrofit for the machine you already own
+              Remote operated excavator retrofit kit for your fleet
             </h1>
-            <p className="mt-6 max-w-xl text-xl leading-8 font-medium">
-              Run your excavator from an office or another state. The kit fits
-              any make, model or year and installs in about two hours.
+            <p className="mt-6 max-w-xl text-lg leading-8 font-medium">
+              RemoteOperative lets your operator run the hydraulic excavator you
+              already own from a site trailer, an office, or another state. The
+              kit fits any make, model or year, installs in about two hours, and
+              the machine still works by hand.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
               <DemoButton />

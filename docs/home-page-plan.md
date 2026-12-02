@@ -49,8 +49,8 @@ Ten sections, which is the top of the recipe's budget. Do not add an eleventh wi
 ### 1. Hero
 
 - **Eyebrow:** Retrofit kit for hydraulic excavators
-- **H1:** Remote operated excavator retrofit for the machine you already own
-- **Paragraph:** Run your excavator from an office or another state. The kit fits any make, model or year and installs in about two hours. (Shortened on 2 December 2026 at the owner's request. Text sits left, the stacked operator-and-machine animation sits right.)
+- **H1:** Remote operated excavator retrofit kit for your fleet
+- **Paragraph:** RemoteOperative lets your operator run the hydraulic excavator you already own from a site trailer, an office, or another state. The kit fits any make, model or year, installs in about two hours, and the machine still works by hand. (Text sits left, the stacked operator-and-machine animation sits right.)
 - **Primary button:** Book a demo → `/contact`
 - **Secondary link:** See how it works → `#how-it-works`
 - **Visual:** the "Empty seat" hero loop (see Animation).
