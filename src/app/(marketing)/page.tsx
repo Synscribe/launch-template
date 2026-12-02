@@ -308,6 +308,13 @@ export default function HomePage() {
               else. RemoteOperative does it by working the controls the way a
               hand does. Here is what happens in the cab.
             </p>
+            <Link
+              className="mt-5 inline-flex items-center gap-2 font-bold underline decoration-2 underline-offset-4"
+              href="/feature/mechanical-actuation"
+            >
+              See how the controls move
+              <ArrowRightIcon aria-hidden="true" className="size-4" />
+            </Link>
           </div>
 
           <div className="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-14">
