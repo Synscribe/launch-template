@@ -43,7 +43,7 @@ export function PostCard({
 
       <CardContent className="flex flex-1 flex-col px-6 py-6 sm:px-7 sm:py-7">
         {label ? (
-          <Badge className="bg-mint/55 px-3 py-1 text-ink hover:bg-mint/55">
+          <Badge className="bg-tint/55 px-3 py-1 text-ink hover:bg-tint/55">
             {label}
           </Badge>
         ) : null}

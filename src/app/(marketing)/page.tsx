@@ -1,468 +1,611 @@
-import { PlusIcon } from "lucide-react";
+import { ArrowDownIcon, ArrowRightIcon, PlusIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import styles from "@/components/rig/illustration.module.css";
+import { ActuatorLoop, LinkedRig } from "@/components/rig/rig-loops.client";
+import { StationFront, WearableUnit } from "@/components/rig/rig-parts";
 import { siteConfig } from "@/config/site";
 import { buildFaqJsonLd, createPageMetadata, serializeJsonLd } from "@/lib/seo";
-
-import styles from "./home.module.css";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "A practical Next.js template for agentic websites",
+  title: "Remote Operated Excavator Retrofit Kit",
   description: siteConfig.description,
   path: "/",
 });
 
-const signals = [
-  ["Identity", "Client brand is set"],
-  ["Routes", "Every URL has a home"],
-  ["Search", "Pages can be crawled"],
-  ["Migration", "Old URLs are mapped"],
-  ["Launch", "Checks are recorded"],
+const problems = [
+  "A job you turned down because you couldn't staff it.",
+  "A senior operator who can run a machine but can't climb into one.",
+  "An excavator that has sat idle for months.",
 ];
 
-const trustStack = ["Next.js", "TypeScript", "shadcn/ui", "PostHog"];
-
-const principles = [
+const steps = [
   {
-    number: "01",
-    title: "Pages are easy to find",
-    body: "Open a route and see its copy, metadata, and layout. No catch-all renderer or hidden block registry.",
+    title: "Your cab stays stock",
+    text: "The joysticks, pedals and hydraulics stay as the manufacturer built them. Nothing is cut, spliced or reprogrammed.",
   },
   {
-    number: "02",
-    title: "Features are easy to remove",
-    body: "Blog, use cases, and PostHog are ordinary code. Delete the files and links when a project does not need them.",
+    title: "The kit goes on in about two hours",
+    text: "Actuators clamp over the joysticks and pedals. Cameras mount on the machine. The kit comes off again the same way.",
   },
   {
-    number: "03",
-    title: "Important checks come first",
-    body: "Brand, indexability, routes, redirects, and forms can block launch. Nice-to-have experiments can wait.",
+    title: "Your operator's hand moves the real joystick",
+    text: "Each movement at the operator station travels to the cab, where the actuator moves the machine's own joystick. The load on the machine travels back, so the operator feels it.",
+  },
+  {
+    title: "Climb in and run it by hand any time",
+    text: "The kit never locks the controls. Anyone can get in the seat and operate the machine the usual way.",
   },
 ];
 
-const priorities = [
+const operatorOptions = [
   {
-    tier: "P0",
-    label: "Protect the launch",
-    description:
-      "Fix anything that can lose traffic, break trust, or stop a visitor from completing the main action.",
-    items: [
-      "Brand and production domain",
-      "Indexability",
-      "Routes and redirects",
-    ],
+    title: "Laptop and joysticks",
+    text: "Set up on any desk, in a site trailer or an office.",
+    label:
+      "A laptop showing the view from the cab camera, with a joystick on each side.",
+    viewBox: "0 0 520 320",
+    Drawing: StationFront,
   },
   {
-    tier: "P1",
-    label: "Polish the experience",
-    description:
-      "Improve the experience once the launch risks are under control.",
-    items: ["Structured data", "Social previews", "Accessibility review"],
-  },
-  {
-    tier: "P2",
-    label: "Add what the project needs",
-    description:
-      "Add advanced discovery and content tools only when there is a real use for them.",
-    items: [".md pages", "LLM discovery", "Experiments"],
+    title: "Wearable control unit",
+    text: "Strap it on and operate standing up, within sight of the machine.",
+    label:
+      "A person in a hard hat wearing a control unit at the waist, with a hand on each of its two joysticks.",
+    viewBox: "0 0 520 420",
+    Drawing: WearableUnit,
   },
 ];
 
-const workflow = [
+const fitPoints = [
   {
-    number: "01",
-    title: "Inventory",
-    body: "List the old URLs, traffic, content, forms, analytics, and design patterns before you replace them.",
+    title: "Mixed fleets",
+    text: "Run machines from different manufacturers from the same operator station.",
   },
   {
-    number: "02",
-    title: "Build",
-    body: "Finish one route at a time. Keep its copy, metadata, links, and layout together.",
+    title: "Older machines",
+    text: "A machine with no electronic controls works the same as a new one.",
   },
   {
-    number: "03",
-    title: "Audit",
-    body: "Crawl the preview. Check the URL map, first 200 words, forms, analytics, and launch blockers.",
-  },
-  {
-    number: "04",
-    title: "Launch",
-    body: "Switch to production with redirects, rollback ownership, and post-launch checks ready.",
+    title: "Nothing permanent",
+    text: "Take the kit off and the machine is back to stock.",
   },
 ];
 
+const uses = [
+  {
+    title: "Fill a seat without hiring",
+    text: "An operator you already have runs a second machine from somewhere else.",
+  },
+  {
+    title: "Run a second shift",
+    text: "Add hours on the machine without sending a second crew to site.",
+  },
+  {
+    title: "Keep experienced operators working",
+    text: "An operator who can no longer climb into a cab can still run the machine.",
+  },
+  {
+    title: "Work where a person can't go",
+    text: "Demolition, unstable ground and contaminated soil, with nobody in the cab.",
+  },
+];
+
+// "Person and object detection" joins this list once TODO_CLIENT_SAFETY_LAYER
+// is confirmed. See docs/home-page-plan.md, section 7.
+const safetyPoints = [
+  {
+    title: "Supervisor take-over",
+    text: "A supervisor can take control of a machine at any time.",
+  },
+  {
+    title: "Remote start and stop",
+    text: "Turn a machine on or off from the operator station.",
+  },
+  {
+    title: "Several machines, one station",
+    text: "Switch between excavators and sites without driving between jobs, and see how each operator is performing.",
+  },
+];
+
+const startSteps = [
+  {
+    title: "Book a demo",
+    text: "We show you the kit and the operator station, and ask about your fleet.",
+  },
+  {
+    title: "We look at your machine",
+    text: "We confirm fit and check the connection on your site.",
+  },
+  {
+    title: "Install in an afternoon",
+    text: "About two hours per machine.",
+  },
+  {
+    title: "Operate remotely",
+    text: "Your operator runs the machine. Add more machines when you are ready.",
+  },
+];
+
+// Only questions with a confirmed answer are published. Range, connection
+// loss, warranty and pricing wait on the client (docs/home-page-plan.md).
 const questions = [
   {
-    question: "Is this only for brand-new websites?",
+    question: "Can excavators be remote controlled?",
     answer:
-      "No. Use it for a new launch, a rebuild, or a migration. Migration projects start with the existing URL inventory and redirect map before routes change.",
+      "Yes. Some manufacturers sell remote control for their own newer machines. RemoteOperative is a retrofit kit that adds remote operation to a hydraulic excavator of any make, model or year.",
   },
   {
-    question: "Do I need to keep every included feature?",
+    question: "Will it work on my make and model?",
     answer:
-      "No. Blog, use cases, PostHog, and the contact flow are ordinary code. Delete what the project does not need.",
+      "The kit moves the joysticks and pedals directly, so it does not depend on the brand or the machine's electronics. Send us the make, model and year and we will confirm.",
   },
   {
-    question: "Can I bring my own design system?",
+    question: "How long does installation take?",
     answer:
-      "Yes. Replace the semantic tokens first, then change the shared shell and route-level composition. The routing and launch checks can stay underneath.",
+      "About two hours per machine. The kit is removable and leaves the machine as it was.",
   },
   {
-    question: "What does the launch review check?",
+    question: "Can the machine still be operated by hand?",
     answer:
-      "It checks identity, routes, indexing, metadata, the sitemap, redirects, forms, analytics, and the launch risks recorded in the checklist.",
+      "Yes. The kit never blocks the controls. An operator can climb in and run the machine normally at any time.",
+  },
+  {
+    question: "Does the operator feel the machine?",
+    answer:
+      "Yes. Force feedback returns the machine's resistance to the operator's joysticks, and engine sound is streamed to the operator station.",
+  },
+  {
+    question: "What does the operator need?",
+    answer:
+      "Either a laptop and a pair of joysticks on a desk, or the wearable control unit for operating within sight of the machine.",
   },
 ];
 
-export default function HomePage() {
-  const faqJsonLd = buildFaqJsonLd(questions);
+const heading =
+  "font-display text-4xl leading-[1] tracking-[-0.03em] text-balance sm:text-5xl lg:text-6xl";
+const eyebrow = "text-xs font-bold tracking-[0.18em] uppercase";
+const shell = "mx-auto w-full max-w-7xl px-5 sm:px-8";
 
+function DemoButton({ className }: { className?: string }) {
+  return (
+    <Link
+      className={cn(
+        "inline-flex items-center gap-2 rounded-full bg-signal px-7 py-4 text-base font-bold text-white transition-transform hover:-translate-y-0.5 hover:bg-signal-strong",
+        className,
+      )}
+      href="/contact"
+    >
+      Book a demo
+      <ArrowRightIcon aria-hidden="true" className="size-4" />
+    </Link>
+  );
+}
+
+function StepNumber({ value }: { value: number }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="font-display text-5xl leading-none text-signal"
+    >
+      {String(value).padStart(2, "0")}
+    </span>
+  );
+}
+
+const fieldClass =
+  "mt-2 w-full rounded-xl border-2 border-paper/25 bg-paper/10 px-4 py-3 text-base text-paper placeholder:text-paper/45 focus:border-canvas focus:outline-none";
+
+export default function HomePage() {
   return (
     <main id="main-content">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(buildFaqJsonLd(questions)),
+        }}
       />
 
-      <section className={`${styles.hero} border-b border-ink/10`}>
-        <div className="mx-auto grid min-h-[calc(100vh-4rem)] w-full max-w-7xl items-start gap-14 px-5 pt-14 pb-20 sm:px-8 sm:pt-16 lg:grid-cols-[1.08fr_0.92fr] lg:pt-20 lg:pb-24">
-          <div>
-            <p
-              className={`${styles.kicker} flex items-center gap-3 text-xs font-bold tracking-[0.2em] text-ink-muted uppercase`}
-            >
-              A practical Next.js foundation
+      {/* 1. Hero */}
+      <section aria-labelledby="hero-title" className="pt-12 sm:pt-16 lg:pt-20">
+        <div className={shell}>
+          <p className={cn(eyebrow, "text-signal-strong")}>
+            Retrofit kit for hydraulic excavators
+          </p>
+          <h1
+            className="mt-5 max-w-6xl font-display text-[clamp(2.4rem,5.4vw,4.75rem)] leading-[0.96] tracking-[-0.04em] text-balance"
+            id="hero-title"
+          >
+            Remote operated excavator retrofit for the machine you already own
+          </h1>
+          <div className="mt-8 grid gap-7 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-14">
+            <p className="max-w-3xl text-lg leading-8 font-medium sm:text-xl sm:leading-9">
+              RemoteOperative is a retrofit kit and software that lets your
+              operator run a hydraulic excavator from a site trailer, an office,
+              or another state. It fits any make, model or year, installs in
+              about two hours, and the machine still works by hand.
             </p>
-            <h1
-              className={`${styles.displayTitle} mt-7 max-w-4xl font-display text-[clamp(3.6rem,8vw,7.4rem)] leading-[0.9] tracking-[-0.065em]`}
-            >
-              Launch a new agentic website.
-            </h1>
-            <p className="mt-8 max-w-2xl text-lg leading-8 text-ink-muted sm:text-xl sm:leading-9">
-              Start with a practical Next.js foundation for agentic websites,
-              migrations, and rebuilds. Technical SEO, redirects, analytics, and
-              launch checks stay close to the code. The design stays yours.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Link
-                href="/contact"
-                className={buttonVariants({
-                  size: "lg",
-                  className:
-                    "h-auto rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-paper hover:-translate-y-0.5 hover:bg-ink/85",
-                })}
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-4 lg:justify-end">
+              <DemoButton />
+              <a
+                className="inline-flex items-center gap-2 text-base font-bold underline decoration-2 underline-offset-4"
+                href="#how-it-works"
               >
-                Launch Website
-              </Link>
-              <Link
-                href="#principles"
-                className={buttonVariants({
-                  variant: "outline",
-                  size: "lg",
-                  className:
-                    "h-auto rounded-full border-ink/15 bg-paper/70 px-6 py-3.5 text-sm font-semibold hover:border-ink/30 hover:bg-paper",
-                })}
-              >
-                See how it is built
-              </Link>
+                See how it works
+                <ArrowDownIcon aria-hidden="true" className="size-4" />
+              </a>
             </div>
           </div>
+        </div>
+        <div className={cn(shell, "mt-12 lg:mt-16")}>
+          <div
+            className={cn(
+              styles.stage,
+              styles.stageNight,
+              styles.grid,
+              "p-3 sm:p-6",
+            )}
+          >
+            <div className="hidden md:block">
+              <LinkedRig />
+            </div>
+            <div className="md:hidden">
+              <LinkedRig layout="stacked" />
+            </div>
+          </div>
+        </div>
+        <div aria-hidden="true" className="mt-12 hazard-stripe lg:mt-16" />
+      </section>
 
-          <div className={`${styles.signalBoard} rounded-[2rem] p-5 sm:p-7`}>
-            <div className="flex items-center justify-between border-b border-white/10 pb-5 text-paper">
-              <div>
-                <p className="text-xs font-bold tracking-[0.18em] text-mint uppercase">
-                  Launch signal
-                </p>
-                <p className="mt-1 text-lg font-semibold">Production review</p>
+      {/* 2. Problem */}
+      <section
+        aria-labelledby="problem-title"
+        className="bg-night py-20 text-paper lg:py-28"
+      >
+        <div className={shell}>
+          <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-14">
+            <h2 className={cn(heading, "text-canvas")} id="problem-title">
+              You have the excavators. You can&apos;t fill the seats.
+            </h2>
+            <p className="text-lg leading-8 text-paper/85">
+              Skilled operators are hard to find and harder to replace. A
+              machine with nobody to run it earns nothing. RemoteOperative lets
+              the operators you already have run more of your fleet, from
+              wherever they are.
+            </p>
+          </div>
+          <ul className="mt-12 grid gap-4 md:grid-cols-3">
+            {problems.map((problem) => (
+              <li
+                className="rounded-[1.5rem] border-2 border-paper/35 p-7 text-xl leading-7 font-semibold"
+                key={problem}
+              >
+                {problem}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <div aria-hidden="true" className="hazard-stripe" />
+
+      {/* 3. What RemoteOperative is */}
+      <section aria-labelledby="what-title" className="py-20 lg:py-28">
+        <div className={shell}>
+          <h2 className={cn(eyebrow, "text-signal-strong")} id="what-title">
+            What RemoteOperative is
+          </h2>
+          <p className="mt-6 max-w-6xl font-display text-3xl leading-[1.08] tracking-[-0.03em] sm:text-4xl lg:text-5xl">
+            RemoteOperative is a remote operated excavator retrofit kit for
+            contractors that fits any make, model or year and installs in about
+            two hours. The kit moves the machine&apos;s own joysticks and
+            pedals. Your operator works from a laptop and joysticks, feels the
+            machine push back, and hears the engine.
+          </p>
+        </div>
+      </section>
+
+      {/* 4. How it works */}
+      <section
+        aria-labelledby="how-title"
+        className="scroll-mt-16 border-y-2 border-ink bg-paper py-20 lg:py-28"
+        id="how-it-works"
+      >
+        <div className={shell}>
+          <div className="max-w-3xl">
+            <h2 className={heading} id="how-title">
+              How remote excavator operation works
+            </h2>
+            <p className="mt-6 text-lg leading-8 text-ink-muted">
+              The kit works the controls the way a hand does. Here is what
+              happens in the cab.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-14">
+            <div className="lg:sticky lg:top-24 lg:self-start">
+              <div
+                className={cn(
+                  styles.stage,
+                  styles.stageNight,
+                  styles.grid,
+                  "p-4 sm:p-6",
+                )}
+              >
+                <ActuatorLoop />
               </div>
-              <Badge className="h-auto gap-2 border-0 bg-white/8 px-3 py-1.5 text-xs font-medium text-mint hover:bg-white/8">
-                <span className={styles.pulse} /> Live audit
-              </Badge>
+              <p className="mt-3 text-sm leading-6 text-ink-muted">
+                The orange actuator is the kit. The grey joystick is the one
+                your machine came with.
+              </p>
             </div>
-
-            <div className="mt-4">
-              {signals.map(([label, value], index) => (
-                <div
-                  className={`${styles.checkRow} flex items-center gap-4 border-b border-white/8 py-4 last:border-0`}
-                  key={label}
+            <ol className="grid gap-4">
+              {steps.map((step, index) => (
+                <li
+                  className="grid grid-cols-[auto_1fr] gap-x-6 rounded-[1.5rem] border-2 border-ink bg-canvas p-7"
+                  key={step.title}
                 >
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full border border-mint/25 bg-mint/10 text-xs font-bold text-mint">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-xs tracking-[0.12em] text-white/45 uppercase">
-                      {label}
-                    </p>
-                    <p className="mt-0.5 truncate text-sm font-medium text-paper">
-                      {value}
-                    </p>
+                  <StepNumber value={index + 1} />
+                  <div>
+                    <h3 className="text-2xl leading-7 font-bold tracking-tight">
+                      {step.title}
+                    </h3>
+                    <p className="mt-3 text-base leading-7">{step.text}</p>
                   </div>
-                  <Badge className="h-auto border-0 bg-mint/10 px-2.5 py-1 text-[10px] font-bold tracking-[0.12em] text-mint uppercase hover:bg-mint/10">
-                    Ready
-                  </Badge>
-                </div>
+                </li>
               ))}
-            </div>
+            </ol>
+          </div>
 
-            <div className="mt-5 grid grid-cols-3 gap-2">
-              {[
-                ["0", "Dead links"],
-                ["3", "Priority levels"],
-                ["1", "Launch checklist"],
-              ].map(([value, label]) => (
-                <div className="rounded-2xl bg-white/6 p-3" key={label}>
-                  <p className="font-display text-2xl text-paper">{value}</p>
-                  <p className="mt-1 text-[10px] leading-4 text-white/45 uppercase">
-                    {label}
-                  </p>
-                </div>
-              ))}
+          <div className="mt-20">
+            <h3 className="font-display text-3xl leading-[1.05] tracking-[-0.03em] sm:text-4xl">
+              Two ways to operate
+            </h3>
+            <ul className="mt-8 grid gap-6 md:grid-cols-2">
+              {operatorOptions.map(
+                ({ title, text, label, viewBox, Drawing }) => (
+                  <li className="flex min-w-0 flex-col" key={title}>
+                    <div
+                      className={cn(
+                        styles.stage,
+                        styles.grid,
+                        "flex flex-1 items-center border-2 border-ink p-4 sm:p-6",
+                      )}
+                    >
+                      <svg
+                        aria-label={label}
+                        className={styles.svg}
+                        role="img"
+                        viewBox={viewBox}
+                      >
+                        <Drawing />
+                      </svg>
+                    </div>
+                    <p className="mt-4 text-xl font-bold tracking-tight">
+                      {title}
+                    </p>
+                    <p className="mt-1 text-base leading-7 text-ink-muted">
+                      {text}
+                    </p>
+                  </li>
+                ),
+              )}
+            </ul>
+            <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-5 rounded-[1.5rem] bg-night p-8 text-paper sm:p-10">
+              <p className="flex-1 basis-72 font-display text-3xl leading-[1.05] tracking-[-0.03em] text-canvas">
+                Now try it on your own excavator.
+              </p>
+              <DemoButton />
             </div>
           </div>
         </div>
       </section>
 
+      {/* 5. Fit */}
       <section
-        aria-label="Technology trust bar"
-        className="border-b border-ink/10 bg-paper"
+        aria-labelledby="fit-title"
+        className="scroll-mt-16 py-20 lg:py-28"
+        id="fit"
       >
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-5 py-7 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
-          <p className="text-sm font-semibold text-ink-muted">
-            Built on a stack your team can inspect and own.
-          </p>
-          <ul className="flex flex-wrap gap-x-7 gap-y-3">
-            {trustStack.map((item) => (
+        <div className={cn(shell, "grid gap-12 lg:grid-cols-[1.1fr_1fr]")}>
+          <div>
+            <h2 className={heading} id="fit-title">
+              Works on the excavator you already own
+            </h2>
+            <p className="mt-6 max-w-xl text-lg leading-8 font-medium">
+              The kit moves the joysticks and pedals directly, so it does not
+              depend on the machine&apos;s electronics. One kit fits a mixed
+              fleet: any make, any model, any year.
+            </p>
+            <dl className="mt-10 grid gap-6 border-t-2 border-ink pt-8 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+              {fitPoints.map((point) => (
+                <div key={point.title}>
+                  <dt className="text-lg font-bold">{point.title}</dt>
+                  <dd className="mt-2 text-base leading-7 text-ink-muted">
+                    {point.text}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <form
+            action="/contact"
+            className="self-start rounded-[1.5rem] bg-night p-7 text-paper sm:p-10"
+            method="get"
+          >
+            <h3 className="font-display text-3xl leading-[1.05] tracking-[-0.03em] text-canvas">
+              Check your excavator
+            </h3>
+            <p className="mt-3 text-base leading-7 text-paper/80">
+              We reply with what an install on your machine involves.
+            </p>
+            <div className="mt-7 grid gap-5 sm:grid-cols-[1fr_1fr_7rem]">
+              <label className="text-sm font-semibold">
+                Make
+                <input
+                  autoComplete="off"
+                  className={fieldClass}
+                  maxLength={60}
+                  name="make"
+                  required
+                  type="text"
+                />
+              </label>
+              <label className="text-sm font-semibold">
+                Model
+                <input
+                  autoComplete="off"
+                  className={fieldClass}
+                  maxLength={60}
+                  name="model"
+                  required
+                  type="text"
+                />
+              </label>
+              <label className="text-sm font-semibold">
+                Year
+                <input
+                  autoComplete="off"
+                  className={fieldClass}
+                  inputMode="numeric"
+                  maxLength={4}
+                  name="year"
+                  pattern="[0-9]{4}"
+                  title="A four-digit year"
+                  type="text"
+                />
+              </label>
+            </div>
+            <button
+              className="mt-7 inline-flex items-center gap-2 rounded-full bg-signal px-7 py-4 text-base font-bold text-white transition-transform hover:-translate-y-0.5 hover:bg-signal-strong"
+              type="submit"
+            >
+              Check my excavator
+              <ArrowRightIcon aria-hidden="true" className="size-4" />
+            </button>
+          </form>
+        </div>
+      </section>
+
+      {/* 6. Uses */}
+      <section
+        aria-labelledby="uses-title"
+        className="border-y-2 border-ink bg-paper py-20 lg:py-28"
+      >
+        <div className={shell}>
+          <h2 className={cn(heading, "max-w-4xl")} id="uses-title">
+            What contractors use remote operation for
+          </h2>
+          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {uses.map((use) => (
               <li
-                className="font-display text-lg tracking-[-0.02em] text-ink"
-                key={item}
+                className="rounded-[1.5rem] border-2 border-ink bg-canvas p-7"
+                key={use.title}
               >
-                {item}
+                <h3 className="text-2xl leading-7 font-bold tracking-tight">
+                  {use.title}
+                </h3>
+                <p className="mt-4 text-base leading-7">{use.text}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* Customer proof belongs below this trust bar once approved logos, outcomes, or quotes exist. */}
-
-      <section className="bg-paper py-24 sm:py-32">
-        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-          <p className="text-xs font-bold tracking-[0.2em] text-signal uppercase">
-            What Launch Template is
-          </p>
-          <h2 className="mt-6 max-w-6xl text-balance font-display text-4xl leading-[1.04] tracking-[-0.04em] sm:text-5xl lg:text-6xl">
-            {siteConfig.description}
-          </h2>
-          <p className="mt-8 max-w-3xl text-lg leading-8 text-ink-muted">
-            It keeps pages, metadata, redirects, analytics, forms, and launch
-            checks in one codebase, ready to change one route at a time.
-          </p>
-        </div>
-      </section>
-
+      {/* 7. Safety and control */}
+      <div aria-hidden="true" className="hazard-stripe" />
       <section
-        id="principles"
-        className="scroll-mt-24 border-t border-ink/10 bg-paper py-24 sm:py-32"
+        aria-labelledby="safety-title"
+        className="bg-night py-20 text-paper lg:py-28"
       >
-        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-          <div className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
-            <div>
-              <p className="text-xs font-bold tracking-[0.2em] text-signal uppercase">
-                How it works
-              </p>
-              <h2 className="mt-5 max-w-lg font-display text-5xl leading-[0.98] tracking-[-0.045em] sm:text-6xl">
-                Clear rules. Flexible design.
-              </h2>
-            </div>
-            <p className="max-w-2xl self-end text-lg leading-8 text-ink-muted">
-              Every route owns its copy and metadata. The launch checklist lives
-              in one place. You can change the design without rebuilding the
-              SEO, routing, and launch foundation.
-            </p>
-          </div>
-
-          <div className="mt-14 grid gap-4 md:grid-cols-3">
-            {principles.map((principle) => (
-              <article key={principle.number}>
-                <Card
-                  className={`${styles.principleCard} h-full gap-0 rounded-[1.5rem] border border-ink/10 bg-paper/70 p-7 py-7 ring-0`}
-                >
-                  <CardContent className="px-0">
-                    <p className="font-display text-3xl text-signal">
-                      {principle.number}
-                    </p>
-                    <h3 className="mt-12 text-xl font-semibold tracking-tight">
-                      {principle.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-6 text-ink-muted">
-                      {principle.body}
-                    </p>
-                  </CardContent>
-                </Card>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="priorities"
-        className="scroll-mt-24 border-y border-ink/10 py-24 sm:py-32"
-      >
-        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-          <div className="max-w-3xl">
-            <p className="text-xs font-bold tracking-[0.2em] text-signal uppercase">
-              Start with the real risks
-            </p>
-            <h2 className="mt-5 font-display text-5xl leading-[0.98] tracking-[-0.045em] sm:text-6xl">
-              Know what must be fixed before launch.
+        <div className={shell}>
+          <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-14">
+            <h2 className={cn(heading, "text-canvas")} id="safety-title">
+              Keep people out of the swing radius
             </h2>
+            <p className="text-lg leading-8 text-paper/85">
+              Remote operation takes the operator out of the cab and away from
+              the machine. One station can also run more than one excavator, on
+              one site or several.
+            </p>
           </div>
-
-          <div className="mt-14 grid overflow-hidden rounded-[1.75rem] border border-ink/10 bg-paper md:grid-cols-3">
-            {priorities.map((priority) => (
-              <article
-                className={`${styles.priorityCard} border-b border-ink/10 p-7 pt-16 last:border-0 md:border-r md:border-b-0 md:last:border-r-0`}
-                key={priority.tier}
+          <dl className="mt-12 grid gap-4 md:grid-cols-3">
+            {safetyPoints.map((point) => (
+              <div
+                className="rounded-[1.5rem] border-2 border-paper/35 p-7"
+                key={point.title}
               >
-                <p className="text-xs font-bold tracking-[0.16em] text-ink-faint uppercase">
-                  {priority.tier}
-                </p>
-                <h3 className="mt-3 text-2xl font-semibold tracking-tight">
-                  {priority.label}
-                </h3>
-                <p className="mt-4 text-sm leading-6 text-ink-muted">
-                  {priority.description}
-                </p>
-                <ul className="mt-10 space-y-3 border-t border-ink/10 pt-5 text-sm">
-                  {priority.items.map((item) => (
-                    <li className="flex items-center gap-3" key={item}>
-                      <span
-                        aria-hidden="true"
-                        className="size-1.5 rounded-full bg-ink/35"
-                      />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-paper py-24 sm:py-32">
-        <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
-          <div>
-            <p className="text-xs font-bold tracking-[0.2em] text-signal uppercase">
-              A checklist that points to the work
-            </p>
-            <h2 className="mt-5 font-display text-5xl leading-[0.98] tracking-[-0.045em] sm:text-6xl">
-              Every rule links to code or a check.
-            </h2>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-ink-muted">
-              Checklist IDs point to the code, command, evidence, and reason
-              behind each check. Teams can copy the document and fix the
-              highest-risk gaps first.
-            </p>
-          </div>
-
-          <div className={`${styles.codeWindow} rounded-[1.75rem] p-6 text-sm`}>
-            <div className="flex items-center gap-2 border-b border-white/10 pb-4 text-white/40">
-              <span className="size-2.5 rounded-full bg-signal" />
-              <span className="size-2.5 rounded-full bg-[#e4b85b]" />
-              <span className="size-2.5 rounded-full bg-mint-strong" />
-              <span className="ml-2 font-mono text-xs">
-                launch/checklist.md
-              </span>
-            </div>
-            <div className="space-y-5 py-7 font-mono leading-6">
-              <p>
-                <span className="text-signal">SEO-02</span>
-                <span className="text-white/35"> → </span>
-                <span className="text-paper">meta title</span>
-              </p>
-              <p className="pl-20 text-white/55">meta description</p>
-              <p className="pl-20 text-white/55">H1</p>
-              <p className="pl-20 text-white/55">first 200 words</p>
-              <p className="pl-20 text-white/55">dates when available</p>
-              <div className="border-t border-white/10 pt-5 text-white/55">
-                evidence: preview crawl + content review
-                <br />
-                code: src/lib/seo.ts
+                <dt className="text-xl font-bold text-canvas">{point.title}</dt>
+                <dd className="mt-3 text-base leading-7 text-paper/85">
+                  {point.text}
+                </dd>
               </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+      <div aria-hidden="true" className="hazard-stripe" />
+
+      {/* 8. Start with one excavator */}
+      <section aria-labelledby="start-title" className="py-20 lg:py-28">
+        <div className={shell}>
+          <h2 className={heading} id="start-title">
+            Start with one excavator
+          </h2>
+          <ol className="mt-12 grid gap-x-8 gap-y-10 border-t-2 border-ink pt-10 sm:grid-cols-2 lg:grid-cols-4">
+            {startSteps.map((step, index) => (
+              <li key={step.title}>
+                <StepNumber value={index + 1} />
+                <h3 className="mt-4 text-xl font-bold tracking-tight">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-base leading-7 text-ink-muted">
+                  {step.text}
+                </p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-14 flex flex-wrap items-center gap-x-10 gap-y-6 rounded-[1.5rem] border-2 border-ink bg-paper p-8 sm:p-10">
+            <div className="flex-1 basis-80">
+              <h3 className="text-2xl font-bold tracking-tight">
+                What does it cost?
+              </h3>
+              <p className="mt-2 text-base leading-7 text-ink-muted">
+                Pricing depends on how many machines you fit. Book a demo and we
+                will quote for your fleet.
+              </p>
             </div>
+            <DemoButton />
           </div>
         </div>
       </section>
 
+      {/* 9. Questions */}
       <section
-        id="workflow"
-        className="scroll-mt-24 bg-night py-24 text-paper sm:py-32"
+        aria-labelledby="questions-title"
+        className="scroll-mt-16 border-t-2 border-ink bg-paper py-20 lg:py-28"
+        id="questions"
       >
-        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-          <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-            <div>
-              <p className="text-xs font-bold tracking-[0.2em] text-mint uppercase">
-                Build one page at a time
-              </p>
-              <h2 className="mt-5 font-display text-5xl leading-[0.98] tracking-[-0.045em] sm:text-6xl">
-                Four steps anyone can follow.
-              </h2>
-              <p className="mt-6 max-w-xl text-base leading-7 text-white/60">
-                Use the same order for every project. Each finished page leaves
-                behind code, decisions, and launch evidence.
-              </p>
-            </div>
-
-            <div className="border-t border-white/15">
-              {workflow.map((step) => (
-                <article
-                  className="grid grid-cols-[5rem_1fr] gap-4 border-b border-white/15 py-7 sm:grid-cols-[7rem_0.55fr_1fr] sm:items-start"
-                  key={step.number}
-                >
-                  <p className={`${styles.stepNumber} text-5xl leading-none`}>
-                    {step.number}
-                  </p>
-                  <h3 className="pt-1 text-lg font-semibold">{step.title}</h3>
-                  <p className="col-start-2 text-sm leading-6 text-white/55 sm:col-start-auto">
-                    {step.body}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-ink/10 bg-paper py-24 sm:py-32">
-        <div className="mx-auto grid w-full max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-24">
-          <div>
-            <p className="text-xs font-bold tracking-[0.2em] text-signal uppercase">
-              Common questions
-            </p>
-            <h2 className="mt-5 max-w-xl font-display text-5xl leading-[0.98] tracking-[-0.045em] sm:text-6xl">
-              Start with a clear answer.
-            </h2>
-          </div>
-
-          <div className="border-t border-ink/15">
+        <div className={cn(shell, "grid gap-10 lg:grid-cols-[1fr_1.4fr]")}>
+          <h2 className={heading} id="questions-title">
+            Questions contractors ask
+          </h2>
+          <div className="border-t-2 border-ink">
             {questions.map((item) => (
-              <details className={styles.faqItem} key={item.question}>
-                <summary className="grid cursor-pointer grid-cols-[1fr_1.5rem] gap-4 py-6">
-                  <span className="text-lg leading-7 font-semibold">
-                    {item.question}
-                  </span>
+              <details
+                className="group border-b-2 border-ink"
+                key={item.question}
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-xl font-bold tracking-tight [&::-webkit-details-marker]:hidden">
+                  <h3>{item.question}</h3>
                   <PlusIcon
-                    className={`${styles.faqMarker} mt-1 size-5 text-ink-faint`}
                     aria-hidden="true"
+                    className="size-6 shrink-0 transition-transform group-open:rotate-45"
                   />
                 </summary>
-                <p className="max-w-2xl pr-8 pb-7 text-base leading-8 text-ink-muted">
+                <p className="max-w-2xl pb-7 text-base leading-7 text-ink-muted">
                   {item.answer}
                 </p>
               </details>
@@ -471,32 +614,24 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-t border-ink/10 py-20 sm:py-24">
-        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-          <Card
-            className={`${styles.closingCard} gap-0 rounded-[2rem] border-0 p-8 py-8 text-paper ring-0 sm:p-12 sm:py-12`}
+      {/* 10. Closing action */}
+      <div aria-hidden="true" className="hazard-stripe" />
+      <section
+        aria-labelledby="closing-title"
+        className="bg-night py-20 text-paper lg:py-28"
+      >
+        <div className={cn(shell, "text-center")}>
+          <h2
+            className="mx-auto max-w-4xl font-display text-5xl leading-[0.96] tracking-[-0.04em] text-balance text-canvas sm:text-6xl lg:text-7xl"
+            id="closing-title"
           >
-            <CardContent className="grid gap-10 px-0 lg:grid-cols-[1fr_auto] lg:items-end">
-              <div>
-                <p className="text-xs font-bold tracking-[0.2em] text-mint uppercase">
-                  Ready when you are
-                </p>
-                <h2 className="mt-5 max-w-4xl text-balance font-display text-4xl leading-[1] tracking-[-0.04em] sm:text-6xl">
-                  Build the website you want. Keep the launch under control.
-                </h2>
-              </div>
-              <Link
-                href="/contact"
-                className={buttonVariants({
-                  size: "lg",
-                  className:
-                    "h-auto shrink-0 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-signal-strong hover:-translate-y-0.5 hover:bg-white/90",
-                })}
-              >
-                Launch Website
-              </Link>
-            </CardContent>
-          </Card>
+            Try it on one excavator
+          </h2>
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-paper/85">
+            Book a demo and we will show you the kit, the operator station, and
+            what an install on your machine involves.
+          </p>
+          <DemoButton className="mt-9" />
         </div>
       </section>
     </main>

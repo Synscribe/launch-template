@@ -1,6 +1,6 @@
 import type { VisualId } from "@/lib/visuals";
 
-export type LaunchAssetTone = "mint" | "signal";
+export type LaunchAssetTone = "tint" | "signal";
 
 export type LaunchAsset = {
   id: string;
@@ -45,7 +45,7 @@ export const LAUNCH_ASSETS = [
     description:
       "Inventory every URL, preserve useful design and content, map redirects, and verify the new site before cutover.",
     proof: ["URL map first", "Screenshot comparison", "Redirect verification"],
-    tone: "mint",
+    tone: "tint",
     visualId: "url-decisions",
     visualLabel:
       "Old URLs receiving reviewed preserve, redirect, or remove decisions",

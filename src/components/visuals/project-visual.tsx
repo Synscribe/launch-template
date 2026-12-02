@@ -194,7 +194,7 @@ export function ProjectVisual({
 
   return (
     <figure
-      className="relative aspect-[4/3] min-w-0 overflow-hidden rounded-[1.75rem] border border-ink/10 bg-paper shadow-[0_24px_70px_rgba(29,41,38,0.07)]"
+      className="relative aspect-[4/3] min-w-0 overflow-hidden rounded-[1.75rem] border border-ink/10 bg-paper shadow-[0_24px_70px_rgba(23,20,12,0.07)]"
       data-visual-id={id}
     >
       <Image

@@ -47,12 +47,12 @@ export default function DevPage() {
             const Icon = tool.icon;
             return (
               <Link
-                className="group rounded-[1.75rem] border border-ink/10 bg-paper p-7 shadow-[0_20px_60px_rgba(29,41,38,0.06)] transition-transform duration-200 hover:-translate-y-1"
+                className="group rounded-[1.75rem] border border-ink/10 bg-paper p-7 shadow-[0_20px_60px_rgba(23,20,12,0.06)] transition-transform duration-200 hover:-translate-y-1"
                 href={tool.href}
                 key={tool.href}
               >
                 <div className="flex items-start justify-between gap-6">
-                  <span className="grid size-12 place-items-center rounded-2xl bg-ink text-mint">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-ink text-tint">
                     <Icon className="size-5" />
                   </span>
                   <ArrowRightIcon className="size-5 text-ink-faint transition-transform duration-200 group-hover:translate-x-1" />

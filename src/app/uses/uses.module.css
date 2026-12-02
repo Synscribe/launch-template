@@ -2,12 +2,12 @@
   background:
     radial-gradient(
       circle at 88% 8%,
-      rgba(191, 227, 209, 0.7),
+      rgba(255, 229, 138, 0.7),
       transparent 24rem
     ),
     radial-gradient(
       circle at 4% 100%,
-      rgba(223, 80, 40, 0.08),
+      rgba(232, 67, 10, 0.08),
       transparent 26rem
     ),
     var(--canvas);
@@ -20,7 +20,7 @@
 }
 
 .useRow:hover {
-  background: rgba(191, 227, 209, 0.18);
+  background: rgba(255, 229, 138, 0.18);
 }
 
 .useRow:focus-visible {

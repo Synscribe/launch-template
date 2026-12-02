@@ -32,9 +32,9 @@ function VisualShell({
   return (
     <div
       aria-hidden="true"
-      className="relative min-h-[19rem] min-w-0 overflow-hidden rounded-[1.75rem] border border-ink/10 bg-paper p-5 shadow-[0_24px_70px_rgba(29,41,38,0.07)] sm:p-7"
+      className="relative min-h-[19rem] min-w-0 overflow-hidden rounded-[1.75rem] border border-ink/10 bg-paper p-5 shadow-[0_24px_70px_rgba(23,20,12,0.07)] sm:p-7"
     >
-      <div className="absolute -top-20 -right-20 size-52 rounded-full bg-mint/45 blur-2xl" />
+      <div className="absolute -top-20 -right-20 size-52 rounded-full bg-tint/45 blur-2xl" />
       <div className="relative">
         <p className="text-xs font-bold tracking-[0.14em] text-signal-strong uppercase">
           {label}
@@ -49,7 +49,7 @@ function SaasHeroVisual() {
   return (
     <VisualShell label="SaaS rebuild">
       <div className="mt-5 flex items-center gap-3">
-        <span className="grid size-11 place-items-center rounded-full bg-ink text-mint">
+        <span className="grid size-11 place-items-center rounded-full bg-ink text-tint">
           <UsersIcon className="size-5" />
         </span>
         <div>
@@ -88,7 +88,7 @@ function StartupHeroVisual() {
   return (
     <VisualShell label="Launch story">
       <div className="mt-5 flex items-center gap-3">
-        <span className="grid size-11 place-items-center rounded-full bg-ink text-mint">
+        <span className="grid size-11 place-items-center rounded-full bg-ink text-tint">
           <TargetIcon className="size-5" />
         </span>
         <div>
@@ -106,7 +106,7 @@ function StartupHeroVisual() {
           <div
             className={`rounded-xl border p-3.5 ${
               index === 1
-                ? "border-mint-strong/35 bg-mint/45"
+                ? "border-tint-strong/35 bg-tint/45"
                 : "border-ink/10 bg-canvas"
             }`}
             key={part}
@@ -126,7 +126,7 @@ function SeoLandingHeroVisual() {
   return (
     <VisualShell label="Search-led page">
       <div className="mt-5 flex items-center gap-3">
-        <span className="grid size-11 place-items-center rounded-full bg-ink text-mint">
+        <span className="grid size-11 place-items-center rounded-full bg-ink text-tint">
           <SearchCheckIcon className="size-5" />
         </span>
         <div>
@@ -170,7 +170,7 @@ function UrlInventoryVisual() {
           </p>
           <p className="mt-2 text-sm text-ink-muted">All sources, one review</p>
         </div>
-        <span className="grid size-11 place-items-center rounded-full bg-ink text-mint">
+        <span className="grid size-11 place-items-center rounded-full bg-ink text-tint">
           <FileSearchIcon className="size-5" />
         </span>
       </div>
@@ -206,7 +206,7 @@ function UrlDecisionsVisual() {
   return (
     <VisualShell label="URL map">
       <div className="mt-5 flex items-center gap-3">
-        <span className="grid size-11 place-items-center rounded-full bg-ink text-mint">
+        <span className="grid size-11 place-items-center rounded-full bg-ink text-tint">
           <LinkIcon className="size-5" />
         </span>
         <div>
@@ -255,7 +255,7 @@ function PageMeaningVisual() {
             <SearchIcon className="size-4 text-signal" />
             Search preview
           </div>
-          <span className="rounded-full bg-mint px-2.5 py-1 text-[11px] font-bold">
+          <span className="rounded-full bg-tint px-2.5 py-1 text-[11px] font-bold">
             Clear
           </span>
         </div>
@@ -280,7 +280,7 @@ function PageMeaningVisual() {
           <div className="space-y-2">
             <div className="h-2 w-full rounded-full bg-ink/10" />
             <div className="h-2 w-5/6 rounded-full bg-ink/10" />
-            <div className="h-2 w-2/3 rounded-full bg-mint-strong/55" />
+            <div className="h-2 w-2/3 rounded-full bg-tint-strong/55" />
           </div>
         </div>
       </div>
@@ -292,7 +292,7 @@ function ReleaseGatesVisual() {
   return (
     <VisualShell label="Launch check">
       <div className="mt-5 flex items-center gap-3">
-        <span className="grid size-11 place-items-center rounded-full bg-ink text-mint">
+        <span className="grid size-11 place-items-center rounded-full bg-ink text-tint">
           <ShieldCheckIcon className="size-5" />
         </span>
         <div>
@@ -313,7 +313,7 @@ function ReleaseGatesVisual() {
           "404 and rollback",
         ].map((check) => (
           <div className="flex items-center gap-3 py-3.5" key={check}>
-            <span className="grid size-6 place-items-center rounded-full bg-mint text-ink">
+            <span className="grid size-6 place-items-center rounded-full bg-tint text-ink">
               <CheckIcon className="size-3.5" />
             </span>
             <span className="text-sm font-semibold">{check}</span>
@@ -332,7 +332,7 @@ function MonitoringVisual() {
           <p className="font-display text-3xl leading-none">Watch the pages</p>
           <p className="mt-2 text-sm text-ink-muted">Find changes early</p>
         </div>
-        <span className="grid size-11 place-items-center rounded-full bg-ink text-mint">
+        <span className="grid size-11 place-items-center rounded-full bg-ink text-tint">
           <TrendingUpIcon className="size-5" />
         </span>
       </div>
@@ -341,7 +341,7 @@ function MonitoringVisual() {
         <div className="flex h-28 items-end gap-3 border-b border-ink/10 px-2">
           {[44, 58, 52, 72, 66, 82, 88].map((height, index) => (
             <div
-              className={`${styles.monitorBar} flex-1 rounded-t-md bg-mint-strong/70`}
+              className={`${styles.monitorBar} flex-1 rounded-t-md bg-tint-strong/70`}
               key={`${height}-${index}`}
               style={{
                 animationDelay: `${180 + index * 65}ms`,
@@ -369,7 +369,7 @@ function OfferAndAudienceVisual() {
   return (
     <VisualShell label="Message check">
       <div className="mt-5 flex items-center gap-3">
-        <span className="grid size-11 place-items-center rounded-full bg-ink text-mint">
+        <span className="grid size-11 place-items-center rounded-full bg-ink text-tint">
           <TargetIcon className="size-5" />
         </span>
         <div>
@@ -410,7 +410,7 @@ function ConversionPathVisual() {
             Useful paths, not button clutter
           </p>
         </div>
-        <span className="grid size-11 place-items-center rounded-full bg-ink text-mint">
+        <span className="grid size-11 place-items-center rounded-full bg-ink text-tint">
           <MousePointerClickIcon className="size-5" />
         </span>
       </div>
@@ -433,7 +433,7 @@ function ConversionPathVisual() {
           <p className="text-xs text-white/55 uppercase">Primary action</p>
           <p className="mt-1 text-sm font-semibold">Start the conversation</p>
         </div>
-        <ArrowRightIcon className="size-5 text-mint" />
+        <ArrowRightIcon className="size-5 text-tint" />
       </div>
     </VisualShell>
   );
@@ -443,7 +443,7 @@ function ProofAndTrustVisual() {
   return (
     <VisualShell label="Trust plan">
       <div className="mt-5 flex items-center gap-3">
-        <span className="grid size-11 place-items-center rounded-full bg-ink text-mint">
+        <span className="grid size-11 place-items-center rounded-full bg-ink text-tint">
           <BadgeCheckIcon className="size-5" />
         </span>
         <div>
@@ -464,7 +464,7 @@ function ProofAndTrustVisual() {
             className="flex items-center gap-3 rounded-xl border border-ink/10 bg-canvas p-3.5"
             key={label}
           >
-            <span className="grid size-7 shrink-0 place-items-center rounded-full bg-mint text-ink">
+            <span className="grid size-7 shrink-0 place-items-center rounded-full bg-tint text-ink">
               <CheckIcon className="size-3.5" />
             </span>
             <div>
@@ -492,7 +492,7 @@ function MeasurementPlanVisual() {
             A short event list with owners
           </p>
         </div>
-        <span className="grid size-11 place-items-center rounded-full bg-ink text-mint">
+        <span className="grid size-11 place-items-center rounded-full bg-ink text-tint">
           <BarChartIcon className="size-5" />
         </span>
       </div>
@@ -508,7 +508,7 @@ function MeasurementPlanVisual() {
             key={event}
           >
             <span className="font-mono text-xs text-ink-muted">{event}</span>
-            <span className="rounded-full bg-mint px-2.5 py-1 text-[11px] font-bold">
+            <span className="rounded-full bg-tint px-2.5 py-1 text-[11px] font-bold">
               {stage}
             </span>
           </div>
@@ -522,7 +522,7 @@ function BuyerJourneysVisual() {
   return (
     <VisualShell label="Buyer journeys">
       <div className="mt-5 flex items-center gap-3">
-        <span className="grid size-11 place-items-center rounded-full bg-ink text-mint">
+        <span className="grid size-11 place-items-center rounded-full bg-ink text-tint">
           <UsersIcon className="size-5" />
         </span>
         <div>
@@ -567,7 +567,7 @@ function InformationArchitectureVisual() {
             Pages follow real questions
           </p>
         </div>
-        <span className="grid size-11 place-items-center rounded-full bg-ink text-mint">
+        <span className="grid size-11 place-items-center rounded-full bg-ink text-tint">
           <NetworkIcon className="size-5" />
         </span>
       </div>
@@ -595,7 +595,7 @@ function ReusablePagesVisual() {
   return (
     <VisualShell label="Page system">
       <div className="mt-5 flex items-center gap-3">
-        <span className="grid size-11 place-items-center rounded-full bg-ink text-mint">
+        <span className="grid size-11 place-items-center rounded-full bg-ink text-tint">
           <LayoutTemplateIcon className="size-5" />
         </span>
         <div>
@@ -613,7 +613,7 @@ function ReusablePagesVisual() {
             key={page}
           >
             <div
-              className={`h-2 rounded-full ${index === 1 ? "bg-signal/70" : "bg-mint-strong/65"}`}
+              className={`h-2 rounded-full ${index === 1 ? "bg-signal/70" : "bg-tint-strong/65"}`}
             />
             <div className="mt-3 h-1.5 w-full rounded-full bg-ink/10" />
             <div className="mt-2 h-1.5 w-2/3 rounded-full bg-ink/10" />
@@ -637,7 +637,7 @@ function SearchIntentVisual() {
             One page for one useful job
           </p>
         </div>
-        <span className="grid size-11 place-items-center rounded-full bg-ink text-mint">
+        <span className="grid size-11 place-items-center rounded-full bg-ink text-tint">
           <SearchCheckIcon className="size-5" />
         </span>
       </div>
@@ -665,7 +665,7 @@ function InternalLinksVisual() {
   return (
     <VisualShell label="Internal links">
       <div className="mt-5 flex items-center gap-3">
-        <span className="grid size-11 place-items-center rounded-full bg-ink text-mint">
+        <span className="grid size-11 place-items-center rounded-full bg-ink text-tint">
           <GitBranchIcon className="size-5" />
         </span>
         <div>

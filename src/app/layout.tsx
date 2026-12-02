@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Archivo, Archivo_Black } from "next/font/google";
 import { Suspense } from "react";
 
 import { VisitorContextTracker } from "@/app/contact/_components/visitor-context-tracker";
@@ -12,6 +13,18 @@ import {
 } from "@/lib/seo";
 
 import "./globals.css";
+
+const archivo = Archivo({
+  subsets: ["latin"],
+  variable: "--font-archivo",
+  display: "swap",
+});
+const archivoBlack = Archivo_Black({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-archivo-black",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -29,7 +42,11 @@ export default function RootLayout({
   const websiteJsonLd = buildWebsiteJsonLd();
 
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html
+      className={`${archivo.variable} ${archivoBlack.variable}`}
+      data-scroll-behavior="smooth"
+      lang="en"
+    >
       <body>
         <script
           type="application/ld+json"

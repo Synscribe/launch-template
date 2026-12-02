@@ -1,25 +1,18 @@
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  viewBox="0 0 512 512"
+  viewBox="0 0 48 48"
   width="512"
   height="512"
   role="img"
   aria-labelledby="logo-title logo-desc"
 >
-  <title id="logo-title">Launch Template</title>
+  <title id="logo-title">RemoteOperative</title>
   <desc id="logo-desc">
-    TEMPLATE_PLACEHOLDER_LOGO — template brand mark. Replace with the client's
-    approved logo before launch.
+    TEMPLATE_PLACEHOLDER_LOGO — proposed mark, not yet approved. Replace with the
+    client's approved logo before launch.
   </desc>
-  <rect width="512" height="512" rx="144" fill="#17201f" />
-  <path
-    d="M104 452q148 8 240-100"
-    fill="none"
-    stroke="#bfe3d1"
-    stroke-width="20"
-    stroke-linecap="round"
-    opacity="0.75"
-  />
-  <path d="M136 152h240v64H288v176h-64V216H136z" fill="#f5f2ea" />
-  <circle cx="376" cy="376" r="56" fill="#df5028" />
+  <rect width="48" height="48" rx="13" fill="#17140c" />
+  <path d="M31 36V13" fill="none" stroke="#ffc61a" stroke-linecap="round" stroke-width="5" />
+  <path d="M13 33l8-14 10 5" fill="none" stroke="#e8430a" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" />
+  <circle cx="13" cy="33" r="5" fill="#e8430a" />
 </svg>

@@ -29,7 +29,7 @@ export default async function LaunchAssetsPage({
 
   return (
     <main
-      className="overflow-x-auto bg-[#e9e8e3] px-10 py-14"
+      className="overflow-x-auto bg-[#ffd65a] px-10 py-14"
       id="main-content"
     >
       <div className="mx-auto mb-10 w-[1270px]">

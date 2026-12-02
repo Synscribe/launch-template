@@ -12,16 +12,16 @@ export const contentType = "image/png";
 function BrandMark() {
   return (
     <svg fill="none" height={36} viewBox="0 0 512 512" width={36}>
-      <rect fill="#17201f" height={512} rx={144} width={512} />
+      <rect fill="#17140c" height={512} rx={144} width={512} />
       <path
         d="M104 452q148 8 240-100"
         opacity={0.75}
-        stroke="#bfe3d1"
+        stroke="#ffe58a"
         strokeLinecap="round"
         strokeWidth={20}
       />
-      <path d="M136 152h240v64H288v176h-64V216H136z" fill="#f5f2ea" />
-      <circle cx={376} cy={376} fill="#df5028" r={56} />
+      <path d="M136 152h240v64H288v176h-64V216H136z" fill="#ffc61a" />
+      <circle cx={376} cy={376} fill="#e8430a" r={56} />
     </svg>
   );
 }
@@ -36,8 +36,8 @@ export default function PlaceholderOpenGraphImage() {
   return new ImageResponse(
     <div
       style={{
-        background: "#f5f2ea",
-        color: "#17201f",
+        background: "#ffc61a",
+        color: "#17140c",
         display: "flex",
         fontFamily: "Arial, sans-serif",
         height: "100%",
@@ -50,7 +50,7 @@ export default function PlaceholderOpenGraphImage() {
       <div
         style={{
           background:
-            "radial-gradient(circle at center, rgba(191,227,209,0.9) 0%, rgba(191,227,209,0) 68%)",
+            "radial-gradient(circle at center, rgba(255,229,138,0.9) 0%, rgba(255,229,138,0) 68%)",
           borderRadius: "999px",
           display: "flex",
           height: "560px",
@@ -62,7 +62,7 @@ export default function PlaceholderOpenGraphImage() {
       />
       <div
         style={{
-          border: "1px solid rgba(23,32,31,0.08)",
+          border: "1px solid rgba(23,20,12,0.08)",
           borderRadius: "999px",
           display: "flex",
           height: "430px",
@@ -92,7 +92,7 @@ export default function PlaceholderOpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div
             style={{
-              color: "#c83f1b",
+              color: "#a82d00",
               display: "flex",
               fontSize: 16,
               fontWeight: 800,
@@ -118,7 +118,7 @@ export default function PlaceholderOpenGraphImage() {
           </div>
           <div
             style={{
-              color: "#56605d",
+              color: "#4f4520",
               display: "flex",
               fontSize: 22,
               lineHeight: 1.45,
@@ -133,7 +133,7 @@ export default function PlaceholderOpenGraphImage() {
 
         <div
           style={{
-            color: "#56605d",
+            color: "#4f4520",
             display: "flex",
             fontSize: 16,
             fontWeight: 700,
@@ -141,9 +141,9 @@ export default function PlaceholderOpenGraphImage() {
           }}
         >
           <span>Next.js</span>
-          <span style={{ color: "#df5028" }}>•</span>
+          <span style={{ color: "#e8430a" }}>•</span>
           <span>Technical SEO</span>
-          <span style={{ color: "#df5028" }}>•</span>
+          <span style={{ color: "#e8430a" }}>•</span>
           <span>Launch checks</span>
         </div>
       </div>
@@ -159,10 +159,10 @@ export default function PlaceholderOpenGraphImage() {
       >
         <div
           style={{
-            background: "#fbfaf6",
-            border: "1px solid rgba(23,32,31,0.12)",
+            background: "#fff6d6",
+            border: "1px solid rgba(23,20,12,0.12)",
             borderRadius: "28px",
-            boxShadow: "0 28px 70px rgba(29,41,38,0.12)",
+            boxShadow: "0 28px 70px rgba(23,20,12,0.12)",
             display: "flex",
             flexDirection: "column",
             padding: "30px",
@@ -173,7 +173,7 @@ export default function PlaceholderOpenGraphImage() {
           <div
             style={{
               alignItems: "center",
-              borderBottom: "1px solid rgba(23,32,31,0.1)",
+              borderBottom: "1px solid rgba(23,20,12,0.1)",
               display: "flex",
               justifyContent: "space-between",
               paddingBottom: "20px",
@@ -184,7 +184,7 @@ export default function PlaceholderOpenGraphImage() {
             </span>
             <span
               style={{
-                background: "#bfe3d1",
+                background: "#ffe58a",
                 borderRadius: "999px",
                 display: "flex",
                 fontSize: 12,
@@ -209,7 +209,7 @@ export default function PlaceholderOpenGraphImage() {
                 key={number}
                 style={{
                   alignItems: "center",
-                  borderBottom: "1px solid rgba(23,32,31,0.09)",
+                  borderBottom: "1px solid rgba(23,20,12,0.09)",
                   display: "flex",
                   padding: "22px 0",
                 }}
@@ -217,9 +217,9 @@ export default function PlaceholderOpenGraphImage() {
                 <div
                   style={{
                     alignItems: "center",
-                    background: number === "03" ? "#df5028" : "#17201f",
+                    background: number === "03" ? "#e8430a" : "#17140c",
                     borderRadius: "999px",
-                    color: "#fbfaf6",
+                    color: "#fff6d6",
                     display: "flex",
                     fontSize: 13,
                     fontWeight: 800,
@@ -245,7 +245,7 @@ export default function PlaceholderOpenGraphImage() {
                     {label}
                   </span>
                   <span
-                    style={{ color: "#7e8783", display: "flex", fontSize: 13 }}
+                    style={{ color: "#7d6e36", display: "flex", fontSize: 13 }}
                   >
                     {context}
                   </span>
@@ -253,7 +253,7 @@ export default function PlaceholderOpenGraphImage() {
                 <div
                   style={{
                     alignItems: "center",
-                    background: "#bfe3d1",
+                    background: "#ffe58a",
                     borderRadius: "999px",
                     display: "flex",
                     fontSize: 10,

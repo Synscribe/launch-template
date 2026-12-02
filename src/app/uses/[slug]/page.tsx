@@ -171,7 +171,7 @@ export default async function UseCasePage({ params }: UseCasePageProps) {
                         className="flex max-w-xl gap-3 text-sm leading-6 text-ink"
                         key={highlight}
                       >
-                        <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-mint text-ink">
+                        <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-tint text-ink">
                           <CheckIcon className="size-3" aria-hidden="true" />
                         </span>
                         {highlight}
@@ -207,7 +207,7 @@ export default async function UseCasePage({ params }: UseCasePageProps) {
                 className="grid grid-cols-[3.5rem_1fr] gap-4 border-b border-white/15 py-7 sm:grid-cols-[4.5rem_0.7fr_1fr] sm:gap-7 sm:py-8"
                 key={step.number}
               >
-                <span className="font-display text-3xl text-mint sm:text-4xl">
+                <span className="font-display text-3xl text-tint sm:text-4xl">
                   {step.number}
                 </span>
                 <h3 className="text-base font-semibold sm:pt-1.5">

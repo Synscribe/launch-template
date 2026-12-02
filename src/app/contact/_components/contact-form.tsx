@@ -25,6 +25,8 @@ import { elapsedSince } from "@/lib/form-timing";
 
 type ContactFormProps = {
   deliveryConfigured: boolean;
+  /** Starting text for the message, such as the excavator from the home page form. */
+  initialMessage?: string;
   turnstileAction?: string;
   turnstileSiteKey?: string;
 };
@@ -44,10 +46,14 @@ const fieldClassName =
 
 export function ContactForm({
   deliveryConfigured,
+  initialMessage = "",
   turnstileAction,
   turnstileSiteKey,
 }: ContactFormProps) {
-  const [fields, setFields] = useState<ContactFields>(initialFields);
+  const [fields, setFields] = useState<ContactFields>({
+    ...initialFields,
+    message: initialMessage,
+  });
   const [fieldErrors, setFieldErrors] = useState<ContactFieldErrors>({});
   const [state, setState] = useState<SubmissionState>("idle");
   const [formError, setFormError] = useState("");
@@ -132,7 +138,7 @@ export function ContactForm({
   if (state === "success") {
     return (
       <div
-        className="-m-5 bg-mint/25 p-5 sm:-m-8 sm:p-8 lg:-m-10 lg:p-10"
+        className="-m-5 bg-tint/25 p-5 sm:-m-8 sm:p-8 lg:-m-10 lg:p-10"
         role="status"
       >
         <h2 className="max-w-lg font-display text-3xl leading-tight tracking-[-0.03em] sm:text-4xl">
@@ -242,7 +248,7 @@ export function ContactForm({
       <div className="mt-5">
         <Field
           id="message"
-          label="What do you need?"
+          label="Your excavator and what you need"
           error={fieldErrors.message}
           required
         >
@@ -258,7 +264,7 @@ export function ContactForm({
             maxLength={CONTACT_LIMITS.message}
             name="message"
             onChange={(event) => updateField("message", event.target.value)}
-            placeholder="Tell us what you are launching, rebuilding, or moving."
+            placeholder="Tell us the make, model and year of your excavator, and what you want to use it for."
             required
             value={fields.message}
           />
@@ -299,7 +305,7 @@ export function ContactForm({
       ) : null}
 
       <Button
-        className="mt-7 h-auto w-full rounded-full bg-signal px-6 py-3.5 text-base font-semibold text-white shadow-[0_8px_28px_rgba(224,78,34,0.2)] hover:bg-signal-strong sm:w-auto"
+        className="mt-7 h-auto w-full rounded-full bg-signal px-6 py-3.5 text-base font-semibold text-white shadow-[0_8px_28px_rgba(232,67,10,0.2)] hover:bg-signal-strong sm:w-auto"
         disabled={
           !deliveryConfigured ||
           state === "sending" ||

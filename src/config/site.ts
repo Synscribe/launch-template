@@ -6,14 +6,15 @@ export type NavigationItem = {
 };
 
 export const siteConfig = Object.freeze({
-  name: "Launch Template",
+  name: "RemoteOperative",
   description:
-    "Launch Template is a Next.js website foundation for developers and business owners building with Claude Code, Codex, or another AI coding tool.",
+    "RemoteOperative is a remote operated excavator retrofit kit for contractors that fits any make, model or year and installs in about two hours.",
   url: env.siteUrl,
   locale: "en-SG",
   navigation: [
-    { label: "Use Cases", href: "/uses" },
-    { label: "Blog", href: "/blog" },
+    { label: "How it works", href: "/#how-it-works" },
+    { label: "Fit", href: "/#fit" },
+    { label: "Questions", href: "/#questions" },
     { label: "Contact", href: "/contact" },
   ] satisfies NavigationItem[],
 });

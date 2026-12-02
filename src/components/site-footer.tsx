@@ -5,15 +5,16 @@ import { siteConfig } from "@/config/site";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-ink/10 bg-paper">
+    <footer className="border-t-2 border-ink bg-paper">
       <div className="mx-auto grid w-full max-w-7xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1fr_auto] md:items-end">
         <div>
           <Link href="/" className="font-semibold tracking-tight">
             {siteConfig.name}
           </Link>
           <p className="mt-3 max-w-xl text-sm leading-6 text-ink-muted">
-            A lean reference for building, migrating, checking, and launching
-            client websites without inheriting yesterday&apos;s defaults.
+            A retrofit kit and software for running a hydraulic excavator
+            remotely. It fits any make, model or year and installs in about two
+            hours.
           </p>
         </div>
 
@@ -22,11 +23,6 @@ export function SiteFooter() {
             <li>
               <Link className="hover:text-ink" href="/contact">
                 Contact
-              </Link>
-            </li>
-            <li>
-              <Link className="hover:text-ink" href="/blog">
-                Blog
               </Link>
             </li>
             <li>

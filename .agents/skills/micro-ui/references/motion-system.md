@@ -28,7 +28,7 @@ plate). Plate geometry — max width, radius, shadow — comes from `BRAND.plate
 In this project every slot in `brand.ts` is a `var(--token)` reference into the
 token block in `src/app/globals.css`, so a client token swap reaches the visuals
 without touching the kit. Three derived steps the template does not yet have —
-`--mint-deep`, `--signal-soft`, `--ink-soft` — are marked `TODO_CLIENT_TOKEN` in
+`--tint-deep`, `--signal-soft`, `--ink-soft` — are marked `TODO_CLIENT_TOKEN` in
 `brand.ts` and must be added to `globals.css` before first use.
 
 **One accent per visual**, at different intensities to carry state: `solid` for

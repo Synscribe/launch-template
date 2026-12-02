@@ -10,12 +10,12 @@ import { MobileNav } from "./mobile-nav";
 
 const primaryAction = {
   href: "/contact",
-  label: "Launch Website",
+  label: "Book a demo",
 } as const;
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 border-b border-ink/10 bg-canvas/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b-2 border-ink bg-canvas/90 backdrop-blur-xl">
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
         <Link
           href="/"
@@ -34,12 +34,12 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="Primary navigation" className="hidden md:block">
-          <ul className="flex items-center gap-7 text-sm text-ink-muted">
+          <ul className="flex items-center gap-7 text-sm font-semibold text-ink">
             {siteConfig.navigation.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="transition-colors hover:text-ink"
+                  className="underline-offset-4 hover:underline"
                 >
                   {item.label}
                 </Link>
@@ -54,7 +54,7 @@ export function SiteHeader() {
             className={buttonVariants({
               size: "sm",
               className:
-                "h-auto rounded-full bg-signal px-4 py-2 text-sm font-semibold text-white shadow-[0_8px_28px_rgba(224,78,34,0.22)] hover:-translate-y-0.5 hover:bg-signal-strong",
+                "h-auto rounded-full bg-ink px-4 py-2 text-sm font-semibold text-canvas hover:-translate-y-0.5 hover:bg-ink/85",
             })}
           >
             {primaryAction.label}

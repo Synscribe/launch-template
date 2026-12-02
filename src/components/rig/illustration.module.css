@@ -1,0 +1,246 @@
+/*
+ * Illustration colour roles. Every value is derived from the token block in
+ * src/app/globals.css, so a palette change reaches the drawings untouched.
+ *
+ * The one rule: the stock machine is neutral, and everything the kit adds is
+ * drawn in the signal colour.
+ */
+
+.stage {
+  --ill-line: var(--ink);
+  --ill-fill: var(--paper);
+  --ill-shade: color-mix(in srgb, var(--ink) 9%, var(--paper));
+  --ill-deep: color-mix(in srgb, var(--ink) 22%, var(--paper));
+  --ill-ground: color-mix(in srgb, var(--ink) 26%, transparent);
+  --ill-faint: var(--ink-faint);
+  --ill-kit: var(--signal);
+  --ill-kit-deep: var(--signal-strong);
+  --ill-feedback: var(--ink);
+  --ill-label: var(--ink-muted);
+  --ill-grid: color-mix(in srgb, var(--ink) 7%, transparent);
+
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--paper);
+}
+
+.stageNight {
+  --ill-line: color-mix(in srgb, var(--paper) 82%, var(--night));
+  --ill-fill: color-mix(in srgb, var(--paper) 7%, var(--night));
+  --ill-shade: color-mix(in srgb, var(--paper) 13%, var(--night));
+  --ill-deep: color-mix(in srgb, var(--paper) 22%, var(--night));
+  --ill-ground: color-mix(in srgb, var(--paper) 30%, transparent);
+  --ill-faint: color-mix(in srgb, var(--paper) 42%, var(--night));
+  --ill-feedback: var(--canvas);
+  --ill-label: color-mix(in srgb, var(--paper) 62%, var(--night));
+  --ill-grid: color-mix(in srgb, var(--paper) 6%, transparent);
+
+  border-color: color-mix(in srgb, var(--paper) 12%, transparent);
+  background: var(--night);
+}
+
+.grid {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    var(--ill-grid) 1px,
+    transparent 1.5px
+  );
+  background-size: 24px 24px;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ── strokes and fills ───────────────────────────────────────────────── */
+
+.body {
+  fill: var(--ill-fill);
+  stroke: var(--ill-line);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.shade {
+  fill: var(--ill-shade);
+  stroke: var(--ill-line);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.deep {
+  fill: var(--ill-deep);
+  stroke: var(--ill-line);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.line {
+  fill: none;
+  stroke: var(--ill-line);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.thin {
+  fill: none;
+  stroke: var(--ill-faint);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.glass {
+  fill: color-mix(in srgb, var(--ill-line) 5%, transparent);
+  stroke: var(--ill-faint);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+
+.ground {
+  fill: none;
+  stroke: var(--ill-ground);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.earth {
+  fill: var(--ill-deep);
+  stroke: none;
+}
+
+.rod {
+  stroke: var(--ill-faint);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.barrel {
+  stroke: var(--ill-line);
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.barrelCore {
+  stroke: var(--ill-shade);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.limb {
+  fill: none;
+  stroke: var(--ill-line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.limbFill {
+  fill: none;
+  stroke: var(--ill-shade);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── the kit: always the signal colour ───────────────────────────────── */
+
+.kit {
+  fill: var(--ill-kit);
+  stroke: var(--ill-kit-deep);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.kitDeep {
+  fill: var(--ill-kit-deep);
+  stroke: none;
+}
+
+.kitLink {
+  fill: none;
+  stroke: var(--ill-kit);
+  stroke-linecap: round;
+}
+
+.kitLine {
+  fill: none;
+  stroke: var(--ill-kit);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.kitPin {
+  fill: var(--ill-fill);
+  stroke: var(--ill-kit-deep);
+  stroke-width: 1.5;
+}
+
+.command {
+  fill: none;
+  stroke: var(--ill-kit);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 10 12;
+}
+
+.feedback {
+  fill: none;
+  stroke: var(--ill-feedback);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 10 12;
+}
+
+.track {
+  fill: none;
+  stroke: var(--ill-ground);
+  stroke-width: 1;
+}
+
+/* ── annotation ──────────────────────────────────────────────────────── */
+
+.leader {
+  fill: none;
+  stroke: var(--ill-faint);
+  stroke-width: 1;
+}
+
+.leaderDot {
+  fill: var(--ill-faint);
+}
+
+.label {
+  fill: var(--ill-label);
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.labelKit {
+  composes: label;
+  fill: var(--ill-kit);
+}
+
+.labelFeedback {
+  composes: label;
+  fill: var(--ill-feedback);
+}
+
+.readout {
+  composes: label;
+  font-variant-numeric: tabular-nums;
+}
