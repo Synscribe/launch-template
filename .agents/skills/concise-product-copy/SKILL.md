@@ -17,7 +17,16 @@ Read the root `AGENTS.md` Brand voice and On-page SEO rules. Use `docs/launch/ch
 
 ## Inspect SEO with the copy
 
-Follow `SEO-02`'s field order: metadata title, meta description, actual H1, first 200 visible words and applicable real dates. Apply `AGENTS.md`'s keyword placement rules to each relevant field. Inspect actual heading markup rather than judging type size. Keep one clear main H1 as a clarity convention, not an assertion that multiple H1s cause an automatic ranking penalty.
+Follow `SEO-02`’s field order: metadata title, meta description, actual H1, first 200 visible words and applicable real dates. Preserve the primary search phrase and its audience or intent when editing:
+
+- **SEO title:** put the primary phrase at the beginning.
+- **Meta description:** use the phrase near the beginning in a useful, natural sentence.
+- **H1:** start with the phrase where it reads naturally; keep the topic explicit.
+- **Opening paragraph:** use the phrase or a close variation early, without awkward repetition. Read the heading and paragraph together.
+- **Supporting headings and body:** use related terms where they explain the feature or workflow.
+- **URL:** keep the descriptive slug stable; shortening copy alone is not a reason to change it.
+
+Inspect actual heading markup rather than judging type size. Keep one clear main H1 as a clarity convention, not an assertion that multiple H1s cause an automatic ranking penalty.
 
 Also inspect the slug, section coverage and relevant internal links. New slugs should be descriptive, hyphenated and use the target topic; prefer stable wording over changeable years or list counts. For existing URLs, record a migration need in `docs/launch/url-map.csv` before proposing route changes.
 
@@ -38,14 +47,14 @@ Match the sequence to intent: someone comparing tools needs criteria and trade-o
 Use the available context to identify the reader, their task and the intended action. Check product facts before making claims. If a fact is missing, flag it rather than inventing a benefit, price, guarantee or capability.
 
 - Give each block one job. Lead with the task or benefit that matters here.
-- Make headings meaningful on their own. For unfamiliar products, establish what the product is before using an expressive tagline.
+- Make headings meaningful. Let the heading and introduction establish the offer together; the paragraph can explain the work without repeating a category already clear in the heading.
 - Use everyday words, concrete nouns and active verbs. Address the reader when natural; do not add friendliness as filler.
 - Let supporting text add a fact, example or condition. Remove it if it only repeats the heading.
 - Name the next action or destination on buttons. Match the label to what actually happens.
 - Remove inflated claims and empty modifiers. Prefer a specific capability over claims that work is effortless, seamless or revolutionary.
 - Keep costs, limits, consequences and required steps near the choice they affect. Shortening must not change the promise.
 
-Start with a brief heading and one useful supporting sentence. Add detail when the decision needs it. These are starting shapes, not word limits. Error messages need a recovery step; destructive actions need a clear consequence. Tutorials need enough instruction to complete the task.
+Write connected body copy with a natural rhythm. Keep related ideas together and vary sentence length to suit the meaning. A brief heading can lead into a complete paragraph. Error messages need a recovery step; destructive actions need a clear consequence. Tutorials need enough instruction to complete the task.
 
 Use images and nearby interface context when they are actually available. Do not delete an explanation because an imagined visual might carry it. Do not copy brand slogans or assume a well-known brand's shorthand will explain an unfamiliar product.
 
@@ -76,6 +85,6 @@ The replacement names a task and removes an unsupported ease claim. Use it only 
 
 ## Final check
 
-Read it aloud. Remove words that add no meaning, then check that nothing necessary disappeared. Do not replace a clear sentence with a shorter vague one. Keep labels consistent across the flow.
+Read the whole paragraph aloud, including its heading. Join sentences that belong together and remove repetition. Check that keywords, facts and useful detail remain. Keep labels consistent across the flow.
 
 For the observed brand patterns and research behind the storytelling guidance, read [the research notes](references/research.md). These are editorial inputs, not additional launch requirements or evidence of conversion results.
