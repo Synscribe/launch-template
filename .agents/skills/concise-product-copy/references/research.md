@@ -1,10 +1,10 @@
-# Product copy: Apple, Attio and Microsoft
+# Product copy: reference patterns
 
 Reviewed 30 November 2026. Scope: the three linked pages, using their retrieved page text. This is an editorial audit, not a visual review or a conversion study. Pages and campaigns change. Repeated text in extraction was not treated as intentional repetition on screen.
 
 ## What to take away
 
-Write for someone glancing through. Give each heading, sentence and button a job. Keep the first layer brief; keep the detail that helps someone choose or act.
+Help someone understand the offer at a glance, then give them a connected explanation. Use headings for orientation and paragraphs to explain how the product helps, including the details someone needs to choose.
 
 Short copy can still be vague. A reader should know what the product does, why it helps and what happens next.
 
@@ -22,7 +22,7 @@ These are observed patterns and editorial judgments. The pages do not establish 
 
 - **Concrete verbs:** write, find, compare, review, publish. Say what someone can do.
 - **Familiar nouns:** name the article, file, plan or task. Abstract promises make the reader translate.
-- **Natural rhythm:** a short heading, then a useful sentence. Fragments can work in headings; explanations still need to make sense.
+- **Natural rhythm:** let the explanation flow across related ideas. Vary sentence length and read the paragraph aloud instead of counting sentences.
 - **One idea per block:** put the main benefit first. Put evidence, conditions and detail beside the decision they affect.
 - **A clear next step:** label the action or destination. Repeat a button when it helps someone act farther down the page.
 
@@ -39,3 +39,13 @@ The Mole course source materials informed the problem → consequence → soluti
 [Google's SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) and [title-link guidance](https://developers.google.com/search/docs/appearance/title-link) support clear descriptive page signals and useful content. Google can choose different title and snippet text. The template's keyword placement and length guidance are editorial conventions, not ranking guarantees.
 
 Launch requirements and audit status remain in `docs/launch/checklist.json`; copy conventions remain in root `AGENTS.md`.
+
+## Connected explanations: 1Password and Cal.com
+
+Reviewed 3 December 2026 using the rendered browser pages. Cal.com’s negotiated Markdown response differed from the visible homepage, so the visible headings and paragraphs were checked directly.
+
+[1Password Business](https://1password.com/business) groups concrete security tasks into full sentences that explain the benefit to the team. Supporting paragraphs connect a capability with its purpose or consequence; they do not repeat the category statement at the beginning of every block. Some copy remains promotional, so use its paragraph structure while checking claims against the current product.
+
+[Cal.com](https://cal.com/) uses short headings alongside longer explanations of a task, where it happens and what the user can do. Its assistant section connects channels, account context and returned results within one paragraph. That connected explanation is useful for unfamiliar software; its offers and product promises belong to Cal.com and must not be transferred to another product.
+
+When the H1 identifies the product category and audience, the hero paragraph can begin with the work and explain how the product helps. Metadata can describe the same offer more briefly. Keep the keyword placement described in SKILL.md while allowing the visible paragraph to read naturally.

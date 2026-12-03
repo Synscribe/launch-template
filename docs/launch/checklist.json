@@ -147,7 +147,7 @@
         "Check:",
         "",
         "- Include one self-contained positioning summary that names the brand, category, audience, and core capabilities in plain language.",
-        "- Keep its lead sentence at or below 155 characters and use it word for word as `siteConfig.description`, the homepage meta description, visible homepage copy, and the WebSite JSON-LD description.",
+        "- Keep the brand, audience, capabilities and limits consistent across `siteConfig.description`, homepage metadata, visible copy and WebSite JSON-LD. Write the visible introduction as natural connected prose; metadata can use a shorter version.",
         "- Keep links out of the summary and avoid repeating the same capability list in the next section.",
         "- Read it aloud. Rewrite keyword lists, unexplained jargon, and sentences that sound unlike the rest of the page."
       ],

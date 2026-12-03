@@ -38,18 +38,13 @@ Counts of pages, checklist levels, modules, or internal files are not customer o
 
 ## Positioning summary
 
-Write one self-contained block that can answer “what is this?” without depending on the hero. Its first sentence must:
+Write a connected introduction that explains what the product helps the visitor do. The heading and paragraph establish the category and audience together, so the paragraph can begin with the work rather than repeating the heading.
 
-- name the brand, category, and audience;
-- remain at or below 155 characters;
-- appear word for word in `siteConfig.description`, homepage metadata, visible homepage copy, and WebSite JSON-LD;
-- use common words and active voice.
-
-The rest of the block may name the core capabilities, but keep the full block under roughly 55 words. Do not put links inside it. Read it aloud. Rewrite it when it sounds like a keyword list, repeats the next section, or shifts into a different voice.
+Use a shorter description for metadata and WebSite JSON-LD. Keep the brand, audience, capabilities and limits consistent across these surfaces. The visible introduction can use different wording and sentence lengths to read naturally; it does not need to repeat the metadata verbatim. Retain the primary keyword in the title and H1 and use it naturally in the opening context.
 
 ## Writing and length
 
-Use short sentences. Lead with what the visitor can do. Explain unfamiliar terms where they first appear. Cut adjectives that do not change the meaning.
+Use natural sentence lengths and keep related ideas together. Lead with what the visitor can do, explain unfamiliar terms where they first appear, and cut repetition that adds no information.
 
 Aim for eight to ten short sections when real proof exists. Keep each section below roughly one and a half screens. When the page becomes longer:
 
@@ -76,7 +71,7 @@ Keep new homepage sections route-local. Promote a component only after a second 
 
 1. Read the page top to bottom and remove repeated claims.
 2. Confirm the primary action has the same label and `/contact` destination in the header, hero, and close.
-3. Compare the visible positioning lead sentence with the meta description and WebSite JSON-LD.
+3. Check that the visible introduction, meta description and WebSite JSON-LD describe the same offer accurately.
 4. Confirm every rendered logo, number, and quote has a source and approval. If not, remove its section.
 5. Check phone, tablet, and desktop widths. Confirm the closing action is reachable and the page does not end on a feature graphic.
 6. Disable JavaScript and confirm the core copy, questions, and links remain present.
