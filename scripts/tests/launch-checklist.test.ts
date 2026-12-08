@@ -5,6 +5,8 @@ import { describe, expect, it } from "vitest";
 import {
   allChecklistItems,
   CHECKLIST_JSON_PATH,
+  CHECKLIST_OWNERS,
+  CHECKLIST_STAGES,
   parseChecklist,
   projectChecklistItemFromArgs,
   renderChecklist,
@@ -227,5 +229,51 @@ describe("launch checklist", () => {
         "cookie consent behavior is production-ready",
       ]),
     ).toThrow("Use --add-project");
+  });
+
+  describe("stage and owner", () => {
+    const staged = {
+      id: "OPS-01",
+      title: "staged item",
+      priority: "P1",
+      group: "ops",
+      status: "todo",
+      details: ["Why it matters: example"],
+      stage: "predeploy",
+      owner: "mole",
+    };
+    const wrap = (item: Record<string, unknown>) => ({
+      schemaVersion: 1,
+      description: "Example",
+      items: [item],
+      primaryReferences: [],
+    });
+
+    it("accepts stage and owner on an item", () => {
+      const checklist = parseChecklist(wrap(staged));
+      expect(checklist.items[0]).toMatchObject({
+        stage: "predeploy",
+        owner: "mole",
+      });
+    });
+
+    it("rejects an unknown stage", () => {
+      expect(() => parseChecklist(wrap({ ...staged, stage: "later" }))).toThrow(
+        `stage must be ${CHECKLIST_STAGES.join(", ")}`,
+      );
+    });
+
+    it("rejects an unknown owner", () => {
+      expect(() => parseChecklist(wrap({ ...staged, owner: "ryan" }))).toThrow(
+        `owner must be ${CHECKLIST_OWNERS.join(", ")}`,
+      );
+    });
+
+    it("renders stage and owner lines in markdown", async () => {
+      const markdown = await renderChecklist(parseChecklist(wrap(staged)));
+      expect(markdown).toContain("Stage: before publish");
+      expect(markdown).toContain("Owner: Mole");
+      expect(markdown).toContain("## By stage");
+    });
   });
 });
