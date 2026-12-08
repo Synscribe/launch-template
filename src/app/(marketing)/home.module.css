@@ -1,222 +1,179 @@
 .hero {
-  isolation: isolate;
-  overflow: hidden;
   position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 76% 20%,
+      rgba(191, 227, 209, 0.55),
+      transparent 27rem
+    ),
+    linear-gradient(180deg, var(--paper) 0%, var(--canvas) 100%);
 }
 
 .hero::before {
-  background-image:
-    linear-gradient(rgba(23, 32, 31, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(23, 32, 31, 0.055) 1px, transparent 1px);
-  background-size: 52px 52px;
-  content: "";
-  inset: 0;
-  mask-image: linear-gradient(to bottom, black, transparent 80%);
-  pointer-events: none;
   position: absolute;
-  z-index: -2;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(23, 32, 31, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 32, 31, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, black, transparent 82%);
+  content: "";
 }
 
-.hero::after {
-  background: #bfe3d1;
-  border-radius: 999px;
-  content: "";
-  filter: blur(4px);
-  height: 28rem;
-  opacity: 0.58;
-  position: absolute;
-  right: -14rem;
-  top: -13rem;
-  width: 28rem;
-  z-index: -1;
+.hero > div {
+  position: relative;
+  z-index: 1;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .kicker::before {
-  background: #df5028;
-  border-radius: 999px;
+  width: 1.8rem;
+  height: 1px;
+  background: currentColor;
   content: "";
-  height: 0.55rem;
-  width: 0.55rem;
 }
 
 .displayTitle {
   text-wrap: balance;
 }
 
-.signalBoard {
+.agentBoard {
+  position: relative;
+  overflow: hidden;
   background:
     radial-gradient(
-      circle at 100% 0%,
-      rgba(191, 227, 209, 0.18),
-      transparent 32%
+      circle at 85% 10%,
+      rgba(122, 185, 155, 0.19),
+      transparent 17rem
     ),
-    #12201e;
-  box-shadow: 0 38px 100px rgba(18, 32, 30, 0.23);
-  overflow: hidden;
-  position: relative;
+    var(--night);
+  box-shadow: 0 35px 90px rgba(18, 32, 30, 0.22);
 }
 
-.signalBoard::after {
-  border: 1px solid rgba(191, 227, 209, 0.2);
-  border-radius: 999px;
-  content: "";
-  height: 11rem;
+.agentBoard::before {
   position: absolute;
-  right: -5.5rem;
-  top: 5.5rem;
+  top: 0;
+  right: 0;
   width: 11rem;
-}
-
-.pulse {
-  animation: pulse 2.4s ease-in-out infinite;
-  background: #8ed0ad;
+  height: 11rem;
+  border: 1px solid rgba(191, 227, 209, 0.1);
   border-radius: 999px;
-  box-shadow: 0 0 0 0 rgba(142, 208, 173, 0.45);
-  height: 0.5rem;
-  width: 0.5rem;
+  translate: 45% -45%;
+  content: "";
 }
 
-.checkRow {
-  animation: rise 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+.siteWordmark {
+  min-width: 14rem;
 }
 
-.checkRow:nth-child(2) {
-  animation-delay: 90ms;
+.fearCard,
+.solutionCard,
+.pricingCard {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.64), rgba(255, 255, 255, 0)),
+    var(--paper);
+  box-shadow: 0 22px 65px rgba(29, 41, 38, 0.055);
 }
 
-.checkRow:nth-child(3) {
-  animation-delay: 180ms;
+.fearCard {
+  min-height: 15.5rem;
 }
 
-.checkRow:nth-child(4) {
-  animation-delay: 270ms;
-}
-
-.checkRow:nth-child(5) {
-  animation-delay: 360ms;
-}
-
-.problemCard {
-  background: rgba(251, 250, 246, 0.72);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  min-height: 21rem;
-}
-
-.impactSection {
+.alternativesSection,
+.closingSection {
   background:
     radial-gradient(
-      circle at 90% 0%,
-      rgba(255, 255, 255, 0.15),
-      transparent 28rem
+      circle at 88% 12%,
+      rgba(122, 185, 155, 0.15),
+      transparent 24rem
     ),
-    #c83f1b;
-  overflow: hidden;
-  position: relative;
+    var(--night);
 }
 
-.impactSection::after {
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  border-radius: 999px;
-  content: "";
-  height: 24rem;
-  position: absolute;
-  right: -12rem;
-  top: -12rem;
-  width: 24rem;
+.alternativeCard:nth-child(odd) {
+  border-right-width: 1px;
+}
+
+.alternativeCard:nth-child(-n + 2) {
+  border-bottom-width: 1px;
+}
+
+.alternativeCard {
+  background: rgba(255, 255, 255, 0.018);
 }
 
 .positioningPanel {
   background:
     radial-gradient(
-      circle at 92% 8%,
-      rgba(191, 227, 209, 0.75),
-      transparent 23rem
+      circle at 92% 18%,
+      rgba(255, 255, 255, 0.7),
+      transparent 20rem
     ),
-    rgba(251, 250, 246, 0.9);
-  box-shadow: 0 30px 90px rgba(29, 41, 38, 0.08);
+    var(--mint);
 }
 
-.featureCard {
-  background: rgba(251, 250, 246, 0.72);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  transition:
-    transform 180ms ease,
-    box-shadow 180ms ease;
+.solutionCard p:last-child {
+  margin-top: auto;
+  padding-top: 2.5rem;
 }
 
-.featureCard:hover {
-  box-shadow: 0 24px 70px rgba(29, 41, 38, 0.08);
-  transform: translateY(-4px);
+.comparisonWrap {
+  scrollbar-color: var(--ink-faint) transparent;
+  scrollbar-width: thin;
 }
 
-.stepNumber {
-  -webkit-text-stroke: 1px rgba(245, 242, 234, 0.35);
-  color: transparent;
-  font-family: Georgia, "Times New Roman", serif;
-}
-
-.codeWindow {
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px), #17201f;
-  background-size: 100% 2rem;
-  box-shadow: 0 34px 90px rgba(18, 32, 30, 0.18);
-}
-
-.faqItem {
-  border-bottom: 1px solid rgba(23, 32, 31, 0.15);
-}
-
-.faqItem summary {
-  list-style: none;
-}
-
-.faqItem summary::-webkit-details-marker {
-  display: none;
-}
-
-.faqMarker {
-  transition: transform 180ms ease;
-}
-
-.faqItem[open] .faqMarker {
-  transform: rotate(45deg);
-}
-
-.closingCard {
-  background:
-    radial-gradient(
-      circle at 90% 10%,
-      rgba(191, 227, 209, 0.22),
-      transparent 32%
-    ),
-    #c83f1b;
-  box-shadow: 0 34px 90px rgba(116, 42, 23, 0.2);
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes pulse {
-  70% {
-    box-shadow: 0 0 0 8px rgba(142, 208, 173, 0);
-  }
-
-  100% {
-    box-shadow: 0 0 0 0 rgba(142, 208, 173, 0);
-  }
+.pricingCard {
+  box-shadow: 0 30px 90px rgba(29, 41, 38, 0.09);
 }
 
 @media (max-width: 767px) {
-  .problemCard {
-    min-height: auto;
+  .hero {
+    background:
+      radial-gradient(
+        circle at 100% 10%,
+        rgba(191, 227, 209, 0.48),
+        transparent 19rem
+      ),
+      linear-gradient(180deg, var(--paper) 0%, var(--canvas) 100%);
+  }
+
+  .displayTitle {
+    font-size: clamp(3.35rem, 16vw, 5.2rem);
+  }
+
+  .agentBoard {
+    box-shadow: 0 24px 60px rgba(18, 32, 30, 0.18);
+  }
+
+  .alternativeCard:nth-child(odd) {
+    border-right-width: 0;
+  }
+
+  .alternativeCard:not(:last-child) {
+    border-bottom-width: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .agentBoard {
+    animation: board-in 650ms ease-out both;
+  }
+
+  @keyframes board-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 }

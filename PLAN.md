@@ -253,7 +253,7 @@ Build one strong, generic example homepage with real component code and a modest
 
 Exit: homepage passes the per-page definition of done and becomes the style reference for the next route.
 
-Current progress: the homepage follows the hero → proof → problem → consequence → solution → product → benefits → trust and objections → getting started → closing-action flow in `docs/recipes/homepage.md`. The header, hero, and close use the same “Start your launch” action and `/contact` destination. The visible positioning sentence, metadata description, and WebSite JSON-LD share `siteConfig.description`, while the questions and FAQ JSON-LD share one server-owned array. The trust bar names the real project stack; customer logos, outcome numbers, quotes, and pricing remain intentionally omitted until the project has approved, sourced inputs.
+Current progress: the homepage is built from the founder brief in `docs/recipes/homepage.md`, then follows the hero → approved launch proof → customer anxieties → alternative gaps → solution mechanisms → workflow → qualified outcomes → comparison → pricing and questions → closing-action narrative. The header, hero, free-pricing card, and close use the same “Use the free template” action and GitHub destination. Metadata targets “AI website template,” the visible positioning and WebSite JSON-LD describe the same offer, and the visible questions share one server-owned array with FAQ JSON-LD. Unapproved result metrics, quotes, and the paid-course link remain omitted until sourced.
 
 ### Phase 2 — not-found, privacy, then terms
 

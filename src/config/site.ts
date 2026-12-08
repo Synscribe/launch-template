@@ -15,13 +15,18 @@ export type FooterNavigationGroup = {
 export const siteConfig = Object.freeze({
   name: "Launch Template",
   description:
-    "Launch Template is an agentic website foundation with explicit routes, SEO, redirects, forms, and launch checks for developers and business owners.",
+    "Launch Template is a free Next.js website template that helps founders use AI agents to build, migrate, optimize, and maintain a production website.",
   url: env.siteUrl,
   locale: "en-SG",
+  primaryAction: {
+    label: "Use the free template",
+    href: "https://github.com/Synscribe/launch-template",
+  },
   navigation: [
-    { label: "Use Cases", href: "/uses" },
+    { label: "How it works", href: "/#how-it-works" },
+    { label: "Compare", href: "/#compare" },
+    { label: "Pricing", href: "/#pricing" },
     { label: "Blog", href: "/blog" },
-    { label: "Contact", href: "/contact" },
   ] satisfies NavigationItem[],
   footerNavigation: [
     {
@@ -42,16 +47,17 @@ export const siteConfig = Object.freeze({
       id: "features",
       label: "Features",
       links: [
-        { label: "Route-based pages", href: "/#principles" },
-        { label: "Launch risks", href: "/#priorities" },
-        { label: "Launch checklist", href: "/#checklist" },
-        { label: "Project workflow", href: "/#workflow" },
+        { label: "Agent-ready structure", href: "/#solution" },
+        { label: "Migration workflow", href: "/#how-it-works" },
+        { label: "Launch outcomes", href: "/#outcomes" },
+        { label: "Compare approaches", href: "/#compare" },
       ],
     },
     {
       id: "company",
       label: "Company",
       links: [
+        { label: "Pricing", href: "/#pricing" },
         { label: "Blog", href: "/blog" },
         { label: "Contact", href: "/contact" },
       ],
