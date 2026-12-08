@@ -628,7 +628,7 @@ Why it matters: when two features show the same small product picture (micro UI)
 
 Check:
 
-- Each feature block has its own visual ID. No visual ID is used for two features.
+- Each feature block has its own visual ID (the short name that picks which small illustration the feature shows). No visual ID is used for two features.
 - Each picture looks different. Same brand, not the same layout.
 - Open the visuals gallery at /dev/visuals for the operator to review the pictures side by side.
 
@@ -658,6 +658,7 @@ Check:
 
 - The launch post is published on the site.
 - It is featured on the blog (shown as the lead article).
+- Evidence: the live URL of the launch post and a screenshot of the blog page with it featured.
 
 ### PR-02 — press release and listicle are live and link to the site
 
@@ -669,9 +670,10 @@ Why it matters: the press release (ABnewswire) and the listicle carry our links 
 
 Check:
 
-- The ABnewswire announcement and the listicle are live.
+- The ABnewswire announcement and the listicle (a list-style article, for example "7 best...") are live.
 - Each has 4 links or fewer.
 - Every link opens a page on the live site. Any page on the site is fine. Linking to the launch post is not required.
+- Evidence: the live URL of each placement, and the list of links found in each with where each one lands.
 
 ### MOLE-01 — keywords are tracked in Mole
 
@@ -713,6 +715,7 @@ Check, in Mole:
 
 - The URLs Mole has queued for indexing are the same as the live URLs on the site.
 - Fix any mismatch before submitting.
+- Evidence: a screenshot of the queued URLs in Mole next to the live site address.
 
 ### MOLE-04 — indexing is submitted
 
@@ -726,6 +729,7 @@ Check, in Mole:
 
 - Indexing requests are submitted for the live pages.
 - Green means the requests are queued. We do not wait for Google to index them.
+- Evidence: a screenshot of the submitted requests in Mole.
 
 ## P1 — non-blocking quality and feature-dependent checks
 
@@ -871,6 +875,7 @@ Check, in Mole:
 
 - A site audit has run on the homepage, 1-2 landing pages and 1-2 blog posts.
 - Review the findings and fix the serious ones.
+- Evidence: a screenshot of the audit results for each page, and the list of serious findings fixed.
 
 ## P2 — later enhancements
 

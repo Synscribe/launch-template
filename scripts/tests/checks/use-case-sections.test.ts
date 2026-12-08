@@ -65,7 +65,8 @@ describe("use-case-sections check", () => {
   });
 
   it("flags a page with no FAQ", async () => {
-    const { faq: _faq, ...page } = completePage();
+    const page: Record<string, unknown> = completePage();
+    delete page.faq;
     const cwd = await fixture({ nofaq: page });
     const findings = await checkUseCaseSections(item, cwd);
     expect(findings).toHaveLength(1);

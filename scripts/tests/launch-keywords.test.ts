@@ -59,6 +59,8 @@ describe("launch keyword map loader", () => {
       }),
     );
 
-    await expect(loadKeywords(cwd)).rejects.toThrow(/keywords\[1\]\.route/);
+    await expect(loadKeywords(cwd)).rejects.toThrow(
+      "docs/launch/keywords.json: keywords[1].route must be a non-empty string",
+    );
   });
 });

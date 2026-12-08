@@ -37,28 +37,43 @@ function text(value: unknown): string {
   return typeof value === "string" ? value : "";
 }
 
-async function readPageText(cwd: string, slug: string): Promise<string | null> {
+// A malformed page returns a finding instead of throwing so one bad file cannot stop the whole run.
+type PageText = { text: string } | { finding: AutomatedCheckFinding } | null;
+
+async function readPageText(cwd: string, slug: string): Promise<PageText> {
+  const subject = `${USE_CASES_DIRECTORY}/${slug}.json`;
   let raw: string;
   try {
-    raw = await readFile(
-      path.join(cwd, USE_CASES_DIRECTORY, `${slug}.json`),
-      "utf8",
-    );
+    raw = await readFile(path.join(cwd, subject), "utf8");
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
     throw error;
   }
 
-  const page = JSON.parse(raw) as {
+  let page: {
     metadata?: Record<string, unknown>;
     hero?: Record<string, unknown>;
   };
-  return [
-    text(page.metadata?.slug) || slug,
-    text(page.metadata?.title),
-    text(page.metadata?.description),
-    text(page.hero?.title),
-  ].join(" ");
+  try {
+    page = JSON.parse(raw);
+  } catch (error) {
+    if (!(error instanceof SyntaxError)) throw error;
+    return {
+      finding: {
+        subject,
+        message:
+          "This page is not valid JSON, so its words cannot be compared with its keyword. Fix the file.",
+      },
+    };
+  }
+  return {
+    text: [
+      text(page?.metadata?.slug) || slug,
+      text(page?.metadata?.title),
+      text(page?.metadata?.description),
+      text(page?.hero?.title),
+    ].join(" "),
+  };
 }
 
 export async function checkSlugKeywordAlignment(
@@ -74,13 +89,17 @@ export async function checkSlugKeywordAlignment(
 
   for (const entry of keywords) {
     const slug = slugFromRoute(entry.route);
-    const pageText = slug ? await readPageText(cwd, slug) : null;
-    if (slug === null || pageText === null) {
+    const page = slug ? await readPageText(cwd, slug) : null;
+    if (slug === null || page === null) {
       findings.push(missingPageFinding(entry));
       continue;
     }
+    if ("finding" in page) {
+      findings.push(page.finding);
+      continue;
+    }
 
-    const present = new Set(normalizeTokens(pageText));
+    const present = new Set(normalizeTokens(page.text));
     const missing = [
       ...new Set(
         normalizeTokens(entry.keyword).filter((token) => !present.has(token)),

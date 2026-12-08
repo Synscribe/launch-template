@@ -164,4 +164,19 @@ describe("slug-keyword-alignment check", () => {
     await writeFile(path.join(cwd, "docs/launch/keywords.json"), "{nope");
     await expect(checkSlugKeywordAlignment(item, cwd)).rejects.toThrow();
   });
+
+  it("reports a malformed page as a finding naming the file", async () => {
+    const cwd = await fixture({
+      pages: [],
+      keywords: [{ keyword: "broken page", route: "/uses/broken" }],
+    });
+    await writeFile(
+      path.join(cwd, "src/content/use-cases/broken.json"),
+      "{ not json",
+    );
+    const findings = await checkSlugKeywordAlignment(item, cwd);
+    expect(findings).toHaveLength(1);
+    expect(findings[0]?.subject).toBe("src/content/use-cases/broken.json");
+    expect(findings[0]?.message).toContain("not valid JSON");
+  });
 });

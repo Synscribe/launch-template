@@ -24,6 +24,7 @@ async function fixture(options: {
   slugs: string[];
   keywordRoutes?: string[] | null;
   withGroups?: boolean;
+  navSlugs?: string[];
 }): Promise<string> {
   const cwd = await mkdtemp(path.join(tmpdir(), "launch-lp-"));
   temporaryDirectories.push(cwd);
@@ -50,6 +51,21 @@ async function fixture(options: {
       }),
     );
   }
+  // Default: every page linked, so tests that are not about links stay focused.
+  const navSlugs = options.navSlugs ?? options.slugs;
+  await mkdir(path.join(cwd, "src/config"), { recursive: true });
+  await writeFile(
+    path.join(cwd, "src/config/site.ts"),
+    `export const siteConfig = {
+  navigation: [{ label: "Use Cases", href: "/uses" }],
+  footerNavigation: [
+    { id: "u", label: "Use Cases", links: [
+${navSlugs.map((slug) => `      { label: "${slug}", href: "/uses/${slug}" },`).join("\n")}
+    ] },
+  ],
+};
+`,
+  );
   return cwd;
 }
 
@@ -126,5 +142,18 @@ describe("landing-page-count check", () => {
       keywordRoutes: list.map((slug) => `/uses/${slug}/`),
     });
     expect(await checkLandingPageCount(item, cwd)).toEqual([]);
+  });
+
+  it("flags a page that is not linked from the header nav or footer", async () => {
+    const list = slugs(12);
+    const cwd = await fixture({
+      slugs: list,
+      keywordRoutes: routes(list),
+      navSlugs: list.slice(1),
+    });
+    const findings = await checkLandingPageCount(item, cwd);
+    expect(findings).toHaveLength(1);
+    expect(findings[0].subject).toBe("src/content/use-cases/page-1.json");
+    expect(findings[0].message).toContain("isn't linked from the header nav");
   });
 });

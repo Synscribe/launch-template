@@ -13,7 +13,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function parseEntry(raw: unknown, index: number): KeywordEntry {
-  const field = `keywords[${index}]`;
+  const field = `${KEYWORDS_JSON_PATH}: keywords[${index}]`;
   if (!isRecord(raw)) throw new Error(`${field} must be an object`);
 
   if (typeof raw.keyword !== "string" || !raw.keyword.trim()) {
