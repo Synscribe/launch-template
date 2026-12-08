@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
-import { getBlogPost, getBlogPosts, isWispConfigured } from "@/lib/blog";
+import { getBlogPosts, isWispConfigured } from "@/lib/blog";
 import { createPageMetadata } from "@/lib/seo";
 
 import { BlogPagination } from "./_components/blog-pagination";
@@ -14,6 +14,7 @@ import {
   BLOG_FILTERS,
   getBlogFilter,
   labelForBlogTags,
+  splitFeaturedPosts,
 } from "./blog.config";
 import styles from "./blog.module.css";
 
@@ -76,17 +77,14 @@ async function BlogResults({ searchParams }: BlogPageProps) {
     );
   }
 
-  const [gridOutcome, featuredOutcome, heroOutcome] = await Promise.allSettled([
+  const [gridOutcome, featuredOutcome] = await Promise.allSettled([
     getBlogPosts({ page, query: query || null, tag }),
-    showFeatured && BLOG_FEATURED.tag
+    showFeatured
       ? getBlogPosts({
           page: 1,
           tag: BLOG_FEATURED.tag,
           limit: BLOG_FEATURED.limit,
         })
-      : Promise.resolve(null),
-    showFeatured && BLOG_FEATURED.heroSlug
-      ? getBlogPost(BLOG_FEATURED.heroSlug)
       : Promise.resolve(null),
   ]);
 
@@ -104,14 +102,13 @@ async function BlogResults({ searchParams }: BlogPageProps) {
   }
 
   const result = gridOutcome.value;
-  const hero =
-    heroOutcome.status === "fulfilled" ? heroOutcome.value?.post : null;
-  const featuredPosts =
+  const featuredLayout = splitFeaturedPosts(
     featuredOutcome.status === "fulfilled"
       ? (featuredOutcome.value?.posts ?? [])
-          .filter((post) => post.slug !== hero?.slug)
-          .slice(0, BLOG_FEATURED.limit)
-      : [];
+      : [],
+  );
+  const hero = featuredLayout.hero;
+  const featuredPosts = featuredLayout.supporting;
   const pinnedSlugs = new Set([
     ...(hero ? [hero.slug] : []),
     ...featuredPosts.map((post) => post.slug),
