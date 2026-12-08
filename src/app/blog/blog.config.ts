@@ -8,17 +8,28 @@ export type BlogFilter = {
 // when the publication does not use it; "All" is added by the page itself.
 export const BLOG_FILTERS: readonly BlogFilter[] = [];
 
-// The hero is pinned by slug. The smaller cards are selected by a Wisp tag.
-// Either value can be null when a project does not want that surface.
+// The `featured` tag is a placement control, not a reader-facing category.
+// The first post returned by Wisp becomes the lead feature; the next three
+// become supporting cards.
 export const BLOG_FEATURED = {
-  heroSlug: null,
-  tag: null,
-  limit: 3,
+  tag: "featured",
+  limit: 4,
 } satisfies {
-  heroSlug: string | null;
-  tag: string | null;
+  tag: string;
   limit: number;
 };
+
+export function splitFeaturedPosts<T>(posts: readonly T[]): {
+  hero: T | null;
+  supporting: T[];
+} {
+  const pinned = posts.slice(0, BLOG_FEATURED.limit);
+
+  return {
+    hero: pinned[0] ?? null,
+    supporting: pinned.slice(1),
+  };
+}
 
 export function getBlogFilter(value: string): BlogFilter | undefined {
   return BLOG_FILTERS.find((filter) => filter.value === value);
@@ -27,7 +38,7 @@ export function getBlogFilter(value: string): BlogFilter | undefined {
 export function labelForBlogTags(
   tags: ReadonlyArray<{ name: string }>,
 ): string | null {
-  const tag = tags[0]?.name;
+  const tag = tags.find(({ name }) => name !== BLOG_FEATURED.tag)?.name;
   if (!tag) return null;
 
   return (
