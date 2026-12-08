@@ -118,4 +118,13 @@ describe("landing-page-count check", () => {
       "src/content/use-cases/page-1.json",
     ]);
   });
+
+  it("resolves a trailing-slash route the same way as slug-keyword-alignment", async () => {
+    const list = slugs(12);
+    const cwd = await fixture({
+      slugs: list,
+      keywordRoutes: list.map((slug) => `/uses/${slug}/`),
+    });
+    expect(await checkLandingPageCount(item, cwd)).toEqual([]);
+  });
 });

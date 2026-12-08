@@ -1,12 +1,15 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-import { KEYWORDS_JSON_PATH, loadKeywords } from "../launch-keywords";
+import { loadKeywords } from "../launch-keywords";
 import type { ChecklistItem } from "../launch-checklist";
+import {
+  USE_CASES_DIRECTORY,
+  missingKeywordMapFinding,
+  missingPageFinding,
+  slugFromRoute,
+} from "./landing-page-routes";
 import type { AutomatedCheckFinding } from "./types";
-
-const USE_CASES_DIRECTORY = "src/content/use-cases";
-const ROUTE_PREFIX = "/uses/";
 
 // Words a searcher's keyword can carry that a page slug or headline rightly drops.
 const STOPWORDS = new Set([
@@ -28,14 +31,6 @@ export function normalizeTokens(text: string): string[] {
     .toLowerCase()
     .split(/[^\p{L}\p{N}]+/u)
     .filter((token) => token && !STOPWORDS.has(token));
-}
-
-function slugFromRoute(route: string): string | null {
-  const trimmed = route.replace(/\/+$/, "");
-  if (!trimmed.startsWith(ROUTE_PREFIX)) return null;
-  const slug = trimmed.slice(ROUTE_PREFIX.length);
-  // A slug is one path segment; anything else cannot name a page file.
-  return slug && !slug.includes("/") && slug !== "groups" ? slug : null;
 }
 
 function text(value: unknown): string {
@@ -72,13 +67,7 @@ export async function checkSlugKeywordAlignment(
 ): Promise<AutomatedCheckFinding[]> {
   const keywords = await loadKeywords(cwd);
   if (!keywords) {
-    return [
-      {
-        subject: KEYWORDS_JSON_PATH,
-        message:
-          "The keyword-to-page map is missing. The launch skill drafts it for you to confirm.",
-      },
-    ];
+    return [missingKeywordMapFinding()];
   }
 
   const findings: AutomatedCheckFinding[] = [];
@@ -87,10 +76,7 @@ export async function checkSlugKeywordAlignment(
     const slug = slugFromRoute(entry.route);
     const pageText = slug ? await readPageText(cwd, slug) : null;
     if (slug === null || pageText === null) {
-      findings.push({
-        subject: entry.route,
-        message: `The keyword "${entry.keyword}" points at a page that does not exist. Create the page or fix the route.`,
-      });
+      findings.push(missingPageFinding(entry));
       continue;
     }
 

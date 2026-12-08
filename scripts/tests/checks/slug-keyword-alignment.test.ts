@@ -136,9 +136,7 @@ describe("slug-keyword-alignment check", () => {
     expect(findings).toHaveLength(1);
     expect(findings[0].subject).toBe("src/content/use-cases/video-editor.json");
     expect(findings[0].message).toContain('"cheap video editor pricing"');
-    expect(findings[0].message).toContain("cheap");
-    expect(findings[0].message).toContain("pricing");
-    expect(findings[0].message).not.toContain('"video"');
+    expect(findings[0].message).toContain("never use: cheap, pricing.");
   });
 
   it("reports a route with no page file, naming the route", async () => {
