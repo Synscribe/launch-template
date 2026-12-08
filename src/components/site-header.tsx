@@ -10,7 +10,7 @@ import { MobileNav } from "./mobile-nav";
 
 const primaryAction = {
   href: "/contact",
-  label: "Launch Website",
+  label: "Start your launch",
 } as const;
 
 export function SiteHeader() {

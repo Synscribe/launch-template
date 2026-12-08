@@ -15,7 +15,7 @@ export type FooterNavigationGroup = {
 export const siteConfig = Object.freeze({
   name: "Launch Template",
   description:
-    "Launch Template is a Next.js website foundation for developers and business owners building with Claude Code, Codex, or another AI coding tool.",
+    "Launch Template is an agentic website foundation with explicit routes, SEO, redirects, forms, and launch checks for developers and business owners.",
   url: env.siteUrl,
   locale: "en-SG",
   navigation: [
@@ -43,7 +43,7 @@ export const siteConfig = Object.freeze({
       label: "Features",
       links: [
         { label: "Route-based pages", href: "/#principles" },
-        { label: "Launch priorities", href: "/#priorities" },
+        { label: "Launch risks", href: "/#priorities" },
         { label: "Launch checklist", href: "/#checklist" },
         { label: "Project workflow", href: "/#workflow" },
       ],

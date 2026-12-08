@@ -6,20 +6,23 @@ Checklist priority and completion state live only in `docs/launch/checklist.json
 
 ## Default order
 
-Use this sequence unless the real product and proof justify a different one:
+Use this sequence unless the real product, audience, and proof justify a different one:
 
-1. Shared header with the primary action.
-2. Hero: what this is, who it helps, one primary action, and at most one secondary action.
-3. Proof: a trust claim and approved logos when the evidence is strong enough.
-4. Positioning summary: one self-contained paragraph that defines the offer.
-5. Capabilities: four to six concrete things the visitor gets.
-6. Outcome numbers: two or three sourced scale or customer-outcome measures.
-7. Quotes: two or three approved quotes tied to a name, role, and company.
-8. How it works: the shortest useful path to start.
-9. Questions: real objections with visible answers and matching FAQ structured data when applicable.
+0. Shared header with the primary action.
+1. Hero: what this is, who it helps, one primary action, and at most one secondary action.
+2. Proof: a specific trust claim with approved logos, outcomes, or other evidence when the input is strong enough.
+3. Problem: the situation the intended customer already recognises.
+4. Consequence: the concrete cost or risk of leaving that problem unresolved. Do not invent urgency, losses, or fear.
+5. Solution: one self-contained positioning summary that defines the offer, audience, and core mechanism.
+6. Product: show how the solution works with a real interface, workflow, artifact, or example.
+7. Benefits: translate four to six capabilities into outcomes the visitor can achieve.
+8. Trust and objections: address fit, ownership, limits, security, integrations, and other real buying questions. Add approved quotes or case studies here when they are stronger with product context.
+9. Pricing or getting started: show real pricing when it is approved and useful. Otherwise explain the shortest honest path to start without inventing a package or price.
 10. Closing action: repeat the primary action.
 
-The header, hero, and closing action must use the same label and destination. A long page may repeat that action once in the middle. Do not replace the real conversion route with a same-page anchor.
+The problem and consequence blocks must add different information. The solution defines the offer, the product block makes its mechanism tangible, and the benefits explain what changes for the customer. Merge adjacent blocks when the distinction would only create repetition, but preserve this question order.
+
+The header, hero, and closing action must use the same label and destination. A long page may repeat that action once in the middle. Do not replace the real conversion route with a same-page anchor. Never add a pricing section until real prices, inclusions, and conditions are approved.
 
 ## Proof is optional until it is real
 

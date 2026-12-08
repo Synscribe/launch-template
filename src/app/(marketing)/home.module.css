@@ -96,7 +96,47 @@
   animation-delay: 360ms;
 }
 
-.principleCard {
+.problemCard {
+  background: rgba(251, 250, 246, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  min-height: 21rem;
+}
+
+.impactSection {
+  background:
+    radial-gradient(
+      circle at 90% 0%,
+      rgba(255, 255, 255, 0.15),
+      transparent 28rem
+    ),
+    #c83f1b;
+  overflow: hidden;
+  position: relative;
+}
+
+.impactSection::after {
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 999px;
+  content: "";
+  height: 24rem;
+  position: absolute;
+  right: -12rem;
+  top: -12rem;
+  width: 24rem;
+}
+
+.positioningPanel {
+  background:
+    radial-gradient(
+      circle at 92% 8%,
+      rgba(191, 227, 209, 0.75),
+      transparent 23rem
+    ),
+    rgba(251, 250, 246, 0.9);
+  box-shadow: 0 30px 90px rgba(29, 41, 38, 0.08);
+}
+
+.featureCard {
   background: rgba(251, 250, 246, 0.72);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
   transition:
@@ -104,36 +144,9 @@
     box-shadow 180ms ease;
 }
 
-.principleCard:hover {
+.featureCard:hover {
   box-shadow: 0 24px 70px rgba(29, 41, 38, 0.08);
   transform: translateY(-4px);
-}
-
-.priorityCard {
-  min-height: 24rem;
-  position: relative;
-}
-
-.priorityCard::before {
-  border-radius: 999px;
-  content: "";
-  height: 0.65rem;
-  left: 1.75rem;
-  position: absolute;
-  top: 1.75rem;
-  width: 0.65rem;
-}
-
-.priorityCard:nth-child(1)::before {
-  background: #df5028;
-}
-
-.priorityCard:nth-child(2)::before {
-  background: #7ab99b;
-}
-
-.priorityCard:nth-child(3)::before {
-  background: #89908c;
 }
 
 .stepNumber {
@@ -203,7 +216,7 @@
 }
 
 @media (max-width: 767px) {
-  .priorityCard {
+  .problemCard {
     min-height: auto;
   }
 }

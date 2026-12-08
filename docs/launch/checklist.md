@@ -501,6 +501,7 @@ Why it matters: one concise definition helps people, search results, and other s
 
 Check:
 
+- Read the homepage in the buyer's question order: hero, proof, problem, consequence, solution, product, benefits, trust and objections, pricing or getting started, then the closing action. Merge adjacent steps only when each question still receives a clear answer, and never invent proof or pricing to complete the pattern.
 - Include one self-contained positioning summary that names the brand, category, audience, and core capabilities in plain language.
 - Keep the brand, audience, capabilities and limits consistent across `siteConfig.description`, homepage metadata, visible copy and WebSite JSON-LD. Write the visible introduction as natural connected prose; metadata can use a shorter version.
 - Keep links out of the summary and avoid repeating the same capability list in the next section.

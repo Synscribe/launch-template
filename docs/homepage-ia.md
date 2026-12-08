@@ -120,23 +120,24 @@ This repo already has the escape valves: `/uses` and `/blog`.
 
 Full rules in `docs/recipes/homepage.md`. Summarised here so both do not need holding at once.
 
-| #   | Section             | Job                                         | State                         |
-| --- | ------------------- | ------------------------------------------- | ----------------------------- |
-| 0   | Header with action  | Action reachable at any scroll depth        | Built                         |
-| 1   | Hero                | What this is, who for, what to do           | Built                         |
-| 2   | Trust line          | Establish confidence in the first screen    | Built with the real stack     |
-| 3   | Positioning summary | Define it once, one paragraph, display type | Built                         |
-| 4   | Capabilities        | Four to six specifics                       | Built                         |
-| 5   | Outcome numbers     | Show the payoff                             | Omitted — no sourced outcomes |
-| 6   | Quotes              | Someone else already did this               | Omitted — no approved quotes  |
-| 7   | How it works        | Inventory → Build → Audit → Launch          | Built                         |
-| 8   | Questions           | Objection handling plus FAQ schema          | Built                         |
-| 9   | Closing action      | Repeat the hero action                      | Built                         |
+| #   | Section              | Job                                                    | State                                             |
+| --- | -------------------- | ------------------------------------------------------ | ------------------------------------------------- |
+| 0   | Header with action   | Keep the next step reachable                           | Built                                             |
+| 1   | Hero                 | Explain what this is, who it helps, and what to do     | Built                                             |
+| 2   | Proof                | Establish confidence early                             | Real-stack evidence built; customer proof omitted |
+| 3   | Problem              | Name the situation the customer recognises             | Built                                             |
+| 4   | Consequence          | Explain the concrete risk of leaving it unresolved     | Built                                             |
+| 5   | Solution             | Define the offer, audience, and mechanism once         | Built                                             |
+| 6   | Product              | Make the checklist and verification workflow tangible  | Built                                             |
+| 7   | Benefits             | Translate the foundation into customer outcomes        | Built                                             |
+| 8   | Trust and objections | Explain ownership, limits, and fit                     | Built with visible FAQ schema                     |
+| 9   | Getting started      | Show the honest path to begin without invented pricing | Built                                             |
+| 10  | Closing action       | Repeat the hero action                                 | Built                                             |
 
 Decisions the owner has made:
 
 - **Audience:** developers and business owners taking over their own website with an AI coding tool like Claude Code or Codex.
-- **Primary action:** Launch Website, pointing at the `/contact` form. The header, hero, and close use the same label and destination.
+- **Primary action:** Start your launch, pointing at the `/contact` form. The header, hero, and close use the same label and destination.
 - **Trust line:** default position is directly below the hero, with the two escapes described in §2.
 
 ---
@@ -180,10 +181,10 @@ Inserted in canonical order; `docs/launch/checklist.md` regenerated with `pnpm l
 ### Code that supports the spec
 
 - `src/lib/seo.ts` — new `buildFaqJsonLd` for the questions section.
-- `src/components/site-header.tsx` — CTA label unified to "Launch Website".
+- `src/components/site-header.tsx` — CTA label unified to "Start your launch".
 - `src/config/site.ts` — `siteConfig.description` holds the canonical positioning sentence, under 155 characters, shared by the page, the meta description, and the JSON-LD.
 - `src/app/(marketing)/home.module.css` — `.faqItem` and `.faqMarker`. Reduced motion is already handled globally in `globals.css`; do not re-declare it per module.
-- `src/app/(marketing)/page.tsx` — the existing server-rendered homepage with a real-stack trust bar, positioning summary, reordered checklist/workflow, questions, and closing action. Customer-proof placement is recorded beside the intentionally omitted proof block.
+- `src/app/(marketing)/page.tsx` — the server-rendered homepage follows the hero → proof → problem → consequence → solution → product → benefits → trust → getting-started → closing-action arc. Customer-proof placement is recorded beside the intentionally omitted proof block.
 
 ---
 
