@@ -16,11 +16,13 @@ The blog is ordinary, deletable application code. It connects directly to Wisp o
 
 ## Blog index SEO
 
-Choose the publication's primary topic before rewriting `/blog`. Start from the reader's search: what would someone type when looking for a blog that teaches this subject? Use that language instead of the product's internal category name. Update the metadata title, meta description, H1, and opening copy together in `src/app/blog/page.tsx`. Put the topic first in the title and H1, use it early in the description and opening copy, then name the audience and the useful subjects readers will find. Review the rendered title with the brand suffix included.
+Start with the outcome the intended audience is trying to achieve. Express that outcome as a plain topic in the audience's language, then use `<Topic> Blog` as both the metadata title and H1 in `src/app/blog/page.tsx`. The topic should name the work or result readers care about, not the product's internal category. Review the rendered metadata title with the site-wide brand suffix included.
 
-Keep the visible hero compact so readers reach the articles quickly. Use a short topic-led H1 and one concise introduction. Let the metadata title and description carry fuller audience and search context instead of adding words above the first article. Place article search between the featured area and the remaining article controls or grid.
+Write one concise description that answers why this is an interesting and useful blog for people pursuing that outcome. Explain what readers can learn, improve, compare, or decide, then name the distinct perspectives the articles contribute. Use the topic or a close natural variant near the beginning without repeating the H1 mechanically. A list of article types or a sentence that merely announces new posts does not establish the publication's value.
 
-The template targets “website for AI agents” and uses that phrase, or a close natural variant, across the four fields. That wording documents this template's real publication; replace it with the client's actual topic. Do not leave the metadata title as “Blog,” keep “Useful ideas” as the H1, or copy another site's keyword without evidence that it matches the publication.
+For this template, the audience wants to make websites easier for AI agents to index, read, and update. That goal becomes “Website for AI Agents Blog.” The description explains how the publication helps readers reach the goal through content, structured data, technical SEO, accessibility, and other relevant perspectives. Replace both with the client's actual audience goal and supported coverage.
+
+Keep the visible hero compact with the `<Topic> Blog` H1 and one concise description so readers reach the articles quickly. Let metadata carry supporting search context that does not need to be above the fold. Place article search between the featured area and the remaining article controls or grid.
 
 Implementation:
 
