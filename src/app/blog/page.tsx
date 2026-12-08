@@ -18,19 +18,29 @@ import {
 } from "./blog.config";
 import styles from "./blog.module.css";
 
+type BlogSearchParams = {
+  category?: string | string[];
+  page?: string | string[];
+  query?: string | string[];
+};
+
 type BlogPageProps = {
-  searchParams: Promise<{
-    category?: string | string[];
-    page?: string | string[];
-    query?: string | string[];
-  }>;
+  searchParams: Promise<BlogSearchParams>;
+};
+
+type BlogViewState = {
+  category: string;
+  page: number;
+  query: string;
+  selectedFilter: ReturnType<typeof getBlogFilter>;
+  tag: string | null;
 };
 
 export const metadata: Metadata = {
   ...createPageMetadata({
-    title: "Blog",
+    title: "Website Optimization for AI Agents Blog",
     description:
-      "Read practical articles from the publication connected to this website.",
+      "Website optimization for AI agents: practical guides to agent-ready content, technical SEO, structured data, accessibility, analytics, and site launches.",
     path: "/blog",
   }),
   alternates: {
@@ -51,8 +61,7 @@ function filterHref(category: string, query: string): string {
   return suffix ? `/blog?${suffix}` : "/blog";
 }
 
-async function BlogResults({ searchParams }: BlogPageProps) {
-  const rawParams = await searchParams;
+function getBlogViewState(rawParams: BlogSearchParams): BlogViewState {
   const requestedPage = Number.parseInt(firstValue(rawParams.page), 10);
   const page =
     Number.isFinite(requestedPage) && requestedPage > 0 ? requestedPage : 1;
@@ -60,6 +69,12 @@ async function BlogResults({ searchParams }: BlogPageProps) {
   const selectedFilter = getBlogFilter(firstValue(rawParams.category));
   const category = selectedFilter?.value ?? "all";
   const tag = selectedFilter?.tag ?? null;
+
+  return { category, page, query, selectedFilter, tag };
+}
+
+async function BlogResults({ view }: { view: BlogViewState }) {
+  const { category, page, query, selectedFilter, tag } = view;
   const showFeatured = page === 1 && category === "all" && !query;
 
   if (!isWispConfigured) {
@@ -140,71 +155,40 @@ async function BlogResults({ searchParams }: BlogPageProps) {
         </section>
       ) : null}
 
-      <div className="mb-9 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-        {BLOG_FILTERS.length > 0 ? (
-          <nav aria-label="Filter articles by tag">
-            <ul className="flex flex-wrap gap-3">
-              <li>
+      {BLOG_FILTERS.length > 0 ? (
+        <nav aria-label="Filter articles by tag" className="mb-9">
+          <ul className="flex flex-wrap gap-3">
+            <li>
+              <Link
+                aria-current={category === "all" ? "page" : undefined}
+                className={buttonVariants({
+                  variant: category === "all" ? "default" : "outline",
+                  className:
+                    "h-auto rounded-full bg-paper px-4 py-2 text-sm aria-[current=page]:bg-ink aria-[current=page]:text-paper",
+                })}
+                href={filterHref("all", query)}
+              >
+                All
+              </Link>
+            </li>
+            {BLOG_FILTERS.map((filter) => (
+              <li key={filter.value}>
                 <Link
-                  aria-current={category === "all" ? "page" : undefined}
+                  aria-current={category === filter.value ? "page" : undefined}
                   className={buttonVariants({
-                    variant: category === "all" ? "default" : "outline",
+                    variant: category === filter.value ? "default" : "outline",
                     className:
                       "h-auto rounded-full bg-paper px-4 py-2 text-sm aria-[current=page]:bg-ink aria-[current=page]:text-paper",
                   })}
-                  href={filterHref("all", query)}
+                  href={filterHref(filter.value, query)}
                 >
-                  All
+                  {filter.label}
                 </Link>
               </li>
-              {BLOG_FILTERS.map((filter) => (
-                <li key={filter.value}>
-                  <Link
-                    aria-current={
-                      category === filter.value ? "page" : undefined
-                    }
-                    className={buttonVariants({
-                      variant:
-                        category === filter.value ? "default" : "outline",
-                      className:
-                        "h-auto rounded-full bg-paper px-4 py-2 text-sm aria-[current=page]:bg-ink aria-[current=page]:text-paper",
-                    })}
-                    href={filterHref(filter.value, query)}
-                  >
-                    {filter.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ) : (
-          <span />
-        )}
-
-        <form action="/blog" className="relative w-full sm:w-72" role="search">
-          {category !== "all" ? (
-            <input name="category" type="hidden" value={category} />
-          ) : null}
-          <label className="sr-only" htmlFor="blog-search">
-            Search articles
-          </label>
-          <SearchIcon
-            className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-ink-faint"
-            aria-hidden="true"
-          />
-          <input
-            className={styles.searchInput}
-            defaultValue={query}
-            id="blog-search"
-            name="query"
-            placeholder="Search articles"
-            type="search"
-          />
-          <button className="sr-only" type="submit">
-            Search
-          </button>
-        </form>
-      </div>
+            ))}
+          </ul>
+        </nav>
+      ) : null}
 
       {query || category !== "all" ? (
         <div
@@ -260,28 +244,60 @@ async function BlogResults({ searchParams }: BlogPageProps) {
 }
 
 export default async function BlogPage({ searchParams }: BlogPageProps) {
-  const results = await BlogResults({ searchParams });
+  const view = getBlogViewState(await searchParams);
+  const results = await BlogResults({ view });
 
   return (
     <main id="main-content">
       <section className={`${styles.hero} border-b border-ink/10`}>
-        <div className="mx-auto w-full max-w-7xl px-5 pt-14 pb-14 sm:px-8 sm:pt-16 sm:pb-16 lg:pt-20 lg:pb-20">
-          <div className="max-w-4xl">
+        <div className="mx-auto grid w-full max-w-7xl gap-8 px-5 py-10 sm:px-8 sm:py-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(20rem,0.85fr)] lg:items-end lg:gap-16 lg:py-14">
+          <div>
             <p className="text-sm font-bold tracking-[0.16em] text-signal-strong uppercase">
               Blog
             </p>
-            <h1 className="mt-5 max-w-3xl text-balance font-display text-[clamp(3.2rem,6vw,5.6rem)] leading-[0.95] tracking-[-0.04em]">
-              Useful ideas, clearly explained.
+            <h1 className="mt-5 text-balance font-display text-[clamp(3rem,5.3vw,5rem)] leading-[0.95] tracking-[-0.04em]">
+              Website optimization for AI agents
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-ink-muted">
-              The latest articles from the publication connected to this
-              website.
+          </div>
+
+          <div>
+            <p className="max-w-xl text-lg leading-8 text-ink-muted">
+              Make websites easier for AI agents to discover, understand, and
+              use through content, technical SEO, structured data,
+              accessibility, and analytics.
             </p>
+            <form
+              action="/blog"
+              className="relative mt-6 w-full sm:max-w-72"
+              role="search"
+            >
+              {view.category !== "all" ? (
+                <input name="category" type="hidden" value={view.category} />
+              ) : null}
+              <label className="sr-only" htmlFor="blog-search">
+                Search articles
+              </label>
+              <SearchIcon
+                className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-ink-faint"
+                aria-hidden="true"
+              />
+              <input
+                className={styles.searchInput}
+                defaultValue={view.query}
+                id="blog-search"
+                name="query"
+                placeholder="Search articles"
+                type="search"
+              />
+              <button className="sr-only" type="submit">
+                Search
+              </button>
+            </form>
           </div>
         </div>
       </section>
 
-      <section className="py-14 sm:py-16 lg:py-20">
+      <section className="py-12 sm:py-14 lg:py-16">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">{results}</div>
       </section>
     </main>

@@ -13,7 +13,7 @@ For public website pages, audit clarity, SEO and persuasion together by default.
 
 Identify the audience, page type, primary target keyword, related searches, search intent, offer and next action from the supplied brief or existing research. If the target is unknown, mark it unconfirmed; do not invent keyword demand or claim a complete SEO pass. Inspect current search results when researching intent, keeping observations separate from assumptions.
 
-Read the root `AGENTS.md` Brand voice and On-page SEO rules. Use `docs/launch/checklist.json` as the sole launch requirements and status record, especially `SEO-02`, `HOME-01`, `HOME-02` and `HOME-03`; consult `docs/recipes/homepage.md` for homepage composition and its shared positioning/metadata requirement. Do not create a parallel checklist. Keep character ranges as drafting aids, not search-engine cutoffs.
+Read the root `AGENTS.md` Brand voice and On-page SEO rules. Use `docs/launch/checklist.json` as the sole launch requirements and status record, especially `SEO-02`, `HOME-01`, `HOME-02` and `HOME-03`; consult `docs/recipes/homepage.md` for homepage composition and its shared positioning/metadata requirement. For a blog index, also review `CONTENT-01` and `docs/recipes/blog.md`; derive the primary topic from what someone would search when looking for a blog that teaches the subject, and treat generic “Blog” metadata or a vague publication heading as an issue until the search topic, audience, and useful coverage are clear. Do not create a parallel checklist. Keep character ranges as drafting aids, not search-engine cutoffs.
 
 ## Inspect SEO with the copy
 

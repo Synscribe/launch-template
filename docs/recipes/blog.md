@@ -14,6 +14,14 @@ The blog is ordinary, deletable application code. It connects directly to Wisp o
 8. Confirm titles, descriptions, H1s, opening copy, visible date treatment, canonical URLs, share images, and Article JSON-LD against `SEO-02`, `SEO-03`, `SEO-05`, `SEO-06`, `SEO-08`, `SOCIAL-01`, and `CONTENT-01` in the canonical checklist. The default article hero shows “Last updated”; JSON-LD retains both source dates when available.
 9. Run the blog-related checks and update their statuses in `docs/launch/checklist.json`.
 
+## Blog index SEO
+
+Choose the publication's primary topic before rewriting `/blog`. Start from the reader's search: what would someone type when looking for a blog that teaches this subject? Use that language instead of the product's internal category name. Update the metadata title, meta description, H1, and opening copy together in `src/app/blog/page.tsx`. Put the topic first in the title and H1, use it early in the description and opening copy, then name the audience and the useful subjects readers will find. Review the rendered title with the brand suffix included.
+
+Keep the visible hero compact so readers reach the articles quickly. Use a short topic-led H1, one concise introduction, and the article search control. Let the metadata title and description carry fuller audience and search context instead of adding words above the first article.
+
+The template targets “website optimization for AI agents” and uses that phrase, or a close natural variant, across the four fields. That wording documents this template's real publication; replace it with the client's actual topic. Do not leave the metadata title as “Blog,” keep “Useful ideas” as the H1, or copy another site's keyword without evidence that it matches the publication.
+
 Implementation:
 
 - `src/lib/blog.ts` calls the Wisp client directly and provides safe empty results only when no blog ID is configured.
