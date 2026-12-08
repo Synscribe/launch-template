@@ -17,7 +17,7 @@ Requirements and statuses live only in `docs/launch/checklist.json`. Never creat
 ## Entry point 1: "continue the launch"
 
 1. Read `docs/launch/runbook.md` and find the first unchecked box.
-2. If it sits after a gate line (Check A, B or C) and that gate has no scorecard in `docs/launch/readiness/` with zero reds, stop and run the readiness check for that gate first.
+2. If it sits after a gate line (Check A, B or C) and the latest scorecard for that gate in `docs/launch/readiness/` is missing, has a red row, or has an awaiting-input row on a P0 item (ambers can pass), stop and run the readiness check for that gate first.
 3. Act on the task by its tag:
    - `[agent]`: do it.
    - `[you]`, `[mole]`, `[dashboard]`: print the task's instructions and any prompt block as written. For dashboard steps, offer to drive the site with agent-browser while the operator watches and logs in.

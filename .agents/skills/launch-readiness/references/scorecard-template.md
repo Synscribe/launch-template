@@ -7,7 +7,7 @@ Save each run at `docs/launch/readiness/<YYYY-MM-DD>-<stage>.md`, where stage is
 - 🟢 Proven done, with evidence.
 - 🟠 Works, with a problem worth fixing that does not block the gate, or one end of a two-ended check is proven and the other is not.
 - 🔴 Fails and blocks the gate. Always add one line saying what to do next.
-- ⚪ Awaiting input: needs an answer, a screenshot or a confirmation from the operator before it can be scored.
+- ⚪ Awaiting input: needs an answer, a screenshot or a confirmation from the operator before it can be scored. ⚪ on a P0 item blocks the gate like a red.
 
 ## Owners
 
