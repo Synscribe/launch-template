@@ -34,10 +34,12 @@
 ### Task 1: `stage` and `owner` fields on checklist items
 
 **Files:**
+
 - Modify: `scripts/launch-checklist.ts` (type at :23-33, `parseChecklist`, the markdown generator)
 - Test: `scripts/tests/launch-checklist.test.ts` (existing file, add cases)
 
 **Interfaces:**
+
 - Produces: `ChecklistItem` gains `stage?: ChecklistStage` and `owner?: ChecklistOwner`; exports `CHECKLIST_STAGES = ["predeploy", "golive", "postpublish"] as const` and `CHECKLIST_OWNERS = ["agent", "operator", "mole", "judgment"] as const` (types `ChecklistStage`, `ChecklistOwner`). Later tasks and the skill rely on these exact strings.
 
 - [ ] **Step 1: Write failing tests** in `scripts/tests/launch-checklist.test.ts`:
@@ -59,14 +61,16 @@ Stage display names in markdown: `predeploy` → "before publish", `golive` → 
 ### Task 2: New checklist items + stages on existing items
 
 **Files:**
+
 - Modify: `docs/launch/checklist.json`, regenerate `docs/launch/checklist.md`
 
 **Interfaces:**
+
 - Consumes: Task 1 field names/values.
 - Produces: items `LP-01..03, BLOG-01..03, CTA-01, LANG-01, PR-01..03, MOLE-01..05, VIS-01..02` exactly as the spec's table defines them (titles, stages, owners, P-levels: LP/BLOG P0, CTA-01 P0, LANG-01 P1, PR-01/02 P0, PR-03 P1, MOLE-* P0 except MOLE-05 P1, VIS-01/02 P0). Checks referenced by name: LP-01 `landing-page-count`, LP-02 `slug-keyword-alignment`, LP-03 `use-case-sections`, VIS-01 `unique-feature-visuals` — all four items ship `status: "todo"` for now (checks land in Tasks 4–6b; LP-03 and VIS-01 flip to `auto` when their check verifies against the template). VIS-02 is a judgment item (`owner: "judgment"`, no check): micro UIs/animations responsive at phone width, spacing neither too big nor squished, brand-aligned and consistent.
 
 - [ ] **Step 1: Add the new items** to `items` in `docs/launch/checklist.json`, each with `details` written in plain language from the spec table, `why` context from the meeting (the camera-sensor-stack case for LP-02, the /users-vs-/solutions case for MOLE-03), and `owner`/`stage`.
-- [ ] **Step 2: Add `stage` to existing items** — predeploy: BRAND-*, HOME-*, ROUTE-*, SEO-01..08, PERF-*, SEC-01, LEGAL-01, LLM-*, SOCIAL-01, A11Y-01, IMAGE-01, FORM-02..04; golive: FORM-01, ANALYTICS-01, INDEX-01, OPS-01, QA-01; postpublish: MON-01. MIG-* and CONTENT-01 get no stage (shown at every stage).
+- [ ] **Step 2: Add `stage` to existing items** — predeploy: BRAND-_, HOME-_, ROUTE-_, SEO-01..08, PERF-_, SEC-01, LEGAL-01, LLM-_, SOCIAL-01, A11Y-01, IMAGE-01, FORM-02..04; golive: FORM-01, ANALYTICS-01, INDEX-01, OPS-01, QA-01; postpublish: MON-01. MIG-_ and CONTENT-01 get no stage (shown at every stage).
 - [ ] **Step 3: Fold the Jaz rulings into existing items** — SEO-06 wording: hubs optional, pages reachable from homepage nav or footer is a pass. Do not add an ABnewswire→launch-post criterion anywhere.
 - [ ] **Step 4: Regenerate and verify** — `pnpm launch:checklist --write` then `pnpm launch:checklist --check` → clean; `git diff docs/launch/checklist.md` shows the new items grouped with stage lines.
 - [ ] **Step 5: Commit** — `feat: add launch-readiness checklist items and stage mapping`
@@ -74,10 +78,12 @@ Stage display names in markdown: `predeploy` → "before publish", `golive` → 
 ### Task 3: Keyword map loader
 
 **Files:**
+
 - Create: `scripts/launch-keywords.ts`
 - Test: `scripts/tests/launch-keywords.test.ts`
 
 **Interfaces:**
+
 - Produces: `KEYWORDS_JSON_PATH = "docs/launch/keywords.json"`; `type KeywordEntry = { keyword: string; route: string }`; `loadKeywords(cwd: string): Promise<KeywordEntry[] | null>` — `null` when the file is absent; throws `Error` whose message names the field/problem when the file exists but is malformed. File format: `{ "keywords": [ { "keyword": "...", "route": "/uses/<slug>" } ] }`.
 
 - [ ] **Step 1: Write failing tests** — absent file → `null`; valid file → parsed entries; invalid JSON → throws mentioning "keywords.json"; entry missing `route` → throws naming the index and field. Use a temp dir fixture per test (`fs.mkdtemp`).
@@ -89,15 +95,18 @@ Stage display names in markdown: `predeploy` → "before publish", `golive` → 
 ### Task 4: Check `landing-page-count` (LP-01)
 
 **Files:**
+
 - Create: `scripts/checks/landing-page-count.ts`
 - Modify: `scripts/checks/index.ts` (register `"landing-page-count"`)
 - Test: `scripts/tests/checks/landing-page-count.test.ts`
 
 **Interfaces:**
+
 - Consumes: `loadKeywords` from Task 3; `AutomatedCheck` contract from `scripts/checks/types.ts`.
 - Produces: `checkLandingPageCount: AutomatedCheck`. Landing pages = `src/content/use-cases/*.json` excluding `groups.json`.
 
 Findings (each `subject` = the file or route, `message` = plain-language problem):
+
 - keywords.json absent → one finding: subject `docs/launch/keywords.json`, message says the keyword→page map is missing and the skill drafts it for the operator to confirm.
 - fewer than 10 or more than 15 landing pages → finding with the actual count.
 - a keyword entry whose `route` has no matching use-case file, or a use-case file no keyword entry points at → one finding per mismatch.
@@ -111,11 +120,13 @@ Findings (each `subject` = the file or route, `message` = plain-language problem
 ### Task 5: Check `slug-keyword-alignment` (LP-02)
 
 **Files:**
+
 - Create: `scripts/checks/slug-keyword-alignment.ts`
 - Modify: `scripts/checks/index.ts`
 - Test: `scripts/tests/checks/slug-keyword-alignment.test.ts`
 
 **Interfaces:**
+
 - Consumes: `loadKeywords`; use-case JSON shape (`metadata.slug`, `metadata.title`, `metadata.description`, `hero.title`).
 - Produces: `checkSlugKeywordAlignment: AutomatedCheck`; exports `normalizeTokens(text: string): string[]` (lowercase, strip punctuation, split on whitespace/hyphens, drop stopwords: a, an, the, for, of, to, and, in, on, with, your) so the skill's references can cite the same rule.
 
@@ -130,11 +141,13 @@ Pass rule per keyword entry: every normalized token of the keyword appears somew
 ### Task 6: Check `use-case-sections` (LP-03)
 
 **Files:**
+
 - Create: `scripts/checks/use-case-sections.ts`
 - Modify: `scripts/checks/index.ts`; `docs/launch/checklist.json` (LP-03 → `status: "auto"`, regenerate md)
 - Test: `scripts/tests/checks/use-case-sections.test.ts`
 
 **Interfaces:**
+
 - Consumes: use-case JSON shape.
 - Produces: `checkUseCaseSections: AutomatedCheck`. Must-have sections per use-case file (layout flexible — presence only, order never checked): `hero`, `problem`, `solution` with ≥1 item carrying a `visualId` (that's the micro UI), `faq` with ≥1 item, `cta`. One finding per missing section per file.
 
@@ -147,13 +160,15 @@ Pass rule per keyword entry: every normalized token of the keyword appears somew
 ### Task 6b: Check `unique-feature-visuals` (VIS-01)
 
 **Files:**
+
 - Create: `scripts/checks/unique-feature-visuals.ts`
 - Modify: `scripts/checks/index.ts`; `docs/launch/checklist.json` (VIS-01 → `auto` only if the template's own files pass in Step 4)
 - Test: `scripts/tests/checks/unique-feature-visuals.test.ts`
 
 **Interfaces:**
+
 - Consumes: use-case JSON shape (`solution.items[].visualId`); the valid visualId registry in `src/lib/visuals.ts`.
-- Produces: `checkUniqueFeatureVisuals: AutomatedCheck`. Rule: every `solution.items[]` entry in every use-case file has a `visualId`; that id exists in the registry; and no `visualId` is used by two different feature titles (1 feature → 1 unique micro UI). Finding message names the file, the feature title, and the shared or missing id. Whether two micro UIs *look* the same stays with VIS-02 (judgment).
+- Produces: `checkUniqueFeatureVisuals: AutomatedCheck`. Rule: every `solution.items[]` entry in every use-case file has a `visualId`; that id exists in the registry; and no `visualId` is used by two different feature titles (1 feature → 1 unique micro UI). Finding message names the file, the feature title, and the shared or missing id. Whether two micro UIs _look_ the same stays with VIS-02 (judgment).
 
 - [ ] **Step 1: Write failing tests** — unique ids across fixtures (0 findings); two features sharing a `visualId` → finding naming both feature titles; item missing `visualId` → finding; `visualId` not in the registry → finding.
 - [ ] **Step 2: Run to verify fail** — `pnpm vitest run scripts/tests/checks/unique-feature-visuals.test.ts`.
@@ -164,10 +179,12 @@ Pass rule per keyword entry: every normalized token of the keyword appears somew
 ### Task 7: The runbook
 
 **Files:**
+
 - Create: `docs/launch/runbook.md`
 - Modify: `AGENTS.md` (add a "Launching a client site" pointer paragraph: runbook is the sequence, checklist.json stays the source of truth for requirements)
 
 **Interfaces:**
+
 - Produces: the master Phase 2 runbook later copied per client. Five blocks + three gates, exactly the approved sequence in the spec's "The runbook" section (§4): Foundations (client AGENTS.md constraints first; Vercel + domain + prod envs EARLY; sender-domain DNS) → Design & Mole setup → Generate & technical SEO → **Check A** → Cutover trackers → **Check B** → Publish on final URLs → **Check C**.
 
 - [ ] **Step 1: Write the runbook.** Every task is a `- [ ]` checkbox with a who-tag (`[agent]` `[you]` `[mole]` `[dashboard]`), the working instruction or prompt the current SOP already uses verbatim where one exists (the vehiloop contact-form prompt, Wisp billing steps + SYNSCRIBE100OFF, PostHog token handoff, GSC DNS note, IndexNow GSC→Bing import), rough time estimates carried over from the SOP, and a one-line gate marker at each check pointing to the skill ("run the readiness check"). Plain language throughout. The Design block carries the spec §4 design rules verbatim: nav bar and footer start from the shared reference links; component-first build (reusable components, not one-off elements); one unique micro UI per feature id from the pasted feature list, each visually different, mobile-responsive including animations; OG images brand-aligned; after building micro UIs, open the `/dev/visuals` gallery for the operator to review.
@@ -177,11 +194,13 @@ Pass rule per keyword entry: every normalized token of the keyword appears somew
 ### Task 8: The launch-readiness skill
 
 **Files:**
+
 - Create: `.agents/skills/launch-readiness/SKILL.md`, `references/leakage-patterns.md`, `references/language-tells.md`, `references/design-tells.md`, `references/scorecard-template.md`
 - Create: symlink `.claude/skills/launch-readiness` → `../../.agents/skills/launch-readiness`
 - Create: `docs/launch/readiness/.gitkeep`
 
 **Interfaces:**
+
 - Consumes: runbook (Task 7), check names (Tasks 4–6), `pnpm launch:checklist --set <ID> <status>`, `pnpm launch:verify`, `pnpm launch:audit --url <live> --mode production`.
 - Produces: scorecards at `docs/launch/readiness/<YYYY-MM-DD>-<stage>.md`.
 
@@ -200,6 +219,7 @@ Pass rule per keyword entry: every normalized token of the keyword appears somew
 ### Task 9: Wire-up review and fresh-clone verification
 
 **Files:**
+
 - Modify: `README.md` (one short section: the runbook + skill exist, where scorecards land)
 - Modify (if needed from findings): any file from Tasks 1–8
 

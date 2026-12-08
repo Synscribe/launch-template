@@ -81,26 +81,26 @@ Items with no stage are shown at every stage. The generated `checklist.md` group
 
 Added via the existing `items` array, each with files/why/check like current items:
 
-| ID | Stage | What |
-|---|---|---|
-| LP-01 | predeploy | 10–15 landing pages exist; nav/footer lists all of them; count matches keyword list |
-| LP-02 | predeploy | per landing page: slug ↔ title ↔ meta ↔ target keyword aligned (the camera-sensor-stack case) |
-| LP-03 | predeploy | landing page has the must-have sections, layout flexible: hero, pain agitation, feature blocks + micro UI, CTA banner(s), FAQ |
-| BLOG-01 | predeploy* | 3–8 blogs exist in Wisp |
-| BLOG-02 | predeploy* | no internal/prompt/meta language leaked into blog bodies |
-| BLOG-03 | predeploy* | blog summary intact; last bullet is a CTA with link; closing has CTA + recommendation |
-| CTA-01 | predeploy | CTAs link to homepage + contact; blog summary's last bullet is a CTA with link — checked on Mole content (owner: mole; the default refiners enforce it) |
-| VIS-01 | predeploy | 1 feature id → 1 unique micro UI: every feature block has its own visualId, none reused across features; each looks different (same brand, not same layout); reviewed in the /dev/visuals gallery, opened for the operator |
-| VIS-02 | predeploy | micro UIs, animations and effects work at phone width; spacing neither too big nor squished; everything aligned to the brand brief and consistent across pages — judgment, gallery + live pages |
-| LANG-01 | predeploy + postpublish | language pass: AI-sounding copy, double-takes, repetition — skill flags excerpts, human judges flagged items only |
-| PR-01 | postpublish | internal launch post exists and is featured |
-| PR-02 | postpublish | ABnewswire announcement + listicle live; ≤4 links; all links resolve to the live site (any internal page — linking to the launch post is NOT required) |
-| PR-03 | postpublish | PR URLs noted somewhere the team can find (Notion is fine) — manual row |
-| MOLE-01 | golive | keywords tracked in Mole — manual, owner: mole, evidence: screenshot |
-| MOLE-02 | golive | 3–5 prompts tracked in Mole — manual, owner: mole, evidence: screenshot |
-| MOLE-03 | golive | live URLs match what will be submitted for indexing (the /users vs /solutions case) — on Mole |
-| MOLE-04 | postpublish | indexing submitted; green if queued (what you control is the setup, not Google) |
-| MOLE-05 | golive | Mole site audit run on home + 1–2 landing pages + 1–2 blogs |
+| ID      | Stage                   | What                                                                                                                                                                                                                       |
+| ------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| LP-01   | predeploy               | 10–15 landing pages exist; nav/footer lists all of them; count matches keyword list                                                                                                                                        |
+| LP-02   | predeploy               | per landing page: slug ↔ title ↔ meta ↔ target keyword aligned (the camera-sensor-stack case)                                                                                                                              |
+| LP-03   | predeploy               | landing page has the must-have sections, layout flexible: hero, pain agitation, feature blocks + micro UI, CTA banner(s), FAQ                                                                                              |
+| BLOG-01 | predeploy*              | 3–8 blogs exist in Wisp                                                                                                                                                                                                    |
+| BLOG-02 | predeploy*              | no internal/prompt/meta language leaked into blog bodies                                                                                                                                                                   |
+| BLOG-03 | predeploy*              | blog summary intact; last bullet is a CTA with link; closing has CTA + recommendation                                                                                                                                      |
+| CTA-01  | predeploy               | CTAs link to homepage + contact; blog summary's last bullet is a CTA with link — checked on Mole content (owner: mole; the default refiners enforce it)                                                                    |
+| VIS-01  | predeploy               | 1 feature id → 1 unique micro UI: every feature block has its own visualId, none reused across features; each looks different (same brand, not same layout); reviewed in the /dev/visuals gallery, opened for the operator |
+| VIS-02  | predeploy               | micro UIs, animations and effects work at phone width; spacing neither too big nor squished; everything aligned to the brand brief and consistent across pages — judgment, gallery + live pages                            |
+| LANG-01 | predeploy + postpublish | language pass: AI-sounding copy, double-takes, repetition — skill flags excerpts, human judges flagged items only                                                                                                          |
+| PR-01   | postpublish             | internal launch post exists and is featured                                                                                                                                                                                |
+| PR-02   | postpublish             | ABnewswire announcement + listicle live; ≤4 links; all links resolve to the live site (any internal page — linking to the launch post is NOT required)                                                                     |
+| PR-03   | postpublish             | PR URLs noted somewhere the team can find (Notion is fine) — manual row                                                                                                                                                    |
+| MOLE-01 | golive                  | keywords tracked in Mole — manual, owner: mole, evidence: screenshot                                                                                                                                                       |
+| MOLE-02 | golive                  | 3–5 prompts tracked in Mole — manual, owner: mole, evidence: screenshot                                                                                                                                                    |
+| MOLE-03 | golive                  | live URLs match what will be submitted for indexing (the /users vs /solutions case) — on Mole                                                                                                                              |
+| MOLE-04 | postpublish             | indexing submitted; green if queued (what you control is the setup, not Google)                                                                                                                                            |
+| MOLE-05 | golive                  | Mole site audit run on home + 1–2 landing pages + 1–2 blogs                                                                                                                                                                |
 
 \* **Blog checks are agent-run, not `scripts/checks/` scripts.** Blog content lives in
 Wisp (fetched over the network via `src/lib/blog.ts`), not in repo files, so it can't be a
