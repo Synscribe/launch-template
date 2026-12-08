@@ -16,13 +16,13 @@ The blog is ordinary, deletable application code. It connects directly to Wisp o
 
 ## Blog index SEO
 
-Start with the outcome the intended audience is trying to achieve. Express that outcome as a plain topic in the audience's language, then use `<Topic> Blog` as both the metadata title and H1 in `src/app/blog/page.tsx`. The topic should name the work or result readers care about, not the product's internal category. Review the rendered metadata title with the site-wide brand suffix included.
+Start with the outcome the intended audience is trying to achieve. Express that outcome as a plain topic in the audience's language, then use `<Topic> Blog` as the metadata title and `<Topic>` as the H1 in `src/app/blog/page.tsx`. The topic should name the work or result readers care about, not the product's internal category. Review the rendered metadata title with the site-wide brand suffix included.
 
 Write one concise description that answers why this is an interesting and useful blog for people pursuing that outcome. Explain what readers can learn, improve, compare, or decide, then name the distinct perspectives the articles contribute. Use the topic or a close natural variant near the beginning without repeating the H1 mechanically. A list of article types or a sentence that merely announces new posts does not establish the publication's value.
 
-For this template, the audience wants to make websites easier for AI agents to index, read, and update. That goal becomes “Website for AI Agents Blog.” The description explains how the publication helps readers reach the goal through content, structured data, technical SEO, accessibility, and other relevant perspectives. Replace both with the client's actual audience goal and supported coverage.
+For this template, the audience wants to build websites that AI agents can index, read, and update. That goal becomes the topic “Building Websites for AI Agents.” The metadata title adds “Blog,” while the H1 uses the topic alone. The description explains how the publication helps readers reach the goal through content, structured data, technical SEO, accessibility, and other relevant perspectives. Replace these with the client's actual audience goal and supported coverage.
 
-Keep the visible hero compact with the `<Topic> Blog` H1 and one concise description so readers reach the articles quickly. Let metadata carry supporting search context that does not need to be above the fold. Place article search between the featured area and the remaining article controls or grid.
+Keep the visible hero compact with the `<Topic>` H1 and one concise description so readers reach the articles quickly. Let metadata carry the `Blog` label and supporting search context that does not need to be above the fold. Place article search between the featured area and the remaining article controls or grid.
 
 Implementation:
 

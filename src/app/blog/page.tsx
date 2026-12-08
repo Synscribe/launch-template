@@ -38,7 +38,7 @@ type BlogViewState = {
 
 export const metadata: Metadata = {
   ...createPageMetadata({
-    title: "Website for AI Agents Blog",
+    title: "Building Websites for AI Agents Blog",
     description:
       "Make websites easier for AI agents to index, read, and update with practical guides to content, technical SEO, structured data, accessibility, and analytics.",
     path: "/blog",
@@ -282,7 +282,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
               Blog
             </p>
             <h1 className="mt-5 text-balance font-display text-[clamp(3rem,5.3vw,5rem)] leading-[0.95] tracking-[-0.04em]">
-              Website for AI Agents Blog
+              Building Websites for AI Agents
             </h1>
           </div>
 
