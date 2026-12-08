@@ -42,7 +42,7 @@ export function FeaturedPost({
           {post.title}
         </h2>
         {post.description ? (
-          <p className="mt-4 line-clamp-3 text-base leading-7 text-ink-muted xl:line-clamp-2">
+          <p className="mt-4 line-clamp-3 text-base leading-7 text-ink-muted">
             {post.description}
           </p>
         ) : null}

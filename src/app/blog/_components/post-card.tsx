@@ -4,11 +4,14 @@ import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { formatBlogDate, type BlogDate } from "@/lib/blog-content";
 
 export type BlogCardPost = {
   slug: string;
   title: string;
   image: string | null;
+  description?: string | null;
+  publishedAt?: BlogDate | null;
 };
 
 export function PostCard({
@@ -49,7 +52,7 @@ export function PostCard({
         ) : null}
 
         <Heading
-          className={`${label ? "mt-4" : "mt-0"} text-balance font-display text-2xl leading-[1.15] font-normal tracking-[-0.025em]`}
+          className={`${label ? "mt-4" : "mt-0"} text-balance font-display text-xl leading-[1.25] font-normal tracking-[-0.02em]`}
         >
           <Link
             className="outline-none after:absolute after:inset-0 focus-visible:underline"
@@ -59,10 +62,28 @@ export function PostCard({
           </Link>
         </Heading>
 
-        <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-signal-strong">
-          Read article
-          <ArrowUpRightIcon className="size-4" aria-hidden="true" />
-        </span>
+        {post.description ? (
+          <p className="mt-4 line-clamp-3 text-sm leading-6 text-ink-muted">
+            {post.description}
+          </p>
+        ) : null}
+
+        <div className="mt-auto flex items-center justify-between gap-4 pt-6 text-sm">
+          {post.publishedAt ? (
+            <time
+              className="text-ink-faint"
+              dateTime={new Date(post.publishedAt).toISOString()}
+            >
+              {formatBlogDate(post.publishedAt)}
+            </time>
+          ) : (
+            <span />
+          )}
+          <span className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-signal-strong">
+            Read article
+            <ArrowUpRightIcon className="size-4" aria-hidden="true" />
+          </span>
+        </div>
       </CardContent>
     </Card>
   );

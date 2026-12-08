@@ -18,7 +18,7 @@ Implementation:
 
 - `src/lib/blog.ts` calls the Wisp client directly and provides safe empty results only when no blog ID is configured.
 - `src/app/blog/blog.config.ts` owns the `featured` placement rule and the small route-specific list of optional tag filters. The placement tag is not shown as a reader-facing category label.
-- `src/app/blog/page.tsx` server-renders featured articles, filters, search, pagination, and article links.
+- `src/app/blog/page.tsx` server-renders featured articles, filters, search, pagination, and article links. Listing cards show source descriptions clamped to three lines and publication dates when Wisp provides them.
 - `src/app/blog/_components/blog-pagination.tsx` builds crawlable previous, next, first, last, and nearby page links while preserving the active filter/search.
 - `src/app/blog/[slug]/page.tsx` renders the two-column article hero, sanitized Wisp HTML, visible source dates, metadata, and Article JSON-LD.
 - `src/app/blog/[slug]/_components/article-sidebar.tsx` renders a server-built contents list, canonical LinkedIn/X/Facebook share links, and the return link. Mobile uses native `<details>` rather than a client boundary.

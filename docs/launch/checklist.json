@@ -803,6 +803,7 @@
         "- Map each visible filter to a real Wisp tag. Remove a filter when the publication does not maintain that tag, and never invent a generic category for untagged posts.",
         "- Use the `featured` Wisp tag as the placement control. Show no featured area when no posts use it. Use the first tagged post returned by Wisp as the lead feature and the next three as supporting cards; ignore additional tagged posts until they move into the first four.",
         "- Do not expose `featured` as a reader-facing category label. When a pinned post also has a maintained category tag, show that category instead.",
+        "- Show the source description in article cards when Wisp provides one, clamp it to three lines, and show the publication date when available. Omit missing values instead of inventing summary copy or dates.",
         "- Keep the default list, filters, search results, article links, and pagination in server-rendered HTML. Filters and pagination must use real links, while search must work as a normal GET form.",
         "- Build an article table of contents from sanitized source headings on the server. Heading IDs must be stable and unique, contents entries must be normal fragment links, and long lists must remain usable without JavaScript on mobile and desktop.",
         "- Build social-sharing destinations from the article's absolute canonical URL, not `window.location` or a preview host. Give each icon an accessible label and verify the production domain before launch.",
