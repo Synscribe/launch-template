@@ -4,6 +4,7 @@ import { checkLandingPageCount } from "./landing-page-count";
 import { checkLlmsTxtReady } from "./llms-txt-ready";
 import { checkNoTemplatePlaceholders } from "./no-template-placeholders";
 import { checkOrganizationLogoReady } from "./organization-logo-ready";
+import { checkSlugKeywordAlignment } from "./slug-keyword-alignment";
 import type { AutomatedCheck, AutomatedCheckResult } from "./types";
 
 export type { AutomatedCheckFinding, AutomatedCheckResult } from "./types";
@@ -13,6 +14,7 @@ export const AUTOMATED_CHECKS = {
   "llms-txt-ready": checkLlmsTxtReady,
   "no-template-placeholders": checkNoTemplatePlaceholders,
   "organization-logo-ready": checkOrganizationLogoReady,
+  "slug-keyword-alignment": checkSlugKeywordAlignment,
 } satisfies Record<string, AutomatedCheck>;
 
 export function isAutomatedCheckName(
