@@ -5,6 +5,7 @@ import {
   BLOG_FILTERS,
   getBlogFilter,
   labelForBlogTags,
+  splitFeaturedPosts,
 } from "./blog.config";
 
 describe("blog index configuration", () => {
@@ -24,14 +25,25 @@ describe("blog index configuration", () => {
     );
   });
 
-  it("uses real unconfigured tag names and omits missing tags", () => {
-    expect(labelForBlogTags([{ name: "featured" }])).toBe("Featured");
+  it("uses real category tags and keeps the placement tag hidden", () => {
+    expect(
+      labelForBlogTags([{ name: "featured" }, { name: "announcements" }]),
+    ).toBe("Announcements");
+    expect(labelForBlogTags([{ name: "featured" }])).toBeNull();
     expect(labelForBlogTags([])).toBeNull();
   });
 
-  it("keeps optional featured settings explicit", () => {
-    expect(BLOG_FEATURED.limit).toBeGreaterThan(0);
-    expect(BLOG_FEATURED.heroSlug).toBeNull();
-    expect(BLOG_FEATURED.tag).toBeNull();
+  it("uses the featured tag for one lead and up to three supporting posts", () => {
+    expect(BLOG_FEATURED).toEqual({ tag: "featured", limit: 4 });
+
+    const posts = ["one", "two", "three", "four", "five"];
+    expect(splitFeaturedPosts(posts)).toEqual({
+      hero: "one",
+      supporting: ["two", "three", "four"],
+    });
+  });
+
+  it("omits the featured layout when no posts use the tag", () => {
+    expect(splitFeaturedPosts([])).toEqual({ hero: null, supporting: [] });
   });
 });
