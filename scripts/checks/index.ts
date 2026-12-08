@@ -6,6 +6,7 @@ import { checkNoTemplatePlaceholders } from "./no-template-placeholders";
 import { checkOrganizationLogoReady } from "./organization-logo-ready";
 import { checkSlugKeywordAlignment } from "./slug-keyword-alignment";
 import type { AutomatedCheck, AutomatedCheckResult } from "./types";
+import { checkUseCaseSections } from "./use-case-sections";
 
 export type { AutomatedCheckFinding, AutomatedCheckResult } from "./types";
 
@@ -15,6 +16,7 @@ export const AUTOMATED_CHECKS = {
   "no-template-placeholders": checkNoTemplatePlaceholders,
   "organization-logo-ready": checkOrganizationLogoReady,
   "slug-keyword-alignment": checkSlugKeywordAlignment,
+  "use-case-sections": checkUseCaseSections,
 } satisfies Record<string, AutomatedCheck>;
 
 export function isAutomatedCheckName(

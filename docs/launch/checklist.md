@@ -549,9 +549,10 @@ Check, for each landing page:
 
 ### LP-03 — landing pages have the must-have sections
 
-- [ ] **Todo**
+- [ ] **Automated**
 - Stage: before publish
 - Owner: Agent
+- Automated check: `use-case-sections`
 
 Why it matters: a landing page has to hook the reader, name the pain, show the product and ask for action. The order and layout can vary.
 
