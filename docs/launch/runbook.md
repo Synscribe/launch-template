@@ -37,7 +37,7 @@ To keep going, tell the agent "continue the launch". It finds the first unchecke
   ```
 
 - [ ] `[agent]` Write the client rules into the client's `AGENTS.md` before any page is built. Cover how the brand name is capitalized, the approved set of real figures, the list of claims the site must never make, and the call to action policy (which buttons and offers are allowed). Later work follows these rules, so they come first.
-- [ ] `[agent]` Fill in the site identity (name, domain, contact details) in `src/lib/site.ts` and the environment settings in `src/lib/env.ts`. Leave a `TODO_CLIENT_*` marker for anything the client has not given us. Never invent a value.
+- [ ] `[agent]` Fill in the site identity (name, domain, contact details) in `src/config/site.ts` and the environment settings in `src/config/env.ts`. Leave a `TODO_CLIENT_*` marker for anything the client has not given us. Never invent a value.
 - [ ] `[you]` Ask the agent to copy the contact form's email routing from a working site.
 
   ```text
