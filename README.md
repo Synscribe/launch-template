@@ -13,11 +13,11 @@ A lean starting point for client migrations, rebuilds, and new startup sites. Th
 
 ## Launching a client site
 
-[`docs/launch/runbook.md`](docs/launch/runbook.md) gives the order of work, who does each step, and three gates (Check A, B and C). The `launch-readiness` skill (`.agents/skills/launch-readiness/`) drives it.
+[`docs/launch/runbook.md`](docs/launch/runbook.md) is the order of work and says who does each step, with three checkpoints: Check A (before deploy), Check B (go-live) and Check C (after publishing). [`docs/launch/checklist.md`](docs/launch/checklist.md) holds the requirements each check verifies. The `launch-readiness` skill (`.agents/skills/launch-readiness/`) drives both.
 
 - Say "continue the launch" and the agent does the next unchecked task, or tells you what to do.
 - Say "run the readiness check" at a gate. The agent checks every item and writes a scorecard with evidence for each row.
-- Scorecards are saved in [`docs/launch/readiness/`](docs/launch/readiness/) as `<date>-<stage>.md`. The latest one is what the Gate 2 call reads.
+- Scorecards are saved in [`docs/launch/readiness/`](docs/launch/readiness/) as `<date>-<stage>.md`. The latest one is what the Gate 2 call (the weekly review call where scorecards are read) uses.
 
 ## Development
 
