@@ -1,5 +1,6 @@
 import type { ChecklistItem, LaunchChecklist } from "../launch-checklist";
 
+import { checkLandingPageCount } from "./landing-page-count";
 import { checkLlmsTxtReady } from "./llms-txt-ready";
 import { checkNoTemplatePlaceholders } from "./no-template-placeholders";
 import { checkOrganizationLogoReady } from "./organization-logo-ready";
@@ -8,6 +9,7 @@ import type { AutomatedCheck, AutomatedCheckResult } from "./types";
 export type { AutomatedCheckFinding, AutomatedCheckResult } from "./types";
 
 export const AUTOMATED_CHECKS = {
+  "landing-page-count": checkLandingPageCount,
   "llms-txt-ready": checkLlmsTxtReady,
   "no-template-placeholders": checkNoTemplatePlaceholders,
   "organization-logo-ready": checkOrganizationLogoReady,
