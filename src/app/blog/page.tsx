@@ -38,9 +38,9 @@ type BlogViewState = {
 
 export const metadata: Metadata = {
   ...createPageMetadata({
-    title: "Website Optimization for AI Agents Blog",
+    title: "Website for AI Agents Blog",
     description:
-      "Website optimization for AI agents: practical guides to agent-ready content, technical SEO, structured data, accessibility, analytics, and site launches.",
+      "Make websites easier for AI agents to index, read, and update with practical guides to content, technical SEO, structured data, accessibility, and analytics.",
     path: "/blog",
   }),
   alternates: {
@@ -155,6 +155,32 @@ async function BlogResults({ view }: { view: BlogViewState }) {
         </section>
       ) : null}
 
+      <div className="mb-9 flex justify-end">
+        <form action="/blog" className="relative w-full sm:w-72" role="search">
+          {category !== "all" ? (
+            <input name="category" type="hidden" value={category} />
+          ) : null}
+          <label className="sr-only" htmlFor="blog-search">
+            Search articles
+          </label>
+          <SearchIcon
+            className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-ink-faint"
+            aria-hidden="true"
+          />
+          <input
+            className={styles.searchInput}
+            defaultValue={query}
+            id="blog-search"
+            name="query"
+            placeholder="Search articles"
+            type="search"
+          />
+          <button className="sr-only" type="submit">
+            Search
+          </button>
+        </form>
+      </div>
+
       {BLOG_FILTERS.length > 0 ? (
         <nav aria-label="Filter articles by tag" className="mb-9">
           <ul className="flex flex-wrap gap-3">
@@ -256,43 +282,16 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
               Blog
             </p>
             <h1 className="mt-5 text-balance font-display text-[clamp(3rem,5.3vw,5rem)] leading-[0.95] tracking-[-0.04em]">
-              Website optimization for AI agents
+              Website for AI Agents Blog
             </h1>
           </div>
 
           <div>
             <p className="max-w-xl text-lg leading-8 text-ink-muted">
-              Make websites easier for AI agents to discover, understand, and
-              use through content, technical SEO, structured data,
-              accessibility, and analytics.
+              Make websites easier for AI agents to index, read, and update
+              through clear content, structured data, technical SEO, and
+              accessibility.
             </p>
-            <form
-              action="/blog"
-              className="relative mt-6 w-full sm:max-w-72"
-              role="search"
-            >
-              {view.category !== "all" ? (
-                <input name="category" type="hidden" value={view.category} />
-              ) : null}
-              <label className="sr-only" htmlFor="blog-search">
-                Search articles
-              </label>
-              <SearchIcon
-                className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-ink-faint"
-                aria-hidden="true"
-              />
-              <input
-                className={styles.searchInput}
-                defaultValue={view.query}
-                id="blog-search"
-                name="query"
-                placeholder="Search articles"
-                type="search"
-              />
-              <button className="sr-only" type="submit">
-                Search
-              </button>
-            </form>
           </div>
         </div>
       </section>
