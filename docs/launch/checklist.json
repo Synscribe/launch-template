@@ -24,7 +24,8 @@
         "src/app/icon.svg",
         "src/app/opengraph-image.tsx",
         "package.json"
-      ]
+      ],
+      "stage": "predeploy"
     },
     {
       "id": "BRAND-02",
@@ -61,7 +62,8 @@
         "src/lib/use-cases.test.ts",
         "scripts/launch-assets.mjs"
       ],
-      "check": "no-template-placeholders"
+      "check": "no-template-placeholders",
+      "stage": "predeploy"
     },
     {
       "id": "BRAND-03",
@@ -88,7 +90,8 @@
         "src/config/site.ts",
         ".env.example"
       ],
-      "check": "organization-logo-ready"
+      "check": "organization-logo-ready",
+      "stage": "predeploy"
     },
     {
       "id": "HOME-01",
@@ -112,8 +115,10 @@
       "files": [
         "src/components/site-header.tsx",
         "src/app/(marketing)/page.tsx",
-        "src/config/site.ts"
-      ]
+        "src/config/site.ts",
+        "src/app/contact/page.tsx"
+      ],
+      "stage": "predeploy"
     },
     {
       "id": "HOME-02",
@@ -133,7 +138,8 @@
         "- Keep proof directly below the hero by default. Move the whole proof block later only when the product needs explaining first or the names need context; record that choice in the page source."
       ],
       "recipe": "docs/recipes/homepage.md",
-      "files": ["src/app/(marketing)/page.tsx", "public/media"]
+      "files": ["src/app/(marketing)/page.tsx", "public/media"],
+      "stage": "predeploy"
     },
     {
       "id": "HOME-03",
@@ -158,7 +164,8 @@
         "src/config/site.ts",
         "src/app/(marketing)/page.tsx",
         "src/lib/seo.ts"
-      ]
+      ],
+      "stage": "predeploy"
     },
     {
       "id": "ROUTE-01",
@@ -171,7 +178,8 @@
         "",
         "Check every header, footer, CTA, card, body, canonical, hreflang, and sitemap URL. It must return the intended 2xx page or a reviewed redirect. Links that require authentication or an external app still need a verified production destination."
       ],
-      "files": ["src/app/**/page.tsx", "src/config/site.ts"]
+      "files": ["src/app/**/page.tsx", "src/config/site.ts"],
+      "stage": "predeploy"
     },
     {
       "id": "ROUTE-02",
@@ -194,7 +202,8 @@
         "src/app/not-found.tsx",
         "src/app/error.tsx",
         "src/config/redirects.ts"
-      ]
+      ],
+      "stage": "predeploy"
     },
     {
       "id": "SEO-01",
@@ -218,7 +227,8 @@
         "- Public pages do not emit `noindex` or an equivalent response header.",
         "- Local, preview, and production deployments never return a site-wide `Disallow: /` rule."
       ],
-      "files": ["src/app/robots.ts", "src/app/**/page.tsx"]
+      "files": ["src/app/robots.ts", "src/app/**/page.tsx"],
+      "stage": "predeploy"
     },
     {
       "id": "SEO-02",
@@ -237,7 +247,8 @@
         "",
         "Why this order: the title and description shape the search result, the H1 establishes the visible subject, and the opening copy confirms relevance. Dates help time-sensitive editorial content when they are real source data."
       ],
-      "files": ["src/app/**/page.tsx", "src/lib/seo.ts"]
+      "files": ["src/app/**/page.tsx", "src/lib/seo.ts"],
+      "stage": "predeploy"
     },
     {
       "id": "SEO-03",
@@ -255,7 +266,8 @@
         "- A canonical is not a substitute for redirecting an obsolete URL.",
         "- Local/preview hosts never appear in production metadata."
       ],
-      "files": ["src/lib/seo.ts", "src/config/env.ts", "src/app/**/page.tsx"]
+      "files": ["src/lib/seo.ts", "src/config/env.ts", "src/app/**/page.tsx"],
+      "stage": "predeploy"
     },
     {
       "id": "SEO-04",
@@ -268,7 +280,8 @@
         "",
         "Check production returns 200 at `/robots.txt`, allows intended public routes, blocks only deliberate crawl paths, and includes an absolute `Sitemap:` URL. Do not use robots rules to hide secrets; protect them with authentication and authorization."
       ],
-      "files": ["src/app/robots.ts"]
+      "files": ["src/app/robots.ts"],
+      "stage": "predeploy"
     },
     {
       "id": "SEO-05",
@@ -287,7 +300,12 @@
         "- Do not add `priority` or `changeFrequency` for Google; Google ignores them.",
         "- Optional `.md` representations are non-blocking. Their presence, absence, or sitemap omission must never stop launch."
       ],
-      "files": ["src/app/sitemap.ts", "src/lib/blog.ts", "src/lib/use-cases.ts"]
+      "files": [
+        "src/app/sitemap.ts",
+        "src/lib/blog.ts",
+        "src/lib/use-cases.ts"
+      ],
+      "stage": "predeploy"
     },
     {
       "id": "SEO-06",
@@ -301,7 +319,7 @@
         "Check:",
         "",
         "- Core headings, opening copy, article text, list-page results, and navigation are present without a client-side fetch.",
-        "- Important pages are reachable from another findable page through `<a href>`/`Link` elements.",
+        "- Every important page is reachable from the homepage nav or footer through `<a href>`/`Link` elements. A separate hub page is optional; being linked from the nav or footer counts as a pass.",
         "- Buttons are not used as navigation and click handlers are not the only source of a URL.",
         "- Filtered client interactions enhance an already useful server-rendered view."
       ],
@@ -309,7 +327,8 @@
         "src/app",
         "src/components/site-header.tsx",
         "src/components/site-footer.tsx"
-      ]
+      ],
+      "stage": "predeploy"
     },
     {
       "id": "SEO-07",
@@ -329,7 +348,8 @@
         "- query parameter behavior;",
         "- direct final internal links without redirect hops."
       ],
-      "files": ["next.config.ts", "src/config/redirects.ts"]
+      "files": ["next.config.ts", "src/config/redirects.ts"],
+      "stage": "predeploy"
     },
     {
       "id": "PERF-01",
@@ -352,7 +372,8 @@
         "src/app/**/page.tsx",
         "src/app/globals.css",
         "src/instrumentation-client.ts"
-      ]
+      ],
+      "stage": "predeploy"
     },
     {
       "id": "PERF-02",
@@ -364,7 +385,8 @@
         "Why it matters: lab tests catch obvious regressions before launch; real-user Core Web Vitals require production traffic.",
         "",
         "Check representative homepage, listing, detail, and conversion routes on mobile. Investigate severe LCP, interaction latency/TBT, and CLS problems. Do not require a synthetic score of 100. Check field performance after launch; current “good” Core Web Vitals targets are LCP ≤2.5s, INP ≤200ms, and CLS ≤0.1 at the 75th percentile."
-      ]
+      ],
+      "stage": "predeploy"
     },
     {
       "id": "SEC-01",
@@ -374,7 +396,8 @@
       "status": "todo",
       "details": [
         "Check secrets are server-only and uncommitted, dependencies are reviewed, external scripts are intentional, security headers fit the deployment, and public environment values contain nothing confidential. A marketing site still needs an abuse model for forms and APIs."
-      ]
+      ],
+      "stage": "predeploy"
     },
     {
       "id": "LEGAL-01",
@@ -387,7 +410,8 @@
         "",
         "Check privacy/terms/cookie disclosures as applicable, effective dates, company/contact identity, analytics and form data, subprocessors, retention, user rights, commercial terms, and recorded client/counsel approval. `TODO_CLIENT_LEGAL_REVIEW` blocks production."
       ],
-      "files": ["src/app/privacy/page.tsx", "src/app/terms/page.tsx"]
+      "files": ["src/app/privacy/page.tsx", "src/app/terms/page.tsx"],
+      "stage": "predeploy"
     },
     {
       "id": "OPS-01",
@@ -397,7 +421,8 @@
       "status": "todo",
       "details": [
         "Confirm the production domain, DNS/TLS setup, deployment target, environment variables, launch window, backup/rollback procedure, and who can make the cutover decision."
-      ]
+      ],
+      "stage": "golive"
     },
     {
       "id": "QA-01",
@@ -415,7 +440,8 @@
         "pnpm build",
         "pnpm launch:audit --url https://preview.example.com --mode preview",
         "```"
-      ]
+      ],
+      "stage": "golive"
     },
     {
       "id": "MIG-01",
@@ -522,7 +548,8 @@
         "src/app/api/contact/route.ts",
         "src/lib/contact-delivery.ts",
         "scripts/launch-audit.ts"
-      ]
+      ],
+      "stage": "golive"
     },
     {
       "id": "FORM-02",
@@ -538,7 +565,8 @@
         "src/lib/contact.ts",
         "src/lib/contact-delivery.ts",
         "src/app/api/contact/route.ts"
-      ]
+      ],
+      "stage": "predeploy"
     },
     {
       "id": "FORM-03",
@@ -560,7 +588,8 @@
         "src/app/privacy/page.tsx",
         "docs/recipes/contact.md",
         "docs/recipes/turnstile.md"
-      ]
+      ],
+      "stage": "predeploy"
     },
     {
       "id": "FORM-04",
@@ -579,7 +608,8 @@
         "src/app/contact/_components/visitor-context-tracker.tsx",
         "src/lib/contact.ts",
         "src/app/contact/_components/contact-form.tsx"
-      ]
+      ],
+      "stage": "predeploy"
     },
     {
       "id": "SEO-08",
@@ -593,7 +623,8 @@
         "Use only supported/applicable types such as Organization, Breadcrumb, Article, Product, or LocalBusiness. Follow the search engine's feature documentation, include required properties, reflect visible content, and validate the deployed result. More schema is not automatically better. Generic `WebPage` JSON-LD on every route is not a launch requirement.",
         "",
         "For articles with real source dates, include `datePublished` and `dateModified` as available. Do not invent dates. Keep builders with metadata in `src/lib/seo.ts`."
-      ]
+      ],
+      "stage": "predeploy"
     },
     {
       "id": "SOCIAL-01",
@@ -610,7 +641,8 @@
         "src/app/**/page.tsx",
         "src/app/opengraph-image.tsx",
         ".agents/skills/micro-ui/SKILL.md"
-      ]
+      ],
+      "stage": "predeploy"
     },
     {
       "id": "A11Y-01",
@@ -622,7 +654,8 @@
         "Nice to have and non-blocking in this template's priority system. Review semantic landmarks, keyboard navigation, focus visibility, labels/errors, contrast, alternatives, zoom/reflow, and reduced motion. Record serious user-impacting defects even when they do not block the formal launch gate.",
         "",
         "For animation work, use `.agents/skills/micro-ui` and verify both ordinary and `prefers-reduced-motion: reduce` states in a browser. Critical copy and links must remain present without client JavaScript."
-      ]
+      ],
+      "stage": "predeploy"
     },
     {
       "id": "IMAGE-01",
@@ -660,7 +693,8 @@
         "scripts/launch-assets.mjs",
         "docs/recipes/launch-assets.md",
         ".agents/skills/micro-ui/SKILL.md"
-      ]
+      ],
+      "stage": "predeploy"
     },
     {
       "id": "ANALYTICS-01",
@@ -671,7 +705,8 @@
       "details": [
         "PostHog is included by default but inactive without a token. Verify the production project, pageviews and named conversion events, internal/staff exclusions, consent behavior where required, session-replay policy, retention, and that sensitive form values are not captured. Delete `src/instrumentation-client.ts` and `posthog-js` if analytics is unused."
       ],
-      "recipe": "docs/recipes/posthog.md"
+      "recipe": "docs/recipes/posthog.md",
+      "stage": "golive"
     },
     {
       "id": "MON-01",
@@ -681,7 +716,8 @@
       "status": "todo",
       "details": [
         "Check Search Console, analytics, uptime/error monitoring, and field performance after launch. Decide how often to review them and what should trigger rollback or remediation."
-      ]
+      ],
+      "stage": "postpublish"
     },
     {
       "id": "LLM-01",
@@ -713,7 +749,8 @@
         "next.config.ts",
         "scripts/launch-audit.ts"
       ],
-      "check": "llms-txt-ready"
+      "check": "llms-txt-ready",
+      "stage": "predeploy"
     },
     {
       "id": "LLM-03",
@@ -745,7 +782,8 @@
         "src/content/markdown",
         "next.config.ts",
         "scripts/launch-audit.ts"
-      ]
+      ],
+      "stage": "predeploy"
     },
     {
       "id": "LLM-02",
@@ -773,7 +811,8 @@
         "src/app/api/agent-markdown/route.ts",
         "src/lib/markdown-routing.ts",
         "scripts/launch-audit.ts"
-      ]
+      ],
+      "stage": "predeploy"
     },
     {
       "id": "INDEX-01",
@@ -786,7 +825,8 @@
         "Add URL submission automation only when publishing frequency and target search engines justify the operational work; keep the XML sitemap for complete discovery."
       ],
       "recipe": "docs/recipes/indexnow.md",
-      "files": ["scripts/generate-indexnow-key.mjs", "indexnow-key.json"]
+      "files": ["scripts/generate-indexnow-key.mjs", "indexnow-key.json"],
+      "stage": "golive"
     },
     {
       "id": "CONTENT-01",
@@ -826,6 +866,324 @@
         "src/lib/blog.ts",
         "src/lib/blog-content.ts"
       ]
+    },
+    {
+      "id": "LP-01",
+      "title": "10-15 landing pages exist and are all linked",
+      "priority": "P0",
+      "group": "every site",
+      "status": "todo",
+      "details": [
+        "Why it matters: each landing page targets one search keyword. Too few pages leaves keywords uncovered. A page nobody links to will not get found.",
+        "",
+        "Check:",
+        "",
+        "- There are 10-15 landing pages (the use-case pages).",
+        "- The header nav or the footer links to every one of them.",
+        "- The number of pages matches the number of keywords on the keyword list."
+      ],
+      "stage": "predeploy",
+      "owner": "agent"
+    },
+    {
+      "id": "LP-02",
+      "title": "landing page slug, title, description and keyword all match",
+      "priority": "P0",
+      "group": "every site",
+      "status": "todo",
+      "details": [
+        "Why it matters: if the web address, the page title and the search description talk about different things, Google gets mixed signals and the page ranks for neither. Example: a page about camera sensor stacks whose address says something else.",
+        "",
+        "Check, for each landing page:",
+        "",
+        "- The web address (slug), the page heading, the browser title and the search description all name the same topic.",
+        "- The page's target keyword appears in each of them.",
+        "- Flag any page where one of these says something different."
+      ],
+      "stage": "predeploy",
+      "owner": "agent"
+    },
+    {
+      "id": "LP-03",
+      "title": "landing pages have the must-have sections",
+      "priority": "P0",
+      "group": "every site",
+      "status": "todo",
+      "details": [
+        "Why it matters: a landing page has to hook the reader, name the pain, show the product and ask for action. The order and layout can vary.",
+        "",
+        "Check, for each landing page (any order):",
+        "",
+        "- A hero (top banner with the main headline).",
+        "- A section that spells out the reader's pain.",
+        "- Feature blocks, each with a small product picture (micro UI).",
+        "- One or more call-to-action banners.",
+        "- An FAQ."
+      ],
+      "stage": "predeploy",
+      "owner": "agent"
+    },
+    {
+      "id": "BLOG-01",
+      "title": "3-8 blog posts exist in Wisp",
+      "priority": "P0",
+      "group": "every site",
+      "status": "todo",
+      "details": [
+        "Why it matters: a blog with no posts looks abandoned. Too many unreviewed posts is a review burden at launch.",
+        "",
+        "Check:",
+        "",
+        "- The blog (Wisp, our blog tool) holds between 3 and 8 posts.",
+        "- This is checked by fetching the posts from Wisp, not from repo files. Check drafts first when they exist, then recheck anything published later."
+      ],
+      "stage": "predeploy",
+      "owner": "agent"
+    },
+    {
+      "id": "BLOG-02",
+      "title": "no internal or prompt wording in blog posts",
+      "priority": "P0",
+      "group": "every site",
+      "status": "todo",
+      "details": [
+        "Why it matters: AI-written posts sometimes keep text meant for the writer, such as prompt instructions, notes to self or meta commentary. Readers see it and trust drops.",
+        "",
+        "Check:",
+        "",
+        "- No post body contains prompt text, instructions to the writer, placeholders or notes about the writing process.",
+        "- This is checked by fetching the posts from Wisp."
+      ],
+      "stage": "predeploy",
+      "owner": "agent"
+    },
+    {
+      "id": "BLOG-03",
+      "title": "blog summary and closing are intact and end with a call to action",
+      "priority": "P0",
+      "group": "every site",
+      "status": "todo",
+      "details": [
+        "Why it matters: the summary and the closing are where a reader decides to act. A cut-off summary or a missing link wastes that.",
+        "",
+        "Check:",
+        "",
+        "- The summary list at the top of each post is complete.",
+        "- The last bullet of the summary is a call to action with a link.",
+        "- The closing section has a call to action and a recommendation.",
+        "- This is checked by fetching the posts from Wisp."
+      ],
+      "stage": "predeploy",
+      "owner": "agent"
+    },
+    {
+      "id": "CTA-01",
+      "title": "calls to action link to the homepage and contact page",
+      "priority": "P0",
+      "group": "every site",
+      "status": "todo",
+      "details": [
+        "Why it matters: every call to action should send the reader somewhere useful. Mole's content refiners enforce this, so check it on the Mole content, not in the repo.",
+        "",
+        "Check, on the content made in Mole:",
+        "",
+        "- Calls to action link to the homepage or the contact page.",
+        "- The last bullet of each blog summary is a call to action with a link."
+      ],
+      "stage": "predeploy",
+      "owner": "mole"
+    },
+    {
+      "id": "VIS-01",
+      "title": "every feature has its own unique micro UI",
+      "priority": "P0",
+      "group": "every site",
+      "status": "todo",
+      "details": [
+        "Why it matters: when two features show the same small product picture (micro UI), the page looks lazy and the features blur together.",
+        "",
+        "Check:",
+        "",
+        "- Each feature block has its own visual ID. No visual ID is used for two features.",
+        "- Each picture looks different. Same brand, not the same layout.",
+        "- Open the visuals gallery at /dev/visuals for the operator to review the pictures side by side."
+      ],
+      "stage": "predeploy",
+      "owner": "agent"
+    },
+    {
+      "id": "VIS-02",
+      "title": "micro UIs and animations work on phones and match the brand",
+      "priority": "P0",
+      "group": "every site",
+      "status": "todo",
+      "details": [
+        "Why it matters: most visitors may arrive on a phone. A picture or animation that breaks at phone width, or sits cramped or loose, makes the whole site look unfinished.",
+        "",
+        "Check by eye, in the visuals gallery and on live pages:",
+        "",
+        "- Micro UIs, animations and effects work at phone width.",
+        "- Spacing is neither too big nor squished.",
+        "- Everything follows the brand brief and looks consistent across pages."
+      ],
+      "stage": "predeploy",
+      "owner": "judgment"
+    },
+    {
+      "id": "LANG-01",
+      "title": "copy reads like a person wrote it",
+      "priority": "P1",
+      "group": "every site",
+      "status": "todo",
+      "details": [
+        "Why it matters: copy that sounds AI-written, makes the reader read a line twice, or repeats itself costs trust. Run it before deploy and again after publishing new content.",
+        "",
+        "Check:",
+        "",
+        "- The language pass flags excerpts that sound AI-written, need a double take or repeat themselves.",
+        "- A person reviews only the flagged excerpts and decides what to change."
+      ],
+      "stage": "predeploy",
+      "owner": "agent"
+    },
+    {
+      "id": "PR-01",
+      "title": "internal launch post exists and is featured",
+      "priority": "P0",
+      "group": "every site",
+      "status": "todo",
+      "details": [
+        "Why it matters: the launch post on our own site is what the press release and social posts point readers to.",
+        "",
+        "Check:",
+        "",
+        "- The launch post is published on the site.",
+        "- It is featured on the blog (shown as the lead article)."
+      ],
+      "stage": "postpublish",
+      "owner": "operator"
+    },
+    {
+      "id": "PR-02",
+      "title": "press release and listicle are live and link to the site",
+      "priority": "P0",
+      "group": "every site",
+      "status": "todo",
+      "details": [
+        "Why it matters: the press release (ABnewswire) and the listicle carry our links to new readers. A broken link wastes the placement.",
+        "",
+        "Check:",
+        "",
+        "- The ABnewswire announcement and the listicle are live.",
+        "- Each has 4 links or fewer.",
+        "- Every link opens a page on the live site. Any page on the site is fine. Linking to the launch post is not required."
+      ],
+      "stage": "postpublish",
+      "owner": "operator"
+    },
+    {
+      "id": "PR-03",
+      "title": "press URLs are saved where the team can find them",
+      "priority": "P1",
+      "group": "every site",
+      "status": "todo",
+      "details": [
+        "Why it matters: the team needs one place to find every press link later. Notion is fine.",
+        "",
+        "Check:",
+        "",
+        "- The live URLs of the press release and listicle are written down in a shared place (a Notion note is enough).",
+        "- Mark this done by hand."
+      ],
+      "stage": "postpublish",
+      "owner": "operator"
+    },
+    {
+      "id": "MOLE-01",
+      "title": "keywords are tracked in Mole",
+      "priority": "P0",
+      "group": "every site",
+      "status": "todo",
+      "details": [
+        "Why it matters: if the keywords are not tracked in Mole, we cannot see whether the launch moved rankings.",
+        "",
+        "Check, in Mole:",
+        "",
+        "- The site's target keywords are added to rank tracking.",
+        "- Evidence: a screenshot of the tracked keywords.",
+        "- Mark this done by hand."
+      ],
+      "stage": "golive",
+      "owner": "mole"
+    },
+    {
+      "id": "MOLE-02",
+      "title": "3-5 prompts are tracked in Mole",
+      "priority": "P0",
+      "group": "every site",
+      "status": "todo",
+      "details": [
+        "Why it matters: prompts are the questions people ask AI assistants. Tracking them shows whether AI tools mention us.",
+        "",
+        "Check, in Mole:",
+        "",
+        "- 3 to 5 prompts are added to prompt tracking.",
+        "- Evidence: a screenshot of the tracked prompts.",
+        "- Mark this done by hand."
+      ],
+      "stage": "golive",
+      "owner": "mole"
+    },
+    {
+      "id": "MOLE-03",
+      "title": "live URLs match what Mole will submit for indexing",
+      "priority": "P0",
+      "group": "every site",
+      "status": "todo",
+      "details": [
+        "Why it matters: if Mole submits an address that is not the live page, Google is asked to index the wrong thing. Example: the site lives at /solutions but Mole submits /users.",
+        "",
+        "Check, in Mole:",
+        "",
+        "- The URLs Mole has queued for indexing are the same as the live URLs on the site.",
+        "- Fix any mismatch before submitting."
+      ],
+      "stage": "golive",
+      "owner": "mole"
+    },
+    {
+      "id": "MOLE-04",
+      "title": "indexing is submitted",
+      "priority": "P0",
+      "group": "every site",
+      "status": "todo",
+      "details": [
+        "Why it matters: submitting asks Google to look at the new pages. We control the setup, not Google's timing.",
+        "",
+        "Check, in Mole:",
+        "",
+        "- Indexing requests are submitted for the live pages.",
+        "- Green means the requests are queued. We do not wait for Google to index them."
+      ],
+      "stage": "postpublish",
+      "owner": "mole"
+    },
+    {
+      "id": "MOLE-05",
+      "title": "Mole site audit has run on the key pages",
+      "priority": "P1",
+      "group": "every site",
+      "status": "todo",
+      "details": [
+        "Why it matters: the audit catches technical problems that are easy to miss by eye.",
+        "",
+        "Check, in Mole:",
+        "",
+        "- A site audit has run on the homepage, 1-2 landing pages and 1-2 blog posts.",
+        "- Review the findings and fix the serious ones."
+      ],
+      "stage": "golive",
+      "owner": "mole"
     }
   ],
   "projectItems": [],
