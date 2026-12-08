@@ -355,7 +355,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-paper py-24 sm:py-32">
+      <section id="checklist" className="scroll-mt-24 bg-paper py-24 sm:py-32">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <p className="text-xs font-bold tracking-[0.2em] text-signal uppercase">
