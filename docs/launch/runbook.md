@@ -52,9 +52,10 @@ To keep going, tell the agent "continue the launch". It finds the first unchecke
 
 - [ ] `[you]` Hand the agent the brand guide, or ask it to draft one from the product bible. About 30 to 45 minutes together with the next two tasks.
 - [ ] `[agent]` Make the logo, favicon (the small tab icon) and wordmark (the company name set as a logo) from the brand guide.
-- [ ] `[agent]` Build the homepage and the landing page structure. Start the navigation bar and footer from the shared reference links, not from scratch. Build component-first: make reusable components, not one-off elements. About 30 to 45 minutes.
+- [ ] `[you]` Hand the agent the shared nav bar and footer reference links. You supply these, so ask the team if you don't have them.
+- [ ] `[agent]` Build the homepage and the landing page structure. Start the navigation bar and footer from those shared reference links, not from scratch. Build component-first: make reusable components, not one-off elements. About 30 to 45 minutes.
 - [ ] `[agent]` Build one micro UI (a small illustrated product panel) for every feature id in the pasted feature list. Each one must look different from the others. Every one must work on a phone, including its animation. Spacing must be neither too wide nor squished.
-- [ ] `[you]` Start the dev server, open the `/dev/visuals` page, and review every micro UI. Send back anything that looks alike or breaks on a phone.
+- [ ] `[you]` Set `VISUAL_REVIEW_ENABLED="true"` in `.env` (copy it from `.env.example`) before starting the dev server, or the page stays closed. Then open the `/dev/visuals` page, and review every micro UI. Send back anything that looks alike or breaks on a phone.
 - [ ] `[agent]` Check that the link preview images (the image shown when a page is shared) are present and match the brand.
 - [ ] `[mole]` Set up Mole: the call to action banner, featured images, the default refiners (Mole's built-in editing rules), and the landing page pillars (the main topics each landing page covers). Run the schema check on the pillars.
 - [ ] `[dashboard]` Create the blog on wisp.blog (Wisp, the blog service). Open billing, put 10 people on the second-tier pricing plan, and enter the coupon `SYNSCRIBE100OFF`.
@@ -82,7 +83,7 @@ To keep going, tell the agent "continue the launch". It finds the first unchecke
 ## 4. Cutover to live tracking
 
 - [ ] `[dashboard]` Create the PostHog project yourself. PostHog is the product analytics tool. Copy its token and project id.
-- [ ] `[you]` Give the token and project id to the agent. The agent adds them to the site and to the Vercel production variables, then confirms events arrive in PostHog.
+- [ ] `[you]` Give the token and project id to the agent. The agent adds them to the site and to the Vercel production variables. Redeploy the site so the new variables take effect, then the agent confirms events arrive in PostHog.
 - [ ] `[dashboard]` Add the Google Search Console DNS record in Vercel: open the domain, then Settings, then DNS. Then verify the site in Google Search Console.
 - [ ] `[agent]` Generate the IndexNow key and make the site serve it. IndexNow tells search engines the moment a page changes.
 
@@ -105,4 +106,4 @@ Publish only now, with the real domain live. Links written earlier may point at 
 - [ ] `[you]` Finalize the PR links with the live URLs, publish the PR pieces, and note each published URL in Notion.
 - [ ] `[dashboard]` Submit the new pages for indexing in Google Search Console and Bing Webmaster Tools.
 
-**Gate: Check C. Say "run the readiness check". The scorecard it writes is what the Gate 2 call reads.**
+**Gate: Check C. Say "run the readiness check". The scorecard it writes is what the Gate 2 call reads. The Gate 2 call is the weekly team review where every launch's scorecard is read.**
