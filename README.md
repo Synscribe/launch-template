@@ -11,6 +11,14 @@ A lean starting point for client migrations, rebuilds, and new startup sites. Th
 5. Add a client-specific check with `pnpm launch:checklist --add-project <ID> <P0|P1|P2> <title> --detail <Markdown>`.
 6. Keep [`PLAN.md`](PLAN.md) for the architecture audit and page-by-page roadmap.
 
+## Launching a client site
+
+[`docs/launch/runbook.md`](docs/launch/runbook.md) gives the order of work, who does each step, and three gates (Check A, B and C). The `launch-readiness` skill (`.agents/skills/launch-readiness/`) drives it.
+
+- Say "continue the launch" and the agent does the next unchecked task, or tells you what to do.
+- Say "run the readiness check" at a gate. The agent checks every item and writes a scorecard with evidence for each row.
+- Scorecards are saved in [`docs/launch/readiness/`](docs/launch/readiness/) as `<date>-<stage>.md`. The latest one is what the Gate 2 call reads.
+
 ## Development
 
 Requirements: Node.js 20.9+ and pnpm 10.
