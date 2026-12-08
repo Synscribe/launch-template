@@ -97,4 +97,26 @@ describe("use-case-sections check", () => {
       findings.every((f) => f.subject === "src/content/use-cases/bare.json"),
     ).toBe(true);
   });
+
+  it("reports malformed JSON as a finding", async () => {
+    const cwd = await fixture({});
+    await writeFile(
+      path.join(cwd, "src/content/use-cases/broken.json"),
+      "{ not json",
+    );
+    const findings = await checkUseCaseSections(item, cwd);
+    expect(findings).toHaveLength(1);
+    expect(findings[0]?.message).toContain("not valid JSON");
+  });
+
+  it("treats a non-object page as missing every section", async () => {
+    const cwd = await fixture({ list: [] });
+    expect(await checkUseCaseSections(item, cwd)).toHaveLength(5);
+  });
+
+  it("lets non-parse read errors propagate", async () => {
+    const cwd = await fixture({});
+    await mkdir(path.join(cwd, "src/content/use-cases/dir.json"));
+    await expect(checkUseCaseSections(item, cwd)).rejects.toThrow();
+  });
 });

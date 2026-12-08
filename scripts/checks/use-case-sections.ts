@@ -73,12 +73,16 @@ export async function checkUseCaseSections(
 
   for (const name of files) {
     const subject = `${USE_CASES_DIRECTORY}/${name}`;
+    const raw = await readFile(
+      path.join(cwd, USE_CASES_DIRECTORY, name),
+      "utf8",
+    );
     let page: unknown;
     try {
-      page = JSON.parse(
-        await readFile(path.join(cwd, USE_CASES_DIRECTORY, name), "utf8"),
-      );
-    } catch {
+      page = JSON.parse(raw);
+    } catch (error) {
+      // Malformed JSON is an operator mistake worth a finding; anything else is a real fault.
+      if (!(error instanceof SyntaxError)) throw error;
       findings.push({
         subject,
         message:
