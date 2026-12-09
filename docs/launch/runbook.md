@@ -1,0 +1,109 @@
+# Launch runbook for a client site
+
+This is the order of work for launching a client site from this template.
+Requirements live in `docs/launch/checklist.json`. This page only says what to do next and who does it. To prove a step is done, use the checklist and the readiness check.
+
+## How to use this page
+
+The boxes below are per-client progress. The template ships them unchecked. When you clone the template for a client, tick each box in the clone as the work finishes. There is no other progress file.
+
+Each task starts with a tag that says who does it:
+
+- `[agent]`: the coding agent does it in this repo.
+- `[you]`: the operator does it by hand or gives the agent something it needs.
+- `[mole]`: you do it inside Mole, the SEO tool.
+- `[dashboard]`: you do it in an outside website, such as Vercel, PostHog or Google Search Console (GSC, Google's tool for seeing how the site appears in search).
+
+Times are rough, taken from past launches. Use them to spot where a launch is running slow.
+
+To keep going, tell the agent "continue the launch". It finds the first unchecked box.
+
+## 1. Foundations
+
+- [ ] `[you]` Create the client repo from the template, then give the agent the company details. About 15 to 30 minutes for this whole block of setup, not counting waits on DNS.
+
+  ```text
+  created a new repo: https://github.com/Synscribe/<company>.git
+
+  use this template
+  https://github.com/Synscribe/launch-template.git
+
+  im trying to create a new website for my company called <company>:
+  the domain will be <domain>
+
+  here are some context:
+  product bible: [paste]
+  organisation information: [paste]
+  ```
+
+- [ ] `[agent]` Write the client rules into the client's `AGENTS.md` before any page is built. Cover how the brand name is capitalized, the approved set of real figures, the list of claims the site must never make, and the call to action policy (which buttons and offers are allowed). Later work follows these rules, so they come first.
+- [ ] `[agent]` Fill in the site identity (name, domain, contact details) in `src/config/site.ts` and the environment settings in `src/config/env.ts`. Leave a `TODO_CLIENT_*` marker for anything the client has not given us. Never invent a value.
+- [ ] `[you]` Ask the agent to copy the contact form's email routing from a working site.
+
+  ```text
+  look at this repo https://github.com/Synscribe/vehiloop.git
+  help me set up the backend email routing for /contact form to be the same as this repo's
+  ```
+
+- [ ] `[dashboard]` Add the sender-domain DNS records (SPF and DKIM, which prove the contact form emails really come from this domain) at the domain host. These are separate from the Google Search Console record you add in block 4.
+- [ ] `[dashboard]` Create the Vercel project from the repo, add the production environment variables, and attach the domain. Do this now, not at the end. Open the live preview and check what only shows up on a real address: the site's own address in page metadata, the browser tab icon, the canonical link (the tag that tells search engines which address is the official one), and the preview card that appears when a page link is pasted into Slack.
+
+## 2. Design and Mole setup
+
+- [ ] `[you]` Hand the agent the brand guide, or ask it to draft one from the product bible. About 30 to 45 minutes together with the next two tasks.
+- [ ] `[agent]` Make the logo, favicon (the small tab icon) and wordmark (the company name set as a logo) from the brand guide.
+- [ ] `[you]` Hand the agent the shared nav bar and footer reference links. You supply these, so ask the team if you don't have them.
+- [ ] `[agent]` Build the homepage and the landing page structure. Start the navigation bar and footer from those shared reference links, not from scratch. Build component-first: make reusable components, not one-off elements. About 30 to 45 minutes.
+- [ ] `[agent]` Build one micro UI (a small illustrated product panel) for every feature id in the pasted feature list. Each one must look different from the others. Every one must work on a phone, including its animation. Spacing must be neither too wide nor squished.
+- [ ] `[you]` Set `VISUAL_REVIEW_ENABLED="true"` in `.env` (copy it from `.env.example`) before starting the dev server, or the page stays closed. Then open the `/dev/visuals` page, and review every micro UI. Send back anything that looks alike or breaks on a phone.
+- [ ] `[agent]` Check that the link preview images (the image shown when a page is shared) are present and match the brand.
+- [ ] `[mole]` Set up Mole: the call to action banner, featured images, the default refiners (Mole's built-in editing rules), and the landing page pillars (the main topics each landing page covers). Run the schema check on the pillars.
+- [ ] `[dashboard]` Create the blog on wisp.blog (Wisp, the blog service). Open billing, put 10 people on the second-tier pricing plan, and enter the coupon `SYNSCRIBE100OFF`.
+- [ ] `[agent]` Connect Wisp to the site. Confirm it works with this check, which should return the posts list.
+
+  ```bash
+  curl https://www.wisp.blog/api/v1/<blog-id>/posts
+  ```
+
+## 3. Generate and technical SEO
+
+- [ ] `[agent]` Write one landing page data file (JSON) for each target keyword, using the copywriting skill. About 45 minutes to 1 hour.
+- [ ] `[agent]` Draft blog ideas and write the first 3 blogs.
+- [ ] `[agent]` Draft the press release (PR) pieces. Leave their links open. You finalize them at publish time in block 5. About 30 minutes to 1 hour.
+- [ ] `[agent]` Do the technical SEO pass: a client-specific `llms.txt` (a short file that tells AI tools what the site is about), structured data (code that describes the company to search engines), a link preview image for every route, and legal pages rewritten for this client.
+- [ ] `[agent]` Check again that `robots.txt`, the sitemap and the feed list every new route.
+- [ ] `[agent]` Run the site audit and fix what it finds. About 45 minutes.
+
+  ```bash
+  pnpm launch:audit --url <preview-url> --mode template
+  ```
+
+**Gate: Check A. Say "run the readiness check" and fix every red row before moving on.**
+
+## 4. Cutover to live tracking
+
+- [ ] `[dashboard]` Create the PostHog project yourself. PostHog is the product analytics tool. Copy its token and project id.
+- [ ] `[you]` Give the token and project id to the agent. The agent adds them to the site and to the Vercel production variables. Redeploy the site so the new variables take effect, then the agent confirms events arrive in PostHog.
+- [ ] `[dashboard]` Add the Google Search Console DNS record in Vercel: open the domain, then Settings, then DNS. Then verify the site in Google Search Console.
+- [ ] `[agent]` Generate the IndexNow key and make the site serve it. IndexNow tells search engines the moment a page changes.
+
+  ```bash
+  pnpm indexnow:key
+  ```
+
+- [ ] `[dashboard]` In Bing Webmaster Tools, import the site from Google Search Console. Then open Settings and copy the API key.
+- [ ] `[mole]` Paste the Bing API key into Mole.
+- [ ] `[mole]` Set the domain settings in Mole for rank tracking, then add the prompts (the searches and questions) to track.
+
+**Gate: Check B. Say "run the readiness check" and fix every red row before moving on.**
+
+## 5. Publish on final URLs
+
+Publish only now, with the real domain live. Links written earlier may point at the wrong address.
+
+- [ ] `[agent]` Publish the landing pages and the 3 blogs. About 15 minutes for the blogs.
+- [ ] `[agent]` Publish the internal launch post and mark it as featured.
+- [ ] `[you]` Finalize the PR links with the live URLs, publish the PR pieces, and note each published URL in Notion.
+- [ ] `[dashboard]` Submit the new pages for indexing in Google Search Console and Bing Webmaster Tools.
+
+**Gate: Check C. Say "run the readiness check". The scorecard it writes is what the Gate 2 call reads. The Gate 2 call is the weekly team review where every launch's scorecard is read.**

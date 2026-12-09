@@ -1,16 +1,24 @@
 import type { ChecklistItem, LaunchChecklist } from "../launch-checklist";
 
+import { checkLandingPageCount } from "./landing-page-count";
 import { checkLlmsTxtReady } from "./llms-txt-ready";
 import { checkNoTemplatePlaceholders } from "./no-template-placeholders";
 import { checkOrganizationLogoReady } from "./organization-logo-ready";
+import { checkSlugKeywordAlignment } from "./slug-keyword-alignment";
+import { checkUniqueFeatureVisuals } from "./unique-feature-visuals";
 import type { AutomatedCheck, AutomatedCheckResult } from "./types";
+import { checkUseCaseSections } from "./use-case-sections";
 
 export type { AutomatedCheckFinding, AutomatedCheckResult } from "./types";
 
 export const AUTOMATED_CHECKS = {
+  "landing-page-count": checkLandingPageCount,
   "llms-txt-ready": checkLlmsTxtReady,
   "no-template-placeholders": checkNoTemplatePlaceholders,
   "organization-logo-ready": checkOrganizationLogoReady,
+  "slug-keyword-alignment": checkSlugKeywordAlignment,
+  "unique-feature-visuals": checkUniqueFeatureVisuals,
+  "use-case-sections": checkUseCaseSections,
 } satisfies Record<string, AutomatedCheck>;
 
 export function isAutomatedCheckName(

@@ -10,6 +10,10 @@
 
 Do not edit `docs/launch/checklist.md` directly or create a second SEO guide or checklist. Update the matching item in `docs/launch/checklist.json`, or add a discovered client requirement with `pnpm launch:checklist --add-project`, then run `pnpm launch:checklist --write` after manual JSON edits.
 
+## Launching a client site
+
+Follow `docs/launch/runbook.md` for the order of work and who does each step. Its checkboxes are per-client progress: tick them in the client clone. The runbook is a task sequence, not a checklist. Requirements stay in `docs/launch/checklist.json`, and the readiness check proves each step is done.
+
 ## Brand voice
 
 Use [concise-product-copy](.agents/skills/concise-product-copy/SKILL.md) when writing or auditing public page copy. Review SEO, customer problems, proof and clarity together; record launch findings in the existing checklist.

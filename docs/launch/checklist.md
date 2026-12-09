@@ -15,11 +15,20 @@ The single source of truth for launch readiness and technical SEO is `docs/launc
 - Use `not_applicable` explicitly when a conditional check does not belong to the project.
 - `auto` items are resolved by named checks. Run `pnpm launch:verify` for file-level checks and `pnpm launch:audit` for the complete live audit.
 
+## By stage
+
+| Stage          | Items                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| before publish | BRAND-01 — production identity is intentional<br>BRAND-02 — template placeholder visuals are removed<br>BRAND-03 — organization logo is client artwork<br>HOME-01 — the homepage keeps one primary action within reach<br>HOME-02 — homepage proof is real, sourced, and approved<br>HOME-03 — the homepage defines the offer once and consistently<br>ROUTE-01 — every internal destination works<br>ROUTE-02 — missing and removed URLs have honest status codes<br>SEO-01 — production can be crawled and indexed<br>SEO-02 — page meaning is clear in the right order<br>SEO-03 — each indexable page declares a consistent canonical URL<br>SEO-04 — robots policy points to the canonical sitemap<br>SEO-05 — the sitemap lists canonical HTML pages<br>SEO-06 — important content and links exist in rendered HTML<br>SEO-07 — URL policy is consistent<br>PERF-01 — media and rendering do not sabotage the opening experience<br>PERF-02 — representative mobile performance has no severe regression<br>SEC-01 — client data and production configuration are safe<br>LEGAL-01 — legal content describes the real site<br>FORM-02 — form input and output are bounded<br>FORM-03 — abuse and retention match the risk<br>FORM-04 — attribution is minimized<br>SEO-08 — structured data is accurate and applicable<br>SOCIAL-01 — important pages unfurl correctly<br>A11Y-01 — accessibility review<br>IMAGE-01 — image sources and treatments are intentional<br>LLM-01 — `llms.txt` is client-specific, useful, and current<br>LLM-03 — public pages negotiate a useful Markdown representation<br>LLM-02 — explicit `.md` URLs match negotiated Markdown<br>LP-01 — 10-15 landing pages exist and are all linked<br>LP-02 — landing page slug, title, description and keyword all match<br>LP-03 — landing pages have the must-have sections<br>BLOG-01 — 3-8 blog posts exist in Wisp<br>BLOG-02 — no internal or prompt wording in blog posts<br>BLOG-03 — blog summary and closing are intact and end with a call to action<br>CTA-01 — calls to action link to the homepage and contact page<br>VIS-01 — every feature has its own unique micro UI<br>VIS-02 — micro UIs and animations work on phones and match the brand<br>LANG-01 — copy reads like a person wrote it |
+| at cutover     | OPS-01 — the launch has a rollback path<br>QA-01 — preview passes before cutover<br>FORM-01 — the primary conversion path works end to end<br>ANALYTICS-01 — analytics is configured and privacy-aware<br>INDEX-01 — IndexNow ownership key is unique and verifiable<br>MOLE-01 — keywords are tracked in Mole<br>MOLE-02 — 3-5 prompts are tracked in Mole<br>MOLE-03 — live URLs match what Mole will submit for indexing<br>MOLE-05 — Mole site audit has run on the key pages                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| after publish  | MON-01 — post-launch signals are checked<br>PR-01 — internal launch post exists and is featured<br>PR-02 — press release and listicle are live and link to the site<br>PR-03 — press URLs are saved where the team can find them<br>MOLE-04 — indexing is submitted                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+
 ## P0 — every site
 
 ### BRAND-01 — production identity is intentional
 
 - [ ] **Todo**
+- Stage: before publish
 - Files:
   - `src/config/env.ts`
   - `src/config/site.ts`
@@ -39,6 +48,7 @@ Check:
 ### BRAND-02 — template placeholder visuals are removed
 
 - [ ] **Automated**
+- Stage: before publish
 - Automated check: `no-template-placeholders`
 - Files:
   - `src/app/icon.svg`
@@ -71,6 +81,7 @@ The production launch audit fails while explicit placeholder filenames or marker
 ### BRAND-03 — organization logo is client artwork
 
 - [ ] **Automated**
+- Stage: before publish
 - Automated check: `organization-logo-ready`
 - Files:
   - `public/brand/logo.svg`
@@ -93,11 +104,13 @@ Check:
 ### HOME-01 — the homepage keeps one primary action within reach
 
 - [ ] **Todo**
+- Stage: before publish
 - Recipe: [docs/recipes/homepage.md](../recipes/homepage.md)
 - Files:
   - `src/components/site-header.tsx`
   - `src/app/(marketing)/page.tsx`
   - `src/config/site.ts`
+  - `src/app/contact/page.tsx`
 
 Why it matters: a visitor should not have to decode several competing actions or scroll back to the top to find the real next step.
 
@@ -113,6 +126,7 @@ This check covers reaching the conversion path. When that path ends in a form, `
 ### HOME-02 — homepage proof is real, sourced, and approved
 
 - [ ] **Todo**
+- Stage: before publish
 - Recipe: [docs/recipes/homepage.md](../recipes/homepage.md)
 - Files:
   - `src/app/(marketing)/page.tsx`
@@ -131,6 +145,7 @@ Check:
 ### ROUTE-01 — every internal destination works
 
 - [ ] **Todo**
+- Stage: before publish
 - Files:
   - `src/app/**/page.tsx`
   - `src/config/site.ts`
@@ -142,6 +157,7 @@ Check every header, footer, CTA, card, body, canonical, hreflang, and sitemap UR
 ### ROUTE-02 — missing and removed URLs have honest status codes
 
 - [ ] **Todo**
+- Stage: before publish
 - Files:
   - `src/app/not-found.tsx`
   - `src/app/error.tsx`
@@ -160,6 +176,7 @@ Check:
 ### SEO-01 — production can be crawled and indexed
 
 - [ ] **Todo**
+- Stage: before publish
 - Files:
   - `src/app/robots.ts`
   - `src/app/**/page.tsx`
@@ -182,6 +199,7 @@ Check:
 ### SEO-02 — page meaning is clear in the right order
 
 - [ ] **Todo**
+- Stage: before publish
 - Files:
   - `src/app/**/page.tsx`
   - `src/lib/seo.ts`
@@ -199,6 +217,7 @@ Why this order: the title and description shape the search result, the H1 establ
 ### SEO-03 — each indexable page declares a consistent canonical URL
 
 - [ ] **Todo**
+- Stage: before publish
 - Files:
   - `src/lib/seo.ts`
   - `src/config/env.ts`
@@ -216,6 +235,7 @@ Check:
 ### SEO-04 — robots policy points to the canonical sitemap
 
 - [ ] **Todo**
+- Stage: before publish
 - Files:
   - `src/app/robots.ts`
 
@@ -226,6 +246,7 @@ Check production returns 200 at `/robots.txt`, allows intended public routes, bl
 ### SEO-05 — the sitemap lists canonical HTML pages
 
 - [ ] **Todo**
+- Stage: before publish
 - Files:
   - `src/app/sitemap.ts`
   - `src/lib/blog.ts`
@@ -244,6 +265,7 @@ Check:
 ### SEO-06 — important content and links exist in rendered HTML
 
 - [ ] **Todo**
+- Stage: before publish
 - Files:
   - `src/app`
   - `src/components/site-header.tsx`
@@ -254,13 +276,14 @@ Why it matters: search engines can render JavaScript, but server-rendered/preren
 Check:
 
 - Core headings, opening copy, article text, list-page results, and navigation are present without a client-side fetch.
-- Important pages are reachable from another findable page through `<a href>`/`Link` elements.
+- Every important page is reachable from the homepage nav or footer through `<a href>`/`Link` elements. A separate hub page is optional; being linked from the nav or footer counts as a pass.
 - Buttons are not used as navigation and click handlers are not the only source of a URL.
 - Filtered client interactions enhance an already useful server-rendered view.
 
 ### SEO-07 — URL policy is consistent
 
 - [ ] **Todo**
+- Stage: before publish
 - Files:
   - `next.config.ts`
   - `src/config/redirects.ts`
@@ -279,6 +302,7 @@ Decide and test:
 ### PERF-01 — media and rendering do not sabotage the opening experience
 
 - [ ] **Todo**
+- Stage: before publish
 - Files:
   - `src/app/**/page.tsx`
   - `src/app/globals.css`
@@ -297,6 +321,7 @@ Check:
 ### PERF-02 — representative mobile performance has no severe regression
 
 - [ ] **Todo**
+- Stage: before publish
 
 Why it matters: lab tests catch obvious regressions before launch; real-user Core Web Vitals require production traffic.
 
@@ -305,12 +330,14 @@ Check representative homepage, listing, detail, and conversion routes on mobile.
 ### SEC-01 — client data and production configuration are safe
 
 - [ ] **Todo**
+- Stage: before publish
 
 Check secrets are server-only and uncommitted, dependencies are reviewed, external scripts are intentional, security headers fit the deployment, and public environment values contain nothing confidential. A marketing site still needs an abuse model for forms and APIs.
 
 ### LEGAL-01 — legal content describes the real site
 
 - [ ] **Todo**
+- Stage: before publish
 - Files:
   - `src/app/privacy/page.tsx`
   - `src/app/terms/page.tsx`
@@ -322,12 +349,14 @@ Check privacy/terms/cookie disclosures as applicable, effective dates, company/c
 ### OPS-01 — the launch has a rollback path
 
 - [ ] **Todo**
+- Stage: at cutover
 
 Confirm the production domain, DNS/TLS setup, deployment target, environment variables, launch window, backup/rollback procedure, and who can make the cutover decision.
 
 ### QA-01 — preview passes before cutover
 
 - [ ] **Todo**
+- Stage: at cutover
 
 Run formatting, lint, typecheck, tests, build, and the live preview audit. Test representative browsers/devices and primary user journeys. Resolve every applicable P0 item before production.
 
@@ -405,6 +434,7 @@ Verify old and new Search Console properties and host variants. Use Search Conso
 ### FORM-01 — the primary conversion path works end to end
 
 - [ ] **Todo**
+- Stage: at cutover
 - Recipe: [docs/recipes/contact.md](../recipes/contact.md)
 - Files:
   - `src/app/contact/page.tsx`
@@ -418,6 +448,7 @@ Test production delivery, the actual recipient or CRM, confirmation, failure han
 ### FORM-02 — form input and output are bounded
 
 - [ ] **Todo**
+- Stage: before publish
 - Recipe: [docs/recipes/contact.md](../recipes/contact.md)
 - Files:
   - `src/lib/contact.ts`
@@ -429,6 +460,7 @@ Validate types and sensible lengths server-side, escape output, reject unexpecte
 ### FORM-03 — abuse and retention match the risk
 
 - [ ] **Todo**
+- Stage: before publish
 - Recipe: [docs/recipes/contact.md](../recipes/contact.md)
 - Files:
   - `src/app/api/contact/route.ts`
@@ -446,6 +478,7 @@ The included honeypot, completion-time check, same-origin check, and in-memory p
 ### FORM-04 — attribution is minimized
 
 - [ ] **Todo**
+- Stage: before publish
 - Recipe: [docs/recipes/contact.md](../recipes/contact.md)
 - Files:
   - `src/lib/visitor-context.ts`
@@ -462,6 +495,7 @@ The default keeps first-touch UTM fields, an external referrer without its query
 ### LLM-03 — public pages negotiate a useful Markdown representation
 
 - [ ] **Todo**
+- Stage: before publish
 - Recipe: [docs/recipes/markdown-negotiation.md](../recipes/markdown-negotiation.md)
 - Files:
   - `src/proxy.ts`
@@ -486,11 +520,224 @@ Check:
 
 The live launch audit checks both homepage representations, quality-value selection, HTTP 406 behavior, linked-card structure, and Markdown 404 recovery. Repeat it against the production URL before launch.
 
+### LP-01 — 10-15 landing pages exist and are all linked
+
+- [ ] **Todo**
+- Stage: before publish
+- Owner: Agent
+
+Why it matters: each landing page targets one search keyword. Too few pages leaves keywords uncovered. A page nobody links to will not get found.
+
+Check:
+
+- There are 10-15 landing pages (the use-case pages).
+- The header nav or the footer links to every one of them.
+- The number of pages matches the number of keywords on the keyword list.
+
+### LP-02 — landing page slug, title, description and keyword all match
+
+- [ ] **Todo**
+- Stage: before publish
+- Owner: Agent
+
+Why it matters: if the web address, the page title and the search description talk about different things, Google gets mixed signals and the page ranks for neither. Example: a page about camera sensor stacks whose address says something else.
+
+Check, for each landing page:
+
+- The web address (slug), the page heading, the browser title and the search description all name the same topic.
+- The page's target keyword appears in each of them.
+- Flag any page where one of these says something different.
+
+### LP-03 — landing pages have the must-have sections
+
+- [ ] **Automated**
+- Stage: before publish
+- Owner: Agent
+- Automated check: `use-case-sections`
+
+Why it matters: a landing page has to hook the reader, name the pain, show the product and ask for action. The order and layout can vary.
+
+Check, for each landing page (any order):
+
+- A hero (top banner with the main headline).
+- A section that spells out the reader's pain.
+- Feature blocks, each with a small product picture (micro UI).
+- One or more call-to-action banners.
+- An FAQ.
+
+### BLOG-01 — 3-8 blog posts exist in Wisp
+
+- [ ] **Todo**
+- Stage: before publish
+- Owner: Agent
+
+Why it matters: a blog with no posts looks abandoned. Too many unreviewed posts is a review burden at launch.
+
+Check:
+
+- The blog (Wisp, our blog tool) holds between 3 and 8 posts.
+- This is checked by fetching the posts from Wisp, not from repo files. Check drafts first when they exist, then recheck anything published later.
+
+### BLOG-02 — no internal or prompt wording in blog posts
+
+- [ ] **Todo**
+- Stage: before publish
+- Owner: Agent
+
+Why it matters: AI-written posts sometimes keep text meant for the writer, such as prompt instructions, notes to self or meta commentary. Readers see it and trust drops.
+
+Check:
+
+- No post body contains prompt text, instructions to the writer, placeholders or notes about the writing process.
+- This is checked by fetching the posts from Wisp.
+
+### BLOG-03 — blog summary and closing are intact and end with a call to action
+
+- [ ] **Todo**
+- Stage: before publish
+- Owner: Agent
+
+Why it matters: the summary and the closing are where a reader decides to act. A cut-off summary or a missing link wastes that.
+
+Check:
+
+- The summary list at the top of each post is complete.
+- The last bullet of the summary is a call to action with a link.
+- The closing section has a call to action and a recommendation.
+- This is checked by fetching the posts from Wisp.
+
+### CTA-01 — calls to action link to the homepage and contact page
+
+- [ ] **Todo**
+- Stage: before publish
+- Owner: Mole
+
+Why it matters: every call to action should send the reader somewhere useful. Mole's content refiners enforce this, so check it on the Mole content, not in the repo.
+
+Check, on the content made in Mole:
+
+- Calls to action link to the homepage or the contact page.
+- The last bullet of each blog summary is a call to action with a link.
+
+### VIS-01 — every feature has its own unique micro UI
+
+- [ ] **Todo**
+- Stage: before publish
+- Owner: Agent
+
+Why it matters: when two features show the same small product picture (micro UI), the page looks lazy and the features blur together.
+
+Check:
+
+- Each feature block has its own visual ID (the short name that picks which small illustration the feature shows). No visual ID is used for two features.
+- Each picture looks different. Same brand, not the same layout.
+- Open the visuals gallery at /dev/visuals for the operator to review the pictures side by side.
+
+### VIS-02 — micro UIs and animations work on phones and match the brand
+
+- [ ] **Todo**
+- Stage: before publish
+- Owner: Judgment
+
+Why it matters: most visitors may arrive on a phone. A picture or animation that breaks at phone width, or sits cramped or loose, makes the whole site look unfinished.
+
+Check by eye, in the visuals gallery and on live pages:
+
+- Micro UIs, animations and effects work at phone width.
+- Spacing is neither too big nor squished.
+- Everything follows the brand brief and looks consistent across pages.
+
+### PR-01 — internal launch post exists and is featured
+
+- [ ] **Todo**
+- Stage: after publish
+- Owner: Operator
+
+Why it matters: the launch post on our own site is what the press release and social posts point readers to.
+
+Check:
+
+- The launch post is published on the site.
+- It is featured on the blog (shown as the lead article).
+- Evidence: the live URL of the launch post and a screenshot of the blog page with it featured.
+
+### PR-02 — press release and listicle are live and link to the site
+
+- [ ] **Todo**
+- Stage: after publish
+- Owner: Operator
+
+Why it matters: the press release (ABnewswire) and the listicle carry our links to new readers. A broken link wastes the placement.
+
+Check:
+
+- The ABnewswire announcement and the listicle (a list-style article, for example "7 best...") are live.
+- Each has 4 links or fewer.
+- Every link opens a page on the live site. Any page on the site is fine. Linking to the launch post is not required.
+- Evidence: the live URL of each placement, and the list of links found in each with where each one lands.
+
+### MOLE-01 — keywords are tracked in Mole
+
+- [ ] **Todo**
+- Stage: at cutover
+- Owner: Mole
+
+Why it matters: if the keywords are not tracked in Mole, we cannot see whether the launch moved rankings.
+
+Check, in Mole:
+
+- The site's target keywords are added to rank tracking.
+- Evidence: a screenshot of the tracked keywords.
+- Mark this done by hand.
+
+### MOLE-02 — 3-5 prompts are tracked in Mole
+
+- [ ] **Todo**
+- Stage: at cutover
+- Owner: Mole
+
+Why it matters: prompts are the questions people ask AI assistants. Tracking them shows whether AI tools mention us.
+
+Check, in Mole:
+
+- 3 to 5 prompts are added to prompt tracking.
+- Evidence: a screenshot of the tracked prompts.
+- Mark this done by hand.
+
+### MOLE-03 — live URLs match what Mole will submit for indexing
+
+- [ ] **Todo**
+- Stage: at cutover
+- Owner: Mole
+
+Why it matters: if Mole submits an address that is not the live page, Google is asked to index the wrong thing. Example: the site lives at /solutions but Mole submits /users.
+
+Check, in Mole:
+
+- The URLs Mole has queued for indexing are the same as the live URLs on the site.
+- Fix any mismatch before submitting.
+- Evidence: a screenshot of the queued URLs in Mole next to the live site address.
+
+### MOLE-04 — indexing is submitted
+
+- [ ] **Todo**
+- Stage: after publish
+- Owner: Mole
+
+Why it matters: submitting asks Google to look at the new pages. We control the setup, not Google's timing.
+
+Check, in Mole:
+
+- Indexing requests are submitted for the live pages.
+- Green means the requests are queued. We do not wait for Google to index them.
+- Evidence: a screenshot of the submitted requests in Mole.
+
 ## P1 — non-blocking quality and feature-dependent checks
 
 ### HOME-03 — the homepage defines the offer once and consistently
 
 - [ ] **Todo**
+- Stage: before publish
 - Recipe: [docs/recipes/homepage.md](../recipes/homepage.md)
 - Files:
   - `src/config/site.ts`
@@ -511,6 +758,7 @@ Check:
 ### SEO-08 — structured data is accurate and applicable
 
 - [ ] **Todo**
+- Stage: before publish
 
 Structured data sits inside SEO, not a separate checklist.
 
@@ -521,6 +769,7 @@ For articles with real source dates, include `datePublished` and `dateModified` 
 ### SOCIAL-01 — important pages unfurl correctly
 
 - [ ] **Todo**
+- Stage: before publish
 - Files:
   - `src/app/**/page.tsx`
   - `src/app/opengraph-image.tsx`
@@ -533,6 +782,7 @@ Use `.agents/skills/micro-ui` when a small code-native sharing visual is appropr
 ### A11Y-01 — accessibility review
 
 - [ ] **Todo**
+- Stage: before publish
 
 Nice to have and non-blocking in this template's priority system. Review semantic landmarks, keyboard navigation, focus visibility, labels/errors, contrast, alternatives, zoom/reflow, and reduced motion. Record serious user-impacting defects even when they do not block the formal launch gate.
 
@@ -541,6 +791,7 @@ For animation work, use `.agents/skills/micro-ui` and verify both ordinary and `
 ### IMAGE-01 — image sources and treatments are intentional
 
 - [ ] **Todo**
+- Stage: before publish
 - Files:
   - `public/media`
   - `src/app/opengraph-image.tsx`
@@ -573,6 +824,7 @@ For launch assets, inspect the exact reduced-motion PNGs emitted by `pnpm launch
 ### ANALYTICS-01 — analytics is configured and privacy-aware
 
 - [ ] **Todo**
+- Stage: at cutover
 - Recipe: [docs/recipes/posthog.md](../recipes/posthog.md)
 
 PostHog is included by default but inactive without a token. Verify the production project, pageviews and named conversion events, internal/staff exclusions, consent behavior where required, session-replay policy, retention, and that sensitive form values are not captured. Delete `src/instrumentation-client.ts` and `posthog-js` if analytics is unused.
@@ -580,14 +832,58 @@ PostHog is included by default but inactive without a token. Verify the producti
 ### MON-01 — post-launch signals are checked
 
 - [ ] **Todo**
+- Stage: after publish
 
 Check Search Console, analytics, uptime/error monitoring, and field performance after launch. Decide how often to review them and what should trigger rollback or remediation.
+
+## P1 — every site
+
+### LANG-01 — copy reads like a person wrote it
+
+- [ ] **Todo**
+- Stage: before publish
+- Owner: Agent
+
+Why it matters: copy that sounds AI-written, makes the reader read a line twice, or repeats itself costs trust. Run it before deploy and again after publishing new content.
+
+Check:
+
+- The language pass flags excerpts that sound AI-written, need a double take or repeat themselves.
+- A person reviews only the flagged excerpts and decides what to change.
+
+### PR-03 — press URLs are saved where the team can find them
+
+- [ ] **Todo**
+- Stage: after publish
+- Owner: Operator
+
+Why it matters: the team needs one place to find every press link later. Notion is fine.
+
+Check:
+
+- The live URLs of the press release and listicle are written down in a shared place (a Notion note is enough).
+- Mark this done by hand.
+
+### MOLE-05 — Mole site audit has run on the key pages
+
+- [ ] **Todo**
+- Stage: at cutover
+- Owner: Mole
+
+Why it matters: the audit catches technical problems that are easy to miss by eye.
+
+Check, in Mole:
+
+- A site audit has run on the homepage, 1-2 landing pages and 1-2 blog posts.
+- Review the findings and fix the serious ones.
+- Evidence: a screenshot of the audit results for each page, and the list of serious findings fixed.
 
 ## P2 — later enhancements
 
 ### LLM-01 — `llms.txt` is client-specific, useful, and current
 
 - [ ] **Automated**
+- Stage: before publish
 - Recipe: [docs/recipes/llms-txt.md](../recipes/llms-txt.md)
 - Automated check: `llms-txt-ready`
 - Files:
@@ -615,6 +911,7 @@ Check:
 ### LLM-02 — explicit `.md` URLs match negotiated Markdown
 
 - [ ] **Todo**
+- Stage: before publish
 - Recipe: [docs/recipes/markdown-negotiation.md](../recipes/markdown-negotiation.md)
 - Files:
   - `src/proxy.ts`
@@ -638,6 +935,7 @@ The live launch audit compares exact bodies for top-level and nested aliases, ve
 ### INDEX-01 — IndexNow ownership key is unique and verifiable
 
 - [ ] **Todo**
+- Stage: at cutover
 - Recipe: [docs/recipes/indexnow.md](../recipes/indexnow.md)
 - Files:
   - `scripts/generate-indexnow-key.mjs`

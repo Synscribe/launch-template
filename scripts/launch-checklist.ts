@@ -16,9 +16,18 @@ export const CHECKLIST_STATUSES = [
   "auto",
 ] as const;
 export const CHECKLIST_PRIORITIES = ["P0", "P1", "P2"] as const;
+export const CHECKLIST_STAGES = ["predeploy", "golive", "postpublish"] as const;
+export const CHECKLIST_OWNERS = [
+  "agent",
+  "operator",
+  "mole",
+  "judgment",
+] as const;
 
 export type ChecklistStatus = (typeof CHECKLIST_STATUSES)[number];
 export type ChecklistPriority = (typeof CHECKLIST_PRIORITIES)[number];
+export type ChecklistStage = (typeof CHECKLIST_STAGES)[number];
+export type ChecklistOwner = (typeof CHECKLIST_OWNERS)[number];
 
 export type ChecklistItem = {
   id: string;
@@ -30,6 +39,8 @@ export type ChecklistItem = {
   recipe?: string;
   files?: string[];
   check?: string;
+  stage?: ChecklistStage;
+  owner?: ChecklistOwner;
 };
 
 export type LaunchChecklist = {
@@ -156,6 +167,24 @@ export function parseChecklist(value: unknown): LaunchChecklist {
         );
       }
 
+      let stage: ChecklistStage | undefined;
+      if (rawItem.stage !== undefined) {
+        if (CHECKLIST_STAGES.includes(rawItem.stage as ChecklistStage)) {
+          stage = rawItem.stage as ChecklistStage;
+        } else {
+          errors.push(`${field}.stage must be ${CHECKLIST_STAGES.join(", ")}`);
+        }
+      }
+
+      let owner: ChecklistOwner | undefined;
+      if (rawItem.owner !== undefined) {
+        if (CHECKLIST_OWNERS.includes(rawItem.owner as ChecklistOwner)) {
+          owner = rawItem.owner as ChecklistOwner;
+        } else {
+          errors.push(`${field}.owner must be ${CHECKLIST_OWNERS.join(", ")}`);
+        }
+      }
+
       return {
         id,
         title: requiredString(rawItem.title, `${field}.title`, errors),
@@ -166,6 +195,8 @@ export function parseChecklist(value: unknown): LaunchChecklist {
         ...(recipe ? { recipe } : {}),
         ...(files.length > 0 ? { files } : {}),
         ...(check ? { check } : {}),
+        ...(stage ? { stage } : {}),
+        ...(owner ? { owner } : {}),
       };
     });
   };
@@ -228,6 +259,19 @@ function statusLabel(status: ChecklistStatus): string {
   return `${status[0].toUpperCase()}${status.slice(1)}`;
 }
 
+const STAGE_LABELS: Record<ChecklistStage, string> = {
+  predeploy: "before publish",
+  golive: "at cutover",
+  postpublish: "after publish",
+};
+
+const OWNER_LABELS: Record<ChecklistOwner, string> = {
+  agent: "Agent",
+  operator: "Operator",
+  mole: "Mole",
+  judgment: "Judgment",
+};
+
 function isResolved(status: ChecklistStatus): boolean {
   return status === "done" || status === "not_applicable";
 }
@@ -260,6 +304,20 @@ export async function renderChecklist(
   ];
 
   const items = allChecklistItems(checklist);
+  const stagedItems = items.filter((item) => item.stage);
+  if (stagedItems.length > 0) {
+    lines.push("", "## By stage", "", "| Stage | Items |", "| --- | --- |");
+    for (const stage of CHECKLIST_STAGES) {
+      const inStage = stagedItems.filter((item) => item.stage === stage);
+      if (inStage.length === 0) continue;
+      lines.push(
+        `| ${STAGE_LABELS[stage]} | ${inStage
+          .map((item) => `${item.id} — ${item.title}`)
+          .join("<br>")} |`,
+      );
+    }
+  }
+
   let previousGroup = "";
   for (const priority of CHECKLIST_PRIORITIES) {
     for (const item of items.filter(
@@ -278,6 +336,9 @@ export async function renderChecklist(
         "",
         `- [${checkbox}] **${statusLabel(item.status)}**`,
       );
+
+      if (item.stage) lines.push(`- Stage: ${STAGE_LABELS[item.stage]}`);
+      if (item.owner) lines.push(`- Owner: ${OWNER_LABELS[item.owner]}`);
 
       if (item.recipe) {
         lines.push(
