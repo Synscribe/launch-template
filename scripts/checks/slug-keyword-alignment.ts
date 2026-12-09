@@ -33,6 +33,22 @@ export function normalizeTokens(text: string): string[] {
     .filter((token) => token && !STOPWORDS.has(token));
 }
 
+// "migration" must match a page that says "migrations" (and the reverse), so both
+// sides are compared through their simple singular/plural spellings.
+function tokenVariants(token: string): string[] {
+  const variants = [token];
+  if (token.endsWith("ies") && token.length > 3) {
+    variants.push(`${token.slice(0, -3)}y`);
+  }
+  if (token.endsWith("es") && token.length > 2) {
+    variants.push(token.slice(0, -2));
+  }
+  if (token.endsWith("s") && !token.endsWith("ss") && token.length > 1) {
+    variants.push(token.slice(0, -1));
+  }
+  return variants;
+}
+
 function text(value: unknown): string {
   return typeof value === "string" ? value : "";
 }
@@ -99,10 +115,15 @@ export async function checkSlugKeywordAlignment(
       continue;
     }
 
-    const present = new Set(normalizeTokens(page.text));
+    const present = new Set(
+      normalizeTokens(page.text).flatMap((token) => tokenVariants(token)),
+    );
     const missing = [
       ...new Set(
-        normalizeTokens(entry.keyword).filter((token) => !present.has(token)),
+        normalizeTokens(entry.keyword).filter(
+          (token) =>
+            !tokenVariants(token).some((variant) => present.has(variant)),
+        ),
       ),
     ];
     if (missing.length > 0) {

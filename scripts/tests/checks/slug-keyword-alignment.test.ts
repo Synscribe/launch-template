@@ -165,6 +165,45 @@ describe("slug-keyword-alignment check", () => {
     await expect(checkSlugKeywordAlignment(item, cwd)).rejects.toThrow();
   });
 
+  it("treats singular and plural forms of the same word as a match", async () => {
+    const cwd = await fixture({
+      pages: [
+        {
+          slug: "website-migrations",
+          title: "Website migrations that protect SEO",
+          heroTitle: "Move your site safely",
+        },
+        {
+          slug: "startup-launches",
+          title: "Launch pages for new companies",
+        },
+      ],
+      keywords: [
+        { keyword: "website migration seo", route: "/uses/website-migrations" },
+        {
+          keyword: "startup launches company",
+          route: "/uses/startup-launches",
+        },
+      ],
+    });
+    expect(await checkSlugKeywordAlignment(item, cwd)).toEqual([]);
+  });
+
+  it("does not let a short plural strip match an unrelated longer word", async () => {
+    const cwd = await fixture({
+      pages: [
+        {
+          slug: "business-sites",
+          title: "Sites for small business owners",
+        },
+      ],
+      keywords: [{ keyword: "bus sites", route: "/uses/business-sites" }],
+    });
+    const findings = await checkSlugKeywordAlignment(item, cwd);
+    expect(findings).toHaveLength(1);
+    expect(findings[0]?.message).toContain("bus");
+  });
+
   it("reports a malformed page as a finding naming the file", async () => {
     const cwd = await fixture({
       pages: [],
