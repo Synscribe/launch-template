@@ -122,7 +122,7 @@ export default async function UsesPage() {
             </p>
           </div>
           <Link
-            href="/#workflow"
+            href="/#how-it-works"
             className={buttonVariants({
               variant: "outline",
               size: "lg",

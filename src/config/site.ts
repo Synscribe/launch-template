@@ -15,9 +15,13 @@ export type FooterNavigationGroup = {
 export const siteConfig = Object.freeze({
   name: "Launch Template",
   description:
-    "Launch Template is a Next.js website foundation for developers and business owners building with Claude Code, Codex, or another AI coding tool.",
+    "Launch Template is a free AI website template for founders who want Claude or Codex to build, clone, and launch their Next.js website.",
   url: env.siteUrl,
   locale: "en-SG",
+  primaryAction: {
+    label: "Use the free template",
+    href: "https://github.com/Synscribe/launch-template",
+  },
   navigation: [
     { label: "Use Cases", href: "/uses" },
     { label: "Blog", href: "/blog" },
@@ -42,16 +46,17 @@ export const siteConfig = Object.freeze({
       id: "features",
       label: "Features",
       links: [
-        { label: "Route-based pages", href: "/#principles" },
-        { label: "Launch priorities", href: "/#priorities" },
-        { label: "Launch checklist", href: "/#checklist" },
-        { label: "Project workflow", href: "/#workflow" },
+        { label: "Agent-ready structure", href: "/#solution" },
+        { label: "Migration workflow", href: "/#how-it-works" },
+        { label: "Launch outcomes", href: "/#outcomes" },
+        { label: "Compare approaches", href: "/#compare" },
       ],
     },
     {
       id: "company",
       label: "Company",
       links: [
+        { label: "Pricing", href: "/#pricing" },
         { label: "Blog", href: "/blog" },
         { label: "Contact", href: "/contact" },
       ],

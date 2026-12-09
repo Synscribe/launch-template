@@ -120,24 +120,25 @@ This repo already has the escape valves: `/uses` and `/blog`.
 
 Full rules in `docs/recipes/homepage.md`. Summarised here so both do not need holding at once.
 
-| #   | Section             | Job                                         | State                         |
-| --- | ------------------- | ------------------------------------------- | ----------------------------- |
-| 0   | Header with action  | Action reachable at any scroll depth        | Built                         |
-| 1   | Hero                | What this is, who for, what to do           | Built                         |
-| 2   | Trust line          | Establish confidence in the first screen    | Built with the real stack     |
-| 3   | Positioning summary | Define it once, one paragraph, display type | Built                         |
-| 4   | Capabilities        | Four to six specifics                       | Built                         |
-| 5   | Outcome numbers     | Show the payoff                             | Omitted — no sourced outcomes |
-| 6   | Quotes              | Someone else already did this               | Omitted — no approved quotes  |
-| 7   | How it works        | Inventory → Build → Audit → Launch          | Built                         |
-| 8   | Questions           | Objection handling plus FAQ schema          | Built                         |
-| 9   | Closing action      | Repeat the hero action                      | Built                         |
+| #   | Narrative step                 | Job                                                                 | State                            |
+| --- | ------------------------------ | ------------------------------------------------------------------- | -------------------------------- |
+| 0   | Header with action             | Keep the next step reachable                                        | Built                            |
+| 1   | Hero                           | Define the free AI website template and the result                  | Built                            |
+| 2   | Approved launch proof          | Show real sites that use the template                               | Eight owner-supplied sites built |
+| 3   | Customer problem and anxieties | Reflect the founder's actual fears about ownership, search, and fit | Built from the owner brief       |
+| 4   | Alternative gaps               | Name what a site builder, an agency, or a blank prompt costs        | Built                            |
+| 5   | Solution mechanisms            | Answer each fear: upkeep, search, brand fit, and launch checks      | Built                            |
+| 6   | Workflow                       | Show the real prompts and commands from repository to launch        | Built                            |
+| 7   | Qualified outcomes             | Explain what becomes faster or simpler without guarantees           | Built                            |
+| 8   | Comparison and proof           | Make trade-offs visible and reserve results for approved evidence   | Comparison built                 |
+| 9   | Pricing and questions          | Show the free price, hosting limits, course link, and FAQ           | Built                            |
+| 10  | Closing action                 | Repeat the hero action                                              | Built                            |
 
 Decisions the owner has made:
 
-- **Audience:** developers and business owners taking over their own website with an AI coding tool like Claude Code or Codex.
-- **Primary action:** Launch Website, pointing at the `/contact` form. The header, hero, and close use the same label and destination.
-- **Trust line:** default position is directly below the hero, with the two escapes described in §2.
+- **Audience:** founders who want to launch or relaunch quickly, own the code, and let Claude Code, Codex, or another coding agent maintain the website.
+- **Primary action:** Use the free template, pointing at the public GitHub repository. The hero, pricing card, and close use the same label and destination. The shared header keeps its “Launch Website” action to `/contact` by owner decision.
+- **Trust line:** “Websites Launched,” its own white band directly below the hero, a scrolling row of eight owner-supplied launch sites, each with its own logo and link.
 
 ---
 
@@ -149,15 +150,14 @@ The documentation and checklist work is complete. This is the part to build agai
 
 Covers:
 
-- **Section order** — the eleven positions in §3, with which are required and which are conditional on real input.
-- **Where proof goes** — the three kinds of proof and their separate jobs; the default position; the rule for switching a logo strip to a specific claim; the two conditions for moving the whole proof block down; and the requirement to record the placement choice in the page file.
-- **Never invent proof** — no plausible logo, number, quote, name, or company, and no sample logos to show a layout. A section with no real input does not render. Pending values use a `TODO_CLIENT_*` sentinel, which the production audit already fails on, so no new audit code was needed.
-- **What counts as a number** and **what makes a quote work**.
-- **The positioning summary** — the capsule shape, six rules, the lead-sentence mechanism, and the four taste warnings.
-- **Write plainly** — short sentences, common words, active voice, no unexplained jargon, cut adjectives that carry no information, read it out loud before shipping.
-- **Length** — the eight-to-ten section budget and the four techniques for when it must be longer.
+- **Customer brief first** — establish the customer's job, desired result, fears, alternatives, mechanism, proof, price, and next action in the customer's words before choosing sections.
+- **The story arc** — the ten beats in §3, the visitor question each one answers, and why each depends on the one before.
+- **What each section must do** — its job, what belongs elsewhere, how it hands over, and how it commonly goes wrong, with before-and-after examples from this homepage.
+- **Rules for every section** — one job per section, headings that carry the story, a plain eyebrow naming each section's role, showing the product, and claims at their true strength.
+- **When to merge, drop, or reorder**, including why the cost of the alternatives and the side-by-side comparison stay separate.
+- **Proof** — never invent it, where it goes, what counts as a number, and what makes a quote work.
+- **Primary action and the shared header**, positioning and search, and the tests that catch rambling.
 - **Implementation map**, verification steps, and removal steps for each optional section.
-- **Where these rules come from** — the seven sites and the sources above.
 
 ### Three new checklist items — `docs/launch/checklist.json`
 
@@ -180,20 +180,20 @@ Inserted in canonical order; `docs/launch/checklist.md` regenerated with `pnpm l
 ### Code that supports the spec
 
 - `src/lib/seo.ts` — new `buildFaqJsonLd` for the questions section.
-- `src/components/site-header.tsx` — CTA label unified to "Launch Website".
-- `src/config/site.ts` — `siteConfig.description` holds the canonical positioning sentence, under 155 characters, shared by the page, the meta description, and the JSON-LD.
-- `src/app/(marketing)/home.module.css` — `.faqItem` and `.faqMarker`. Reduced motion is already handled globally in `globals.css`; do not re-declare it per module.
-- `src/app/(marketing)/page.tsx` — the existing server-rendered homepage with a real-stack trust bar, positioning summary, reordered checklist/workflow, questions, and closing action. Customer-proof placement is recorded beside the intentionally omitted proof block.
+- `src/components/site-header.tsx` — the shared navigation and its “Launch Website” action to `/contact`.
+- `src/config/site.ts` — `siteConfig.description` and the primary GitHub action are shared across the page shell and structured data.
+- `src/app/(marketing)/home.module.css` — route-local visual treatment for the hero demo, fear list, usual-options list, solution visuals, workflow terminals, outcomes, pricing, and close. The hero animation is CSS-only; reduced motion remains handled globally in `globals.css`.
+- `src/app/(marketing)/_components/home-visuals.tsx` — server-rendered homepage illustrations: the hero prompt-to-website demo, the four solution visuals, and the workflow terminal.
+- `src/app/(marketing)/page.tsx` — the server-rendered homepage follows the owner-supplied founder story, with a plain eyebrow naming each section's role.
 
 ---
 
 ## 5. What is still needed
 
-The remaining inputs are real proof. The page deliberately omits sections 2, 5, and 6 until these exist:
+The remaining inputs are customer proof:
 
-1. **Logos**, with permission for each. Fewer than about five recognisable ones means writing one countable claim instead.
-2. **Two or three numbers**, each with a written definition and a source.
-3. **Two or three quotes**, each with name, role, company, and recorded approval.
+1. **Customer results**, such as first-lead timing, with the company, metric definition, source, measurement window, and approval.
+2. **Case-study quotes**, each with name, role, company, and recorded approval.
 
 ---
 
@@ -217,6 +217,6 @@ Then by hand:
 - Check it at phone, tablet, and desktop widths.
 - Confirm the primary action is reachable on a phone without scrolling back to the top.
 - Confirm the page does not end on a feature or a graphic.
-- Confirm the positioning lead sentence, the meta description, and the JSON-LD description are identical.
+- Confirm the metadata title, description, H1, opening paragraph, and JSON-LD describe the same AI website template offer without claiming guaranteed ranking or citation results.
 
 The reusable checklist keeps `HOME-01`, `HOME-02`, and `HOME-03` as project checks. Mark `HOME-01` and `HOME-03` done only after reviewing the cloned project. `HOME-02` stays todo until all rendered proof is real, sourced, and approved; an intentionally omitted proof section is not permission to invent it.

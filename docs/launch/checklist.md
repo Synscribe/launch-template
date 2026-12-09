@@ -97,18 +97,18 @@ Check:
 - Files:
   - `src/components/site-header.tsx`
   - `src/app/(marketing)/page.tsx`
-  - `src/app/contact/page.tsx`
+  - `src/config/site.ts`
 
 Why it matters: a visitor should not have to decode several competing actions or scroll back to the top to find the real next step.
 
 Check:
 
 - Use the same primary-action label and destination in the shared header, homepage hero, and closing section.
-- Point to the real conversion route, not a same-page anchor or placeholder destination.
+- Point to the real conversion route or approved external destination, not a same-page anchor or placeholder.
 - Keep the header action reachable on a phone and confirm the closing action remains visible after responsive reflow.
 - A secondary hero action may help exploration, but it must not compete with the primary action.
 
-This check covers reaching the conversion path. `FORM-01` separately covers whether the form works end to end.
+This check covers reaching the conversion path. When that path ends in a form, `FORM-01` separately covers whether the form works end to end.
 
 ### HOME-02 — homepage proof is real, sourced, and approved
 
@@ -501,6 +501,8 @@ Why it matters: one concise definition helps people, search results, and other s
 
 Check:
 
+- Before choosing sections, establish the customer brief with the owner: customer and job, desired result, anxieties, alternatives and their gaps, solution mechanisms, approved proof, price, and next action. Interview the owner when these inputs are missing; do not fill the gaps with generic template copy.
+- Read the homepage in the buyer's question order: hero, proof, customer problem and anxieties, alternative gaps and consequences, solution mechanisms, workflow, qualified outcomes, differentiation and proof, pricing and questions, then the closing action. Treat this as a reasoning sequence rather than a fixed section count.
 - Include one self-contained positioning summary that names the brand, category, audience, and core capabilities in plain language.
 - Keep the brand, audience, capabilities and limits consistent across `siteConfig.description`, homepage metadata, visible copy and WebSite JSON-LD. Write the visible introduction as natural connected prose; metadata can use a shorter version.
 - Keep links out of the summary and avoid repeating the same capability list in the next section.
