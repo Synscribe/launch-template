@@ -1,0 +1,299 @@
+<meta charset="utf-8">
+<title>Direction Picker</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  /* The page is a viewing room: three candidate DESIGNS side by side, each a
+     scaled render of the real prototype. Chrome stays near-invisible so the
+     candidates are the only designed objects on screen. */
+  :root {
+    --bg: #f2f1ee; --panel: #ffffff; --ink: #26241f; --ink2: #6d675c;
+    --rule: #ddd9d0; --accent: #35523c; --accent-ink: #f4f2ec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #191817; --panel: #242320; --ink: #eae6dc; --ink2: #9d968a;
+      --rule: #38352f; --accent: #83ab8d; --accent-ink: #15221a;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #191817; --panel: #242320; --ink: #eae6dc; --ink2: #9d968a;
+    --rule: #38352f; --accent: #83ab8d; --accent-ink: #15221a;
+    color-scheme: dark;
+  }
+  body {
+    background: var(--bg); color: var(--ink);
+    font: 15px/1.5 ui-sans-serif, system-ui, sans-serif;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 32px 72px;
+  }
+  main { max-width: 1480px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  h1 { font-size: 22px; font-weight: 550; letter-spacing: -0.015em; margin: 0; }
+  .widths { display: flex; gap: 4px; background: var(--panel); border: 1px solid var(--rule);
+            border-radius: 999px; padding: 3px; }
+  .widths button {
+    font: inherit; font-size: 13px; font-weight: 500; border: 0; background: transparent;
+    color: var(--ink2); border-radius: 999px; padding: 5px 14px; cursor: pointer;
+  }
+  .widths button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  .cands { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .cand { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .stagewrap {
+    container-type: inline-size; background: var(--panel);
+    border: 1px solid var(--rule); border-radius: 12px; overflow: hidden;
+    cursor: pointer; position: relative;
+  }
+  .cand.picked .stagewrap { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .stage { height: min(460px, calc(100cqw * 920 / var(--vwn, 1200))); overflow: hidden; display: flex; justify-content: center; background: #fff; }
+  .stage > .inner, .stage > iframe {
+    width: var(--vw, 1200px); flex: none; border: 0; height: 920px;
+    zoom: calc(100cqw / var(--vw, 1200px));
+  }
+  .meta { display: flex; flex-direction: column; gap: 6px; padding: 0 2px; }
+  .meta .name { font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+  .meta .pickmark { color: var(--accent); font-weight: 600; font-size: 13px; }
+  .meta .pair, .meta .scan { font-size: 13px; color: var(--ink2); }
+  .meta a { color: var(--accent); font-size: 13px; }
+  .meta textarea {
+    font: inherit; font-size: 13.5px; color: var(--ink); background: var(--panel);
+    border: 1px solid var(--rule); border-radius: 9px; padding: 8px 10px;
+    width: 100%; box-sizing: border-box; min-height: 46px; resize: vertical;
+  }
+  .meta textarea:focus-visible, .widths button:focus-visible, .outbar button:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 1px;
+  }
+  .outbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .outbar button {
+    font: inherit; font-weight: 500; border: 0; border-radius: 999px;
+    padding: 9px 20px; background: var(--accent); color: var(--accent-ink); cursor: pointer;
+  }
+  .flash { color: var(--accent); font-size: 13px; min-height: 1.2em; }
+  .note { font-size: 13px; color: var(--ink2); max-width: 70ch; margin: 0; }
+  pre.out {
+    background: var(--panel); border: 1px solid var(--rule); border-radius: 12px;
+    padding: 14px 16px; font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+    white-space: pre-wrap; overflow-x: auto; margin: 0; user-select: all;
+  }
+
+  /* evidence strips — reference screenshots beside each candidate, so the
+     founder judges the design AGAINST its masters (Altair dry run). Fill
+     candidates[].evidence = [{img, cap}] with crops of the measured sites. */
+  .evi { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
+  .evi figure { margin:0; border:1px solid var(--rule); border-radius:8px; overflow:hidden; background:#fff; }
+  .evi img { display:block; width:100%; height:110px; object-fit:cover; object-position:top; }
+  .evi figcaption { font-size:11px; color:var(--ink2); padding:5px 8px; }
+</style>
+
+<main>
+  <header>
+    <h1 id="title">Direction Picker</h1>
+    <div class="widths" role="group" aria-label="Preview width">
+      <button id="w-desktop" aria-pressed="true">Desktop</button>
+      <button id="w-phone" aria-pressed="false">Phone</button>
+    </div>
+  </header>
+  <p class="note">The three candidates below are the real designs, scaled to fit — click one
+    to pick it, say why in its box (the rejections get recorded too), then copy the result
+    back into the chat. Open any of them full-size from its link.</p>
+
+  <div class="cands" id="cands"></div>
+
+  <div class="outbar">
+    <button id="copyBtn">Copy the pick</button>
+    <span class="flash" id="flash" role="status"></span>
+  </div>
+  <pre class="out" id="out"></pre>
+</main>
+
+<script>
+/* ---- CONFIG — the agent fills this per client ---------------------------
+   One entry per candidate. In a real build each entry carries url: the live
+   prototype route (it renders in an iframe, so the phone toggle shows the
+   real responsive behaviour). html: an inline render stands in when there is
+   no served prototype — the demo below uses it so this example is
+   self-contained. Scope every selector in demo <style> blocks under the
+   candidate's own id: bare element selectors leak (check-scoped-styles). */
+const CONFIG = {
+  company: "Harbormark (example)",
+  candidates: [
+    {
+      name: "Chart room",
+      structural: "editorial broadsheet", atmospheric: "nautical ledger",
+      scan: "character scan: admiralty charts, tide tables",
+      url: null,
+      html: `
+      <style>
+        #demo-0 { background:#f1ebdc; color:#223531; min-height:920px;
+          font:17px/1.6 'Iowan Old Style', Georgia, serif; padding:56px 64px; box-sizing:border-box; }
+        #demo-0 .eyebrow { font:600 12px/1 ui-sans-serif, system-ui, sans-serif;
+          letter-spacing:.14em; text-transform:uppercase; color:#8a6f3c;
+          border-top:2px solid #223531; padding-top:12px; width:max-content; }
+        #demo-0 h1 { font-size:64px; line-height:1.04; font-weight:500;
+          letter-spacing:-0.015em; margin:28px 0 0; max-width:16ch; }
+        #demo-0 h1 em { font-style:italic; color:#8a6f3c; }
+        #demo-0 p { max-width:46ch; color:#4e5a52; margin:24px 0 0; }
+        #demo-0 .cta { display:inline-block; margin-top:32px; background:#223531; color:#f1ebdc;
+          font:500 15px/1 ui-sans-serif, system-ui, sans-serif; padding:14px 26px; border-radius:3px; }
+        #demo-0 .ledger { margin-top:56px; border-top:1px solid #c9bda0; }
+        #demo-0 .row { display:flex; justify-content:space-between; gap:24px;
+          border-bottom:1px solid #c9bda0; padding:14px 2px;
+          font:14px/1.4 ui-sans-serif, system-ui, sans-serif; }
+        #demo-0 .row b { font-weight:600; } #demo-0 .row span { color:#7a7462; }
+      </style>
+      <div id="demo-0">
+        <div class="eyebrow">For independent ship brokers</div>
+        <h1>Every filing, <em>accounted for</em> before the tide.</h1>
+        <p>Harbormark reads your charter files and drafts the compliance paperwork,
+           every entry traced to its source page for your clerk to approve.</p>
+        <a class="cta">Book a walkthrough</a>
+        <div class="ledger">
+          <div class="row"><b>Port declaration · Rotterdam</b><span>drafted — 12 citations</span></div>
+          <div class="row"><b>Cargo manifest · MV Selene</b><span>2 fields need the broker</span></div>
+          <div class="row"><b>Insurance schedule</b><span>matched to charter §4</span></div>
+        </div>
+      </div>`,
+    },
+    {
+      name: "Quiet terminal",
+      structural: "dense utility grid", atmospheric: "pre-dawn harbour",
+      scan: "industry floor: filing-software credibility",
+      url: null,
+      html: `
+      <style>
+        #demo-1 { background:#15191c; color:#dde4e8; min-height:920px;
+          font:15px/1.55 ui-sans-serif, system-ui, sans-serif; padding:48px 56px; box-sizing:border-box; }
+        #demo-1 .k { font:600 11px/1 ui-monospace, Menlo, monospace; letter-spacing:.12em;
+          color:#6f98a8; text-transform:uppercase; }
+        #demo-1 h1 { font-size:46px; line-height:1.08; font-weight:500; letter-spacing:-0.02em;
+          margin:20px 0 0; max-width:20ch; }
+        #demo-1 .cta { display:inline-block; margin-top:28px; background:#9fc1ce; color:#15191c;
+          font-weight:600; padding:12px 22px; border-radius:8px; font-size:14px; }
+        #demo-1 .grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:48px; }
+        #demo-1 .cell { background:#1d2429; border:1px solid #2a343b; border-radius:10px; padding:16px; }
+        #demo-1 .cell .k { color:#58707d; }
+        #demo-1 .cell .v { font:500 22px/1.2 ui-monospace, Menlo, monospace; margin-top:10px; }
+        #demo-1 .cell .s { font-size:12px; color:#7d919c; margin-top:6px; }
+      </style>
+      <div id="demo-1">
+        <div class="k">Harbormark · filings desk</div>
+        <h1>The paperwork runs overnight. You sign at eight.</h1>
+        <a class="cta">Book a walkthrough</a>
+        <div class="grid">
+          <div class="cell"><div class="k">Drafted tonight</div><div class="v">14 filings</div><div class="s">each field cited</div></div>
+          <div class="cell"><div class="k">Needs the broker</div><div class="v">3 fields</div><div class="s">flagged, not guessed</div></div>
+          <div class="cell"><div class="k">Ports covered</div><div class="v">EU + UK</div><div class="s">per charter terms</div></div>
+        </div>
+      </div>`,
+    },
+    {
+      name: "Open water",
+      structural: "one-story scroll act", atmospheric: "overcast sea light",
+      scan: "outside the category: large-format photography sites",
+      url: null,
+      html: `
+      <style>
+        #demo-2 { min-height:920px; box-sizing:border-box; padding:52px 60px;
+          background:linear-gradient(165deg,#cfd9db 0%,#9db2b8 48%,#7b949c 100%);
+          color:#1d2b30; font:16px/1.55 ui-sans-serif, system-ui, sans-serif; }
+        #demo-2 .mark { font-weight:650; letter-spacing:-0.01em; font-size:18px; }
+        #demo-2 .pane { margin-top:200px; max-width:520px; background:rgba(245,247,246,.62);
+          border:1px solid rgba(255,255,255,.65); border-radius:16px; padding:32px;
+          backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+        #demo-2 h1 { font-size:40px; line-height:1.1; font-weight:500; letter-spacing:-0.02em; margin:0; }
+        #demo-2 p { color:#3c5057; margin:16px 0 0; }
+        #demo-2 .cta { display:inline-block; margin-top:22px; background:#1d2b30; color:#eef2f1;
+          font-weight:500; font-size:14px; padding:12px 24px; border-radius:999px; }
+        #demo-2 .note { font-size:11px; color:#41565d; margin-top:200px; }
+      </style>
+      <div id="demo-2">
+        <div class="mark">Harbormark</div>
+        <div class="pane">
+          <h1>Clear water between you and the deadline.</h1>
+          <p>One sourced file per vessel; the filings draft themselves against it.</p>
+          <a class="cta">Book a walkthrough</a>
+        </div>
+        <div class="note">ground: treated photograph goes here — gradient is the placeholder</div>
+      </div>`,
+    },
+  ],
+};
+/* ---- end CONFIG --------------------------------------------------------- */
+
+const $ = (id) => document.getElementById(id);
+const store = {
+  get(k) { try { return localStorage.getItem("dp:" + k) ?? ""; } catch { return ""; } },
+  set(k, v) { try { localStorage.setItem("dp:" + k, v); } catch {} },
+};
+document.title = "Direction Picker — " + CONFIG.company;
+$("title").textContent = "Direction Picker — " + CONFIG.company;
+
+CONFIG.candidates.forEach((d, i) => {
+  const el = document.createElement("div");
+  el.className = "cand"; el.id = "cand-" + i;
+  const render = d.url
+    ? `<iframe src="${d.url}" title="${d.name} prototype" loading="lazy"></iframe>`
+    : `<div class="inner">${d.html || ""}</div>`;
+  el.innerHTML = `
+    <div class="stagewrap" id="pickzone-${i}" role="button" tabindex="0"
+         aria-label="Pick ${d.name}"><div class="stage">${render}</div></div>
+    <div class="meta">
+      <div class="name">${d.name} <span class="pickmark" id="mark-${i}" hidden>picked</span></div>
+      <div class="pair">${d.structural} × ${d.atmospheric}</div>
+      <div class="scan">${d.scan}</div>
+      ${(d.evidence||[]).length ? `<div class="evi">${d.evidence.map(e=>`<figure><img src="${e.img}" alt="${e.cap}"><figcaption>${e.cap}</figcaption></figure>`).join("")}</div>` : ""}
+      ${d.url ? `<a href="${d.url}" target="_blank" rel="noopener">open full size</a>` : ""}
+      <textarea id="why-${i}" placeholder="Why / why not — your words go in the record"></textarea>
+    </div>`;
+  $("cands").appendChild(el);
+});
+CONFIG.candidates.forEach((d, i) => {
+  const pick = () => { store.set("pick", String(i)); render(); };
+  $("pickzone-" + i).addEventListener("click", pick);
+  $("pickzone-" + i).addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); }
+  });
+  $("why-" + i).value = store.get("why" + i);
+  $("why-" + i).addEventListener("input", (e) => { store.set("why" + i, e.target.value); render(); });
+});
+
+function setWidth(w) {
+  document.querySelectorAll(".stage > .inner, .stage > iframe")
+    .forEach((n) => { n.style.setProperty("--vw", w + "px"); n.closest(".stage").style.setProperty("--vwn", String(w)); });
+  $("w-desktop").setAttribute("aria-pressed", String(w === 1200));
+  $("w-phone").setAttribute("aria-pressed", String(w === 390));
+}
+$("w-desktop").addEventListener("click", () => setWidth(1200));
+$("w-phone").addEventListener("click", () => setWidth(390));
+
+function render() {
+  const picked = Number(store.get("pick") || -1);
+  CONFIG.candidates.forEach((d, i) => {
+    $("cand-" + i).classList.toggle("picked", i === picked);
+    $("mark-" + i).hidden = i !== picked;
+  });
+  const lines = ["## direction.md — candidates shown\n"];
+  CONFIG.candidates.forEach((d, i) => {
+    const why = $("why-" + i).value.trim();
+    const verdict = i === picked ? `**PICKED** — "${why || "…"}"`
+      : why ? `rejected — "${why}"` : "rejected";
+    lines.push(`- ${i + 1}. ${d.name} (${d.structural} × ${d.atmospheric}) · ${d.url || "inline render"} — ${verdict}`);
+  });
+  if (picked < 0) lines.push("\n<!-- nothing picked yet — click a design -->");
+  $("out").textContent = lines.join("\n");
+}
+
+$("copyBtn").addEventListener("click", () => {
+  const done = () => { $("flash").textContent = "Copied — paste it back in the chat."; };
+  const fallback = () => {
+    const r = document.createRange(); r.selectNodeContents($("out"));
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    $("flash").textContent = "Selected below — copy it by hand.";
+  };
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText($("out").textContent).then(done, fallback);
+  else fallback();
+});
+render();
+setWidth(1200);
+</script>

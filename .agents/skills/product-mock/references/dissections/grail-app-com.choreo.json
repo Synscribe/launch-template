@@ -1,0 +1,410 @@
+{
+ "url": "https://grail-app.com/",
+ "maxScroll": 10829,
+ "steps": 40,
+ "tagged": 217,
+ "scroller": "window",
+ "moverCount": 128,
+ "movers": [
+  {
+   "el": "img",
+   "size": "1440×2160",
+   "tags": [
+    "resize 175×174→1440×2160",
+    "scale 0.50→1.00"
+   ],
+   "scrollLinked": 0.51,
+   "kind": "mixed"
+  },
+  {
+   "el": "h1._headline_jyfdu_476",
+   "size": "1360×128",
+   "tags": [
+    "moveY 1852px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "img",
+   "size": "1440×1325",
+   "tags": [
+    "resize 175×174→1440×1325",
+    "scale 0.50→1.00"
+   ],
+   "scrollLinked": 0.51,
+   "kind": "mixed"
+  },
+  {
+   "el": "span._crest_194d4_67",
+   "size": "1440×1325",
+   "tags": [
+    "resize 175×174→1440×1325",
+    "scale 0.84→1.00",
+    "moveY 87px",
+    "moveX 87px",
+    "rotate 7°"
+   ],
+   "scrollLinked": 0.51,
+   "kind": "mixed"
+  },
+  {
+   "el": "div._guildsWrap_jyfdu_929",
+   "size": "233×69",
+   "tags": [
+    "resize 233×69→1440×1325",
+    "scale 0.84→1.00",
+    "rotate 7°"
+   ],
+   "scrollLinked": 0.51,
+   "kind": "mixed"
+  },
+  {
+   "el": "img",
+   "size": "1188×1188",
+   "tags": [
+    "resize 175×174→1188×1188",
+    "scale 0.50→1.00",
+    "rotate 15°"
+   ],
+   "scrollLinked": 0.51,
+   "kind": "mixed"
+  },
+  {
+   "el": "section._guilds_194d4_3",
+   "size": "231×63",
+   "tags": [
+    "resize 231×63→1440×1325"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "img",
+   "size": "1440×900",
+   "tags": [
+    "resize 175×174→1440×900",
+    "scale 0.50→1.00"
+   ],
+   "scrollLinked": 0.51,
+   "kind": "mixed"
+  },
+  {
+   "el": "div._statsWrap_jyfdu_910",
+   "size": "1376×92",
+   "tags": [
+    "resize 1376×92→1440×2160",
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.51,
+   "kind": "mixed"
+  },
+  {
+   "el": "p#totem-panel._oneLiner_1pamk_177",
+   "size": "1066×270",
+   "tags": [
+    "resize 230×81→1066×270",
+    "fade 0→1",
+    "moveY 135px",
+    "moveX 533px",
+    "blur 0→26px"
+   ],
+   "scrollLinked": 0.51,
+   "kind": "mixed"
+  },
+  {
+   "el": "span._crest_194d4_67",
+   "size": "1188×1188",
+   "tags": [
+    "resize 175×174→1188×1188",
+    "moveY 87px",
+    "moveX 87px"
+   ],
+   "scrollLinked": 0.51,
+   "kind": "mixed"
+  },
+  {
+   "el": "div._spoke_194d4_62",
+   "size": "175×174",
+   "tags": [
+    "resize 175×174→1188×1188",
+    "moveY 87px",
+    "moveX 87px",
+    "rotate 93°"
+   ],
+   "scrollLinked": 0.51,
+   "kind": "mixed"
+  },
+  {
+   "el": "span._crest_194d4_67",
+   "size": "1440×900",
+   "tags": [
+    "resize 175×174→1440×900",
+    "moveY 87px",
+    "moveX 87px"
+   ],
+   "scrollLinked": 0.51,
+   "kind": "mixed"
+  },
+  {
+   "el": "div._statsPin_jyfdu_919",
+   "size": "230×81",
+   "tags": [
+    "pinned 1083px (1.2 screens)",
+    "resize 230×81→1440×900"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div._labels_zcr8w_120",
+   "size": "188×63",
+   "tags": [
+    "resize 188×63→1440×900"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div._spoke_194d4_62",
+   "size": "240×78",
+   "tags": [
+    "resize 240×78→1188×1188",
+    "rotate 15°"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "span._leadWord_194d4_233",
+   "size": "1188×1188",
+   "tags": [
+    "resize 245×81→1188×1188",
+    "rotate 21°"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div._wheel_194d4_34",
+   "size": "333×55",
+   "tags": [
+    "resize 333×55→1188×1188",
+    "rotate 103°"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "span._leadWord_194d4_233",
+   "size": "1188×1188",
+   "tags": [
+    "resize 364×81→1188×1188",
+    "rotate 57°"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "span._crest_194d4_67",
+   "size": "1440×630",
+   "tags": [
+    "resize 175×174→1440×630",
+    "moveY 87px",
+    "moveX 87px"
+   ],
+   "scrollLinked": 0.51,
+   "kind": "mixed"
+  },
+  {
+   "el": "canvas._canvas_zcr8w_52",
+   "size": "437×63",
+   "tags": [
+    "resize 437×63→1440×900"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div._scrim_1pamk_138",
+   "size": "541×254",
+   "tags": [
+    "resize 541×254→1066×270",
+    "fade 0→1",
+    "moveY 135px",
+    "moveX 533px",
+    "blur 0→26px"
+   ],
+   "scrollLinked": 0.51,
+   "kind": "mixed"
+  },
+  {
+   "el": "div._shaderBlur_194d4_108._sb2_194d4_123",
+   "size": "175×174",
+   "tags": [
+    "resize 175×174→1440×207",
+    "scale 0.50→1.00"
+   ],
+   "scrollLinked": 0.51,
+   "kind": "mixed"
+  },
+  {
+   "el": "canvas._goo_zcr8w_40",
+   "size": "437×127",
+   "tags": [
+    "resize 437×127→1440×900"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div._cover_194d4_135",
+   "size": "175×174",
+   "tags": [
+    "resize 175×174→1440×374",
+    "moveY 87px",
+    "moveX 87px"
+   ],
+   "scrollLinked": 0.51,
+   "kind": "mixed"
+  },
+  {
+   "el": "div._spoke_194d4_62",
+   "size": "865×81",
+   "tags": [
+    "resize 865×81→1188×1188",
+    "moveY 93px",
+    "rotate 159°"
+   ],
+   "scrollLinked": 0.51,
+   "kind": "mixed"
+  },
+  {
+   "el": "footer._footWrap_jyfdu_587._footerOpen_jyfdu_611",
+   "size": "1440×207",
+   "tags": [
+    "resize 1440×207→1440×1800"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "canvas._rays_1k6cf_69",
+   "size": "864×243",
+   "tags": [
+    "resize 864×243→1440×900",
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.49,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "div._shaderBlur_194d4_108._sb1_194d4_117",
+   "size": "175×174",
+   "tags": [
+    "resize 175×174→1440×207",
+    "moveY 87px",
+    "moveX 87px"
+   ],
+   "scrollLinked": 0.51,
+   "kind": "mixed"
+  },
+  {
+   "el": "div._leadStack_194d4_206",
+   "size": "175×174",
+   "tags": [
+    "resize 175×174→864×448",
+    "scale 0.50→1.00",
+    "moveX 432px"
+   ],
+   "scrollLinked": 0.51,
+   "kind": "mixed"
+  },
+  {
+   "el": "span._headRow_194d4_187",
+   "size": "1188×1188",
+   "tags": [
+    "resize 864×81→1188×1188",
+    "rotate 129°"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div._bottom_1k6cf_47",
+   "size": "364×81",
+   "tags": [
+    "resize 364×81→1440×109",
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.59,
+   "kind": "mixed"
+  },
+  {
+   "el": "div._spoke_194d4_62",
+   "size": "868×91",
+   "tags": [
+    "resize 868×91→1188×1188",
+    "rotate 123°"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "span._leadWord_194d4_233",
+   "size": "1440×207",
+   "tags": [
+    "resize 183×81→1440×207"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "p._blurbBody_194d4_244",
+   "size": "1440×207",
+   "tags": [
+    "resize 508×92→1440×207",
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.51,
+   "kind": "mixed"
+  },
+  {
+   "el": "div._spoke_194d4_62",
+   "size": "1376×17",
+   "tags": [
+    "resize 1188×17→1376×1188",
+    "rotate 129°"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  }
+ ],
+ "frost": [],
+ "pins": [
+  {
+   "el": "div._peelInner_jyfdu_836",
+   "runsPx": 1485,
+   "screens": 1.6,
+   "top": "0px"
+  },
+  {
+   "el": "div._totemPin_jyfdu_880",
+   "runsPx": 630,
+   "screens": 0.7,
+   "top": "0px"
+  },
+  {
+   "el": "div._statsPin_jyfdu_919",
+   "runsPx": 1260,
+   "screens": 1.4,
+   "top": "0px"
+  },
+  {
+   "el": "div._footPin_jyfdu_597",
+   "runsPx": 900,
+   "screens": 1,
+   "top": "0px"
+  }
+ ]
+}

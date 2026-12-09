@@ -1,0 +1,178 @@
+{
+ "url": "https://griflan.com/",
+ "ground": "rgb(24, 22, 22)",
+ "h1": {
+  "fontFamily": "tan",
+  "fontSize": "76px",
+  "fontWeight": "400",
+  "lineHeight": "98.8px",
+  "letterSpacing": "normal",
+  "color": "rgb(255, 253, 219)"
+ },
+ "h1text": "Helping\nHelping\n our partners\nbuild original \nBrands\nbrands\n\nthat \nshine.\nshine.",
+ "h2": {
+  "fontFamily": "sans",
+  "fontSize": "17.6px",
+  "fontWeight": "400",
+  "lineHeight": "22px",
+  "letterSpacing": "normal",
+  "color": "rgb(255, 253, 219)"
+ },
+ "families": [
+  [
+   "sans",
+   440
+  ],
+  [
+   "tan",
+   116
+  ]
+ ],
+ "weights": [
+  [
+   "400",
+   545
+  ],
+  [
+   "700",
+   11
+  ]
+ ],
+ "colors": [
+  [
+   "rgb(255, 253, 219)",
+   476
+  ],
+  [
+   "rgb(255, 56, 49)",
+   61
+  ],
+  [
+   "rgb(0, 0, 0)",
+   13
+  ],
+  [
+   "rgb(24, 22, 22)",
+   5
+  ],
+  [
+   "color(srgb 1 0.992157 0.858824)",
+   1
+  ]
+ ],
+ "sizes": [
+  [
+   "16.8px",
+   277
+  ],
+  [
+   "12px",
+   67
+  ],
+  [
+   "76px",
+   58
+  ],
+  [
+   "17.6px",
+   57
+  ],
+  [
+   "58.8px",
+   30
+  ],
+  [
+   "20.8px",
+   21
+  ],
+  [
+   "14.4px",
+   18
+  ],
+  [
+   "8px",
+   13
+  ],
+  [
+   "32px",
+   12
+  ],
+  [
+   "100px",
+   3
+  ]
+ ],
+ "keyframes": [],
+ "fontfaces": [
+  "sans w500",
+  "sans w900",
+  "sans w700",
+  "sans w400",
+  "tan w400"
+ ],
+ "animations": [],
+ "transitions": [
+  [
+   "color, background-color, border-color, text-decoration-color, fill, stroke | 0.3s | cubic-bezier(0.23, 1, 0.32, 1)",
+   33
+  ],
+  [
+   "color | 0.5s | ease-out",
+   9
+  ],
+  [
+   "--clip-l | 0.75s | cubic-bezier(0.19, 1, 0.22, 1)",
+   9
+  ],
+  [
+   "opacity | 0.5s | cubic-bezier(0.23, 1, 0.32, 1)",
+   7
+  ],
+  [
+   "color, background-color, border-color, text-decoration-color, fill, stroke | 0.5s | cubic-bezier(0.23, 1, 0.32, 1)",
+   6
+  ],
+  [
+   "transform | 0.75s | cubic-bezier(0.19, 1, 0.22, 1)",
+   5
+  ],
+  [
+   "width | 0.75s | cubic-bezier(0.19, 1, 0.22, 1)",
+   4
+  ],
+  [
+   "opacity | 0.35s | ease-out",
+   2
+  ],
+  [
+   "opacity | 0.3s | cubic-bezier(0.23, 1, 0.32, 1)",
+   2
+  ],
+  [
+   "--sh-drop | 0.75s | cubic-bezier(0.19, 1, 0.22, 1)",
+   1
+  ],
+  [
+   "--sh-open | 0.75s | cubic-bezier(0.19, 1, 0.22, 1)",
+   1
+  ],
+  [
+   "--clip-b | 0.5s | cubic-bezier(0.19, 1, 0.22, 1)",
+   1
+  ]
+ ],
+ "looping": [],
+ "willChange": 2,
+ "sticky": 0,
+ "sections": [
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/40px"
+ ],
+ "surfaces": [],
+ "docHeight": 9490,
+ "probed": 156,
+ "revealed": [],
+ "revealedCount": 0
+}

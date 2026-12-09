@@ -1,0 +1,427 @@
+{
+ "url": "https://www.biograph.com/",
+ "maxScroll": 12702,
+ "steps": 40,
+ "tagged": 416,
+ "scroller": "window",
+ "moverCount": 191,
+ "movers": [
+  {
+   "el": "div.framer-qqhjvf-container",
+   "size": "80×1800",
+   "tags": [
+    "resize 80×71→433×1800",
+    "moveY 900px",
+    "moveX 40px",
+    "rotate 165°"
+   ],
+   "scrollLinked": 0.64,
+   "kind": "mixed"
+  },
+  {
+   "el": "div",
+   "size": "1800×1800",
+   "tags": [
+    "resize 80×80→1800×1800",
+    "moveX 900px",
+    "rotate 24°"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.framer-13dqa35",
+   "size": "80×80",
+   "tags": [
+    "resize 80×80→80×1800",
+    "moveY 900px",
+    "moveX 40px",
+    "rotate 15°"
+   ],
+   "scrollLinked": 0.64,
+   "kind": "mixed"
+  },
+  {
+   "el": "img",
+   "size": "80×1800",
+   "tags": [
+    "resize 80×80→80×1800",
+    "moveY 900px",
+    "moveX 40px",
+    "rotate 15°"
+   ],
+   "scrollLinked": 0.64,
+   "kind": "mixed"
+  },
+  {
+   "el": "div.framer-1fcsesb",
+   "size": "80×80",
+   "tags": [
+    "resize 80×80→80×1800",
+    "moveY 900px",
+    "moveX 40px",
+    "rotate 30°"
+   ],
+   "scrollLinked": 0.64,
+   "kind": "mixed"
+  },
+  {
+   "el": "img",
+   "size": "80×1800",
+   "tags": [
+    "resize 80×80→80×1800",
+    "moveY 900px",
+    "moveX 40px",
+    "rotate 30°"
+   ],
+   "scrollLinked": 0.64,
+   "kind": "mixed"
+  },
+  {
+   "el": "div.framer-27zo85",
+   "size": "80×80",
+   "tags": [
+    "resize 80×80→80×1800",
+    "moveY 900px",
+    "moveX 40px",
+    "rotate 45°"
+   ],
+   "scrollLinked": 0.64,
+   "kind": "mixed"
+  },
+  {
+   "el": "img",
+   "size": "80×1800",
+   "tags": [
+    "resize 80×80→80×1800",
+    "moveY 900px",
+    "moveX 40px",
+    "rotate 45°"
+   ],
+   "scrollLinked": 0.64,
+   "kind": "mixed"
+  },
+  {
+   "el": "div.framer-8i7di9",
+   "size": "80×80",
+   "tags": [
+    "resize 80×80→80×1800",
+    "moveY 900px",
+    "moveX 40px",
+    "rotate 60°"
+   ],
+   "scrollLinked": 0.64,
+   "kind": "mixed"
+  },
+  {
+   "el": "img",
+   "size": "80×1800",
+   "tags": [
+    "resize 80×80→80×1800",
+    "moveY 900px",
+    "moveX 40px",
+    "rotate 60°"
+   ],
+   "scrollLinked": 0.64,
+   "kind": "mixed"
+  },
+  {
+   "el": "div.framer-b8775h",
+   "size": "80×80",
+   "tags": [
+    "resize 80×80→80×1800",
+    "moveY 900px",
+    "moveX 40px",
+    "rotate 75°"
+   ],
+   "scrollLinked": 0.64,
+   "kind": "mixed"
+  },
+  {
+   "el": "div.framer-62z7fv",
+   "size": "80×80",
+   "tags": [
+    "resize 80×80→80×1800",
+    "moveY 900px",
+    "moveX 40px",
+    "rotate 90°"
+   ],
+   "scrollLinked": 0.64,
+   "kind": "mixed"
+  },
+  {
+   "el": "div",
+   "size": "80×1800",
+   "tags": [
+    "resize 80×80→80×1800",
+    "moveY 900px",
+    "moveX 40px",
+    "rotate 75°"
+   ],
+   "scrollLinked": 0.64,
+   "kind": "mixed"
+  },
+  {
+   "el": "img",
+   "size": "80×1800",
+   "tags": [
+    "resize 80×80→80×1800",
+    "moveY 900px",
+    "moveX 40px",
+    "rotate 90°"
+   ],
+   "scrollLinked": 0.64,
+   "kind": "mixed"
+  },
+  {
+   "el": "div.framer-z5qkx8",
+   "size": "80×80",
+   "tags": [
+    "resize 80×80→80×1800",
+    "moveY 900px",
+    "moveX 40px",
+    "rotate 120°"
+   ],
+   "scrollLinked": 0.64,
+   "kind": "mixed"
+  },
+  {
+   "el": "img",
+   "size": "80×1800",
+   "tags": [
+    "resize 80×80→80×1800",
+    "moveY 900px",
+    "moveX 40px",
+    "rotate 120°"
+   ],
+   "scrollLinked": 0.64,
+   "kind": "mixed"
+  },
+  {
+   "el": "div.framer-1e31h2h",
+   "size": "80×80",
+   "tags": [
+    "resize 80×80→80×1800",
+    "moveY 900px",
+    "moveX 40px",
+    "rotate 135°"
+   ],
+   "scrollLinked": 0.64,
+   "kind": "mixed"
+  },
+  {
+   "el": "img",
+   "size": "80×1800",
+   "tags": [
+    "resize 80×80→80×1800",
+    "moveY 900px",
+    "moveX 40px",
+    "rotate 135°"
+   ],
+   "scrollLinked": 0.64,
+   "kind": "mixed"
+  },
+  {
+   "el": "div.framer-q9b4p6",
+   "size": "80×80",
+   "tags": [
+    "resize 80×80→80×1800",
+    "moveY 900px",
+    "moveX 40px",
+    "rotate 150°"
+   ],
+   "scrollLinked": 0.64,
+   "kind": "mixed"
+  },
+  {
+   "el": "img",
+   "size": "80×1800",
+   "tags": [
+    "resize 80×80→80×1800",
+    "moveY 900px",
+    "moveX 40px",
+    "rotate 150°"
+   ],
+   "scrollLinked": 0.64,
+   "kind": "mixed"
+  },
+  {
+   "el": "div.framer-1aotirt",
+   "size": "80×80",
+   "tags": [
+    "resize 80×80→80×1800",
+    "moveY 900px",
+    "moveX 40px",
+    "rotate 165°"
+   ],
+   "scrollLinked": 0.64,
+   "kind": "mixed"
+  },
+  {
+   "el": "div#scroll-04.framer-1e44pie-container",
+   "size": "433×71",
+   "tags": [
+    "resize 433×71→1440×1677"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "section.framer-PT3No.framer-qh50w",
+   "size": "433×71",
+   "tags": [
+    "resize 433×71→1440×1677"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.framer-1hmm5fh",
+   "size": "1000×129",
+   "tags": [
+    "resize 80×129→1000×1800"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "h2.framer-text.framer-styles-preset-1ga29n7",
+   "size": "1440×1677",
+   "tags": [
+    "resize 600×104→1440×1677"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.framer-vm07ix",
+   "size": "1000×197",
+   "tags": [
+    "resize 1000×197→1800×1800",
+    "moveX 400px",
+    "rotate 41°"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "section.framer-CLRi4.framer-qh50w",
+   "size": "439×249",
+   "tags": [
+    "resize 439×249→1440×1251",
+    "fade 0.2→1"
+   ],
+   "scrollLinked": 0.64,
+   "kind": "mixed"
+  },
+  {
+   "el": "div#scroll-03.framer-trowmd-container",
+   "size": "503×72",
+   "tags": [
+    "resize 503×72→1440×1185"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "section.framer-YmR4M.framer-qh50w",
+   "size": "533×107",
+   "tags": [
+    "resize 533×107→1440×1185",
+    "moveX 266px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.framer-p737tv",
+   "size": "1440×680",
+   "tags": [
+    "resize 146×87→1440×680"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "video",
+   "size": "639×780",
+   "tags": [
+    "resize 180×180→639×780",
+    "scale 1.00→1.10",
+    "fade 0→1",
+    "blur 0→15px",
+    "rotate 90°"
+   ],
+   "scrollLinked": 0.64,
+   "kind": "mixed"
+  },
+  {
+   "el": "video",
+   "size": "639×780",
+   "tags": [
+    "resize 180×180→639×780",
+    "scale 1.00→1.10",
+    "fade 0→1",
+    "blur 0→15px",
+    "rotate 90°"
+   ],
+   "scrollLinked": 0.64,
+   "kind": "mixed"
+  },
+  {
+   "el": "video",
+   "size": "639×780",
+   "tags": [
+    "resize 180×180→639×780",
+    "scale 1.00→1.10",
+    "fade 0→1",
+    "blur 0→15px",
+    "rotate 90°"
+   ],
+   "scrollLinked": 0.64,
+   "kind": "mixed"
+  },
+  {
+   "el": "video",
+   "size": "639×780",
+   "tags": [
+    "resize 180×180→639×780",
+    "scale 1.00→1.10",
+    "fade 0→1",
+    "blur 0→15px",
+    "rotate 90°"
+   ],
+   "scrollLinked": 0.64,
+   "kind": "mixed"
+  },
+  {
+   "el": "div.framer-1csuum4",
+   "size": "1562×950",
+   "tags": [
+    "resize 600×104→1562×950"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.framer-149ws9t",
+   "size": "1440×1251",
+   "tags": [
+    "resize 840×52→1440×1251"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  }
+ ],
+ "frost": [
+  [
+   "blur(10px) | bg rgba(255, 255, 255, 0.2) | border 0px rgb(0, 0, 0) | radius 60px | shadow none",
+   2
+  ],
+  [
+   "blur(10px) | bg rgba(0, 0, 0, 0) | border 0px rgb(0, 0, 0) | radius 0px | shadow none",
+   1
+  ]
+ ],
+ "pins": []
+}

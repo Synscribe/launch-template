@@ -1,0 +1,403 @@
+// Verify a BUILT page against the measured laws in references/library.md.
+//
+// dissect-site.js measures somebody else's site so you can learn from it.
+// This measures YOURS so you can tell whether you actually applied what you
+// learned. Everything here was a hand-written throwaway script on some earlier
+// build; a law nobody checks is a preference.
+//
+// Reads the target URL from ~/.dev-browser/tmp/verify-target.txt, writes the
+// raw result to ~/.dev-browser/tmp/verify-out.json, prints a pass/fail table.
+
+const URL = (await readFile("verify-target.txt")).trim();
+let OPT = {};
+try { OPT = JSON.parse(await readFile("verify-opts.json")); } catch (e) { OPT = {}; }
+
+const DESKTOP = OPT.desktop || { width: 1440, height: 900 };
+const MOBILE = OPT.mobile || { width: 390, height: 844 };
+const SETTLE = OPT.settle ?? 4000;
+
+const out = { url: URL, checks: [] };
+const errs = [];
+const add = (name, pass, detail, law) => out.checks.push({ name, pass, detail, law });
+
+// ---------------------------------------------------------------- desktop
+// A verifier that silently tests a cached copy is worse than no verifier: you
+// edit, re-run, and it reports your old page as still broken. Bust it in the
+// URL, not with no-cache headers — those trip the CORS preflight on webfonts.
+const bust = (u) => u + (u.includes("?") ? "&" : "?") + "_vb=" + Date.now();
+
+const page = await browser.getPage("verify");
+// dev-browser reuses named pages across runs, so clear any headers an earlier
+// run left on them (no-cache headers break the webfont CORS preflight).
+await page.setExtraHTTPHeaders({});
+page.on("console", (m) => { if (m.type() === "error") errs.push(m.text()); });
+page.on("pageerror", (e) => errs.push("PAGEERROR " + e.message));
+await page.setViewportSize(DESKTOP);
+await page.goto(bust(URL), { waitUntil: "networkidle" });
+await page.waitForTimeout(SETTLE);
+
+// --- 1. INVENTORY ---------------------------------------------------------
+// "Density is not the axis. Gate the inventory instead." titan runs 1 family,
+// 1 weight. A page that needs four families is hiding a hierarchy problem.
+const inv = await page.evaluate(() => {
+  const fam = new Set(), wt = new Set(), col = new Set();
+  // body only — <title> and <style> are text nodes too, and they are black.
+  for (const el of document.body.querySelectorAll("*")) {
+    if (/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(el.tagName)) continue;
+    const txt = [...el.childNodes].filter((n) => n.nodeType === 3)
+      .map((n) => n.textContent.trim()).join("").trim();
+    if (!txt) continue;
+    const s = getComputedStyle(el);
+    if (+s.opacity === 0 || s.visibility === "hidden") continue;
+    fam.add(s.fontFamily.split(",")[0].replace(/["']/g, "").trim());
+    wt.add(s.fontWeight);
+    // Inverted text on a dark chip is its own ramp, not a step in the reading
+    // ramp — fold it out, or every dark button inflates the count.
+    const own = (s.color.match(/[\d.]+/g) || []).map(Number);
+    let back = [255, 255, 255];
+    for (let p = el; p && p !== document.body; p = p.parentElement) {
+      const bg = getComputedStyle(p).backgroundColor;
+      if (bg !== "rgba(0, 0, 0, 0)" && bg !== "transparent") {
+        back = (bg.match(/[\d.]+/g) || []).map(Number); break;
+      }
+    }
+    const L = (c) => .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
+    if (L(own) > L(back)) continue;   // light-on-dark: a different ramp
+    col.add(s.color.replace(/rgba?\(([^,]+,[^,]+,[^,)]+).*/, "rgb($1)"));
+  }
+  return { families: [...fam], weights: [...wt].sort(), colors: [...col],
+           willChange: [...document.querySelectorAll("*")]
+             .filter((e) => getComputedStyle(e).willChange !== "auto").length };
+});
+out.inventory = inv;
+add("Type families ≤ 2", inv.families.length <= 2,
+    `${inv.families.length}: ${inv.families.join(", ")}`,
+    "library: hierarchy comes from size and colour, not from more faces");
+// Semantic colours (a flag red, a seal green, a highlight) earn their place, so
+// the gate is on the neutral ramp: greys doing hierarchy work, not meaning.
+const neutrals = inv.colors.filter((c) => {
+  const [r, g, b] = (c.match(/[\d.]+/g) || []).map(Number);
+  return Math.max(r, g, b) - Math.min(r, g, b) <= 14;
+});
+add("Neutral text ramp ≤ 4 steps", neutrals.length <= 4,
+    `${neutrals.length} neutral of ${inv.colors.length} total: ${neutrals.join(" ")}`,
+    "library: titan gets all hierarchy from size + colour on a tiny palette");
+
+// --- 2. VERTICAL RHYTHM ---------------------------------------------------
+// "One unit and its double. Every good site here has a quantised vertical
+// scale." This is the check that would have caught the 200/160/184 raggedness.
+const rhythm = await page.evaluate((sel) => {
+  const secs = [...document.querySelectorAll(sel)];
+  const ink = (s) => {
+    let top = Infinity, bot = -Infinity;
+    for (const el of s.querySelectorAll("*")) {
+      if (!el.firstChild) continue;
+      const q = el.getBoundingClientRect();
+      if (q.height < 1 || q.width < 1) continue;
+      const cs = getComputedStyle(el);
+      if (+cs.opacity === 0 || cs.visibility === "hidden") continue;
+      top = Math.min(top, q.top); bot = Math.max(bot, q.bottom);
+    }
+    return { id: s.id || s.className.split(" ")[0] || s.tagName.toLowerCase(),
+             top: top + scrollY, bot: bot + scrollY };
+  };
+  const rows = secs.map(ink).filter((r) => isFinite(r.top));
+  const gaps = [];
+  for (let i = 0; i < rows.length - 1; i++) {
+    gaps.push({ between: rows[i].id + " → " + rows[i + 1].id,
+                px: Math.round(rows[i + 1].top - rows[i].bot) });
+  }
+  return gaps;
+}, OPT.sectionSelector || "main > section, main > .hero, main > div[id]");
+
+// Infer the unit rather than demanding one: the GCD of the observed gaps is
+// the scale the page is actually on, if it is on one at all.
+const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+const vals = rhythm.map((g) => g.px).filter((v) => v > 0);
+const unit = OPT.unit || (vals.length ? vals.reduce(gcd) : 0);
+const offUnit = rhythm.filter((g) => g.px > 0 && (!unit || g.px % unit !== 0));
+out.rhythm = { gaps: rhythm, unit };
+add("Section rhythm quantised", unit >= 8 && offUnit.length === 0,
+    unit >= 8 ? `unit ${unit}px · ${[...new Set(vals)].sort((a, b) => a - b).join(", ")}`
+              : `no common unit — gaps ${vals.join(", ")}`,
+    "library: one unit and its double (littlebird 136/270, titan 168)");
+
+// --- 3. NOTHING CLIPPED ---------------------------------------------------
+// A pinned stage that fits at 900px tall silently eats its own content at 740.
+const heights = OPT.heights || [740, 900, 1000];
+const clipped = [];
+for (const h of heights) {
+  await page.setViewportSize({ width: DESKTOP.width, height: h });
+  await page.waitForTimeout(600);
+  const bad = await page.evaluate(() => {
+    const out = [];
+    if (document.documentElement.scrollWidth > innerWidth + 1) out.push("horizontal scroll");
+    // Anything inside an overflow:hidden ancestor that pokes outside it.
+    // Three things are NOT clipping and must not be reported as it:
+    //   - a container whose height is driven inline (a deliberate collapse /
+    //     unfold, e.g. an accordion or a GSAP-animated panel)
+    //   - a container that DECLARES it will change its own size: a morphing
+    //     nav pill is a clipped box in its closed state by construction, and
+    //     this probe never clicks, so a collapsed panel and a clipping bug
+    //     look identical from the outside. The transition is the difference.
+    //   - content that is itself invisible (hover affordances at opacity 0)
+    for (const box of document.body.querySelectorAll("*")) {
+      const cs = getComputedStyle(box);
+      if (cs.overflow !== "hidden" && cs.overflowY !== "hidden") continue;
+      if (box.style.height || box.style.maxHeight) continue;
+      const morphs = cs.transitionDuration !== "0s" &&
+        /width|height|clip-path|max-height|transform|all/.test(cs.transitionProperty);
+      if (morphs) continue;
+      // A child parked outside by a transform is staged, not clipped — and the
+      // transform is usually on an ancestor (a drawer layer), not on the text
+      // itself, so walk up to the clipping box before deciding.
+      const stagedKid = k => {
+        for (let n = k; n && n !== box; n = n.parentElement) {
+          const s = getComputedStyle(n);
+          if (s.transform !== "none" && s.transitionDuration !== "0s" &&
+              /transform|all/.test(s.transitionProperty)) return true;
+        }
+        return false;
+      };
+      const b = box.getBoundingClientRect();
+      if (b.height < 40) continue;
+      for (const kid of box.querySelectorAll("*")) {
+        const k = kid.getBoundingClientRect();
+        if (k.height < 8 || k.width < 8) continue;
+        const ks = getComputedStyle(kid);
+        if (ks.position === "fixed" || +ks.opacity < .9 || ks.visibility === "hidden") continue;
+        if (!kid.textContent.trim()) continue;      // decoration may bleed; copy may not
+        if (stagedKid(kid)) continue;
+        if (k.bottom > b.bottom + 2 || k.top < b.top - 2) {
+          out.push((box.id || box.className.split(" ")[0]) + " clips " +
+                   (kid.id || kid.className.split(" ")[0] || kid.tagName.toLowerCase()));
+          break;
+        }
+      }
+    }
+    return [...new Set(out)];
+  });
+  if (bad.length) clipped.push(h + "px: " + bad.slice(0, 3).join("; "));
+}
+await page.setViewportSize(DESKTOP);
+add("Nothing clipped at any height", clipped.length === 0,
+    clipped.length ? clipped.join(" | ") : `clean at ${heights.join("/")}px`,
+    "a stage that fits your monitor is not a stage that fits");
+
+// --- 4. CONTRAST OVER TREATED GROUNDS -------------------------------------
+// Text on a photograph is the easiest place to lose legibility and the hardest
+// to eyeball. Sample the real composited pixels off the page, not the CSS.
+const nGrounds = await page.evaluate(() => {
+  const gs = [...document.querySelectorAll("canvas, img")].filter((g) => {
+    const r = g.getBoundingClientRect();
+    return r.width > 200 && r.height > 120;
+  });
+  gs.forEach((g, i) => g.setAttribute("data-vb-ground", i));
+  return gs.length;
+});
+
+const samples = [];
+let unreadable = 0;
+for (let gi = 0; gi < nGrounds; gi++) {
+  // A ground below the fold cannot be hit-tested, and a PINNED one is only in
+  // its real state once you have scrolled to it. Measure it where it lives.
+  await page.evaluate((i) => document.querySelector(`[data-vb-ground="${i}"]`)
+    .scrollIntoView({ block: "center" }), gi);
+  await page.waitForTimeout(800);
+
+  const r = await page.evaluate((i) => {
+    const g = document.querySelector(`[data-vb-ground="${i}"]`);
+    const gr = g.getBoundingClientRect();
+    if (gr.bottom < 0 || gr.top > innerHeight) return { rows: [], unreadable: 0 };
+    let ctx = null;
+    try { ctx = g.tagName === "CANVAS" ? g.getContext("2d") : null; } catch (e) {}
+    if (!ctx) return { rows: [], unreadable: 1 };   // WebGL / cross-origin: say so, don't guess
+
+    const lum = (c) => { const f = c.map((v) => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); });
+                         return .2126 * f[0] + .7152 * f[1] + .0722 * f[2]; };
+    const ratio = (a, b) => { const [L, D] = lum(a) > lum(b) ? [lum(a), lum(b)] : [lum(b), lum(a)];
+                              return (L + .05) / (D + .05); };
+    const parse = (s) => (s.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
+    const alpha = (c) => c === "transparent" || c === "rgba(0, 0, 0, 0)" ? 0
+      : (/rgba/.test(c) ? parseFloat(c.match(/([\d.]+)\s*\)$/)[1]) : 1);
+
+    // Scrims are pointer-events:none, so the browser's own hit test skips them.
+    // Turn that off for the length of the measurement — the scrim IS the layer
+    // that decides whether the text is readable; missing it inverts the answer.
+    const patch = document.createElement("style");
+    patch.textContent = "*{pointer-events:auto!important}";
+    document.head.appendChild(patch);
+
+    const rows = [];
+    const text = [...document.querySelectorAll("p, span, dt, dd, h1, h2, h3, li, em, b, div")]
+      .filter((t) => {
+        if (![...t.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) return false;
+        const b = t.getBoundingClientRect();
+        if (b.width < 10 || b.height < 6) return false;
+        if (b.bottom < 0 || b.top > innerHeight) return false;
+        // Text waiting its turn (a caption not yet lit) has no contrast to
+        // measure — scoring it reports 1:1 and cries wolf.
+        for (let p = t; p && p !== document.body; p = p.parentElement) {
+          const cs = getComputedStyle(p);
+          if (+cs.opacity < .9 || cs.visibility === "hidden") return false;
+        }
+        return b.left >= gr.left && b.right <= gr.right && b.top >= gr.top && b.bottom <= gr.bottom;
+      });
+
+    const range = document.createRange();
+    for (const t of text) {
+      // Measure at the centre of the WORDS, not of the element — a chip whose
+      // rect also covers a sub-label samples the sub-label's backdrop instead.
+      const node = [...t.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+      if (!node) continue;
+      range.selectNode(node);
+      const b = range.getBoundingClientRect();
+      if (b.width < 6 || b.height < 5) continue;
+      const cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+      const stack = document.elementsFromPoint(cx, cy);
+      // If the browser's own hit test at this text's centre does not return the
+      // text, it is not painted there — clipped by an overflow:hidden parent, or
+      // covered. A rectangle is not the same thing as being on screen.
+      if (stack.indexOf(t) < 0) continue;
+      const gIdx = stack.indexOf(g);
+      if (gIdx < 0) continue;                 // this text sits over a different ground
+
+      const fx = (cx - gr.left) / gr.width, fy = (cy - gr.top) / gr.height;
+      let bg;
+      try {
+        const d = ctx.getImageData(Math.min(g.width - 1, Math.max(0, Math.round(fx * g.width))),
+                                   Math.min(g.height - 1, Math.max(0, Math.round(fy * g.height))), 1, 1).data;
+        bg = [d[0], d[1], d[2]];
+      } catch (e) { continue; }
+
+      // Everything the browser says paints between the photo and this text,
+      // composited bottom-up. Scrims, card fills, translucent panels, all of it.
+      const used = [];
+      for (let i = gIdx - 1; i >= 0; i--) {
+        const el = stack[i];
+        // t's OWN background paints under t's own text, so it counts. Only t's
+        // descendants paint above it and must be left out.
+        if (el !== t && t.contains(el)) continue;
+        const cs = getComputedStyle(el);
+        const a = alpha(cs.backgroundColor) * +cs.opacity;
+        if (a <= 0) continue;
+        const c = parse(cs.backgroundColor);
+        bg = [0, 1, 2].map((k) => c[k] * a + bg[k] * (1 - a));
+        used.push((el.className.toString().split(" ")[0] || el.tagName) + " " + cs.backgroundColor);
+      }
+
+      const ts = getComputedStyle(t);
+      const fa = alpha(ts.color) * +ts.opacity;
+      const fg = parse(ts.color);
+      const eff = fa >= 1 ? fg : [0, 1, 2].map((k) => fg[k] * fa + bg[k] * (1 - fa));
+      const size = parseFloat(ts.fontSize);
+      const need = (size >= 24 || (size >= 18.66 && +ts.fontWeight >= 700)) ? 3 : 4.5;
+      const got = ratio(bg, eff);
+      const path = [];
+      for (let p = t; p && p !== document.body; p = p.parentElement) {
+        path.unshift(p.id ? "#" + p.id : (p.className.toString().split(" ")[0] || p.tagName.toLowerCase()));
+      }
+      rows.push({ text: t.textContent.trim().slice(0, 34), size: Math.round(size),
+                  where: path.slice(-3).join(" > "), ground: g.id || g.tagName,
+                  through: used, ratio: +got.toFixed(2), need, pass: got >= need });
+    }
+    patch.remove();
+    return { rows, unreadable: 0 };
+  }, gi);
+  samples.push(...r.rows);
+  unreadable += r.unreadable;
+}
+await page.evaluate(() => scrollTo(0, 0));
+samples.sort((a, b) => a.ratio - b.ratio);
+const contrast = { sampled: samples.length, unreadableGrounds: unreadable,
+                   failing: samples.filter((s) => !s.pass).slice(0, 6), worst: samples[0] || null };
+out.contrast = contrast;
+add("Text over grounds passes WCAG AA",
+    contrast.sampled === 0 || contrast.failing.length === 0,
+    (contrast.sampled === 0
+      ? `no readable ground (${nGrounds} found, ${unreadable} WebGL/cross-origin — check by hand)`
+      : `${contrast.sampled} samples over ${nGrounds} grounds, worst ${contrast.worst.ratio}:1 ` +
+        `needs ${contrast.worst.need} ("${contrast.worst.text}" in ${contrast.worst.where})`) +
+    (contrast.failing.length ? ` — ${contrast.failing.length} failing` : ""),
+    "a scrim you eyeballed is a scrim you guessed");
+
+// --- 5. PIN BUDGET --------------------------------------------------------
+const pins = await page.evaluate(() =>
+  (typeof ScrollTrigger === "undefined" ? [] : ScrollTrigger.getAll().filter((t) => t.pin))
+    .map((t) => ({ screens: +((t.end - t.start) / innerHeight).toFixed(2) })));
+out.pins = pins;
+add("Pin budget 2–4 screens", pins.every((p) => p.screens >= 1.5 && p.screens <= 4.5),
+    pins.length ? pins.map((p) => p.screens + " screens").join(", ") : "no pinned section",
+    "library: a pin under 2 screens cannot buy a held frame; over 4 it is a hostage situation");
+
+// --- 6. REDUCED MOTION ----------------------------------------------------
+// "Reduced motion separates the careful from the decorative." Two of six sites
+// measured ship no handling at all. NOTE: getPage({reducedMotion}) is silently
+// ignored by dev-browser — emulateMedia is the one that works.
+const rm = await browser.getPage("verify-rm");
+await rm.setExtraHTTPHeaders({});
+rm.on("pageerror", (e) => errs.push("REDUCED " + e.message));
+await rm.emulateMedia({ reducedMotion: "reduce" });
+await rm.setViewportSize(DESKTOP);
+await rm.goto(bust(URL), { waitUntil: "networkidle" });
+await rm.waitForTimeout(SETTLE);
+const reduced = await rm.evaluate(() => {
+  const all = [...document.querySelectorAll("p, h1, h2, h3, dt, dd, li, span")]
+    .filter((e) => e.textContent.trim() && e.getBoundingClientRect().width > 8);
+  const hidden = all.filter((e) => {
+    const cs = getComputedStyle(e);
+    return +cs.opacity < .9 || cs.visibility === "hidden";
+  });
+  return { matches: matchMedia("(prefers-reduced-motion: reduce)").matches,
+           total: all.length, hidden: hidden.length,
+           sample: hidden.slice(0, 4).map((e) => e.textContent.trim().slice(0, 36)) };
+});
+out.reduced = reduced;
+add("Reduced motion shows everything", reduced.matches && reduced.hidden === 0,
+    `${reduced.total - reduced.hidden}/${reduced.total} visible` +
+    (reduced.hidden ? ` — hidden: ${reduced.sample.join(" | ")}` : ""),
+    "library: littlebird forces every reveal visible so a script failure shows a complete page");
+
+// --- 7. MOBILE ------------------------------------------------------------
+const mob = await browser.getPage("verify-m");
+await mob.setExtraHTTPHeaders({});
+mob.on("pageerror", (e) => errs.push("MOBILE " + e.message));
+await mob.setViewportSize(MOBILE);
+await mob.goto(bust(URL), { waitUntil: "networkidle" });
+await mob.waitForTimeout(SETTLE);
+const mobile = await mob.evaluate(() => {
+  const over = [...document.querySelectorAll("*")].filter((e) => {
+    const r = e.getBoundingClientRect();
+    return r.width > 0 && r.right > innerWidth + 1 && getComputedStyle(e).position !== "fixed";
+  });
+  const all = [...document.querySelectorAll("p, h1, h2, h3, dt, dd")]
+    .filter((e) => e.textContent.trim() && e.getBoundingClientRect().width > 8);
+  return { hScroll: document.documentElement.scrollWidth > innerWidth + 1,
+           overflowing: over.slice(0, 3).map((e) => e.id || e.className.split(" ")[0] || e.tagName),
+           hidden: all.filter((e) => +getComputedStyle(e).opacity < .9).length, total: all.length };
+});
+out.mobile = mobile;
+add("Mobile: no overflow, nothing hidden",
+    !mobile.hScroll && mobile.overflowing.length === 0 && mobile.hidden === 0,
+    `${MOBILE.width}px — ${mobile.hScroll ? "H-SCROLL" : "no h-scroll"}, ` +
+    `${mobile.total - mobile.hidden}/${mobile.total} text visible` +
+    (mobile.overflowing.length ? `, overflowing: ${mobile.overflowing.join(", ")}` : ""),
+    "library: littlebird treats mobile and saveData as reduced-motion");
+
+// --- 8. NO CONSOLE ERRORS -------------------------------------------------
+add("No console errors", errs.length === 0,
+    errs.length ? errs.slice(0, 3).join(" | ") : "clean", "");
+
+// ---------------------------------------------------------------- report
+out.errors = errs;
+out.passed = out.checks.filter((c) => c.pass).length;
+out.total = out.checks.length;
+await writeFile("verify-out.json", JSON.stringify(out, null, 1));
+
+console.log("\n  " + URL + "\n");
+for (const c of out.checks) {
+  console.log("  " + (c.pass ? "PASS" : "FAIL") + "  " + c.name.padEnd(34) + c.detail);
+  if (!c.pass && c.law) console.log("        -> " + c.law);
+}
+console.log("\n  " + out.passed + "/" + out.total + " passed");
+console.log("  raw: ~/.dev-browser/tmp/verify-out.json");

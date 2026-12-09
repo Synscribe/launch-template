@@ -1,0 +1,160 @@
+# The homepage spine — the ten sections, and where the CTAs go
+
+The default section order for a harness-built homepage. Use it at **stage 2
+(direction)** to decide what the page is made of, before any skeleton exists,
+and at **stage 6** to check nothing is missing.
+
+**Status of this file.** The ten-section spine is a **framework**, not a
+measured law: it comes from the Synscribe startup-website playbook, which is
+distilled from YC design advice and qualitative reads of YC companies
+(Stripe, Supabase, Replit, PostHog) — publicly visible design, not controlled
+conversion experiments. Where a line below IS measured, it says so and names
+the site. Keep the two apart: a framework tells you what slots exist, the
+measurements tell you what good fills them with.
+
+## The spine
+
+| # | Section | Job | Goal |
+|---|---|---|---|
+| 01 | Hero | Headline, subheadline, product visual, primary CTA | Explain the product in 5 seconds |
+| 02 | Social proof | Customer logos, investor backing, user numbers, testimonials | Establish credibility |
+| 03 | Problem | Customer pain points and existing frustrations | Make visitors recognise their problem |
+| 04 | Agitate | Cost of inaction, inefficiency, risk, lost opportunity | Create urgency |
+| 05 | Solution | Product explanation and unique value proposition | Connect pain to solution |
+| 06 | How it works | Screenshots, demos, step-by-step workflow | Make the solution tangible |
+| 07 | Benefits / Features | Core capabilities and customer outcomes | Demonstrate value |
+| 08 | Trust | Certifications, case studies, security, integrations | Remove purchasing objections |
+| 09 | Pricing / Getting started | Price, trial, demo, consultation, onboarding | Make conversion easy |
+| 10 | Final CTA | Repeat the value proposition and the primary action | Convert interest into action |
+
+The sequence is a journey, not a list: **01–02** explain and establish,
+**03–05** make the problem matter and the product relevant, **06–07**
+demonstrate, **08–09** remove objections, **10** converts.
+
+## The CTA law — don't make them reach the bottom
+
+**A visitor who is convinced at section 06 must be able to act at section 06.**
+Put the primary action wherever the page has just earned it — after the
+how-it-works walkthrough, after the proof, after the trust block — not only in
+the header and the close.
+
+This one is measured, not borrowed: **fernand opens AND closes with the same
+CTA trio; littlebird repeats its download block in four separate sections**
+(`dissections/homepage-structures.md`). The kuote build carried header + close
+only, and that was recorded as a gap.
+
+Rules for the repeats:
+- **One action, one wording.** The same verb every time. Two competing primary
+  CTAs is the playbook's most common hero mistake, and it is worse mid-page.
+- **A repeat is a peak marker, not furniture.** If a section did not just make
+  the case, it does not get a button.
+- **The repeat inherits the section's own evidence**, so it reads as a
+  consequence ("Little Rock Recovery started in September → Start billing"),
+  not as a floating button.
+- `check-duplicate-links.sh` still applies: repeated CTAs share one
+  destination on purpose; two DIFFERENT labels pointing at one page is the
+  defect it catches.
+
+## What the measured evidence adds, per slot
+
+From `dissections/homepage-structures.md` (fernand / telli / littlebird,
+measured 3 Dec 2026) and `library.md`:
+
+- **02 Social proof** — telli runs an 18-logo marquee plus review-score
+  badges; littlebird a logo wall; fernand five testimonials with names and
+  faces. **This slot is a DATA gap, never a design gap**: it closes only with
+  founder-supplied, permissioned logos, quotes and scores. Never fabricate a
+  mark, a face or a count. With nothing permissioned yet, the honest fill is
+  the strongest real signal you have — breadth, a named first client,
+  compliance — in the page's own register.
+- **03 + 04 Problem / Agitate** — may merge into one block. PAS is a
+  copywriting frame, not a required pair of sections; the playbook says not to
+  force it. Merging is a decision to record, not a slot to skip silently.
+- **06 How it works** — fernand's feature sections each stage ONE scripted
+  product scene that plays a story (ticket arrives → action → badge lands).
+  That is a level above a static mock or a looping micro-UI, and it is the
+  measured form of "show the product doing the thing the hero promised."
+- **07 Benefits** — three to five capabilities, each written as an outcome.
+  An abundance wall belongs here or at 08 when breadth is the claim
+  (fernand's stack integration section at 1000px tall; littlebird's
+  integration grid + "100+ more"). Breadth is SHOWN, not said in a line.
+- **08 Trust** — the strong pattern is a headline that names the trust
+  proposition, then three specific credentials each with one line on what it
+  means for the customer. Integrations live here too: they answer "do I have
+  to rip out my system?", which is an objection, not a feature.
+- **09 Pricing** — when there is no public price, the slot becomes *getting
+  started*: say what the next step is even when you will not say what it
+  costs. Hiding the step is the defect; withholding the price is a choice.
+- **10 Final CTA** — repeat the value proposition, one action, no new message.
+
+Also measured as present on all three references and absent from kuote: a
+live-chat launcher, and an interactive moment (telli: enter your number, the
+AI calls you). Both are product/ops decisions, not page decisions — record
+them, don't invent them.
+
+## Order of work: structure first, copy last
+
+**Settle the sections, then run the copy pass — never the other way round**
+(founder, 2026-12-09). Until `concise-product-copy` has run, every line on
+the page is a structural placeholder: right in meaning, deliberately not
+final in wording.
+
+Two things follow:
+- **Don't hand-polish sentences during stages 2–5.** Words written to fill a
+  slot are scaffolding. Time spent perfecting them is spent twice, and a
+  nicely-written wrong section is harder to cut than an obviously rough one.
+- **Don't treat placeholder copy as a founder decision.** Only wording the
+  founder fixed themselves, or the intake's exact figure set, survives the
+  copy pass untouched. Mark those; everything else is the skill's to rewrite.
+
+A voice-rule violation found before the copy pass is therefore not a bug to
+fix by hand — it is an input to that pass.
+
+## The seam with the copy skill
+
+`concise-product-copy` (launch-template
+`.agents/skills/concise-product-copy/SKILL.md`) carries its own sequence:
+**problem → practical consequence → solution mechanism → proof → next
+action**, which it calls a reasoning sequence, "not five mandatory
+sections." That is the same ground as slots 03–06 and 10, so say the
+boundary out loud or the two will fight:
+
+- **This file owns the SLOTS** — which sections exist, their order, where
+  the CTAs repeat, what gets merged or omitted. It is page architecture.
+- **The copy skill owns the WORDS** inside them, plus every SEO field
+  (title, meta description, H1, slug, opening paragraph) and brand voice.
+  Never restate its rules here, and never pre-write copy "in its style."
+- Where they appear to disagree, the copy skill wins on wording and this
+  file wins on structure. Its sequence is how one argument is made; the
+  spine is how a page is built. A page can carry the full reasoning
+  sequence inside slot 05 alone.
+
+**When the intake's wording breaks a voice rule, note it and move on.** The
+template's Brand voice rules ban negative parallelism — "not X, but Y," and
+defining a product by what it is not — and some intakes hand you exactly
+that (Altair's bible: "a service, not software"). Record it as an input to
+the copy pass. Do not rewrite it by hand mid-build, and do not stall the
+structure over a sentence that is going to be rewritten anyway.
+
+**One more seam:** the copy skill expects a launch-template repo around it
+(`docs/launch/checklist.json`, `docs/recipes/homepage.md`, the root
+`AGENTS.md`). A standalone `artifacts/<client>/` tree at stages 2–3 has none
+of those. Either run the copy pass after the client lands in a real repo, or
+hand the skill the brand guide's Claims & constraints section as its brief
+and record that the checklist items went unchecked.
+
+## Adapting the spine
+
+The order is a starting point. The playbook's own caveat, which the measured
+sites bear out: a developer tool may demo before it explains the problem; an
+enterprise product may need trust earlier and heavier; a consumer app may run
+on screenshots and reviews.
+
+Two standing rules:
+- **Every omitted or merged section is a recorded decision** in
+  `brand/direction.md`, with its reason — never a slot nobody noticed.
+- **The vocabulary pair still has veto power over the skeleton** (SKILL.md
+  stage 2). This spine says which slots exist; the direction says what
+  document the page pretends to be, and therefore how a slot is composed. A
+  catalogue, a fact sheet and a report fill "how it works" very differently.
+  Running the same slots through two clients must not produce siblings.

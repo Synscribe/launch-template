@@ -1,0 +1,292 @@
+{
+ "url": "https://mercury.com/",
+ "ground": "rgba(0, 0, 0, 0)",
+ "h1": {
+  "fontFamily": "arcadiaDisplay, \"arcadiaDisplay Fallback\"",
+  "fontSize": "49.3472px",
+  "fontWeight": "480",
+  "lineHeight": "54.2819px",
+  "letterSpacing": "normal",
+  "color": "rgb(237, 237, 243)"
+ },
+ "h1text": "Radically different banking",
+ "h2": {
+  "fontFamily": "arcadiaDisplay, \"arcadiaDisplay Fallback\"",
+  "fontSize": "42px",
+  "fontWeight": "480",
+  "lineHeight": "48.3px",
+  "letterSpacing": "0.42px",
+  "color": "rgb(237, 237, 243)"
+ },
+ "families": [
+  [
+   "arcadia",
+   1144
+  ],
+  [
+   "arcadiaDisplay",
+   53
+  ],
+  [
+   "-apple-system",
+   7
+  ]
+ ],
+ "weights": [
+  [
+   "400",
+   650
+  ],
+  [
+   "420",
+   364
+  ],
+  [
+   "480",
+   139
+  ],
+  [
+   "360",
+   38
+  ],
+  [
+   "500",
+   10
+  ],
+  [
+   "700",
+   3
+  ]
+ ],
+ "colors": [
+  [
+   "rgb(0, 0, 0)",
+   593
+  ],
+  [
+   "rgb(237, 237, 243)",
+   448
+  ],
+  [
+   "rgb(195, 195, 204)",
+   148
+  ],
+  [
+   "rgb(255, 255, 255)",
+   12
+  ],
+  [
+   "rgb(244, 245, 249)",
+   3
+  ]
+ ],
+ "sizes": [
+  [
+   "16px",
+   745
+  ],
+  [
+   "14px",
+   233
+  ],
+  [
+   "18px",
+   86
+  ],
+  [
+   "12px",
+   76
+  ],
+  [
+   "21.008px",
+   16
+  ],
+  [
+   "28px",
+   16
+  ],
+  [
+   "65.344px",
+   9
+  ],
+  [
+   "32px",
+   8
+  ],
+  [
+   "42px",
+   7
+  ],
+  [
+   "24px",
+   6
+  ],
+  [
+   "49.3472px",
+   2
+  ]
+ ],
+ "keyframes": [
+  "P9cRfq_out-up { 100% transform: translateY(-100%); }",
+  "P9cRfq_out-down { 100% transform: translateY(100%); }",
+  "P9cRfq_in-from-below { 0% transform: translateY(100%); }",
+  "P9cRfq_in-from-above { 0% transform: translateY(-100%); }",
+  "P9cRfq_fade-in { 0% opacity: 0; }",
+  "P9cRfq_fade-out { 100% opacity: 0; }",
+  "react-loading-skeleton { 100% transform: translate(100%); }",
+  "u8VSFG_grain-jitter { 0% transform: translate(0px); | 10% transform: translate(calc(var(--grain-tile) * -.264), calc(var(--grain-tile) * -.88)); | 20% transform: translate(calc(var(--grain-tile) * -.784), calc(var(--grain-tile) * -.56)); | 30% transform: translate(calc(var(--grain-tile) * -.232), calc(var(--grain-tile) * }",
+  "spin { 100% transform: rotate(360deg); }",
+  "wave { 0% opacity: 0; translate: 0px; | 25% opacity: 1; translate: 0px -6px; | 75% opacity: 1; translate: 0px -6px; | 100% opacity: 0; translate: 0px; }",
+  "fadeIn { 0% opacity: 0; | 100% opacity: 1; }",
+  "fadeOutBlur { 0% opacity: 1; filter: blur(); | 100% opacity: 0; filter: blur(4px); }",
+  "fadeInTabTranslate { 0% opacity: 0; visibility: hidden; translate: 0px 5px; | 100% opacity: 1; visibility: visible; translate: 0px; }",
+  "fadeInCopy { 100% opacity: 1; }",
+  "fadeOut { 0% opacity: 1; | 100% opacity: 0; }",
+  "fadeOutTabTranslate { 0% opacity: 1; visibility: visible; translate: 0px; | 100% opacity: 0; visibility: hidden; translate: 0px -5px; }",
+  "translateUp { 0% translate: 0 var(--spacing-fadeIn); | 100% translate: 0px; }",
+  "collapseDown { 0% height: 0px; | 100% height: var(--radix-collapsible-content-height); }",
+  "collapseUp { 0% height: var(--radix-collapsible-content-height); | 100% height: 0px; }",
+  "scaleIn { 0% opacity: 0; transform: rotateX(-10deg) scale(0.9); | 100% opacity: 1; transform: rotateX(0deg) scale(1); }",
+  "scaleOut { 0% opacity: 1; transform: rotateX(0deg) scale(1); | 100% opacity: 0; transform: rotateX(-10deg) scale(0.9); }",
+  "slideUpAndFade { 0% opacity: 0; translate: 0px 2px; | 100% opacity: 1; translate: 0px; }",
+  "slideUpMoreAndFade { 0% opacity: 0; translate: 0px 10px; | 100% opacity: 1; translate: 0px; }",
+  "slideUpMoreAndFadeReverse { 0% opacity: 0; translate: 0px 10px; | 100% opacity: 1; translate: 0px; }",
+  "slideDownAndFade { 0% opacity: 0; translate: 0px -2px; | 100% opacity: 1; translate: 0px; }",
+  "slideRightAndFade { 0% opacity: 0; translate: -2px; | 100% opacity: 1; translate: 0px; }",
+  "slideLeftAndFade { 0% opacity: 0; translate: 2px; | 100% opacity: 1; translate: 0px; }",
+  "popUp { 0% translate: 0px 100%; scale: 0.08; | 100% translate: 0px; scale: 1; }",
+  "popUpReverse { 0% translate: 0px 100%; scale: 0.08; | 100% translate: 0px; scale: 1; }",
+  "rotate { 100% transform: rotate(360deg); }",
+  "shine { 0% mask-position: 0% center; | 100% opacity: 1; mask-position: -120% center; }",
+  "scroll { 100% translate: calc(-50% - var(--gap) / 2) 0; }",
+  "wipeOut { 0% clip-path: inset(0px); | 100% clip-path: inset(0px 100% 0px 0px); }",
+  "command-options-cycle { 0%, 20% transform: translateY(0px); | 25%, 45% transform: translateY(40px); | 50%, 70% transform: translateY(80px); | 75%, 95% transform: translateY(120px); | 100% transform: translateY(0px); }",
+  "command-options-fade { 0%, 20% opacity: 1; | 25%, 95% opacity: 0.1; | 100% opacity: 1; }",
+  "command-asset-child-enter { 0% opacity: 0; transform: translateY(32px); | 100% opacity: 1; transform: translateY(0px); }",
+  "command-asset-child-exit { 0% opacity: 1; transform: translateY(0px); | 100% opacity: 0; transform: translateY(-32px); }",
+  "spend-cli-timer { 0% --cli-timer-label: \"Working… (4m 23s · ↓ 9.2k tokens)\"; | 25% --cli-timer-label: \"Working… (4m 24s · ↓ 9.2k tokens)\"; | 50% --cli-timer-label: \"Working… (4m 25s · ↓ 9.3k tokens)\"; | 75% --cli-timer-label: \"Working… (4m 26s · ↓ 9.3k tokens)\"; | 100% --cli-timer-label: var(--cli-timer-label-done); }",
+  "form-step-rise { 0% opacity: 0; transform: translateY(14px); }",
+  "form-step-fall { 0% opacity: 0; transform: translateY(-14px); }",
+  "form-step-sink { 100% opacity: 0; transform: translateY(-10px); }",
+  "form-step-lift { 100% opacity: 0; transform: translateY(10px); }",
+  "tlJb8G_moneyFall { 0% opacity: var(--opacity); transform: translateY(-100%) rotate(0deg); | 50% opacity: var(--opacity); | 100% transform: translate3d(0, 100vh, 0) rotate(var(--rotate-end,360deg)); opacity: 0; }"
+ ],
+ "fontfaces": [
+  "arcadia w360 500",
+  "\"arcadia Fallback\" w",
+  "arcadiaDisplay w320 480",
+  "\"arcadiaDisplay Fallback\" w",
+  "\"IBM Plex Mono\" w400",
+  "\"IBM Plex Mono Fallback\" w",
+  "tiemposHeadline w400",
+  "tiemposHeadline w300",
+  "tiemposHeadline w500",
+  "\"tiemposHeadline Fallback\" w"
+ ],
+ "animations": [
+  [
+   "fadeOutBlur 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) x1",
+   6
+  ],
+  [
+   "fadeOutTabTranslate 0.3s ease-in-out x1",
+   2
+  ],
+  [
+   "scaleOut 0.25s cubic-bezier(0.4, 1, 0.2, 1) x1",
+   1
+  ],
+  [
+   "fadeInTabTranslate 0.3s ease-in-out x1",
+   1
+  ],
+  [
+   "fadeInTabTranslate 0s ease-in-out x1",
+   1
+  ]
+ ],
+ "transitions": [
+  [
+   "opacity | 0.3s | cubic-bezier(0, 0, 0.2, 1)",
+   46
+  ],
+  [
+   "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to | 0.3s | cubic-bezier(0, 0, 0.2, 1)",
+   40
+  ],
+  [
+   "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to | 0.15s | cubic-bezier(0.4, 0, 0.2, 1)",
+   26
+  ],
+  [
+   "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to | 0.5s | cubic-bezier(0, 0, 0.6, 1)",
+   11
+  ],
+  [
+   "grid-template-rows | 0.3s | cubic-bezier(0, 0, 0.2, 1)",
+   10
+  ],
+  [
+   "transform, translate, scale, rotate | 0.3s | cubic-bezier(0.4, 0, 0.2, 1)",
+   8
+  ],
+  [
+   "opacity | 0.2s | cubic-bezier(0, 0, 0.2, 1)",
+   6
+  ],
+  [
+   "visibility | 0.175s | cubic-bezier(0.4, 0, 0.2, 1)",
+   4
+  ],
+  [
+   "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to | 0.3s | cubic-bezier(0.4, 0, 0.2, 1)",
+   4
+  ],
+  [
+   "transform, translate, rotate, opacity | 0.3s | cubic-bezier(0.4, 0, 0.2, 1)",
+   3
+  ],
+  [
+   "opacity | 0.3s | cubic-bezier(0.4, 0, 0.2, 1)",
+   2
+  ],
+  [
+   "visibility | 0.25s | cubic-bezier(0.4, 0, 0.2, 1)",
+   1
+  ]
+ ],
+ "looping": [],
+ "willChange": 1,
+ "sticky": 4,
+ "sections": [
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px"
+ ],
+ "surfaces": [
+  {
+   "cls": "flex.flex-col.items-start",
+   "w": 411,
+   "radius": "12px",
+   "bg": "rgb(39, 39, 53)",
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(28, 28, 35, 0.02) 0px 10px 16px 0px, rgba(28, 28, 35, 0.04) 0px 6px 10px 0px, r",
+   "border": "0px solid rgb(0, 0, 0)",
+   "backdrop": "none"
+  }
+ ],
+ "docHeight": 12984,
+ "probed": 264,
+ "revealed": [],
+ "revealedCount": 0
+}

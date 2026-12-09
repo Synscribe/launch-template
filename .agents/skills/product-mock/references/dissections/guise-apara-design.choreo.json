@@ -1,0 +1,381 @@
+{
+ "url": "https://guise.apara.design/",
+ "maxScroll": 12948,
+ "steps": 40,
+ "tagged": 186,
+ "scroller": "window",
+ "moverCount": 91,
+ "movers": [
+  {
+   "el": "div.MacbookJourney-module__PtXtGW__stage",
+   "size": "985×719",
+   "tags": [
+    "fixed layer",
+    "scale 0.95→1.05",
+    "moveY 2086px",
+    "moveX 405px"
+   ],
+   "scrollLinked": 0.95,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "span.ScrollStory-module__IJ1zpW__bloomWave.ScrollStory-m",
+   "size": "1786×1224",
+   "tags": [
+    "scale 0.08→2.50",
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.59,
+   "kind": "mixed"
+  },
+  {
+   "el": "span.ScrollStory-module__IJ1zpW__bloomWave.ScrollStory-m",
+   "size": "1786×1224",
+   "tags": [
+    "scale 0.08→2.50",
+    "fade 0→0.72"
+   ],
+   "scrollLinked": 0.56,
+   "kind": "mixed"
+  },
+  {
+   "el": "span.ScrollStory-module__IJ1zpW__bloomWave.ScrollStory-m",
+   "size": "1786×1224",
+   "tags": [
+    "scale 0.08→2.50",
+    "fade 0→0.58"
+   ],
+   "scrollLinked": 0.56,
+   "kind": "mixed"
+  },
+  {
+   "el": "button.MacbookJourney-module__PtXtGW__viewerBackdrop",
+   "size": "620×105",
+   "tags": [
+    "resize 620×105→1440×900",
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.31,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "section#faq.FaqSection-module__9pWyaG__section",
+   "size": "330×204",
+   "tags": [
+    "resize 330×204→1440×1027"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.SiteFooter-module__Sxnovq__artworkFrame",
+   "size": "121×145",
+   "tags": [
+    "resize 121×145→1440×686"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.MacbookJourney-module__PtXtGW__viewerOverlay",
+   "size": "670×80",
+   "tags": [
+    "fixed layer",
+    "resize 670×80→1440×900"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.PricingSection-module__SzU18W__intro",
+   "size": "1440×864",
+   "tags": [
+    "resize 430×303→1440×864"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.SectionHeadingReveal-module__bBHDEG__root",
+   "size": "1220×860",
+   "tags": [
+    "resize 430×128→1220×860",
+    "scale 0.96→1.00"
+   ],
+   "scrollLinked": 0.31,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "div.FaqSection-module__9pWyaG__content",
+   "size": "330×336",
+   "tags": [
+    "resize 330×336→1220×920",
+    "scale 0.96→1.00"
+   ],
+   "scrollLinked": 0.31,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "div.SectionHeadingReveal-module__bBHDEG__root",
+   "size": "1220×920",
+   "tags": [
+    "resize 520×195→1220×920",
+    "scale 0.96→1.00"
+   ],
+   "scrollLinked": 0.31,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "div.PricingSection-module__SzU18W__inner",
+   "size": "590×80",
+   "tags": [
+    "resize 590×80→1220×860",
+    "scale 0.96→1.00"
+   ],
+   "scrollLinked": 0.31,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "img.SiteFooter-module__Sxnovq__artwork",
+   "size": "1171×138",
+   "tags": [
+    "resize 1171×138→1440×1272"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.SiteFooter-module__Sxnovq__topRow",
+   "size": "1440×1185",
+   "tags": [
+    "resize 1171×152→1440×1185"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.FaqSection-module__9pWyaG__faqList",
+   "size": "520×59",
+   "tags": [
+    "resize 520×59→670×821",
+    "fade 0→1",
+    "moveY 20px"
+   ],
+   "scrollLinked": 0.79,
+   "kind": "mixed"
+  },
+  {
+   "el": "span.ScrollStory-module__IJ1zpW__bloomField",
+   "size": "2506×1494",
+   "tags": [
+    "scale 0.10→1.00",
+    "fade 0→0.93"
+   ],
+   "scrollLinked": 0.72,
+   "kind": "mixed"
+  },
+  {
+   "el": "div.FaqSection-module__9pWyaG__intro",
+   "size": "1440×1027",
+   "tags": [
+    "resize 520×840→1440×1027"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "button.FaqSection-module__9pWyaG__questionButton",
+   "size": "670×821",
+   "tags": [
+    "resize 670×71→670×821",
+    "fade 0→1",
+    "moveY 20px"
+   ],
+   "scrollLinked": 0.31,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "div.SiteFooter-module__Sxnovq__notes",
+   "size": "92×145",
+   "tags": [
+    "resize 92×138→1171×145"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.SiteFooter-module__Sxnovq__intro",
+   "size": "1171×426",
+   "tags": [
+    "resize 410×152→1171×426"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.PricingSection-module__SzU18W__plan.PricingSection-m",
+   "size": "430×59",
+   "tags": [
+    "resize 370×59→430×654",
+    "fade 0→1",
+    "moveY 26px"
+   ],
+   "scrollLinked": 0.85,
+   "kind": "mixed"
+  },
+  {
+   "el": "div.PricingSection-module__SzU18W__planSurface",
+   "size": "430×83",
+   "tags": [
+    "resize 370×83→430×654",
+    "fade 0→1",
+    "moveY 14px"
+   ],
+   "scrollLinked": 0.31,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "div.PricingSection-module__SzU18W__plan.PricingSection-m",
+   "size": "330×203",
+   "tags": [
+    "resize 330×203→370×755",
+    "fade 0→1",
+    "moveY 26px"
+   ],
+   "scrollLinked": 0.82,
+   "kind": "mixed"
+  },
+  {
+   "el": "div.PricingSection-module__SzU18W__planHeader",
+   "size": "370×654",
+   "tags": [
+    "resize 330×203→370×654",
+    "fade 0→1",
+    "moveY 26px"
+   ],
+   "scrollLinked": 0.31,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "div.SiteFooter-module__Sxnovq__content",
+   "size": "1440×900",
+   "tags": [
+    "fixed layer",
+    "resize 1171×426→1440×900"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.RestOfGuiseSection-module__4TpDna__wideImageCard",
+   "size": "388×140",
+   "tags": [
+    "resize 388×140→779×469"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.RestOfGuiseSection-module__4TpDna__wideImageCard",
+   "size": "388×140",
+   "tags": [
+    "resize 388×140→779×469"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "nav.SiteFooter-module__Sxnovq__links",
+   "size": "1171×152",
+   "tags": [
+    "resize 479×152→1171×152"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "h2#faq-title.FaqSection-module__9pWyaG__headline",
+   "size": "520×840",
+   "tags": [
+    "resize 520×159→520×840"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "footer.SiteFooter-module__Sxnovq__footer",
+   "size": "1440×900",
+   "tags": [
+    "resize 1440×900→1440×1185",
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.31,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "div.RestOfGuiseSection-module__4TpDna__videoCard",
+   "size": "590×60",
+   "tags": [
+    "resize 400×60→590×469"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.PricingSection-module__SzU18W__planHeader",
+   "size": "370×755",
+   "tags": [
+    "resize 330×204→370×755"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.PricingSection-module__SzU18W__planSurface",
+   "size": "330×276",
+   "tags": [
+    "resize 330×276→370×755"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "ul.PricingSection-module__SzU18W__featureList",
+   "size": "370×715",
+   "tags": [
+    "resize 330×336→370×715"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "ul.PricingSection-module__SzU18W__featureList",
+   "size": "370×654",
+   "tags": [
+    "resize 330×276→370×654"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  }
+ ],
+ "frost": [
+  [
+   "blur(18px) | bg rgba(0, 0, 0, 0.77) | border 0px rgb(255, 255, 255) | radius 0px | shadow none",
+   1
+  ]
+ ],
+ "pins": [
+  {
+   "el": "div.ScrollStory-module__IJ1zpW__stickyFrame",
+   "runsPx": 2520,
+   "screens": 2.8,
+   "top": "0px"
+  },
+  {
+   "el": "div.LivePrototypeSection-module__dG5Swa__stickyFrame",
+   "runsPx": 3420,
+   "screens": 3.8,
+   "top": "0px"
+  }
+ ]
+}

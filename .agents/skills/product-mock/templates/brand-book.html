@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--SLOT--> Company — Brand Book</title>
+<link rel="stylesheet" href="tokens.css">
+<!--SLOT: this client's font <link> -->
+<style>
+/* ============================================================
+   BRAND BOOK TEMPLATE (stage 3-4 output; proven on Altair 2026-12-09).
+   Copy to <client>/system/guide.html next to tokens.css and fill every
+   SLOT. The rules that are not slots are the template's own laws:
+
+   1. VALUES COME ONLY FROM tokens.css. The palette section renders live
+      via getComputedStyle, so the book cannot drift. Never hardcode a hex
+      in this file except inside a rendered specimen that mirrors the
+      reference page.
+   2. EVERY SECTION TEACHES BY SPECIMEN. A law without a rendered example
+      beside it is prose nobody follows (the do/don't pairs and image-job
+      cards earn their place; see Salesforce SLDS / Primer practice).
+   3. EVERY LAW CARRIES A SOURCE in a .src span: the dissection, the
+      sampled image region, or the founder's words with a date. A law with
+      no source is taste smuggled in.
+   4. THE DO/DON'T PAIRS ARE THIS PROJECT'S OWN FAILURES — render the
+      moves the founder actually rejected (from brand/direction.md), not
+      generic examples.
+   5. THE HEADER NAMES THE CONTRACT: style-guide.md binds values,
+      direction.md binds decisions, tokens.css binds the CSS. An agent
+      building a new page reads those three, then this book.
+
+   Token names assumed from templates/style-guide.md conventions:
+   --paper/--paper-2/--paper-3 (or this client's ground names),
+   --ink/--ink-2/--ink-3, --rule, plus client-specific objects. Adjust
+   the TOKENS array at the bottom and the var() references if this
+   client's style guide names them differently.
+   ============================================================ */
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font:400 14.5px/1.75 var(--sans);-webkit-font-smoothing:antialiased;padding-bottom:120px}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(22px,env(safe-area-inset-left))}
+header.bk{padding:64px 0 10px}
+h1{font:300 54px/1.05 var(--display,serif);letter-spacing:-.02em}
+.sub{color:var(--ink-2);max-width:60ch;margin-top:12px}
+h2{font:300 28px/1.2 var(--display,serif);letter-spacing:-.015em;margin:84px 0 8px}
+.law{font-size:13px;color:var(--ink-2);max-width:70ch;margin:6px 0 26px}
+.law b{font-weight:500;color:var(--ink)}
+.src{font-size:11.5px;color:var(--ink-3)}
+.cap{font:500 11px/1.8 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+/* live swatches */
+.swrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.sw{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--paper-2)}
+.sw .chip{height:64px}
+.sw .lab{padding:9px 11px;font-size:11.5px;line-height:1.5}
+.sw .lab code{display:block;color:var(--ink-3);font:11px/1.5 var(--sans)}
+/* type specimens */
+.spec{border-top:1px solid var(--rule);padding:18px 0;display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:baseline}
+.spec .role{font-size:11.5px;color:var(--ink-3)}
+/* image-job specimens */
+.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.job{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--paper-2)}
+.job .demo{height:190px;position:relative;display:grid;place-items:center}
+.job .tag{padding:9px 12px;font-size:11.5px;line-height:1.5;color:var(--ink-2);border-top:1px solid var(--rule)}
+.job .tag b{display:block;font-weight:500;color:var(--ink);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+/* do/don't pairs */
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px}
+.dd .ex{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--paper-2)}
+.dd .ex .demo{padding:22px;min-height:96px}
+.dd .ex .tag{padding:8px 12px;font:500 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;border-top:1px solid var(--rule)}
+.statebar{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.vt{width:100%;max-width:640px;border-collapse:collapse;font-size:13px}
+.vt td{border-top:1px solid var(--rule);padding:9px 10px 9px 0;vertical-align:top}
+.vt td:first-child{color:var(--ink-3);width:160px}
+footer.bk{margin-top:100px;border-top:1px solid var(--rule);padding-top:22px;font-size:12px;color:var(--ink-3)}
+@media (max-width:720px){.spec{grid-template-columns:1fr;gap:6px}.jobs,.dd{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bk">
+    <span class="cap"><!--SLOT--> Company — brand book · agent-facing</span>
+    <h1><!--SLOT: the pick in the founder's own words, as a title --></h1>
+    <p class="sub"><!--SLOT: direction pair name-->. Binding values: <code>brand/style-guide.md</code>; tokens: <code>system/tokens.css</code> (rendered live below, so this page cannot drift). Round record and forbids: <code>brand/direction.md</code>. Build nothing that contradicts those three files.</p>
+  </header>
+
+  <h2>Ground &amp; palette</h2>
+  <p class="law"><!--SLOT: where the palette came from — the sampled ground image and its bands, NEVER "chosen". State the ground-continuity rule if this direction has one. --> <span class="src"><!--SLOT: sources --></span></p>
+  <div class="swrow" id="swatches"></div>
+
+  <h2>Type</h2>
+  <p class="law"><!--SLOT: this client's type LAW in one breath (e.g. Altair's two-voice law: where the display face may speak, what everything else does, what emphasis is). --> <span class="src"><!--SLOT--></span></p>
+  <!--SLOT: one .spec row per role from style-guide.md's type table — display, statement, figure, body, label — each rendered at its real size/weight/tracking with real copy. -->
+
+  <h2>Actions</h2>
+  <p class="law"><!--SLOT: button/link set, radius law, CTA naming rule. --> <span class="src"><!--SLOT--></span></p>
+  <p class="statebar"><!--SLOT: the real button + text-link specimens --></p>
+
+  <h2><!--SLOT: this client's signature object (the one dark pane / hero window / product stage) --></h2>
+  <p class="law"><!--SLOT: its construction law — fill, frost/shadow recipe, where it may appear, how many per page. --> <span class="src"><!--SLOT--></span></p>
+  <!--SLOT: render it, small, on its real ground. -->
+
+  <h2>Recurring surfaces</h2>
+  <p class="law"><!--SLOT: the 2-3 workhorse parents (card/cell/row grammars) and their laws. --> <span class="src"><!--SLOT--></span></p>
+  <!--SLOT: one specimen each. -->
+
+  <h2>Images — each with one job</h2>
+  <p class="law">Every image on a page has exactly ONE citable job: (a) the atmospheric ground that makes the claim literal, (b) the ground the product evidence sits on, or (c) the work/people themselves. Never a mood band between text sections; captions live outside the image. <!--SLOT: this client's transition rule (e.g. Altair: photographs dissolve in from the paper and back out, never a hard cut) and wash budget. --> <span class="src">feature-visuals.md · <!--SLOT: this project's catches --></span></p>
+  <div class="jobs">
+    <!--SLOT: one .job card per image the site actually uses — the REAL composition in miniature (real image, real gradient recipe, real overlay object), tag = job letter + image file + the rule it demonstrates. -->
+  </div>
+
+  <h2>Do / don't</h2>
+  <p class="law">The failure modes THIS project actually hit, rendered — pull them from brand/direction.md's rejected rounds, never invent generic ones. <span class="src">direction.md round verdicts</span></p>
+  <div class="dd">
+    <!--SLOT: 2-4 pairs. Each .ex renders the move small; .tag states do/don't + which round caught it. -->
+  </div>
+
+  <h2>Wordmark</h2>
+  <p class="law"><!--SLOT: the mark or logotype, clear space, minimum size, where it may sit, the never-list. If the logotype is just the display face at text size, say so — that is a decision. --> <span class="src"><!--SLOT--></span></p>
+
+  <h2>Interaction states</h2>
+  <p class="law"><!--SLOT: hover/active/focus law. Focus-visible lives in tokens.css so every page inherits it. --> <span class="src"><!--SLOT--></span></p>
+
+  <h2>Layout</h2>
+  <p class="law"><!--SLOT: gutter, measure, breakpoint, and the PULSE (uniform or punctuated — say which and why). --> <span class="src"><!--SLOT--></span></p>
+
+  <h2>Claims &amp; constraints</h2>
+  <p class="law">Facts only — what may and may not be said, never how to say
+  it. <strong>Tone, register, wording, sentence style and SEO are NOT in this
+  book: they belong to <code>concise-product-copy</code></strong> (launch-template
+  <code>.agents/skills/concise-product-copy/SKILL.md</code>, Brand voice rules in
+  that repo's root <code>AGENTS.md</code>), and a second opinion here would
+  conflict with it. What stays is the intake's factual boundary, because two
+  things downstream depend on it: the banned list feeds
+  <code>check-conformance</code>'s <code>bannedCopy</code> regexes, and the
+  figure set is what stops an agent inventing a number.
+  <span class="src">brand/intake.md</span></p>
+  <table class="vt">
+    <tr><td>Never claim</td><td><!--SLOT: banned words/claims from intake — un-permissioned third-party names, categories the product is not, unverified stats. Each becomes a bannedCopy regex. --></td></tr>
+    <tr><td>Exact figures</td><td><!--SLOT: the founder's figure set, exact wording. No figure outside this set appears anywhere, and none is rounded or restated. --></td></tr>
+    <tr><td>Naming &amp; casing</td><td><!--SLOT: product/company names with their exact capitalisation; the legal line and where it may appear. --></td></tr>
+  </table>
+
+  <h2>Accessibility floor</h2>
+  <p class="law">AA minimum composited and MEASURED on every pairing (the palette table carries the ratios); focus always visible; state the reduced-motion story; every image carries alt text; decorative text is aria-hidden. <span class="src">verify-build + impeccable detect gates</span></p>
+
+  <h2>Forbids (cumulative, founder-verdict-backed)</h2>
+  <p class="law"><!--SLOT: the forbids list from direction.md, each one a decision with the founder's words behind it. --> <span class="src">brand/direction.md</span></p>
+
+  <footer class="bk"><!--SLOT--> · the component specimens above become imported modules when stage 4 lands in the product repo — until then <!--SLOT: reference page path --> is the reference implementation.</footer>
+</div>
+<script>
+// Swatches render live from tokens.css — the book cannot drift.
+// SLOT: list this client's token names + one-line notes (ratio/source per token).
+const TOKENS = {
+  "--paper": "page ground · sampled from <image> at <band>",
+  "--ink": "<measured ratio> on ground",
+  // …
+};
+const cs = getComputedStyle(document.documentElement);
+const root = document.getElementById("swatches");
+for (const [n, note] of Object.entries(TOKENS)) {
+  const v = cs.getPropertyValue(n).trim();
+  const d = document.createElement("div");
+  d.className = "sw";
+  d.innerHTML = `<div class="chip" style="background:${v}"></div><div class="lab">${n}<code>${v} · ${note}</code></div>`;
+  root.appendChild(d);
+}
+</script>
+</body>
+</html>

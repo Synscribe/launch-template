@@ -1,0 +1,377 @@
+{
+ "url": "https://taigabilling.com/",
+ "ground": "oklch(0 0 0)",
+ "h1": {
+  "fontFamily": "\"Geist Variable\", ui-sans-serif, system-ui, sans-serif",
+  "fontSize": "64px",
+  "fontWeight": "500",
+  "lineHeight": "76.8px",
+  "letterSpacing": "-2.56px",
+  "color": "oklch(1 0 0)"
+ },
+ "h1text": "Themedicalbillingpartneryou\nwanttoworkwith.",
+ "h2": {
+  "fontFamily": "Inter, system-ui, -apple-system, sans-serif",
+  "fontSize": "12px",
+  "fontWeight": "400",
+  "lineHeight": "16px",
+  "letterSpacing": "normal",
+  "color": "oklch(0.8274 0 0)"
+ },
+ "families": [
+  [
+   "Geist Variable",
+   907
+  ],
+  [
+   "Inter",
+   556
+  ],
+  [
+   "Bodoni Moda",
+   2
+  ],
+  [
+   "Source Serif 4",
+   2
+  ]
+ ],
+ "weights": [
+  [
+   "400",
+   806
+  ],
+  [
+   "500",
+   559
+  ],
+  [
+   "600",
+   101
+  ],
+  [
+   "700",
+   1
+  ]
+ ],
+ "colors": [
+  [
+   "oklch(0.8274 0 0)",
+   821
+  ],
+  [
+   "oklch(1 0 0)",
+   243
+  ],
+  [
+   "oklab(1 0 0 / 0.6)",
+   86
+  ],
+  [
+   "oklch(0.818 0.115 71.66)",
+   34
+  ],
+  [
+   "oklab(1 0 0 / 0.8)",
+   24
+  ],
+  [
+   "oklab(1 0 0 / 0.55)",
+   24
+  ],
+  [
+   "oklab(1 0 0 / 0.34)",
+   22
+  ],
+  [
+   "oklab(1 0 0 / 0.85)",
+   19
+  ],
+  [
+   "oklab(1 0 0 / 0.25)",
+   17
+  ],
+  [
+   "oklab(1 0 0 / 0.4)",
+   16
+  ],
+  [
+   "rgb(255, 255, 255)",
+   15
+  ],
+  [
+   "oklab(1 0 0 / 0.45)",
+   15
+  ]
+ ],
+ "sizes": [
+  [
+   "12px",
+   801
+  ],
+  [
+   "14px",
+   300
+  ],
+  [
+   "30px",
+   100
+  ],
+  [
+   "16px",
+   77
+  ],
+  [
+   "11px",
+   46
+  ],
+  [
+   "10px",
+   44
+  ],
+  [
+   "24px",
+   40
+  ],
+  [
+   "18px",
+   18
+  ],
+  [
+   "48px",
+   12
+  ],
+  [
+   "8px",
+   12
+  ],
+  [
+   "64px",
+   10
+  ],
+  [
+   "72px",
+   4
+  ]
+ ],
+ "keyframes": [
+  "ploy-logo-marquee { 0% transform: translate(0px); | 100% transform: translate(-50%); }",
+  "ploy-hero-in { 0% opacity: 0; transform: translateY(var(--hero-y,20px)); filter: blur(var(--hero-blur,10px)); }",
+  "ploy-bar-grow { 0% transform: scaleY(0); }",
+  "ploy-bar-grow-x { 0% transform: scaleX(0); }",
+  "self-serve-sheen { 100% --self-serve-angle: 360deg; }",
+  "spin { 100% transform: rotate(360deg); }",
+  "pulse { 50% opacity: 0.5; }",
+  "enter { 0% opacity: var(--tw-enter-opacity,1); transform: translate3d(var(--tw-enter-translate-x,0),var(--tw-enter-translate-y,0),0)scale3d(var(--tw-enter-scale,1),var(--tw-enter-scale,1),var(--tw-enter-scale,1))rotate(var(--tw-enter-rotate,0)); filter: blur(var(--tw-enter-blur,0)); }",
+  "exit { 100% opacity: var(--tw-exit-opacity,1); transform: translate3d(var(--tw-exit-translate-x,0),var(--tw-exit-translate-y,0),0)scale3d(var(--tw-exit-scale,1),var(--tw-exit-scale,1),var(--tw-exit-scale,1))rotate(var(--tw-exit-rotate,0)); filter: blur(var(--tw-exit-blur,0)); }",
+  "accordion-down { 0% height: 0px; | 100% height: var(--radix-accordion-content-height,var(--bits-accordion-content-height,var(--reka-accordion-content-height,var(--kb-accordion-content-height,var(--ngp-accordion-content-height,auto))))); }",
+  "accordion-up { 0% height: var(--radix-accordion-content-height,var(--bits-accordion-content-height,var(--reka-accordion-content-height,var(--kb-accordion-content-height,var(--ngp-accordion-content-height,auto))))); | 100% height: 0px; }",
+  "payer-scroll-up { 0% transform: translate3d(0px, 0px, 0px); | 100% transform: translate3d(0px, -50%, 0px); }",
+  "payer-beam-rotate { 100% --payer-beam-angle: 360deg; }",
+  "taiga-status-halo { 0% transform: scale(1); opacity: 0.55; | 70%, 100% transform: scale(2.8); opacity: 0; }"
+ ],
+ "fontfaces": [
+  "\"Source Serif 4\" w400",
+  "\"Source Serif 4\" w500",
+  "\"Geist Variable\" w100 900",
+  "\"Bodoni Moda\" w600"
+ ],
+ "animations": [
+  [
+   "ploy-hero-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) x1",
+   11
+  ],
+  [
+   "self-serve-sheen 6s linear xinfinite",
+   1
+  ],
+  [
+   "ploy-logo-marquee 24s linear xinfinite",
+   1
+  ],
+  [
+   "payer-scroll-up 32.3s linear xinfinite",
+   1
+  ],
+  [
+   "payer-scroll-up 58.9s linear xinfinite",
+   1
+  ],
+  [
+   "taiga-status-halo 2.6s cubic-bezier(0.16, 1, 0.3, 1) xinfinite",
+   1
+  ]
+ ],
+ "transitions": [
+  [
+   "opacity, transform | 0.7s | cubic-bezier(0.22, 1, 0.36, 1)",
+   113
+  ],
+  [
+   "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to | 0.15s | cubic-bezier(0, 0, 0.2, 1)",
+   49
+  ],
+  [
+   "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to | 0.15s | cubic-bezier(0.4, 0, 0.2, 1)",
+   34
+  ],
+  [
+   "transform, translate, scale, rotate | 0.075s | linear",
+   25
+  ],
+  [
+   "background-color, scale | 0.15s | cubic-bezier(0, 0, 0.2, 1)",
+   12
+  ],
+  [
+   "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to | 0.3s | cubic-bezier(0, 0, 0.2, 1)",
+   12
+  ],
+  [
+   "transform, translate, scale, rotate | 0.15s | cubic-bezier(0.4, 0, 0.2, 1)",
+   12
+  ],
+  [
+   "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to | 0.3s | cubic-bezier(0.4, 0, 0.2, 1)",
+   10
+  ],
+  [
+   "opacity, transform | 0.5s | cubic-bezier(0.22, 1, 0.36, 1)",
+   4
+  ],
+  [
+   "all | 0.3s | cubic-bezier(0.4, 0, 0.2, 1)",
+   4
+  ],
+  [
+   "opacity, filter, transform | 0.3s | cubic-bezier(0, 0, 0.2, 1)",
+   4
+  ],
+  [
+   "scale | 0.15s | cubic-bezier(0, 0, 0.2, 1)",
+   2
+  ]
+ ],
+ "looping": [
+  "self-serve-sheen 6s linear xinfinite",
+  "ploy-logo-marquee 24s linear xinfinite",
+  "payer-scroll-up 32.3s linear xinfinite",
+  "payer-scroll-up 58.9s linear xinfinite",
+  "taiga-status-halo 2.6s cubic-bezier(0.16, 1, 0.3, 1) xinfinite"
+ ],
+ "willChange": 24,
+ "sticky": 1,
+ "sections": [
+  "256px/96px",
+  "24px/24px",
+  "200px/200px",
+  "160px/160px",
+  "196px/196px",
+  "0px/0px",
+  "14px/14px",
+  "14px/14px",
+  "14px/14px",
+  "14px/14px",
+  "12px/12px",
+  "16px/16px",
+  "16px/16px",
+  "16px/16px",
+  "248px/132px",
+  "0px/132px",
+  "300px/300px",
+  "200px/0px",
+  "48px/48px",
+  "200px/200px"
+ ],
+ "surfaces": [
+  {
+   "cls": "relative.overflow-hidden.rounded-xl",
+   "w": 530,
+   "radius": "12px",
+   "bg": "oklch(0.1182 0 0)",
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.85) 0px 24px 60px -30px",
+   "border": "1px solid oklab(1 0 0 / 0.22)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "relative.overflow-hidden.rounded-xl",
+   "w": 506,
+   "radius": "12px",
+   "bg": "oklch(0.04925 0 0)",
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.85) 0px 24px 60px -30px",
+   "border": "1px solid oklab(1 0 0 / 0.1)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "relative.overflow-hidden.rounded-xl",
+   "w": 482,
+   "radius": "12px",
+   "bg": "oklch(0.04925 0 0)",
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.85) 0px 24px 60px -30px",
+   "border": "1px solid oklab(1 0 0 / 0.1)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "relative.overflow-hidden.rounded-xl",
+   "w": 458,
+   "radius": "12px",
+   "bg": "oklch(0.04925 0 0)",
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.85) 0px 24px 60px -30px",
+   "border": "1px solid oklab(1 0 0 / 0.1)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "relative.overflow-hidden.rounded-xl",
+   "w": 435,
+   "radius": "12px",
+   "bg": "oklch(0.04925 0 0)",
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.85) 0px 24px 60px -30px",
+   "border": "1px solid oklab(1 0 0 / 0.1)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "relative.overflow-hidden.rounded-xl",
+   "w": 413,
+   "radius": "12px",
+   "bg": "oklch(0.04925 0 0)",
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.85) 0px 24px 60px -30px",
+   "border": "1px solid oklab(1 0 0 / 0.1)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "relative.h-2.w-full",
+   "w": 56,
+   "radius": "3.35544e+07px",
+   "bg": "oklab(1 0 0 / 0.12)",
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.18) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.1) 0px 8px 22",
+   "border": "0px solid oklch(1 0 0)",
+   "backdrop": "blur(12px)"
+  },
+  {
+   "cls": "relative.overflow-hidden.rounded-xl",
+   "w": 0,
+   "radius": "12px",
+   "bg": "oklch(0.1182 0 0)",
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.85) 0px 18px 44px -30px",
+   "border": "1px solid oklab(1 0 0 / 0.22)",
+   "backdrop": "none"
+  }
+ ],
+ "docHeight": 14532,
+ "probed": 447,
+ "revealed": [
+  {
+   "cls": "payer-marquee-track.flex",
+   "fromOpacity": "1",
+   "fromTransform": "matrix(1, 0, 0, 1, 0, -165.566)",
+   "fromFilter": "none"
+  },
+  {
+   "cls": "payer-marquee-track.flex",
+   "fromOpacity": "1",
+   "fromTransform": "matrix(1, 0, 0, 1, 0, -165.833)",
+   "fromFilter": "none"
+  }
+ ],
+ "revealedCount": 2
+}

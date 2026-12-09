@@ -1,0 +1,194 @@
+{
+ "url": "https://www.itsasidejob.com/",
+ "ground": "rgba(0, 0, 0, 0)",
+ "h1": {
+  "fontFamily": "\"KH Teka\", system-ui, sans-serif",
+  "fontSize": "288px",
+  "fontWeight": "500",
+  "lineHeight": "288px",
+  "letterSpacing": "-20.16px",
+  "color": "rgb(17, 17, 15)"
+ },
+ "h1text": "sidejob\nsidejob",
+ "h2": {
+  "fontFamily": "\"KH Teka\", system-ui, sans-serif",
+  "fontSize": "33.12px",
+  "fontWeight": "300",
+  "lineHeight": "33.12px",
+  "letterSpacing": "-1.3248px",
+  "color": "rgb(255, 255, 255)"
+ },
+ "families": [
+  [
+   "KH Teka",
+   517
+  ]
+ ],
+ "weights": [
+  [
+   "500",
+   326
+  ],
+  [
+   "400",
+   182
+  ],
+  [
+   "300",
+   9
+  ]
+ ],
+ "colors": [
+  [
+   "rgb(17, 17, 15)",
+   265
+  ],
+  [
+   "rgb(255, 255, 255)",
+   112
+  ],
+  [
+   "oklab(0.999994 0.0000455678 0.0000200868 / 0.5)",
+   88
+  ],
+  [
+   "rgb(0, 0, 0)",
+   22
+  ],
+  [
+   "oklab(0.176815 -0.00115552 0.00385638 / 0.5)",
+   14
+  ],
+  [
+   "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+   8
+  ],
+  [
+   "oklab(0.176815 -0.00115552 0.00385638 / 0.2)",
+   6
+  ],
+  [
+   "oklab(0.176815 -0.00115552 0.00385638 / 0.3)",
+   1
+  ],
+  [
+   "rgb(255, 216, 61)",
+   1
+  ]
+ ],
+ "sizes": [
+  [
+   "17.28px",
+   192
+  ],
+  [
+   "16px",
+   172
+  ],
+  [
+   "23.04px",
+   55
+  ],
+  [
+   "33.12px",
+   45
+  ],
+  [
+   "83.52px",
+   14
+  ],
+  [
+   "288px",
+   11
+  ],
+  [
+   "14.4px",
+   10
+  ],
+  [
+   "11.52px",
+   9
+  ],
+  [
+   "158.4px",
+   6
+  ],
+  [
+   "100.8px",
+   2
+  ],
+  [
+   "144px",
+   1
+  ]
+ ],
+ "keyframes": [
+  "main-btn-line-d0a96d24 { 100% transform: scaleX(1); }"
+ ],
+ "fontfaces": [
+  "\"KH Teka\" w400",
+  "\"KH Teka\" w500"
+ ],
+ "animations": [],
+ "transitions": [
+  [
+   "opacity, scale | 0.6s, 0.8s | cubic-bezier(0.165, 0.84, 0.44, 1), cubic-bezier(0.165, 0.84, 0.44, 1)",
+   29
+  ],
+  [
+   "transform | 0.35s | cubic-bezier(0.165, 0.84, 0.44, 1)",
+   10
+  ],
+  [
+   "background-color | 0.45s | cubic-bezier(0.165, 0.84, 0.44, 1)",
+   8
+  ],
+  [
+   "padding-left | 0.45s | cubic-bezier(0.165, 0.84, 0.44, 1)",
+   8
+  ],
+  [
+   "transform, padding-right | 0.45s, 0.45s | cubic-bezier(0.165, 0.84, 0.44, 1), cubic-bezier(0.165, 0.84, 0.44, 1)",
+   8
+  ],
+  [
+   "border-radius | 0.45s | cubic-bezier(0.165, 0.84, 0.44, 1)",
+   8
+  ],
+  [
+   "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to | 0.3s | cubic-bezier(0, 0, 0.2, 1)",
+   6
+  ],
+  [
+   "border-radius, scale, rotate | 0.35s, 0.35s, 0.35s | cubic-bezier(0.165, 0.84, 0.44, 1), cubic-bezier(0.165, 0.84, 0.44, 1), cubic-bezier(0.165, 0.84, 0.44, 1)",
+   5
+  ],
+  [
+   "transform, scale | 0.45s, 0.45s | cubic-bezier(0.165, 0.84, 0.44, 1), cubic-bezier(0.165, 0.84, 0.44, 1)",
+   4
+  ],
+  [
+   "all | 0.3s | ease",
+   2
+  ],
+  [
+   "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to | 0.5s | cubic-bezier(0.165, 0.84, 0.44, 1)",
+   2
+  ],
+  [
+   "transform | 0.42s | cubic-bezier(0.22, 1, 0.36, 1)",
+   1
+  ]
+ ],
+ "looping": [],
+ "willChange": 70,
+ "sticky": 0,
+ "sections": [
+  "0px/0px"
+ ],
+ "surfaces": [],
+ "docHeight": 900,
+ "probed": 0,
+ "revealed": [],
+ "revealedCount": 0
+}

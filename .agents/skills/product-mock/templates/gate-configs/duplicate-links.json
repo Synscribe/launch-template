@@ -1,0 +1,16 @@
+{
+  "urls": [
+    "http://localhost:3100/"
+  ],
+  "scopes": [
+    "header",
+    "footer",
+    "nav"
+  ],
+  "allow": [
+    [
+      "Start billing",
+      "/contact"
+    ]
+  ]
+}

@@ -1,0 +1,171 @@
+{
+ "url": "https://www.wondermind.com/",
+ "ground": "rgb(247, 247, 247)",
+ "h1": null,
+ "h2": {
+  "fontFamily": "\"Feature Deck\", Georgia, \"Times New Roman\", times",
+  "fontSize": "36px",
+  "fontWeight": "400",
+  "lineHeight": "32px",
+  "letterSpacing": "0.36px",
+  "color": "rgb(17, 17, 17)"
+ },
+ "families": [
+  [
+   "Dazzed",
+   291
+  ],
+  [
+   "Feature Deck",
+   58
+  ],
+  [
+   "ui-sans-serif",
+   15
+  ]
+ ],
+ "weights": [
+  [
+   "500",
+   275
+  ],
+  [
+   "400",
+   73
+  ],
+  [
+   "600",
+   16
+  ]
+ ],
+ "colors": [
+  [
+   "rgb(17, 17, 17)",
+   295
+  ],
+  [
+   "rgb(247, 247, 247)",
+   51
+  ],
+  [
+   "rgb(0, 0, 0)",
+   15
+  ],
+  [
+   "rgba(247, 247, 247, 0.7)",
+   3
+  ]
+ ],
+ "sizes": [
+  [
+   "16px",
+   259
+  ],
+  [
+   "14px",
+   43
+  ],
+  [
+   "20px",
+   15
+  ],
+  [
+   "36px",
+   11
+  ],
+  [
+   "48px",
+   9
+  ],
+  [
+   "18px",
+   8
+  ],
+  [
+   "12px",
+   7
+  ],
+  [
+   "60px",
+   5
+  ],
+  [
+   "24px",
+   4
+  ],
+  [
+   "28px",
+   2
+  ],
+  [
+   "42px",
+   1
+  ]
+ ],
+ "keyframes": [
+  "spin-wm { 0% transform: rotate(1turn); | 100% transform: rotate(0deg); }",
+  "swing { 0% transform: translateY(4px); | 100% transform: translateY(-4px); }",
+  "modal { 0% opacity: 0; transform: translateY(-10px); | 100% opacity: 1; transform: translateY(0px); }",
+  "cloud-1 { 0% opacity: 0; transform: translateX(0px); | 100% opacity: 1; transform: translateX(20px); }",
+  "cloud-2 { 0% opacity: 0; transform: translateX(0px); | 100% opacity: 1; transform: translateX(-30px); }",
+  "cloud-3 { 0% opacity: 0; transform: translateX(0px); | 100% opacity: 1; transform: translateX(45px); }",
+  "scale-animation { 0% transform: scale(1); | 50% transform: scale(1.5); | 100% transform: scale(1); }"
+ ],
+ "fontfaces": [
+  "Dazzed w500",
+  "Dazzed w600",
+  "Dazzed w800",
+  "\"Feature Deck\" w400",
+  "\"Feature Deck\" w900",
+  "\"Merchant Copy\" w400"
+ ],
+ "animations": [
+  [
+   "spin-wm 80s linear xinfinite",
+   2
+  ],
+  [
+   "swing 4s ease-in-out xinfinite",
+   1
+  ],
+  [
+   "swing 5s ease-in-out xinfinite",
+   1
+  ]
+ ],
+ "transitions": [
+  [
+   "opacity, visibility | 0.25s, 0.25s | ease, ease",
+   2
+  ],
+  [
+   "transform | 0.25s | ease-in-out",
+   1
+  ],
+  [
+   "opacity | 0.1s | ease-out",
+   1
+  ],
+  [
+   "bottom, transform | 0.25s, 0.25s | ease, ease",
+   1
+  ],
+  [
+   "right | 0.3s | ease",
+   1
+  ]
+ ],
+ "looping": [
+  "swing 4s ease-in-out xinfinite",
+  "swing 5s ease-in-out xinfinite",
+  "spin-wm 80s linear xinfinite"
+ ],
+ "willChange": 5,
+ "sticky": 0,
+ "sections": [],
+ "surfaces": [],
+ "docHeight": 8897,
+ "probed": 0,
+ "revealed": [],
+ "revealedCount": 0
+}
