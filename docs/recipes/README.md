@@ -6,7 +6,7 @@ Checklist priority, guidance, and status live only in `docs/launch/checklist.jso
 
 ## Available now
 
-- [`homepage.md`](homepage.md): compose the homepage, place real proof, keep one primary action, and verify the positioning sentence.
+- [`homepage.md`](homepage.md): get the customer brief, give each homepage section one job in the story arc, place real proof, keep one primary action, and test the copy for rambling.
 - [`posthog.md`](posthog.md): configure the default client analytics integration or remove it cleanly.
 - [`use-cases.md`](use-cases.md): add validated JSON-backed pages, register React or local-file visuals, or remove the default cleanly.
 - [`blog.md`](blog.md): connect the Wisp-backed blog or remove its routes, feed, dependencies, and navigation.
