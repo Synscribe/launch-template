@@ -1,0 +1,36 @@
+{
+  "base": "http://localhost:3100",
+  "routes": [
+    "/",
+    "/contact"
+  ],
+  "tokens": {
+    "243,240,232": "paper",
+    "251,250,247": "leaf",
+    "239,236,228": "inset",
+    "75,65,57": "ink",
+    "90,71,67": "ink-2",
+    "116,103,93": "ink-3",
+    "228,223,212": "rule",
+    "42,68,48": "accent"
+  },
+  "fontFamily": "Inter",
+  "maxWeight": 500,
+  "emphasisRGB": [
+    42,
+    68,
+    48
+  ],
+  "tokenScope": ".client-scope",
+  "scopeVar": "--c-ink",
+  "bannedCopy": [
+    "\\bfree plan\\b",
+    "\\bstart free\\b",
+    "\\bfree tier\\b",
+    "\\btrial\\b"
+  ],
+  "bannedCopyCaseSensitive": [
+    "\\bBound\\b",
+    "\\bSubmitted\\b"
+  ]
+}

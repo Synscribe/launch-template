@@ -1,0 +1,373 @@
+{
+ "url": "https://grida.co/",
+ "maxScroll": 12219,
+ "steps": 40,
+ "tagged": 259,
+ "scroller": "window",
+ "moverCount": 210,
+ "movers": [
+  {
+   "el": "div.dark.home-module__2dzOCa__creativeChapter",
+   "size": "395×301",
+   "tags": [
+    "resize 395×301→1440×6650",
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.9,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.fx-section-module__4hKWvq__stage",
+   "size": "1440×6650",
+   "tags": [
+    "resize 1200×500→1440×6650"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-journey-module__xzdebG__layerSelection",
+   "size": "416×415",
+   "tags": [
+    "resize 253×193→1440×900",
+    "fade 0→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-journey-module__xzdebG__layerSelection",
+   "size": "705×569",
+   "tags": [
+    "resize 193×124→1440×758",
+    "fade 0→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-journey-module__xzdebG__worldShade",
+   "size": "261×199",
+   "tags": [
+    "resize 261×199→1440×900",
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.9,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-journey-module__xzdebG__worldLayer",
+   "size": "118×62",
+   "tags": [
+    "resize 118×62→1440×900"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-journey-module__xzdebG__worldLayer",
+   "size": "188×43",
+   "tags": [
+    "resize 188×43→1440×900"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-journey-module__xzdebG__worldImage",
+   "size": "188×97",
+   "tags": [
+    "resize 188×97→1440×900"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-journey-module__xzdebG__worldLayer",
+   "size": "253×193",
+   "tags": [
+    "resize 253×193→1440×900"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-journey-module__xzdebG__worldLayer",
+   "size": "416×415",
+   "tags": [
+    "resize 261×199→1440×900"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-journey-module__xzdebG__layerSelection",
+   "size": "366×111",
+   "tags": [
+    "resize 261×108→1440×489",
+    "fade 0→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-journey-module__xzdebG__worldArtwork",
+   "size": "233×254",
+   "tags": [
+    "resize 233×254→1440×900",
+    "rotate 5°"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-journey-module__xzdebG__worldLayer",
+   "size": "395×301",
+   "tags": [
+    "resize 308×235→1440×900"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-journey-module__xzdebG__layerSelection",
+   "size": "253×193",
+   "tags": [
+    "resize 253×56→1440×261",
+    "fade 0→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-journey-module__xzdebG__layerSelection",
+   "size": "395×301",
+   "tags": [
+    "resize 308×91→1440×348",
+    "fade 0→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.fx-section-module__4hKWvq__tabs",
+   "size": "185×76",
+   "tags": [
+    "resize 185×76→1200×691"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "p.fx-section-module__4hKWvq__prompt",
+   "size": "1200×647",
+   "tags": [
+    "resize 207×76→1200×647"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.fx-section-module__4hKWvq__node.fx-section-module__4",
+   "size": "1200×647",
+   "tags": [
+    "resize 235×196→1200×647",
+    "moveY 42px"
+   ],
+   "scrollLinked": 0.9,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "img.fx-section-module__4hKWvq__image",
+   "size": "1200×691",
+   "tags": [
+    "resize 214×200→1200×691"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.fx-section-module__4hKWvq__panels",
+   "size": "598×127",
+   "tags": [
+    "resize 598×127→1200×647",
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.9,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div#radix-_R_1ilbsnpivb_-content-design.flex-1.outline-n",
+   "size": "705×569",
+   "tags": [
+    "resize 0×0→705×569"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "section#fx.dark.fx-section-module__4hKWvq__section",
+   "size": "705×569",
+   "tags": [
+    "resize 705×569→1440×1070"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-journey-module__xzdebG__workflowSteps",
+   "size": "261×108",
+   "tags": [
+    "resize 261×108→705×569",
+    "fade 0→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div#radix-_R_ipbsnpivb_-content-game.fx-section-module__",
+   "size": "598×83",
+   "tags": [
+    "resize 598×83→1200×647"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.fx-section-module__4hKWvq__grid",
+   "size": "1440×1070",
+   "tags": [
+    "resize 1200×500→1440×1070",
+    "fade 0.5→1"
+   ],
+   "scrollLinked": 0.9,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div#radix-_R_ipbsnpivb_-content-materials.fx-section-mod",
+   "size": "548×487",
+   "tags": [
+    "resize 548×487→1200×647",
+    "moveY 60px"
+   ],
+   "scrollLinked": 0.9,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.fx-section-module__4hKWvq__outputArt",
+   "size": "1200×500",
+   "tags": [
+    "resize 534×417→1200×500",
+    "fade 0.5→1"
+   ],
+   "scrollLinked": 0.9,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.fx-section-module__4hKWvq__node.fx-section-module__4",
+   "size": "1200×500",
+   "tags": [
+    "resize 548×487→1200×500",
+    "moveY 60px"
+   ],
+   "scrollLinked": 0.9,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-journey-module__xzdebG__worldTitle",
+   "size": "253×193",
+   "tags": [
+    "resize 253×127→598×193",
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.9,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.fx-section-module__4hKWvq__node.fx-section-module__4",
+   "size": "720×94",
+   "tags": [
+    "resize 230×94→720×274",
+    "moveY 24px"
+   ],
+   "scrollLinked": 0.9,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.fx-section-module__4hKWvq__gameLayer",
+   "size": "207×76",
+   "tags": [
+    "resize 207×76→534×417"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.fx-section-module__4hKWvq__referenceImage",
+   "size": "720×58",
+   "tags": [
+    "resize 214×58→720×200"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.fx-section-module__4hKWvq__gameLayer",
+   "size": "235×196",
+   "tags": [
+    "resize 235×196→534×417",
+    "moveY 42px"
+   ],
+   "scrollLinked": 0.9,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.fx-section-module__4hKWvq__intro",
+   "size": "185×132",
+   "tags": [
+    "resize 185×94→720×132"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "h2#fx-heading.fx-section-module__4hKWvq__heading",
+   "size": "154×61",
+   "tags": [
+    "resize 154×58→720×61"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.fx-section-module__4hKWvq__gameLayer",
+   "size": "214×200",
+   "tags": [
+    "resize 214×200→534×417"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  }
+ ],
+ "frost": [],
+ "pins": [
+  {
+   "el": "div.canvas-journey-module__xzdebG__stage",
+   "runsPx": 1665,
+   "screens": 1.9,
+   "top": "0px"
+  },
+  {
+   "el": "div.fx-world-section-module__TxMrUW__stage",
+   "runsPx": 1620,
+   "screens": 1.8,
+   "top": "0px"
+  },
+  {
+   "el": "div.models-section-module__JiVUHa__stage",
+   "runsPx": 2160,
+   "screens": 2.4,
+   "top": "0px"
+  }
+ ]
+}

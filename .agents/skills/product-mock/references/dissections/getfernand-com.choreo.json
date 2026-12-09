@@ -1,0 +1,364 @@
+{
+ "url": "https://getfernand.com/",
+ "maxScroll": 13483,
+ "steps": 40,
+ "tagged": 220,
+ "scroller": "window",
+ "moverCount": 184,
+ "movers": [
+  {
+   "el": "div.u--flex.footer__border",
+   "size": "181×3635",
+   "tags": [
+    "resize 181×417→1440×3635"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.wrapper",
+   "size": "181×145",
+   "tags": [
+    "resize 181×145→181×3635"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.fernand__backdrop",
+   "size": "182×137",
+   "tags": [
+    "fixed layer",
+    "resize 182×137→400×700",
+    "scale 0.00→1.00",
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.08,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "div.u--center",
+   "size": "410×200",
+   "tags": [
+    "resize 410×200→1440×1215"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "h2",
+   "size": "252×88",
+   "tags": [
+    "resize 252×88→1440×868"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "p.subtext.u--mb64",
+   "size": "720×95",
+   "tags": [
+    "resize 720×95→1440×1330"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "p.subtext",
+   "size": "469×70",
+   "tags": [
+    "resize 469×70→1440×1033"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "p.subtext",
+   "size": "720×95",
+   "tags": [
+    "resize 720×95→1440×1268"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.channels__card",
+   "size": "2050×256",
+   "tags": [
+    "resize 300×256→2050×256"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "h2",
+   "size": "247×60",
+   "tags": [
+    "resize 247×60→1440×490"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "h2",
+   "size": "486×326",
+   "tags": [
+    "resize 486×326→1440×964"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "img.integrations__full-img",
+   "size": "600×52",
+   "tags": [
+    "resize 600×52→1440×791"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.cdata__layout",
+   "size": "186×66",
+   "tags": [
+    "resize 186×66→1440×379"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.widget-pg__preview--default.widget-pg__preview",
+   "size": "1330×838",
+   "tags": [
+    "resize 600×52→1330×838"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.screenshot__video-wrap",
+   "size": "1330×842",
+   "tags": [
+    "resize 600×78→1330×842"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.screenshot__video-wrap",
+   "size": "1330×810",
+   "tags": [
+    "resize 600×52→1330×810"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "h2",
+   "size": "640×56",
+   "tags": [
+    "resize 640×56→1440×742"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.u--center",
+   "size": "362×164",
+   "tags": [
+    "resize 362×164→1290×681"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.automate__cols",
+   "size": "392×403",
+   "tags": [
+    "resize 392×403→1440×729"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.widget-pg__outer--default.widget-pg__outer--right",
+   "size": "600×52",
+   "tags": [
+    "resize 600×52→1290×612"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "video#ai-video.screenshot__video",
+   "size": "600×52",
+   "tags": [
+    "resize 600×52→1290×600"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "video#kb-video.screenshot__video",
+   "size": "600×78",
+   "tags": [
+    "resize 600×78→1290×590"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "blockquote.testimonial",
+   "size": "417×153",
+   "tags": [
+    "resize 417×153→1440×293"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div#v-0-10.ai-setup__menu",
+   "size": "1392×308",
+   "tags": [
+    "resize 479×76→1392×308"
+   ],
+   "scrollLinked": 0.85,
+   "kind": "mixed"
+  },
+  {
+   "el": "header.transit.transit--slow",
+   "size": "1440×72",
+   "tags": [
+    "pinned 12809px (14.2 screens)"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "blockquote.testimonial",
+   "size": "410×200",
+   "tags": [
+    "resize 410×200→1440×293"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.wpg-header",
+   "size": "1288×520",
+   "tags": [
+    "resize 252×435→1288×520"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.card.u--grow",
+   "size": "1290×268",
+   "tags": [
+    "resize 234×238→1290×268"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.u--flex.sm--flex-column",
+   "size": "252×97",
+   "tags": [
+    "resize 252×90→1288×97"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "p.subtext.u--mb64",
+   "size": "1330×1215",
+   "tags": [
+    "resize 1290×216→1330×1215"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.channels__track",
+   "size": "600×78",
+   "tags": [
+    "resize 600×78→1440×264"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.feat3__agent.feat3__agent--main",
+   "size": "417×417",
+   "tags": [
+    "resize 250×250→417×417",
+    "scale 1.00→1.16",
+    "fade 0.2→1",
+    "moveY 154px",
+    "moveX 154px"
+   ],
+   "scrollLinked": 0,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "p",
+   "size": "1440×868",
+   "tags": [
+    "resize 680×628→1440×868"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "pre.ai-setup__preview-text",
+   "size": "544×52",
+   "tags": [
+    "resize 181×52→544×312",
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.23,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "div.integrations__visual",
+   "size": "1440×1033",
+   "tags": [
+    "resize 1330×194→1440×1033"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div",
+   "size": "600×52",
+   "tags": [
+    "resize 600×52→1290×288"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  }
+ ],
+ "frost": [
+  [
+   "saturate(1.00078) blur(0.00489099px) | bg rgba(255, 255, 255, 0) | border 0px rgb(19, 30, 64) | radius 0px | shadow rgba(25, 30, 90, 0) 0px -1px 0px 0px inset",
+   1
+  ],
+  [
+   "blur(8px) | bg rgba(255, 255, 255, 0.34) | border 0px rgb(133, 139, 166) | radius 8px | shadow rgba(18, 55, 105, 0.02) 0px 1px 1px 0px, rgba(18, 55, 105, 0.06) 0px 0px 0px 1px",
+   1
+  ],
+  [
+   "blur(10px) | bg rgba(255, 255, 255, 0.72) | border 1px rgba(255, 255, 255, 0.6) | radius 20px | shadow none",
+   1
+  ]
+ ],
+ "pins": [
+  {
+   "el": "header.transit.transit--slow",
+   "runsPx": 14312,
+   "screens": 15.9,
+   "top": "11.9883px"
+  }
+ ]
+}

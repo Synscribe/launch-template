@@ -1,0 +1,366 @@
+{
+ "url": "https://www.titan.com/",
+ "maxScroll": 17068,
+ "steps": 40,
+ "tagged": 218,
+ "scroller": "window",
+ "moverCount": 33,
+ "movers": [
+  {
+   "el": "nav.site-nav.pointer-events-none",
+   "size": "1440×112",
+   "tags": [
+    "fixed layer",
+    "resize 1440×112→1440×183",
+    "moveY 785px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.bg-brand-100/30.lg:bg-brand-100/75",
+   "size": "800×456",
+   "tags": [
+    "moveY 678px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.bg-brand-70.relative",
+   "size": "776×447",
+   "tags": [
+    "moveY 674px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.mt-12.w-full",
+   "size": "1440×459",
+   "tags": [
+    "fade 0→1",
+    "moveY 305px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.mx-auto.mt-8",
+   "size": "1024×626",
+   "tags": [
+    "fade 0→1",
+    "moveY 263px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "span.nav-ink-mask.nav-logo-type",
+   "size": "230×52",
+   "tags": [
+    "resize 230×52→596×135",
+    "fade 0→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "span.nav-ink-mask.nav-logo-type",
+   "size": "230×52",
+   "tags": [
+    "resize 230×52→596×135",
+    "fade 0→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.mt-12.w-full",
+   "size": "1192×456",
+   "tags": [
+    "fade 0→1",
+    "moveY 236px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.nav-intro-curtain.pointer-events-none",
+   "size": "1440×900",
+   "tags": [
+    "fixed layer",
+    "resize 1440×183→1440×900"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "h2.text-h1.md:text-display",
+   "size": "561×66",
+   "tags": [
+    "moveY 305px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.flex.flex-col",
+   "size": "589×150",
+   "tags": [
+    "moveY 263px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.nav-intro-brand.pointer-events-auto",
+   "size": "230×52",
+   "tags": [
+    "resize 230×52→596×135"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "a.nav-layer.nav-layer-below",
+   "size": "230×52",
+   "tags": [
+    "resize 230×52→596×135"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "a.nav-layer.nav-layer-above",
+   "size": "230×52",
+   "tags": [
+    "resize 230×52→596×135"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.flex.flex-col",
+   "size": "478×204",
+   "tags": [
+    "moveY 236px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "a.items-center.justify-center",
+   "size": "125×52",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "a.items-center.justify-center",
+   "size": "125×52",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.overflow-hidden.rounded-2xl",
+   "size": "290×327",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.overflow-hidden.rounded-2xl",
+   "size": "290×237",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.bg-brand-100.aspect-square",
+   "size": "580×580",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.overflow-hidden.rounded-2xl",
+   "size": "290×384",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.relative.overflow-hidden",
+   "size": "290×180",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.bg-brand-100.invisible",
+   "size": "1440×900",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.absolute.inset-0",
+   "size": "1440×900",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.invisible.absolute",
+   "size": "1440×900",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "li.flex.min-w-0",
+   "size": "298×249",
+   "tags": [
+    "fade 0.33→1",
+    "moveY 16px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.sticky.top-0",
+   "size": "1440×900",
+   "tags": [
+    "pinned 1706px (1.9 screens)"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "li.flex.min-w-0",
+   "size": "298×249",
+   "tags": [
+    "fade 0.68→1"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.bg-brand-100.relative",
+   "size": "1440×900",
+   "tags": [
+    "pinned 1281px (1.4 screens)"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.bg-brand-100.relative",
+   "size": "1440×900",
+   "tags": [
+    "pinned 1280px (1.4 screens)"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.pointer-events-none.relative",
+   "size": "1248×112",
+   "tags": [
+    "resize 1248×112→1248×183"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "li.flex.min-w-0",
+   "size": "298×249",
+   "tags": [
+    "fade 0.84→1"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "li.flex.min-w-0",
+   "size": "298×249",
+   "tags": [
+    "fade 0.9→1"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  }
+ ],
+ "frost": [
+  [
+   "blur(12px) | bg oklab(0.995159 -0.00246048 0.00474834 / 0.2) | border 0px rgb(226, 226, 222) | radius 3.35544e+07px | shadow none",
+   1
+  ],
+  [
+   "blur(16px) | bg oklab(0.174657 0.00201744 0.0048485 / 0.15) | border 0px rgb(226, 226, 222) | radius 0px | shadow none",
+   1
+  ],
+  [
+   "blur(4px) | bg oklab(0.622479 -0.00123188 0.00425968 / 0.1) | border 0px rgb(226, 226, 222) | radius 3.35544e+07px | shadow none",
+   1
+  ],
+  [
+   "blur(128px) | bg oklab(0.174657 0.00201744 0.0048485 / 0.75) | border 0px rgb(226, 226, 222) | radius 16px | shadow none",
+   1
+  ]
+ ],
+ "pins": [
+  {
+   "el": "div.sticky.top-0",
+   "runsPx": 2250,
+   "screens": 2.5,
+   "top": "0px"
+  },
+  {
+   "el": "div.flex.flex-col",
+   "runsPx": 562,
+   "screens": 0.6,
+   "top": "0px"
+  },
+  {
+   "el": "div.bg-brand-100.relative",
+   "runsPx": 1800,
+   "screens": 2,
+   "top": "0px"
+  },
+  {
+   "el": "div.flex.flex-col",
+   "runsPx": 630,
+   "screens": 0.7,
+   "top": "0px"
+  },
+  {
+   "el": "div.bg-brand-100.relative",
+   "runsPx": 1800,
+   "screens": 2,
+   "top": "0px"
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "url": "https://mymind.com/",
+ "maxScroll": 18090,
+ "steps": 40,
+ "tagged": 420,
+ "scroller": "window",
+ "moverCount": 7,
+ "movers": [
+  {
+   "el": "img.is-content",
+   "size": "630×288",
+   "tags": [
+    "moveY 100px"
+   ],
+   "scrollLinked": 0.9,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "img.is-content",
+   "size": "630×281",
+   "tags": [
+    "moveY 85px"
+   ],
+   "scrollLinked": 0.9,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "img.is-content",
+   "size": "742×294",
+   "tags": [
+    "moveY 68px"
+   ],
+   "scrollLinked": 0.92,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "img.is-content",
+   "size": "630×261",
+   "tags": [
+    "moveY 42px"
+   ],
+   "scrollLinked": 0.95,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "img.is-content",
+   "size": "630×233",
+   "tags": [
+    "moveY 40px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.is-content.has-lg",
+   "size": "853×840",
+   "tags": [
+    "moveY 40px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "span.font_6h01e62mq",
+   "size": "474×82",
+   "tags": [
+    "resize 415×82→474×82"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  }
+ ],
+ "frost": [],
+ "pins": []
+}

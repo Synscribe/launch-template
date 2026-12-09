@@ -1,0 +1,222 @@
+{
+ "url": "https://www.titan.com/",
+ "ground": "rgb(253, 254, 250)",
+ "h1": {
+  "fontFamily": "neueMontreal, \"neueMontreal Fallback\"",
+  "fontSize": "24px",
+  "fontWeight": "400",
+  "lineHeight": "30px",
+  "letterSpacing": "normal",
+  "color": "rgb(253, 254, 250)"
+ },
+ "h1text": "The wealth manager for tech professionals.",
+ "h2": {
+  "fontFamily": "neueMontreal, \"neueMontreal Fallback\"",
+  "fontSize": "24px",
+  "fontWeight": "400",
+  "lineHeight": "30px",
+  "letterSpacing": "normal",
+  "color": "rgb(18, 16, 14)"
+ },
+ "families": [
+  [
+   "neueMontreal",
+   283
+  ]
+ ],
+ "weights": [
+  [
+   "400",
+   283
+  ]
+ ],
+ "colors": [
+  [
+   "rgb(18, 16, 14)",
+   174
+  ],
+  [
+   "rgb(135, 135, 132)",
+   36
+  ],
+  [
+   "rgb(64, 62, 60)",
+   30
+  ],
+  [
+   "rgb(253, 254, 250)",
+   14
+  ],
+  [
+   "rgb(246, 247, 243)",
+   5
+  ],
+  [
+   "rgb(89, 87, 85)",
+   5
+  ],
+  [
+   "rgb(29, 27, 25)",
+   5
+  ],
+  [
+   "rgb(0, 0, 0)",
+   4
+  ],
+  [
+   "lab(7.78201 -0.0000149012 0)",
+   4
+  ],
+  [
+   "rgb(42, 40, 38)",
+   4
+  ],
+  [
+   "rgb(226, 226, 222)",
+   2
+  ]
+ ],
+ "sizes": [
+  [
+   "14px",
+   156
+  ],
+  [
+   "16px",
+   60
+  ],
+  [
+   "20px",
+   24
+  ],
+  [
+   "10px",
+   16
+  ],
+  [
+   "48px",
+   15
+  ],
+  [
+   "24px",
+   7
+  ],
+  [
+   "12px",
+   4
+  ],
+  [
+   "28px",
+   1
+  ]
+ ],
+ "keyframes": [
+  "progress-grow-x { 0% transform: scaleX(0); | 100% transform: scaleX(1); }",
+  "logo-scroll { 0% transform: translate(0px); | 100% transform: translate(-50%); }",
+  "infiniteCarousel { 0% transform: translateY(-100%); | 100% transform: translateY(0%); }",
+  "fadeIn { 0% opacity: 0; | 100% opacity: 1; }",
+  "rotating-circle { 0% transform: rotate(0deg); | 100% transform: rotate(360deg); }",
+  "nav-intro-fade-in { 0% opacity: 0; | 100% opacity: 1; }",
+  "nav-intro-fade-out { 0% opacity: 1; | 100% opacity: 0; visibility: hidden; }",
+  "enter { 0% opacity: var(--tw-enter-opacity,1); transform: translate3d(var(--tw-enter-translate-x,0),var(--tw-enter-translate-y,0),0)scale3d(var(--tw-enter-scale,1),var(--tw-enter-scale,1),var(--tw-enter-scale,1))rotate(var(--tw-enter-rotate,0)); filter: blur(var(--tw-enter-blur,0)); }",
+  "exit { 100% opacity: var(--tw-exit-opacity,1); transform: translate3d(var(--tw-exit-translate-x,0),var(--tw-exit-translate-y,0),0)scale3d(var(--tw-exit-scale,1),var(--tw-exit-scale,1),var(--tw-exit-scale,1))rotate(var(--tw-exit-rotate,0)); filter: blur(var(--tw-exit-blur,0)); }",
+  "accordion-down { 0% height: 0px; | 100% height: var(--radix-accordion-content-height,var(--bits-accordion-content-height,var(--reka-accordion-content-height,var(--kb-accordion-content-height,var(--ngp-accordion-content-height,auto))))); }",
+  "accordion-up { 0% height: var(--radix-accordion-content-height,var(--bits-accordion-content-height,var(--reka-accordion-content-height,var(--kb-accordion-content-height,var(--ngp-accordion-content-height,auto))))); | 100% height: 0px; }"
+ ],
+ "fontfaces": [
+  "neueMontreal w400",
+  "neueMontreal w600",
+  "\"neueMontreal Fallback\" w"
+ ],
+ "animations": [
+  [
+   "accordion-up 0.2s ease-out x1",
+   11
+  ],
+  [
+   "enter 1s ease x1",
+   8
+  ],
+  [
+   "nav-intro-fade-in 0.5s ease-in-out x1",
+   2
+  ],
+  [
+   "nav-intro-fade-out 0.5s ease-in-out x1",
+   1
+  ],
+  [
+   "progress-grow-x 10s linear x1",
+   1
+  ]
+ ],
+ "transitions": [
+  [
+   "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to | 0.15s | cubic-bezier(0.4, 0, 0.2, 1)",
+   35
+  ],
+  [
+   "opacity | 0.7s | cubic-bezier(0.4, 0, 0.2, 1)",
+   16
+  ],
+  [
+   "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to | 0.3s | cubic-bezier(0.4, 0, 0.2, 1)",
+   14
+  ],
+  [
+   "color, background-color, border-color, box-shadow, opacity | 0.3s | cubic-bezier(0, 0, 0.2, 1)",
+   12
+  ],
+  [
+   "all | 0.15s | cubic-bezier(0.4, 0, 0.2, 1)",
+   11
+  ],
+  [
+   "opacity | 1s | cubic-bezier(0.4, 0, 0.2, 1)",
+   8
+  ],
+  [
+   "all | 1s | ease",
+   8
+  ],
+  [
+   "opacity | 0.5s | cubic-bezier(0.4, 0, 0.2, 1)",
+   6
+  ],
+  [
+   "filter | 0.3s | ease-out",
+   4
+  ],
+  [
+   "transform | 0.3s | ease",
+   4
+  ],
+  [
+   "height, margin-top | 0.3s, 0.3s | ease, ease",
+   2
+  ],
+  [
+   "scale, filter | 0.2s, 0.2s | ease-out, ease-out",
+   2
+  ]
+ ],
+ "looping": [],
+ "willChange": 0,
+ "sticky": 5,
+ "sections": [
+  "40px/40px",
+  "0px/0px",
+  "112px/0px",
+  "0px/0px",
+  "0px/0px",
+  "168px/168px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px"
+ ],
+ "surfaces": [],
+ "docHeight": 17968,
+ "probed": 78,
+ "revealed": [],
+ "revealedCount": 0
+}

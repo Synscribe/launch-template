@@ -1,0 +1,199 @@
+{
+ "url": "https://onepagelove.com/vestris",
+ "ground": "rgba(0, 0, 0, 0)",
+ "h1": {
+  "fontFamily": "Geist, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+  "fontSize": "36px",
+  "fontWeight": "500",
+  "lineHeight": "42px",
+  "letterSpacing": "-1.4px",
+  "color": "rgb(45, 37, 31)"
+ },
+ "h1text": "Vestris",
+ "h2": {
+  "fontFamily": "Geist, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+  "fontSize": "24px",
+  "fontWeight": "500",
+  "lineHeight": "30px",
+  "letterSpacing": "-0.8px",
+  "color": "rgb(45, 37, 31)"
+ },
+ "families": [
+  [
+   "Geist",
+   389
+  ],
+  [
+   "Geist Mono",
+   44
+  ],
+  [
+   "Times",
+   5
+  ]
+ ],
+ "weights": [
+  [
+   "400",
+   419
+  ],
+  [
+   "500",
+   17
+  ],
+  [
+   "600",
+   2
+  ]
+ ],
+ "colors": [
+  [
+   "rgb(126, 104, 88)",
+   189
+  ],
+  [
+   "rgb(45, 37, 31)",
+   174
+  ],
+  [
+   "rgb(155, 129, 111)",
+   46
+  ],
+  [
+   "rgb(217, 79, 92)",
+   13
+  ],
+  [
+   "rgb(176, 155, 141)",
+   9
+  ],
+  [
+   "rgb(255, 255, 255)",
+   5
+  ],
+  [
+   "rgb(0, 0, 0)",
+   2
+  ]
+ ],
+ "sizes": [
+  [
+   "12.75px",
+   168
+  ],
+  [
+   "12px",
+   159
+  ],
+  [
+   "14px",
+   81
+  ],
+  [
+   "17px",
+   19
+  ],
+  [
+   "21px",
+   6
+  ],
+  [
+   "24px",
+   3
+  ],
+  [
+   "36px",
+   1
+  ],
+  [
+   "32px",
+   1
+  ]
+ ],
+ "keyframes": [
+  "dropFadeIn { 0% opacity: 0; transform: translateY(-4px); | 100% opacity: 1; transform: translateY(0px); }",
+  "reveal { 0% transform: scale(0.001); | 100% transform: scale(1); }",
+  "slide { 100% transform: translateX(1.5em); }",
+  "thumbFadeIn { 0% opacity: 0; | 100% opacity: 1; }",
+  "opl-hero-fan { 0% opacity: 0; transform: translate(-50%, calc(-50% + 24px)) rotate(0deg) scale(0.86); | 38% opacity: 1; | 100% opacity: 1; transform: var(--card-rest); }",
+  "opl-mcp-caret { 50% opacity: 0; }",
+  "opl-mcp-search { 50% opacity: 0.3; }",
+  "opl-select-appear { 0% opacity: 0; transform: translateY(-4px); | 100% opacity: 1; transform: translateY(0px); }"
+ ],
+ "fontfaces": [
+  "Geist w400",
+  "Geist w500",
+  "Geist w600",
+  "Geist w700",
+  "\"Geist Mono\" w400"
+ ],
+ "animations": [
+  [
+   "thumbFadeIn 0.35s ease x1",
+   12
+  ]
+ ],
+ "transitions": [
+  [
+   "opacity | 1s | ease",
+   24
+  ],
+  [
+   "color | 1s | ease",
+   20
+  ],
+  [
+   "color | 0.15s | ease",
+   19
+  ],
+  [
+   "top | 0.25s | ease",
+   18
+  ],
+  [
+   "color, background-color, border | 1s | ease",
+   14
+  ],
+  [
+   "box-shadow | 1s | ease",
+   12
+  ],
+  [
+   "fill, color | 1s | ease",
+   6
+  ],
+  [
+   "border-color | 0.2s | ease",
+   6
+  ],
+  [
+   "background-color, border-color | 0.15s, 0.15s | ease, ease",
+   5
+  ],
+  [
+   "background, color | 0.2s, 0.2s | ease, ease",
+   5
+  ],
+  [
+   "opacity, visibility, max-height | 0.12s, 0.12s, 0.26s | ease, ease, cubic-bezier(0.4, 0, 0.2, 1)",
+   4
+  ],
+  [
+   "color, background-color | 1s | ease",
+   2
+  ]
+ ],
+ "looping": [],
+ "willChange": 0,
+ "sticky": 2,
+ "sections": [
+  "0px/0px",
+  "0px/0px",
+  "0px/0px"
+ ],
+ "surfaces": [],
+ "docHeight": 6732,
+ "probed": 57,
+ "revealed": [],
+ "revealedCount": 0
+}
