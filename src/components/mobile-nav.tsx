@@ -114,12 +114,6 @@ export function MobileNav({ navigation, primaryAction }: MobileNavProps) {
               className="mt-3 flex items-center justify-between rounded-xl bg-signal px-3 py-2.5 text-sm font-semibold text-white"
               href={primaryAction.href}
               onClick={() => setOpen(false)}
-              target={
-                primaryAction.href.startsWith("http") ? "_blank" : undefined
-              }
-              rel={
-                primaryAction.href.startsWith("http") ? "noreferrer" : undefined
-              }
             >
               {primaryAction.label}
               <ArrowRightIcon className="size-4" aria-hidden="true" />

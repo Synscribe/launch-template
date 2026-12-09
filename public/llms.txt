@@ -8,7 +8,7 @@
 
 ## Explore Launch Template
 
-- [Launch Template](https://agenticwebsite.io/): See how the template combines bespoke design freedom with practical routing, technical SEO, migration, analytics, and launch safeguards.
+- [Launch Template](https://agenticwebsite.io/): See how founders use this free AI website template with Claude or Codex to start a new site or clone an existing one, with SEO setup and launch checks included.
 - [Website launch use cases](https://agenticwebsite.io/uses): Compare the template's approaches to migrations, SaaS rebuilds, startup launches, and search-focused landing pages.
 
 ## Choose a launch path

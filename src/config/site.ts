@@ -15,7 +15,7 @@ export type FooterNavigationGroup = {
 export const siteConfig = Object.freeze({
   name: "Launch Template",
   description:
-    "Launch Template is a free Next.js website template that helps founders use AI agents to build, migrate, optimize, and maintain a production website.",
+    "Launch Template is a free AI website template for founders who want Claude or Codex to build, clone, and launch their Next.js website.",
   url: env.siteUrl,
   locale: "en-SG",
   primaryAction: {
@@ -23,10 +23,9 @@ export const siteConfig = Object.freeze({
     href: "https://github.com/Synscribe/launch-template",
   },
   navigation: [
-    { label: "How it works", href: "/#how-it-works" },
-    { label: "Compare", href: "/#compare" },
-    { label: "Pricing", href: "/#pricing" },
+    { label: "Use Cases", href: "/uses" },
     { label: "Blog", href: "/blog" },
+    { label: "Contact", href: "/contact" },
   ] satisfies NavigationItem[],
   footerNavigation: [
     {

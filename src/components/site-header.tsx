@@ -8,6 +8,11 @@ import { defaultOrganizationLogoPath } from "@/lib/seo";
 
 import { MobileNav } from "./mobile-nav";
 
+const primaryAction = {
+  href: "/contact",
+  label: "Launch Website",
+} as const;
+
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-ink/10 bg-canvas/85 backdrop-blur-xl">
@@ -45,23 +50,21 @@ export function SiteHeader() {
 
         <div className="hidden md:block">
           <Link
-            href={siteConfig.primaryAction.href}
-            target="_blank"
-            rel="noreferrer"
+            href={primaryAction.href}
             className={buttonVariants({
               size: "sm",
               className:
                 "h-auto rounded-full bg-signal px-4 py-2 text-sm font-semibold text-white shadow-[0_8px_28px_rgba(224,78,34,0.22)] hover:-translate-y-0.5 hover:bg-signal-strong",
             })}
           >
-            {siteConfig.primaryAction.label}
+            {primaryAction.label}
             <ArrowRightIcon data-icon="inline-end" aria-hidden="true" />
           </Link>
         </div>
 
         <MobileNav
           navigation={siteConfig.navigation}
-          primaryAction={siteConfig.primaryAction}
+          primaryAction={primaryAction}
         />
       </div>
     </header>

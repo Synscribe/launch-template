@@ -1,11 +1,16 @@
+/* Route-local styling for the homepage. Colors come from the token block in
+   globals.css; nothing here introduces a second palette. */
+
+/* ---------- Hero ---------- */
+
 .hero {
   position: relative;
   overflow: hidden;
   background:
     radial-gradient(
-      circle at 76% 20%,
-      rgba(191, 227, 209, 0.55),
-      transparent 27rem
+      60rem 34rem at 82% 8%,
+      color-mix(in srgb, var(--mint) 62%, transparent),
+      transparent 70%
     ),
     linear-gradient(180deg, var(--paper) 0%, var(--canvas) 100%);
 }
@@ -18,7 +23,7 @@
     linear-gradient(rgba(23, 32, 31, 0.035) 1px, transparent 1px),
     linear-gradient(90deg, rgba(23, 32, 31, 0.035) 1px, transparent 1px);
   background-size: 44px 44px;
-  mask-image: linear-gradient(to bottom, black, transparent 82%);
+  mask-image: linear-gradient(to bottom, black, transparent 70%);
   content: "";
 }
 
@@ -27,152 +32,1146 @@
   z-index: 1;
 }
 
-.kicker {
+.hero h1 em {
+  font-style: italic;
+  letter-spacing: -0.035em;
+}
+
+/* ---------- Hero demo: prompt in, website out ---------- */
+
+.demo {
+  position: relative;
+  padding: 0 0 5.5rem 2.5rem;
+}
+
+.browser {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  background: var(--paper);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 40px 90px rgba(18, 32, 30, 0.16);
+}
+
+.browserBar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--canvas);
+  padding: 0.7rem 0.9rem;
+}
+
+.dots {
   display: inline-flex;
+  gap: 0.35rem;
+}
+
+.dots i {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+
+.url {
+  flex: 1;
+  border-radius: 999px;
+  background: var(--paper);
+  padding: 0.3rem 0.9rem;
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.live::before {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--mint-strong);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mint) 70%, transparent);
+  content: "";
+}
+
+.site {
+  padding: 1.1rem 1.4rem 1.5rem;
+}
+
+.siteNav {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.siteLogo {
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 0.35rem;
+  background: var(--ink);
+}
+
+.siteName {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.siteLinks {
+  display: flex;
+  flex: 1;
+  justify-content: flex-end;
+  gap: 0.7rem;
+}
+
+.siteLinks i,
+.siteLines i {
+  height: 0.4rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 13%, transparent);
+}
+
+.siteLinks i {
+  width: 2rem;
+}
+
+.siteButton {
+  width: 3.6rem;
+  height: 1.35rem;
+  border-radius: 999px;
+  background: var(--signal);
+}
+
+.siteTitle {
+  margin-top: 2.1rem;
+  max-width: 17ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 2.7vw, 2.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.siteLines {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.1rem;
+}
+
+.siteLines i:first-child {
+  width: 68%;
+}
+
+.siteLines i:last-child {
+  width: 46%;
+}
+
+.siteCards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.7rem;
+  margin-top: 1.6rem;
+}
+
+.siteCards span {
+  height: 7.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: var(--canvas);
+}
+
+.siteCards span:first-child {
+  background: var(--mint);
+}
+
+.siteCards span:last-child {
+  background: color-mix(in srgb, var(--signal) 16%, var(--paper));
+}
+
+.readChips {
+  position: absolute;
+  right: -1.1rem;
+  bottom: 1rem;
+  z-index: 2;
+  display: grid;
+  gap: 0.4rem;
+  justify-items: end;
+}
+
+.readChips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: 0 8px 24px rgba(18, 32, 30, 0.1);
+  padding: 0.35rem 0.75rem 0.35rem 0.4rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.tick {
+  display: inline-grid;
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--mint-strong);
+  color: var(--night);
+}
+
+.tick svg {
+  width: 0.7rem;
+  height: 0.7rem;
+  stroke-width: 3.2;
+}
+
+.prompt {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: min(25rem, 86%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+  background: var(--night);
+  box-shadow: 0 30px 70px rgba(18, 32, 30, 0.38);
+  padding: 1rem 1.15rem 1.15rem;
+  color: var(--paper);
+}
+
+.promptHead {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.promptDot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--signal);
+}
+
+.promptLine {
+  display: flex;
+  gap: 0.55rem;
+  margin-top: 0.8rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.caret {
+  color: var(--signal);
+}
+
+.promptSteps {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 0.9rem;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.8rem;
+}
+
+.promptSteps li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+/* ---------- Trust bar: two identical lists, the second hidden from
+   assistive tech, so shifting each by its own width loops without a seam ---------- */
+
+.trust {
+  border-block: 1px solid var(--line);
+  background: white;
+  padding: 1.75rem 0 1.6rem;
+}
+
+.logos {
+  display: flex;
+  max-width: 90rem;
+  margin: 1.1rem auto 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.logos ul {
+  display: flex;
+  flex: none;
+  justify-content: space-between;
+  min-width: 100%;
+  align-items: center;
+  gap: 3.5rem;
+  padding-right: 3.5rem;
+}
+
+.logos a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.75rem;
+  border-radius: 0.5rem;
+  outline-offset: -2px;
+  font-size: 1.06rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  transition: opacity 200ms ease;
+}
+
+.logos a:hover {
+  opacity: 0.65;
+}
+
+.logos img {
+  width: auto;
+  max-width: none;
+  height: 1.75rem;
+}
+
+.logos .logosDuplicate {
+  display: none;
+}
+
+/* ---------- Problem: the founder's worries, in their words ---------- */
+
+.fears {
+  counter-reset: fear;
+  border-top: 1px solid var(--line);
+}
+
+.fears li {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  align-items: baseline;
+  border-bottom: 1px solid var(--line);
+  padding: 1.35rem 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.5vw, 2.15rem);
+  font-style: italic;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  counter-increment: fear;
+}
+
+.fears li::before {
+  color: var(--signal);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  content: "0" counter(fear);
+}
+
+/* ---------- The usual options ---------- */
+
+.options {
+  margin-top: 3.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.options li {
+  display: grid;
+  gap: 0.6rem;
+  border-bottom: 1px solid var(--line);
+  padding: 1.6rem 0;
+}
+
+.options h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.1vw, 1.85rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.options p {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  color: var(--ink-muted);
+  font-size: 1.06rem;
+  line-height: 1.6;
+}
+
+.options svg {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.3rem;
+  color: var(--signal);
+}
+
+/* ---------- Solution bento ---------- */
+
+.solution {
+  background:
+    radial-gradient(
+      50rem 30rem at 100% 0%,
+      rgba(255, 255, 255, 0.75),
+      transparent 70%
+    ),
+    color-mix(in srgb, var(--mint) 55%, var(--canvas));
+}
+
+.bento {
+  display: grid;
+  gap: 1rem;
+  margin-top: 3.5rem;
+}
+
+.bento > li {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  padding: 1.25rem 1.25rem 1.6rem;
+}
+
+.bento > li > div:last-child {
+  padding: 0 0.4rem;
+}
+
+.bento h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2vw, 1.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.bento h3 + p {
+  margin-top: 0.55rem;
+  max-width: 28rem;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+.plate {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 13.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--paper);
+  padding: 1.25rem;
+}
+
+.plateHead {
+  margin-bottom: 0.9rem;
+  color: var(--ink-faint);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem;
+}
+
+.fileList,
+.checkList {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.fileList li,
+.checkList li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 0.6rem;
+  padding: 0.55rem 0.65rem;
+  font-size: 0.84rem;
+}
+
+.fileList li:first-child {
+  background: color-mix(in srgb, var(--mint) 45%, transparent);
+}
+
+.fileList code,
+.checkList code,
+.chipCloud code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+}
+
+.fileList code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+.fileList span {
+  flex: none;
+  margin-left: auto;
+  color: var(--ink-muted);
+  font-size: 0.76rem;
+}
+
+.checkList code {
+  flex: none;
+  width: 4.6rem;
+  color: var(--ink-faint);
+}
+
+.checkList li[data-done="false"] {
+  color: var(--ink-faint);
+}
+
+.todo {
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  border: 1.5px dashed var(--ink-faint);
+  border-radius: 999px;
+}
+
+.chipCloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.chipCloud li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--canvas);
+  padding: 0.6rem 1.05rem 0.6rem 0.65rem;
+}
+
+.chipCloud code {
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.clonePlate {
+  flex-direction: row;
   align-items: center;
   gap: 0.75rem;
 }
 
-.kicker::before {
-  width: 1.8rem;
-  height: 1px;
-  background: currentColor;
-  content: "";
+.miniSite {
+  flex: 1;
+  min-width: 0;
 }
 
-.displayTitle {
-  text-wrap: balance;
+.miniSite p {
+  margin-bottom: 0.5rem;
+  color: var(--ink-muted);
+  font-size: 0.74rem;
+  font-weight: 600;
 }
 
-.agentBoard {
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(
-      circle at 85% 10%,
-      rgba(122, 185, 155, 0.19),
-      transparent 17rem
-    ),
-    var(--night);
-  box-shadow: 0 35px 90px rgba(18, 32, 30, 0.22);
+.miniSite > div {
+  display: grid;
+  gap: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: var(--canvas);
+  padding: 0.7rem;
 }
 
-.agentBoard::before {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 11rem;
-  height: 11rem;
-  border: 1px solid rgba(191, 227, 209, 0.1);
+.miniSite i {
+  display: block;
+  height: 0.38rem;
   border-radius: 999px;
-  translate: 45% -45%;
-  content: "";
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
 }
 
-.siteWordmark {
-  min-width: 14rem;
+.miniNav {
+  width: 100%;
 }
 
-.fearCard,
-.solutionCard,
-.pricingCard {
-  background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.64), rgba(255, 255, 255, 0)),
-    var(--paper);
-  box-shadow: 0 22px 65px rgba(29, 41, 38, 0.055);
+.miniSite .miniTitle {
+  width: 72%;
+  height: 0.95rem;
+  margin-top: 0.5rem;
+  border-radius: 0.3rem;
+  background: var(--ink);
 }
 
-.fearCard {
-  min-height: 15.5rem;
+.miniLine {
+  width: 50%;
 }
 
-.alternativesSection,
-.closingSection {
+.miniCards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+}
+
+.miniSite .miniCards i {
+  height: 2rem;
+  border-radius: 0.35rem;
+  background: var(--mint);
+}
+
+.miniSite .miniCards i:last-child {
+  background: color-mix(in srgb, var(--signal) 22%, var(--paper));
+}
+
+.cloneMatch {
+  flex: none;
+  margin-top: 1.4rem;
+}
+
+.cloneMatch .tick {
+  width: 1.7rem;
+  height: 1.7rem;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--mint) 60%, transparent);
+}
+
+.cloneMatch .tick svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* ---------- How it works ---------- */
+
+.night {
   background:
     radial-gradient(
-      circle at 88% 12%,
-      rgba(122, 185, 155, 0.15),
-      transparent 24rem
+      44rem 26rem at 88% 0%,
+      color-mix(in srgb, var(--mint-strong) 20%, transparent),
+      transparent 70%
     ),
     var(--night);
 }
 
-.alternativeCard:nth-child(odd) {
-  border-right-width: 1px;
+.steps {
+  display: grid;
+  gap: 3rem;
+  margin-top: 3.5rem;
 }
 
-.alternativeCard:nth-child(-n + 2) {
-  border-bottom-width: 1px;
+.steps > li {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
 }
 
-.alternativeCard {
-  background: rgba(255, 255, 255, 0.018);
+.stepNumber {
+  display: block;
+  color: var(--mint);
+  font-family: var(--font-display);
+  font-size: 3.4rem;
+  font-style: italic;
+  line-height: 1;
 }
 
-.positioningPanel {
+.steps h3 {
+  margin-top: 0.9rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.3vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.steps h3 + p {
+  margin-top: 0.7rem;
+  max-width: 26rem;
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.terminal {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  background: rgba(0, 0, 0, 0.28);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.terminalHead {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.7rem 1rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.72rem;
+}
+
+.terminalBody {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.2rem 1.25rem 1.35rem;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.command,
+.say,
+.result {
+  display: flex;
+  gap: 0.7rem;
+  overflow-wrap: break-word;
+}
+
+.command code,
+.result span:last-child {
+  min-width: 0;
+}
+
+.command > span {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.command code {
+  color: var(--paper);
+}
+
+.say {
+  border-radius: 0.7rem;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.75rem 0.9rem;
+  color: var(--paper);
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+}
+
+.say > span {
+  color: var(--signal);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 700;
+}
+
+.or {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.74rem;
+  text-align: center;
+}
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--mint);
+  font-size: 0.8rem;
+}
+
+.note::before {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--mint-strong);
+  content: "";
+}
+
+.result {
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.8rem;
+}
+
+.result b {
+  flex: none;
+  color: var(--mint);
+}
+
+.result[data-level="fail"] b {
+  color: var(--signal);
+}
+
+.result span:first-of-type {
+  flex: none;
+  width: 5.2rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ---------- Outcomes ---------- */
+
+.outcomes {
+  display: grid;
+  margin-top: 3.5rem;
+}
+
+.outcomes > div {
+  border-top: 1px solid var(--ink);
+  padding: 1.5rem 0 2.5rem;
+}
+
+.outcomes dt {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.outcomes dt span {
+  display: block;
+  margin-bottom: 1.25rem;
+  font-family: var(--font-display);
+  font-family: "Times New Roman", Times, var(--font-display);
+  font-size: clamp(4.5rem, 9.5vw, 8.5rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+
+.outcomes > div:first-child dt span {
+  color: var(--signal);
+}
+
+.outcomes dd {
+  margin-top: 0.5rem;
+  max-width: 22rem;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+/* ---------- Why Launch Template ---------- */
+
+.compare {
+  width: 100%;
+  margin-top: 3.5rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  text-align: left;
+}
+
+.compare th,
+.compare td {
+  border-bottom: 1px solid var(--line);
+  padding: 1.35rem 1.5rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+.compare th:first-child {
+  width: 34%;
+  padding-left: 0;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.compare thead th {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.compare th:nth-child(2),
+.compare td:nth-child(2) {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: var(--night);
+  color: var(--paper);
+}
+
+.compare thead th:nth-child(2) {
+  border-radius: 1.25rem 1.25rem 0 0;
+}
+
+.compare tbody tr:last-child td:nth-child(2) {
+  border-radius: 0 0 1.25rem 1.25rem;
+}
+
+.compare svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  color: var(--mint-strong);
+  stroke-width: 2.6;
+}
+
+/* ---------- Pricing ---------- */
+
+.priceCard {
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0)),
+    var(--paper);
+  box-shadow: var(--shadow-card);
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.price {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: "Times New Roman", Times, var(--font-display);
+  font-size: clamp(5rem, 10vw, 7.5rem);
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+}
+
+.price span {
+  border-radius: 999px;
+  background: var(--mint);
+  padding: 0.5rem 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.priceCard ul {
+  display: grid;
+  gap: 0.9rem;
+  margin: 2.2rem 0;
+  border-top: 1px solid var(--line);
+  padding-top: 1.8rem;
+}
+
+.priceCard li {
+  display: flex;
+  gap: 0.75rem;
+  line-height: 1.5;
+}
+
+.priceCard li svg {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.2rem;
+  color: var(--signal);
+}
+
+/* ---------- Close ---------- */
+
+.closing {
   background:
     radial-gradient(
-      circle at 92% 18%,
-      rgba(255, 255, 255, 0.7),
-      transparent 20rem
+      50rem 28rem at 50% 115%,
+      color-mix(in srgb, var(--signal) 30%, transparent),
+      transparent 70%
     ),
-    var(--mint);
+    var(--night);
 }
 
-.solutionCard p:last-child {
-  margin-top: auto;
-  padding-top: 2.5rem;
-}
+/* ---------- Wider layouts ---------- */
 
-.comparisonWrap {
-  scrollbar-color: var(--ink-faint) transparent;
-  scrollbar-width: thin;
-}
-
-.pricingCard {
-  box-shadow: 0 30px 90px rgba(29, 41, 38, 0.09);
-}
-
-@media (max-width: 767px) {
-  .hero {
-    background:
-      radial-gradient(
-        circle at 100% 10%,
-        rgba(191, 227, 209, 0.48),
-        transparent 19rem
-      ),
-      linear-gradient(180deg, var(--paper) 0%, var(--canvas) 100%);
+@media (min-width: 768px) {
+  .options li {
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: baseline;
+    gap: 2.5rem;
   }
 
-  .displayTitle {
-    font-size: clamp(3.35rem, 16vw, 5.2rem);
+  .bento {
+    grid-template-columns: repeat(12, 1fr);
   }
 
-  .agentBoard {
-    box-shadow: 0 24px 60px rgba(18, 32, 30, 0.18);
+  .bento > li {
+    grid-column: span 6;
   }
 
-  .alternativeCard:nth-child(odd) {
-    border-right-width: 0;
-  }
-
-  .alternativeCard:not(:last-child) {
-    border-bottom-width: 1px;
+  .outcomes {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
   }
 }
+
+@media (min-width: 1024px) {
+  .bento > li:nth-child(1),
+  .bento > li:nth-child(4) {
+    grid-column: span 7;
+  }
+
+  .bento > li:nth-child(2),
+  .bento > li:nth-child(3) {
+    grid-column: span 5;
+  }
+
+  .steps {
+    gap: 0;
+  }
+
+  .steps > li {
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: center;
+    gap: 4rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 3rem 0;
+  }
+
+  .steps > li:last-child {
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 639px) {
+  .compare th,
+  .compare td {
+    padding: 1rem 0.55rem;
+    font-size: 0.8rem;
+    overflow-wrap: break-word;
+  }
+
+  .compare th:first-child {
+    width: 31%;
+  }
+
+  .demo {
+    margin-top: 2.5rem;
+    padding: 0 0 8rem;
+  }
+
+  .readChips {
+    top: -3.9rem;
+    right: 0;
+    left: 0;
+    bottom: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .prompt {
+    left: 0.75rem;
+    width: calc(100% - 1.5rem);
+  }
+
+  .site {
+    padding: 1.1rem 1rem 4.5rem;
+  }
+
+  .siteCards span {
+    height: 4.5rem;
+  }
+
+  .siteLinks {
+    display: none;
+  }
+
+  .siteButton {
+    margin-left: auto;
+  }
+
+  .fileList li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+  }
+
+  .fileList span {
+    margin-left: 0;
+  }
+}
+
+/* ---------- Motion: the hero plays once, then holds its finished state.
+   Without animation support, or with reduced motion (globals.css sets
+   animation: none), every element simply renders finished. ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
-  .agentBoard {
-    animation: board-in 650ms ease-out both;
+  .typed {
+    animation: type 0.7s steps(40, end) 0.15s both;
   }
 
-  @keyframes board-in {
+  .step1,
+  .step2,
+  .step3,
+  .build1,
+  .build2,
+  .build3,
+  .build4,
+  .build5 {
+    animation: rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .step1 {
+    animation-delay: 0.7s;
+  }
+
+  .build1 {
+    animation-delay: 0.84s;
+  }
+
+  .build2 {
+    animation-delay: 0.94s;
+  }
+
+  .build3 {
+    animation-delay: 1.05s;
+  }
+
+  .step2 {
+    animation-delay: 1.19s;
+  }
+
+  .build4 {
+    animation-delay: 1.15s;
+  }
+
+  .step3 {
+    animation-delay: 1.68s;
+  }
+
+  .build5 {
+    animation-delay: 1.82s;
+  }
+
+  .logos {
+    overflow: hidden;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 12%,
+      black 88%,
+      transparent
+    );
+  }
+
+  .logos .logosDuplicate {
+    display: flex;
+  }
+
+  .logos ul {
+    animation: logos 45s linear infinite;
+  }
+
+  .logos:hover ul,
+  .logos:focus-within ul {
+    animation-play-state: paused;
+  }
+
+  @keyframes logos {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  @keyframes type {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes rise {
     from {
       opacity: 0;
-      transform: translateY(16px);
+      filter: blur(6px);
+      transform: translateY(10px);
     }
     to {
       opacity: 1;
+      filter: blur(0);
       transform: translateY(0);
     }
   }
