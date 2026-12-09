@@ -8,6 +8,7 @@ export default defineConfig([
   globalIgnores([
     ".next/**",
     ".agents/skills/**/references/examples/**",
+    ".agents/skills/product-mock/**",
     ".claude/**",
     ".claude/worktrees/**",
     "out/**",

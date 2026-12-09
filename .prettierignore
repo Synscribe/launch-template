@@ -4,3 +4,6 @@ coverage
 artifacts
 pnpm-lock.yaml
 .superpowers/
+
+# The harness is authored in little-bird and ported here verbatim.
+.agents/skills/product-mock/
