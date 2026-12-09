@@ -110,6 +110,7 @@ Check:
   - `src/components/site-header.tsx`
   - `src/app/(marketing)/page.tsx`
   - `src/config/site.ts`
+  - `src/app/contact/page.tsx`
 
 Why it matters: a visitor should not have to decode several competing actions or scroll back to the top to find the real next step.
 
