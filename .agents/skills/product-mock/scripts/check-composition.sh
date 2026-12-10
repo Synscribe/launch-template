@@ -130,6 +130,53 @@ for n, ms in masters.items():
             warns.append(f"{n}: measure runs to {c['measMax']} chars against the master's {mp['measMax']} — "
                          f"a wider column is a different document")
 
+# --- 2b. the generated tells, visible only across candidates -------------
+# Each page passes every single-page gate while the SET screams generated:
+# four directions on one cream, one headline reprinted four times. These are
+# facts about the group, so only a gate holding the whole group can see them.
+def rgb(s):
+    try: return [int(x) for x in s[s.index("(")+1:s.index(")")].split(",")[:3]]
+    except Exception: return None
+
+if len(cands) > 1:
+    print("\n== the set ==")
+    grounds = {n: rgb(d.get("ground") or "") for n, d in cands.items()}
+    named = {n: g for n, g in grounds.items() if g}
+    for n, d in cands.items():
+        print(f"  {n:<42} ground {d.get('ground') or '?':<22} face {d.get('face') or '?'}")
+    if len(named) > 1:
+        dist = lambda a, b: sum((x-y)**2 for x, y in zip(a, b)) ** 0.5
+        pairs = [(a, b, dist(named[a], named[b])) for a, b in itertools.combinations(named, 2)]
+        spread = max(p[2] for p in pairs)
+        closest = min(pairs, key=lambda p: p[2])
+        print(f"  widest ground difference  {spread:.0f} (needs {cfg.get('minGroundSpread', 90)})")
+        print(f"  closest pair              {closest[2]:.0f} between {closest[0]} and {closest[1]} "
+              f"(needs {cfg.get('minGroundGap', 14)})")
+        # The WIDEST pair alone is the wrong question: one dark outlier lets
+        # three identical creams through. Measured on the Peekshifts run, two
+        # candidates sat one value apart in one channel and the spread check
+        # still passed. Both ends get asked.
+        if closest[2] < cfg.get("minGroundGap", 14):
+            fails.append(f"{closest[0]} and {closest[1]} stand on the same ground "
+                         f"({closest[2]:.0f} apart) — two directions cannot share a ground; "
+                         f"the ground is the first decision a direction makes")
+        if spread < cfg.get("minGroundSpread", 90):
+            fails.append(f"every candidate stands on one ground family (widest difference "
+                         f"{spread:.0f}) — warm cream under every direction is the house style "
+                         f"of generated sites, not a set of directions")
+    h1s = {}
+    for n, d in cands.items():
+        if d.get("h1"): h1s.setdefault(d["h1"].lower(), []).append(n)
+    for text, who in h1s.items():
+        if len(who) > 1:
+            fails.append(f"{len(who)} candidates open with the identical headline "
+                         f"\"{text[:60]}…\" — the pick page reads as one page recoloured. "
+                         f"A different document says it differently")
+    faces = {d.get("face") for d in cands.values() if d.get("face")}
+    if len(faces) == 1 and len(cands) > 2:
+        warns.append(f"every candidate sets its headline in {list(faces)[0]} — "
+                     f"check this is a decision, not a default")
+
 # --- 3. mistakable siblings ---------------------------------------------
 if len(P) > 1:
     print("\n== siblings ==")
