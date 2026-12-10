@@ -27,6 +27,41 @@ measurements tell you what good fills them with.
 | 09 | Pricing / Getting started | Price, trial, demo, consultation, onboarding | Make conversion easy |
 | 10 | Final CTA | Repeat the value proposition and the primary action | Convert interest into action |
 
+### Corroboration
+
+The ten slots were taken from the YC-derived playbook, not from measurement.
+Measured afterwards with `dissect-composition.sh` (10 Dec 2026), three of the
+playbook's own named exemplars carry **9 to 11 sections**: stripe.com 9,
+linear.app 10, supabase.com 11. (posthog.com measured 2 sections at 1000px —
+it did not render, and is discarded rather than averaged in.) Two independent
+sources landing in the same place is the strongest evidence in this file. A
+candidate under 8 sections is not following the spine.
+
+**Measured on external sites on purpose.** An earlier version of this section
+cited four sites this team had shipped. That is circular — our own output
+cannot corroborate our own framework, and a standard set from it can only
+reproduce the quality we already have. Never calibrate on this pipeline's own
+work (founder, 2026-12-10).
+
+### When a slot's usual devices are forbidden
+
+Slots 02, 08 and 09 are written around logos, certifications, numbers and
+price. Intake regularly bans exactly those. **A banned device never deletes
+the slot — the slot still has a job, so it gets a different device.** The job
+column is binding; the content column is a default.
+
+| Slot | Job | When the usual devices are banned |
+|---|---|---|
+| 02 Social proof | Establish credibility | Specificity in place of names: one operator's night in their own vocabulary, the verbs the product actually performs, the things it declines to do. Detail nobody outside the trade could invent is the proof. |
+| 08 Trust | Remove purchasing objections | The boundary, stated plainly: what it will never do without a yes, what it never touches, what gets written down. A named limit does the work a certification badge would. |
+| 09 Pricing | Make conversion easy | What each tier *includes*, the shape of the conversation, and what to bring to it. Never a price, never a saving, never a comparison. |
+
+Peekshifts is the worked case: no customer may be named, no third party may be
+named as an integration, no figure may ship as a figure, and no price may
+appear anywhere (`brand/intake.md`). Three slots, every default device gone,
+and all three still owed. Dropping them is how a page arrives with five
+sections.
+
 The sequence is a journey, not a list: **01–02** explain and establish,
 **03–05** make the problem matter and the product relevant, **06–07**
 demonstrate, **08–09** remove objections, **10** converts.
@@ -154,7 +189,9 @@ Two standing rules:
 - **Every omitted or merged section is a recorded decision** in
   `brand/direction.md`, with its reason — never a slot nobody noticed.
 - **The vocabulary pair still has veto power over the skeleton** (SKILL.md
-  stage 2). This spine says which slots exist; the direction says what
-  document the page pretends to be, and therefore how a slot is composed. A
-  catalogue, a fact sheet and a report fill "how it works" very differently.
+  stage 2). This spine says which slots exist; the direction says how a slot
+  is composed — in the measured grammar of that candidate's own masters:
+  column count and swing, where the mass sits, how images sit, what repeats.
   Running the same slots through two clients must not produce siblings.
+  **Not** "what document does the page pretend to be" — SKILL.md 2b forbids
+  that question, and this paragraph used to be where it survived.

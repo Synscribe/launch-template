@@ -57,7 +57,7 @@ browsing one to find out what to decide, stop and do the intake.
 | shadcn-convention building blocks | **Origin UI** (`syntax-syndicate/origin-ui`) | **Verified** | The reel says "OriginKit"; no such thing resolved. Strongest on form controls. Our repo is already shadcn — these drop in. |
 | Component gallery / search | **21st.dev** | **Verified** | A registry over many authors. Quality varies per author, so treat a component as a lead until read. |
 | Tailwind-native component set | **Spell UI** — `spell.sh`, MIT, ~23–27 components | **Verified** | Marquee, tilt card, shimmer text. Shimmer text is a slop tell in 2026; take the mechanics, not the effect. |
-| Premium landing sections | **unsection**, **details.so**, **Supahero** | **Lead** — none resolved | `details.so` is already recorded in the harness spec as a subscription trial, out of scope. |
+| Premium landing sections | **unsection**, **details.so**, **Supahero** | **details.so verified via MCP**; the other two unresolved | `details.so` is reachable as an MCP, not only a subscription site — `search_inspirations` free, `get_inspiration` 3 credits. **Search SaaS and the structural part, never the client's customer industry**: its tags name the business in the picture, so a hospitality client returns restaurants and hotels. SKILL.md 1b has the rule and the evidence. |
 
 ### Type
 

@@ -1,6 +1,6 @@
 # Conformance checks
 
-Seven instruments ported from the kuote build — three dev-browser route/gallery
+Instruments ported from the kuote build — three dev-browser route/gallery
 sweeps, two static source gates, and two dev-browser family gates. Each one
 prints an explicit per-subject `ok` / `FAIL` line plus a final `VERDICT:` line,
 and its `.sh` exits non-zero on FAIL — gate on the exit code. All site-specific
@@ -138,3 +138,70 @@ hence chrome-only scopes and the query in the key), fails any destination
 carrying two labels; same-label repeats pass (the CTA legitimately
 recurs), image-only logo anchors are skipped. Run:
 `./check-duplicate-links.sh d.json` with `{ "urls", "scopes"?, "allow"? }`.
+
+**dissect-composition.sh** — the skeleton dissector, companion to
+`dissect-site.sh`. That one measures paint (ground, type, radius, shadow,
+motion); this one measures structure: columns per section (text blocks that
+share a horizontal band and do not overlap each other), horizontal centre of
+mass, text measure in characters, what repeats and on which axis, and the
+count of **distinct section shapes**. Scrolls the whole page first, because
+reveal-on-scroll sections measure as empty and read as a simpler skeleton
+than the page has. Run: `./dissect-composition.sh <url> <slug> [--no-bank]`,
+banks `references/dissections/<slug>.comp.json`. Bank one for every
+composition master — a master whose skeleton was never measured cannot be
+built from, which is the whole Peekshifts failure.
+
+**check-composition.sh** — the stage 2 gate, run BEFORE the founder sees a
+candidate. Fails three ways: (1) one section shape covering over half the
+page, one alignment everywhere, or one column count everywhere — a skeleton
+restyled rather than composed; (2) a candidate reaching under half its
+declared master's column count, or dropping the master's asymmetry — it took
+the paint, not the structure; (3) two candidates sharing over half their
+section shapes — the mechanical form of "crops of two candidates must never
+be mistakable". A master measuring as one trivial shape did not render, so
+the gate warns and compares nothing rather than excusing the candidate
+(the zero-input false PASS, gated as a class). Run:
+`./check-composition.sh c.json` with `{ "candidates": [{ "name", "url",
+"masters": [] }], "maxDominantShare"?, "minAlignVariety"?, "minColumnRange"?,
+"maxSiblingOverlap"? }`.
+
+---
+
+## Process gates — added 10 Dec 2026
+
+The gates above judge a page. These three judge the **work**, because the
+10 Dec review found that every failure had the same shape: a check said "fine"
+without looking, and a commit could not tell a fixed page from a moved gate.
+
+**selftest.sh** — proves the gates work, by handing them pages whose verdict is
+known in advance. Checks the REASON and not only the exit signal (failing for
+the wrong reason is a coincidence), requires a reason on `pass` rows too (a
+gate that prints nothing and a gate that looked and approved are otherwise the
+same result), and lists gates with no fixture as **UNPROVEN** instead of
+counting them as fine. Run: `./selftest.sh`. Every gate it has covered so far
+turned out to be broken in some way, including the test itself twice — treat
+the UNPROVEN list as "probably broken", not "probably fine".
+
+**check-ledger.sh** — the cursor. Proves the pipeline is linear: a stage closes
+only when the files it owes are on disk, nothing past the open stage may be
+closed, and no founder comment is left without a landing. What a stage owes is
+baked into the gate, never into the ledger it reads — a ledger that declared
+its own requirements could be closed by deleting a line, which is the same
+circularity as a rhythm check reading its unit off the page it grades. Run:
+`./check-ledger.sh <client-dir>`, reading `brand/ledger.md`
+(`templates/ledger.md`).
+
+**detect.sh** + **check-falsifications.sh** — the detector, written down. The
+first runs impeccable and records every finding to
+`brand/.detect-record.txt`; the second grades that record, so filtering the
+terminal buys nothing (every Peekshifts detector call ended `| grep -v crea…`).
+A finding must be fixed, or falsified with the finding verbatim, a reason, and
+an **artifact on disk** — a crop, a measured number. It refuses a record over
+an hour old, and fails on more than three open findings at once. Run:
+`./detect.sh <client-dir> <file-or-url>…` then
+`./check-falsifications.sh <client-dir>`.
+
+**install-gate-hook.sh** — installs the pre-commit gate in a client repo, so a
+red check stops the work instead of printing. Runs the ledger plus anything in
+`gates/precommit.txt` (static gates only — the browser gates take minutes and
+belong to stage 6). Run: `./install-gate-hook.sh <client-repo>`.

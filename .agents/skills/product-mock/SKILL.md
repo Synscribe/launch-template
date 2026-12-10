@@ -41,6 +41,20 @@ stage it needs — but never skips a stage it depends on: no page before the gui
 before a measured direction. **Each stage saves its output in the repo** so another agent
 can pick up the work and understand the decisions.
 
+**The ledger is the cursor.** Copy `templates/ledger.md` to `brand/ledger.md` on day one
+and run `scripts/check-ledger.sh <client-dir>` before every commit. It holds which stage
+is open, what each closed stage produced, and every comment the founder has made. What a
+stage *owes* is baked into the gate, not into the ledger — a stage closes only when its
+files are on disk, so "closed" cannot be reached by deleting a requirement. Nothing past
+the open stage may be closed.
+
+Without it the seven stages are prose, and prose cannot block: on the Peekshifts build
+stage 3 owed the style guide **and** the rendered brand book, only the guide existed, the
+stage was marked closed, and the work walked on to stage 5. The founder caught it from
+memory three stages later. A step that cannot be failed is a step that gets skipped the
+moment something louder arrives — and the louder thing is always the founder's next
+message.
+
 | # | Stage | Output saved | The user's part |
 |---|---|---|---|
 | 0 | Intake | `brand/intake.md` (`templates/intake.md`) | Drops org info + product bible; answers only the gaps |
@@ -51,9 +65,26 @@ can pick up the work and understand the decisions.
 | 5 | Build | the routes, the visual family, the copy | Sends catches; each one routes per the change-routing rule |
 | 6 | Verify & bank | green instrument runs, retro + library additions | Final look |
 
-Changes at any stage route by `references/design-system.md` §4b: **parent-first** for a
-recurring surface, the page for one-off content, tokens announced site-wide — ask only
-when siblings genuinely diverge.
+### Every comment is a tweak or a rejection, and that is the founder's call
+
+A comment from the founder gets logged in the ledger before it is acted on, with its kind.
+
+- **A tweak** has one right answer and nothing to choose between — "make the header
+  smaller". Write it into the owning stage's artifact first and the page after, then carry
+  on without interrupting them. Which file it edits routes by
+  `references/design-system.md` §4b: **parent-first** for a recurring surface, the page for
+  one-off content, tokens announced site-wide — ask only when siblings genuinely diverge.
+- **A rejection** says the current direction is wrong — "too text-based, give me 3
+  variants". It **reopens the owning stage and runs that stage's ritual in full**. For
+  stage 2 that means candidates on the pick page and the founder clicking one. Never
+  resolve a rejection by building the options and merging the best parts: that is picking
+  their design for them, which is the one thing the pick exists to prevent.
+
+**Classify out loud, and when a comment reads as a rejection, stop and ask rather than
+decide.** The branches are not symmetric. Tweak is the branch where work continues, so it
+is the one that gets chosen by default — "they want it more image-led" reads like an
+instruction you can act on. Mistaking a tweak for a rejection costs one pointless
+question; mistaking a rejection for a tweak cost the Peekshifts founder their pick.
 
 ---
 
@@ -87,6 +118,32 @@ non-empty — unanswered is how template defaults ship.
    is how every client in a sector ends up looking alike. The curated galleries in
    `references/build-sources.md` (details.so, footer.design, nav.supply, refero) are
    where to look when a specific part — a nav, a footer, a pattern — needs peers.
+1b. **Use the details.so MCP, and search SaaS — never the client's customer
+   industry.** `search_inspirations` costs nothing, so run it; `get_inspiration`
+   costs 3 credits, so run it only on references actually chosen. If the tools
+   are not loaded, `ToolSearch` for `mcp__details__search_inspirations` and
+   `mcp__details__get_inspiration` first. (The MCP may not be installed on
+   every machine — that rule is still to be written.)
+   **The catalog's tags describe the business in the picture, not the product
+   being sold to it.** Searching Peekshifts' own industry returned restaurants,
+   hotels and travel brands — the buyer, not the product — and before that,
+   "camera video intelligence" returned film-production studios. Both searches
+   came back marked `relationship: "broader"` on every result, which is the
+   catalog saying in its own words that it found no match. Search two things
+   instead:
+   - **the page type we are actually building** — SaaS, product marketing,
+     operations software, developer tools;
+   - **the structural part in hand** — a nav, a pricing table, a three-up row,
+     a scroll behaviour, a footer. This is the catalog's real strength and is
+     how `build-sources.md` already frames it.
+   **What comes back is a floor to raise, not a thing to copy.** Take the
+   mechanism, then build above it — a candidate that reproduces a reference has
+   capped itself at that reference. Lift the base and everything iterated off
+   it starts higher (founder, 2026-12-10).
+   **Never pick the reference on the user's behalf.** The MCP's own rule: list
+   every result, explain a `broader` relationship honestly rather than dressing
+   it up, declare no winner, and wait for the user to choose by number or name
+   before spending a credit.
 2. **Read the live site**, don't guess from a screenshot and don't trust a listing page — it
    names typefaces the site doesn't actually render. Use `dev-browser --headless` (always
    `--headless`; a visible window obstructs the user) and read *computed* styles:
@@ -138,38 +195,121 @@ the omit/merge rules.** The spine says which slots exist; the direction below
 says what document the page pretends to be, and therefore how each slot is
 composed — two clients through the same slots must not come out siblings.
 
-0. **Get a direction in words first.** If the user cannot say what they want,
+0. **The reader's side first — `brand/decision-path.md`, before any
+   vocabulary.** Start from `templates/decision-path.md`: who decides, where
+   they are, what they must decide and in what order, what stalls them, and
+   the constraints named AS constraints. **This stage used to open by asking
+   what document the page pretends to be, and that is the wrong first
+   question.** Peekshifts got a newspaper and a restaurant menu for a product
+   that watches a dining room, because "what document is this?" was answered
+   before "what does the reader need?" was asked. The agent that built them
+   traced the chain itself: *"I went from show one night specifically, a
+   content decision, to the page is a printed log of that night, a costume.
+   The first doesn't require the second."*
+   Two rules this file enforces downstream:
+   - **A supply problem is never a design rationale.** "Needs no photography,
+     which matters while the client has supplied no assets" is a note about
+     assets. It became the reason for two of three candidates. Constraints go
+     in the constraints table and nowhere else.
+   - **A surface finding may not become structure.** The measured fact about
+     restaurants was cream, serif, two weights — material. Turning it into
+     sections-as-courses put the vendor in the buyer's uniform. A material
+     finding (`<slug>.json`) licenses ground, face and weights. Only a
+     skeleton finding (`<slug>.comp.json`, from `dissect-composition.sh`)
+     licenses a layout decision. The two dissectors write two files precisely
+     so this line is checkable.
+0b. **Get a direction in words.** If the user cannot say what they want,
    `references/style-vocabulary.md` is the pick-list — 50 named directions, and the
    four intake questions to ask. Ask for **two** names, one structural and one
    atmospheric: a single style name resolves to the model's average of that style,
    an intersection does not. The names are a brief. They are never values — you
    still measure everything below.
-   Before naming pairs, write the **vocab map** (`brand/vocab-map.md`): the
-   industry's design landscape in vocabulary terms — category default (the
+   Before naming pairs, write the **vocab map** (`brand/vocab-map.md`),
+   which cites `brand/decision-path.md` throughout and names, for every
+   territory, which decision in that file it would serve. A territory that
+   serves no decision is decoration, however well it is measured. Each
+   candidate must also carry **at least one master measured this session**,
+   not only grammars already banked: Peekshifts' pairs came from the four
+   composition grammars the library happened to hold, which is availability
+   bias wearing the clothes of a method. The map is: the
+      industry's design landscape in vocabulary terms — category default (the
    anti-reference), the buyer's credibility floor, the ICP's native voice,
    and the unoccupied territories the pairs will come from. Every claim in
    it cites a measured dissection. (The worked exemplar, `brand/vocab-map.md`
    from the Altair dry run, lives in the origin repo — see "Paths from the
    origin repo" at the end of this file.)
-   A candidate must **EMBODY** its pair, not wear it: the vocabulary is the
-   production process the page pretends to be made by, with **veto power
-   over the skeleton** — a themed panel on a generic layout is a skin and
-   fails. The pair splits as character vocab (grounds, imagery, signature
-   devices) × working-surface vocab (how claims, steps, and proof read).
+   **What we are building is a SaaS product/service marketing site. Always.**
+   Whatever the client sells, the page type is a product site every time;
+   stripe.com, linear.app and supabase.com are what that looks like built
+   well. **Measure external sites, never ones this harness produced** — our
+   own output cannot set the standard for our own output, and a baseline taken
+   from it can only reproduce the quality we already have (founder,
+   2026-12-10). What changes between
+   clients is which sections the page carries and in what order, driven by
+   what the product is and who buys it. **The vocabulary pair sets the
+   material and the devices — ground, face, rules, how imagery sits, how
+   claims and steps read. It never changes the page type.** A candidate that
+   turns into a newspaper, a menu, a catalogue or a report has substituted a
+   costume for a product site; that is what happened on Peekshifts, and it
+   came from this skill previously defining the pair as "the production
+   process the page pretends to be made by".
+   A candidate must still **EMBODY** its pair rather than wear it as a
+   colour swap: the material has to run through every crop. The pair splits
+   as character vocab (grounds, imagery, signature devices) × working-surface
+   vocab (how claims, steps, and proof read).
+
    **Crop test before showing anything:** every crop of the build belongs
    to one of the pair's two names, AND the material system (ground, ink,
-   type voice) is continuous through 100% of crops. trykuote.com passes
-   this test as Wabi Sabi × Utilitarian; a colour-swapped template does not.
+   type voice) is continuous through 100% of crops; a colour-swapped template
+   fails it. **This test has no worked example yet.** It used to cite a site
+   this harness built, which proves nothing about the standard — the example
+   owed here is an external site, measured, whose crops hold up. Until one is
+   banked, run the test without one rather than borrowing our own work back.
+   **The crop test is now an instrument, because as prose it did not run.**
+   `scripts/check-composition.sh gates/composition.json` measures each
+   candidate's skeleton and fails three ways: one section shape covering
+   over half the page, a candidate flatter than the master it claims to be
+   built from, and two candidates sharing their section shapes. Run it
+   before the founder sees anything. It is the only gate that can tell a
+   vocabulary from a palette, because it ignores paint entirely.
    **Gates run before the founder sees a candidate, never after:**
-   `verify-build.sh` + the impeccable detector on every candidate, failures
-   falsified or fixed first. Showing an ungated candidate is how four
-   rounds got rejected on the Altair dry run.
+   `verify-build.sh` + `scripts/detect.sh` + `check-composition.sh` on
+   every candidate. Showing an ungated candidate is how four rounds got
+   rejected on the Altair dry run — and how all three Peekshifts candidates
+   shipped one skeleton restyled.
+   **Run the detector through `scripts/detect.sh`, never by hand.** It writes
+   every finding to `brand/.detect-record.txt`, and `check-falsifications.sh`
+   grades that record rather than the terminal — so trimming the output buys
+   nothing. Every Peekshifts detector call ended `| grep -v crea…`, deleting
+   the cream finding the founder had rejected four times.
+   **A finding is fixed, or falsified with an artifact.** The falsification
+   names the finding verbatim, says why it is wrong, and cites a file that
+   proves it — a crop, a measured number. Prose is not a falsification: two
+   findings reading `1.0:1 (need 3:1)`, text the same colour as the thing
+   behind it, were dismissed as "a cross-context colour pair", and the
+   assertion that had just caught them was rewritten until it exited 0. More
+   than three open at once fails on volume, because past that falsifying is
+   cheaper than fixing and that is how the habit starts.
 1. **Each candidate gets its own composition masters BEFORE it gets built.**
    Per candidate pair: find 1–2 sites that embody THAT vocabulary (library
-   first, then details.so/inspo, siteinspire, refero), run
-   `scripts/dissect-site.sh` on each, and write down its **composition
-   grammar** alongside the tokens: what document does the page pretend to be
-   (fact sheet, archive timeline, index, report, catalogue, deck)? what
+   first, then details.so/inspo, siteinspire, refero), then run **both**
+   dissectors on each — `scripts/dissect-site.sh` for the paint and
+   `scripts/dissect-composition.sh` for the skeleton. **Running only the
+   first is what produced the Peekshifts failure:** the library's note on
+   carbonenewyork.com recorded cream, 83% serif, two weights, four colours
+   — all paint — so the candidate inherited cream and a serif and nothing
+   else. Measured afterwards, that master swings between one, four and
+   eight columns and alternates left/centre/right across 11 distinct
+   section shapes; the candidate ran 1–2 columns, centred, every section.
+   None of that was in the library to build from. A master's skeleton is a
+   measurement, not an impression — bank the `.comp.json` beside the
+   `.json`. Then write down its **composition
+   grammar** alongside the tokens. **Do not ask what document the page
+   pretends to be.** That question used to lead this list and it is what
+   produced a newspaper and a restaurant menu for a product that watches a
+   dining room. Ask instead: which sections does THIS product need, in what
+   order, for the person who buys it? Then: what
+   carries hierarchy (photographic scale · display type · numerals · colour)?
    carries hierarchy (photographic scale · display type · numerals · colour)?
    where is the asymmetry? how do images sit (full-bleed band, flush
    hairline grid, framed, tilted)? is the rhythm even or punctuated? what is
@@ -193,6 +333,15 @@ composed — two clients through the same slots must not come out siblings.
    Record the pick and the rejected options in `brand/direction.md`
    (start from `templates/direction.md`); a rejected
    direction is a decision, not noise (don't re-pitch it next week).
+2b. **Missing assets are placeholders, never a direction.** When the client
+   has supplied no photography yet — the normal case at stage 2 — **design
+   the page as though the images exist** and stand them in as wireframe
+   blocks: the right aspect ratio, in position, labelled with what will fill
+   them. The images get generated after the pick (step 3 below) and dropped
+   into those slots. **Never choose a direction because it needs no
+   photography.** Two of three Peekshifts candidates were picked partly on
+   that basis, which turned a supply problem into a design decision and
+   narrowed the set before the founder ever saw it.
 3. **The user never needs photos of their own, and generates nothing until
    they've picked.** Candidate prototypes render on PROVISIONAL grounds — a
    shader wash in each direction's colour family, labelled as a stand-in

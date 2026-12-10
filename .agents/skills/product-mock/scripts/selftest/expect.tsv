@@ -1,0 +1,109 @@
+# One assertion per line. The runner substitutes the fixture's URL.
+#
+# fixture	gate	expect	reason-substring
+#
+# `expect` is `fail` (the gate must reject this page) or `pass` (must accept
+# it). The reason substring is checked too, because a gate that rejects a page
+# for the WRONG reason is a coincidence, not a working gate. That is not
+# hypothetical: the first version of this file asserted only that the ragged
+# fixture produced a line saying "Section rhythm", and it passed — while the
+# gate was actually reporting an EMPTY gap list, having matched no sections at
+# all. The test agreed with a broken gate for exactly as long as it was vague.
+#
+# A REASON IS REQUIRED ON `pass` ROWS TOO, and it must be something only a gate
+# that really looked could have printed ("measured 1 candidates", not "PASS").
+# The second version of this file left them blank, on the grounds that silence
+# means nothing was wrong. It does not: impeccable prints nothing at all on a
+# clean file, so `good impeccable pass` was also satisfied by a typo'd fixture
+# path, a missing binary, or a crash. Blank-reason pass rows now fail outright.
+#
+# --- the zero-input probe ------------------------------------------------
+# Every gate must reject an empty page. This is the most valuable block in the
+# file: all three fail-open bugs found on 10 Dec 2026 — preflight reporting
+# "ok" over 19 anti-patterns, the token check passing on no input, the
+# composition gate excusing a candidate against a master that never rendered —
+# were gates that returned green when handed nothing. A gate that passes on
+# nothing certifies whatever it did not look at.
+empty	composition	fail	sections
+empty	measurable	fail	Nothing was measured
+#
+# --- composition ----------------------------------------------------------
+flat	composition	fail	one section shape covers
+flat	composition	fail	every section aligns
+flat	composition	fail	columns only run
+good	composition	pass	measured 1 candidates
+#
+# --- vertical rhythm ------------------------------------------------------
+# `measurable` must pass before `quantised` says anything. 200/160/184 is the
+# raggedness the check was written for; its own source comment names it.
+ragged	measurable	pass	3 gaps between 4 sections
+ragged	rhythm	fail	no common unit
+good	measurable	pass	8 gaps between 9 sections
+good	rhythm	pass	unit 240px
+#
+# --- the slop detector ----------------------------------------------------
+# Cream with a serif display face is the tell the founder has rejected four
+# separate times, and on 10 Dec it printed mid-build and was walked past.
+flat	impeccable	fail	cream
+good	impeccable	pass	impeccable: clean, exit 0
+#
+# --- the cursor ------------------------------------------------------------
+# Stage 3 owes the style guide AND the rendered brand book. On the Peekshifts
+# build only the guide existed, the stage was marked closed, and work walked on
+# to stage 5; the founder caught it from memory three stages later. These four
+# fixtures are miniature client trees under selftest/ledgers/.
+missing	ledger	fail	no ledger at
+no-book	ledger	fail	marked closed but owes
+ran-ahead	ledger	fail	ran ahead of the cursor
+outstanding	ledger	fail	has no landing
+good	ledger	pass	open stage is 3
+#
+# --- a dismissed finding needs an artifact ---------------------------------
+# Stage 2 said failures get "falsified or fixed" and never said falsified by
+# what, so prose counted. Two 1.0:1 contrast findings — text the same colour as
+# its background — were dismissed as "a cross-context colour pair", and the
+# assertion that had just failed on them was rewritten until it exited 0.
+unfalsified	falsifications	fail	is open and not falsified
+prose-only	falsifications	fail	falsified by prose
+ghost-evidence	falsifications	fail	evidence that is not on disk
+too-many	falsifications	fail	findings open at once
+stale	falsifications	fail	over an hour old
+proper	falsifications	pass	falsified · brand/evidence/crossfade-crop.txt
+clean	falsifications	pass	no open findings
+#
+# --- the recorder ----------------------------------------------------------
+# impeccable exits 1 and prints only "Warning: cannot access" on a path it
+# cannot read, which has the same shape as a clean page to anything reading
+# finding lines. detect.sh must refuse that, not record it as zero findings.
+flat	detect	fail	[cream-palette]
+flat	detect	fail	2 finding(s) open
+good	detect	pass	no findings recorded
+NOPE	detect	fail	could not be read
+#
+# --- the static gates ------------------------------------------------------
+# CHECKS.md has said since these were written: "check the scanned-subject count
+# before trusting a PASS — scanning nothing is a misconfigured path, not a
+# clean bill of health." Nothing enforced it. check-single-ground and
+# check-scoped-styles both printed "scanned 0" and then PASS until 10 Dec 2026.
+dirty	single-ground	fail	the frame owns the ground
+clean	single-ground	pass	1 allowed owner(s)
+empty	single-ground	fail	scanned 0 files
+dirty	scoped-styles	fail	bare element in a non-global
+clean	scoped-styles	pass	scanned 1 sheets
+empty	scoped-styles	fail	scanned 0 sheets
+dirty	tokens	fail	defined NOWHERE
+clean	tokens	pass	2 distinct tokens referenced
+empty	tokens	fail	hold no var
+#
+# --- two more page gates ---------------------------------------------------
+# Both reported positively on pages they had not examined. duplicate-links said
+# "every chrome destination has one label" about a page carrying two labels on
+# /contact outside the header; cover-ratio said "every sized image shows at its
+# own aspect" about pages with no images, including three 404s.
+duplinks-dirty	duplicate-links	fail	both lead to /contact
+duplinks-clean	duplicate-links	pass	5 chrome link(s) examined
+duplinks-nochrome	duplicate-links	fail	no labelled links inside
+cover-dirty	cover-ratio	fail	shown in a 1.00:1 box
+cover-clean	cover-ratio	pass	1 image(s) examined
+cover-noimg	cover-ratio	fail	Nothing was measured
+

@@ -15,6 +15,15 @@ instrument that does not run.**
 
 ## Fill order
 
+0. `composition.json` — **stage 2, before the founder sees a candidate.** The
+   only gate that reads skeletons instead of paint, and the only one that can
+   tell a vocabulary from a palette. Each candidate names the masters it
+   claims to be built from; the gate measures all of them and fails when a
+   candidate is one section shape restyled, is flatter than its own master,
+   or shares its section shapes with a sibling. Three Peekshifts candidates
+   passed every other gate while shipping one skeleton in three palettes.
+   A master that measures as a single trivial shape did not render — the gate
+   says so and compares nothing, rather than excusing the candidate.
 1. `tokens.json` and `scoped-styles.json` — static, runnable before any page
    renders. Do these as soon as `system/tokens.css` exists.
 2. `conformance.json` — needs routes. Fill `tokens` from the style guide's
@@ -45,10 +54,3 @@ instrument that does not run.**
   `brand/direction.md`, not a quiet skip.
 - `bannedCopy` is matched case-insensitively; put words whose lowercase form
   is ordinary English (`Bound`, `Submitted`) in `bannedCopyCaseSensitive`.
-- **`tokens.json` already ignores the OG/icon routes, and should keep doing
-  so.** `opengraph-image.tsx` and friends render through Satori, which cannot
-  read CSS custom properties — their hexes have to be literals, so the
-  mirrored-hex warning is a false positive there and nowhere else. Measured on
-  this template's own source: 19 warnings before the ignore, all of them in
-  those files. Don't widen the ignore to silence a warning in a real
-  stylesheet; a mirrored hex there is a token that stopped being one.
