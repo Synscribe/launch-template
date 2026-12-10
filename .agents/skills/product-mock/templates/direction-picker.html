@@ -38,7 +38,10 @@
     color: var(--ink2); border-radius: 999px; padding: 5px 14px; cursor: pointer;
   }
   .widths button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
-  .cands { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  /* 420px floor, not 320: at 320 a fourth candidate squeezes onto the row and
+     every design shrinks below the width at which a skeleton can be judged.
+     Three up, then wrap — the page exists to be looked at, not counted. */
+  .cands { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
   .cand { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
   .stagewrap {
     container-type: inline-size; background: var(--panel);
@@ -81,6 +84,13 @@
      founder judges the design AGAINST its masters (Altair dry run). Fill
      candidates[].evidence = [{img, cap}] with crops of the measured sites. */
   .evi { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
+  /* A missing evidence strip is LOUD. The Peekshifts picker shipped with no
+     masters beside any candidate and the pairs could not be checked by eye;
+     the embodiment failure stayed invisible until the founder squinted at it.
+     A silent omission in a template is an omission that repeats. */
+  .noevi { margin-top:10px; padding:10px 12px; border:1px dashed #b4553f; border-radius:6px;
+           color:#8c3f2e; background:#fdf3f0; font-size:12.5px; line-height:1.45; }
+  .noevi code { font:12px ui-monospace, SFMono-Regular, Menlo, monospace; }
   .evi figure { margin:0; border:1px solid var(--rule); border-radius:8px; overflow:hidden; background:#fff; }
   .evi img { display:block; width:100%; height:110px; object-fit:cover; object-position:top; }
   .evi figcaption { font-size:11px; color:var(--ink2); padding:5px 8px; }
@@ -117,11 +127,37 @@
    candidate's own id: bare element selectors leak (check-scoped-styles). */
 const CONFIG = {
   company: "Harbormark (example)",
+  // The FIRST candidate is the pattern to copy: the document it pretends to be
+  // in the name, a composition spelled out far enough to build from, the
+  // material separately, masters carrying their measured numbers, and crops of
+  // those masters beside the design. The other two are deliberately left thin
+  // so this page also shows what the gap looks like. Fill all of them in a real
+  // build — an agent fills a template by copying its example, so a field the
+  // example omits is a field that silently never gets filled. That is exactly
+  // how the Peekshifts picker shipped with no masters beside any candidate.
   candidates: [
     {
-      name: "Chart room",
-      structural: "editorial broadsheet", atmospheric: "nautical ledger",
-      scan: "character scan: admiralty charts, tide tables",
+      // NAME the document the page pretends to be, after the pair. "Chart room"
+      // tells the founder nothing; "the tide table" tells them the skeleton.
+      name: "EDITORIAL BROADSHEET × NAUTICAL LEDGER — the tide table",
+      // structural = the COMPOSITION, spelled out far enough to build from.
+      // atmospheric = the material. Two bare vocabulary words here is how the
+      // Peekshifts run ended up with three pairs and one skeleton: the words
+      // were never turned into a grammar, so they never reached the layout.
+      structural: "four-column plate, 18ch measure, hairline column rules; headline repeats small across the band, never once large",
+      atmospheric: "one oiled-paper ground, ink a blue-black, depths set in old-style numerals, captions outside the rule",
+      // Masters WITH their measured numbers — from dissect-composition.sh, not
+      // from impression. A master named without numbers is a master nobody read.
+      scan: "masters: admiralty-charts measured (4 columns at 18ch, 11 distinct section shapes, L/C/R alternating) + tide-tables (old-style numerals x400, zero cards)",
+      // REQUIRED. Crops of the masters, beside the candidate, so the founder can
+      // see the resemblance instead of trusting the prose. Replace both with real
+      // screenshots you saved while measuring; these two are stand-ins.
+      evidence: [
+        { img: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><rect width="320" height="200" fill="#e8e2d4"/><g fill="#5a6b64" font-family="Georgia" font-size="11">${[0,1,2,3].map(c=>[0,1,2,3,4,5].map(r=>`<rect x="${12+c*76}" y="${18+r*28}" width="62" height="12" opacity="${r?0.35:0.8}"/>`).join("")).join("")}</g><text x="12" y="192" font-family="system-ui" font-size="10" fill="#8a8172">replace: crop of the measured master</text></svg>`),
+          cap: "admiralty-charts.example - 4 columns at 18ch" },
+        { img: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><rect width="320" height="200" fill="#f1ebdc"/><text x="18" y="70" font-family="Georgia" font-size="46" fill="#223531">17.4</text><text x="18" y="104" font-family="Georgia" font-size="46" fill="#223531" opacity=".55">02.9</text><line x1="18" y1="124" x2="302" y2="124" stroke="#c9bda0"/><text x="18" y="192" font-family="system-ui" font-size="10" fill="#8a8172">replace: crop of the measured master</text></svg>`),
+          cap: "tide-tables.example - old-style numerals carry hierarchy" },
+      ],
       url: null,
       html: `
       <style>
@@ -242,7 +278,11 @@ CONFIG.candidates.forEach((d, i) => {
       <div class="name">${d.name} <span class="pickmark" id="mark-${i}" hidden>picked</span></div>
       <div class="pair">${d.structural} × ${d.atmospheric}</div>
       <div class="scan">${d.scan}</div>
-      ${(d.evidence||[]).length ? `<div class="evi">${d.evidence.map(e=>`<figure><img src="${e.img}" alt="${e.cap}"><figcaption>${e.cap}</figcaption></figure>`).join("")}</div>` : ""}
+      ${(d.evidence||[]).length
+        ? `<div class="evi">${d.evidence.map(e=>`<figure><img src="${e.img}" alt="${e.cap}"><figcaption>${e.cap}</figcaption></figure>`).join("")}</div>`
+        : `<div class="noevi">No masters shown — nobody can check this candidate against
+             what it claims to be built from. Fill <code>evidence</code> with crops of the
+             measured sites before sending this page.</div>`}
       ${d.url ? `<a href="${d.url}" target="_blank" rel="noopener">open full size</a>` : ""}
       <textarea id="why-${i}" placeholder="Why / why not — your words go in the record"></textarea>
     </div>`;
