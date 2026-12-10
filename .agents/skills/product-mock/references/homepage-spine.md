@@ -30,11 +30,18 @@ measurements tell you what good fills them with.
 ### Corroboration
 
 The ten slots were taken from the YC-derived playbook, not from measurement.
-Measured afterwards with `dissect-composition.sh` (10 Dec 2026), the four
-shipped house sites carry **8 to 11 sections**: trykuote.com 11,
-aihardwareengineer.com 10, remoteoperative.com 10, aipentestagent.com 8. Two
-independent sources landing in the same place is the strongest evidence in
-this file. A candidate under 8 sections is not following the spine.
+Measured afterwards with `dissect-composition.sh` (10 Dec 2026), three of the
+playbook's own named exemplars carry **9 to 11 sections**: stripe.com 9,
+linear.app 10, supabase.com 11. (posthog.com measured 2 sections at 1000px —
+it did not render, and is discarded rather than averaged in.) Two independent
+sources landing in the same place is the strongest evidence in this file. A
+candidate under 8 sections is not following the spine.
+
+**Measured on external sites on purpose.** An earlier version of this section
+cited four sites this team had shipped. That is circular — our own output
+cannot corroborate our own framework, and a standard set from it can only
+reproduce the quality we already have. Never calibrate on this pipeline's own
+work (founder, 2026-12-10).
 
 ### When a slot's usual devices are forbidden
 
@@ -182,7 +189,9 @@ Two standing rules:
 - **Every omitted or merged section is a recorded decision** in
   `brand/direction.md`, with its reason — never a slot nobody noticed.
 - **The vocabulary pair still has veto power over the skeleton** (SKILL.md
-  stage 2). This spine says which slots exist; the direction says what
-  document the page pretends to be, and therefore how a slot is composed. A
-  catalogue, a fact sheet and a report fill "how it works" very differently.
+  stage 2). This spine says which slots exist; the direction says how a slot
+  is composed — in the measured grammar of that candidate's own masters:
+  column count and swing, where the mass sits, how images sit, what repeats.
   Running the same slots through two clients must not produce siblings.
+  **Not** "what document does the page pretend to be" — SKILL.md 2b forbids
+  that question, and this paragraph used to be where it survived.

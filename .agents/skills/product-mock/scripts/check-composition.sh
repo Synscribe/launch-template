@@ -55,14 +55,27 @@ for r in runs:
     if r["_kind"] == "master":
         masters.setdefault(r["_name"], []).append(r)
 
-# Defaults measured off the house reference set, not off taste — the four
-# SaaS product sites this team has shipped: trykuote.com (11 sections, 11
-# distinct shapes, dominant 9%), aihardwareengineer.com (10/9/20%),
-# remoteoperative.com (10/8/20%), aipentestagent.com (8/6/25%). All four
-# swing between 1 and 4 columns. The Peekshifts candidates ran 4-8 sections,
-# 1-2 columns, one shape covering 25-50%: too few sections, too flat, too
-# repetitive. A SaaS product page is a long page of varied sections.
-MAX_DOM   = cfg.get("maxDominantShare", 0.30)
+# Measured off EXTERNAL exemplars, deliberately not off anything this harness
+# built. An earlier version of this file calibrated to four sites the team had
+# shipped, which is circular: a gate tuned to our own output certifies "looks
+# like what we already make" and locks in the level the founder is rejecting,
+# rather than measuring a way out of it. Never calibrate a gate on this
+# pipeline's own work.
+#
+# stripe.com 9 sections / 8 distinct shapes / dominant 22% / columns 1-3;
+# linear.app 10 / 8 / 30% / 1-5; supabase.com 11 / 9 / 18% / 1-4 (10 Dec 2026).
+# posthog.com was measured and DISCARDED: 2 sections at 1000px tall means it
+# did not render, and an unrendered master proves nothing.
+#
+# The honest finding is that these barely differ from the numbers our own
+# sites produce. So structure was never what made the rejected candidates
+# look generated — those ran 4-8 sections, 1-2 columns, one shape at 25-50%,
+# which fails here, but a page can clear every line below and still be a
+# costume. This gate proves a page is not flat. It cannot prove it is good.
+#
+# 0.35, not 0.30: linear.app sits exactly at 30%, and a gate that fails an
+# exemplar is a wrong gate.
+MAX_DOM   = cfg.get("maxDominantShare", 0.35)
 MIN_ALIGN = cfg.get("minAlignVariety", 2)
 MIN_COLR  = cfg.get("minColumnRange", 2)
 MIN_SECS  = cfg.get("minSections", 8)
@@ -103,13 +116,13 @@ for n, p in P.items():
         fails.append(f"{n}: every section aligns '{''.join(p['aligns'])}' — no asymmetry anywhere; "
                      f"a page with one alignment is the default landing-page column")
     if p["colRange"] < MIN_COLR:
-        fails.append(f"{n}: columns only run {p['colMin']}-{p['colMax']} (house set swings 1-4) — "
+        fails.append(f"{n}: columns only run {p['colMin']}-{p['colMax']} (stripe/linear/supabase swing 1-5) — "
                      f"the vocabulary never reached the layout")
     if p["sections"] < MIN_SECS:
-        fails.append(f"{n}: {p['sections']} sections (house set runs {MIN_SECS}-11) — a SaaS product "
+        fails.append(f"{n}: {p['sections']} sections (stripe/linear/supabase run 9-11) — a SaaS product "
                      f"page is a long page of varied sections, not a short one")
     if p["distinct"] < MIN_SKEL:
-        fails.append(f"{n}: only {p['distinct']} distinct section shapes (house set runs {MIN_SKEL}-11) — "
+        fails.append(f"{n}: only {p['distinct']} distinct section shapes (stripe/linear/supabase run 8-9) — "
                      f"the page repeats itself")
 
 # --- 2. is it its master? ------------------------------------------------

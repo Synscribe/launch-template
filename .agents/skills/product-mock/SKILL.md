@@ -208,9 +208,12 @@ composed — two clients through the same slots must not come out siblings.
    from the Altair dry run, lives in the origin repo — see "Paths from the
    origin repo" at the end of this file.)
    **What we are building is a SaaS product/service marketing site. Always.**
-   trykuote.com, aihardwareengineer.com, remoteoperative.com and
-   aipentestagent.com are the house reference set: they all sell a product or
-   a service, and that is the page type every time. What changes between
+   Whatever the client sells, the page type is a product site every time;
+   stripe.com, linear.app and supabase.com are what that looks like built
+   well. **Measure external sites, never ones this harness produced** — our
+   own output cannot set the standard for our own output, and a baseline taken
+   from it can only reproduce the quality we already have (founder,
+   2026-12-10). What changes between
    clients is which sections the page carries and in what order, driven by
    what the product is and who buys it. **The vocabulary pair sets the
    material and the devices — ground, face, rules, how imagery sits, how
@@ -226,8 +229,11 @@ composed — two clients through the same slots must not come out siblings.
 
    **Crop test before showing anything:** every crop of the build belongs
    to one of the pair's two names, AND the material system (ground, ink,
-   type voice) is continuous through 100% of crops. trykuote.com passes
-   this test as Wabi Sabi × Utilitarian; a colour-swapped template does not.
+   type voice) is continuous through 100% of crops; a colour-swapped template
+   fails it. **This test has no worked example yet.** It used to cite a site
+   this harness built, which proves nothing about the standard — the example
+   owed here is an external site, measured, whose crops hold up. Until one is
+   banked, run the test without one rather than borrowing our own work back.
    **The crop test is now an instrument, because as prose it did not run.**
    `scripts/check-composition.sh gates/composition.json` measures each
    candidate's skeleton and fails three ways: one section shape covering
