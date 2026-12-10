@@ -160,14 +160,32 @@ composed — two clients through the same slots must not come out siblings.
    to one of the pair's two names, AND the material system (ground, ink,
    type voice) is continuous through 100% of crops. trykuote.com passes
    this test as Wabi Sabi × Utilitarian; a colour-swapped template does not.
+   **The crop test is now an instrument, because as prose it did not run.**
+   `scripts/check-composition.sh gates/composition.json` measures each
+   candidate's skeleton and fails three ways: one section shape covering
+   over half the page, a candidate flatter than the master it claims to be
+   built from, and two candidates sharing their section shapes. Run it
+   before the founder sees anything. It is the only gate that can tell a
+   vocabulary from a palette, because it ignores paint entirely.
    **Gates run before the founder sees a candidate, never after:**
-   `verify-build.sh` + the impeccable detector on every candidate, failures
-   falsified or fixed first. Showing an ungated candidate is how four
-   rounds got rejected on the Altair dry run.
+   `verify-build.sh` + the impeccable detector + `check-composition.sh` on
+   every candidate, failures falsified or fixed first. Showing an ungated
+   candidate is how four rounds got rejected on the Altair dry run — and
+   how all three Peekshifts candidates shipped one skeleton restyled.
 1. **Each candidate gets its own composition masters BEFORE it gets built.**
    Per candidate pair: find 1–2 sites that embody THAT vocabulary (library
-   first, then details.so/inspo, siteinspire, refero), run
-   `scripts/dissect-site.sh` on each, and write down its **composition
+   first, then details.so/inspo, siteinspire, refero), then run **both**
+   dissectors on each — `scripts/dissect-site.sh` for the paint and
+   `scripts/dissect-composition.sh` for the skeleton. **Running only the
+   first is what produced the Peekshifts failure:** the library's note on
+   carbonenewyork.com recorded cream, 83% serif, two weights, four colours
+   — all paint — so the candidate inherited cream and a serif and nothing
+   else. Measured afterwards, that master swings between one, four and
+   eight columns and alternates left/centre/right across 11 distinct
+   section shapes; the candidate ran 1–2 columns, centred, every section.
+   None of that was in the library to build from. A master's skeleton is a
+   measurement, not an impression — bank the `.comp.json` beside the
+   `.json`. Then write down its **composition
    grammar** alongside the tokens: what document does the page pretend to be
    (fact sheet, archive timeline, index, report, catalogue, deck)? what
    carries hierarchy (photographic scale · display type · numerals · colour)?
