@@ -181,11 +181,23 @@ composed — two clients through the same slots must not come out siblings.
    it cites a measured dissection. (The worked exemplar, `brand/vocab-map.md`
    from the Altair dry run, lives in the origin repo — see "Paths from the
    origin repo" at the end of this file.)
-   A candidate must **EMBODY** its pair, not wear it: the vocabulary is the
-   production process the page pretends to be made by, with **veto power
-   over the skeleton** — a themed panel on a generic layout is a skin and
-   fails. The pair splits as character vocab (grounds, imagery, signature
-   devices) × working-surface vocab (how claims, steps, and proof read).
+   **What we are building is a SaaS product/service marketing site. Always.**
+   trykuote.com, aihardwareengineer.com, remoteoperative.com and
+   aipentestagent.com are the house reference set: they all sell a product or
+   a service, and that is the page type every time. What changes between
+   clients is which sections the page carries and in what order, driven by
+   what the product is and who buys it. **The vocabulary pair sets the
+   material and the devices — ground, face, rules, how imagery sits, how
+   claims and steps read. It never changes the page type.** A candidate that
+   turns into a newspaper, a menu, a catalogue or a report has substituted a
+   costume for a product site; that is what happened on Peekshifts, and it
+   came from this skill previously defining the pair as "the production
+   process the page pretends to be made by".
+   A candidate must still **EMBODY** its pair rather than wear it as a
+   colour swap: the material has to run through every crop. The pair splits
+   as character vocab (grounds, imagery, signature devices) × working-surface
+   vocab (how claims, steps, and proof read).
+
    **Crop test before showing anything:** every crop of the build belongs
    to one of the pair's two names, AND the material system (ground, ink,
    type voice) is continuous through 100% of crops. trykuote.com passes
@@ -216,8 +228,12 @@ composed — two clients through the same slots must not come out siblings.
    None of that was in the library to build from. A master's skeleton is a
    measurement, not an impression — bank the `.comp.json` beside the
    `.json`. Then write down its **composition
-   grammar** alongside the tokens: what document does the page pretend to be
-   (fact sheet, archive timeline, index, report, catalogue, deck)? what
+   grammar** alongside the tokens. **Do not ask what document the page
+   pretends to be.** That question used to lead this list and it is what
+   produced a newspaper and a restaurant menu for a product that watches a
+   dining room. Ask instead: which sections does THIS product need, in what
+   order, for the person who buys it? Then: what
+   carries hierarchy (photographic scale · display type · numerals · colour)?
    carries hierarchy (photographic scale · display type · numerals · colour)?
    where is the asymmetry? how do images sit (full-bleed band, flush
    hairline grid, framed, tilted)? is the rhythm even or punctuated? what is
@@ -241,6 +257,15 @@ composed — two clients through the same slots must not come out siblings.
    Record the pick and the rejected options in `brand/direction.md`
    (start from `templates/direction.md`); a rejected
    direction is a decision, not noise (don't re-pitch it next week).
+2b. **Missing assets are placeholders, never a direction.** When the client
+   has supplied no photography yet — the normal case at stage 2 — **design
+   the page as though the images exist** and stand them in as wireframe
+   blocks: the right aspect ratio, in position, labelled with what will fill
+   them. The images get generated after the pick (step 3 below) and dropped
+   into those slots. **Never choose a direction because it needs no
+   photography.** Two of three Peekshifts candidates were picked partly on
+   that basis, which turned a supply problem into a design decision and
+   narrowed the set before the founder ever saw it.
 3. **The user never needs photos of their own, and generates nothing until
    they've picked.** Candidate prototypes render on PROVISIONAL grounds — a
    shader wash in each direction's colour family, labelled as a stand-in

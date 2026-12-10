@@ -55,9 +55,18 @@ for r in runs:
     if r["_kind"] == "master":
         masters.setdefault(r["_name"], []).append(r)
 
-MAX_DOM   = cfg.get("maxDominantShare", 0.5)
+# Defaults measured off the house reference set, not off taste — the four
+# SaaS product sites this team has shipped: trykuote.com (11 sections, 11
+# distinct shapes, dominant 9%), aihardwareengineer.com (10/9/20%),
+# remoteoperative.com (10/8/20%), aipentestagent.com (8/6/25%). All four
+# swing between 1 and 4 columns. The Peekshifts candidates ran 4-8 sections,
+# 1-2 columns, one shape covering 25-50%: too few sections, too flat, too
+# repetitive. A SaaS product page is a long page of varied sections.
+MAX_DOM   = cfg.get("maxDominantShare", 0.30)
 MIN_ALIGN = cfg.get("minAlignVariety", 2)
-MIN_COLR  = cfg.get("minColumnRange", 1)
+MIN_COLR  = cfg.get("minColumnRange", 2)
+MIN_SECS  = cfg.get("minSections", 8)
+MIN_SKEL  = cfg.get("minDistinctSkeletons", 6)
 
 def profile(d):
     s = d["sections"]
@@ -94,7 +103,14 @@ for n, p in P.items():
         fails.append(f"{n}: every section aligns '{''.join(p['aligns'])}' — no asymmetry anywhere; "
                      f"a page with one alignment is the default landing-page column")
     if p["colRange"] < MIN_COLR:
-        fails.append(f"{n}: every section runs {p['colMin']} column(s) — the vocabulary never reached the layout")
+        fails.append(f"{n}: columns only run {p['colMin']}-{p['colMax']} (house set swings 1-4) — "
+                     f"the vocabulary never reached the layout")
+    if p["sections"] < MIN_SECS:
+        fails.append(f"{n}: {p['sections']} sections (house set runs {MIN_SECS}-11) — a SaaS product "
+                     f"page is a long page of varied sections, not a short one")
+    if p["distinct"] < MIN_SKEL:
+        fails.append(f"{n}: only {p['distinct']} distinct section shapes (house set runs {MIN_SKEL}-11) — "
+                     f"the page repeats itself")
 
 # --- 2. is it its master? ------------------------------------------------
 if masters:
@@ -160,7 +176,12 @@ if len(cands) > 1:
             fails.append(f"{closest[0]} and {closest[1]} stand on the same ground "
                          f"({closest[2]:.0f} apart) — two directions cannot share a ground; "
                          f"the ground is the first decision a direction makes")
-        if spread < cfg.get("minGroundSpread", 90):
+        # HOUSE RULE, not a measurement. Unlike the thresholds above, which
+        # come off the four shipped sites, nothing in the sample says how far
+        # apart a SET of candidate grounds should sit. 45 passes a grey
+        # against a cream (measured 55 between B2 and C) and fails four
+        # creams. Move it with a reason, and say which kind of number it is.
+        if spread < cfg.get("minGroundSpread", 45):
             fails.append(f"every candidate stands on one ground family (widest difference "
                          f"{spread:.0f}) — warm cream under every direction is the house style "
                          f"of generated sites, not a set of directions")
