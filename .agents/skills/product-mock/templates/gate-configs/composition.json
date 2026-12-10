@@ -1,0 +1,24 @@
+{
+  "_comment": "Stage 2 gate. Run BEFORE the founder sees the pick page. Each candidate names the masters it claims to be built from; the gate measures all of them and compares skeletons, never paint. Replace every value — these are Peekshifts', as a worked example.",
+  "candidates": [
+    {
+      "name": "A · Utilitarian × Plan drawing",
+      "url": "http://127.0.0.1:3066/a-utilitarian-photo-first.html",
+      "masters": ["https://www.teklafabrics.com"]
+    },
+    {
+      "name": "B · Modular Typography × Newspaper",
+      "url": "http://127.0.0.1:3066/b-modular-newspaper.html",
+      "masters": ["https://www.theguardian.com/international"]
+    },
+    {
+      "name": "C · Luxury Typography × Light Academia",
+      "url": "http://127.0.0.1:3066/c-luxury-serif-menu.html",
+      "masters": ["https://www.carbonenewyork.com"]
+    }
+  ],
+  "maxDominantShare": 0.5,
+  "minAlignVariety": 2,
+  "minColumnRange": 1,
+  "maxSiblingOverlap": 0.5
+}

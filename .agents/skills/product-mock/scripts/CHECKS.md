@@ -138,3 +138,29 @@ hence chrome-only scopes and the query in the key), fails any destination
 carrying two labels; same-label repeats pass (the CTA legitimately
 recurs), image-only logo anchors are skipped. Run:
 `./check-duplicate-links.sh d.json` with `{ "urls", "scopes"?, "allow"? }`.
+
+**dissect-composition.sh** — the skeleton dissector, companion to
+`dissect-site.sh`. That one measures paint (ground, type, radius, shadow,
+motion); this one measures structure: columns per section (text blocks that
+share a horizontal band and do not overlap each other), horizontal centre of
+mass, text measure in characters, what repeats and on which axis, and the
+count of **distinct section shapes**. Scrolls the whole page first, because
+reveal-on-scroll sections measure as empty and read as a simpler skeleton
+than the page has. Run: `./dissect-composition.sh <url> <slug> [--no-bank]`,
+banks `references/dissections/<slug>.comp.json`. Bank one for every
+composition master — a master whose skeleton was never measured cannot be
+built from, which is the whole Peekshifts failure.
+
+**check-composition.sh** — the stage 2 gate, run BEFORE the founder sees a
+candidate. Fails three ways: (1) one section shape covering over half the
+page, one alignment everywhere, or one column count everywhere — a skeleton
+restyled rather than composed; (2) a candidate reaching under half its
+declared master's column count, or dropping the master's asymmetry — it took
+the paint, not the structure; (3) two candidates sharing over half their
+section shapes — the mechanical form of "crops of two candidates must never
+be mistakable". A master measuring as one trivial shape did not render, so
+the gate warns and compares nothing rather than excusing the candidate
+(the zero-input false PASS, gated as a class). Run:
+`./check-composition.sh c.json` with `{ "candidates": [{ "name", "url",
+"masters": [] }], "maxDominantShare"?, "minAlignVariety"?, "minColumnRange"?,
+"maxSiblingOverlap"? }`.
