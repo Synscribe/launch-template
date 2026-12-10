@@ -127,7 +127,20 @@ const out = await page.evaluate(() => {
     return best;
   };
 
-  const out = { url: location.href, pageWidth: PAGE_W, height: document.documentElement.scrollHeight, sections: [] };
+  // Ground and headline travel with the skeleton because the loudest "this was
+  // generated" tells are only visible ACROSS candidates: four directions on one
+  // cream, or one headline reprinted four times. No single-page gate can see
+  // either — each page is individually fine.
+  const h1 = document.querySelector("h1");
+  const out = {
+    url: location.href,
+    pageWidth: PAGE_W,
+    height: document.documentElement.scrollHeight,
+    ground: getComputedStyle(document.body).backgroundColor,
+    h1: h1 ? h1.innerText.replace(/\s+/g, " ").trim() : null,
+    face: h1 ? getComputedStyle(h1).fontFamily.split(",")[0].replace(/["']/g, "") : null,
+    sections: [],
+  };
 
   sections.forEach((s, i) => {
     const items = leaves.filter((b) => b.y + b.h > s.y + 4 && b.y < s.y + s.h - 4);
