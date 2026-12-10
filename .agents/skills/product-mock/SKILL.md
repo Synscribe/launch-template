@@ -41,6 +41,20 @@ stage it needs — but never skips a stage it depends on: no page before the gui
 before a measured direction. **Each stage saves its output in the repo** so another agent
 can pick up the work and understand the decisions.
 
+**The ledger is the cursor.** Copy `templates/ledger.md` to `brand/ledger.md` on day one
+and run `scripts/check-ledger.sh <client-dir>` before every commit. It holds which stage
+is open, what each closed stage produced, and every comment the founder has made. What a
+stage *owes* is baked into the gate, not into the ledger — a stage closes only when its
+files are on disk, so "closed" cannot be reached by deleting a requirement. Nothing past
+the open stage may be closed.
+
+Without it the seven stages are prose, and prose cannot block: on the Peekshifts build
+stage 3 owed the style guide **and** the rendered brand book, only the guide existed, the
+stage was marked closed, and the work walked on to stage 5. The founder caught it from
+memory three stages later. A step that cannot be failed is a step that gets skipped the
+moment something louder arrives — and the louder thing is always the founder's next
+message.
+
 | # | Stage | Output saved | The user's part |
 |---|---|---|---|
 | 0 | Intake | `brand/intake.md` (`templates/intake.md`) | Drops org info + product bible; answers only the gaps |
@@ -51,9 +65,26 @@ can pick up the work and understand the decisions.
 | 5 | Build | the routes, the visual family, the copy | Sends catches; each one routes per the change-routing rule |
 | 6 | Verify & bank | green instrument runs, retro + library additions | Final look |
 
-Changes at any stage route by `references/design-system.md` §4b: **parent-first** for a
-recurring surface, the page for one-off content, tokens announced site-wide — ask only
-when siblings genuinely diverge.
+### Every comment is a tweak or a rejection, and that is the founder's call
+
+A comment from the founder gets logged in the ledger before it is acted on, with its kind.
+
+- **A tweak** has one right answer and nothing to choose between — "make the header
+  smaller". Write it into the owning stage's artifact first and the page after, then carry
+  on without interrupting them. Which file it edits routes by
+  `references/design-system.md` §4b: **parent-first** for a recurring surface, the page for
+  one-off content, tokens announced site-wide — ask only when siblings genuinely diverge.
+- **A rejection** says the current direction is wrong — "too text-based, give me 3
+  variants". It **reopens the owning stage and runs that stage's ritual in full**. For
+  stage 2 that means candidates on the pick page and the founder clicking one. Never
+  resolve a rejection by building the options and merging the best parts: that is picking
+  their design for them, which is the one thing the pick exists to prevent.
+
+**Classify out loud, and when a comment reads as a rejection, stop and ask rather than
+decide.** The branches are not symmetric. Tweak is the branch where work continues, so it
+is the one that gets chosen by default — "they want it more image-led" reads like an
+instruction you can act on. Mistaking a tweak for a rejection costs one pointless
+question; mistaking a rejection for a tweak cost the Peekshifts founder their pick.
 
 ---
 
@@ -242,10 +273,23 @@ composed — two clients through the same slots must not come out siblings.
    before the founder sees anything. It is the only gate that can tell a
    vocabulary from a palette, because it ignores paint entirely.
    **Gates run before the founder sees a candidate, never after:**
-   `verify-build.sh` + the impeccable detector + `check-composition.sh` on
-   every candidate, failures falsified or fixed first. Showing an ungated
-   candidate is how four rounds got rejected on the Altair dry run — and
-   how all three Peekshifts candidates shipped one skeleton restyled.
+   `verify-build.sh` + `scripts/detect.sh` + `check-composition.sh` on
+   every candidate. Showing an ungated candidate is how four rounds got
+   rejected on the Altair dry run — and how all three Peekshifts candidates
+   shipped one skeleton restyled.
+   **Run the detector through `scripts/detect.sh`, never by hand.** It writes
+   every finding to `brand/.detect-record.txt`, and `check-falsifications.sh`
+   grades that record rather than the terminal — so trimming the output buys
+   nothing. Every Peekshifts detector call ended `| grep -v crea…`, deleting
+   the cream finding the founder had rejected four times.
+   **A finding is fixed, or falsified with an artifact.** The falsification
+   names the finding verbatim, says why it is wrong, and cites a file that
+   proves it — a crop, a measured number. Prose is not a falsification: two
+   findings reading `1.0:1 (need 3:1)`, text the same colour as the thing
+   behind it, were dismissed as "a cross-context colour pair", and the
+   assertion that had just caught them was rewritten until it exited 0. More
+   than three open at once fails on volume, because past that falsifying is
+   cheaper than fixing and that is how the habit starts.
 1. **Each candidate gets its own composition masters BEFORE it gets built.**
    Per candidate pair: find 1–2 sites that embody THAT vocabulary (library
    first, then details.so/inspo, siteinspire, refero), then run **both**

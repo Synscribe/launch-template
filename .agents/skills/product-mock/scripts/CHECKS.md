@@ -1,6 +1,6 @@
 # Conformance checks
 
-Seven instruments ported from the kuote build — three dev-browser route/gallery
+Instruments ported from the kuote build — three dev-browser route/gallery
 sweeps, two static source gates, and two dev-browser family gates. Each one
 prints an explicit per-subject `ok` / `FAIL` line plus a final `VERDICT:` line,
 and its `.sh` exits non-zero on FAIL — gate on the exit code. All site-specific
@@ -164,3 +164,44 @@ the gate warns and compares nothing rather than excusing the candidate
 `./check-composition.sh c.json` with `{ "candidates": [{ "name", "url",
 "masters": [] }], "maxDominantShare"?, "minAlignVariety"?, "minColumnRange"?,
 "maxSiblingOverlap"? }`.
+
+---
+
+## Process gates — added 10 Dec 2026
+
+The gates above judge a page. These three judge the **work**, because the
+10 Dec review found that every failure had the same shape: a check said "fine"
+without looking, and a commit could not tell a fixed page from a moved gate.
+
+**selftest.sh** — proves the gates work, by handing them pages whose verdict is
+known in advance. Checks the REASON and not only the exit signal (failing for
+the wrong reason is a coincidence), requires a reason on `pass` rows too (a
+gate that prints nothing and a gate that looked and approved are otherwise the
+same result), and lists gates with no fixture as **UNPROVEN** instead of
+counting them as fine. Run: `./selftest.sh`. Every gate it has covered so far
+turned out to be broken in some way, including the test itself twice — treat
+the UNPROVEN list as "probably broken", not "probably fine".
+
+**check-ledger.sh** — the cursor. Proves the pipeline is linear: a stage closes
+only when the files it owes are on disk, nothing past the open stage may be
+closed, and no founder comment is left without a landing. What a stage owes is
+baked into the gate, never into the ledger it reads — a ledger that declared
+its own requirements could be closed by deleting a line, which is the same
+circularity as a rhythm check reading its unit off the page it grades. Run:
+`./check-ledger.sh <client-dir>`, reading `brand/ledger.md`
+(`templates/ledger.md`).
+
+**detect.sh** + **check-falsifications.sh** — the detector, written down. The
+first runs impeccable and records every finding to
+`brand/.detect-record.txt`; the second grades that record, so filtering the
+terminal buys nothing (every Peekshifts detector call ended `| grep -v crea…`).
+A finding must be fixed, or falsified with the finding verbatim, a reason, and
+an **artifact on disk** — a crop, a measured number. It refuses a record over
+an hour old, and fails on more than three open findings at once. Run:
+`./detect.sh <client-dir> <file-or-url>…` then
+`./check-falsifications.sh <client-dir>`.
+
+**install-gate-hook.sh** — installs the pre-commit gate in a client repo, so a
+red check stops the work instead of printing. Runs the ledger plus anything in
+`gates/precommit.txt` (static gates only — the browser gates take minutes and
+belong to stage 6). Run: `./install-gate-hook.sh <client-repo>`.

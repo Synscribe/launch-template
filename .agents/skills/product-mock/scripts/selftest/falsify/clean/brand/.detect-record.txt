@@ -1,0 +1,4 @@
+# detect record — fixture
+# every finding below must be fixed, or falsified with evidence in brand/falsifications.md
+target: brand/directions/home.html
+count: 0
