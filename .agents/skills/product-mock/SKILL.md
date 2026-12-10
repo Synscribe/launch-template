@@ -138,14 +138,44 @@ the omit/merge rules.** The spine says which slots exist; the direction below
 says what document the page pretends to be, and therefore how each slot is
 composed — two clients through the same slots must not come out siblings.
 
-0. **Get a direction in words first.** If the user cannot say what they want,
+0. **The reader's side first — `brand/decision-path.md`, before any
+   vocabulary.** Start from `templates/decision-path.md`: who decides, where
+   they are, what they must decide and in what order, what stalls them, and
+   the constraints named AS constraints. **This stage used to open by asking
+   what document the page pretends to be, and that is the wrong first
+   question.** Peekshifts got a newspaper and a restaurant menu for a product
+   that watches a dining room, because "what document is this?" was answered
+   before "what does the reader need?" was asked. The agent that built them
+   traced the chain itself: *"I went from show one night specifically, a
+   content decision, to the page is a printed log of that night, a costume.
+   The first doesn't require the second."*
+   Two rules this file enforces downstream:
+   - **A supply problem is never a design rationale.** "Needs no photography,
+     which matters while the client has supplied no assets" is a note about
+     assets. It became the reason for two of three candidates. Constraints go
+     in the constraints table and nowhere else.
+   - **A surface finding may not become structure.** The measured fact about
+     restaurants was cream, serif, two weights — material. Turning it into
+     sections-as-courses put the vendor in the buyer's uniform. A material
+     finding (`<slug>.json`) licenses ground, face and weights. Only a
+     skeleton finding (`<slug>.comp.json`, from `dissect-composition.sh`)
+     licenses a layout decision. The two dissectors write two files precisely
+     so this line is checkable.
+0b. **Get a direction in words.** If the user cannot say what they want,
    `references/style-vocabulary.md` is the pick-list — 50 named directions, and the
    four intake questions to ask. Ask for **two** names, one structural and one
    atmospheric: a single style name resolves to the model's average of that style,
    an intersection does not. The names are a brief. They are never values — you
    still measure everything below.
-   Before naming pairs, write the **vocab map** (`brand/vocab-map.md`): the
-   industry's design landscape in vocabulary terms — category default (the
+   Before naming pairs, write the **vocab map** (`brand/vocab-map.md`),
+   which cites `brand/decision-path.md` throughout and names, for every
+   territory, which decision in that file it would serve. A territory that
+   serves no decision is decoration, however well it is measured. Each
+   candidate must also carry **at least one master measured this session**,
+   not only grammars already banked: Peekshifts' pairs came from the four
+   composition grammars the library happened to hold, which is availability
+   bias wearing the clothes of a method. The map is: the
+      industry's design landscape in vocabulary terms — category default (the
    anti-reference), the buyer's credibility floor, the ICP's native voice,
    and the unoccupied territories the pairs will come from. Every claim in
    it cites a measured dissection. (The worked exemplar, `brand/vocab-map.md`
