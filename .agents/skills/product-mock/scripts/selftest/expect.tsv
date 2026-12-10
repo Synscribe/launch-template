@@ -1,0 +1,41 @@
+# One assertion per line. The runner substitutes the fixture's URL.
+#
+# fixture	gate	expect	reason-substring
+#
+# `expect` is `fail` (the gate must reject this page) or `pass` (must accept
+# it). The reason substring is checked too, because a gate that rejects a page
+# for the WRONG reason is a coincidence, not a working gate. That is not
+# hypothetical: the first version of this file asserted only that the ragged
+# fixture produced a line saying "Section rhythm", and it passed — while the
+# gate was actually reporting an EMPTY gap list, having matched no sections at
+# all. The test agreed with a broken gate for exactly as long as it was vague.
+#
+# --- the zero-input probe ------------------------------------------------
+# Every gate must reject an empty page. This is the most valuable block in the
+# file: all three fail-open bugs found on 10 Dec 2026 — preflight reporting
+# "ok" over 19 anti-patterns, the token check passing on no input, the
+# composition gate excusing a candidate against a master that never rendered —
+# were gates that returned green when handed nothing. A gate that passes on
+# nothing certifies whatever it did not look at.
+empty	composition	fail	sections
+empty	measurable	fail	Nothing was measured
+#
+# --- composition ----------------------------------------------------------
+flat	composition	fail	one section shape covers
+flat	composition	fail	every section aligns
+flat	composition	fail	columns only run
+good	composition	pass
+#
+# --- vertical rhythm ------------------------------------------------------
+# `measurable` must pass before `quantised` says anything. 200/160/184 is the
+# raggedness the check was written for; its own source comment names it.
+ragged	measurable	pass	gaps between
+ragged	rhythm	fail	no common unit
+good	measurable	pass	gaps between
+good	rhythm	pass	unit
+#
+# --- the slop detector ----------------------------------------------------
+# Cream with a serif display face is the tell the founder has rejected four
+# separate times, and on 10 Dec it printed mid-build and was walked past.
+flat	impeccable	fail	cream
+good	impeccable	pass

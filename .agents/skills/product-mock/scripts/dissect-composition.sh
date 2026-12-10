@@ -27,7 +27,17 @@ python3 -I - "$DEST" "$SLUG" <<'PYEOF'
 import json, sys
 d = json.load(open(sys.argv[1]))
 print(f"\n{sys.argv[2]}  —  {d['url']}")
-print(f"{d['height']}px tall, {len(d['sections'])} sections\n")
+print(f"{d['height']}px tall, {len(d['sections'])} sections")
+# What was discarded is part of the reading. A page of nine compact sections
+# measures as two without this line, and then gets failed for "too few
+# sections" — a verdict about the measurement, not about the page.
+_ds = d.get('droppedShort', 0)
+if _ds:
+    print(f"  !! {_ds} block(s) under 160px tall were NOT counted as sections. "
+          f"If those are real sections, this reading undercounts the page.")
+if not d['sections']:
+    print("  !! nothing was measured — every number below is meaningless.")
+print()
 print(f"{'#':>2} {'y':>6} {'h':>5} {'cols':>4} {'al':>2} {'meas':>4} {'rep':>5} {'med':>3} {'disp':>4} {'dens':>4}  sig")
 for s in d['sections']:
     rep = f"{s['rep']}{s['repAxis']}" if s['rep'] >= 3 else "-"

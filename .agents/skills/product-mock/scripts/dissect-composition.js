@@ -63,6 +63,7 @@ const out = await page.evaluate(() => {
   // Sections: prefer real landmarks, fall back to the tall direct children of
   // the main column. A page with neither is one slab, which is itself a result.
   let secEls = [...document.querySelectorAll("body section, body header, body footer")];
+  let droppedShort = 0;
   if (secEls.length < 3) {
     const host = document.querySelector("main") || document.body;
     secEls = [...host.children];
@@ -72,7 +73,12 @@ const out = await page.evaluate(() => {
       const r = el.getBoundingClientRect();
       return { el, y: r.top + window.scrollY, h: r.height, w: r.width };
     })
-    .filter((s) => s.h > 160)
+    // Short blocks are usually spacers, so they are dropped — but SILENTLY
+    // dropping them means a page of nine compact sections measures as two and
+    // gets failed for "too few sections", which sends an agent off padding
+    // sections taller for no reason. Count them and report (see `droppedShort`
+    // on the output). Found by selftest.sh, 10 Dec 2026.
+    .filter((s) => { if (s.h > 160) return true; droppedShort++; return false; })
     // Drop a section that merely wraps another one we already have.
     .filter((s, i, a) => !a.some((o, j) => j !== i && o.y <= s.y && o.y + o.h >= s.y + s.h && o.h > s.h));
 
@@ -140,6 +146,7 @@ const out = await page.evaluate(() => {
     h1: h1 ? h1.innerText.replace(/\s+/g, " ").trim() : null,
     face: h1 ? getComputedStyle(h1).fontFamily.split(",")[0].replace(/["']/g, "") : null,
     sections: [],
+    droppedShort,
   };
 
   sections.forEach((s, i) => {
