@@ -87,6 +87,32 @@ non-empty — unanswered is how template defaults ship.
    is how every client in a sector ends up looking alike. The curated galleries in
    `references/build-sources.md` (details.so, footer.design, nav.supply, refero) are
    where to look when a specific part — a nav, a footer, a pattern — needs peers.
+1b. **Use the details.so MCP, and search SaaS — never the client's customer
+   industry.** `search_inspirations` costs nothing, so run it; `get_inspiration`
+   costs 3 credits, so run it only on references actually chosen. If the tools
+   are not loaded, `ToolSearch` for `mcp__details__search_inspirations` and
+   `mcp__details__get_inspiration` first. (The MCP may not be installed on
+   every machine — that rule is still to be written.)
+   **The catalog's tags describe the business in the picture, not the product
+   being sold to it.** Searching Peekshifts' own industry returned restaurants,
+   hotels and travel brands — the buyer, not the product — and before that,
+   "camera video intelligence" returned film-production studios. Both searches
+   came back marked `relationship: "broader"` on every result, which is the
+   catalog saying in its own words that it found no match. Search two things
+   instead:
+   - **the page type we are actually building** — SaaS, product marketing,
+     operations software, developer tools;
+   - **the structural part in hand** — a nav, a pricing table, a three-up row,
+     a scroll behaviour, a footer. This is the catalog's real strength and is
+     how `build-sources.md` already frames it.
+   **What comes back is a floor to raise, not a thing to copy.** Take the
+   mechanism, then build above it — a candidate that reproduces a reference has
+   capped itself at that reference. Lift the base and everything iterated off
+   it starts higher (founder, 2026-12-10).
+   **Never pick the reference on the user's behalf.** The MCP's own rule: list
+   every result, explain a `broader` relationship honestly rather than dressing
+   it up, declare no winner, and wait for the user to choose by number or name
+   before spending a credit.
 2. **Read the live site**, don't guess from a screenshot and don't trust a listing page — it
    names typefaces the site doesn't actually render. Use `dev-browser --headless` (always
    `--headless`; a visible window obstructs the user) and read *computed* styles:
