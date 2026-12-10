@@ -79,3 +79,31 @@ flat	detect	fail	[cream-palette]
 flat	detect	fail	2 finding(s) open
 good	detect	pass	no findings recorded
 NOPE	detect	fail	could not be read
+#
+# --- the static gates ------------------------------------------------------
+# CHECKS.md has said since these were written: "check the scanned-subject count
+# before trusting a PASS — scanning nothing is a misconfigured path, not a
+# clean bill of health." Nothing enforced it. check-single-ground and
+# check-scoped-styles both printed "scanned 0" and then PASS until 10 Dec 2026.
+dirty	single-ground	fail	the frame owns the ground
+clean	single-ground	pass	1 allowed owner(s)
+empty	single-ground	fail	scanned 0 files
+dirty	scoped-styles	fail	bare element in a non-global
+clean	scoped-styles	pass	scanned 1 sheets
+empty	scoped-styles	fail	scanned 0 sheets
+dirty	tokens	fail	defined NOWHERE
+clean	tokens	pass	2 distinct tokens referenced
+empty	tokens	fail	hold no var
+#
+# --- two more page gates ---------------------------------------------------
+# Both reported positively on pages they had not examined. duplicate-links said
+# "every chrome destination has one label" about a page carrying two labels on
+# /contact outside the header; cover-ratio said "every sized image shows at its
+# own aspect" about pages with no images, including three 404s.
+duplinks-dirty	duplicate-links	fail	both lead to /contact
+duplinks-clean	duplicate-links	pass	5 chrome link(s) examined
+duplinks-nochrome	duplicate-links	fail	no labelled links inside
+cover-dirty	cover-ratio	fail	shown in a 1.00:1 box
+cover-clean	cover-ratio	pass	1 image(s) examined
+cover-noimg	cover-ratio	fail	Nothing was measured
+

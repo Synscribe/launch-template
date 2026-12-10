@@ -76,6 +76,15 @@ run_gate() {  # $1 gate  $2 fixture
     # The ledger gate reads a directory, not a URL: its fixtures are whole
     # miniature client trees under selftest/ledgers/.
     ledger)      ./check-ledger.sh "$HERE/selftest/ledgers/$2" 2>&1 ;;
+    # The static gates take a config whose relative paths resolve against the
+    # CONFIG FILE's own directory, so each case is a self-contained little tree.
+    tokens|single-ground|scoped-styles)
+      ./"check-$1.sh" "$HERE/selftest/static/$1/$2/gate.json" 2>&1 ;;
+    # Both take the same one-URL config shape.
+    duplicate-links|cover-ratio)
+      local cfg2; cfg2="$(mktemp -t gate).json"
+      printf '{"urls":["%s"]}\n' "$url" > "$cfg2"
+      ./"check-$1.sh" "$cfg2" 2>&1; rm -f "$cfg2" ;;
     # The falsification gate refuses a record older than an hour, and a fixture
     # committed to git carries whatever mtime the checkout gave it — so these
     # would start failing tomorrow for the wrong reason. Stamp the record here,
@@ -140,14 +149,14 @@ grade() {  # $1 output  $2 expect  $3 reason
   fi
 }
 
-printf '\n  %-15s %-15s %-6s %s\n' fixture gate expect result
+printf '\n  %-18s %-15s %-6s %s\n' fixture gate expect result
 printf '  %s\n' "------------------------------------------------------------"
 while IFS=$'\t' read -r fixture gate expect reason; do
   case "$fixture" in ''|'#'*) continue ;; esac
   out="$(run_gate "$gate" "$fixture")"
   case "$out" in
-    *__GATE_ABSENT__*) printf '  %-15s %-15s %-6s SKIP  (not installed)\n' "$fixture" "$gate" "$expect"; SKIP=$((SKIP+1)); continue ;;
-    *__NO_RUNNER__*)   printf '  %-15s %-15s %-6s SKIP  (no runner)\n'     "$fixture" "$gate" "$expect"; SKIP=$((SKIP+1)); continue ;;
+    *__GATE_ABSENT__*) printf '  %-18s %-15s %-6s SKIP  (not installed)\n' "$fixture" "$gate" "$expect"; SKIP=$((SKIP+1)); continue ;;
+    *__NO_RUNNER__*)   printf '  %-18s %-15s %-6s SKIP  (no runner)\n'     "$fixture" "$gate" "$expect"; SKIP=$((SKIP+1)); continue ;;
   esac
   grade "$out" "$expect" "$reason"
   # A gate that answers differently on identical input is broken in its own
@@ -161,15 +170,15 @@ while IFS=$'\t' read -r fixture gate expect reason; do
     out="$(run_gate "$gate" "$fixture")"
     grade "$out" "$expect" "$reason"
     if [ "$verdict" = ok ]; then
-      printf '  %-15s %-15s %-6s FLAKY   passed on retry; first run said: %s\n' "$fixture" "$gate" "$expect" "$first"
+      printf '  %-18s %-15s %-6s FLAKY   passed on retry; first run said: %s\n' "$fixture" "$gate" "$expect" "$first"
       FLAKY=$((FLAKY+1)); continue
     fi
     detail="$first"
   fi
   if [ "$verdict" = ok ]; then
-    printf '  %-15s %-15s %-6s ok\n' "$fixture" "$gate" "$expect"; PASS=$((PASS+1))
+    printf '  %-18s %-15s %-6s ok\n' "$fixture" "$gate" "$expect"; PASS=$((PASS+1))
   else
-    printf '  %-15s %-15s %-6s BROKEN  %s\n' "$fixture" "$gate" "$expect" "$detail"; FAILED=$((FAILED+1))
+    printf '  %-18s %-15s %-6s BROKEN  %s\n' "$fixture" "$gate" "$expect" "$detail"; FAILED=$((FAILED+1))
   fi
 done < "$EXPECT"
 

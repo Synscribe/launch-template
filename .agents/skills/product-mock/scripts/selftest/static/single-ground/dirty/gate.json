@@ -1,0 +1,7 @@
+{
+  "dir": "src",
+  "component": "PhotoGround",
+  "allowed": [
+    "_kit"
+  ]
+}
