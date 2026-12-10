@@ -27,6 +27,34 @@ measurements tell you what good fills them with.
 | 09 | Pricing / Getting started | Price, trial, demo, consultation, onboarding | Make conversion easy |
 | 10 | Final CTA | Repeat the value proposition and the primary action | Convert interest into action |
 
+### Corroboration
+
+The ten slots were taken from the YC-derived playbook, not from measurement.
+Measured afterwards with `dissect-composition.sh` (10 Dec 2026), the four
+shipped house sites carry **8 to 11 sections**: trykuote.com 11,
+aihardwareengineer.com 10, remoteoperative.com 10, aipentestagent.com 8. Two
+independent sources landing in the same place is the strongest evidence in
+this file. A candidate under 8 sections is not following the spine.
+
+### When a slot's usual devices are forbidden
+
+Slots 02, 08 and 09 are written around logos, certifications, numbers and
+price. Intake regularly bans exactly those. **A banned device never deletes
+the slot — the slot still has a job, so it gets a different device.** The job
+column is binding; the content column is a default.
+
+| Slot | Job | When the usual devices are banned |
+|---|---|---|
+| 02 Social proof | Establish credibility | Specificity in place of names: one operator's night in their own vocabulary, the verbs the product actually performs, the things it declines to do. Detail nobody outside the trade could invent is the proof. |
+| 08 Trust | Remove purchasing objections | The boundary, stated plainly: what it will never do without a yes, what it never touches, what gets written down. A named limit does the work a certification badge would. |
+| 09 Pricing | Make conversion easy | What each tier *includes*, the shape of the conversation, and what to bring to it. Never a price, never a saving, never a comparison. |
+
+Peekshifts is the worked case: no customer may be named, no third party may be
+named as an integration, no figure may ship as a figure, and no price may
+appear anywhere (`brand/intake.md`). Three slots, every default device gone,
+and all three still owed. Dropping them is how a page arrives with five
+sections.
+
 The sequence is a journey, not a list: **01–02** explain and establish,
 **03–05** make the problem matter and the product relevant, **06–07**
 demonstrate, **08–09** remove objections, **10** converts.
