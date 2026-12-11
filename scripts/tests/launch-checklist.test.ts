@@ -18,11 +18,11 @@ describe("launch checklist", () => {
       JSON.parse(await readFile(CHECKLIST_JSON_PATH, "utf8")),
     );
 
-    expect(checklist.items).toHaveLength(62);
+    expect(checklist.items).toHaveLength(63);
     expect(checklist.projectItems).toEqual([]);
     expect(
       new Set(allChecklistItems(checklist).map((item) => item.id)).size,
-    ).toBe(62);
+    ).toBe(63);
     expect(checklist.items.find((item) => item.id === "SEO-02")?.priority).toBe(
       "P0",
     );
@@ -168,7 +168,7 @@ describe("launch checklist", () => {
       ],
     });
 
-    expect(allChecklistItems(expanded)).toHaveLength(63);
+    expect(allChecklistItems(expanded)).toHaveLength(64);
     expect(await renderChecklist(expanded)).toContain(
       "### WIDGET-01 — cookie consent behavior is production-ready",
     );

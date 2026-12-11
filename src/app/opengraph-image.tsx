@@ -92,7 +92,7 @@ export default function PlaceholderOpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div
             style={{
-              color: "#c83f1b",
+              color: "#bd3a18",
               display: "flex",
               fontSize: 16,
               fontWeight: 800,

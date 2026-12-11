@@ -1,3 +1,4 @@
+import { compareHubPath, comparisons } from "./comparisons";
 import { env } from "./env";
 
 export type NavigationItem = {
@@ -12,8 +13,10 @@ export type FooterNavigationGroup = {
   links: readonly NavigationItem[];
 };
 
+const siteName = "Launch Template";
+
 export const siteConfig = Object.freeze({
-  name: "Launch Template",
+  name: siteName,
   description:
     "Launch Template is a free AI website template for founders who want Claude or Codex to build, clone, and launch their Next.js website.",
   url: env.siteUrl,
@@ -24,6 +27,7 @@ export const siteConfig = Object.freeze({
   },
   navigation: [
     { label: "Use Cases", href: "/uses" },
+    { label: "Compare", href: compareHubPath },
     { label: "Blog", href: "/blog" },
     { label: "Contact", href: "/contact" },
   ] satisfies NavigationItem[],
@@ -51,6 +55,15 @@ export const siteConfig = Object.freeze({
         { label: "Launch outcomes", href: "/#outcomes" },
         { label: "Compare approaches", href: "/#compare" },
       ],
+    },
+    {
+      id: "compare",
+      label: "Compare",
+      href: compareHubPath,
+      links: comparisons.map((comparison) => ({
+        label: `${comparison.name} Alternative`,
+        href: comparison.href,
+      })),
     },
     {
       id: "company",

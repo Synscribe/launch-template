@@ -48,6 +48,29 @@ describe("Markdown representations", () => {
     expect(markdown).not.toContain("Decoration");
   });
 
+  it("keeps a table as rows and columns", () => {
+    const markdown = htmlToMarkdown(`<main>
+      <table>
+        <caption>Plans</caption>
+        <thead><tr><th>Feature</th><th>Ours</th><th>Theirs</th></tr></thead>
+        <tbody>
+          <tr><th>Group</th><td aria-hidden="true"></td><td aria-hidden="true"></td></tr>
+          <tr><th>Login</th><td>Not included</td><td><span>Google
+            or email</span> | both</td></tr>
+        </tbody>
+      </table>
+    </main>`);
+
+    expect(markdown).toBe(
+      [
+        "| Feature | Ours | Theirs |",
+        "| --- | --- | --- |",
+        "| Group |",
+        "| Login | Not included | Google or email \\| both |",
+      ].join("\n"),
+    );
+  });
+
   it("turns a linked card into ordinary blocks with a linked heading", () => {
     const markdown = htmlToMarkdown(`<main>
       <ul>

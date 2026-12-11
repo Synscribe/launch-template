@@ -18,6 +18,7 @@ HTML can wrap an entire card in one link, including a heading, description, imag
 
 - A link containing a heading becomes ordinary Markdown blocks. The heading carries the card destination.
 - Elements marked `aria-hidden="true"` and images without useful alt text are omitted as decoration.
+- HTML tables become Markdown pipe tables, so each value stays beside its row and column. The first row is the header row, and a `<caption>` is dropped.
 - A meaningful image keeps its alt text. When Next.js serves it through `/_next/image`, the Markdown uses the original `url` source instead of the optimizer URL.
 - Inline links and links without a heading keep normal Markdown link behavior.
 

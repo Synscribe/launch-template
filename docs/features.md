@@ -4,7 +4,7 @@ Use this file at kickoff to decide what the project keeps, deletes, or adds. Def
 
 ## Rules
 
-- PostHog, blog, use cases, contact, and Turnstile integration code are included by default as their phases are completed. Environment-backed services stay inactive until configured.
+- PostHog, blog, use cases, comparisons, contact, and Turnstile integration code are included by default as their phases are completed. Environment-backed services stay inactive until configured.
 - If unused, delete the route/components/content, navigation and sitemap entries, tests, dependency, and recipe references.
 - Do not retain an unused integration behind `enabled: false`.
 - Advanced capabilities are added when the real project selects them.
@@ -25,6 +25,7 @@ Use this file at kickoff to decide what the project keeps, deletes, or adds. Def
 | PostHog                                      | Keep unless unused        | Implemented, inactive without token                                                                                        | P1                       | Configure or follow `docs/recipes/posthog.md` to remove                                          |
 | Blog                                         | Keep unless unused        | Wisp index and article routes complete                                                                                     | P1                       | `src/app/blog`, `src/lib/blog.ts`, `docs/recipes/blog.md`                                        |
 | Use cases                                    | Keep unless unused        | Grouped hub and four details; hero/capability IDs use the shared project visual resolver                                   | P1                       | `/uses`, drop-in JSON, `UseCaseVisual`, `src/components/visuals`, dynamic detail                 |
+| Competitor comparisons                       | Keep when people search   | `/vs` hub and three example pages; a client site replaces or removes them (`BRAND-04`)                                     | P1                       | `src/app/vs`, `src/config/comparisons.ts`, `docs/recipes/comparisons.md`                         |
 | Migration redirects                          | Keep for migrations       | Empty map                                                                                                                  | P0 for migration         | `docs/launch/url-map.csv`, `src/config/redirects.ts`                                             |
 | Contact form                                 | Keep unless unused        | Implemented; delivery unavailable until server mail values are set                                                         | P0 if primary conversion | `src/app/contact`, `src/app/api/contact`, `docs/recipes/contact.md`                              |
 | Cloudflare Turnstile                         | Configure when warranted  | Included for the contact form; inactive unless both keys are set                                                           | P1 with public forms     | `src/lib/turnstile.ts`, `src/app/contact/_components/turnstile.tsx`, `docs/recipes/turnstile.md` |
