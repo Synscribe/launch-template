@@ -1,0 +1,346 @@
+/* Shared styling for the /compare hub and every comparison page. Colors come
+   from the token block in globals.css; nothing here adds a second palette. */
+
+/* ---------- Compare bar: breadcrumb, switcher and the primary action ---------- */
+
+.bar {
+  position: relative;
+  z-index: 40;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(16px);
+}
+
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  color: var(--ink-muted);
+  font-size: 0.86rem;
+}
+
+.crumbs > a {
+  transition: color 160ms ease;
+}
+
+.crumbs > a:hover {
+  color: var(--ink);
+}
+
+.crumbs > span[aria-hidden] {
+  color: var(--ink-faint);
+}
+
+.switcher {
+  position: relative;
+}
+
+.switcher summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  padding: 0.3rem 0.6rem 0.3rem 0.8rem;
+  color: var(--ink);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+  transition: border-color 160ms ease;
+}
+
+.switcher summary::-webkit-details-marker {
+  display: none;
+}
+
+.switcher summary:hover {
+  border-color: color-mix(in srgb, var(--ink) 30%, transparent);
+}
+
+.switcher summary svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  color: var(--ink-muted);
+  transition: transform 180ms ease;
+}
+
+.switcher[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.switcher ul {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  width: max-content;
+  min-width: 15rem;
+  max-width: calc(100vw - 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--paper);
+  box-shadow: 0 24px 60px rgba(18, 32, 30, 0.16);
+  padding: 0.4rem;
+}
+
+.switcher li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border-radius: 0.65rem;
+  padding: 0.65rem 0.75rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.switcher li a:hover {
+  background: color-mix(in srgb, var(--mint) 35%, transparent);
+}
+
+.switcher li a[aria-current] {
+  font-weight: 600;
+}
+
+.switcher li a svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--signal);
+}
+
+.switcher li:last-child {
+  margin-top: 0.4rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.4rem;
+}
+
+.switcher li:last-child a {
+  color: var(--ink-muted);
+}
+
+.switcher li:last-child a svg {
+  color: currentColor;
+}
+
+.barAction {
+  display: inline-flex;
+  flex: none;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+  transition: color 160ms ease;
+}
+
+.barAction:hover {
+  color: var(--signal-strong);
+}
+
+.barAction svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+@media (max-width: 479px) {
+  .crumbs > a,
+  .crumbs > span[aria-hidden] {
+    display: none;
+  }
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      60rem 34rem at 82% 8%,
+      color-mix(in srgb, var(--mint) 62%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(180deg, var(--paper) 0%, var(--canvas) 100%);
+}
+
+.hero::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(23, 32, 31, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 32, 31, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, black, transparent 70%);
+  content: "";
+}
+
+.hero > div {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 em {
+  color: var(--signal);
+  font-style: italic;
+  letter-spacing: -0.035em;
+}
+
+/* ---------- Hub: the comparisons, within reach on the first screen ---------- */
+
+.picker {
+  border: 1px solid var(--line);
+  border-radius: 1.35rem;
+  background: var(--paper);
+  box-shadow: 0 30px 70px rgba(18, 32, 30, 0.12);
+  padding: 1.5rem 1.6rem 0.75rem;
+}
+
+.picker p {
+  margin-bottom: 0.75rem;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.picker li {
+  border-top: 1px solid var(--line);
+}
+
+.picker a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  letter-spacing: -0.03em;
+  transition: color 160ms ease;
+}
+
+.picker a:hover {
+  color: var(--signal-strong);
+}
+
+.picker a:focus-visible {
+  border-radius: 0.5rem;
+  outline: 2px solid var(--signal);
+}
+
+.picker a svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--signal-strong);
+  transition: transform 180ms ease;
+}
+
+.picker a:hover svg {
+  transform: translateX(4px);
+}
+
+/* ---------- Dark sections ---------- */
+
+.night {
+  background:
+    radial-gradient(
+      44rem 26rem at 88% 0%,
+      color-mix(in srgb, var(--mint-strong) 20%, transparent),
+      transparent 70%
+    ),
+    var(--night);
+}
+
+.closing {
+  background:
+    radial-gradient(
+      50rem 28rem at 50% 115%,
+      color-mix(in srgb, var(--signal) 30%, transparent),
+      transparent 70%
+    ),
+    var(--night);
+}
+
+/* ---------- Hub: one large row per comparison ---------- */
+
+.versus {
+  border-top: 1px solid var(--ink);
+}
+
+.versus li {
+  border-bottom: 1px solid var(--line);
+}
+
+.versus a {
+  display: grid;
+  gap: 1rem;
+  padding: 2rem 0;
+  transition: background-color 180ms ease;
+}
+
+.versus a:hover {
+  background: color-mix(in srgb, var(--mint) 22%, transparent);
+}
+
+.versus a:focus-visible {
+  border-radius: 0.75rem;
+  outline: 2px solid var(--signal);
+}
+
+.versus h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.versus h3 i {
+  color: var(--signal-strong);
+  font-size: 0.72em;
+}
+
+.versus p {
+  max-width: 38rem;
+  color: var(--ink-muted);
+  line-height: 1.65;
+}
+
+.versusMore {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--signal-strong);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.versusMore svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 180ms ease;
+}
+
+.versus a:hover .versusMore svg {
+  transform: translateX(4px);
+}
+
+@media (min-width: 900px) {
+  .versus h3 {
+    white-space: nowrap;
+  }
+
+  .versus a {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 3rem;
+    padding: 2.5rem 1.25rem;
+    margin-inline: -1.25rem;
+  }
+}

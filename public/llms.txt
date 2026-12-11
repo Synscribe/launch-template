@@ -18,6 +18,13 @@
 - [Startup website launches](https://agenticwebsite.io/uses/startup-launches): Launch with a clear offer, focused conversion path, approved proof, measurement, and production checks.
 - [SEO landing pages](https://agenticwebsite.io/uses/seo-landing-pages): Build landing pages around real search intent, useful copy, internal links, technical defaults, and reviewable quality gates.
 
+## Compare the alternatives
+
+- [Launch Template comparisons](https://agenticwebsite.io/compare): Next.js boilerplate alternatives: how Launch Template compares with ShipFast, MakerKit and supastarter, and what you get.
+- [Launch Template vs ShipFast](https://agenticwebsite.io/compare/shipfast): A free ShipFast alternative that gets a website live, with pages, a blog and SEO ready, old links kept, and a check before launch. Login, payments and a database are not included.
+- [Launch Template vs MakerKit](https://agenticwebsite.io/compare/makerkit): A free MakerKit alternative for the marketing website. It needs no database and sits beside a MakerKit app. Login, billing and teams are not included.
+- [Launch Template vs supastarter](https://agenticwebsite.io/compare/supastarter): A free supastarter alternative for the marketing website, with no limit on seats. It replaces the marketing folder and leaves the app in place. Login, payments and several languages are not included.
+
 ## Start a website project
 
 - [Launch a website](https://agenticwebsite.io/contact): Share the website you want to launch, rebuild, or migrate and the constraints the project must protect.

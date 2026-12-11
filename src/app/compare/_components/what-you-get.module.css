@@ -1,0 +1,181 @@
+/* The "What you get" section, shared by the /compare hub and every comparison
+   page, plus the plates and checks that other comparison visuals reuse. */
+
+.intro {
+  display: grid;
+  gap: 3rem;
+  margin-top: 1.75rem;
+}
+
+.intro > div:first-child > p {
+  max-width: 34rem;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 1.12rem;
+  line-height: 1.65;
+}
+
+.intro > div:first-child > ul {
+  margin-top: 2.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.intro > div:first-child li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 1.25rem 0 1.35rem;
+}
+
+.intro h3 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.intro h3 + p {
+  margin-top: 0.4rem;
+  max-width: 32rem;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.6;
+}
+
+.build {
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.ask {
+  justify-self: end;
+  max-width: 24rem;
+  border-radius: 1rem 1rem 0.25rem 1rem;
+  background: var(--mint);
+  padding: 1rem 1.2rem 1.1rem;
+  color: var(--ink);
+}
+
+.ask p {
+  font-size: 0.78rem;
+}
+
+.ask b {
+  display: block;
+  margin-top: 0.3rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.pages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.pages i {
+  display: block;
+  height: 4.6rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background:
+    linear-gradient(var(--signal), var(--signal)) 0.5rem 2.5rem / 1.4rem 0.4rem
+      no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 0.5rem 0.75rem / 62% 0.4rem
+      no-repeat,
+    linear-gradient(var(--line), var(--line)) 0.5rem 1.6rem / 75% 0.35rem
+      no-repeat,
+    var(--canvas);
+}
+
+.pages b {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.plate {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+  padding: 1.25rem;
+  color: var(--ink);
+}
+
+.plateHead {
+  margin-bottom: 0.9rem;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.plate code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+}
+
+.checks {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.checks li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 0.6rem;
+  padding: 0.7rem 0.65rem;
+}
+
+.checks li[data-done="false"] {
+  background: color-mix(in srgb, var(--signal) 10%, var(--paper));
+}
+
+.checks i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border: 1.5px solid var(--signal);
+  border-radius: 999px;
+}
+
+.checks li[data-done="true"] i {
+  border-color: transparent;
+  background: var(--mint);
+}
+
+.checks svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  stroke-width: 3;
+}
+
+.checks b {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.checks span {
+  flex: none;
+  margin-left: auto;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+}
+
+.checks li[data-done="false"] span {
+  color: var(--signal-strong);
+  font-weight: 600;
+}
+
+@media (min-width: 1024px) {
+  .intro {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4.5rem;
+  }
+}
