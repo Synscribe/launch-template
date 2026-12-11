@@ -38,7 +38,7 @@ import { LoginLine, SitePagesVisual } from "./_components/shipfast-visuals";
  */
 
 const competitor = "ShipFast";
-const path = "/compare/shipfast";
+const path = "/vs/shipfast";
 
 const title = `${competitor} Alternatives | Compare ${competitor} to ${siteConfig.name}`;
 const description =

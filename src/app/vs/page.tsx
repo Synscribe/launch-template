@@ -19,7 +19,7 @@ import styles from "./compare.module.css";
 /*
  * TEMPLATE_PLACEHOLDER_COMPARISON: a client site replaces or removes this page.
  *
- * The /compare hub. It targets the category search, and the hero links straight
+ * The /vs hub. It targets the category search, and the hero links straight
  * to every comparison because that is what people come here for. It never links
  * to a competitor. See docs/recipes/comparisons.md.
  */

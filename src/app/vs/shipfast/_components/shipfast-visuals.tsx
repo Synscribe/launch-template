@@ -95,7 +95,7 @@ export function SitePagesVisual() {
     ["/", "Explain what you do"],
     ["/uses", "A page for each customer need"],
     ["/blog", "Answer what people search for"],
-    ["/compare", "Help buyers choose you"],
+    ["/vs", "Help buyers choose you"],
     ["/contact", "Turn visitors into leads"],
   ] as const;
 

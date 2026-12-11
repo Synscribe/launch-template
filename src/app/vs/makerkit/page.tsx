@@ -41,7 +41,7 @@ import {
  */
 
 const competitor = "MakerKit";
-const path = "/compare/makerkit";
+const path = "/vs/makerkit";
 
 const title = `${competitor} Alternatives | Compare ${competitor} to ${siteConfig.name}`;
 const description =

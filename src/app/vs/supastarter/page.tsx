@@ -38,7 +38,7 @@ import { FoldersVisual, TeamVisual } from "./_components/supastarter-visuals";
  */
 
 const competitor = "supastarter";
-const path = "/compare/supastarter";
+const path = "/vs/supastarter";
 
 const title = `${competitor} Alternatives | Compare ${competitor} to ${siteConfig.name}`;
 const description =

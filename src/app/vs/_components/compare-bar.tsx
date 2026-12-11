@@ -12,7 +12,7 @@ import { siteConfig } from "@/config/site";
 import styles from "../compare.module.css";
 
 /*
- * The strip under the site header on every /compare/<competitor> page: a breadcrumb whose
+ * The strip under the site header on every /vs/<competitor> page: a breadcrumb whose
  * last item switches between comparisons, and the primary action. The switcher
  * is a native <details>, so it works without JavaScript and every destination
  * is a server-rendered link.

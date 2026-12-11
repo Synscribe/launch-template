@@ -20,10 +20,10 @@
 
 ## Compare the alternatives
 
-- [Launch Template comparisons](https://agenticwebsite.io/compare): Next.js boilerplate alternatives: how Launch Template compares with ShipFast, MakerKit and supastarter, and what you get.
-- [Launch Template vs ShipFast](https://agenticwebsite.io/compare/shipfast): A free ShipFast alternative that gets a website live, with pages, a blog and SEO ready, old links kept, and a check before launch. Login, payments and a database are not included.
-- [Launch Template vs MakerKit](https://agenticwebsite.io/compare/makerkit): A free MakerKit alternative for the marketing website. It needs no database and sits beside a MakerKit app. Login, billing and teams are not included.
-- [Launch Template vs supastarter](https://agenticwebsite.io/compare/supastarter): A free supastarter alternative for the marketing website, with no limit on seats. It replaces the marketing folder and leaves the app in place. Login, payments and several languages are not included.
+- [Launch Template comparisons](https://agenticwebsite.io/vs): Next.js boilerplate alternatives: how Launch Template compares with ShipFast, MakerKit and supastarter, and what you get.
+- [ShipFast Alternative](https://agenticwebsite.io/vs/shipfast): A free ShipFast alternative that gets a website live, with pages, a blog and SEO ready, old links kept, and a check before launch. Login, payments and a database are not included.
+- [MakerKit Alternative](https://agenticwebsite.io/vs/makerkit): A free MakerKit alternative for the marketing website. It needs no database and sits beside a MakerKit app. Login, billing and teams are not included.
+- [supastarter Alternative](https://agenticwebsite.io/vs/supastarter): A free supastarter alternative for the marketing website, with no limit on seats. It replaces the marketing folder and leaves the app in place. Login, payments and several languages are not included.
 
 ## Start a website project
 

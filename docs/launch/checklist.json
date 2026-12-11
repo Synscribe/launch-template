@@ -100,13 +100,13 @@
       "group": "every site",
       "status": "auto",
       "details": [
-        "Why it matters: the `/compare` pages that ship with this template sell Launch Template against ShipFast, MakerKit and supastarter. Left in place, a client's website would promote the wrong product to the wrong buyers and show customers the client does not have.",
+        "Why it matters: the `/vs` pages that ship with this template sell Launch Template against ShipFast, MakerKit and supastarter. Left in place, a client's website would promote the wrong product to the wrong buyers and show customers the client does not have.",
         "",
         "Check:",
         "",
         "- Decide whether the client wants comparison pages. If not, remove the whole section using `docs/recipes/comparisons.md`.",
         "- If they do, replace every template comparison with one about the client's own competitors. Follow the same recipe, and never reuse the template's claims, sources or pictures.",
-        "- Rewrite the shared “What you get” section, the `/compare` title, description and main heading, and the entries in `src/config/comparisons.ts`.",
+        "- Rewrite the shared “What you get” section, the `/vs` title, description and main heading, and the entries in `src/config/comparisons.ts`.",
         "- Replace the customer logos in `src/config/launched-sites.ts`, or remove them with the sections that show them.",
         "- Update the comparison links in `public/llms.txt` and check the footer and sitemap.",
         "- Delete each `TEMPLATE_PLACEHOLDER_COMPARISON` and `TEMPLATE_PLACEHOLDER_CUSTOMERS` marker only after its file holds the client's content.",
@@ -114,7 +114,7 @@
         "The production launch audit fails while any of these markers remain."
       ],
       "files": [
-        "src/app/compare",
+        "src/app/vs",
         "src/config/comparisons.ts",
         "src/config/launched-sites.ts"
       ],

@@ -24,7 +24,7 @@ import { PrimaryAction } from "./primary-action";
 import { Eyebrow, sectionTitle } from "./section";
 
 /*
- * The sections every /compare/<competitor> page is built from, in page order.
+ * The sections every /vs/<competitor> page is built from, in page order.
  * They hold the layout and the fixed headings. Each route passes its own copy,
  * facts and pictures, so nothing here may mention a competitor by name.
  */

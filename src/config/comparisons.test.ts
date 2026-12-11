@@ -23,7 +23,7 @@ describe("comparisons", () => {
     expect(new Set(hrefs).size).toBe(hrefs.length);
 
     for (const comparison of comparisons) {
-      expect(comparison.href).toMatch(/^\/compare\/[a-z0-9]+(?:-[a-z0-9]+)*$/);
+      expect(comparison.href).toMatch(/^\/vs\/[a-z0-9]+(?:-[a-z0-9]+)*$/);
     }
   });
 });

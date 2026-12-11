@@ -4,34 +4,35 @@ A comparison page is for people looking for an alternative to another product. I
 
 **The swap test:** put another competitor's name on the page. If it still makes sense, the page is too thin. Go back to the research.
 
-This template ships three examples: `/compare/shipfast`, `/compare/makerkit` and `/compare/supastarter`. Copy their structure, never their claims. A client site must replace or remove all of them, which `BRAND-04` in the launch checklist checks.
+This template ships three examples: `/vs/shipfast`, `/vs/makerkit` and `/vs/supastarter`. Copy their structure, never their claims. A client site must replace or remove all of them, which `BRAND-04` in the launch checklist checks.
 
 ## Anatomy
 
-| Section          | The reader asks              | What goes in it                                                                                                                 |
-| ---------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Search result    | Is this what I searched for? | Title, description and address.                                                                                                 |
-| Hero             | Is this a real alternative?  | What we do in two or three short sentences, one main button, and a picture of how we fit beside this competitor.                |
-| What you get     | What is the big win?         | Introduce the product to someone who has never heard of us. This section is shared by every page.                               |
-| Us vs them       | What makes you different?    | The comparison table, with no introduction.                                                                                     |
-| Why teams choose | Why do others pick you?      | Three or four jobs the reader needs done, most important first. Answer a real complaint about the competitor without naming it. |
-| How to switch    | Is it hard to move?          | Four or five steps that only make sense for this competitor: what stays, what moves, and where their files are.                 |
-| Proof            | Who has done this?           | Case studies of teams who switched. Until we have them, customer logos.                                                         |
-| Questions        | What is the catch?           | Five short answers, including what we do not do. Sources sit at the bottom left.                                                |
-| Final button     | What do I do next?           | One label, one heading and the same button as the hero. Nothing else.                                                           |
+| Section          | The reader asks              | What goes in it                                                                                                                            |
+| ---------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Search result    | Is this what I searched for? | Title, description and address.                                                                                                            |
+| Hero             | Is this a real alternative?  | What we do in two or three short sentences, one main button, and a picture of how we fit beside this competitor.                           |
+| What you get     | What is the big win?         | Introduce the product to someone who has never heard of us. This section is shared by every page.                                          |
+| Us vs them       | What makes you different?    | The comparison table, with no introduction.                                                                                                |
+| Why teams choose | Why do others pick you?      | Three or four jobs the reader needs done, most important first. Answer a real complaint about the competitor without naming it.            |
+| How to switch    | Is it hard to move?          | Often optional, see below. Four or five steps that only make sense for this competitor: what stays, what moves, and where their files are. |
+| Proof            | Who has done this?           | Case studies of teams who switched. Until we have them, customer logos.                                                                    |
+| Questions        | What is the catch?           | Five short answers, including what we do not do. Sources sit at the bottom left.                                                           |
+| Final button     | What do I do next?           | One label, one heading and the same button as the hero. Nothing else.                                                                      |
 
 ## Keyword format
 
-| Place              | Format                                                         | Example                                                      |
-| ------------------ | -------------------------------------------------------------- | ------------------------------------------------------------ |
-| Title              | `<Competitor> Alternatives \| Compare <Competitor> to <Brand>` | ShipFast Alternatives \| Compare ShipFast to Launch Template |
-| Description        | `<Competitor> alternative that <our win>.`                     | MakerKit alternative that is free and needs no database.     |
-| Address            | `/compare/<competitor>`                                        | `/compare/shipfast`                                          |
-| H1                 | `<Brand> as an alternative to <Competitor>`                    | Launch Template as an alternative to ShipFast                |
-| One H2, hub link   | `<Brand> vs <Competitor>`                                      | Launch Template vs ShipFast                                  |
-| Footer link        | `<Competitor> Alternative`                                     | ShipFast Alternative                                         |
-| First FAQ question | `Is <Brand> a free <Competitor> alternative?`                  | Is Launch Template a free ShipFast alternative?              |
+| Place                      | Format                                                         | Example                                                      |
+| -------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------ |
+| Title                      | `<Competitor> Alternatives \| Compare <Competitor> to <Brand>` | ShipFast Alternatives \| Compare ShipFast to Launch Template |
+| Description                | `<Competitor> alternative that <our win>.`                     | MakerKit alternative that is free and needs no database.     |
+| Address                    | `/vs/<competitor>`                                             | `/vs/shipfast`                                               |
+| H1                         | `<Brand> as an alternative to <Competitor>`                    | Launch Template as an alternative to ShipFast                |
+| One H2, hub link           | `<Brand> vs <Competitor>`                                      | Launch Template vs ShipFast                                  |
+| Footer and `llms.txt` link | `<Competitor> Alternative`                                     | ShipFast Alternative                                         |
+| First FAQ question         | `Is <Brand> a free <Competitor> alternative?`                  | Is Launch Template a free ShipFast alternative?              |
 
+- The address uses `/vs` so the page can also rank for "<brand> vs <competitor>". People search with "vs" more often than "compare".
 - Aim for about 60 characters in the title and 140 to 160 in the description.
 - Set the title as `{ absolute: title }` so the site name is not added twice.
 - Name our category, such as "Next.js", in the hero.
@@ -58,6 +59,14 @@ This template ships three examples: `/compare/shipfast`, `/compare/makerkit` and
 - Number every fact about the competitor and link it to a source.
 - Under the table write only "Checked on <date>. See sources".
 
+**Include "How to switch" only when there is something to move.** Many readers are still choosing and have not bought either product, so a switching section means nothing to them.
+
+- If most readers already use the competitor, keep it. Call it "How to switch", or "How to migrate" when they have data, content or settings to bring over.
+- If most readers have not bought yet, leave it out. You can answer "Can I switch later?" in the questions.
+- If it is a mix, keep it short.
+
+To leave it out, remove `HowToSwitch` from the page. The other sections still work without it.
+
 **Use the best real proof you have.** Customers who switched from this competitor, then from something similar, then other case studies, then logos under a general heading. Never invent a customer or suggest that one switched when they did not. With no proof, leave the section out.
 
 **Be honest about limits.** Say what we do not do in the questions, then what to do about it. Never suggest the competitor as the answer.
@@ -77,17 +86,17 @@ Research notes are working notes. Do not commit them. Every fact that reaches th
 
 ## Add a page
 
-1. Copy the closest example folder in `src/app/compare/` to `src/app/compare/<competitor>/`, and rename its visuals and CSS files.
+1. Copy the closest example folder in `src/app/vs/` to `src/app/vs/<competitor>/`, and rename its visuals and CSS files.
 2. Replace the copy, rows, sources and questions in `page.tsx`. Draw a new hero picture that only fits this competitor.
 3. Add the page to `src/config/comparisons.ts`. This updates the hub, its title, the page switcher, the footer and the sitemap.
-4. Add one line to `public/llms.txt`.
+4. Add one line to `public/llms.txt`, with `<Competitor> Alternative` as the link text.
 5. Run `pnpm check`, `pnpm build` and the live launch audit.
 
-The shared sections are in `src/app/compare/_components`. They hold the layout and fixed headings and never name a competitor. Keep a picture in the page's own folder until a second page needs it.
+The shared sections are in `src/app/vs/_components`. They hold the layout and fixed headings and never name a competitor. Keep a picture in the page's own folder until a second page needs it.
 
 ## The hub
 
-`/compare` has the same "What you get" section, then one row for each comparison. The hero links straight to every comparison, because that is what people come for.
+`/vs` has the same "What you get" section, then one row for each comparison. The hero links straight to every comparison, because that is what people come for.
 
 **Title:** `<Category> Alternatives | Compare <Competitor>, <Competitor>, <Competitor>`, for example "Next.js Boilerplate Alternatives | Compare ShipFast, MakerKit, supastarter".
 
@@ -116,6 +125,6 @@ Then review `SEO-02`, `SEO-03`, `SEO-05`, `SEO-08`, `HOME-02`, `LANG-01`, `A11Y-
 
 ## Remove it
 
-**One page:** delete its folder, its entry in `src/config/comparisons.ts` and its line in `public/llms.txt`. If it was live, redirect it to `/compare` in `src/config/redirects.ts` and record that in `docs/launch/url-map.csv`.
+**One page:** delete its folder, its entry in `src/config/comparisons.ts` and its line in `public/llms.txt`. If it was live, redirect it to `/vs` in `src/config/redirects.ts` and record that in `docs/launch/url-map.csv`.
 
-**Everything:** delete `src/app/compare` and both `src/config/comparisons` files. Remove Compare from `src/config/site.ts`, `src/app/sitemap.ts` and `public/llms.txt`, and set the footer grid in `src/components/site-footer.tsx` back to three columns. Delete this recipe and its mentions in the README, `docs/features.md` and `docs/recipes/README.md`.
+**Everything:** delete `src/app/vs` and both `src/config/comparisons` files. Remove Compare from `src/config/site.ts`, `src/app/sitemap.ts` and `public/llms.txt`, and set the footer grid in `src/components/site-footer.tsx` back to three columns. Delete this recipe and its mentions in the README, `docs/features.md` and `docs/recipes/README.md`.
