@@ -61,7 +61,7 @@ export const siteConfig = Object.freeze({
       label: "Compare",
       href: compareHubPath,
       links: comparisons.map((comparison) => ({
-        label: `${siteName} vs ${comparison.name}`,
+        label: `${comparison.name} Alternative`,
         href: comparison.href,
       })),
     },

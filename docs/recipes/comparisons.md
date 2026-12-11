@@ -28,7 +28,8 @@ This template ships three examples: `/compare/shipfast`, `/compare/makerkit` and
 | Description        | `<Competitor> alternative that <our win>.`                     | MakerKit alternative that is free and needs no database.     |
 | Address            | `/compare/<competitor>`                                        | `/compare/shipfast`                                          |
 | H1                 | `<Brand> as an alternative to <Competitor>`                    | Launch Template as an alternative to ShipFast                |
-| One H2, link text  | `<Brand> vs <Competitor>`                                      | Launch Template vs ShipFast                                  |
+| One H2, hub link   | `<Brand> vs <Competitor>`                                      | Launch Template vs ShipFast                                  |
+| Footer link        | `<Competitor> Alternative`                                     | ShipFast Alternative                                         |
 | First FAQ question | `Is <Brand> a free <Competitor> alternative?`                  | Is Launch Template a free ShipFast alternative?              |
 
 - Aim for about 60 characters in the title and 140 to 160 in the description.
