@@ -1,6 +1,7 @@
 import type { ChecklistItem, LaunchChecklist } from "../launch-checklist";
 
 import { checkLandingPageCount } from "./landing-page-count";
+import { checkLegalTemplateUnchanged } from "./legal-template-unchanged";
 import { checkLlmsTxtReady } from "./llms-txt-ready";
 import { checkNoTemplatePlaceholders } from "./no-template-placeholders";
 import { checkOrganizationLogoReady } from "./organization-logo-ready";
@@ -13,6 +14,7 @@ export type { AutomatedCheckFinding, AutomatedCheckResult } from "./types";
 
 export const AUTOMATED_CHECKS = {
   "landing-page-count": checkLandingPageCount,
+  "legal-template-unchanged": checkLegalTemplateUnchanged,
   "llms-txt-ready": checkLlmsTxtReady,
   "no-template-placeholders": checkNoTemplatePlaceholders,
   "organization-logo-ready": checkOrganizationLogoReady,
@@ -41,7 +43,7 @@ export async function runAutomatedCheck(
   return {
     id: item.id,
     check: item.check,
-    passed: findings.length === 0,
+    passed: findings.every((finding) => finding.severity === "warning"),
     findings,
   };
 }

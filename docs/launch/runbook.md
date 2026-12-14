@@ -71,7 +71,8 @@ To keep going, tell the agent "continue the launch". It finds the first unchecke
 - [ ] `[agent]` Write one landing page data file (JSON) for each target keyword, using the copywriting skill. About 45 minutes to 1 hour.
 - [ ] `[agent]` Draft blog ideas and write the first 3 blogs.
 - [ ] `[agent]` Draft the press release (PR) pieces. Leave their links open. You finalize them at publish time in block 5. About 30 minutes to 1 hour.
-- [ ] `[agent]` Do the technical SEO pass: a client-specific `llms.txt` (a short file that tells AI tools what the site is about), structured data (code that describes the company to search engines), a link preview image for every route, and legal pages rewritten for this client.
+- [ ] `[agent]` Do the technical SEO pass: a client-specific `llms.txt` (a short file that tells AI tools what the site is about), structured data (code that describes the company to search engines), a link preview image for every route, and Terms and Privacy pages matched to what this client's site and product really do.
+- [ ] `[you]` Ask the client to have their own lawyer review the Terms and Privacy pages. The template wording is a starting point and is not legal advice. Record the approval under `LEGAL-01`.
 - [ ] `[agent]` Check again that `robots.txt`, the sitemap and the feed list every new route.
 - [ ] `[agent]` Run the site audit and fix what it finds. About 45 minutes.
 
