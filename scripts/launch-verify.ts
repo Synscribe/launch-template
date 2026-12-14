@@ -12,19 +12,24 @@ async function main(): Promise<void> {
   }
 
   for (const result of results) {
-    if (result.passed) {
-      console.log(`PASS ${result.id} — ${result.check}`);
-      continue;
-    }
-
-    console.log(`FAIL ${result.id} — ${result.check}`);
+    const level = !result.passed
+      ? "FAIL"
+      : result.findings.length > 0
+        ? "WARN"
+        : "PASS";
+    console.log(`${level} ${result.id} — ${result.check}`);
     for (const finding of result.findings) {
       console.log(`  ${finding.subject} — ${finding.message}`);
     }
   }
 
   const failed = results.filter((result) => !result.passed).length;
-  console.log(`\n${results.length - failed} passed · ${failed} failed`);
+  const warned = results.filter(
+    (result) => result.passed && result.findings.length > 0,
+  ).length;
+  console.log(
+    `\n${results.length - failed - warned} passed · ${warned} warnings · ${failed} failed`,
+  );
   if (failed > 0) process.exitCode = 1;
 }
 

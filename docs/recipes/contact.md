@@ -79,7 +79,7 @@ When the project does not use a contact form:
 3. Remove `/contact` from `src/config/navigation.tsx`, the header CTA, footer, and `src/app/sitemap.ts`; replace the CTA with a real destination.
 4. Remove `nodemailer` and `@types/nodemailer`, then reinstall dependencies.
 5. Remove the seven contact mail values and both Turnstile values from `.env.example` and every deployment. Delete `src/lib/turnstile.ts`, its test, and `src/app/contact/_components/turnstile.tsx` when no remaining form uses them.
-6. Remove the contact-specific privacy text, update `docs/features.md`, and mark `FORM-01` through `FORM-04` as `not_applicable`.
+6. Remove the contact-specific privacy text, replace the `/contact` link in `src/components/legal-template.tsx` with another real way to reach the company, update `docs/features.md`, and mark `FORM-01` through `FORM-04` as `not_applicable`.
 7. Run the complete checks and audit every remaining CTA.
 
 Do not retain the form behind an enable/disable flag.

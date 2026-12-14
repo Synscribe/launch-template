@@ -460,11 +460,36 @@
       "group": "every site",
       "status": "todo",
       "details": [
-        "Why it matters: generic terms cannot truthfully describe the entity, service, data collection, processors, rights, or jurisdictions.",
+        "Why it matters: the Terms and Privacy pages ship with generic startup wording. It cannot know the company, service, data collection, processors, customers, or countries involved. A privacy policy that does not match what the site does is a legal risk in itself.",
         "",
-        "Check privacy/terms/cookie disclosures as applicable, effective dates, company/contact identity, analytics and form data, subprocessors, retention, user rights, commercial terms, and recorded client/counsel approval. `TODO_CLIENT_LEGAL_REVIEW` blocks production."
+        "Check:",
+        "",
+        "- Compare the privacy page with the real site and product: form fields, analytics, cookies, browser storage, providers, retention, international transfers, and any account or payment data. Remove what does not apply and add what is missing.",
+        "- Confirm the promises the template makes are true, especially “We do not sell your personal information”. Advertising and retargeting tools can count as selling or sharing data.",
+        "- Decide whether visitors must agree to cookies or analytics first, for example in the EU or UK. The template has no cookie consent banner, and PostHog starts on page load once its token is set.",
+        "- Compare the terms with the real offer: subscriptions, renewal, cancellation, refunds, service changes, liability limits, and any signed customer agreement.",
+        "- Add the details the template leaves out on purpose: legal entity name, registered address, privacy contact, effective date, and the specific governing law and courts. Add only real values supplied by the client.",
+        "- Confirm `/contact` works, because both pages send legal and privacy requests there. If the contact page is removed, give people another way to reach the company.",
+        "- Record approval from the client and the client's own lawyer. Mark this item `done` only when that approval exists."
       ],
       "files": ["src/app/privacy/page.tsx", "src/app/terms/page.tsx"],
+      "stage": "predeploy"
+    },
+    {
+      "id": "LEGAL-02",
+      "title": "legal pages no longer use the template wording",
+      "priority": "P0",
+      "group": "every site",
+      "status": "auto",
+      "details": [
+        "**WARNING: do not treat the included Terms and Privacy pages as finished legal documents.** They are generic defaults, they are not legal advice, and no lawyer has reviewed them for this company. The company that publishes them is responsible for them. The template's authors and contributors accept no liability for their use.",
+        "",
+        "`pnpm launch:verify` and `pnpm launch:audit` print a `LEGAL RISK` warning for each page that still contains the template's wording, including pages that were only partly edited. The warning does not block the launch, so a person must read it and act on it. `LEGAL-01` still blocks production until the review is recorded.",
+        "",
+        "If the company's own lawyer has approved the wording as it stands, record that approval under `LEGAL-01` and set this item to `not_applicable` to stop the warning. Do not silence it for any other reason."
+      ],
+      "files": ["src/app/privacy/page.tsx", "src/app/terms/page.tsx"],
+      "check": "legal-template-unchanged",
       "stage": "predeploy"
     },
     {
