@@ -15,6 +15,36 @@ export type FooterNavigationGroup = {
 
 const siteName = "Launch Template";
 
+/**
+ * TEMPLATE_PLACEHOLDER_NAVIGATION: a client site lists its own features here and
+ * its own footer links below.
+ *
+ * Listed in the header menu and the footer. Point each one at its own page once
+ * the site has feature pages.
+ */
+const features = [
+  {
+    label: "Easy for AI to update",
+    description: "Claude and Codex know their way around",
+    href: "/#easy-updates",
+  },
+  {
+    label: "Google and AI search",
+    description: "Every page is ready to be found and read",
+    href: "/#search-ready",
+  },
+  {
+    label: "Your own brand",
+    description: "Clone your site or pick a design you like",
+    href: "/#your-brand",
+  },
+  {
+    label: "Launch checklist",
+    description: "See what to fix before you go live",
+    href: "/#launch-checklist",
+  },
+] as const;
+
 export const siteConfig = Object.freeze({
   name: siteName,
   description:
@@ -25,12 +55,7 @@ export const siteConfig = Object.freeze({
     label: "Use the free template",
     href: "https://github.com/Synscribe/launch-template",
   },
-  navigation: [
-    { label: "Use Cases", href: "/uses" },
-    { label: "Compare", href: compareHubPath },
-    { label: "Blog", href: "/blog" },
-    { label: "Contact", href: "/contact" },
-  ] satisfies NavigationItem[],
+  features,
   footerNavigation: [
     {
       id: "use-cases",
@@ -49,12 +74,7 @@ export const siteConfig = Object.freeze({
     {
       id: "features",
       label: "Features",
-      links: [
-        { label: "Agent-ready structure", href: "/#solution" },
-        { label: "Migration workflow", href: "/#how-it-works" },
-        { label: "Launch outcomes", href: "/#outcomes" },
-        { label: "Compare approaches", href: "/#compare" },
-      ],
+      links: features,
     },
     {
       id: "compare",

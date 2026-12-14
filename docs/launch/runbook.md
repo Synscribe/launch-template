@@ -53,7 +53,7 @@ To keep going, tell the agent "continue the launch". It finds the first unchecke
 - [ ] `[you]` Hand the agent the brand guide, or ask it to draft one from the product bible. About 30 to 45 minutes together with the next two tasks.
 - [ ] `[agent]` Make the logo, favicon (the small tab icon) and wordmark (the company name set as a logo) from the brand guide.
 - [ ] `[you]` Hand the agent the shared nav bar and footer reference links. You supply these, so ask the team if you don't have them.
-- [ ] `[agent]` Build the homepage and the landing page structure. Start the navigation bar and footer from those shared reference links, not from scratch. Build component-first: make reusable components, not one-off elements. About 30 to 45 minutes.
+- [ ] `[agent]` Build the homepage and the landing page structure. Start the navigation bar and footer from those shared reference links, and follow `docs/recipes/header.md` for the dropdown menus. `BRAND-05` stays failed until the template's menus are replaced. Build component-first: make reusable components, not one-off elements. About 30 to 45 minutes.
 - [ ] `[agent]` Build one micro UI (a small illustrated product panel) for every feature id in the pasted feature list. Each one must look different from the others. Every one must work on a phone, including its animation. Spacing must be neither too wide nor squished.
 - [ ] `[you]` Set `VISUAL_REVIEW_ENABLED="true"` in `.env` (copy it from `.env.example`) before starting the dev server, or the page stays closed. Then open the `/dev/visuals` page, and review every micro UI. Send back anything that looks alike or breaks on a phone.
 - [ ] `[agent]` Check that the link preview images (the image shown when a page is shared) are present and match the brand.
