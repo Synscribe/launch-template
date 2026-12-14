@@ -1,0 +1,440 @@
+{
+ "url": "https://squareup.com/us/en/restaurants",
+ "ground": "rgb(255, 255, 255)",
+ "h1": {
+  "fontFamily": "\"Square Sans Display VF\", \"Square Sans Display\", Helvetica, Arial, \"Hiragino Sans\", \"ヒラギノ角ゴ Pro W3\", メイリオ, Meiryo, \"ＭＳ Ｐゴシック\", sans-serif",
+  "fontSize": "64px",
+  "fontWeight": "400",
+  "lineHeight": "0px",
+  "letterSpacing": "-0.5px",
+  "color": "rgb(255, 255, 255)"
+ },
+ "h1text": "Refreshingly easy restaurant tech",
+ "h2": {
+  "fontFamily": "\"Exact Block\", Georgia, \"Times New Roman\", \"Noto Sans JP\", \"Hiragino Sans\", \"ヒラギノ角ゴ Pro W3\", メイリオ, Meiryo, \"ＭＳ Ｐゴシック\", serif",
+  "fontSize": "72px",
+  "fontWeight": "400",
+  "lineHeight": "72px",
+  "letterSpacing": "-2.88px",
+  "color": "rgb(0, 0, 0)"
+ },
+ "families": [
+  [
+   "Square Sans Text VF",
+   1259
+  ],
+  [
+   "Cash Sans",
+   695
+  ],
+  [
+   "Times",
+   76
+  ],
+  [
+   "Exact Block",
+   6
+  ],
+  [
+   "Square Sans Display VF",
+   4
+  ]
+ ],
+ "weights": [
+  [
+   "400",
+   1862
+  ],
+  [
+   "500",
+   170
+  ],
+  [
+   "700",
+   8
+  ]
+ ],
+ "colors": [
+  [
+   "rgb(0, 0, 0)",
+   1759
+  ],
+  [
+   "rgb(255, 255, 255)",
+   104
+  ],
+  [
+   "rgb(112, 112, 112)",
+   98
+  ],
+  [
+   "rgb(136, 136, 136)",
+   35
+  ],
+  [
+   "rgb(26, 26, 26)",
+   13
+  ],
+  [
+   "rgb(0, 106, 255)",
+   11
+  ],
+  [
+   "rgba(0, 0, 0, 0.9)",
+   11
+  ],
+  [
+   "rgb(0, 90, 217)",
+   6
+  ],
+  [
+   "rgb(85, 85, 85)",
+   2
+  ],
+  [
+   "rgb(105, 105, 105)",
+   1
+  ]
+ ],
+ "sizes": [
+  [
+   "16px",
+   1103
+  ],
+  [
+   "15px",
+   576
+  ],
+  [
+   "14px",
+   161
+  ],
+  [
+   "10px",
+   88
+  ],
+  [
+   "28px",
+   63
+  ],
+  [
+   "20px",
+   16
+  ],
+  [
+   "12px",
+   11
+  ],
+  [
+   "72px",
+   5
+  ],
+  [
+   "13.008px",
+   4
+  ],
+  [
+   "13.6px",
+   4
+  ],
+  [
+   "56px",
+   2
+  ],
+  [
+   "18px",
+   2
+  ]
+ ],
+ "keyframes": [
+  "svelte-1eivnhs-slide-forward { 0% transform: translate(0px); | 100% transform: translate(35%); }",
+  "svelte-j8iwio-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-j8iwio-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-j8iwio-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-sexapo-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-sexapo-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-sexapo-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-1n7knn5-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1n7knn5-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1n7knn5-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-lpo8ip-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-lpo8ip-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-lpo8ip-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-f8xjzr-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-f8xjzr-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-f8xjzr-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-1pbbdog-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1pbbdog-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1pbbdog-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-1byqoyr-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1byqoyr-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1byqoyr-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-1c3upyg-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1c3upyg-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1c3upyg-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-1pgd6bu-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1pgd6bu-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1pgd6bu-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-trdqea-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-trdqea-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-trdqea-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-75xd2e-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-75xd2e-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-75xd2e-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-1lguc4e-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1lguc4e-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1lguc4e-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-6ib40k-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-6ib40k-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-6ib40k-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-pear8s-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-pear8s-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-pear8s-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-hm34aa-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-hm34aa-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-hm34aa-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-evg3wu-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-evg3wu-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-evg3wu-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-1ll27mu-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1ll27mu-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1ll27mu-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-1ig33mu-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1ig33mu-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1ig33mu-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-1hvqfko-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1hvqfko-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1hvqfko-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-16rhkgp-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-16rhkgp-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-16rhkgp-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-1gpouqu-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1gpouqu-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1gpouqu-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-uoy5ps-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-uoy5ps-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-uoy5ps-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-11uciiz-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-11uciiz-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-11uciiz-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-1c1z5sx-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1c1z5sx-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1c1z5sx-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-6oesp1-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-6oesp1-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-6oesp1-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-19oyfrk-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-19oyfrk-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-19oyfrk-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-7szn1l-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-7szn1l-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-7szn1l-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-nq45pu-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-nq45pu-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-nq45pu-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-1x1xw8l-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1x1xw8l-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1x1xw8l-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-1ryqd2h-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1ryqd2h-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1ryqd2h-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-c7f0tv-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-c7f0tv-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-c7f0tv-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-1sma8gf-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1sma8gf-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1sma8gf-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-7xphtp-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-7xphtp-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-7xphtp-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-lgkgyf-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-lgkgyf-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-lgkgyf-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-1ucfoyf-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1ucfoyf-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1ucfoyf-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-nao9y6-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-nao9y6-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-nao9y6-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-1swwxl3-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1swwxl3-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1swwxl3-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-1e3kvg1-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1e3kvg1-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1e3kvg1-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-3tej4l-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-3tej4l-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-3tej4l-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-rrwz9-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-rrwz9-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-rrwz9-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-t0em19-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-t0em19-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-t0em19-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-180iss2-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-180iss2-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-180iss2-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-1gxogw3-pulse { 0%, 100% opacity: 0.3; | 50% opacity: 0.8; }",
+  "svelte-1gxogw3-spin { 0% transform: rotate(0deg); | 100% transform: rotate(360deg); }",
+  "svelte-1gxogw3-fadeIn { 0% opacity: 0; transform: translateY(10px); | 100% opacity: 1; transform: translateY(0px); }",
+  "svelte-1letrs4-fadeInOut { 0%, 50% opacity: 1; | 51%, 100% opacity: 0; }",
+  "svelte-1letrs4-blink { 0%, 50% opacity: 1; | 51%, 100% opacity: 0; }",
+  "svelte-e7hpp9-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-e7hpp9-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-e7hpp9-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-1i6h8q8-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1i6h8q8-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1i6h8q8-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "svelte-1561ni3-fade-in-slide-from-top { 0% opacity: 0; transform: translate(0px) translateY(-4px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1561ni3-fade-in-slide-from-left { 0% opacity: 0; transform: translate(-4px) translateY(0px); | 100% opacity: 1; transform: translate(0px) translateY(0px); }",
+  "svelte-1561ni3-slide-down { 0% transform: translateY(-50%); | 100% transform: translateY(0px); }",
+  "onetrust-fade-in { 0% opacity: 0; | 100% opacity: 1; }"
+ ],
+ "fontfaces": [
+  "\"Cash Sans\" w400",
+  "\"Cash Sans\" w500",
+  "\"Cash Sans\" w600",
+  "\"Cash Sans\" w700"
+ ],
+ "animations": [
+  [
+   "svelte-1gpouqu-fade-in-slide-from-top 0.3s ease-in x1",
+   131
+  ],
+  [
+   "svelte-11uciiz-fade-in-slide-from-top 0.3s ease-in x1",
+   14
+  ],
+  [
+   "svelte-uoy5ps-fade-in-slide-from-left 0.3s ease-in x1",
+   11
+  ],
+  [
+   "svelte-uoy5ps-fade-in-slide-from-top 0.3s ease-in x1",
+   10
+  ],
+  [
+   "svelte-1fpwxxn-animate-out-content 0.6s cubic-bezier(0.4, 0, 0.2, 1) x1",
+   9
+  ],
+  [
+   "svelte-lgkgyf-fade-in-slide-from-left 0.3s ease-in x1",
+   4
+  ],
+  [
+   "svelte-1fpwxxn-animate-out 0.6s cubic-bezier(0.4, 0, 0.2, 1) x1",
+   3
+  ],
+  [
+   "svelte-1fpwxxn-animate-in-content 0.6s cubic-bezier(0.4, 0, 0.2, 1) x1",
+   3
+  ],
+  [
+   "onetrust-fade-in 0.4s ease-in-out x1",
+   2
+  ],
+  [
+   "svelte-1fpwxxn-animate-in 0.6s cubic-bezier(0.4, 0, 0.2, 1) x1",
+   1
+  ]
+ ],
+ "transitions": [
+  [
+   "opacity | 0.25s | ease",
+   29
+  ],
+  [
+   "transform | 0.15s | cubic-bezier(0, 0, 0.2, 1)",
+   20
+  ],
+  [
+   "transform | 0.3s | cubic-bezier(0.4, 0, 0.2, 1)",
+   13
+  ],
+  [
+   "opacity | 0.6s | cubic-bezier(0.4, 0, 0.2, 1)",
+   12
+  ],
+  [
+   "background-size | 0.3s | cubic-bezier(0, 0, 0.2, 1)",
+   10
+  ],
+  [
+   "opacity | 0.4s | cubic-bezier(0.4, 0, 0.6, 1)",
+   8
+  ],
+  [
+   "opacity | 0.15s | cubic-bezier(0, 0, 0.2, 1)",
+   8
+  ],
+  [
+   "transform | 0.4s | cubic-bezier(0.4, 0, 0.2, 1)",
+   4
+  ],
+  [
+   "opacity | 0.2s | cubic-bezier(0.4, 0, 0.2, 1)",
+   4
+  ],
+  [
+   "all | 0.25s | ease-out",
+   4
+  ],
+  [
+   "height | 0.3s | cubic-bezier(0.4, 0, 0.6, 1)",
+   3
+  ],
+  [
+   "opacity, visibility, z-index | 0s, 0s, 0s | ease, ease, ease",
+   3
+  ]
+ ],
+ "looping": [],
+ "willChange": 8,
+ "sticky": 2,
+ "sections": [
+  "40px/80px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "100px/160px",
+  "0px/80px",
+  "120px/120px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px"
+ ],
+ "surfaces": [
+  {
+   "cls": "Flyout.align-right.svelte-sexapo",
+   "w": 320,
+   "radius": "16px",
+   "bg": "rgb(255, 255, 255)",
+   "shadow": "rgba(0, 0, 0, 0.16) 0px 4px 32px 0px",
+   "border": "0px none rgb(0, 0, 0)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "Flyout.align-right.svelte-sexapo",
+   "w": 320,
+   "radius": "16px",
+   "bg": "rgb(255, 255, 255)",
+   "shadow": "rgba(0, 0, 0, 0.16) 0px 4px 32px 0px",
+   "border": "0px none rgb(0, 0, 0)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "otPcCenter.ot-hide.ot-fade-in",
+   "w": 0,
+   "radius": "12px",
+   "bg": "rgb(255, 255, 255)",
+   "shadow": "rgb(153, 153, 153) 0px 2px 10px -3px",
+   "border": "0px none rgb(0, 0, 0)",
+   "backdrop": "none"
+  }
+ ],
+ "docHeight": 8003,
+ "probed": 78,
+ "revealed": [],
+ "revealedCount": 0
+}

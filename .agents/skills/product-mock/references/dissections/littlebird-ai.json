@@ -1,0 +1,381 @@
+{
+ "url": "https://littlebird.ai/",
+ "ground": "rgb(255, 253, 245)",
+ "h1": {
+  "fontFamily": "Meraki, \"Meraki Fallback G\", \"Meraki Fallback T\", Georgia, serif",
+  "fontSize": "72px",
+  "fontWeight": "400",
+  "lineHeight": "79.2px",
+  "letterSpacing": "-2.88px",
+  "color": "rgb(27, 28, 21)"
+ },
+ "h1text": "The AI that understands your work and follows through",
+ "h2": {
+  "fontFamily": "Meraki, Georgia, \"Times New Roman\", serif",
+  "fontSize": "54px",
+  "fontWeight": "400",
+  "lineHeight": "56.16px",
+  "letterSpacing": "-2.16px",
+  "color": "rgb(255, 250, 235)"
+ },
+ "families": [
+  [
+   "LBFP Sohne",
+   748
+  ],
+  [
+   "Sohne Buch",
+   158
+  ],
+  [
+   "sans-serif",
+   58
+  ],
+  [
+   "Meraki",
+   30
+  ],
+  [
+   "-apple-system",
+   20
+  ],
+  [
+   "Soehne Halbfett",
+   3
+  ]
+ ],
+ "weights": [
+  [
+   "400",
+   947
+  ],
+  [
+   "500",
+   54
+  ],
+  [
+   "600",
+   16
+  ]
+ ],
+ "colors": [
+  [
+   "rgb(32, 32, 32)",
+   243
+  ],
+  [
+   "rgb(27, 28, 21)",
+   181
+  ],
+  [
+   "rgb(0, 0, 0)",
+   136
+  ],
+  [
+   "rgb(100, 100, 100)",
+   107
+  ],
+  [
+   "rgb(255, 250, 235)",
+   63
+  ],
+  [
+   "color(srgb 0.12549 0.12549 0.12549 / 0.82)",
+   59
+  ],
+  [
+   "rgb(27, 28, 20)",
+   55
+  ],
+  [
+   "rgb(255, 255, 255)",
+   27
+  ],
+  [
+   "rgba(27, 28, 21, 0.64)",
+   20
+  ],
+  [
+   "rgba(27, 28, 21, 0.8)",
+   15
+  ],
+  [
+   "rgb(15, 23, 41)",
+   15
+  ],
+  [
+   "rgba(255, 250, 235, 0.9)",
+   13
+  ]
+ ],
+ "sizes": [
+  [
+   "17px",
+   290
+  ],
+  [
+   "16px",
+   134
+  ],
+  [
+   "14px",
+   132
+  ],
+  [
+   "15px",
+   64
+  ],
+  [
+   "12.5px",
+   53
+  ],
+  [
+   "13.5px",
+   51
+  ],
+  [
+   "14.5px",
+   50
+  ],
+  [
+   "11px",
+   39
+  ],
+  [
+   "13px",
+   28
+  ],
+  [
+   "12px",
+   28
+  ],
+  [
+   "11.44px",
+   27
+  ],
+  [
+   "16.5px",
+   17
+  ]
+ ],
+ "keyframes": [
+  "spin { 0% transform: rotate(0deg); | 100% transform: rotate(360deg); }",
+  "lbfp-dots { 0% width: 0px; | 100% width: 1.1em; }",
+  "lbfp-wave { 0%, 100% height: 4px; | 50% height: 15px; }",
+  "lbfp-shimmer { 0% background-position: 100% 0px; | 100% background-position: -150% 0px; }",
+  "lbfp-a2-spin { 100% transform: rotate(360deg); }",
+  "lbfp-a2-sweep { 0% background-position: 200% 0px; | 100% background-position: -200% 0px; }",
+  "lbfp-a2-open { 0% opacity: 0; transform: translateY(-6px); | 100% opacity: 1; transform: none; }",
+  "lbfp-a2-wave { 0% transform: scaleY(0.28); | 100% transform: scaleY(var(--a2-wh, .5)); }",
+  "lbfp-a2-src-in { 0% opacity: 0; transform: translateY(4px); | 100% opacity: 1; transform: none; }",
+  "hw-key { 100% opacity: 1; }",
+  "hw-car { 0%, 100% opacity: 0.9; }",
+  "hw-blink { 0%, 100% opacity: 0.9; | 50% opacity: 0.12; }",
+  "hw-rise { 0% opacity: 0; transform: translateY(12px); }"
+ ],
+ "fontfaces": [
+  "webflow-icons w400",
+  "Meraki w400",
+  "\"Soehne Kraftig\" w400",
+  "\"Soehne Halbfett\" w400",
+  "\"Sohne Buch\" w400",
+  "Sohne w400",
+  "Sohne w600",
+  "\"Meraki Fallback G\" w",
+  "\"Meraki Fallback T\" w",
+  "\"LBFP Sohne Fallback H\" w",
+  "\"LBFP Sohne Fallback A\" w",
+  "\"LBFP Sohne\" w400",
+  "\"LBFP Sohne\" w500",
+  "\"LBFP Sohne\" w600"
+ ],
+ "animations": [
+  [
+   "lbfp-a2-sweep 1.2s linear xinfinite",
+   1
+  ],
+  [
+   "lbfp-a2-wave 1.1s ease-in-out x3",
+   1
+  ],
+  [
+   "lbfp-a2-wave 1.35s ease-in-out x3",
+   1
+  ],
+  [
+   "lbfp-a2-wave 0.95s ease-in-out x3",
+   1
+  ],
+  [
+   "lbfp-a2-wave 1.25s ease-in-out x3",
+   1
+  ],
+  [
+   "lbfp-a2-wave 1.05s ease-in-out x3",
+   1
+  ]
+ ],
+ "transitions": [
+  [
+   "opacity, filter | 0.18s, 0.18s | ease, ease",
+   64
+  ],
+  [
+   "transform, box-shadow, background-color | 0.18s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1), ease",
+   33
+  ],
+  [
+   "color, background-color, filter | 0.2s, 0.2s, 0.2s | ease, ease, ease",
+   20
+  ],
+  [
+   "background-color | 0.14s | ease",
+   16
+  ],
+  [
+   "opacity, scale | 0.2s, 0.18s | ease, cubic-bezier(0.25, 0.8, 0.3, 1)",
+   13
+  ],
+  [
+   "background, color, gap | 0.35s, 0.35s, 0.35s | ease, ease, cubic-bezier(0.16, 1, 0.3, 1)",
+   9
+  ],
+  [
+   "max-width, opacity | 0.45s, 0.3s | cubic-bezier(0.16, 1, 0.3, 1), ease",
+   9
+  ],
+  [
+   "color | 0.25s | ease",
+   7
+  ],
+  [
+   "background-size | 0.35s | cubic-bezier(0.16, 1, 0.3, 1)",
+   7
+  ],
+  [
+   "transform | 0.35s | cubic-bezier(0.16, 1, 0.3, 1)",
+   7
+  ],
+  [
+   "color | 0.2s | ease",
+   7
+  ],
+  [
+   "background-color, color | 0.3s, 0.3s | ease, ease",
+   6
+  ]
+ ],
+ "looping": [
+  "lbfp-a2-sweep 1.2s linear xinfinite"
+ ],
+ "willChange": 0,
+ "sticky": 0,
+ "sections": [
+  "150px/136px",
+  "152px/120px",
+  "150px/168px",
+  "236px/0px",
+  "270px/136px",
+  "188px/188px",
+  "188px/188px",
+  "136px/136px",
+  "136px/136px",
+  "136px/270px",
+  "128px/128px",
+  "136px/136px",
+  "136px/270px",
+  "0px/0px",
+  "40px/170px"
+ ],
+ "surfaces": [
+  {
+   "cls": "a2-frame",
+   "w": 1040,
+   "radius": "26px",
+   "bg": "rgba(255, 252, 240, 0.6)",
+   "shadow": "rgba(60, 70, 30, 0.45) 0px 50px 100px -60px",
+   "border": "1px solid rgba(27, 28, 21, 0.14)",
+   "backdrop": "blur(4px)"
+  },
+  {
+   "cls": "a2-pane.a2-mock.r9-rout",
+   "w": 887,
+   "radius": "24px",
+   "bg": "rgba(244, 237, 217, 0.6)",
+   "shadow": "rgba(84, 24, 62, 0.5) 0px 60px 90px -50px, rgba(84, 24, 62, 0.3) 0px 18px 34px -24px",
+   "border": "1px solid rgba(27, 28, 21, 0.12)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "nav_mega_card",
+   "w": 790,
+   "radius": "16px",
+   "bg": "rgb(255, 253, 245)",
+   "shadow": "rgba(27, 28, 20, 0.16) 0px 12px 32px -8px, rgba(27, 28, 20, 0.08) 0px 2px 6px -2px",
+   "border": "1px solid rgba(27, 28, 20, 0.1)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "v2-card",
+   "w": 780,
+   "radius": "16px",
+   "bg": "rgb(255, 255, 255)",
+   "shadow": "rgba(0, 0, 0, 0.06) 0px 0px 0px 1px, rgba(0, 8, 28, 0.7) 0px 30px 60px -30px",
+   "border": "0px none rgb(32, 32, 32)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "a2-pane.a2-mock.r9-notes",
+   "w": 749,
+   "radius": "24px",
+   "bg": "rgba(244, 237, 217, 0.6)",
+   "shadow": "rgba(20, 52, 18, 0.55) 0px 48px 80px -44px, rgba(20, 52, 18, 0.35) 0px 16px 30px -22px",
+   "border": "1px solid rgba(27, 28, 21, 0.12)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "a2-pane.a2-mock.r10-follow",
+   "w": 749,
+   "radius": "24px",
+   "bg": "rgba(244, 237, 217, 0.6)",
+   "shadow": "rgba(8, 44, 90, 0.5) 0px 64px 100px -56px, rgba(8, 44, 90, 0.3) 0px 20px 40px -26px",
+   "border": "1px solid rgba(27, 28, 21, 0.12)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "a2-comp.r9-comp",
+   "w": 709,
+   "radius": "18px",
+   "bg": "rgb(251, 251, 248)",
+   "shadow": "rgba(84, 24, 62, 0.45) 0px 40px 70px -46px, rgba(84, 24, 62, 0.28) 0px 12px 26px -18px",
+   "border": "1px solid rgb(234, 230, 215)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "nt-v.nt-tx",
+   "w": 666,
+   "radius": "14px",
+   "bg": "rgb(255, 255, 255)",
+   "shadow": "rgba(27, 27, 27, 0.03) 0px 1px 2px 0px",
+   "border": "1px solid rgb(239, 236, 225)",
+   "backdrop": "none"
+  }
+ ],
+ "docHeight": 16992,
+ "probed": 148,
+ "revealed": [
+  {
+   "cls": "a2-trust",
+   "fromOpacity": "0.65",
+   "fromTransform": "none",
+   "fromFilter": "none"
+  },
+  {
+   "cls": "a2-teamline",
+   "fromOpacity": "0.65",
+   "fromTransform": "none",
+   "fromFilter": "none"
+  }
+ ],
+ "revealedCount": 2
+}

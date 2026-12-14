@@ -1,0 +1,36 @@
+{
+ "url": "https://elevenlabs.io/creative",
+ "maxScroll": 9960,
+ "steps": 40,
+ "tagged": 419,
+ "scroller": "window",
+ "moverCount": 2,
+ "movers": [
+  {
+   "el": "div.tw-fixed.tw-top-0",
+   "size": "1440×64",
+   "tags": [
+    "fixed layer",
+    "moveY 64px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "img.tw-size-full.tw-object-contain",
+   "size": "526×526",
+   "tags": [
+    "rotate 77°"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  }
+ ],
+ "frost": [
+  [
+   "blur(12px) | bg rgb(255, 255, 255) | border 0px rgb(229, 229, 229) | radius 9999px | shadow rgb(255, 255, 255) 0px 0px 0px 0px, rgba(0, 0, 0, 0.125) 0px 0px 0px 0.5px, rgba",
+   1
+  ]
+ ],
+ "pins": []
+}

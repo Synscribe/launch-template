@@ -1,0 +1,152 @@
+{
+  "pageHeight": 5889,
+  "linkCount": 26,
+  "chosen": {
+    "tag": "footer",
+    "cls": "tPrPyq_footer",
+    "byFallback": false,
+    "fromBottom": 0,
+    "candidates": 1
+  },
+  "footer": {
+    "height": 925,
+    "share": 15.7,
+    "width": 1440,
+    "widthShare": 1
+  },
+  "wordmark": {
+    "inFooter": {
+      "px": 16,
+      "text": "All systems normal",
+      "family": "beausite",
+      "weight": "350",
+      "em": 0.01
+    },
+    "biggestHeadingOnPage": {
+      "px": 104,
+      "text": "The open frontier is \nbuilt on Baset"
+    },
+    "ratio": 0.15
+  },
+  "columns": {
+    "count": 4,
+    "looseLinks": 4,
+    "widths": [
+      333
+    ],
+    "sameWidth": true,
+    "detail": [
+      {
+        "items": 5,
+        "width": 333,
+        "x": 36,
+        "gaps": [
+          11,
+          11,
+          11,
+          11
+        ],
+        "medianGap": 11,
+        "heading": "Products"
+      },
+      {
+        "items": 11,
+        "width": 333,
+        "x": 381,
+        "gaps": [
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11
+        ],
+        "medianGap": 11,
+        "heading": "Resources"
+      },
+      {
+        "items": 3,
+        "width": 333,
+        "x": 726,
+        "gaps": [
+          11,
+          11
+        ],
+        "medianGap": 11,
+        "heading": "Legal"
+      },
+      {
+        "items": 3,
+        "width": 333,
+        "x": 1071,
+        "gaps": [
+          11,
+          11
+        ],
+        "medianGap": 11,
+        "heading": "Developer"
+      }
+    ],
+    "track": {
+      "display": "flex",
+      "cols": "none",
+      "gap": "12px"
+    }
+  },
+  "rhythm": {
+    "medianGaps": [
+      11,
+      11,
+      11,
+      11
+    ]
+  },
+  "ground": {
+    "body": "rgb(255, 255, 255)",
+    "footer": "rgb(0, 0, 0)",
+    "changes": true
+  },
+  "legal": {
+    "text": "\u00a9 2026 Baseten",
+    "px": 16,
+    "ownBorder": false,
+    "ownGround": false,
+    "widthShare": 0.09
+  },
+  "images": [
+    {
+      "tag": "img",
+      "box": "91\u00d740",
+      "ratio": 2.29,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "mark"
+    },
+    {
+      "tag": "img",
+      "box": "70\u00d740",
+      "ratio": 1.74,
+      "share": 0.05,
+      "objectFit": "contain",
+      "role": "mark"
+    },
+    {
+      "tag": "img",
+      "box": "1368\u00d7335",
+      "ratio": 4.08,
+      "share": 0.95,
+      "objectFit": "fill",
+      "role": "band"
+    }
+  ],
+  "types": [
+    "25\u00d7 beausite 14px w400 0em \u2014 \"Dedicated Inference\"",
+    "4\u00d7 geistMono 12px w400 0.02em \u2014 \"Products\"",
+    "3\u00d7 beausite 16px w350 0.01em \u2014 \"All systems normal\""
+  ],
+  "_url": "https://www.baseten.co/"
+}

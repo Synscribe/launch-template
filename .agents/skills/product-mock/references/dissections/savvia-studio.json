@@ -1,0 +1,456 @@
+{
+ "url": "https://savvia.studio/en/",
+ "ground": "rgb(245, 245, 247)",
+ "h1": {
+  "fontFamily": "Family-b2b17fc7ed54e7d6, \"Family-b2b17fc7ed54e7d6 fallback: Times New Roman\", Georgia, serif, Georgia, serif",
+  "fontSize": "72px",
+  "fontWeight": "400",
+  "lineHeight": "75.6px",
+  "letterSpacing": "-1.44px",
+  "color": "rgb(34, 48, 62)"
+ },
+ "h1text": "We elevate your website with AI.",
+ "h2": {
+  "fontFamily": "Family-b2b17fc7ed54e7d6, \"Family-b2b17fc7ed54e7d6 fallback: Times New Roman\", Georgia, serif, Georgia, serif",
+  "fontSize": "85.44px",
+  "fontWeight": "400",
+  "lineHeight": "89.712px",
+  "letterSpacing": "-1.7088px",
+  "color": "rgb(34, 48, 62)"
+ },
+ "families": [
+  [
+   "Timeless Sans-d5ab76b007c04b2d",
+   835
+  ],
+  [
+   "Family-b2b17fc7ed54e7d6",
+   315
+  ],
+  [
+   "Timeless Grotesk-38e9b8703948dae6",
+   99
+  ],
+  [
+   "Switzer-2452bf09d767c646",
+   22
+  ],
+  [
+   "Bricolage Grotesque-dc14d09fff19ab24",
+   4
+  ],
+  [
+   "Inter-eba276158bcc055e",
+   1
+  ]
+ ],
+ "weights": [
+  [
+   "400",
+   978
+  ],
+  [
+   "500",
+   185
+  ],
+  [
+   "300",
+   112
+  ],
+  [
+   "600",
+   1
+  ]
+ ],
+ "colors": [
+  [
+   "rgb(34, 48, 62)",
+   892
+  ],
+  [
+   "rgb(245, 245, 247)",
+   174
+  ],
+  [
+   "oklab(0.402276 -0.00978412 -0.0324688)",
+   115
+  ],
+  [
+   "oklab(0.970714 0.00074631 -0.00254327 / 0.72)",
+   24
+  ],
+  [
+   "rgb(67, 27, 68)",
+   20
+  ],
+  [
+   "oklab(0.970714 0.00074631 -0.00254327 / 0.86)",
+   13
+  ],
+  [
+   "oklab(0.431387 -0.0114546 -0.0295007)",
+   8
+  ],
+  [
+   "oklab(0.303009 -0.0113944 -0.0295777 / 0.7)",
+   6
+  ],
+  [
+   "rgb(255, 255, 255)",
+   6
+  ],
+  [
+   "oklab(0.970708 0.000790477 -0.00252378 / 0.7)",
+   3
+  ],
+  [
+   "oklab(0.970708 0.000790477 -0.00252378 / 0.8)",
+   3
+  ],
+  [
+   "rgba(67, 27, 68, 0.7)",
+   3
+  ]
+ ],
+ "sizes": [
+  [
+   "18px",
+   437
+  ],
+  [
+   "48px",
+   249
+  ],
+  [
+   "14px",
+   175
+  ],
+  [
+   "16px",
+   172
+  ],
+  [
+   "13px",
+   108
+  ],
+  [
+   "20px",
+   51
+  ],
+  [
+   "11px",
+   30
+  ],
+  [
+   "60px",
+   13
+  ],
+  [
+   "24.64px",
+   8
+  ],
+  [
+   "72px",
+   6
+  ],
+  [
+   "295.816px",
+   6
+  ],
+  [
+   "12px",
+   3
+  ]
+ ],
+ "keyframes": [
+  "jugar-entra { 0% opacity: 0; scale: 0.9; | 100% opacity: 1; scale: 1; }",
+  "pulse { 50% opacity: 0.5; }",
+  "trazar-v { 0% scale: 1 0; }",
+  "trazar-h { 0% scale: 0 1; }",
+  "asomar-cruz { 0% opacity: 0; }",
+  "asomar-marco { 0% opacity: 0; }",
+  "cursor { 50% opacity: 0; }",
+  "carga-linea { 0% transform: scaleX(0); | 60% opacity: 1; transform: scaleX(1); | 100% opacity: 0; transform: scaleX(1); }",
+  "ch-cascada { 0%, 100% opacity: 0.25; transform: translateY(-1px); | 40% opacity: 1; transform: translateY(1.5px); }",
+  "enfocar { 0% opacity: 0; filter: blur(6px); }",
+  "latido { 0% opacity: 0.9; transform: scale(0.5); | 100% opacity: 0; transform: scale(1.5); }",
+  "rueda { 100% transform: rotate(360deg); }",
+  "escenas-llega { 0% opacity: 0; filter: blur(4px); pointer-events: none; scale: 0.9; }",
+  "escena-entra { 0% opacity: 0; filter: blur(10px); }",
+  "vis-velo { 0% opacity: 0; | 100% opacity: 1; }",
+  "vis-entra { 0% opacity: 0; transform: translateY(24px) scale(0.965); | 100% opacity: 1; transform: none; }",
+  "vis-sale { 0% opacity: 1; transform: none; | 100% opacity: 0; transform: translateY(10px) scale(0.985); }",
+  "serv-onda { 0% opacity: 0.55; transform: scale(0.6); | 100% opacity: 0; transform: scale(1.9); }",
+  "vapor { 0% opacity: 0; transform: translateY(6%); | 40% opacity: 1; | 100% opacity: 0; transform: translateY(-18%); }",
+  "suena { 0%, 100% opacity: 0.25; | 50% opacity: 1; }",
+  "estela { 0%, 100% opacity: 0.3; transform: translate(0px); | 50% opacity: 1; transform: translate(-8%); }",
+  "pulsa { 0% opacity: 1; | 50% opacity: 0.25; }",
+  "cava { 0%, 100% transform: rotate(0deg); | 18% transform: rotate(-16deg); | 30% transform: rotate(3deg); | 40% transform: rotate(0deg); }",
+  "brota { 0%, 30% opacity: 0; transform: scale(0.2); | 55%, 85% opacity: 1; transform: scale(1); | 100% opacity: 0; transform: scale(1); }",
+  "pulso { 0% opacity: 0.9; transform: scale(0.5); | 100% opacity: 0; transform: scale(1.6); }",
+  "bote { 0%, 100% transform: translateY(0px) scale(1); | 8% transform: translateY(0px) scale(1.06, 0.92); | 40% transform: translateY(-9px) scale(0.98, 1.02); | 72% transform: translateY(0px) scale(1); }",
+  "bote-gira { 0%, 100% transform: translateY(0px) rotate(0deg); | 40% transform: translateY(-7px) rotate(-20deg); | 70% transform: translateY(0px) rotate(-30deg); | 85% transform: translateY(-2px) rotate(-34deg); }",
+  "teclea { 0%, 50% transform: translateY(0px); | 12% transform: translateY(0.6px) scaleY(0.985); | 30% transform: translateY(0.6px) scaleY(0.985); | 62% transform: translateY(0.6px) scaleY(0.985); | 20%, 38%, 70% transform: translateY(0px); }",
+  "cava-r { 0%, 100% transform: rotate(0deg); | 22% transform: rotate(-10deg); | 34% transform: rotate(3deg); | 44% transform: rotate(0deg); }",
+  "ritmo { 0%, 100% transform: rotate(0deg); | 25% transform: rotate(-2deg) translateY(-1px); | 75% transform: rotate(2deg) translateY(-1px); }",
+  "humo { 0% opacity: 0; transform: translateY(4px) scaleY(0.6) skew(0deg); | 30% opacity: 0.9; | 100% opacity: 0; transform: translateY(-14px) scaleY(1.2) skew(-14deg); }",
+  "nota { 0% opacity: 0; transform: translateY(4px) rotate(-8deg); | 25% opacity: 1; | 100% opacity: 0; transform: translate(6px, -18px) rotate(10deg); }",
+  "llega { 0% opacity: 0; filter: blur(6px); translate: 0px 10px; }",
+  "punto { 0%, 60%, 100% opacity: 0.4; translate: 0px; | 30% opacity: 1; translate: 0px -4px; }",
+  "m-onda { 0%, 100% transform: scaleY(0.35); | 50% transform: scaleY(1); }",
+  "nh-pulso { 50% opacity: 0.5; }",
+  "cf-llega { 0% opacity: 0; filter: blur(4px); translate: 0px 8px; | 100% opacity: 1; filter: blur(); translate: 0px; }",
+  "cf-pts { 0%, 100% opacity: 0.3; | 50% opacity: 1; }"
+ ],
+ "fontfaces": [
+  "Family-b2b17fc7ed54e7d6 w400",
+  "\"Family-b2b17fc7ed54e7d6 fallback: Times New Roman\" w400",
+  "\"Timeless Sans-d5ab76b007c04b2d\" w300",
+  "\"Timeless Sans-d5ab76b007c04b2d\" w420",
+  "\"Timeless Sans-d5ab76b007c04b2d\" w500",
+  "\"Timeless Sans-d5ab76b007c04b2d\" w537",
+  "\"Timeless Sans-d5ab76b007c04b2d fallback: Arial\" w300",
+  "\"Timeless Sans-d5ab76b007c04b2d fallback: Arial\" w420",
+  "\"Timeless Sans-d5ab76b007c04b2d fallback: Arial\" w500",
+  "\"Timeless Sans-d5ab76b007c04b2d fallback: Arial\" w537",
+  "\"Timeless Grotesk-38e9b8703948dae6\" w300",
+  "\"Timeless Grotesk-38e9b8703948dae6 fallback: Arial\" w300",
+  "Manrope-871242402bbfc5ad w400",
+  "Manrope-871242402bbfc5ad w500",
+  "Manrope-871242402bbfc5ad w600",
+  "\"Manrope-871242402bbfc5ad fallback: Arial\" w400",
+  "\"Manrope-871242402bbfc5ad fallback: Arial\" w500",
+  "\"Manrope-871242402bbfc5ad fallback: Arial\" w600",
+  "Caveat-ec714d0bd5c91ac0 w500",
+  "\"Bricolage Grotesque-dc14d09fff19ab24\" w500",
+  "\"Bricolage Grotesque-dc14d09fff19ab24\" w700",
+  "\"Bricolage Grotesque-dc14d09fff19ab24\" w800",
+  "\"Bricolage Grotesque-dc14d09fff19ab24 fallback: Arial\" w500",
+  "\"Bricolage Grotesque-dc14d09fff19ab24 fallback: Arial Bold\" w700",
+  "\"Bricolage Grotesque-dc14d09fff19ab24 fallback: Arial Bold\" w800",
+  "Switzer-2452bf09d767c646 w400",
+  "Switzer-2452bf09d767c646 w500",
+  "\"Switzer-2452bf09d767c646 fallback: Arial\" w400",
+  "\"Switzer-2452bf09d767c646 fallback: Arial\" w500",
+  "Inter-eba276158bcc055e w400",
+  "\"Inter-eba276158bcc055e fallback: Arial\" w400",
+  "\"Roboto Mono-be90adfbf8e2f37c\" w500",
+  "\"Roboto Mono-be90adfbf8e2f37c fallback: Courier New\" w500",
+  "\"Schibsted Grotesk-740abd04ae7781ec\" w400",
+  "\"Schibsted Grotesk-740abd04ae7781ec\" w500",
+  "\"Schibsted Grotesk-740abd04ae7781ec fallback: Arial\" w400",
+  "\"Schibsted Grotesk-740abd04ae7781ec fallback: Arial\" w500",
+  "\"Instrument Sans-ab33d21e1ef77503\" w400",
+  "\"Instrument Sans-ab33d21e1ef77503\" w600",
+  "\"Instrument Sans-ab33d21e1ef77503 fallback: Arial\" w400",
+  "\"Instrument Sans-ab33d21e1ef77503 fallback: Arial\" w600",
+  "\"JetBrains Mono-27af44a3406d1cae\" w400",
+  "\"JetBrains Mono-27af44a3406d1cae fallback: Courier New\" w400"
+ ],
+ "animations": [
+  [
+   "nh-pulso 2s cubic-bezier(0.4, 0, 0.6, 1) xinfinite",
+   47
+  ],
+  [
+   "m-onda 1.15s ease-in-out xinfinite",
+   36
+  ],
+  [
+   "asomar-cruz 0.5s ease x1",
+   12
+  ],
+  [
+   "humo 2.6s ease-out xinfinite",
+   3
+  ],
+  [
+   "nota 2.4s ease-out xinfinite",
+   3
+  ],
+  [
+   "punto 1.1s ease-in-out xinfinite",
+   3
+  ],
+  [
+   "trazar-v 1.1s cubic-bezier(0.16, 1, 0.3, 1) x1",
+   2
+  ],
+  [
+   "llega 0.55s cubic-bezier(0.16, 1, 0.3, 1) x1",
+   2
+  ],
+  [
+   "asomar-marco 0.7s ease x1",
+   1
+  ],
+  [
+   "ch-cascada 1.5s ease-in-out xinfinite",
+   1
+  ],
+  [
+   "rueda 1.6s cubic-bezier(0.16, 1, 0.3, 1) xinfinite",
+   1
+  ],
+  [
+   "enfocar 0.6s cubic-bezier(0.16, 1, 0.3, 1) x1",
+   1
+  ]
+ ],
+ "transitions": [
+  [
+   "background-color, box-shadow | 0.3s, 0.3s | ease, ease",
+   50
+  ],
+  [
+   "opacity, filter, translate | 1.2s, 1.3s, 1.5s | ease, ease, cubic-bezier(0.16, 1, 0.3, 1)",
+   47
+  ],
+  [
+   "color, background-color | 0.25s, 0.25s | ease, ease",
+   41
+  ],
+  [
+   "transform | 0.08s | linear",
+   36
+  ],
+  [
+   "opacity | 0.25s | ease",
+   34
+  ],
+  [
+   "opacity | 0.35s | ease",
+   22
+  ],
+  [
+   "scale | 0.5s | cubic-bezier(0.16, 1, 0.3, 1)",
+   22
+  ],
+  [
+   "opacity, filter, scale | 0.6s, 0.6s, 0.6s | cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1)",
+   20
+  ],
+  [
+   "opacity | 0.3s | ease",
+   17
+  ],
+  [
+   "opacity | 0.6s | ease",
+   17
+  ],
+  [
+   "opacity, scale, filter | 0.4s, 0.5s, 0.4s | ease, cubic-bezier(0.16, 1, 0.3, 1), ease",
+   16
+  ],
+  [
+   "transform, opacity | 0.18s, 0s | ease-in, linear",
+   16
+  ]
+ ],
+ "looping": [
+  "m-onda 1.15s ease-in-out xinfinite",
+  "ch-cascada 1.5s ease-in-out xinfinite",
+  "rueda 1.6s cubic-bezier(0.16, 1, 0.3, 1) xinfinite",
+  "nh-pulso 2s cubic-bezier(0.4, 0, 0.6, 1) xinfinite",
+  "humo 2.6s ease-out xinfinite",
+  "nota 2.4s ease-out xinfinite",
+  "punto 1.1s ease-in-out xinfinite"
+ ],
+ "willChange": 23,
+ "sticky": 2,
+ "sections": [
+  "96px/0px",
+  "0px/0px",
+  "0px/0px",
+  "26px/0px",
+  "26px/0px",
+  "26px/0px",
+  "26px/0px",
+  "26px/0px",
+  "160px/8px",
+  "64px/64px",
+  "96px/96px",
+  "0px/0px",
+  "163.2px/287px",
+  "0px/0px",
+  "0px/0px"
+ ],
+ "surfaces": [
+  {
+   "cls": "app",
+   "w": 1360,
+   "radius": "12px",
+   "bg": "rgb(248, 247, 236)",
+   "shadow": "oklab(0.303009 -0.0113944 -0.0295777 / 0.1) 0px 0px 0px 1px, rgba(36, 28, 25, 0.4) 0px 40px 80px -44px",
+   "border": "0px solid rgb(67, 27, 68)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "neety",
+   "w": 575,
+   "radius": "14px",
+   "bg": "rgb(245, 247, 249)",
+   "shadow": "rgba(67, 27, 68, 0.1) 0px 0px 0px 1px, rgba(36, 28, 25, 0.45) 0px 24px 50px -36px",
+   "border": "0px solid rgb(67, 27, 68)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "esps",
+   "w": 504,
+   "radius": "10px",
+   "bg": "rgb(255, 255, 255)",
+   "shadow": "rgba(67, 27, 68, 0.1) 0px 0px 0px 1px",
+   "border": "0px solid rgb(67, 27, 68)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "composer",
+   "w": 500,
+   "radius": "22px",
+   "bg": "rgb(255, 255, 255)",
+   "shadow": "rgba(31, 30, 29, 0.1) 0px 0px 0px 1px, rgba(31, 30, 29, 0.12) 0px 4px 20px -6px, rgba(36, 28, 25, 0.4) 0px 30px 60px -36px",
+   "border": "0px solid rgb(31, 30, 29)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "burbuja.ellos",
+   "w": 493,
+   "radius": "18px 18px 18px 4px",
+   "bg": "oklab(1 0 5.96046e-8 / 0.58)",
+   "shadow": "oklab(0.303009 -0.0113944 -0.0295777 / 0.15) 0px 0px 0px 1px inset",
+   "border": "0px solid rgb(34, 48, 62)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "aviso-desliza",
+   "w": 467,
+   "radius": "99px",
+   "bg": "oklab(0.970708 0.000790477 -0.00252378 / 0.58)",
+   "shadow": "oklab(0.970708 0.000790477 -0.00252378 / 0.16) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.4) 0px 1.89359px 5.68078px -1.89359px",
+   "border": "0px solid rgb(245, 245, 247)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "ficha",
+   "w": 317,
+   "radius": "16px",
+   "bg": "oklab(0.303009 -0.0113944 -0.0295777 / 0.58)",
+   "shadow": "oklab(0.970708 0.000790477 -0.00252378 / 0.16) 0px 0px 0px 1px inset",
+   "border": "0px solid rgb(245, 245, 247)",
+   "backdrop": "blur(16px) saturate(1.2)"
+  },
+  {
+   "cls": "panel",
+   "w": 304,
+   "radius": "12px",
+   "bg": "oklab(0.303009 -0.0113944 -0.0295777 / 0.86)",
+   "shadow": "oklab(0.970714 0.00074631 -0.00254327 / 0.14) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.5) 0px 16px 40px -16px",
+   "border": "0px solid rgb(245, 245, 247)",
+   "backdrop": "blur(22px) saturate(1.5)"
+  }
+ ],
+ "docHeight": 11908,
+ "probed": 191,
+ "revealed": [],
+ "revealedCount": 0
+}

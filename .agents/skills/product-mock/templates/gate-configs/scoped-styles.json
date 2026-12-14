@@ -1,0 +1,14 @@
+{
+  "dir": "src",
+  "global_ok": [
+    "src/app/globals.css"
+  ],
+  "allowed_bare": [
+    ":root",
+    "html",
+    "body"
+  ],
+  "exts": [
+    ".css"
+  ]
+}

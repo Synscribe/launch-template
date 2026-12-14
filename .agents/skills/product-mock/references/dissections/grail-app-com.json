@@ -1,0 +1,313 @@
+{
+ "url": "https://grail-app.com/",
+ "ground": "rgb(0, 0, 0)",
+ "h1": {
+  "fontFamily": "\"PP Pangaia\", Georgia, \"Times New Roman\", serif, Georgia, serif",
+  "fontSize": "145.222px",
+  "fontWeight": "300",
+  "lineHeight": "127.795px",
+  "letterSpacing": "-1.45222px",
+  "color": "rgb(255, 255, 255)"
+ },
+ "h1text": "RECLAIMYOURLIFE",
+ "h2": {
+  "fontFamily": "Switzer, -apple-system, \"SF Pro Display\", system-ui, sans-serif",
+  "fontSize": "24px",
+  "fontWeight": "700",
+  "lineHeight": "normal",
+  "letterSpacing": "normal",
+  "color": "rgb(255, 255, 255)"
+ },
+ "families": [
+  [
+   "-apple-system",
+   200
+  ],
+  [
+   "PP Pangaia",
+   177
+  ],
+  [
+   "Switzer",
+   74
+  ]
+ ],
+ "weights": [
+  [
+   "300",
+   177
+  ],
+  [
+   "500",
+   140
+  ],
+  [
+   "400",
+   106
+  ],
+  [
+   "700",
+   20
+  ],
+  [
+   "600",
+   8
+  ]
+ ],
+ "colors": [
+  [
+   "rgb(0, 0, 0)",
+   154
+  ],
+  [
+   "rgb(255, 255, 255)",
+   118
+  ],
+  [
+   "rgb(238, 238, 238)",
+   89
+  ],
+  [
+   "rgb(184, 184, 184)",
+   36
+  ],
+  [
+   "rgba(0, 0, 0, 0.6)",
+   16
+  ],
+  [
+   "rgb(98, 53, 98)",
+   12
+  ],
+  [
+   "rgba(255, 255, 255, 0.4)",
+   10
+  ],
+  [
+   "rgba(255, 255, 255, 0.5)",
+   6
+  ],
+  [
+   "rgb(245, 245, 245)",
+   3
+  ],
+  [
+   "rgba(255, 255, 255, 0.55)",
+   2
+  ],
+  [
+   "rgba(0, 0, 0, 0.62)",
+   2
+  ],
+  [
+   "rgba(255, 255, 255, 0.72)",
+   1
+  ]
+ ],
+ "sizes": [
+  [
+   "14px",
+   141
+  ],
+  [
+   "16px",
+   106
+  ],
+  [
+   "92.16px",
+   98
+  ],
+  [
+   "145.222px",
+   19
+  ],
+  [
+   "92px",
+   15
+  ],
+  [
+   "18px",
+   13
+  ],
+  [
+   "72px",
+   11
+  ],
+  [
+   "208px",
+   10
+  ],
+  [
+   "86.4px",
+   8
+  ],
+  [
+   "24px",
+   7
+  ],
+  [
+   "81px",
+   7
+  ],
+  [
+   "13px",
+   5
+  ]
+ ],
+ "keyframes": [
+  "_wordRise_1pamk_1 { 0% transform: translateY(118%); | 100% transform: translateY(0px); }",
+  "_digitIn_1pamk_1 { 0% opacity: 0; transform: translateY(0.5em); | 100% opacity: 1; transform: translateY(0px); }",
+  "_swapIn_1pamk_1 { 0% opacity: 0; transform: translateY(12px); | 100% opacity: 1; transform: translateY(0px); }",
+  "_stageIn_1pamk_1 { 0% opacity: 0; transform: translateY(14px); | 100% opacity: 1; transform: none; }",
+  "_statsRise_zcr8w_1 { 100% transform: translateY(0px); }",
+  "_statsFade_zcr8w_1 { 100% opacity: 1; transform: translateY(0px); }",
+  "_guildsFade_194d4_1 { 100% opacity: 1; transform: translate(-50%) translateY(0px); }",
+  "_footRise_1k6cf_1 { 100% opacity: 1; transform: translateY(0px); }",
+  "_bubbleFloat_1k6cf_1 { 0%, 100% transform: translateY(0px); | 50% transform: translateY(-5px); }",
+  "_dotRun_1k6cf_1 { 0%, 60%, 100% opacity: 0.25; transform: translateY(0px); | 30% opacity: 1; transform: translateY(-3px); }",
+  "_bubblePop_1k6cf_1 { 0% opacity: 0; transform: translateY(8px) scale(0.9); | 100% opacity: 1; transform: translateY(0px) scale(1); }",
+  "_bubbleLine_1k6cf_1 { 0% opacity: 0; | 100% opacity: 1; }",
+  "_s2rise_jyfdu_1 { 100% opacity: 1; transform: translateY(0px); }",
+  "_rise_jyfdu_1 { 100% opacity: 1; transform: translateY(0px); }",
+  "_s5headRise_jyfdu_1 { 100% opacity: 1; transform: translateY(0px); }",
+  "_cookieIn_1lt29_1 { 0% opacity: 0; transform: translateY(14px); | 100% opacity: 1; transform: translateY(0px); }"
+ ],
+ "fontfaces": [
+  "Switzer w100 900",
+  "\"PP Pangaia\" w300"
+ ],
+ "animations": [
+  [
+   "_rise_jyfdu_1 0.62s cubic-bezier(0.22, 1, 0.36, 1) x1",
+   15
+  ],
+  [
+   "_wordRise_1pamk_1 0.78s cubic-bezier(0.22, 1, 0.36, 1) x1",
+   7
+  ],
+  [
+   "_swapIn_1pamk_1 0.5s cubic-bezier(0.22, 1, 0.36, 1) x1",
+   1
+  ],
+  [
+   "_digitIn_1pamk_1 0.5s cubic-bezier(0.22, 1, 0.36, 1) x1",
+   1
+  ],
+  [
+   "_bubbleFloat_1k6cf_1 3.4s ease-in-out xinfinite",
+   1
+  ]
+ ],
+ "transitions": [
+  [
+   "transform, color | 0.3s, 0.3s | cubic-bezier(0.22, 1, 0.36, 1), ease",
+   60
+  ],
+  [
+   "background, color | 0.2s, 0.2s | ease, ease",
+   6
+  ],
+  [
+   "opacity, transform | 0.55s, 0.55s | ease, cubic-bezier(0.22, 1, 0.36, 1)",
+   5
+  ],
+  [
+   "opacity | 0.6s | cubic-bezier(0.22, 1, 0.36, 1)",
+   5
+  ],
+  [
+   "background, transform | 0.15s, 0.15s | ease, ease",
+   1
+  ],
+  [
+   "opacity | 0.4s | ease",
+   1
+  ],
+  [
+   "transform, opacity | 0.65s, 0.3s | cubic-bezier(0.22, 1, 0.36, 1), ease",
+   1
+  ],
+  [
+   "opacity | 0.5s | ease",
+   1
+  ],
+  [
+   "transform, background, box-shadow | 0.45s, 0.25s, 0.25s | cubic-bezier(0.22, 1, 0.36, 1), ease, ease",
+   1
+  ],
+  [
+   "left | 0.35s | cubic-bezier(0.22, 1, 0.36, 1)",
+   1
+  ],
+  [
+   "transform, opacity | 0.3s, 0.3s | cubic-bezier(0.22, 1, 0.36, 1), ease",
+   1
+  ],
+  [
+   "opacity, translate, scale, background, border-color | 0.35s, 0.35s, 0.2s, 0.35s, 0.35s | ease, ease, ease, ease, ease",
+   1
+  ]
+ ],
+ "looping": [
+  "_bubbleFloat_1k6cf_1 3.4s ease-in-out xinfinite"
+ ],
+ "willChange": 166,
+ "sticky": 4,
+ "sections": [
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px"
+ ],
+ "surfaces": [
+  {
+   "cls": "_mic_bknov_168",
+   "w": 28,
+   "radius": "50%",
+   "bg": "rgb(58, 58, 58)",
+   "shadow": "rgba(255, 255, 255, 0.06) 0px 0px 0px 4px",
+   "border": "0px none rgb(233, 233, 233)",
+   "backdrop": "none"
+  }
+ ],
+ "docHeight": 11729,
+ "probed": 70,
+ "revealed": [
+  {
+   "cls": "_rays_1k6cf_69",
+   "fromOpacity": "0",
+   "fromTransform": "none",
+   "fromFilter": "none"
+  },
+  {
+   "cls": "_tile_1k6cf_87",
+   "fromOpacity": "0",
+   "fromTransform": "matrix(1, 0, 0, 1, 0, 0)",
+   "fromFilter": "none"
+  },
+  {
+   "cls": "_pitch_1k6cf_44",
+   "fromOpacity": "0",
+   "fromTransform": "none",
+   "fromFilter": "none"
+  },
+  {
+   "cls": "_formZone_1k6cf_45",
+   "fromOpacity": "0",
+   "fromTransform": "none",
+   "fromFilter": "none"
+  },
+  {
+   "cls": "_bottom_1k6cf_47",
+   "fromOpacity": "0",
+   "fromTransform": "none",
+   "fromFilter": "none"
+  }
+ ],
+ "revealedCount": 5
+}

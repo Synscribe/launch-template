@@ -1,0 +1,399 @@
+{
+ "url": "https://cal.com/",
+ "ground": "rgb(255, 255, 255)",
+ "h1": {
+  "fontFamily": "calSans, \"calSans Fallback\", system-ui, sans-serif",
+  "fontSize": "80px",
+  "fontWeight": "700",
+  "lineHeight": "86.4px",
+  "letterSpacing": "-0.8px",
+  "color": "rgb(36, 36, 36)"
+ },
+ "h1text": "Where \n people \nIntro call\n30m\n11:00 AM\n11:00 AM\nBooked\n12:30 AM\n12:30 PM\n find \nSIN\n the time to meet",
+ "h2": {
+  "fontFamily": "calSans, \"calSans Fallback\", system-ui, sans-serif",
+  "fontSize": "56px",
+  "fontWeight": "700",
+  "lineHeight": "58.8px",
+  "letterSpacing": "-0.56px",
+  "color": "rgb(36, 36, 36)"
+ },
+ "families": [
+  [
+   "calSans",
+   1419
+  ],
+  [
+   "-apple-system",
+   288
+  ],
+  [
+   "ui-monospace",
+   11
+  ]
+ ],
+ "weights": [
+  [
+   "400",
+   1191
+  ],
+  [
+   "500",
+   369
+  ],
+  [
+   "700",
+   95
+  ],
+  [
+   "600",
+   63
+  ]
+ ],
+ "colors": [
+  [
+   "rgb(36, 36, 36)",
+   847
+  ],
+  [
+   "oklab(0.999994 0.0000455677 0.0000200868 / 0.6)",
+   288
+  ],
+  [
+   "rgb(106, 110, 120)",
+   160
+  ],
+  [
+   "rgb(95, 101, 112)",
+   132
+  ],
+  [
+   "rgb(55, 65, 81)",
+   78
+  ],
+  [
+   "rgb(17, 17, 17)",
+   55
+  ],
+  [
+   "rgb(103, 107, 117)",
+   52
+  ],
+  [
+   "rgb(255, 255, 255)",
+   41
+  ],
+  [
+   "rgb(133, 137, 147)",
+   15
+  ],
+  [
+   "rgb(13, 13, 13)",
+   12
+  ],
+  [
+   "rgb(41, 41, 41)",
+   12
+  ],
+  [
+   "rgb(0, 0, 0)",
+   9
+  ]
+ ],
+ "sizes": [
+  [
+   "14px",
+   561
+  ],
+  [
+   "16px",
+   445
+  ],
+  [
+   "13px",
+   312
+  ],
+  [
+   "12px",
+   106
+  ],
+  [
+   "15px",
+   74
+  ],
+  [
+   "12.5px",
+   35
+  ],
+  [
+   "56px",
+   33
+  ],
+  [
+   "11px",
+   27
+  ],
+  [
+   "17px",
+   27
+  ],
+  [
+   "24px",
+   16
+  ],
+  [
+   "20px",
+   13
+  ],
+  [
+   "10px",
+   12
+  ]
+ ],
+ "keyframes": [
+  "appear-up { 0% opacity: 0; transform: translateY(24px); | 100% opacity: 1; transform: translateY(0px); }",
+  "feature-fly-in { 0% opacity: 0; transform: translateY(28px) scale(0.96); | 100% opacity: 1; transform: translateY(0px) scale(1); }",
+  "marquee-x { 0% transform: translate(0px); | 100% transform: translate(-50%); }",
+  "notif-cycle { 0%, 28% opacity: 1; z-index: 3; transform: translateY(0px) scale(1); | 33%, 61% opacity: 0.75; z-index: 2; transform: translateY(-14px) scale(0.95); | 66%, 94% opacity: 0.45; z-index: 1; transform: translateY(-28px) scale(0.9); | 100% opacity: 1; z-index: 3; transform: translateY(0px) scale(1); }",
+  "notif-chip { 0%, 28% color: var(--primary-foreground); background: var(--primary); border-color: var(--primary); | 33%, 100% color: var(--muted-foreground); border-color: var(--color-hp-line-2); background: 0px 0px; }",
+  "value-pop { 0% opacity: 0; transform: translateY(6px); | 100% opacity: 1; transform: none; }",
+  "desktop-wave { 0% transform: scaleY(0.35); | 100% transform: scaleY(1); }",
+  "desktop-swap { 0% opacity: 0; | 100% opacity: 1; }",
+  "caret-blink { 0%, 70%, 100% opacity: 1; | 20%, 50% opacity: 0; }",
+  "enterprise-breathe { 0%, 100% opacity: 0.05; | 50% opacity: 0.28; }",
+  "teams-face-in { 0% opacity: 0; transform: scale(0.85); | 100% opacity: 1; transform: scale(1); }",
+  "teams-face-out { 100% opacity: 0; transform: scale(0.85); }",
+  "teams-zap { 0%, 100% color: var(--muted-foreground); transform: scale(1); | 50% color: var(--foreground); transform: scale(1.25); }",
+  "companion-route { 100% stroke-dashoffset: 0; }",
+  "companion-tile { 0%, 100% opacity: 0.35; | 50% opacity: 1; }",
+  "companion-ph { 0% opacity: 0; transform: translate(24px); }",
+  "nav-print-in { 0% opacity: 0; transform: translateY(12px) rotate(var(--tilt)); }",
+  "nav-drift { 0% transform: scale(1.08); | 100% transform: scale(1.02); }",
+  "nav-swap-in { 0% opacity: 0; transform: translateY(4px); }",
+  "mail-in { 0% opacity: 0; transform: translateY(4px); }",
+  "as-bubble-in { 0% opacity: 0; transform: scale(0.85) translateY(8px); | 100% opacity: 1; transform: none; }",
+  "as-typing { 0%, 60%, 100% opacity: 0.4; transform: translateY(0px); | 30% opacity: 1; transform: translateY(-3px); }",
+  "as-pulse { 50% opacity: 0.3; }",
+  "as-shimmer { 50% opacity: 0.55; }",
+  "story-show { 0% opacity: 0; filter: blur(2px); translate: 0px 2px; | 100% opacity: 1; filter: blur(); translate: 0px; }",
+  "flow-type { 100% clip-path: inset(0px); }",
+  "flow-caret { 0%, 66% opacity: 1; | 33%, 100% opacity: 0; }",
+  "flow-press { 40% scale: 0.95; }",
+  "flow-out { 100% opacity: 0; }",
+  "flow-cursor { 0% opacity: 0; translate: var(--fx,60px) var(--fy,40px); | 30% opacity: 1; }",
+  "flow-draw { 0% stroke-dashoffset: 1px; | 100% stroke-dashoffset: 0; }",
+  "wf-callout { 0% opacity: 0; filter: blur(2px); translate: -10px; }",
+  "flow-show { 0% opacity: 0; filter: blur(2px); translate: 0px 2px; | 100% opacity: 1; filter: blur(); translate: 0px; }",
+  "flow-hide { 100% opacity: 0; }",
+  "dl-pointer-mac { 0%, 4% translate: var(--dl-rest); scale: 1; | 12%, 16% translate: var(--dl-arrow); scale: 1; | 17% translate: var(--dl-arrow); scale: 0.86; | 19%, 24% translate: var(--dl-arrow); scale: 1; | 30%, 32% translate: var(--dl-file); scale: 1; | 33% translate: var(--dl-file); scale: 0.86; | 35%, 38% transl }",
+  "dl-pointer-windows { 0%, 4% translate: var(--dl-rest); scale: 1; | 12%, 16% translate: var(--dl-arrow); scale: 1; | 17% translate: var(--dl-arrow); scale: 0.86; | 19%, 24% translate: var(--dl-arrow); scale: 1; | 30%, 32% translate: var(--dl-file); scale: 1; | 33% translate: var(--dl-file); scale: 0.86; | 35%, 38% transl }",
+  "dl-pointer-linux { 0%, 4% translate: var(--dl-rest); scale: 1; | 12%, 16% translate: var(--dl-arrow); scale: 1; | 17% translate: var(--dl-arrow); scale: 0.86; | 19%, 24% translate: var(--dl-arrow); scale: 1; | 30%, 32% translate: var(--dl-file); scale: 1; | 33% translate: var(--dl-file); scale: 0.86; | 35%, 38% transl }",
+  "dl-arrow { 0%, 10% color: var(--color-hp-ink); background-color: rgba(0, 0, 0, 0); | 14%, 40% background-color: var(--color-hp-accent); color: rgb(255, 255, 255); | 46%, 100% color: var(--color-hp-ink); background-color: rgba(0, 0, 0, 0); }",
+  "dl-popover { 0%, 16% opacity: 0; transform: translateY(-4px); | 20%, 40% opacity: 1; transform: translateY(0px); | 44%, 100% opacity: 0; transform: translateY(-4px); }",
+  "dl-window { 0%, 36% opacity: 0; transform: translateY(12px) scale(0.98); | 42%, 94% opacity: 1; transform: translateY(0px) scale(1); | 100% opacity: 0; transform: translateY(12px) scale(0.98); }",
+  "dl-app { 0%, 52% opacity: 1; left: calc(24% - 56px); scale: 1; | 64%, 66% opacity: 1; left: calc(70% - 56px); scale: 1; | 71%, 96% opacity: 0; left: calc(70% - 56px); scale: 0.6; | 97% opacity: 0; left: calc(24% - 56px); scale: 1; | 100% opacity: 1; left: calc(24% - 56px); scale: 1; }",
+  "dl-app-icon { 0%, 51% background-color: rgba(0, 0, 0, 0); | 52%, 71% background-color: color-mix(in oklab, var(--color-hp-tint) 12%, transparent); | 72%, 100% background-color: rgba(0, 0, 0, 0); }",
+  "dl-app-label { 0%, 51% color: var(--color-hp-ink); background-color: rgba(0, 0, 0, 0); | 52%, 71% color: rgb(255, 255, 255); background-color: rgb(0, 100, 225); | 72%, 100% color: var(--color-hp-ink); background-color: rgba(0, 0, 0, 0); }",
+  "dl-progress { 0%, 42% transform: scaleX(0); | 74%, 100% transform: scaleX(1); }",
+  "dl-progress-text { 0%, 74% opacity: 0; | 78%, 100% opacity: 1; }",
+  "dl-line { 0%, 60% opacity: 0; | 64%, 100% opacity: 1; }",
+  "companion-row { 0% opacity: 0; transform: translateY(-6px); }",
+  "spin { 100% transform: rotate(360deg); }",
+  "ping { 75%, 100% opacity: 0; transform: scale(2); }",
+  "pulse { 50% opacity: 0.5; }",
+  "bounce { 0%, 100% animation-timing-function: cubic-bezier(0.8, 0, 1, 1); transform: translateY(-25%); | 50% animation-timing-function: cubic-bezier(0, 0, 0.2, 1); transform: none; }",
+  "enter { 0% opacity: var(--tw-enter-opacity,1); transform: translate3d(var(--tw-enter-translate-x,0),var(--tw-enter-translate-y,0),0)scale3d(var(--tw-enter-scale,1),var(--tw-enter-scale,1),var(--tw-enter-scale,1))rotate(var(--tw-enter-rotate,0)); filter: blur(var(--tw-enter-blur,0)); }",
+  "exit { 100% opacity: var(--tw-exit-opacity,1); transform: translate3d(var(--tw-exit-translate-x,0),var(--tw-exit-translate-y,0),0)scale3d(var(--tw-exit-scale,1),var(--tw-exit-scale,1),var(--tw-exit-scale,1))rotate(var(--tw-exit-rotate,0)); filter: blur(var(--tw-exit-blur,0)); }",
+  "tw-shimmer { 0% background-position: 100% 0px; | 100% background-position: 0px 0px; }",
+  "skeleton { 100% background-position: -200% 0px; }",
+  "hp-swap { 0% opacity: 0; }",
+  "hp-slot-in { 0% opacity: 0; transform: translateY(6px); }",
+  "hp-shimmer { 0% background-position: 100% 0px; | 100% background-position: 0px 0px; }",
+  "hp-ring { 0% stroke-dashoffset: 1px; | 100% stroke-dashoffset: 0; }"
+ ],
+ "fontfaces": [
+  "calSans w400 700",
+  "\"calSans Fallback\" w"
+ ],
+ "animations": [
+  [
+   "hp-swap 0.2s ease-out x1",
+   6
+  ],
+  [
+   "hp-ring 6.83832s cubic-bezier(0.37, 0, 0.63, 1) x1",
+   2
+  ],
+  [
+   "hp-ring 6.1s cubic-bezier(0.37, 0, 0.63, 1) x1",
+   2
+  ],
+  [
+   "hp-shimmer 1.2s linear xinfinite",
+   2
+  ],
+  [
+   "hp-ring 18s cubic-bezier(0.37, 0, 0.63, 1) x1",
+   2
+  ],
+  [
+   "pulse 2s cubic-bezier(0.4, 0, 0.6, 1) xinfinite",
+   1
+  ]
+ ],
+ "transitions": [
+  [
+   "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to | 0.15s | cubic-bezier(0.4, 0, 0.2, 1)",
+   137
+  ],
+  [
+   "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to | 0.1s | cubic-bezier(0, 0, 0.2, 1)",
+   35
+  ],
+  [
+   "opacity, transform | 0.15s | cubic-bezier(0.4, 0, 1, 1)",
+   24
+  ],
+  [
+   "color, background-color | 0.1s | cubic-bezier(0, 0, 0.2, 1)",
+   24
+  ],
+  [
+   "opacity, transform | 0.6s | cubic-bezier(0.19, 1, 0.22, 1)",
+   22
+  ],
+  [
+   "opacity, stroke | 0.7s | cubic-bezier(0, 0, 0.2, 1)",
+   22
+  ],
+  [
+   "opacity, translate | 0.5s | cubic-bezier(0, 0, 0.2, 1)",
+   22
+  ],
+  [
+   "background-color, box-shadow | 0.15s | cubic-bezier(0, 0, 0.2, 1)",
+   21
+  ],
+  [
+   "box-shadow | 0.15s | cubic-bezier(0.4, 0, 0.2, 1)",
+   16
+  ],
+  [
+   "background-color, color | 0.1s | cubic-bezier(0, 0, 0.2, 1)",
+   16
+  ],
+  [
+   "transform, opacity | 0.45s | cubic-bezier(0.19, 1, 0.22, 1)",
+   15
+  ],
+  [
+   "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events | 0.2s | cubic-bezier(0.4, 0, 0.2, 1)",
+   12
+  ]
+ ],
+ "looping": [
+  "pulse 2s cubic-bezier(0.4, 0, 0.6, 1) xinfinite",
+  "hp-shimmer 1.2s linear xinfinite"
+ ],
+ "willChange": 3,
+ "sticky": 2,
+ "sections": [
+  "168px/96px",
+  "0px/128px",
+  "32px/32px",
+  "128px/128px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "128px/128px",
+  "0px/0px",
+  "128px/128px",
+  "128px/128px",
+  "128px/128px",
+  "128px/128px",
+  "128px/128px",
+  "128px/128px",
+  "128px/128px",
+  "128px/128px",
+  "128px/128px",
+  "0px/0px"
+ ],
+ "surfaces": [
+  {
+   "cls": "relative.isolate.flex",
+   "w": 1292,
+   "radius": "16px",
+   "bg": "rgb(243, 244, 246)",
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 35, 75, 0.05) 0px 0px 0px 1px inset",
+   "border": "0px solid rgb(229, 231, 235)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "grid.h-[620px].place-items-center",
+   "w": 1292,
+   "radius": "28px",
+   "bg": "rgb(243, 244, 246)",
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 35, 75, 0.05) 0px 0px 0px 1px inset",
+   "border": "0px solid rgb(229, 231, 235)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "group/hub.@container.rounded-[28px]",
+   "w": 1292,
+   "radius": "28px",
+   "bg": "oklab(0.265394 -0.0104135 -0.0780384 / 0.045)",
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 35, 75, 0.05) 0px 0px 0px 1px inset",
+   "border": "0px solid rgb(229, 231, 235)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "grid.min-h-[560px].w-full",
+   "w": 1292,
+   "radius": "28px",
+   "bg": "rgb(255, 255, 255)",
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 35, 75, 0.06) 0px 0px 0px 1px, rgba(15, 35, 75, 0.08) 0px 2px 6px -2px",
+   "border": "0px solid rgb(229, 231, 235)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "hp-window.@container.flex",
+   "w": 1040,
+   "radius": "12px",
+   "bg": "rgb(243, 244, 246)",
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(222, 225, 230) 0px 0px 0px 1px, rgba(0, 0, 0, 0.3) 0px 20px 44px -20px",
+   "border": "0px solid rgb(229, 231, 235)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "relative.h-full.overflow-hidden",
+   "w": 1040,
+   "radius": "28px",
+   "bg": "rgb(255, 255, 255)",
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(229, 231, 235) 0px 0px 0px 1px, rgba(0, 0, 0, 0.35) 0px 40px 80px -40px",
+   "border": "0px solid rgb(229, 231, 235)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "hp-window.@container.flex",
+   "w": 933,
+   "radius": "12px",
+   "bg": "rgb(243, 244, 246)",
+   "shadow": "rgba(0, 0, 0, 0.16) 0px 0px 0px 0.5px, rgba(0, 0, 0, 0.06) 0px 1px 2px 0px, rgba(15, 30, 50, 0.32) 0px 24px 64px -8px",
+   "border": "0px solid rgb(229, 231, 235)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "hp-window.@container.flex",
+   "w": 919,
+   "radius": "12px",
+   "bg": "rgb(243, 244, 246)",
+   "shadow": "rgba(0, 0, 0, 0.16) 0px 0px 0px 0.5px, rgba(0, 0, 0, 0.06) 0px 1px 2px 0px, rgba(15, 30, 50, 0.32) 0px 24px 64px -8px",
+   "border": "0px solid rgb(229, 231, 235)",
+   "backdrop": "none"
+  }
+ ],
+ "docHeight": 18245,
+ "probed": 214,
+ "revealed": [],
+ "revealedCount": 0
+}

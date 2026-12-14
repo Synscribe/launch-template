@@ -1,0 +1,333 @@
+{
+ "url": "https://cal.com/",
+ "maxScroll": 17345,
+ "steps": 40,
+ "tagged": 420,
+ "scroller": "window",
+ "moverCount": 33,
+ "movers": [
+  {
+   "el": "nav.sticky.top-2",
+   "size": "1320×64",
+   "tags": [
+    "pinned 16478px (18.3 screens)"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "li.absolute.inset-x-0",
+   "size": "574×60",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.9,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "li.absolute.inset-x-0",
+   "size": "574×60",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.9,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "p.font-hp-display.geom-50",
+   "size": "614×123",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.87,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.translate-y-6.opacity-0",
+   "size": "1292×735",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.87,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.flex.w-full",
+   "size": "347×64",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.85,
+   "kind": "mixed"
+  },
+  {
+   "el": "div.flex.w-full",
+   "size": "347×520",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.74,
+   "kind": "mixed"
+  },
+  {
+   "el": "div.flex.flex-col",
+   "size": "347×476",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.59,
+   "kind": "mixed"
+  },
+  {
+   "el": "article.relative.flex",
+   "size": "856×368",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.82,
+   "kind": "mixed"
+  },
+  {
+   "el": "article.relative.flex",
+   "size": "420×368",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.79,
+   "kind": "mixed"
+  },
+  {
+   "el": "article.relative.flex",
+   "size": "420×368",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.79,
+   "kind": "mixed"
+  },
+  {
+   "el": "article.relative.flex",
+   "size": "856×368",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.79,
+   "kind": "mixed"
+  },
+  {
+   "el": "article.relative.flex",
+   "size": "856×368",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.79,
+   "kind": "mixed"
+  },
+  {
+   "el": "article.relative.flex",
+   "size": "420×368",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.77,
+   "kind": "mixed"
+  },
+  {
+   "el": "p.font-hp-display.geom-50",
+   "size": "640×65",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.69,
+   "kind": "mixed"
+  },
+  {
+   "el": "div.translate-y-6.opacity-0",
+   "size": "1292×925",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.69,
+   "kind": "mixed"
+  },
+  {
+   "el": "path.stroke-hp-muted/35.opacity-0",
+   "size": "undefined×undefined",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.69,
+   "kind": "mixed"
+  },
+  {
+   "el": "path.stroke-hp-muted/35.opacity-0",
+   "size": "undefined×undefined",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.67,
+   "kind": "mixed"
+  },
+  {
+   "el": "path.stroke-hp-muted/35.opacity-0",
+   "size": "undefined×undefined",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.67,
+   "kind": "mixed"
+  },
+  {
+   "el": "path.stroke-hp-muted/35.opacity-0",
+   "size": "undefined×undefined",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.67,
+   "kind": "mixed"
+  },
+  {
+   "el": "path.stroke-hp-muted/35.opacity-0",
+   "size": "undefined×undefined",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.69,
+   "kind": "mixed"
+  },
+  {
+   "el": "path.stroke-hp-muted/35.opacity-0",
+   "size": "undefined×undefined",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.67,
+   "kind": "mixed"
+  },
+  {
+   "el": "path.stroke-hp-muted/35.opacity-0",
+   "size": "undefined×undefined",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.67,
+   "kind": "mixed"
+  },
+  {
+   "el": "path.stroke-hp-muted/35.opacity-0",
+   "size": "undefined×undefined",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.67,
+   "kind": "mixed"
+  },
+  {
+   "el": "img.size-24.rounded-[22px]",
+   "size": "96×96",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.69,
+   "kind": "mixed"
+  },
+  {
+   "el": "p.font-hp-display.geom-50",
+   "size": "614×130",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.62,
+   "kind": "mixed"
+  },
+  {
+   "el": "div.translate-y-6.opacity-0",
+   "size": "480×223",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.62,
+   "kind": "mixed"
+  },
+  {
+   "el": "div.translate-y-6.opacity-0",
+   "size": "614×657",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.62,
+   "kind": "mixed"
+  },
+  {
+   "el": "p.transition-[opacity,transform].ease-in",
+   "size": "300×61",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.56,
+   "kind": "mixed"
+  },
+  {
+   "el": "div.transition-[opacity,transform].ease-in",
+   "size": "494×62",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.08,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "div.transition-[opacity,transform].ease-in",
+   "size": "558×83",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.08,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "p.font-hp-display.geom-50",
+   "size": "640×65",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.44,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "div.translate-y-6.opacity-0",
+   "size": "1292×1053",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.44,
+   "kind": "one-shot (stays once played)"
+  }
+ ],
+ "frost": [
+  [
+   "blur(30px) saturate(1.8) | bg oklab(0.999994 0.0000455678 0.0000200868 / 0.52) | border 0px rgb(229, 231, 235) | radius 0px | shadow rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+   2
+  ],
+  [
+   "blur(8px) | bg oklab(0 0 0 / 0.35) | border 0px rgb(229, 231, 235) | radius 3.35544e+07px | shadow none",
+   2
+  ],
+  [
+   "blur(12px) | bg rgba(244, 244, 244, 0.72) | border 0px rgb(229, 231, 235) | radius 18px | shadow none",
+   1
+  ],
+  [
+   "blur(40px) saturate(1.8) | bg oklab(0.96695 -0.000229478 -0.00284159 / 0.74) | border 0px rgb(229, 231, 235) | radius 17px | shadow rgba(0, 0, 0, 0.16) 0px 0px 0px 0.5px, rgba(0, 0, 0, 0.06) 0px 1px 2px 0px, rgba",
+   1
+  ]
+ ],
+ "pins": [
+  {
+   "el": "div.sticky.top-28",
+   "runsPx": 556,
+   "screens": 0.6,
+   "top": "112px"
+  }
+ ]
+}

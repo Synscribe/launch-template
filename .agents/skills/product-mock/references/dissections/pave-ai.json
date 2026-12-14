@@ -1,0 +1,268 @@
+{
+ "url": "https://pave.ai/",
+ "ground": "rgba(0, 0, 0, 0)",
+ "h1": {
+  "fontFamily": "Sora, Inter, ui-sans-serif, system-ui, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+  "fontSize": "57.6px",
+  "fontWeight": "700",
+  "lineHeight": "61.056px",
+  "letterSpacing": "normal",
+  "color": "rgb(244, 248, 249)"
+ },
+ "h1text": "The world's most advanced\nautomated vehicle inspection\nplatform",
+ "h2": {
+  "fontFamily": "Sora, Inter, ui-sans-serif, system-ui, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+  "fontSize": "26.496px",
+  "fontWeight": "700",
+  "lineHeight": "26.496px",
+  "letterSpacing": "normal",
+  "color": "rgb(7, 16, 26)"
+ },
+ "families": [
+  [
+   "Inter",
+   91
+  ],
+  [
+   "Times",
+   18
+  ],
+  [
+   "Sora",
+   5
+  ]
+ ],
+ "weights": [
+  [
+   "400",
+   79
+  ],
+  [
+   "700",
+   22
+  ],
+  [
+   "600",
+   9
+  ],
+  [
+   "800",
+   4
+  ]
+ ],
+ "colors": [
+  [
+   "rgb(7, 16, 26)",
+   69
+  ],
+  [
+   "rgb(83, 100, 116)",
+   21
+  ],
+  [
+   "rgb(255, 255, 255)",
+   16
+  ],
+  [
+   "rgb(244, 248, 249)",
+   6
+  ],
+  [
+   "rgb(31, 102, 240)",
+   1
+  ],
+  [
+   "rgba(244, 248, 249, 0.82)",
+   1
+  ]
+ ],
+ "sizes": [
+  [
+   "16px",
+   66
+  ],
+  [
+   "11.52px",
+   12
+  ],
+  [
+   "12.48px",
+   9
+  ],
+  [
+   "13.6px",
+   7
+  ],
+  [
+   "13.12px",
+   4
+  ],
+  [
+   "57.6px",
+   4
+  ],
+  [
+   "13.44px",
+   4
+  ],
+  [
+   "16.8px",
+   2
+  ],
+  [
+   "12.16px",
+   2
+  ],
+  [
+   "6.72px",
+   1
+  ],
+  [
+   "12px",
+   1
+  ],
+  [
+   "21.6px",
+   1
+  ]
+ ],
+ "keyframes": [
+  "pave-recognition-reveal { 100% opacity: 1; clip-path: inset(0px); transform: translate(0px); }",
+  "pave-hero-title-reveal { 100% opacity: 1; transform: translate(0px); }",
+  "pave-hero-eyebrow-reveal { 100% opacity: 1; transform: translate(0px); }",
+  "pave-hero-detail-reveal { 100% opacity: 1; transform: translateY(0px); }",
+  "pave-header-fade-down { 100% opacity: 1; transform: translateY(0px); }",
+  "pave-header-line-in { 100% opacity: 1; transform: translate(0px); }",
+  "hotspot-pulse { 70% opacity: 0; transform: scale(2.55); | 100% opacity: 0; transform: scale(2.55); }",
+  "scan { 0% transform: translateY(-100%); | 100% transform: translateY(430%); }"
+ ],
+ "fontfaces": [
+  "Inter w400",
+  "Inter w500",
+  "Inter w700",
+  "Sora w500",
+  "Sora w700"
+ ],
+ "animations": [
+  [
+   "scan 3s cubic-bezier(0.22, 1, 0.36, 1) xinfinite",
+   1
+  ]
+ ],
+ "transitions": [
+  [
+   "filter, opacity, transform | 0.24s, 0.24s, 0.24s | cubic-bezier(0.22, 1, 0.36, 1), cubic-bezier(0.22, 1, 0.36, 1), cubic-bezier(0.22, 1, 0.36, 1)",
+   23
+  ],
+  [
+   "opacity, transform | 0.18s, 0.18s | cubic-bezier(0.22, 1, 0.36, 1), cubic-bezier(0.22, 1, 0.36, 1)",
+   23
+  ],
+  [
+   "color, transform | 0.18s, 0.18s | cubic-bezier(0.22, 1, 0.36, 1), cubic-bezier(0.22, 1, 0.36, 1)",
+   19
+  ],
+  [
+   "color, border-color | 0.18s, 0.18s | cubic-bezier(0.22, 1, 0.36, 1), cubic-bezier(0.22, 1, 0.36, 1)",
+   17
+  ],
+  [
+   "color, background, transform | 0.18s, 0.18s, 0.18s | cubic-bezier(0.22, 1, 0.36, 1), cubic-bezier(0.22, 1, 0.36, 1), cubic-bezier(0.22, 1, 0.36, 1)",
+   9
+  ],
+  [
+   "opacity, transform | 0.26s, 0.48s | cubic-bezier(0.22, 1, 0.36, 1), cubic-bezier(0.22, 1, 0.36, 1)",
+   6
+  ],
+  [
+   "transform, border-color, background, color | 0.18s, 0.18s, 0.18s, 0.18s | cubic-bezier(0.22, 1, 0.36, 1), cubic-bezier(0.22, 1, 0.36, 1), cubic-bezier(0.22, 1, 0.36, 1), cubic-bezier(0.22, 1, 0.36, 1)",
+   6
+  ],
+  [
+   "color | 0.18s | cubic-bezier(0.22, 1, 0.36, 1)",
+   5
+  ],
+  [
+   "opacity, transform | 0.18s, 0.22s | cubic-bezier(0.22, 1, 0.36, 1), cubic-bezier(0.22, 1, 0.36, 1)",
+   5
+  ],
+  [
+   "opacity | 0.56s | cubic-bezier(0.22, 1, 0.36, 1)",
+   3
+  ],
+  [
+   "opacity, visibility, min-width | 0.21s, 0.21s, 0.26s | cubic-bezier(0.22, 1, 0.36, 1), cubic-bezier(0.22, 1, 0.36, 1), cubic-bezier(0.22, 1, 0.36, 1)",
+   2
+  ],
+  [
+   "background, color | 0.26s, 0.26s | cubic-bezier(0.22, 1, 0.36, 1), cubic-bezier(0.22, 1, 0.36, 1)",
+   1
+  ]
+ ],
+ "looping": [
+  "scan 3s cubic-bezier(0.22, 1, 0.36, 1) xinfinite"
+ ],
+ "willChange": 64,
+ "sticky": 0,
+ "sections": [
+  "96px/96px",
+  "0px/0px",
+  "144px/144px",
+  "144px/144px",
+  "144px/144px",
+  "144px/144px",
+  "144px/144px"
+ ],
+ "surfaces": [
+  {
+   "cls": "status-strip__inner",
+   "w": 1305,
+   "radius": "16px",
+   "bg": "rgba(255, 255, 255, 0.86)",
+   "shadow": "rgba(14, 29, 44, 0.08) 0px 18px 50px 0px",
+   "border": "1px solid rgba(14, 29, 44, 0.13)",
+   "backdrop": "blur(18px)"
+  }
+ ],
+ "docHeight": 6837,
+ "probed": 20,
+ "revealed": [
+  {
+   "cls": "phone-shell",
+   "fromOpacity": "1",
+   "fromTransform": "matrix(1, 0, 0, 1, 0, 36)",
+   "fromFilter": "none"
+  },
+  {
+   "cls": "capture-ring",
+   "fromOpacity": "1",
+   "fromTransform": "matrix(1, 0, 0, 1, -93.0781, -93.0781)",
+   "fromFilter": "none"
+  },
+  {
+   "cls": "vehicle-scan",
+   "fromOpacity": "1",
+   "fromTransform": "matrix(1, 0, 0, 1, 0, 36)",
+   "fromFilter": "none"
+  },
+  {
+   "cls": "scan-line",
+   "fromOpacity": "1",
+   "fromTransform": "matrix(1, 0, 0, 1, 0, -87.75)",
+   "fromFilter": "none"
+  },
+  {
+   "cls": "trust-panel.trust-panel--full",
+   "fromOpacity": "0",
+   "fromTransform": "matrix(0.975, 0, 0, 0.975, 0, 72)",
+   "fromFilter": "none"
+  },
+  {
+   "cls": "final-cta__media",
+   "fromOpacity": "1",
+   "fromTransform": "matrix(1, 0, 0, 1, 0, 36)",
+   "fromFilter": "none"
+  }
+ ],
+ "revealedCount": 6
+}

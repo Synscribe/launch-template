@@ -1,0 +1,11 @@
+{
+  "dir": "src",
+  "component": "SharedFrame",
+  "allowed": [
+    "src/components/SharedFrame.tsx"
+  ],
+  "exts": [
+    ".tsx",
+    ".css"
+  ]
+}

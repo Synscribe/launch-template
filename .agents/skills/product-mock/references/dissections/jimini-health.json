@@ -1,0 +1,146 @@
+{
+ "url": "https://jiminihealth.com/",
+ "ground": "rgb(242, 240, 237)",
+ "h1": null,
+ "h2": null,
+ "families": [
+  [
+   "Neue Haas Unica Pro",
+   95
+  ],
+  [
+   "ui-sans-serif",
+   86
+  ],
+  [
+   "Parnaso Hairline",
+   3
+  ]
+ ],
+ "weights": [
+  [
+   "400",
+   172
+  ],
+  [
+   "700",
+   12
+  ]
+ ],
+ "colors": [
+  [
+   "rgb(0, 0, 0)",
+   132
+  ],
+  [
+   "rgb(104, 22, 22)",
+   46
+  ],
+  [
+   "rgb(238, 144, 78)",
+   2
+  ],
+  [
+   "rgb(205, 205, 255)",
+   2
+  ],
+  [
+   "rgb(182, 186, 90)",
+   2
+  ]
+ ],
+ "sizes": [
+  [
+   "16px",
+   115
+  ],
+  [
+   "18px",
+   25
+  ],
+  [
+   "72px",
+   10
+  ],
+  [
+   "20px",
+   10
+  ],
+  [
+   "26px",
+   10
+  ],
+  [
+   "13px",
+   7
+  ],
+  [
+   "22px",
+   4
+  ],
+  [
+   "32px",
+   3
+  ]
+ ],
+ "keyframes": [
+  "spin360 { 0% transform: rotate(0deg); | 100% transform: rotate(1turn); }",
+  "animate { 0% transform: translateX(0px); | 100% transform: translateX(calc(-5rem - 300vw)); }",
+  "TenantLandingFull_fadeIn__Tru8d { 0% opacity: 0; | 100% opacity: 1; }",
+  "TenantLandingFull_fadeInText__X04xq { 0% opacity: 0; transform: translateY(10px); | 100% opacity: 1; transform: translateY(0px); }",
+  "TenantLandingFull_swipeDown__kD621 { 0% transform: translateY(-80px); | 100% transform: translateY(0px); }",
+  "TenantLandingFull_tileFirst__CtN2Y { 0% transform: scale(0.8) translateX(60px); | 27% transform: scale(0.8) translateX(60px); | 33% transform: scale(0.7) translateX(60px); | 94% transform: scale(0.7) translateX(60px); | 100% transform: scale(0.8) translateX(60px); }",
+  "TenantLandingFull_tileSecond__M7ZT0 { 0% transform: scale(0.9) translateX(240px); opacity: 0; | 27% transform: scale(0.9) translateX(240px); opacity: 0; | 33% transform: scale(0.9) translateX(100px); opacity: 1; | 94% transform: scale(0.9) translateX(100px); opacity: 1; | 100% transform: scale(0.9) translateX(240px); opacity: 0; }",
+  "TenantLandingFull_askSageEntry__SZx_2 { 0% opacity: 1; | 22% opacity: 1; | 25% opacity: 0; | 97% opacity: 0; }",
+  "TenantLandingFull_askSageInput__7mZrK { 0% opacity: 1; | 22% opacity: 1; | 25% opacity: 1; | 97% opacity: 1; }",
+  "TenantLandingFull_askSageInput2__3Rowc { 0% opacity: 0; | 22% opacity: 0; | 25% opacity: 1; | 97% opacity: 1; }",
+  "TenantLandingFull_askSageMessage1__3y_5Q { 0% opacity: 0; transform: translateY(20px); | 25% opacity: 0; transform: translateY(20px); | 28% opacity: 1; transform: translateY(0px); | 56% opacity: 1; transform: translateY(0px); | 97% opacity: 1; transform: translateY(-500px); | 100% opacity: 0; transform: translateY(-500px); }",
+  "TenantLandingFull_askSageMessage2__MP76X { 0% opacity: 0; transform: translateY(20px); | 28% opacity: 0; transform: translateY(20px); | 31% opacity: 1; transform: translateY(0px); | 47% opacity: 1; transform: translateY(0px); | 50% opacity: 0; transform: translateY(-20px); | 100% opacity: 0; transform: translateY(20px); }",
+  "TenantLandingFull_askSageMessage3__b5a04 { 0% opacity: 0; transform: translateY(0px); | 47% opacity: 0; transform: translateY(0px); | 50% opacity: 1; transform: translateY(-50px); | 56% opacity: 1; transform: translateY(-50px); | 97% opacity: 1; transform: translateY(-550px); | 100% opacity: 0; transform: translateY(-550px); }",
+  "TenantLandingFull_img1of3__dG7hp { 0% opacity: 0; | 6% opacity: 1; | 27% opacity: 1; | 33% opacity: 0; | 100% opacity: 0; }",
+  "TenantLandingFull_img2of3__V1AQA { 0% opacity: 0; | 33% opacity: 0; | 39% opacity: 1; | 60% opacity: 1; | 66% opacity: 0; | 100% opacity: 0; }",
+  "TenantLandingFull_img3of3__kmLc5 { 0% opacity: 0; | 66% opacity: 0; | 72% opacity: 1; | 93% opacity: 1; | 99% opacity: 0; | 100% opacity: 0; }",
+  "TenantLandingFull_img1of2__pu3ci { 0% opacity: 0; | 6% opacity: 1; | 44% opacity: 1; | 50% opacity: 0; | 100% opacity: 0; }",
+  "TenantLandingFull_img2of2__LEdSa { 0% opacity: 0; | 50% opacity: 0; | 56% opacity: 1; | 94% opacity: 1; | 100% opacity: 0; }"
+ ],
+ "fontfaces": [
+  "\"Neue Haas Unica Pro\" w700",
+  "\"Neue Haas Unica Pro\" w",
+  "\"Parnaso Hairline\" w400"
+ ],
+ "animations": [
+  [
+   "animate 50s linear xinfinite",
+   2
+  ]
+ ],
+ "transitions": [
+  [
+   "opacity | 0.4s | ease-out",
+   19
+  ]
+ ],
+ "looping": [
+  "animate 50s linear xinfinite"
+ ],
+ "willChange": 0,
+ "sticky": 0,
+ "sections": [
+  "96px/96px",
+  "0px/16px",
+  "0px/16px",
+  "0px/16px",
+  "16px/16px",
+  "0px/32px",
+  "16px/16px",
+  "0px/16px",
+  "0px/16px",
+  "0px/16px",
+  "96px/96px"
+ ],
+ "surfaces": [],
+ "docHeight": 5791,
+ "probed": 49,
+ "revealed": [],
+ "revealedCount": 0
+}

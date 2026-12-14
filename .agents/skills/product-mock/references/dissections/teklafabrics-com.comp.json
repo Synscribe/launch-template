@@ -1,0 +1,96 @@
+{
+  "url": "https://teklafabrics.com/",
+  "pageWidth": 1440,
+  "height": 2908,
+  "ground": "rgba(0, 0, 0, 0)",
+  "h1": null,
+  "face": null,
+  "sections": [
+    {
+      "i": 0,
+      "y": 92,
+      "h": 960,
+      "colsMax": 2,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.506,
+      "measure": null,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 2,
+      "heads": 0,
+      "display": 14,
+      "density": 4,
+      "sig": "c2Cm2"
+    },
+    {
+      "i": 1,
+      "y": 1054,
+      "h": 509,
+      "colsMax": 4,
+      "colsMedian": 4,
+      "align": "L",
+      "com": 0.309,
+      "measure": null,
+      "rep": 4,
+      "repAxis": "h",
+      "media": 8,
+      "heads": 0,
+      "display": 14,
+      "density": 19,
+      "sig": "c4Lr4hm3+"
+    },
+    {
+      "i": 2,
+      "y": 1565,
+      "h": 960,
+      "colsMax": 2,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.487,
+      "measure": null,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 2,
+      "heads": 0,
+      "display": 14,
+      "density": 4,
+      "sig": "c2Cm2"
+    },
+    {
+      "i": 3,
+      "y": 2525,
+      "h": 383,
+      "colsMax": 5,
+      "colsMedian": 5,
+      "align": "C",
+      "com": 0.459,
+      "measure": null,
+      "rep": 9,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 0,
+      "display": 18,
+      "density": 124,
+      "sig": "c5Cr6+v"
+    }
+  ],
+  "signatures": [
+    [
+      "c2Cm2",
+      2
+    ],
+    [
+      "c4Lr4hm3+",
+      1
+    ],
+    [
+      "c5Cr6+v",
+      1
+    ]
+  ],
+  "distinctSkeletons": 3,
+  "dominantShare": 0.5,
+  "sigSequence": "c2Cm2 c4Lr4hm3+ c2Cm2 c5Cr6+v",
+  "columnProfile": "2425"
+}

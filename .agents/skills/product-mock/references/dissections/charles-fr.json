@@ -1,0 +1,149 @@
+{
+ "url": "https://www.charles.fr/",
+ "ground": "rgb(251, 247, 242)",
+ "h1": {
+  "fontFamily": "\"EB Garamond\", \"EB Garamond Fallback: BlinkMacSystemFont\", \"EB Garamond Fallback: Segoe UI\", \"EB Garamond Fallback: Helvetica Neue\", \"EB Garamond Fallback: Arial\", \"EB Garamond Fallback: Noto Sans\", sans-serif",
+  "fontSize": "16px",
+  "fontWeight": "400",
+  "lineHeight": "22px",
+  "letterSpacing": "normal",
+  "color": "rgb(31, 28, 19)"
+ },
+ "h1text": "La maison Charles - Créatrice de luminaires et d’objets de collection en bronze d’art depuis 1908.",
+ "h2": {
+  "fontFamily": "\"EB Garamond\", \"EB Garamond Fallback: BlinkMacSystemFont\", \"EB Garamond Fallback: Segoe UI\", \"EB Garamond Fallback: Helvetica Neue\", \"EB Garamond Fallback: Arial\", \"EB Garamond Fallback: Noto Sans\", sans-serif",
+  "fontSize": "25px",
+  "fontWeight": "400",
+  "lineHeight": "32px",
+  "letterSpacing": "normal",
+  "color": "rgb(255, 252, 248)"
+ },
+ "families": [
+  [
+   "EB Garamond",
+   198
+  ],
+  [
+   "-apple-system",
+   6
+  ]
+ ],
+ "weights": [
+  [
+   "400",
+   204
+  ]
+ ],
+ "colors": [
+  [
+   "rgb(31, 28, 19)",
+   161
+  ],
+  [
+   "rgb(255, 252, 248)",
+   21
+  ],
+  [
+   "rgb(103, 94, 73)",
+   13
+  ],
+  [
+   "rgb(0, 0, 0)",
+   6
+  ],
+  [
+   "oklch(0.446 0.03 256.802)",
+   3
+  ]
+ ],
+ "sizes": [
+  [
+   "16px",
+   189
+  ],
+  [
+   "25px",
+   6
+  ],
+  [
+   "13px",
+   5
+  ],
+  [
+   "15px",
+   4
+  ]
+ ],
+ "keyframes": [
+  "link-underline-out { 0% transform-origin: 100% center; transform: scaleX(1); | 100% transform-origin: 100% center; transform: scaleX(0); }",
+  "link-underline-in { 0% transform-origin: 0px center; transform: scaleX(0); | 100% transform-origin: 0px center; transform: scaleX(1); }",
+  "intro-preloader-out { 100% transform: translateY(calc(-100% + var(--intro-preloader-rest))); }",
+  "intro-content-in { 0% transform: translateY(100dvh); }",
+  "intro-zoom { 0% transform: scale(1.2); }",
+  "intro-fade { 0% opacity: 0; }",
+  "loading-dot-88186949 { 0%, 20% opacity: 0; | 40%, 80% opacity: 1; | 100% opacity: 0; }",
+  "swiper-preloader-spin { 0% transform: rotate(0deg); | 100% transform: rotate(1turn); }"
+ ],
+ "fontfaces": [
+  "\"EB Garamond\" w400",
+  "\"EB Garamond Fallback: BlinkMacSystemFont\" w",
+  "\"EB Garamond Fallback: Segoe UI\" w",
+  "\"EB Garamond Fallback: Helvetica Neue\" w",
+  "\"EB Garamond Fallback: Arial\" w",
+  "\"EB Garamond Fallback: Noto Sans\" w",
+  "\"EB Garamond\" w600"
+ ],
+ "animations": [],
+ "transitions": [
+  [
+   "transform, translate, scale, rotate | 0.4s | cubic-bezier(0.4, 0, 0.2, 1)",
+   10
+  ],
+  [
+   "all | 0.5s | ease",
+   5
+  ],
+  [
+   "translate, opacity | 0.8s | ease",
+   5
+  ],
+  [
+   "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to | 0.5s | cubic-bezier(0.4, 0, 0.2, 1)",
+   2
+  ],
+  [
+   "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to | 0.15s | cubic-bezier(0.4, 0, 0.2, 1)",
+   2
+  ],
+  [
+   "opacity | 0.25s | cubic-bezier(0.4, 0, 0.2, 1)",
+   1
+  ],
+  [
+   "left, width, opacity | 0.3s | cubic-bezier(0.4, 0, 0.2, 1)",
+   1
+  ],
+  [
+   "opacity | 0.8s | cubic-bezier(0.4, 0, 0.2, 1)",
+   1
+  ],
+  [
+   "all | 0.2s | cubic-bezier(0.4, 0, 0.2, 1)",
+   1
+  ]
+ ],
+ "looping": [],
+ "willChange": 0,
+ "sticky": 1,
+ "sections": [
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px"
+ ],
+ "surfaces": [],
+ "docHeight": 4403,
+ "probed": 22,
+ "revealed": [],
+ "revealedCount": 0
+}

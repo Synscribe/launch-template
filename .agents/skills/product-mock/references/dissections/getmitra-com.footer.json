@@ -1,0 +1,122 @@
+{
+  "pageHeight": 5556,
+  "linkCount": 20,
+  "chosen": {
+    "tag": "footer",
+    "cls": "framer-FpWIq framer-mxovi framer-SML6o f",
+    "byFallback": false,
+    "fromBottom": 0,
+    "candidates": 1
+  },
+  "footer": {
+    "height": 506,
+    "share": 9.1,
+    "width": 1440,
+    "widthShare": 1
+  },
+  "wordmark": {
+    "inFooter": {
+      "px": 14,
+      "text": "Product",
+      "family": "PP Neue Montreal Medium",
+      "weight": "400",
+      "em": 0
+    },
+    "biggestHeadingOnPage": {
+      "px": 40,
+      "text": "The personal agent built around your"
+    },
+    "ratio": 0.35
+  },
+  "columns": {
+    "count": 4,
+    "looseLinks": 2,
+    "widths": [
+      89,
+      140
+    ],
+    "sameWidth": false,
+    "detail": [
+      {
+        "items": 5,
+        "width": 89,
+        "x": 620,
+        "gaps": [
+          12,
+          12,
+          12,
+          12
+        ],
+        "medianGap": 12,
+        "heading": null
+      },
+      {
+        "items": 4,
+        "width": 140,
+        "x": 793,
+        "gaps": [
+          12,
+          12,
+          12
+        ],
+        "medianGap": 12,
+        "heading": null
+      },
+      {
+        "items": 4,
+        "width": 89,
+        "x": 1018,
+        "gaps": [
+          12,
+          12,
+          12
+        ],
+        "medianGap": 12,
+        "heading": null
+      },
+      {
+        "items": 5,
+        "width": 89,
+        "x": 1191,
+        "gaps": [
+          12,
+          12,
+          12,
+          12
+        ],
+        "medianGap": 12,
+        "heading": null
+      }
+    ],
+    "track": {
+      "display": "flex",
+      "cols": "none",
+      "gap": "normal"
+    }
+  },
+  "rhythm": {
+    "medianGaps": [
+      12,
+      12,
+      12,
+      12
+    ]
+  },
+  "ground": {
+    "body": "rgb(25, 24, 26)",
+    "footer": "rgb(255, 234, 223)",
+    "changes": true
+  },
+  "legal": {
+    "text": "Privacy Policy",
+    "px": 14,
+    "ownBorder": false,
+    "ownGround": false,
+    "widthShare": 0.06
+  },
+  "images": [],
+  "types": [
+    "25\u00d7 PP Neue Montreal Medium 14px w400 0em \u2014 \"Product\""
+  ],
+  "_url": "https://www.getmitra.com/"
+}

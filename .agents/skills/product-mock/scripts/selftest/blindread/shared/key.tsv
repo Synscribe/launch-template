@@ -1,0 +1,3 @@
+id	feature	accept	reject
+tip	Tip adjust	receipt|till|printed	
+fraud	Fraud flags	receipt|till|review	

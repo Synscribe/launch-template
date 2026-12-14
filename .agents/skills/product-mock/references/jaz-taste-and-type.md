@@ -1,0 +1,73 @@
+# Taste & type — the enforced quality bar
+
+The design judgment the harness must hold **for non-designers**, so a person who
+can't tell good from AI still ships good. These are rules + gates, not advice.
+Dissected from the founder's own corrections; the type values are **measured
+from trykuote.com** (the founder's launched site), not invented.
+
+## Prime directive — it must not look AI / templated
+The AI tell = a generic skeleton (eyebrow → bold headline → two buttons → three
+stat tiles → floating glass card) reskinned with Inter + a trendy accent +
+glass + gradient-mesh. The cure = **rebuild from a real, measured reference**
+with the client's content. Invented "moods" read AI; measured bones don't.
+
+## The rules
+1. **Measured & real, never invented.** Rebuild a real shipped page's ACTUAL
+   numbers; rigor on EVERY element, not just motion.
+2. **Variety = different STRUCTURES**, not tone or font. Options must be
+   different skeletons (serif-photo / sans-photo / warm-editorial-colour /
+   dark-product-screens / light-split / product-demo), and stay IN the product's
+   register — don't force a bold/loud direction on a premium product.
+3. **Differentiate by industry crossover** — look like the client's world, not
+   the software category.
+4. **Imagery non-negotiable, clean, treated.** Every hero needs real,
+   mood-matched imagery with calm negative space, no other brand's signage. No
+   video → generate a still (print the prompt) or build the product UI. **SAME
+   image across the 3–5 directions for a fair pick**; vary only when a direction
+   needs a different TYPE → then print the prompt.
+5. **Accessibility is a gate.** Text over an image MUST be made legible by
+   TREATING the image (scrim/gradient/fade/grain/lower-contrast/shader), checked
+   to AA. Never text on a busy/bright image untreated.
+6. **Match the reference's visual SLOT TYPE — never swap it.** Product-UI slot →
+   build the client's product UI (or a labelled square placeholder); photo slot
+   → photo. Never a photo in a product-UI slot.
+7. **Curate hard, recommend.** 3–5 finished options, lead with the LOOK, never a
+   spec table.
+8. **Show the client's OWN site, concretely** — real content, live prototypes.
+9. **No section-label eyebrows.** A tracked all-caps kicker that just names a
+   section (esp. numbered `"0X · NAME"`) is an AI tell — let the heading carry
+   it. Only a meaningful positioning line is ok, never a section counter.
+
+## Type system (measured)
+- **Faces:** Petrona (serif display) + **Inter** (sans body/UI) is the house
+  default; or the ink-matched substitute for the picked reference's own face.
+- **Weight: 300–400 only. NO bold** unless the product is genuinely fun/loud.
+- **Match by INK, not px.** Different faces at the same size are different
+  sizes (cap/x-height differ) — scale the substitute so its ink matches the
+  reference (`substitute_size = ref_size × ref_xheight / sub_xheight`). Tune the
+  substitute's OWN tracking to match visually; don't copy the reference's value.
+  Tool: `shire/brand/_type-match.html` (drag the word over a screenshot).
+- **Tracking tightens with SIZE** (a curve), benchmarked to kuote:
+
+  | role | size | tracking | weight |
+  |---|---|---|---|
+  | serif display (Petrona) | ~62px | −0.061em | 300 |
+  | sans display (Inter) | ~60px | −0.032em | 400 |
+  | sans body (Inter) | ~20px | −0.019em | ~300 |
+  | sans small | ~17px | −0.011em | — |
+
+  **Bank the dialed tracking per typeface** and reuse it; it goes in the bible.
+
+## Enforcement for non-designers
+- **Gates** (objective, scriptable where possible): AA contrast over every
+  text-on-image; type measured-by-ink vs the reference; ≥N distinct STRUCTURES;
+  no banned generic skeleton; a real image or built UI present (not a gradient);
+  crossover sourcing used; light weights only.
+- **Self-critique pass** against this file before any human sees the build; fix
+  the misses.
+- **Ask the non-designer only what they can answer** — content/brand facts, a
+  gut pick among 3–5 pre-vetted options, "more like X." Never a craft question
+  (font weight, tracking).
+- Honest limit: gates + self-critique clear the FLOOR reliably; the subjective
+  last mile may still want a real designer — say so rather than ship confident
+  slop.

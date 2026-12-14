@@ -1,0 +1,372 @@
+{
+ "url": "https://www.skydive.com/",
+ "maxScroll": 19171,
+ "steps": 40,
+ "tagged": 356,
+ "scroller": "DIV.scrollbar-hidden.h-full",
+ "moverCount": 69,
+ "movers": [
+  {
+   "el": "div.pointer-events-auto.origin-[50%_12%]",
+   "size": "1440×4320",
+   "tags": [
+    "scale 0.62→1.00",
+    "fade 0→1",
+    "moveY 270px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.sticky.top-0",
+   "size": "1440×900",
+   "tags": [
+    "pinned 6231px (6.9 screens)"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "p.z-banner.pointer-events-none",
+   "size": "829×260",
+   "tags": [
+    "fade 0→1",
+    "moveY 44px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.relative.flex",
+   "size": "372×172",
+   "tags": [
+    "fade 0→1",
+    "moveY 24px"
+   ],
+   "scrollLinked": 0.03,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "nav.z-nav.fixed",
+   "size": "1440×91",
+   "tags": [
+    "fixed layer",
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.95,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.flex.flex-col",
+   "size": "460×223",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.92,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.flex.flex-col",
+   "size": "460×223",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.92,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.absolute.top-[calc(95*var(--u))]",
+   "size": "362×612",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.92,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.absolute.inset-0",
+   "size": "362×612",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.92,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.absolute.inset-0",
+   "size": "362×612",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.92,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.flex.flex-col",
+   "size": "380×273",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.92,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.flex.flex-col",
+   "size": "380×273",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.92,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.flex.flex-col",
+   "size": "478×140",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.92,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.max-w-[360px].self-end",
+   "size": "360×64",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.92,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.flex.flex-col",
+   "size": "478×140",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.92,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.max-w-[360px].self-end",
+   "size": "360×64",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.92,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.absolute.overflow-hidden",
+   "size": "318×182",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.9,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.absolute.overflow-hidden",
+   "size": "315×169",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.9,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.flex.flex-col",
+   "size": "638×214",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.92,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.flex.flex-col",
+   "size": "567×214",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.92,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.pointer-events-none.absolute",
+   "size": "220×220",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.87,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.absolute.top-1/2",
+   "size": "300×300",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.9,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.absolute.inset-0",
+   "size": "96×96",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.92,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "a.flex.[translate:0_calc((1_-_var(--tp,1))*26px)]",
+   "size": "285×230",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "a.flex.[translate:0_calc((1_-_var(--tp,1))*26px)]",
+   "size": "285×230",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "a.flex.[translate:0_calc((1_-_var(--tp,1))*26px)]",
+   "size": "285×230",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "a.flex.[translate:0_calc((1_-_var(--tp,1))*26px)]",
+   "size": "285×230",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "a.flex.[translate:0_calc((1_-_var(--tp,1))*26px)]",
+   "size": "285×234",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "a.flex.[translate:0_calc((1_-_var(--tp,1))*26px)]",
+   "size": "285×234",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "a.flex.[translate:0_calc((1_-_var(--tp,1))*26px)]",
+   "size": "285×234",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "a.flex.[translate:0_calc((1_-_var(--tp,1))*26px)]",
+   "size": "285×234",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.transition-[opacity,translate].duration-[400ms]",
+   "size": "328×91",
+   "tags": [
+    "fade 0→0.95"
+   ],
+   "scrollLinked": 0.9,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.transition-[opacity,translate].duration-[400ms]",
+   "size": "242×94",
+   "tags": [
+    "fade 0→0.93"
+   ],
+   "scrollLinked": 0.92,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.absolute.overflow-hidden",
+   "size": "344×213",
+   "tags": [
+    "fade 0→0.92"
+   ],
+   "scrollLinked": 0.87,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.mx-auto.flex",
+   "size": "1200×276",
+   "tags": [
+    "fade 0→0.8",
+    "moveY 20px"
+   ],
+   "scrollLinked": 0,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "span.opacity-[0.13].transition-opacity",
+   "size": "35×46",
+   "tags": [
+    "fade 0.13→1"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  }
+ ],
+ "frost": [
+  [
+   "blur(12px) | bg rgba(255, 255, 255, 0.45) | border 1px rgba(255, 255, 255, 0.65) | radius 22px | shadow rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+   1
+  ]
+ ],
+ "pins": [
+  {
+   "el": "div.h-screen.min-h-[520px]",
+   "runsPx": 1800,
+   "screens": 2,
+   "top": "0px"
+  },
+  {
+   "el": "div.sticky.top-0",
+   "runsPx": 2120,
+   "screens": 2.4,
+   "top": "0px"
+  },
+  {
+   "el": "div.sticky.top-0",
+   "runsPx": 2520,
+   "screens": 2.8,
+   "top": "0px"
+  },
+  {
+   "el": "div.sticky.top-0",
+   "runsPx": 6660,
+   "screens": 7.4,
+   "top": "0px"
+  }
+ ]
+}

@@ -1,0 +1,222 @@
+{
+  "url": "https://www.aihardwareengineer.com/",
+  "pageWidth": 1440,
+  "height": 7602,
+  "ground": "rgb(7, 20, 15)",
+  "h1": "PCB design services from spec to tested boards",
+  "face": "Inter Tight",
+  "sections": [
+    {
+      "i": 0,
+      "y": 65,
+      "h": 698,
+      "colsMax": 4,
+      "colsMedian": 2,
+      "align": "L",
+      "com": 0.39,
+      "measure": 58,
+      "rep": 11,
+      "repAxis": "v",
+      "media": 2,
+      "heads": 1,
+      "display": 65,
+      "density": 60,
+      "sig": "c2Lr6+vm2"
+    },
+    {
+      "i": 1,
+      "y": 763,
+      "h": 209,
+      "colsMax": 3,
+      "colsMedian": 3,
+      "align": "C",
+      "com": 0.491,
+      "measure": 82,
+      "rep": 3,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 0,
+      "display": 30,
+      "density": 141,
+      "sig": "c3Cr3h"
+    },
+    {
+      "i": 2,
+      "y": 972,
+      "h": 997,
+      "colsMax": 2,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.423,
+      "measure": 75,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 2,
+      "heads": 3,
+      "display": 42,
+      "density": 60,
+      "sig": "c2Cm2"
+    },
+    {
+      "i": 3,
+      "y": 1969,
+      "h": 614,
+      "colsMax": 3,
+      "colsMedian": 3,
+      "align": "C",
+      "com": 0.483,
+      "measure": 40,
+      "rep": 3,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 4,
+      "display": 42,
+      "density": 80,
+      "sig": "c3Cr3h"
+    },
+    {
+      "i": 4,
+      "y": 2583,
+      "h": 842,
+      "colsMax": 4,
+      "colsMedian": 4,
+      "align": "C",
+      "com": 0.498,
+      "measure": 32,
+      "rep": 8,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 9,
+      "display": 42,
+      "density": 105,
+      "sig": "c4Cr6+v"
+    },
+    {
+      "i": 5,
+      "y": 3424,
+      "h": 1103,
+      "colsMax": 4,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.577,
+      "measure": 61,
+      "rep": 4,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 6,
+      "display": 42,
+      "density": 98,
+      "sig": "c2Cr4v"
+    },
+    {
+      "i": 6,
+      "y": 4527,
+      "h": 1191,
+      "colsMax": 4,
+      "colsMedian": 3,
+      "align": "C",
+      "com": 0.454,
+      "measure": 55,
+      "rep": 4,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 8,
+      "display": 42,
+      "density": 112,
+      "sig": "c3Cr4v"
+    },
+    {
+      "i": 7,
+      "y": 5718,
+      "h": 778,
+      "colsMax": 2,
+      "colsMedian": 1,
+      "align": "R",
+      "com": 0.643,
+      "measure": 58,
+      "rep": 8,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 1,
+      "display": 42,
+      "density": 205,
+      "sig": "c1Rr6+v"
+    },
+    {
+      "i": 8,
+      "y": 6496,
+      "h": 550,
+      "colsMax": 2,
+      "colsMedian": 1,
+      "align": "L",
+      "com": 0.32,
+      "measure": 48,
+      "rep": 5,
+      "repAxis": "v",
+      "media": 1,
+      "heads": 1,
+      "display": 42,
+      "density": 29,
+      "sig": "c1Lr5vm1"
+    },
+    {
+      "i": 9,
+      "y": 7045,
+      "h": 557,
+      "colsMax": 4,
+      "colsMedian": 3,
+      "align": "C",
+      "com": 0.455,
+      "measure": 47,
+      "rep": 10,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 3,
+      "display": 16,
+      "density": 97,
+      "sig": "c3Cr6+v"
+    }
+  ],
+  "signatures": [
+    [
+      "c3Cr3h",
+      2
+    ],
+    [
+      "c2Lr6+vm2",
+      1
+    ],
+    [
+      "c2Cm2",
+      1
+    ],
+    [
+      "c4Cr6+v",
+      1
+    ],
+    [
+      "c2Cr4v",
+      1
+    ],
+    [
+      "c3Cr4v",
+      1
+    ],
+    [
+      "c1Rr6+v",
+      1
+    ],
+    [
+      "c1Lr5vm1",
+      1
+    ],
+    [
+      "c3Cr6+v",
+      1
+    ]
+  ],
+  "distinctSkeletons": 9,
+  "dominantShare": 0.2,
+  "sigSequence": "c2Lr6+vm2 c3Cr3h c2Cm2 c3Cr3h c4Cr6+v c2Cr4v c3Cr4v c1Rr6+v c1Lr5vm1 c3Cr6+v",
+  "columnProfile": "2323423113"
+}

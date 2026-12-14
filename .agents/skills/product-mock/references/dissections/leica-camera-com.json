@@ -1,0 +1,251 @@
+{
+ "url": "https://leica-camera.com/en-US",
+ "ground": "rgba(0, 0, 0, 0)",
+ "h1": {
+  "fontFamily": "Outfit, sans-serif",
+  "fontSize": "76px",
+  "fontWeight": "400",
+  "lineHeight": "85.12px",
+  "letterSpacing": "normal",
+  "color": "rgb(255, 255, 255)"
+ },
+ "h1text": "Leica Q3 43 Monochrom",
+ "h2": {
+  "fontFamily": "Outfit, sans-serif",
+  "fontSize": "54px",
+  "fontWeight": "400",
+  "lineHeight": "59.4px",
+  "letterSpacing": "normal",
+  "color": "rgb(34, 34, 34)"
+ },
+ "families": [
+  [
+   "Outfit",
+   3791
+  ],
+  [
+   "ui-sans-serif",
+   15
+  ]
+ ],
+ "weights": [
+  [
+   "400",
+   2793
+  ],
+  [
+   "300",
+   830
+  ],
+  [
+   "600",
+   166
+  ],
+  [
+   "700",
+   12
+  ],
+  [
+   "500",
+   5
+  ]
+ ],
+ "colors": [
+  [
+   "rgb(34, 34, 34)",
+   3261
+  ],
+  [
+   "rgb(255, 255, 255)",
+   243
+  ],
+  [
+   "rgb(108, 108, 108)",
+   107
+  ],
+  [
+   "rgb(51, 51, 51)",
+   67
+  ],
+  [
+   "rgb(31, 31, 31)",
+   60
+  ],
+  [
+   "rgb(105, 105, 105)",
+   29
+  ],
+  [
+   "rgb(0, 0, 0)",
+   19
+  ],
+  [
+   "rgb(29, 29, 31)",
+   9
+  ],
+  [
+   "rgb(226, 6, 18)",
+   6
+  ],
+  [
+   "rgb(20, 20, 20)",
+   2
+  ],
+  [
+   "rgb(85, 85, 85)",
+   2
+  ],
+  [
+   "rgb(56, 96, 190)",
+   1
+  ]
+ ],
+ "sizes": [
+  [
+   "18px",
+   1686
+  ],
+  [
+   "16px",
+   1108
+  ],
+  [
+   "20px",
+   508
+  ],
+  [
+   "14px",
+   212
+  ],
+  [
+   "0px",
+   110
+  ],
+  [
+   "12px",
+   69
+  ],
+  [
+   "24px",
+   48
+  ],
+  [
+   "54px",
+   21
+  ],
+  [
+   "13.008px",
+   16
+  ],
+  [
+   "76px",
+   8
+  ],
+  [
+   "28px",
+   6
+  ],
+  [
+   "14.4px",
+   4
+  ]
+ ],
+ "keyframes": [
+  "pswp-clockwise { 0% transform: rotate(0deg); | 100% transform: rotate(360deg); }",
+  "splide-loading { 0% transform: rotate(0deg); | 100% transform: rotate(1turn); }",
+  "go-sticky { 0% top: -4.5rem; | 100% top: 0px; }",
+  "go-unsticky { 0% top: 4.5rem; | 100% top: 0px; }",
+  "draw-check { 100% stroke-dashoffset: 0; }",
+  "fade-in { 0% opacity: 0; | 100% opacity: 1; }",
+  "scale-up { 0% transform: scale(var(--initial-scale,0)); | 100% transform: scale(1); }",
+  "gin-throbber { 0% transform: rotateZ(0deg); | 100% transform: rotateZ(360deg); }",
+  "onetrust-fade-in { 0% opacity: 0; | 100% opacity: 1; }"
+ ],
+ "fontfaces": [
+  "FontProduktdesign w400",
+  "FontProduktdesign w500",
+  "Outfit w600",
+  "Outfit w300",
+  "Outfit w400",
+  "\"Noto Sans\" w600",
+  "\"Noto Sans\" w300",
+  "\"Noto Sans\" w400"
+ ],
+ "animations": [
+  [
+   "onetrust-fade-in 0.4s ease-in-out x1",
+   2
+  ],
+  [
+   "go-unsticky 0.3s ease-in-out x1",
+   1
+  ],
+  [
+   "scale-up 0.7s ease x1",
+   1
+  ]
+ ],
+ "transitions": [
+  [
+   "color, background-color, border-color, text-decoration-color, fill, stroke | 0.5s | cubic-bezier(0.4, 0, 0.2, 1)",
+   210
+  ],
+  [
+   "background-color | 0.1s | ease-in-out",
+   92
+  ],
+  [
+   "color, background-color, border-color, text-decoration-color, fill, stroke | 0.15s | cubic-bezier(0.4, 0, 0.2, 1)",
+   87
+  ],
+  [
+   "all | 0.5s | cubic-bezier(0.4, 0, 0.2, 1)",
+   49
+  ],
+  [
+   "all | 0.15s | cubic-bezier(0.4, 0, 0.2, 1)",
+   34
+  ],
+  [
+   "all | 0.2s | ease-in",
+   3
+  ],
+  [
+   "all | 0.2s | ease",
+   2
+  ],
+  [
+   "background | 0.15s | ease",
+   1
+  ],
+  [
+   "background-color, height, backdrop-filter, color, translate, top | 0.3s, 0.3s, 0.3s, 0.3s, 0.3s, 0.3s | ease-in-out, ease-in-out, ease-in-out, ease-in-out, ease-in-out, linear",
+   1
+  ],
+  [
+   "width | 0.3s | ease-in-out",
+   1
+  ],
+  [
+   "opacity | 0.5s | cubic-bezier(0.4, 0, 0.2, 1)",
+   1
+  ],
+  [
+   "color, background-color, border-color, text-decoration-color, fill, stroke | 0.3s | cubic-bezier(0.4, 0, 0.2, 1)",
+   1
+  ]
+ ],
+ "looping": [],
+ "willChange": 0,
+ "sticky": 0,
+ "sections": [
+  "0px/0px",
+  "20px/0px",
+  "0px/0px"
+ ],
+ "surfaces": [],
+ "docHeight": 15127,
+ "probed": 0,
+ "revealed": [],
+ "revealedCount": 0
+}

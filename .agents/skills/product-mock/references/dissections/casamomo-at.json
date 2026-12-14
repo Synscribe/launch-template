@@ -1,0 +1,189 @@
+{
+ "url": "https://www.casamomo.at/",
+ "ground": "rgb(14, 18, 1)",
+ "h1": {
+  "fontFamily": "Inter, \"Inter Placeholder\", sans-serif",
+  "fontSize": "16px",
+  "fontWeight": "400",
+  "lineHeight": "19.2px",
+  "letterSpacing": "normal",
+  "color": "rgb(0, 0, 0)"
+ },
+ "h1text": "Casa Momo – Designer Apartments in Graz",
+ "h2": {
+  "fontFamily": "\"Lay Grotesk Regular\", \"Lay Grotesk Regular Placeholder\", sans-serif",
+  "fontSize": "72px",
+  "fontWeight": "400",
+  "lineHeight": "72px",
+  "letterSpacing": "-0.9px",
+  "color": "rgb(255, 240, 202)"
+ },
+ "families": [
+  [
+   "Lay Grotesk Regular",
+   1735
+  ],
+  [
+   "sans-serif",
+   512
+  ],
+  [
+   "Times",
+   22
+  ],
+  [
+   "EL PACRE Regular",
+   12
+  ],
+  [
+   "Inter",
+   1
+  ]
+ ],
+ "weights": [
+  [
+   "400",
+   2282
+  ]
+ ],
+ "colors": [
+  [
+   "rgb(14, 18, 1)",
+   914
+  ],
+  [
+   "rgb(255, 240, 202)",
+   790
+  ],
+  [
+   "rgb(0, 0, 0)",
+   349
+  ],
+  [
+   "rgb(0, 0, 238)",
+   186
+  ],
+  [
+   "rgb(188, 111, 69)",
+   32
+  ],
+  [
+   "rgba(14, 18, 1, 0.6)",
+   9
+  ],
+  [
+   "rgba(255, 240, 202, 0.8)",
+   2
+  ]
+ ],
+ "sizes": [
+  [
+   "21.6px",
+   692
+  ],
+  [
+   "28.8px",
+   515
+  ],
+  [
+   "12px",
+   512
+  ],
+  [
+   "17px",
+   204
+  ],
+  [
+   "15px",
+   134
+  ],
+  [
+   "18px",
+   77
+  ],
+  [
+   "72px",
+   43
+  ],
+  [
+   "112.5px",
+   35
+  ],
+  [
+   "16px",
+   24
+  ],
+  [
+   "180px",
+   12
+  ],
+  [
+   "135px",
+   10
+  ],
+  [
+   "13.5px",
+   10
+  ]
+ ],
+ "keyframes": [
+  "casa-pulse { 0% box-shadow: 0 0 0 -1px var(--casa-pulse); | 100% box-shadow: 0 0 0 15px var(--casa-pulse-0); }",
+  "casa-scroll-hint { 0%, 100% translate: 0px -1.5px; | 50% translate: 0px 3px; }",
+  "__framer-editorbar-spinner-spin { 100% transform: rotate(360deg); }"
+ ],
+ "fontfaces": [
+  "\"Lay Grotesk Regular\" w400",
+  "Inter w700",
+  "Inter w400",
+  "\"EL PACRE Regular\" w400",
+  "\"Lay Grotesk Regular Placeholder\" w",
+  "\"Inter Placeholder\" w",
+  "\"EL PACRE Regular Placeholder\" w"
+ ],
+ "animations": [],
+ "transitions": [],
+ "looping": [],
+ "willChange": 574,
+ "sticky": 1,
+ "sections": [
+  "0px/0px",
+  "256px/0px",
+  "32px/256px",
+  "256px/64px",
+  "0px/0px",
+  "256px/0px",
+  "64px/256px",
+  "0px/0px",
+  "256px/64px"
+ ],
+ "surfaces": [],
+ "docHeight": 19327,
+ "probed": 131,
+ "revealed": [
+  {
+   "cls": "framer-1wtvhr3",
+   "fromOpacity": "0",
+   "fromTransform": "none",
+   "fromFilter": "none"
+  },
+  {
+   "cls": "framer-1gxlpor",
+   "fromOpacity": "0",
+   "fromTransform": "matrix(1, 0, 0, 1, 0, 100)",
+   "fromFilter": "none"
+  },
+  {
+   "cls": "framer-1qva3fx",
+   "fromOpacity": "0",
+   "fromTransform": "matrix(1, 0, 0, 1, 0, 200)",
+   "fromFilter": "none"
+  },
+  {
+   "cls": "",
+   "fromOpacity": "1",
+   "fromTransform": "matrix(1, 0, 0, 1, -572.8, 0)",
+   "fromFilter": "none"
+  }
+ ],
+ "revealedCount": 4
+}

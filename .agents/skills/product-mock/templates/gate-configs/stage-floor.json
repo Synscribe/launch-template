@@ -1,0 +1,13 @@
+{
+  "url": "http://localhost:3100/dev/<client>/gallery",
+  "cellSelector": "[id^='gallery-']",
+  "stageSelector": "[data-stage]",
+  "idPrefix": "gallery-",
+  "phases": [
+    0,
+    700,
+    1300,
+    2100
+  ],
+  "breath": 2
+}

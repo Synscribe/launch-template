@@ -1,0 +1,294 @@
+{
+ "url": "https://savvia.studio/en/",
+ "maxScroll": 11060,
+ "steps": 40,
+ "tagged": 423,
+ "scroller": "window",
+ "moverCount": 25,
+ "movers": [
+  {
+   "el": "div.escena.entrando",
+   "size": "1600×900",
+   "tags": [
+    "scale 1.00→4.89",
+    "moveY 23px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.titulo-pantalla",
+   "size": "1730×940",
+   "tags": [
+    "scale 0.20→1.00",
+    "moveY 23px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.web.on",
+   "size": "348×189",
+   "tags": [
+    "fade 0→1",
+    "blur 0→10px"
+   ],
+   "scrollLinked": 0.79,
+   "kind": "mixed"
+  },
+  {
+   "el": "div.inicio.fuera",
+   "size": "348×189",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.85,
+   "kind": "mixed"
+  },
+  {
+   "el": "video.reel-loop.listo",
+   "size": "350×191",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.87,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "h2.font-display",
+   "size": "206×90",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "p",
+   "size": "672×108",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.95,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "p",
+   "size": "672×108",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.92,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "p",
+   "size": "672×108",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.95,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "p",
+   "size": "672×108",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.95,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.pegado",
+   "size": "1440×900",
+   "tags": [
+    "pinned 1106px (1.2 screens)"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "path.pulso",
+   "size": "undefined×undefined",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "path.pulso",
+   "size": "undefined×undefined",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.59,
+   "kind": "mixed"
+  },
+  {
+   "el": "path.pulso",
+   "size": "undefined×undefined",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.59,
+   "kind": "mixed"
+  },
+  {
+   "el": "path.pulso",
+   "size": "undefined×undefined",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.64,
+   "kind": "mixed"
+  },
+  {
+   "el": "div.mockup",
+   "size": "507×319",
+   "tags": [
+    "resize 507×278→507×319"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "video.vid",
+   "size": "501×313",
+   "tags": [
+    "resize 501×272→501×313"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.mockup",
+   "size": "333×210",
+   "tags": [
+    "resize 333×184→333×210"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "video.vid",
+   "size": "327×204",
+   "tags": [
+    "resize 327×178→327×204"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.mockup",
+   "size": "313×198",
+   "tags": [
+    "resize 313×173→313×198"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "video.vid",
+   "size": "307×192",
+   "tags": [
+    "resize 307×167→307×192"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.mockup",
+   "size": "327×207",
+   "tags": [
+    "resize 327×191→327×207"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "video.vid",
+   "size": "321×201",
+   "tags": [
+    "resize 321×185→321×201"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.mockup",
+   "size": "333×210",
+   "tags": [
+    "resize 333×194→333×210"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "video.vid",
+   "size": "327×204",
+   "tags": [
+    "resize 327×188→327×204"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  }
+ ],
+ "frost": [
+  [
+   "blur(8px) | bg oklab(0.191762 0.0115659 0.00792112 / 0.55) | border 0px rgb(245, 245, 247) | radius 9999px | shadow none",
+   17
+  ],
+  [
+   "blur(8px) | bg oklab(0.191762 0.0115659 0.00792112 / 0.55) | border 0px rgb(34, 48, 62) | radius 9999px | shadow none",
+   8
+  ],
+  [
+   "blur(16px) saturate(1.2) | bg oklab(0.303009 -0.0113944 -0.0295777 / 0.58) | border 0px rgb(245, 245, 247) | radius 16px | shadow oklab(0.970708 0.000790477 -0.00252378 / 0.16) 0px 0px 0px 1px inset",
+   4
+  ],
+  [
+   "blur(20px) saturate(1.6) | bg rgba(255, 255, 255, 0.2) | border 0px rgb(34, 48, 62) | radius 6px | shadow rgba(255, 255, 255, 0.32) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.5) 0px 1p",
+   4
+  ],
+  [
+   "blur(20px) saturate(1.6) | bg rgba(48, 32, 24, 0.07) | border 0px rgb(34, 48, 62) | radius 6px | shadow rgba(255, 255, 255, 0.5) 0px 0px 0px 1px inset, rgba(48, 32, 24, 0.1) 0px 0px 0p",
+   4
+  ],
+  [
+   "blur(0px) | bg rgba(0, 0, 0, 0) | border 0px rgb(67, 27, 68) | radius 0px | shadow none",
+   3
+  ],
+  [
+   "blur(22px) saturate(1.5) | bg oklab(0.303009 -0.0113944 -0.0295777 / 0.58) | border 0px rgb(245, 245, 247) | radius 9999px | shadow oklab(0.970708 0.000790477 -0.00252378 / 0.16) 0px 0px 0px 1px inset, rgba(0, 0,",
+   2
+  ],
+  [
+   "blur(22px) saturate(1.5) | bg oklab(0.303009 -0.0113944 -0.0295777 / 0.82) | border 0px rgb(234, 221, 231) | radius 9999px | shadow oklab(0.91079 0.0173641 -0.00866395 / 0.16) 0px 0px 0px 1px inset, rgba(0, 0, 0,",
+   2
+  ],
+  [
+   "blur(22px) saturate(1.5) | bg oklab(0.303009 -0.0113944 -0.0295777 / 0.86) | border 0px rgb(245, 245, 247) | radius 12px | shadow oklab(0.970714 0.00074631 -0.00254327 / 0.14) 0px 0px 0px 1px inset, rgba(0, 0, ",
+   1
+  ],
+  [
+   "blur(8px) | bg oklab(0.303009 -0.0113944 -0.0295777 / 0.72) | border 0px rgb(245, 245, 247) | radius 9999px | shadow none",
+   1
+  ]
+ ],
+ "pins": [
+  {
+   "el": "div.pegado",
+   "runsPx": 1440,
+   "screens": 1.6,
+   "top": "0px"
+  },
+  {
+   "el": "div.nh-sticky",
+   "runsPx": 2933,
+   "screens": 3.3,
+   "top": "0px"
+  }
+ ]
+}

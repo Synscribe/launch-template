@@ -1,0 +1,33 @@
+{
+  "url": "http://localhost:3100/dev/client/gallery",
+  "cellSelector": "[id^='gallery-']",
+  "idPrefix": "gallery-",
+  "visuals": [
+    {
+      "id": "kds",
+      "feature": "Kitchen display",
+      "accept": [
+        "kitchen",
+        "ticket",
+        "expo"
+      ],
+      "reject": [
+        "dining room",
+        "reservation"
+      ]
+    },
+    {
+      "id": "loyalty",
+      "feature": "Loyalty messaging",
+      "accept": [
+        "phone",
+        "message",
+        "thread"
+      ],
+      "reject": [
+        "dashboard",
+        "receipt"
+      ]
+    }
+  ]
+}

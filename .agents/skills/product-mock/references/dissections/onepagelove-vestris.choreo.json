@@ -1,0 +1,367 @@
+{
+ "url": "https://score.vestris.ai/",
+ "maxScroll": 8477,
+ "steps": 40,
+ "tagged": 168,
+ "scroller": "window",
+ "moverCount": 42,
+ "movers": [
+  {
+   "el": "div",
+   "size": "416×874",
+   "tags": [
+    "moveY 806px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div",
+   "size": "416×874",
+   "tags": [
+    "moveY 806px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div",
+   "size": "416×874",
+   "tags": [
+    "moveY 806px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div",
+   "size": "416×874",
+   "tags": [
+    "moveY 806px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.framer-fonqcd",
+   "size": "1440×72",
+   "tags": [
+    "pinned 8053px (8.9 screens)"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div",
+   "size": "440×295",
+   "tags": [
+    "resize 440×144→440×295",
+    "fade 0→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div",
+   "size": "440×295",
+   "tags": [
+    "resize 440×144→440×295",
+    "fade 0→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div",
+   "size": "440×295",
+   "tags": [
+    "resize 440×180→440×295",
+    "fade 0→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div",
+   "size": "440×295",
+   "tags": [
+    "resize 440×180→440×295",
+    "fade 0→0.95"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div",
+   "size": "440×295",
+   "tags": [
+    "resize 440×216→440×295",
+    "fade 0→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div",
+   "size": "440×252",
+   "tags": [
+    "resize 440×220→440×295",
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div",
+   "size": "440×295",
+   "tags": [
+    "resize 440×220→440×295",
+    "fade 0→0.95"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.framer-j38vyd",
+   "size": "1264×50",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.92,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.framer-3v8859",
+   "size": "1256×126",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.9,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.framer-8pscjm",
+   "size": "836×176",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.87,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.framer-6azdzk",
+   "size": "836×176",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.82,
+   "kind": "mixed"
+  },
+  {
+   "el": "div.framer-xxylz3",
+   "size": "836×176",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.79,
+   "kind": "mixed"
+  },
+  {
+   "el": "div.framer-d4je18",
+   "size": "1440×468",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.13,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "span",
+   "size": "102×83",
+   "tags": [
+    "fade 0.22→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "span",
+   "size": "105×83",
+   "tags": [
+    "fade 0.22→1"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "span",
+   "size": "154×83",
+   "tags": [
+    "fade 0.22→1"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "span",
+   "size": "138×83",
+   "tags": [
+    "fade 0.22→1"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "span",
+   "size": "155×83",
+   "tags": [
+    "fade 0.22→1"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "span",
+   "size": "104×83",
+   "tags": [
+    "fade 0.22→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "span",
+   "size": "105×83",
+   "tags": [
+    "fade 0.22→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "span",
+   "size": "100×83",
+   "tags": [
+    "fade 0.22→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "span",
+   "size": "91×83",
+   "tags": [
+    "fade 0.22→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "span",
+   "size": "119×83",
+   "tags": [
+    "fade 0.22→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "span",
+   "size": "103×83",
+   "tags": [
+    "fade 0.22→1"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "span",
+   "size": "95×83",
+   "tags": [
+    "fade 0.22→1"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "span",
+   "size": "220×83",
+   "tags": [
+    "fade 0.22→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "span",
+   "size": "120×83",
+   "tags": [
+    "fade 0.22→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "span",
+   "size": "125×83",
+   "tags": [
+    "fade 0.22→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "span",
+   "size": "215×83",
+   "tags": [
+    "fade 0.22→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "span",
+   "size": "163×83",
+   "tags": [
+    "fade 0.22→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "span",
+   "size": "126×83",
+   "tags": [
+    "fade 0.22→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  }
+ ],
+ "frost": [
+  [
+   "blur(0px) saturate(1) | bg rgba(0, 0, 0, 0) | border 0px rgb(0, 0, 0) | radius 0px | shadow rgba(0, 0, 0, 0) 0px 0px 0px 0px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+   1
+  ]
+ ],
+ "pins": [
+  {
+   "el": "div.framer-fonqcd",
+   "runsPx": 9307,
+   "screens": 10.3,
+   "top": "0px"
+  },
+  {
+   "el": "div",
+   "runsPx": 810,
+   "screens": 0.9,
+   "top": "0px"
+  },
+  {
+   "el": "div",
+   "runsPx": 2520,
+   "screens": 2.8,
+   "top": "0px"
+  }
+ ]
+}

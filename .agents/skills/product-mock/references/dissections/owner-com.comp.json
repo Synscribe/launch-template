@@ -1,0 +1,226 @@
+{
+  "url": "https://www.owner.com/",
+  "pageWidth": 1440,
+  "height": 10637,
+  "ground": "rgb(255, 255, 255)",
+  "h1": "The AI platform restaurants use to win online.",
+  "face": "STKBureauSans",
+  "sections": [
+    {
+      "i": 0,
+      "y": 70,
+      "h": 1181,
+      "colsMax": 2,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.527,
+      "measure": null,
+      "rep": 4,
+      "repAxis": "h",
+      "media": 6,
+      "heads": 1,
+      "display": 80,
+      "density": 7,
+      "sig": "c1Cr4hm3+"
+    },
+    {
+      "i": 1,
+      "y": 1251,
+      "h": 789,
+      "colsMax": 32,
+      "colsMedian": 12,
+      "align": "R",
+      "com": 4.416,
+      "measure": null,
+      "rep": 32,
+      "repAxis": "h",
+      "media": 32,
+      "heads": 1,
+      "display": 48,
+      "density": 254,
+      "sig": "c12Rr6+hm3+"
+    },
+    {
+      "i": 2,
+      "y": 2040,
+      "h": 1219,
+      "colsMax": 4,
+      "colsMedian": 1,
+      "align": "L",
+      "com": 0.389,
+      "measure": null,
+      "rep": 4,
+      "repAxis": "h",
+      "media": 1,
+      "heads": 1,
+      "display": 64,
+      "density": 17,
+      "sig": "c1Lr4hm1"
+    },
+    {
+      "i": 3,
+      "y": 3195,
+      "h": 1131,
+      "colsMax": 24,
+      "colsMedian": 22,
+      "align": "L",
+      "com": 0.21,
+      "measure": 26,
+      "rep": 12,
+      "repAxis": "h",
+      "media": 3,
+      "heads": 1,
+      "display": 80,
+      "density": 423,
+      "sig": "c22Lr6+hm3+"
+    },
+    {
+      "i": 4,
+      "y": 4262,
+      "h": 2004,
+      "colsMax": 2,
+      "colsMedian": 1,
+      "align": "L",
+      "com": 0.351,
+      "measure": 35,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 3,
+      "heads": 1,
+      "display": 48,
+      "density": 15,
+      "sig": "c1Lm3+"
+    },
+    {
+      "i": 5,
+      "y": 6202,
+      "h": 979,
+      "colsMax": 18,
+      "colsMedian": 9,
+      "align": "C",
+      "com": 0.424,
+      "measure": null,
+      "rep": 9,
+      "repAxis": "h",
+      "media": 27,
+      "heads": 1,
+      "display": 48,
+      "density": 194,
+      "sig": "c9Cr6+hm3+"
+    },
+    {
+      "i": 6,
+      "y": 7117,
+      "h": 1065,
+      "colsMax": 3,
+      "colsMedian": 2,
+      "align": "R",
+      "com": 0.75,
+      "measure": 32,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 1,
+      "heads": 1,
+      "display": 64,
+      "density": 95,
+      "sig": "c2Rm1"
+    },
+    {
+      "i": 7,
+      "y": 8118,
+      "h": 1064,
+      "colsMax": 2,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.546,
+      "measure": null,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 3,
+      "heads": 1,
+      "display": 48,
+      "density": 27,
+      "sig": "c2Cm3+"
+    },
+    {
+      "i": 8,
+      "y": 9118,
+      "h": 534,
+      "colsMax": 2,
+      "colsMedian": 1,
+      "align": "L",
+      "com": 0.243,
+      "measure": null,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 1,
+      "heads": 1,
+      "display": 48,
+      "density": 15,
+      "sig": "c1Lm1"
+    },
+    {
+      "i": 9,
+      "y": 9587,
+      "h": 1050,
+      "colsMax": 8,
+      "colsMedian": 3,
+      "align": "L",
+      "com": 0.412,
+      "measure": null,
+      "rep": 3,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 0,
+      "display": 20,
+      "density": 85,
+      "sig": "c3Lr3h"
+    }
+  ],
+  "signatures": [
+    [
+      "c1Cr4hm3+",
+      1
+    ],
+    [
+      "c12Rr6+hm3+",
+      1
+    ],
+    [
+      "c1Lr4hm1",
+      1
+    ],
+    [
+      "c22Lr6+hm3+",
+      1
+    ],
+    [
+      "c1Lm3+",
+      1
+    ],
+    [
+      "c9Cr6+hm3+",
+      1
+    ],
+    [
+      "c2Rm1",
+      1
+    ],
+    [
+      "c2Cm3+",
+      1
+    ],
+    [
+      "c1Lm1",
+      1
+    ],
+    [
+      "c3Lr3h",
+      1
+    ]
+  ],
+  "distinctSkeletons": 10,
+  "dominantShare": 0.1,
+  "sigSequence": "c1Cr4hm3+ c12Rr6+hm3+ c1Lr4hm1 c22Lr6+hm3+ c1Lm3+ c9Cr6+hm3+ c2Rm1 c2Cm3+ c1Lm1 c3Lr3h",
+  "columnProfile": "112122192213"
+}

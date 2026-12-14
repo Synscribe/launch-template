@@ -1,0 +1,453 @@
+{
+ "url": "https://design.joinvoy.com/",
+ "ground": "rgb(0, 10, 4)",
+ "h1": {
+  "fontFamily": "\"NB International Pro\", Arial, sans-serif",
+  "fontSize": "28px",
+  "fontWeight": "700",
+  "lineHeight": "normal",
+  "letterSpacing": "normal",
+  "color": "rgb(232, 237, 226)"
+ },
+ "h1text": "",
+ "h2": {
+  "fontFamily": "\"Season Mix\", Georgia, serif",
+  "fontSize": "83.16px",
+  "fontWeight": "300",
+  "lineHeight": "86.4864px",
+  "letterSpacing": "-2.9106px",
+  "color": "rgb(232, 237, 226)"
+ },
+ "families": [
+  [
+   "Season Mix",
+   78
+  ],
+  [
+   "NB International Pro",
+   70
+  ],
+  [
+   "Manrope",
+   47
+  ],
+  [
+   "Times",
+   5
+  ]
+ ],
+ "weights": [
+  [
+   "400",
+   83
+  ],
+  [
+   "300",
+   75
+  ],
+  [
+   "500",
+   42
+  ]
+ ],
+ "colors": [
+  [
+   "rgb(232, 237, 226)",
+   163
+  ],
+  [
+   "rgb(0, 26, 11)",
+   7
+  ],
+  [
+   "rgb(169, 187, 166)",
+   7
+  ],
+  [
+   "rgb(0, 0, 0)",
+   5
+  ],
+  [
+   "rgb(255, 98, 59)",
+   4
+  ],
+  [
+   "rgb(255, 255, 255)",
+   3
+  ],
+  [
+   "rgb(244, 241, 231)",
+   2
+  ],
+  [
+   "rgb(239, 216, 93)",
+   2
+  ],
+  [
+   "rgb(242, 219, 241)",
+   2
+  ],
+  [
+   "rgb(192, 223, 22)",
+   2
+  ],
+  [
+   "rgba(255, 255, 255, 0.5)",
+   2
+  ],
+  [
+   "rgb(154, 170, 153)",
+   1
+  ]
+ ],
+ "sizes": [
+  [
+   "14px",
+   57
+  ],
+  [
+   "83.16px",
+   45
+  ],
+  [
+   "18px",
+   40
+  ],
+  [
+   "80px",
+   21
+  ],
+  [
+   "20px",
+   13
+  ],
+  [
+   "16px",
+   8
+  ],
+  [
+   "37.44px",
+   8
+  ],
+  [
+   "13px",
+   2
+  ],
+  [
+   "12px",
+   1
+  ],
+  [
+   "24px",
+   1
+  ],
+  [
+   "48px",
+   1
+  ],
+  [
+   "10px",
+   1
+  ]
+ ],
+ "keyframes": [
+  "hero-art-in { 0% opacity: 0; filter: blur(8px); transform: scale(0.72); | 100% opacity: 1; filter: blur(0px); transform: scale(0.9); }",
+  "hero-logo-in { 0% opacity: 0; | 100% opacity: 1; }",
+  "hero-line-in { 0% transform: translateY(115%); | 100% transform: translateY(0px); }",
+  "scroll-pulse { 0%, 100% opacity: 1; filter: blur(0px); | 50% opacity: 0.1; filter: blur(2px); }",
+  "marquee { 100% transform: translateX(-50%); }",
+  "quote-in { 0% opacity: 0; | 100% opacity: 1; }",
+  "orb-spin { 100% transform: rotate(360deg); }",
+  "principle-backdrop-in { 0% opacity: 0; | 100% opacity: 1; }",
+  "modal-backdrop-out { 0% opacity: 1; backdrop-filter: blur(16px); | 100% opacity: 0; backdrop-filter: blur(0px); }"
+ ],
+ "fontfaces": [
+  "\"NB International Book\" w400",
+  "\"Season Mix\" w300",
+  "\"Season Mix\" w400",
+  "\"NB International Pro\" w300",
+  "\"NB International Pro\" w400",
+  "\"NB International Pro\" w500",
+  "Manrope w400",
+  "Manrope w500",
+  "Manrope w600",
+  "Manrope w700",
+  "Spectral w300",
+  "Spectral w400",
+  "Spectral w500"
+ ],
+ "animations": [
+  [
+   "scroll-pulse 2.4s ease-in-out xinfinite",
+   1
+  ],
+  [
+   "marquee 23.04s linear xinfinite",
+   1
+  ]
+ ],
+ "transitions": [
+  [
+   "opacity | 0.3s | ease",
+   20
+  ],
+  [
+   "transform, opacity, filter | 1.4s, 1.4s, 1.4s | cubic-bezier(0.22, 1, 0.36, 1), cubic-bezier(0.22, 1, 0.36, 1), cubic-bezier(0.22, 1, 0.36, 1)",
+   20
+  ],
+  [
+   "opacity | 0.25s | ease",
+   10
+  ],
+  [
+   "color, border-color | 0.35s, 0.35s | ease, ease",
+   7
+  ],
+  [
+   "opacity | 0.18s | ease-out",
+   7
+  ],
+  [
+   "opacity, transform | 0.2s, 0.25s | ease, cubic-bezier(0.22, 1, 0.36, 1)",
+   6
+  ],
+  [
+   "color, background-color | 0.2s, 0.2s | ease, ease",
+   5
+  ],
+  [
+   "opacity | 0.65s | ease",
+   5
+  ],
+  [
+   "opacity, transform | 0.9s, 1.15s | cubic-bezier(0.22, 1, 0.36, 1), cubic-bezier(0.22, 1, 0.36, 1)",
+   5
+  ],
+  [
+   "transform, filter | 0.413793s, 0.413793s | cubic-bezier(0.22, 1, 0.36, 1), ease",
+   5
+  ],
+  [
+   "opacity | 0.8s | ease",
+   3
+  ],
+  [
+   "background, transform | 0.2s, 0.2s | ease, ease",
+   2
+  ]
+ ],
+ "looping": [
+  "scroll-pulse 2.4s ease-in-out xinfinite",
+  "marquee 23.04s linear xinfinite"
+ ],
+ "willChange": 17,
+ "sticky": 1,
+ "sections": [
+  "0px/0px",
+  "160px/160px",
+  "160px/140px",
+  "100px/110px",
+  "100px/180px",
+  "0px/90px",
+  "0px/0px"
+ ],
+ "surfaces": [
+  {
+   "cls": "portrait-card",
+   "w": 497,
+   "radius": "24px",
+   "bg": "rgba(0, 0, 0, 0)",
+   "shadow": "rgba(0, 0, 0, 0.133) 0px 18px 40px 0px",
+   "border": "0px none rgb(232, 237, 226)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "portrait-card",
+   "w": 467,
+   "radius": "24px",
+   "bg": "rgba(0, 0, 0, 0)",
+   "shadow": "rgba(0, 0, 0, 0.133) 0px 18px 40px 0px",
+   "border": "0px none rgb(232, 237, 226)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "portrait-card",
+   "w": 438,
+   "radius": "24px",
+   "bg": "rgba(0, 0, 0, 0)",
+   "shadow": "rgba(0, 0, 0, 0.133) 0px 18px 40px 0px",
+   "border": "0px none rgb(232, 237, 226)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "orbit-visual",
+   "w": 95,
+   "radius": "50%",
+   "bg": "rgba(0, 0, 0, 0)",
+   "shadow": "rgba(0, 0, 0, 0.133) 0px 8px 25px 0px",
+   "border": "1px solid rgba(255, 255, 255, 0.094)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "orbit-visual",
+   "w": 95,
+   "radius": "50%",
+   "bg": "rgba(0, 0, 0, 0)",
+   "shadow": "rgba(0, 0, 0, 0.133) 0px 8px 25px 0px",
+   "border": "1px solid rgba(255, 255, 255, 0.094)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "orbit-visual",
+   "w": 95,
+   "radius": "50%",
+   "bg": "rgba(0, 0, 0, 0)",
+   "shadow": "rgba(0, 0, 0, 0.133) 0px 8px 25px 0px",
+   "border": "1px solid rgba(255, 255, 255, 0.094)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "orbit-visual",
+   "w": 95,
+   "radius": "50%",
+   "bg": "rgba(0, 0, 0, 0)",
+   "shadow": "rgba(0, 0, 0, 0.133) 0px 8px 25px 0px",
+   "border": "1px solid rgba(255, 255, 255, 0.094)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "orbit-visual",
+   "w": 95,
+   "radius": "50%",
+   "bg": "rgba(0, 0, 0, 0)",
+   "shadow": "rgba(0, 0, 0, 0.133) 0px 8px 25px 0px",
+   "border": "1px solid rgba(255, 255, 255, 0.094)",
+   "backdrop": "none"
+  }
+ ],
+ "docHeight": 11211,
+ "probed": 207,
+ "revealed": [
+  {
+   "cls": "canvas-parallax",
+   "fromOpacity": "1",
+   "fromTransform": "matrix(1, 0, 0, 1, 0, 0)",
+   "fromFilter": "none"
+  },
+  {
+   "cls": "canvas-art",
+   "fromOpacity": "0",
+   "fromTransform": "matrix(0.72, 0, 0, 0.72, 0, 0)",
+   "fromFilter": "blur(8px)"
+  },
+  {
+   "cls": "canvas-parallax",
+   "fromOpacity": "1",
+   "fromTransform": "matrix(1, 0, 0, 1, 0, 0)",
+   "fromFilter": "none"
+  },
+  {
+   "cls": "canvas-art",
+   "fromOpacity": "0",
+   "fromTransform": "matrix(0.72, 0, 0, 0.72, 0, 0)",
+   "fromFilter": "blur(8px)"
+  },
+  {
+   "cls": "canvas-parallax",
+   "fromOpacity": "1",
+   "fromTransform": "matrix(1, 0, 0, 1, 0, 0)",
+   "fromFilter": "none"
+  },
+  {
+   "cls": "canvas-art",
+   "fromOpacity": "0",
+   "fromTransform": "matrix(0.72, 0, 0, 0.72, 0, 0)",
+   "fromFilter": "blur(8px)"
+  },
+  {
+   "cls": "canvas-parallax",
+   "fromOpacity": "1",
+   "fromTransform": "matrix(1, 0, 0, 1, 0, 0)",
+   "fromFilter": "none"
+  },
+  {
+   "cls": "canvas-art",
+   "fromOpacity": "0",
+   "fromTransform": "matrix(0.72, 0, 0, 0.72, 0, 0)",
+   "fromFilter": "blur(8px)"
+  },
+  {
+   "cls": "canvas-parallax",
+   "fromOpacity": "1",
+   "fromTransform": "matrix(1, 0, 0, 1, 0, 0)",
+   "fromFilter": "none"
+  },
+  {
+   "cls": "canvas-art",
+   "fromOpacity": "0",
+   "fromTransform": "matrix(0.72, 0, 0, 0.72, 0, 0)",
+   "fromFilter": "blur(8px)"
+  },
+  {
+   "cls": "canvas-parallax",
+   "fromOpacity": "1",
+   "fromTransform": "matrix(1, 0, 0, 1, 0, 0)",
+   "fromFilter": "none"
+  },
+  {
+   "cls": "canvas-art",
+   "fromOpacity": "0",
+   "fromTransform": "matrix(0.72, 0, 0, 0.72, 0, 0)",
+   "fromFilter": "blur(8px)"
+  },
+  {
+   "cls": "canvas-parallax",
+   "fromOpacity": "1",
+   "fromTransform": "matrix(1, 0, 0, 1, 0, 0)",
+   "fromFilter": "none"
+  },
+  {
+   "cls": "canvas-art",
+   "fromOpacity": "0",
+   "fromTransform": "matrix(0.72, 0, 0, 0.72, 0, 0)",
+   "fromFilter": "blur(8px)"
+  },
+  {
+   "cls": "canvas-parallax",
+   "fromOpacity": "1",
+   "fromTransform": "matrix(1, 0, 0, 1, 0, 0)",
+   "fromFilter": "none"
+  },
+  {
+   "cls": "canvas-art",
+   "fromOpacity": "0",
+   "fromTransform": "matrix(0.72, 0, 0, 0.72, 0, 0)",
+   "fromFilter": "blur(8px)"
+  },
+  {
+   "cls": "canvas-parallax",
+   "fromOpacity": "1",
+   "fromTransform": "matrix(1, 0, 0, 1, 0, 0)",
+   "fromFilter": "none"
+  },
+  {
+   "cls": "canvas-art",
+   "fromOpacity": "0",
+   "fromTransform": "matrix(0.72, 0, 0, 0.72, 0, 0)",
+   "fromFilter": "blur(8px)"
+  },
+  {
+   "cls": "canvas-parallax",
+   "fromOpacity": "1",
+   "fromTransform": "matrix(1, 0, 0, 1, 0, 0)",
+   "fromFilter": "none"
+  },
+  {
+   "cls": "canvas-art",
+   "fromOpacity": "0",
+   "fromTransform": "matrix(0.72, 0, 0, 0.72, 0, 0)",
+   "fromFilter": "blur(8px)"
+  }
+ ],
+ "revealedCount": 90
+}

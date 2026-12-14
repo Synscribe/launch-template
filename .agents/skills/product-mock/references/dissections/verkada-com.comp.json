@@ -1,0 +1,80 @@
+{
+  "url": "https://www.verkada.com/",
+  "pageWidth": 1440,
+  "height": 8155,
+  "ground": "rgba(0, 0, 0, 0)",
+  "h1": "AI to protect the physical world",
+  "face": "normsPro",
+  "sections": [
+    {
+      "i": 0,
+      "y": 2987,
+      "h": 729,
+      "colsMax": 5,
+      "colsMedian": 1,
+      "align": "L",
+      "com": 0.315,
+      "measure": null,
+      "rep": 3,
+      "repAxis": "h",
+      "media": 2,
+      "heads": 0,
+      "display": 42,
+      "density": 46,
+      "sig": "c1Lr3hm2"
+    },
+    {
+      "i": 1,
+      "y": 4385,
+      "h": 208,
+      "colsMax": 4,
+      "colsMedian": 3,
+      "align": "R",
+      "com": 0.636,
+      "measure": null,
+      "rep": 3,
+      "repAxis": "h",
+      "media": 3,
+      "heads": 6,
+      "display": 36,
+      "density": 95,
+      "sig": "c3Rr3hm3+"
+    },
+    {
+      "i": 2,
+      "y": 7715,
+      "h": 440,
+      "colsMax": 6,
+      "colsMedian": 4,
+      "align": "C",
+      "com": 0.425,
+      "measure": null,
+      "rep": 10,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 0,
+      "display": 14,
+      "density": 123,
+      "sig": "c4Cr6+v"
+    }
+  ],
+  "droppedShort": 6,
+  "signatures": [
+    [
+      "c1Lr3hm2",
+      1
+    ],
+    [
+      "c3Rr3hm3+",
+      1
+    ],
+    [
+      "c4Cr6+v",
+      1
+    ]
+  ],
+  "distinctSkeletons": 3,
+  "dominantShare": 0.33,
+  "sigSequence": "c1Lr3hm2 c3Rr3hm3+ c4Cr6+v",
+  "columnProfile": "134"
+}

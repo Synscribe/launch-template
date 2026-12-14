@@ -1,0 +1,191 @@
+{
+  "pageHeight": 15375,
+  "linkCount": 27,
+  "chosen": {
+    "tag": "footer",
+    "cls": "cd-footer",
+    "byFallback": false,
+    "fromBottom": 0,
+    "candidates": 11
+  },
+  "footer": {
+    "height": 760,
+    "share": 4.9,
+    "width": 1440,
+    "widthShare": 1
+  },
+  "wordmark": {
+    "inFooter": {
+      "px": 320,
+      "text": "CoolDock",
+      "family": "Inter Display",
+      "weight": "600",
+      "em": -0.056
+    },
+    "biggestHeadingOnPage": {
+      "px": 80,
+      "text": "A useful Dock for live widgets."
+    },
+    "ratio": 4
+  },
+  "columns": {
+    "count": 6,
+    "looseLinks": 0,
+    "widths": [
+      274,
+      137
+    ],
+    "sameWidth": false,
+    "detail": [
+      {
+        "items": 3,
+        "width": 274,
+        "x": 160,
+        "gaps": [
+          158,
+          59
+        ],
+        "medianGap": 158,
+        "heading": "Your smart second Dock"
+      },
+      {
+        "items": 7,
+        "width": 137,
+        "x": 466,
+        "gaps": [
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "medianGap": 20,
+        "heading": "Quick Links"
+      },
+      {
+        "items": 6,
+        "width": 137,
+        "x": 635,
+        "gaps": [
+          15,
+          15,
+          15,
+          15,
+          15
+        ],
+        "medianGap": 15,
+        "heading": "Resources"
+      },
+      {
+        "items": 6,
+        "width": 137,
+        "x": 805,
+        "gaps": [
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "medianGap": 20,
+        "heading": "Our Apps"
+      },
+      {
+        "items": 3,
+        "width": 137,
+        "x": 974,
+        "gaps": [
+          15,
+          15
+        ],
+        "medianGap": 15,
+        "heading": "Partners"
+      },
+      {
+        "items": 2,
+        "width": 137,
+        "x": 1143,
+        "gaps": [
+          15
+        ],
+        "medianGap": 15,
+        "heading": "Get in touch"
+      }
+    ],
+    "track": {
+      "display": "grid",
+      "cols": "274.281px 137.141px 137.141px 137.141px 137.141px 137.141px",
+      "gap": "32px"
+    }
+  },
+  "rhythm": {
+    "medianGaps": [
+      158,
+      20,
+      15,
+      20,
+      15,
+      15
+    ]
+  },
+  "ground": {
+    "body": "rgb(237, 236, 235)",
+    "footer": "rgb(237, 236, 235)",
+    "changes": false
+  },
+  "legal": {
+    "text": "Manage Licenses Download Share feedback Reviews Roadmap Privacy policy Terms of ",
+    "px": 16,
+    "ownBorder": false,
+    "ownGround": false,
+    "widthShare": 0.1
+  },
+  "images": [
+    {
+      "tag": "img",
+      "box": "30\u00d730",
+      "ratio": 1,
+      "share": 0.02,
+      "objectFit": "fill",
+      "role": "link/logo"
+    },
+    {
+      "tag": "svg",
+      "box": "12\u00d716",
+      "ratio": 0.75,
+      "share": 0.01,
+      "objectFit": "fill",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "24\u00d724",
+      "ratio": 1,
+      "share": 0.02,
+      "objectFit": "fill",
+      "role": "link/logo"
+    },
+    {
+      "tag": "svg",
+      "box": "1200\u00d7305",
+      "ratio": 3.94,
+      "share": 0.83,
+      "objectFit": "fill",
+      "role": "band"
+    }
+  ],
+  "types": [
+    "14\u00d7 Inter Display 14px w400 0em \u2014 \"Manage Licenses\"",
+    "11\u00d7 Inter Display 14px w400 -0.02em \u2014 \"Docs\"",
+    "5\u00d7 Inter Display 16px w700 -0.05em \u2014 \"Quick Links\"",
+    "2\u00d7 Inter Display 12px w500 0em \u2014 \"Built with \ud83e\udde1 by\"",
+    "1\u00d7 Inter Display 16px w600 -0.02em \u2014 \"CoolDock\"",
+    "1\u00d7 Inter Display 20px w700 -0.05em \u2014 \"Your smart second Dock\"",
+    "1\u00d7 Inter Display 14px w400 -0.01em \u2014 \"CoolDock brings music, todos\"",
+    "1\u00d7 Inter Display 12px w600 0em \u2014 \"Download for macOS\"",
+    "1\u00d7 Inter 12px w400 0em \u2014 \"\u00a9 2026 CoolDock - All rights\"",
+    "1\u00d7 Inter Display 320px w600 -0.056em \u2014 \"CoolDock\""
+  ],
+  "_url": "https://cooldock.app/"
+}

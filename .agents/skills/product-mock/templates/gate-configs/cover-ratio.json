@@ -1,0 +1,12 @@
+{
+  "urls": [
+    "http://localhost:3100/blog"
+  ],
+  "selector": "img[data-cover]",
+  "tolerance": 0.04,
+  "minSize": 120,
+  "exemptAttr": "data-ground",
+  "exemptSrc": [
+    "/grounds/"
+  ]
+}

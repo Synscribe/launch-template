@@ -1,0 +1,37 @@
+{
+  "url": "https://leica-camera.com/en-US",
+  "pageWidth": 1440,
+  "height": 15185,
+  "ground": "rgba(0, 0, 0, 0)",
+  "h1": "Leica Q3 43 Monochrom",
+  "face": "Outfit",
+  "sections": [
+    {
+      "i": 0,
+      "y": 14201,
+      "h": 983,
+      "colsMax": 7,
+      "colsMedian": 3,
+      "align": "L",
+      "com": 0.393,
+      "measure": null,
+      "rep": 3,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 6,
+      "display": 46,
+      "density": 37,
+      "sig": "c3Lr3h"
+    }
+  ],
+  "signatures": [
+    [
+      "c3Lr3h",
+      1
+    ]
+  ],
+  "distinctSkeletons": 1,
+  "dominantShare": 1,
+  "sigSequence": "c3Lr3h",
+  "columnProfile": "3"
+}

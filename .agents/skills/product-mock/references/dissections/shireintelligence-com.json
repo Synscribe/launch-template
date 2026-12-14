@@ -1,0 +1,355 @@
+{
+ "url": "https://shireintelligence.com/",
+ "ground": "rgb(247, 246, 243)",
+ "h1": {
+  "fontFamily": "\"Plus Jakarta Sans\", \"Plus Jakarta Sans Placeholder\", sans-serif",
+  "fontSize": "96px",
+  "fontWeight": "600",
+  "lineHeight": "97.92px",
+  "letterSpacing": "-4.32px",
+  "color": "rgb(255, 255, 255)"
+ },
+ "h1text": "Run every shift",
+ "h2": {
+  "fontFamily": "\"Plus Jakarta Sans\", \"Plus Jakarta Sans Placeholder\", sans-serif",
+  "fontSize": "72px",
+  "fontWeight": "600",
+  "lineHeight": "74.88px",
+  "letterSpacing": "-2.88px",
+  "color": "rgb(255, 255, 255)"
+ },
+ "families": [
+  [
+   "Plus Jakarta Sans",
+   496
+  ],
+  [
+   "sans-serif",
+   145
+  ],
+  [
+   "Times",
+   10
+  ]
+ ],
+ "weights": [
+  [
+   "400",
+   392
+  ],
+  [
+   "600",
+   95
+  ],
+  [
+   "500",
+   58
+  ],
+  [
+   "700",
+   46
+  ],
+  [
+   "800",
+   30
+  ],
+  [
+   "650",
+   26
+  ],
+  [
+   "750",
+   4
+  ]
+ ],
+ "colors": [
+  [
+   "rgb(0, 0, 0)",
+   144
+  ],
+  [
+   "rgb(17, 20, 25)",
+   89
+  ],
+  [
+   "rgb(255, 255, 255)",
+   81
+  ],
+  [
+   "rgba(255, 255, 255, 0.88)",
+   35
+  ],
+  [
+   "rgb(20, 20, 20)",
+   33
+  ],
+  [
+   "rgb(53, 64, 76)",
+   24
+  ],
+  [
+   "rgba(255, 255, 255, 0.58)",
+   23
+  ],
+  [
+   "rgb(41, 46, 52)",
+   20
+  ],
+  [
+   "rgb(0, 0, 238)",
+   19
+  ],
+  [
+   "rgb(69, 63, 61)",
+   18
+  ],
+  [
+   "rgb(18, 24, 32)",
+   15
+  ],
+  [
+   "rgb(26, 22, 21)",
+   12
+  ]
+ ],
+ "sizes": [
+  [
+   "12px",
+   340
+  ],
+  [
+   "15px",
+   48
+  ],
+  [
+   "16px",
+   38
+  ],
+  [
+   "13px",
+   36
+  ],
+  [
+   "24px",
+   23
+  ],
+  [
+   "22.32px",
+   20
+  ],
+  [
+   "17.28px",
+   19
+  ],
+  [
+   "18px",
+   17
+  ],
+  [
+   "11px",
+   16
+  ],
+  [
+   "61.92px",
+   12
+  ],
+  [
+   "17px",
+   11
+  ],
+  [
+   "19.44px",
+   10
+  ]
+ ],
+ "keyframes": [
+  "__framer-editorbar-spinner-spin { 100% transform: rotate(360deg); }",
+  "shire-word-exit { 0% opacity: 1; transform: translate3d(0px, 0px, 0px); | 100% opacity: 0; transform: translate3d(0px, -34px, 0px); }",
+  "shire-word-enter { 0% opacity: 0; transform: translate3d(0px, 34px, 0px); | 100% opacity: 1; transform: translate3d(0px, 0px, 0px); }",
+  "shire-logo-marquee { 0% transform: translate3d(0px, 0px, 0px); | 100% transform: translate3d(-50%, 0px, 0px); }",
+  "shire-vision-arrive { 0% opacity: 0; transform: translateX(-10px) scale(0.96); | 100% opacity: 1; transform: none; }",
+  "shire-modal-backdrop { 0% opacity: 0; | 100% opacity: 1; }",
+  "shire-modal-card { 0% opacity: 0; transform: translate(-50%, calc(-50% + 18px)) scale(0.98); | 100% opacity: 1; transform: translate(-50%, -50%) scale(1); }",
+  "shire-thinking { 0% transform: translateY(3px); opacity: 0.35; | 100% transform: translateY(-3px); opacity: 1; }",
+  "shire-answer { 0% opacity: 0; transform: translateY(12px); | 100% opacity: 1; transform: translateY(0px); }"
+ ],
+ "fontfaces": [
+  "\"Fragment Mono\" w400",
+  "Inter w700",
+  "Inter w400",
+  "\"Plus Jakarta Sans\" w600",
+  "\"Plus Jakarta Sans\" w400",
+  "\"Plus Jakarta Sans\" w700",
+  "\"Plus Jakarta Sans\" w500",
+  "\"Inter Placeholder\" w",
+  "\"Plus Jakarta Sans Placeholder\" w"
+ ],
+ "animations": [
+  [
+   "shire-word-exit 0.75s cubic-bezier(0.4, 0, 1, 1) x1",
+   1
+  ],
+  [
+   "shire-logo-marquee 20s linear xinfinite",
+   1
+  ]
+ ],
+ "transitions": [
+  [
+   "color, background, transform, box-shadow | 0.18s, 0.18s, 0.18s, 0.18s | ease, ease, ease, ease",
+   20
+  ],
+  [
+   "filter, opacity, transform | 0.22s, 0.22s, 0.22s | ease, ease, ease",
+   18
+  ],
+  [
+   "opacity, transform | 0.18s, 0.18s | ease, ease",
+   18
+  ],
+  [
+   "transform, box-shadow | 0.24s, 0.24s | cubic-bezier(0.22, 1, 0.36, 1), ease",
+   8
+  ],
+  [
+   "transform, filter | 0.7s, 0.3s | cubic-bezier(0.22, 1, 0.36, 1), ease",
+   8
+  ],
+  [
+   "opacity, transform | 0.34s, 0.52s | ease, cubic-bezier(0.22, 1, 0.36, 1)",
+   8
+  ],
+  [
+   "background, color | 0.18s, 0.18s | ease, ease",
+   8
+  ],
+  [
+   "color | 0.4s | cubic-bezier(0.44, 0, 0.56, 1)",
+   6
+  ],
+  [
+   "flex-grow, border-color | 0.68s, 0.26s | cubic-bezier(0.2, 0.8, 0.2, 1), ease",
+   5
+  ],
+  [
+   "transform, filter | 0.9s, 0.48s | cubic-bezier(0.2, 0.8, 0.2, 1), ease",
+   5
+  ],
+  [
+   "background | 0.42s | ease",
+   5
+  ],
+  [
+   "opacity | 0.2s | ease",
+   5
+  ]
+ ],
+ "looping": [
+  "shire-logo-marquee 20s linear xinfinite"
+ ],
+ "willChange": 31,
+ "sticky": 2,
+ "sections": [
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "66px/58px",
+  "93.6px/86.4px",
+  "0px/0px",
+  "100.8px/34.56px",
+  "0px/0px",
+  "96px/88px",
+  "0px/0px"
+ ],
+ "surfaces": [
+  {
+   "cls": "shire-testimonial-panel",
+   "w": 860,
+   "radius": "30px",
+   "bg": "rgba(0, 0, 0, 0)",
+   "shadow": "rgba(0, 0, 0, 0.28) 0px 34px 90px 0px, rgba(255, 255, 255, 0.13) 0px 1px 0px 0px inset",
+   "border": "1px solid rgba(255, 255, 255, 0.22)",
+   "backdrop": "blur(25px) saturate(1.15)"
+  },
+  {
+   "cls": "framer-vci1j0",
+   "w": 804,
+   "radius": "14px",
+   "bg": "rgba(0, 0, 0, 0)",
+   "shadow": "rgba(0, 0, 0, 0.34) 0px 20px 60px 0px",
+   "border": "0px none rgb(0, 0, 0)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "shire-wedge__visual.shire-wedge__visual--desktop",
+   "w": 687,
+   "radius": "32px",
+   "bg": "rgba(0, 0, 0, 0)",
+   "shadow": "rgba(35, 63, 94, 0.14) 0px 28px 80px 0px",
+   "border": "1px solid rgb(219, 228, 238)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "shire-wedge__host",
+   "w": 613,
+   "radius": "24px",
+   "bg": "rgba(255, 255, 255, 0.78)",
+   "shadow": "rgba(51, 76, 106, 0.13) 0px 22px 55px 0px",
+   "border": "1px solid rgba(49, 76, 106, 0.16)",
+   "backdrop": "blur(12px)"
+  },
+  {
+   "cls": "shire-wedge__pos-device",
+   "w": 606,
+   "radius": "24px",
+   "bg": "rgb(34, 38, 39)",
+   "shadow": "rgba(28, 48, 68, 0.22) 0px 24px 50px 0px, rgba(255, 255, 255, 0.22) 0px 0px 0px 1px inset",
+   "border": "0px none rgb(17, 20, 25)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "shire-wedge__routing-window",
+   "w": 606,
+   "radius": "24px",
+   "bg": "rgb(255, 255, 255)",
+   "shadow": "rgba(42, 68, 96, 0.15) 0px 22px 54px 0px",
+   "border": "1px solid rgba(49, 78, 109, 0.15)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "shire-pricing__audience",
+   "w": 308,
+   "radius": "999px",
+   "bg": "rgba(255, 255, 255, 0.7)",
+   "shadow": "rgba(35, 63, 94, 0.06) 0px 8px 24px 0px",
+   "border": "1px solid rgba(53, 78, 103, 0.12)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "shire-wedge__industry-placeholder",
+   "w": 177,
+   "radius": "22px",
+   "bg": "rgb(219, 231, 241)",
+   "shadow": "rgba(28, 48, 68, 0.32) 0px 28px 64px 0px, rgba(28, 48, 68, 0.14) 0px 4px 14px 0px",
+   "border": "1px solid rgba(255, 255, 255, 0.5)",
+   "backdrop": "none"
+  }
+ ],
+ "docHeight": 9734,
+ "probed": 104,
+ "revealed": [
+  {
+   "cls": "shire-logo-ticker__track",
+   "fromOpacity": "1",
+   "fromTransform": "matrix(1, 0, 0, 1, -440.977, 0)",
+   "fromFilter": "none"
+  },
+  {
+   "cls": "shire-outcomes-rail",
+   "fromOpacity": "1",
+   "fromTransform": "matrix(0.94, 0, 0, 0.94, 0, 18)",
+   "fromFilter": "none"
+  }
+ ],
+ "revealedCount": 2
+}

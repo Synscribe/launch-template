@@ -1,0 +1,132 @@
+{
+  "pageHeight": 7915,
+  "linkCount": 11,
+  "chosen": {
+    "tag": "footer",
+    "cls": "ftr",
+    "byFallback": false,
+    "fromBottom": 0,
+    "candidates": 1
+  },
+  "footer": {
+    "height": 755,
+    "share": 9.5,
+    "width": 1440,
+    "widthShare": 1
+  },
+  "wordmark": {
+    "inFooter": {
+      "px": 15,
+      "text": "Blog",
+      "family": "ZT Hakimi",
+      "weight": "400",
+      "em": 0
+    },
+    "biggestHeadingOnPage": {
+      "px": 66,
+      "text": "Stop dreading your inbox"
+    },
+    "ratio": 0.23
+  },
+  "columns": {
+    "count": 2,
+    "looseLinks": 3,
+    "widths": [
+      150,
+      45
+    ],
+    "sameWidth": false,
+    "detail": [
+      {
+        "items": 4,
+        "width": 150,
+        "x": 1149,
+        "gaps": [
+          10,
+          10,
+          10
+        ],
+        "medianGap": 10,
+        "heading": null
+      },
+      {
+        "items": 3,
+        "width": 45,
+        "x": 1355,
+        "gaps": [
+          10,
+          10
+        ],
+        "medianGap": 10,
+        "heading": null
+      }
+    ],
+    "track": {
+      "display": "flex",
+      "cols": "none",
+      "gap": "56px"
+    }
+  },
+  "rhythm": {
+    "medianGaps": [
+      10,
+      10
+    ]
+  },
+  "ground": {
+    "body": "rgba(0, 0, 0, 0)",
+    "footer": "rgb(246, 248, 252)",
+    "changes": true
+  },
+  "legal": {
+    "text": "Squarespace is a trademark of Squarespace, Inc. Pengon is not affiliated with, s",
+    "px": 11,
+    "ownBorder": false,
+    "ownGround": false,
+    "widthShare": 1
+  },
+  "images": [
+    {
+      "tag": "img",
+      "box": "94\u00d730",
+      "ratio": 3.13,
+      "share": 0.07,
+      "objectFit": "fill",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "129\u00d730",
+      "ratio": 4.3,
+      "share": 0.09,
+      "objectFit": "fill",
+      "role": "link/logo"
+    },
+    {
+      "tag": "svg",
+      "box": "12\u00d712",
+      "ratio": 1,
+      "share": 0.01,
+      "objectFit": "fill",
+      "role": "link/logo"
+    },
+    {
+      "tag": "svg",
+      "box": "12\u00d712",
+      "ratio": 1,
+      "share": 0.01,
+      "objectFit": "fill",
+      "role": "link/logo"
+    }
+  ],
+  "types": [
+    "272\u00d7 JetBrains Mono 13px w400 0em \u2014 \"0\"",
+    "7\u00d7 ZT Hakimi 15px w400 0em \u2014 \"Blog\"",
+    "5\u00d7 ZT Hakimi 11px w400 0em \u2014 \"Z\u00fcrich\"",
+    "5\u00d7 JetBrains Mono 11px w400 0.06em \u2014 \"\u00a9 2026 Pengon\"",
+    "4\u00d7 JetBrains Mono 9px w400 0.12em \u2014 \"Europe\"",
+    "3\u00d7 ZT Hakimi 12px w400 0em \u2014 \"Stops spam in Squarespace co\"",
+    "2\u00d7 JetBrains Mono 11px w400 0.12em \u2014 \"Product\""
+  ],
+  "_url": "https://pengon.dev/"
+}

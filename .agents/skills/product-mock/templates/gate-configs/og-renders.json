@@ -1,0 +1,15 @@
+{
+  "base": "http://localhost:3100",
+  "routes": [
+    "/",
+    "/contact"
+  ],
+  "band": [
+    0.55,
+    1.0
+  ],
+  "mode": "text",
+  "minMean": 18,
+  "maxStd": 70,
+  "expectRotation": true
+}

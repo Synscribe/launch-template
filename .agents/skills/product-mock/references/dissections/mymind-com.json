@@ -1,0 +1,347 @@
+{
+ "url": "https://mymind.com/",
+ "ground": "rgba(0, 0, 0, 0)",
+ "h1": {
+  "fontFamily": "\"Avenir LT W01_45 Book1475508\", sans-serif",
+  "fontSize": "140px",
+  "fontWeight": "400",
+  "lineHeight": "119px",
+  "letterSpacing": "-8.4px",
+  "color": "rgb(0, 0, 0)"
+ },
+ "h1text": "Remember everything.\nOrganize nothing.",
+ "h2": {
+  "fontFamily": "\"Avenir LT W01_45 Book1475508\", sans-serif",
+  "fontSize": "16.002px",
+  "fontWeight": "400",
+  "lineHeight": "28.008px",
+  "letterSpacing": "normal",
+  "color": "rgb(0, 0, 0)"
+ },
+ "families": [
+  [
+   "Open Sans",
+   560
+  ],
+  [
+   "Avenir LT W01_45 Book1475508",
+   222
+  ],
+  [
+   "Louize-Regular-205TF",
+   110
+  ],
+  [
+   "Nunito-Regular",
+   79
+  ],
+  [
+   "Inter-Regular",
+   78
+  ],
+  [
+   "Nunito-SemiBold",
+   78
+  ],
+  [
+   "Inter-Medium",
+   30
+  ],
+  [
+   "Louize-Italic-205TF",
+   16
+  ],
+  [
+   "mymindai-Regular",
+   5
+  ],
+  [
+   "Nunito",
+   2
+  ],
+  [
+   "Louize-Bold-205TF",
+   1
+  ],
+  [
+   "Louize-Medium-205TF",
+   1
+  ]
+ ],
+ "weights": [
+  [
+   "400",
+   1178
+  ],
+  [
+   "500",
+   2
+  ],
+  [
+   "600",
+   2
+  ]
+ ],
+ "colors": [
+  [
+   "rgb(0, 0, 0)",
+   893
+  ],
+  [
+   "rgb(74, 84, 101)",
+   64
+  ],
+  [
+   "rgb(116, 130, 151)",
+   46
+  ],
+  [
+   "rgb(255, 89, 36)",
+   44
+  ],
+  [
+   "rgb(113, 114, 134)",
+   35
+  ],
+  [
+   "rgb(255, 255, 255)",
+   29
+  ],
+  [
+   "rgb(21, 115, 221)",
+   21
+  ],
+  [
+   "rgb(58, 71, 90)",
+   12
+  ],
+  [
+   "rgb(52, 53, 82)",
+   9
+  ],
+  [
+   "rgb(240, 242, 245)",
+   6
+  ],
+  [
+   "rgba(33, 37, 42, 0.4)",
+   5
+  ],
+  [
+   "rgb(47, 52, 60)",
+   4
+  ]
+ ],
+ "sizes": [
+  [
+   "18px",
+   587
+  ],
+  [
+   "16.002px",
+   93
+  ],
+  [
+   "20px",
+   83
+  ],
+  [
+   "19.998px",
+   45
+  ],
+  [
+   "16px",
+   44
+  ],
+  [
+   "0px",
+   38
+  ],
+  [
+   "79.992px",
+   37
+  ],
+  [
+   "32.004px",
+   34
+  ],
+  [
+   "39.996px",
+   23
+  ],
+  [
+   "52.002px",
+   18
+  ],
+  [
+   "14.004px",
+   18
+  ],
+  [
+   "84.006px",
+   17
+  ]
+ ],
+ "keyframes": [
+  "show-content-image { 0% visibility: hidden; | 99% visibility: hidden; | 100% visibility: visible; }",
+  "turn-on-visibility { 0% opacity: 0; | 100% opacity: 1; }",
+  "turn-off-visibility { 0% opacity: 1; visibility: visible; | 99% opacity: 0; visibility: visible; | 100% opacity: 0; visibility: hidden; }",
+  "lightbox-zoom-in { 0% transform: translate(calc((-100vw + var(--wp--lightbox-scrollbar-width))/2 + var(--wp--lightbox-initial-left-position)),calc(-50vh + var(--wp--lightbox-initial-top-position))) scale(var(--wp--lightbox-scale)); | 100% transform: translate(-50%, -50%) scale(1); }",
+  "lightbox-zoom-out { 0% transform: translate(-50%, -50%) scale(1); visibility: visible; | 99% visibility: visible; | 100% transform: translate(calc((-100vw + var(--wp--lightbox-scrollbar-width))/2 + var(--wp--lightbox-initial-left-position)),calc(-50vh + var(--wp--lightbox-initial-top-position))) scale(var(--wp--lightbo }",
+  "coverZoom { 0%, 100% transform: scale(1); | 50% transform: scale(1.24); }",
+  "sliderPreloader { 0%, 100% transform: scale(1); | 50% transform: scale(1.11); }",
+  "clockwise { 0% transform: rotate(0deg); | 100% transform: rotate(360deg); }",
+  "donut-rotate { 0%, 100% transform: rotate(0deg); | 50% transform: rotate(-140deg); }",
+  "nprogress-spinner { 0% transform: rotate(0deg); | 100% transform: rotate(360deg); }",
+  "pop { 0% transform: scale(1); | 60% transform: scale(1.2); | 100% transform: scale(1.15); }",
+  "pop-out { 0% transform: scale(1.15); | 60% transform: scale(0.95); | 100% transform: scale(1); }",
+  "play-pop { 0% width: 100px; height: 100px; | 60% width: 120px; height: 120px; | 100% width: 115px; height: 115px; }",
+  "play-pop-out { 0% width: 115px; height: 115px; | 60% width: 95px; height: 95px; | 100% width: 100px; height: 100px; }"
+ ],
+ "fontfaces": [
+  "Louize-Italic-205TF w",
+  "Louize-Medium-Italic-205TF w",
+  "Louize-Regular-205TF w",
+  "Louize-Medium-205TF w",
+  "Louize-Bold-205TF w",
+  "MaisonNeue-Light w",
+  "MaisonNeue-Book w",
+  "Nunito-Regular w",
+  "Nunito-SemiBold w",
+  "MaisonNeue-Demi w",
+  "MaisonNeue-Medium w",
+  "FKRomanStandard-Light w",
+  "FKRomanStandard-Regular w",
+  "Nunito-Medium w",
+  "mymindai-Regular w",
+  "Inter-Medium w",
+  "Inter-Regular w",
+  "Satoshi-BlackItalic w",
+  "Satoshi-Black w",
+  "Satoshi-MediumItalic w",
+  "Satoshi-Variable w",
+  "Satoshi-Italic w",
+  "Satoshi-BoldItalic w",
+  "Satoshi-Bold w",
+  "Satoshi-Medium w",
+  "Satoshi-LightItalic w",
+  "Satoshi-Regular w",
+  "Satoshi-Light w",
+  "Satoshi-VariableItalic w",
+  "Inter w100 900"
+ ],
+ "animations": [
+  [
+   "pop-out 0.2s ease-in-out x1",
+   8
+  ],
+  [
+   "play-pop-out 0.2s ease-in-out x1",
+   1
+  ]
+ ],
+ "transitions": [
+  [
+   "all | 0.2s | linear",
+   67
+  ],
+  [
+   "all | 0.7s | cubic-bezier(0.19, 1, 0.22, 1)",
+   41
+  ],
+  [
+   "all | 0.4s | ease",
+   18
+  ],
+  [
+   "all | 0.25s | ease-in-out",
+   8
+  ],
+  [
+   "flex | 0.5s | ease-in-out",
+   4
+  ],
+  [
+   "all | 0.5s | cubic-bezier(0.165, 0.84, 0.44, 1)",
+   3
+  ],
+  [
+   "transform | 0.36s | ease-out",
+   2
+  ],
+  [
+   "all | 0.6s | cubic-bezier(0.165, 0.84, 0.44, 1)",
+   2
+  ],
+  [
+   "background-color, color, transform | 0.2s, 0.2s, 0.2s | ease, ease, ease",
+   1
+  ],
+  [
+   "all | 2s | cubic-bezier(0.25, 0.89, 0.58, 1)",
+   1
+  ],
+  [
+   "all | 0.3s | ease-out",
+   1
+  ],
+  [
+   "all | 0.5s | ease-in-out",
+   1
+  ]
+ ],
+ "looping": [],
+ "willChange": 0,
+ "sticky": 0,
+ "sections": [
+  "0px/0px",
+  "164px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/100px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "144px/0px",
+  "0px/0px"
+ ],
+ "surfaces": [
+  {
+   "cls": "container",
+   "w": 1368,
+   "radius": "12px",
+   "bg": "rgb(255, 255, 255)",
+   "shadow": "rgba(255, 167, 129, 0.44) 0px 57px 60px -54px, rgba(255, 128, 36, 0.27) 0px -27px 50px -40px",
+   "border": "0px solid rgb(0, 0, 0)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "content-wrapper",
+   "w": 1308,
+   "radius": "16px",
+   "bg": "rgb(252, 252, 254)",
+   "shadow": "rgba(140, 142, 151, 0.32) 0px 4px 7px -4px",
+   "border": "1px solid rgba(228, 232, 236, 0.5)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "",
+   "w": 50,
+   "radius": "50%",
+   "bg": "rgba(0, 0, 0, 0)",
+   "shadow": "rgba(255, 154, 36, 0.1) 0px 8px 16px 2px",
+   "border": "0px none rgb(0, 0, 0)",
+   "backdrop": "none"
+  }
+ ],
+ "docHeight": 18990,
+ "probed": 383,
+ "revealed": [],
+ "revealedCount": 0
+}

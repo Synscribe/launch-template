@@ -1,0 +1,388 @@
+{
+ "url": "https://www.pageloop.ai/",
+ "maxScroll": 18985,
+ "steps": 40,
+ "tagged": 420,
+ "scroller": "window",
+ "moverCount": 215,
+ "movers": [
+  {
+   "el": "div.absolute.inset-x-0",
+   "size": "415×899",
+   "tags": [
+    "resize 335×151→415×899",
+    "moveY 1816px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.absolute.top-0",
+   "size": "1440×900",
+   "tags": [
+    "resize 413×110→1440×900",
+    "scale 0.72→1.00"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.sticky.top-0",
+   "size": "1440×900",
+   "tags": [
+    "pinned 1424px (1.6 screens)",
+    "moveY 240px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "g",
+   "size": "undefined×undefined",
+   "tags": [
+    "moveY 2203px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "g",
+   "size": "undefined×undefined",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "path.[vector-effect:non-scaling-stroke].stroke-[1.25]",
+   "size": "undefined×undefined",
+   "tags": [
+    "fade 0.01→1"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "path.[vector-effect:non-scaling-stroke].stroke-[1.25]",
+   "size": "undefined×undefined",
+   "tags": [
+    "fade 0.36→1"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "path.[vector-effect:non-scaling-stroke].stroke-[1.25]",
+   "size": "undefined×undefined",
+   "tags": [
+    "fade 0.61→1"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "path.[vector-effect:non-scaling-stroke].stroke-[1.25]",
+   "size": "undefined×undefined",
+   "tags": [
+    "fade 0.1→1"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "path.[vector-effect:non-scaling-stroke].stroke-[1.25]",
+   "size": "undefined×undefined",
+   "tags": [
+    "fade 0.84→1"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "path.[vector-effect:non-scaling-stroke].stroke-[1.25]",
+   "size": "undefined×undefined",
+   "tags": [
+    "fade 0.02→1"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "g",
+   "size": "undefined×undefined",
+   "tags": [
+    "moveY 2203px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "path.[vector-effect:non-scaling-stroke].stroke-[1.25]",
+   "size": "undefined×undefined",
+   "tags": [
+    "fade 0.01→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "path.[vector-effect:non-scaling-stroke].stroke-[1.25]",
+   "size": "undefined×undefined",
+   "tags": [
+    "fade 0.1→1"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "path.[vector-effect:non-scaling-stroke].stroke-[1.25]",
+   "size": "undefined×undefined",
+   "tags": [
+    "fade 0.27→1"
+   ],
+   "scrollLinked": 0.9,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "h2.absolute.top-0",
+   "size": "573×62",
+   "tags": [
+    "moveY 2203px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "h2.invisible.absolute",
+   "size": "211×53",
+   "tags": [
+    "fade 0→1",
+    "moveY 2019px",
+    "moveX 271px"
+   ],
+   "scrollLinked": 0.92,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "h2.invisible.absolute",
+   "size": "177×53",
+   "tags": [
+    "fade 0→1",
+    "moveY 2019px",
+    "moveX 285px"
+   ],
+   "scrollLinked": 0.95,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.absolute.inset-x-0",
+   "size": "415×899",
+   "tags": [
+    "resize 335×440→415×899",
+    "moveY 1816px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.absolute.inset-x-0",
+   "size": "415×899",
+   "tags": [
+    "moveY 1816px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.absolute.inset-x-0",
+   "size": "415×899",
+   "tags": [
+    "moveY 1816px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "canvas.absolute.-top-[30px]",
+   "size": "0×0",
+   "tags": [
+    "resize 0×0→415×899",
+    "moveY 908px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.invisible.absolute",
+   "size": "394×100",
+   "tags": [
+    "scale 0.73→1.00",
+    "fade 0→1",
+    "moveY 1168px",
+    "moveX 557px"
+   ],
+   "scrollLinked": 0.95,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.invisible.absolute",
+   "size": "394×95",
+   "tags": [
+    "scale 0.75→1.00",
+    "fade 0→1",
+    "moveY 1166px",
+    "moveX 995px"
+   ],
+   "scrollLinked": 0.95,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.invisible.absolute",
+   "size": "394×125",
+   "tags": [
+    "scale 0.77→1.00",
+    "fade 0→1",
+    "moveY 1164px",
+    "moveX 77px"
+   ],
+   "scrollLinked": 0.95,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.absolute.inset-x-0",
+   "size": "415×899",
+   "tags": [
+    "resize 308×57→415×899",
+    "moveY 908px"
+   ],
+   "scrollLinked": 0.95,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.mx-auto.flex",
+   "size": "1440×1010",
+   "tags": [
+    "resize 0×0→1440×1010"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "dl.m-0.flex",
+   "size": "322×56",
+   "tags": [
+    "resize 322×56→415×899",
+    "moveY 814px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.invisible.absolute",
+   "size": "394×121",
+   "tags": [
+    "scale 0.85→1.00",
+    "fade 0→1",
+    "moveY 1031px",
+    "moveX 852px"
+   ],
+   "scrollLinked": 0.92,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.invisible.absolute",
+   "size": "394×100",
+   "tags": [
+    "scale 0.85→1.00",
+    "fade 0→1",
+    "moveY 1031px",
+    "moveX 208px"
+   ],
+   "scrollLinked": 0.92,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "section#customers.relative.z-1",
+   "size": "1440×1010",
+   "tags": [
+    "resize 335×83→1440×1010"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.flex.w-full",
+   "size": "1280×694",
+   "tags": [
+    "resize 0×0→1280×694"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "blockquote.m-0.font-display",
+   "size": "335×70",
+   "tags": [
+    "resize 335×70→415×899",
+    "moveY 546px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "h2.absolute.top-0",
+   "size": "584×125",
+   "tags": [
+    "moveY 969px",
+    "moveX 428px"
+   ],
+   "scrollLinked": 0.92,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.absolute.inset-x-0",
+   "size": "415×899",
+   "tags": [
+    "moveY 908px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.absolute.inset-x-0",
+   "size": "415×899",
+   "tags": [
+    "moveY 908px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  }
+ ],
+ "frost": [
+  [
+   "blur(4px) | bg oklab(0.999994 0.0000455678 0.0000200868 / 0.00999999) | border 0px oklab(0.999994 0.0000455678 0.0000200868 / 0.2) | radius 0px | shadow none",
+   1
+  ]
+ ],
+ "pins": [
+  {
+   "el": "div.sticky.top-0",
+   "runsPx": 2268,
+   "screens": 2.5,
+   "top": "0px"
+  },
+  {
+   "el": "div.sticky.top-0",
+   "runsPx": 7380,
+   "screens": 8.2,
+   "top": "0px"
+  },
+  {
+   "el": "div.sticky.top-[max(calc(var(--spacing-nav)+40px),calc(5",
+   "runsPx": 489,
+   "screens": 0.5,
+   "top": "240px"
+  }
+ ]
+}

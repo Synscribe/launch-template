@@ -1,0 +1,464 @@
+{
+ "url": "https://design.joinvoy.com/",
+ "maxScroll": 10311,
+ "steps": 40,
+ "tagged": 417,
+ "scroller": "window",
+ "moverCount": 405,
+ "movers": [
+  {
+   "el": "a.skip-link",
+   "size": "1440×900",
+   "tags": [
+    "fixed layer",
+    "resize 126×47→1440×900",
+    "fade 0.1→1",
+    "blur 0→3.6px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "header.site-header",
+   "size": "undefined×undefined",
+   "tags": [
+    "fixed layer",
+    "moveY 29px",
+    "moveX 187px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "nav.glass-nav.indicator-ready",
+   "size": "undefined×undefined",
+   "tags": [
+    "fade 0.8→1"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "video",
+   "size": "1440×9862",
+   "tags": [
+    "resize 0×0→1440×9862"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "main",
+   "size": "126×47",
+   "tags": [
+    "fixed layer",
+    "resize 126×47→1440×9862"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "video",
+   "size": "1440×1200",
+   "tags": [
+    "resize 0×0→1440×1200"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div#hero-canvas.hero-canvas",
+   "size": "0×0",
+   "tags": [
+    "resize 0×0→1440×1200"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-art",
+   "size": "1440×1200",
+   "tags": [
+    "resize 600×600→1440×1200",
+    "scale 0.72→1.00",
+    "fade 0→1",
+    "blur 0→8px"
+   ],
+   "scrollLinked": 0.9,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-tile",
+   "size": "0×0",
+   "tags": [
+    "resize 0×0→600×600",
+    "moveY 300px",
+    "moveX 300px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-parallax",
+   "size": "0×0",
+   "tags": [
+    "resize 0×0→600×600",
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-tile",
+   "size": "600×600",
+   "tags": [
+    "scale 0.72→1.00",
+    "fade 0→1",
+    "moveY 300px",
+    "moveX 300px",
+    "blur 0→8px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-tile",
+   "size": "600×600",
+   "tags": [
+    "scale 0.72→1.00",
+    "fade 0→1",
+    "moveY 300px",
+    "moveX 300px",
+    "blur 0→8px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-tile",
+   "size": "600×600",
+   "tags": [
+    "scale 0.72→1.00",
+    "fade 0→1",
+    "moveY 300px",
+    "moveX 300px",
+    "blur 0→8px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-tile",
+   "size": "600×600",
+   "tags": [
+    "scale 0.72→1.00",
+    "fade 0→1",
+    "moveY 300px",
+    "moveX 300px",
+    "blur 0→8px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-tile",
+   "size": "600×600",
+   "tags": [
+    "scale 0.72→1.00",
+    "fade 0→1",
+    "moveY 300px",
+    "moveX 300px",
+    "blur 0→8px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-tile",
+   "size": "600×600",
+   "tags": [
+    "scale 0.72→1.00",
+    "fade 0→1",
+    "moveY 300px",
+    "moveX 300px",
+    "blur 0→8px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-tile",
+   "size": "600×600",
+   "tags": [
+    "scale 0.72→1.00",
+    "fade 0→1",
+    "moveY 300px",
+    "moveX 300px",
+    "blur 0→8px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-tile",
+   "size": "600×600",
+   "tags": [
+    "scale 0.72→1.00",
+    "fade 0→1",
+    "moveY 300px",
+    "moveX 300px",
+    "blur 0→8px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-tile",
+   "size": "600×600",
+   "tags": [
+    "scale 0.72→1.00",
+    "fade 0→1",
+    "moveY 300px",
+    "moveX 300px",
+    "blur 0→8px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-tile",
+   "size": "600×600",
+   "tags": [
+    "scale 0.72→1.00",
+    "fade 0→1",
+    "moveY 300px",
+    "moveX 300px",
+    "blur 0→8px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-tile",
+   "size": "600×600",
+   "tags": [
+    "scale 0.72→1.00",
+    "fade 0→1",
+    "moveY 300px",
+    "moveX 300px",
+    "blur 0→8px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-tile",
+   "size": "600×600",
+   "tags": [
+    "scale 0.72→1.00",
+    "fade 0→1",
+    "moveY 300px",
+    "moveX 300px",
+    "blur 0→8px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-tile",
+   "size": "600×600",
+   "tags": [
+    "scale 0.72→1.00",
+    "fade 0→1",
+    "moveY 300px",
+    "moveX 300px",
+    "blur 0→8px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-tile",
+   "size": "600×600",
+   "tags": [
+    "scale 0.72→1.00",
+    "fade 0→1",
+    "moveY 300px",
+    "moveX 300px",
+    "blur 0→8px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-tile",
+   "size": "600×600",
+   "tags": [
+    "scale 0.72→1.00",
+    "fade 0→1",
+    "moveY 300px",
+    "moveX 300px",
+    "blur 0→8px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-tile",
+   "size": "600×600",
+   "tags": [
+    "scale 0.72→1.00",
+    "fade 0→1",
+    "moveY 300px",
+    "moveX 300px",
+    "blur 0→8px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-tile",
+   "size": "600×600",
+   "tags": [
+    "scale 0.72→1.00",
+    "fade 0→1",
+    "moveY 300px",
+    "moveX 300px",
+    "blur 0→8px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-tile",
+   "size": "600×600",
+   "tags": [
+    "scale 0.72→1.00",
+    "fade 0→1",
+    "moveY 300px",
+    "moveX 300px",
+    "blur 0→8px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-tile",
+   "size": "600×600",
+   "tags": [
+    "scale 0.72→1.00",
+    "fade 0→1",
+    "moveY 300px",
+    "moveX 300px",
+    "blur 0→8px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-tile",
+   "size": "600×600",
+   "tags": [
+    "scale 0.72→1.00",
+    "fade 0→1",
+    "moveY 300px",
+    "moveX 300px",
+    "blur 0→8px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-tile",
+   "size": "600×600",
+   "tags": [
+    "scale 0.72→1.00",
+    "fade 0→1",
+    "moveY 300px",
+    "moveX 300px",
+    "blur 0→8px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-tile",
+   "size": "600×600",
+   "tags": [
+    "scale 0.72→1.00",
+    "fade 0→1",
+    "moveY 300px",
+    "moveX 300px",
+    "blur 0→8px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-tile",
+   "size": "600×600",
+   "tags": [
+    "scale 0.72→1.00",
+    "fade 0→1",
+    "moveY 300px",
+    "moveX 300px",
+    "blur 0→8px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-tile",
+   "size": "600×600",
+   "tags": [
+    "scale 0.72→1.00",
+    "fade 0→1",
+    "moveY 300px",
+    "moveX 300px",
+    "blur 0→8px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-tile",
+   "size": "600×600",
+   "tags": [
+    "scale 0.72→1.00",
+    "fade 0→1",
+    "moveY 300px",
+    "moveX 300px",
+    "blur 0→8px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.canvas-tile",
+   "size": "600×600",
+   "tags": [
+    "scale 0.72→1.00",
+    "fade 0→1",
+    "moveY 300px",
+    "moveX 300px",
+    "blur 0→8px"
+   ],
+   "scrollLinked": 0.97,
+   "kind": "scroll-linked (scrubs both ways)"
+  }
+ ],
+ "frost": [
+  [
+   "blur(16px) | bg rgba(0, 0, 0, 0) | border 1px rgba(255, 255, 255, 0.09) | radius 999px | shadow rgba(255, 255, 255, 0.38) 0px 1px 0px 0px inset, rgba(255, 255, 255, 0.043) 0px ",
+   1
+  ]
+ ],
+ "pins": [
+  {
+   "el": "div.work-pin",
+   "runsPx": 1395,
+   "screens": 1.6,
+   "top": "0px"
+  }
+ ]
+}

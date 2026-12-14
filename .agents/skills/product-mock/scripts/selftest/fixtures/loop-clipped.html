@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>loop clipped</title>
+<style>
+  body { margin: 0; background: #f2f1e9; font: 14px/1.4 system-ui, sans-serif; color: #2c2623; }
+  .fv { padding: 40px; }
+  .stage { position: relative; width: 420px; height: 220px; background: #e4e2d6; }
+  .l { position: absolute; background: #fff; padding: 4px 8px; }
+  @keyframes out { 0%,14% { transform: translateX(0) } 30%,80% { transform: translateX(300px) } 100% { transform: translateX(0) } }
+  .a { left: 12px;  top: 12px }
+  .b { left: 12px;  top: 52px }
+  .c { left: 12px;  top: 92px }
+  .m { left: 240px; top: 160px; animation: out 4s linear infinite }
+</style>
+<figure class="fv" id="fv-clipped">
+  <div class="stage">
+    <span class="l a">Labour · this week</span>
+    <span class="l b">Turns · tonight</span>
+    <span class="l c">Offline · still taking orders</span>
+    <span class="l m">it will wait all day</span>
+  </div>
+</figure>

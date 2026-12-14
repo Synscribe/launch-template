@@ -1,0 +1,452 @@
+{
+ "url": "https://www.voiceflow.com/",
+ "ground": "rgb(253, 253, 253)",
+ "h1": {
+  "fontFamily": "\"Inter 4-be6c1e03a87dd321\", \"Inter 4-be6c1e03a87dd321 fallback: Arial\", Arial, \"Liberation Sans\", sans-serif, Arial, \"Liberation Sans\", sans-serif",
+  "fontSize": "64px",
+  "fontWeight": "510",
+  "lineHeight": "64px",
+  "letterSpacing": "-1.408px",
+  "color": "rgba(0, 0, 0, 0)"
+ },
+ "h1text": "AI agents, built like software.",
+ "h2": {
+  "fontFamily": "\"Inter 4-be6c1e03a87dd321\", \"Inter 4-be6c1e03a87dd321 fallback: Arial\", Arial, \"Liberation Sans\", sans-serif, Arial, \"Liberation Sans\", sans-serif",
+  "fontSize": "40px",
+  "fontWeight": "510",
+  "lineHeight": "42px",
+  "letterSpacing": "-0.88px",
+  "color": "rgb(16, 18, 21)"
+ },
+ "families": [
+  [
+   "Inter 4-be6c1e03a87dd321",
+   1340
+  ],
+  [
+   "JetBrains Mono-446a18bd0cb5379e",
+   265
+  ]
+ ],
+ "weights": [
+  [
+   "400",
+   1382
+  ],
+  [
+   "510",
+   165
+  ],
+  [
+   "590",
+   49
+  ],
+  [
+   "500",
+   4
+  ],
+  [
+   "600",
+   3
+  ],
+  [
+   "700",
+   2
+  ]
+ ],
+ "colors": [
+  [
+   "rgb(16, 18, 21)",
+   744
+  ],
+  [
+   "rgb(110, 113, 116)",
+   559
+  ],
+  [
+   "rgb(241, 242, 242)",
+   71
+  ],
+  [
+   "rgb(34, 34, 34)",
+   41
+  ],
+  [
+   "rgb(154, 161, 163)",
+   28
+  ],
+  [
+   "rgb(26, 30, 35)",
+   27
+  ],
+  [
+   "rgb(255, 255, 255)",
+   17
+  ],
+  [
+   "rgb(135, 191, 251)",
+   16
+  ],
+  [
+   "rgb(48, 55, 63)",
+   9
+  ],
+  [
+   "rgb(39, 84, 46)",
+   9
+  ],
+  [
+   "rgb(160, 163, 166)",
+   9
+  ],
+  [
+   "rgb(56, 117, 31)",
+   7
+  ]
+ ],
+ "sizes": [
+  [
+   "16px",
+   411
+  ],
+  [
+   "13px",
+   336
+  ],
+  [
+   "11px",
+   301
+  ],
+  [
+   "14px",
+   276
+  ],
+  [
+   "12px",
+   176
+  ],
+  [
+   "20px",
+   46
+  ],
+  [
+   "15px",
+   46
+  ],
+  [
+   "40px",
+   5
+  ],
+  [
+   "18px",
+   3
+  ],
+  [
+   "24px",
+   2
+  ],
+  [
+   "64px",
+   1
+  ],
+  [
+   "9px",
+   1
+  ]
+ ],
+ "keyframes": [
+  "vf-spin { 100% transform: rotate(360deg); }",
+  "hero-word { 100% opacity: 1; transform: none; }",
+  "hero-pop { 0% opacity: 0; transform: translateY(10px) scale(0.985); | 100% opacity: 1; transform: none; }",
+  "event-live-pulse { 0%, 100% opacity: 1; | 50% opacity: 0.35; }",
+  "promo-glow-enter { 0% opacity: 0; transform: scaleX(0.85); | 100% opacity: 0.5; transform: scaleX(1); }",
+  "v13-pass { 0% opacity: 0; background-position: 120% 0px; | 15%, 85% opacity: 1; | 100% opacity: 0; background-position: -20% 0px; }",
+  "v13-pass-hover { 0% opacity: 0; background-position: 120% 0px; | 15%, 85% opacity: 1; | 100% opacity: 0; background-position: -20% 0px; }",
+  "v13-start-belt { 0% opacity: 0; transform: translate(-10px) scale(0.6); | 35% opacity: 1; transform: translate(-3px) scale(0.9); | 60% opacity: 1; transform: translate(2px) scale(1); | 100% opacity: 0; transform: translate(10px) scale(0.8); }",
+  "v13-bg-in { 0% opacity: 0; }",
+  "v13-speaking-pulse { 0%, 100% opacity: 0.35; transform: scaleY(0.86); | 9% opacity: 0.85; transform: scaleY(1.44); | 17% opacity: 0.65; transform: scaleY(0.94); | 28% opacity: 1; transform: scaleY(1.36); | 34% opacity: 0.3; transform: scaleY(0.3); | 49% opacity: 0.65; transform: scaleY(1.18); | 53% opacity: 0.9; transfo }",
+  "v13-beam-sweep { 0% --v13-beam-a: -288deg; --v13-beam-o: 0; | 6% --v13-beam-o: 1; | 75% --v13-beam-a: calc(72deg - 60deg); --v13-beam-o: 1; animation-timing-function: cubic-bezier(0.3, 0.5, 0.2, 1); | 100% --v13-beam-a: 72deg; --v13-beam-o: 0; }",
+  "v13-rise { 0% opacity: 0; translate: 0 var(--v3-enter-rise); filter: blur(4px); }",
+  "v13-rise-move { 0% translate: 0 var(--v3-enter-rise); }",
+  "v3-status-spin { 100% transform: rotate(360deg); }",
+  "pp-chip-in { 0% opacity: 0; }",
+  "pp-word-in { 0% opacity: 0; filter: blur(4px); }",
+  "pp-dot { 0%, 45%, 100% background: var(--v3-preview-thinking-off); | 15% background: var(--v3-preview-thinking-on); }",
+  "pp-wave { 0% background-position: 100% 0px; | 100% background-position: -100% 0px; }",
+  "pp-call-bar { 100% scale: 1 0.35; }",
+  "pp-nub { 0%, 45%, 100% background: var(--v3-preview-nub-off); | 15% background: var(--v3-preview-accent); }",
+  "pp-pixels { 100% opacity: 0.2; }",
+  "pp-speak { 0%, 100% opacity: 0.35; transform: scaleY(0.86); | 9% opacity: 0.85; transform: scaleY(1.44); | 17% opacity: 0.65; transform: scaleY(0.94); | 28% opacity: 1; transform: scaleY(1.36); | 34% opacity: 0.3; transform: scaleY(0.3); | 49% opacity: 0.65; transform: scaleY(1.18); | 53% opacity: 0.9; transfo }",
+  "v13-msg-in { 0% opacity: 0; }",
+  "v13-pv-in { 0% opacity: 0; }",
+  "v13-int-drift { 0% transform: translate(0px); | 100% transform: translate(-50%); }",
+  "vf-event-toast-slide { 0% opacity: 0; transform: translateY(100%); | 100% opacity: 1; transform: translateY(0px); }",
+  "agent-toast-slide { 0% opacity: 0; transform: translateY(100%); | 100% opacity: 1; transform: translateY(0px); }",
+  "slideBottom { 0% transform: translateY(100%); | 100% transform: translateY(0px); }",
+  "slideTop { 0% transform: translateY(-100%); | 100% transform: translateY(0px); }",
+  "slideBottomCenter { 0% transform: translateY(100%) translate(-50%); | 100% transform: translateY(0px) translate(-50%); }",
+  "slideTopCenter { 0% transform: translateY(100%) translate(-50%); | 100% transform: translateY(0px) translate(-50%); }",
+  "slideBottomCenterFloating { 0% transform: translateY(100%) translate(-50%); | 100% transform: translateY(-20%) translate(-50%); }",
+  "slideTopCenterFloating { 0% transform: translateY(100%) translate(-50%); | 100% transform: translateY(-20%) translate(-50%); }",
+  "slideCenter { 0% transform: translate(-50%, 250%); opacity: 0; | 100% transform: translate(-50%, -50%); opacity: 1; }",
+  "slideLeft { 0% transform: translate(-200%); | 100% transform: translateY(0px); }",
+  "slideRight { 0% transform: translate(200%); | 100% transform: translateY(0px); }",
+  "fadeIn { 0% opacity: 0; | 100% opacity: 1; }",
+  "popCenter { 0% transform: translate(-50%, -50%) scale(0); | 50% transform: translate(-50%, -50%) scale(1.2); | 100% transform: translate(-50%, -50%) scale(1); }",
+  "popBottom { 0% transform: scale(0); | 50% transform: scale(1.2); | 100% transform: scale(1); }",
+  "popTop { 0% transform: scale(0); | 50% transform: scale(1.2); | 100% transform: scale(1); }",
+  "popBottomCenter { 0% transform: translate(-50%) scale(0); | 50% transform: translate(-50%) scale(1.2); | 100% transform: translate(-50%) scale(1); }",
+  "popTopCenter { 0% transform: translate(-50%) scale(0); | 50% transform: translate(-50%) scale(1.2); | 100% transform: translate(-50%) scale(1); }",
+  "popBottomCenterFloating { 0% transform: translate(-50%) translateY(-20%) scale(0); | 50% transform: translate(-50%) translateY(-20%) scale(1.2); | 100% transform: translate(-50%) translateY(-20%) scale(1); }",
+  "popTopCenterFloating { 0% transform: translate(-50%) translateY(-20%) scale(0); | 50% transform: translate(-50%) translateY(-20%) scale(1.2); | 100% transform: translate(-50%) translateY(-20%) scale(1); }"
+ ],
+ "fontfaces": [
+  "\"Fira Code-3bf965ca37a74b48\" w300 700",
+  "\"Fira Code-3bf965ca37a74b48 fallback: Courier New\" w300 700",
+  "\"UCity Pro-8cd2cb40d9534eaf\" w400",
+  "\"UCity Pro-8cd2cb40d9534eaf\" w600",
+  "\"UCity Pro-8cd2cb40d9534eaf\" w700",
+  "\"UCity Pro-8cd2cb40d9534eaf fallback: Arial\" w400",
+  "\"UCity Pro-8cd2cb40d9534eaf fallback: Arial\" w600",
+  "\"UCity Pro-8cd2cb40d9534eaf fallback: Arial Bold\" w700",
+  "\"Inter 4-be6c1e03a87dd321\" w100 900",
+  "\"Inter 4-be6c1e03a87dd321 fallback: Arial\" w100 900",
+  "\"JetBrains Mono-446a18bd0cb5379e\" w100 800",
+  "\"JetBrains Mono-446a18bd0cb5379e fallback: Courier New\" w100 800"
+ ],
+ "animations": [
+  [
+   "pp-nub 1.2s ease-in-out xinfinite",
+   27
+  ],
+  [
+   "pp-dot 1.2s ease-in-out xinfinite",
+   24
+  ],
+  [
+   "v13-rise 0.32s ease-out x1",
+   5
+  ],
+  [
+   "v13-speaking-pulse 2.5s ease-in-out xinfinite",
+   4
+  ],
+  [
+   "v3-status-spin 0.9s linear xinfinite",
+   4
+  ],
+  [
+   "pp-speak 2.5s ease-in-out xinfinite",
+   4
+  ],
+  [
+   "v13-rise-move 0.32s ease-out x1",
+   2
+  ],
+  [
+   "v13-start-belt 1.6s linear xinfinite",
+   2
+  ],
+  [
+   "v13-pv-in 0.2s cubic-bezier(0, 0, 0.2, 1) x1",
+   2
+  ],
+  [
+   "v13-int-drift 60s linear xinfinite",
+   2
+  ],
+  [
+   "pp-wave 2.2s linear xinfinite",
+   2
+  ],
+  [
+   "v13-speaking-pulse 2.1s ease-in-out xinfinite",
+   1
+  ]
+ ],
+ "transitions": [
+  [
+   "opacity | 0.15s | cubic-bezier(0, 0, 0.2, 1)",
+   36
+  ],
+  [
+   "color | 0.15s | cubic-bezier(0.4, 0, 0.2, 1)",
+   31
+  ],
+  [
+   "background-color, color | 0.15s, 0.15s | cubic-bezier(0.4, 0, 0.2, 1), cubic-bezier(0.4, 0, 0.2, 1)",
+   29
+  ],
+  [
+   "background-color | 0.15s | cubic-bezier(0.4, 0, 0.2, 1)",
+   23
+  ],
+  [
+   "background-color | 0.15s | ease",
+   21
+  ],
+  [
+   "color | 0.15s | ease-out",
+   20
+  ],
+  [
+   "all | 0.3s | ease",
+   15
+  ],
+  [
+   "opacity, filter, translate | 0.48s, 0.48s, 0.48s | cubic-bezier(0, 0, 0.2, 1), cubic-bezier(0, 0, 0.2, 1), cubic-bezier(0, 0, 0.2, 1)",
+   14
+  ],
+  [
+   "background-color, color, box-shadow, transform | 0.15s, 0.15s, 0.15s, 0.15s | cubic-bezier(0.4, 0, 0.2, 1), cubic-bezier(0.4, 0, 0.2, 1), cubic-bezier(0.4, 0, 0.2, 1), cubic-bezier(0.4, 0, 0.2, 1)",
+   12
+  ],
+  [
+   "color, background-color | 0.15s, 0.15s | cubic-bezier(0.4, 0, 0.2, 1), cubic-bezier(0.4, 0, 0.2, 1)",
+   10
+  ],
+  [
+   "opacity | 0.15s | ease-out",
+   8
+  ],
+  [
+   "background-color, color, box-shadow | 0.15s, 0.15s, 0.15s | ease, ease, ease",
+   8
+  ]
+ ],
+ "looping": [
+  "v13-start-belt 1.6s linear xinfinite",
+  "v13-speaking-pulse 2.5s ease-in-out xinfinite",
+  "v13-speaking-pulse 2.1s ease-in-out xinfinite",
+  "v13-speaking-pulse 2.3s ease-in-out xinfinite",
+  "v13-speaking-pulse 2.4s ease-in-out xinfinite",
+  "v13-speaking-pulse 2s ease-in-out xinfinite",
+  "v13-speaking-pulse 2.2s ease-in-out xinfinite",
+  "pp-nub 1.2s ease-in-out xinfinite",
+  "v3-status-spin 0.9s linear xinfinite",
+  "pp-speak 2.5s ease-in-out xinfinite",
+  "pp-speak 2.1s ease-in-out xinfinite",
+  "pp-speak 2.3s ease-in-out xinfinite",
+  "pp-speak 2.4s ease-in-out xinfinite",
+  "pp-speak 2s ease-in-out xinfinite",
+  "pp-speak 2.2s ease-in-out xinfinite",
+  "v13-int-drift 60s linear xinfinite",
+  "pp-dot 1.2s ease-in-out xinfinite",
+  "pp-wave 2.2s linear xinfinite"
+ ],
+ "willChange": 0,
+ "sticky": 1,
+ "sections": [
+  "16px/16px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "16px/16px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "16px/16px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "16px/16px",
+  "0px/0px",
+  "0px/0px"
+ ],
+ "surfaces": [
+  {
+   "cls": "v13-hero-well.astro-kbqgnbug",
+   "w": 1200,
+   "radius": "22px",
+   "bg": "color(srgb 0.964078 0.964706 0.96549)",
+   "shadow": "rgba(0, 0, 0, 0.075) 0px 0px 0px 0.5px inset",
+   "border": "0px none rgb(16, 18, 21)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "v13-platform-card.astro-dnirlh5i",
+   "w": 760,
+   "radius": "20px",
+   "bg": "rgb(255, 255, 255)",
+   "shadow": "rgba(16, 18, 21, 0.125) 0px 0px 0px 0.5px, rgba(0, 0, 0, 0.04) 0px 1px 1px 0px, rgba(0, 0, 0, 0.04) 0px 2px 4px 0px",
+   "border": "0px none rgb(16, 18, 21)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "pp-card.pp-week.astro-t4e6m63u",
+   "w": 709,
+   "radius": "12px",
+   "bg": "rgb(255, 255, 255)",
+   "shadow": "rgba(0, 0, 0, 0.125) 0px 0px 0px 0.5px, rgba(0, 0, 0, 0.04) 0px 1px 1px 0px, rgba(0, 0, 0, 0.04) 0px 2px 4px 0px",
+   "border": "0px none rgb(16, 18, 21)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "v13-start-field.astro-3igcul7d",
+   "w": 548,
+   "radius": "12px",
+   "bg": "rgb(255, 255, 255)",
+   "shadow": "rgba(16, 18, 21, 0.01) 0px 1px 3px 1px, rgba(16, 18, 21, 0.08) 0px 4px 8px -6px, rgba(16, 18, 21, 0.08) 0px 1px 5px -4px, rgba(16, 18, 21, 0.04) 0px 0px 0px 1px, rgba(16, 18, 21, 0.02) 0px 1px 0px 0px",
+   "border": "0px none rgb(16, 18, 21)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "pp-card.pp-finding.astro-t4e6m63u",
+   "w": 352,
+   "radius": "12px",
+   "bg": "rgb(255, 255, 255)",
+   "shadow": "rgba(0, 0, 0, 0.125) 0px 0px 0px 0.5px, rgba(0, 0, 0, 0.04) 0px 1px 1px 0px, rgba(0, 0, 0, 0.04) 0px 2px 4px 0px",
+   "border": "0px none rgb(16, 18, 21)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "pp-card.pp-finding.astro-t4e6m63u",
+   "w": 352,
+   "radius": "12px",
+   "bg": "rgb(255, 255, 255)",
+   "shadow": "rgba(0, 0, 0, 0.125) 0px 0px 0px 0.5px, rgba(0, 0, 0, 0.04) 0px 1px 1px 0px, rgba(0, 0, 0, 0.04) 0px 2px 4px 0px",
+   "border": "0px none rgb(16, 18, 21)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "pp-card.pp-finding.astro-t4e6m63u",
+   "w": 352,
+   "radius": "12px",
+   "bg": "rgb(255, 255, 255)",
+   "shadow": "rgba(0, 0, 0, 0.125) 0px 0px 0px 0.5px, rgba(0, 0, 0, 0.04) 0px 1px 1px 0px, rgba(0, 0, 0, 0.04) 0px 2px 4px 0px",
+   "border": "0px none rgb(16, 18, 21)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "pp-card.pp-finding.astro-t4e6m63u",
+   "w": 352,
+   "radius": "12px",
+   "bg": "rgb(255, 255, 255)",
+   "shadow": "rgba(0, 0, 0, 0.125) 0px 0px 0px 0.5px, rgba(0, 0, 0, 0.04) 0px 1px 1px 0px, rgba(0, 0, 0, 0.04) 0px 2px 4px 0px",
+   "border": "0px none rgb(16, 18, 21)",
+   "backdrop": "none"
+  }
+ ],
+ "docHeight": 6168,
+ "probed": 51,
+ "revealed": [
+  {
+   "cls": "v13-int-row.astro-ptnu7y4f",
+   "fromOpacity": "1",
+   "fromTransform": "matrix(1, 0, 0, 1, -98.4838, 0)",
+   "fromFilter": "none"
+  },
+  {
+   "cls": "v13-int-row.is-reverse",
+   "fromOpacity": "1",
+   "fromTransform": "matrix(1, 0, 0, 1, -1203.88, 0)",
+   "fromFilter": "none"
+  }
+ ],
+ "revealedCount": 2
+}

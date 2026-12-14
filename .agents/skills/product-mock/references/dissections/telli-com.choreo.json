@@ -1,0 +1,349 @@
+{
+ "url": "https://www.telli.com/",
+ "maxScroll": 6121,
+ "steps": 40,
+ "tagged": 302,
+ "scroller": "window",
+ "moverCount": 179,
+ "movers": [
+  {
+   "el": "div",
+   "size": "371×79",
+   "tags": [
+    "resize 371×79→1440×1047"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.mx-auto.box-border",
+   "size": "371×101",
+   "tags": [
+    "resize 371×101→1440×1046"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "section#usecases.scroll-mt-24.overflow-hidden",
+   "size": "371×240",
+   "tags": [
+    "resize 371×128→1440×1047"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.pointer-events-none.absolute",
+   "size": "1440×787",
+   "tags": [
+    "resize 384×70→1440×787"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.grid.grid-cols-1",
+   "size": "1200×108",
+   "tags": [
+    "resize 437×75→1440×787"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "section#api-tabs.scroll-mt-24",
+   "size": "527×74",
+   "tags": [
+    "resize 527×52→1440×786"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.absolute.inset-x-0",
+   "size": "1440×787",
+   "tags": [
+    "resize 384×293→1440×787"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.-mb-px.-mr-px",
+   "size": "227×74",
+   "tags": [
+    "resize 227×74→1199×612"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.h-full",
+   "size": "227×74",
+   "tags": [
+    "resize 227×74→1198×611"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.h-full",
+   "size": "227×74",
+   "tags": [
+    "resize 227×74→1198×611"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.mx-auto.box-border",
+   "size": "600×453",
+   "tags": [
+    "resize 600×128→1440×786"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div#radix-_R_24ckq_-content-1.ring-offset-background.foc",
+   "size": "300×174",
+   "tags": [
+    "resize 300×174→1198×611"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div#radix-_R_24ckq_-content-2.ring-offset-background.foc",
+   "size": "300×181",
+   "tags": [
+    "resize 300×181→1198×611"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.h-full.overflow-hidden",
+   "size": "300×181",
+   "tags": [
+    "resize 300×181→1198×611"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.flex.items-center",
+   "size": "1126×52",
+   "tags": [
+    "resize 180×52→1126×420"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "article.relative.flex",
+   "size": "384×118",
+   "tags": [
+    "resize 384×118→1199×612"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.chat-bubble.flex",
+   "size": "1256×460",
+   "tags": [
+    "resize 384×70→1256×460"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.h-full",
+   "size": "527×74",
+   "tags": [
+    "resize 527×74→1198×611"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.relative.flex",
+   "size": "1198×611",
+   "tags": [
+    "resize 527×74→1198×611"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "article.relative.flex",
+   "size": "1198×611",
+   "tags": [
+    "resize 527×74→1198×611"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "img.h-full.w-full",
+   "size": "437×75",
+   "tags": [
+    "resize 437×75→1198×460"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div#radix-_R_24ckq_-content-3.ring-offset-background.foc",
+   "size": "599×288",
+   "tags": [
+    "resize 599×112→1198×611"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.flex.flex-col",
+   "size": "527×420",
+   "tags": [
+    "resize 527×75→1200×420"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.relative.grid",
+   "size": "527×74",
+   "tags": [
+    "resize 527×74→1198×420"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.h-20.border-x",
+   "size": "599×452",
+   "tags": [
+    "resize 599×128→1256×452"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.mx-auto.box-border",
+   "size": "599×320",
+   "tags": [
+    "resize 599×128→1256×421"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.relative.flex",
+   "size": "1199×612",
+   "tags": [
+    "resize 599×288→1199×612"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div#radix-_R_4nckq_-content-1.ring-offset-background.foc",
+   "size": "1200×128",
+   "tags": [
+    "resize 1200×128→1440×787"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.h-full.w-full",
+   "size": "1199×612",
+   "tags": [
+    "resize 599×320→1199×612"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.relative.flex",
+   "size": "1199×612",
+   "tags": [
+    "resize 599×320→1199×612"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.relative.flex",
+   "size": "1198×611",
+   "tags": [
+    "resize 599×320→1198×611"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.border-x.border-border",
+   "size": "527×420",
+   "tags": [
+    "resize 527×259→1256×420"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "article.relative.flex",
+   "size": "599×288",
+   "tags": [
+    "resize 527×74→1199×288"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.text-left",
+   "size": "1256×108",
+   "tags": [
+    "resize 437×75→1256×108"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div#radix-_R_4nckq_-content-0.ring-offset-background.foc",
+   "size": "1256×128",
+   "tags": [
+    "resize 1256×128→1440×787"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.relative.my-auto",
+   "size": "600×434",
+   "tags": [
+    "resize 600×118→1126×434"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  }
+ ],
+ "frost": [
+  [
+   "blur(8px) | bg oklab(0.264 0 0 / 0.07) | border 0px oklch(0.92 0.011 75.357) | radius 3.35544e+07px | shadow none",
+   7
+  ],
+  [
+   "blur(8px) | bg oklab(0 0 0 / 0.35) | border 0px oklch(0.92 0.011 75.357) | radius 3.35544e+07px | shadow none",
+   6
+  ],
+  [
+   "blur(5px) | bg oklch(0.985 0.007 88.6) | border 0px oklch(0.92 0.011 75.357) | radius 0px | shadow none",
+   1
+  ]
+ ],
+ "pins": []
+}

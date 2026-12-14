@@ -1,0 +1,348 @@
+{
+ "url": "https://littlebird.ai/",
+ "maxScroll": 16092,
+ "steps": 40,
+ "tagged": 346,
+ "scroller": "window",
+ "moverCount": 62,
+ "movers": [
+  {
+   "el": "div.fd-open",
+   "size": "388×226",
+   "tags": [
+    "resize 0×0→388×226"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.fd-card.fd-hr",
+   "size": "440×276",
+   "tags": [
+    "resize 440×50→440×276",
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.85,
+   "kind": "mixed"
+  },
+  {
+   "el": "div.fd-draft",
+   "size": "388×83",
+   "tags": [
+    "resize 0×0→388×83"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.fd-msg",
+   "size": "388×69",
+   "tags": [
+    "resize 0×0→388×69"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "span.r9-rec",
+   "size": "150×56",
+   "tags": [
+    "fade 0→1",
+    "moveY 14px"
+   ],
+   "scrollLinked": 0.36,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "div.v2-card",
+   "size": "780×197",
+   "tags": [
+    "fade 0→1",
+    "moveY 12px"
+   ],
+   "scrollLinked": 0.95,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "figure.fd-fig",
+   "size": "528×728",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.9,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div#a2-brf.a2-mp",
+   "size": "464×348",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.72,
+   "kind": "mixed"
+  },
+  {
+   "el": "p.lead",
+   "size": "528×63",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.9,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.a2-mp-meta",
+   "size": "424×67",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.62,
+   "kind": "mixed"
+  },
+  {
+   "el": "ul",
+   "size": "424×50",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.59,
+   "kind": "mixed"
+  },
+  {
+   "el": "ul",
+   "size": "424×50",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.56,
+   "kind": "mixed"
+  },
+  {
+   "el": "h2#fd-h",
+   "size": "466×99",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.9,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "span",
+   "size": "363×52",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.87,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "figure.hw-card.hw-note",
+   "size": "780×285",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.87,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.v2-how-add.v2-b",
+   "size": "780×264",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.87,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "span",
+   "size": "331×52",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.87,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.ms-bub.ms-sent",
+   "size": "290×58",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.87,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.ms-bub.ms-recv",
+   "size": "290×58",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.87,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.ms-bub.ms-recv",
+   "size": "290×80",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.87,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.a2-dcard.r10-card",
+   "size": "664×422",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.92,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.a2-dbody",
+   "size": "664×222",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.95,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.r10-cb",
+   "size": "664×53",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.95,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.r9-rrow.r9-new",
+   "size": "211×56",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.79,
+   "kind": "mixed"
+  },
+  {
+   "el": "div.a2-mhead",
+   "size": "580×63",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.74,
+   "kind": "mixed"
+  },
+  {
+   "el": "div.r9-rcard",
+   "size": "580×166",
+   "tags": [
+    "fade 0→1"
+   ],
+   "scrollLinked": 0.72,
+   "kind": "mixed"
+  },
+  {
+   "el": "body.home-body",
+   "size": "1440×16992",
+   "tags": [
+    "resize 1440×16992→1440×17239"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "section.section_footer",
+   "size": "1440×764",
+   "tags": [
+    "resize 1440×764→1440×1011"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "a.a2-phb.r6-done",
+   "size": "296×64",
+   "tags": [
+    "fade 0.6→1"
+   ],
+   "scrollLinked": 0.9,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "figure.a2-pq.r6-done",
+   "size": "460×230",
+   "tags": [
+    "fade 0.6→1"
+   ],
+   "scrollLinked": 0.77,
+   "kind": "mixed"
+  },
+  {
+   "el": "figure.a2-pq.r6-done",
+   "size": "460×230",
+   "tags": [
+    "fade 0.6→1"
+   ],
+   "scrollLinked": 0.77,
+   "kind": "mixed"
+  },
+  {
+   "el": "details.r6-done",
+   "size": "630×65",
+   "tags": [
+    "fade 0.6→1"
+   ],
+   "scrollLinked": 0.13,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "details.r6-done",
+   "size": "630×65",
+   "tags": [
+    "fade 0.6→1"
+   ],
+   "scrollLinked": 0.13,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "details.r6-done",
+   "size": "630×65",
+   "tags": [
+    "fade 0.6→1"
+   ],
+   "scrollLinked": 0.13,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "details.r6-done",
+   "size": "630×65",
+   "tags": [
+    "fade 0.6→1"
+   ],
+   "scrollLinked": 0.1,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "details.r6-done",
+   "size": "630×65",
+   "tags": [
+    "fade 0.6→1"
+   ],
+   "scrollLinked": 0.1,
+   "kind": "one-shot (stays once played)"
+  }
+ ],
+ "frost": [
+  [
+   "blur(0px) | bg rgba(0, 0, 0, 0) | border 0px rgb(0, 0, 0) | radius 0px | shadow none",
+   1
+  ],
+  [
+   "blur(4px) | bg rgba(255, 252, 240, 0.6) | border 1px rgba(27, 28, 21, 0.14) | radius 26px | shadow rgba(60, 70, 30, 0.45) 0px 50px 100px -60px",
+   1
+  ]
+ ],
+ "pins": []
+}

@@ -1,0 +1,78 @@
+{
+  "pageHeight": 1000,
+  "linkCount": 3,
+  "chosen": {
+    "tag": "div",
+    "cls": "w-full max-w-3xl",
+    "byFallback": true,
+    "fromBottom": -156,
+    "candidates": 4
+  },
+  "footer": {
+    "height": 120,
+    "share": 12,
+    "width": 768,
+    "widthShare": 0.53
+  },
+  "wordmark": {
+    "inFooter": {
+      "px": 20,
+      "text": "The new Surf browser shows why every",
+      "family": "Switzer",
+      "weight": "400",
+      "em": 0
+    },
+    "biggestHeadingOnPage": {
+      "px": 60,
+      "text": "Elevate your thinking."
+    },
+    "ratio": 0.33
+  },
+  "columns": {
+    "count": 0,
+    "looseLinks": 3,
+    "widths": [],
+    "sameWidth": false,
+    "detail": [],
+    "track": null
+  },
+  "rhythm": {
+    "medianGaps": []
+  },
+  "ground": {
+    "body": "rgb(255, 255, 255)",
+    "footer": "rgb(255, 255, 255)",
+    "changes": false
+  },
+  "legal": null,
+  "images": [
+    {
+      "tag": "svg",
+      "box": "150\u00d734",
+      "ratio": 4.42,
+      "share": 0.1,
+      "objectFit": "fill",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "150\u00d748",
+      "ratio": 3.13,
+      "share": 0.1,
+      "objectFit": "fill",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "120\u00d748",
+      "ratio": 2.5,
+      "share": 0.08,
+      "objectFit": "fill",
+      "role": "link/logo"
+    }
+  ],
+  "types": [
+    "3\u00d7 Switzer 20px w400 0em \u2014 \"The new Surf browser shows w\""
+  ],
+  "_url": "https://deta.surf/"
+}

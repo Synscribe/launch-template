@@ -1,0 +1,216 @@
+{
+ "url": "https://www.voiceflow.com/",
+ "maxScroll": 5268,
+ "steps": 40,
+ "tagged": 169,
+ "scroller": "window",
+ "moverCount": 20,
+ "movers": [
+  {
+   "el": "div.v13-feature.astro-dnirlh5i",
+   "size": "736×572",
+   "tags": [
+    "resize 0×0→736×572"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.pp.has-ground",
+   "size": "736×480",
+   "tags": [
+    "resize 0×0→736×480"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.pp-route.is-fan",
+   "size": "688×200",
+   "tags": [
+    "resize 0×0→688×200"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.v13-feature-copy.astro-dnirlh5i",
+   "size": "736×80",
+   "tags": [
+    "resize 0×0→736×80"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.pp-route-stage.is-fan",
+   "size": "536×200",
+   "tags": [
+    "resize 0×0→536×200"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "header.site-nav.astro-zddf7e5k",
+   "size": "1440×65",
+   "tags": [
+    "pinned 5005px (5.6 screens)"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "span.pp-route-msg.is-fan",
+   "size": "220×79",
+   "tags": [
+    "resize 0×0→220×79"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.pp-route-node.is-agent",
+   "size": "220×71",
+   "tags": [
+    "resize 0×0→220×71"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.v13-voice-glow.astro-kbqgnbug",
+   "size": "312×192",
+   "tags": [
+    "fade 0→0.7"
+   ],
+   "scrollLinked": 0.9,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "i.astro-kbqgnbug",
+   "size": "312×192",
+   "tags": [
+    "fade 0.3→1"
+   ],
+   "scrollLinked": 0.15,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "i.astro-kbqgnbug",
+   "size": "312×192",
+   "tags": [
+    "fade 0.3→1"
+   ],
+   "scrollLinked": 0.26,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "i.astro-kbqgnbug",
+   "size": "312×192",
+   "tags": [
+    "fade 0.3→1"
+   ],
+   "scrollLinked": 0.08,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "i.astro-kbqgnbug",
+   "size": "312×192",
+   "tags": [
+    "fade 0.3→0.99"
+   ],
+   "scrollLinked": 0.21,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "i.astro-kbqgnbug",
+   "size": "312×192",
+   "tags": [
+    "fade 0.3→0.99"
+   ],
+   "scrollLinked": 0.26,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "i.astro-kbqgnbug",
+   "size": "312×192",
+   "tags": [
+    "fade 0.3→0.97"
+   ],
+   "scrollLinked": 0.23,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "i.astro-kbqgnbug",
+   "size": "312×192",
+   "tags": [
+    "fade 0.3→0.96"
+   ],
+   "scrollLinked": 0.08,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "i.astro-kbqgnbug",
+   "size": "312×192",
+   "tags": [
+    "fade 0.31→0.93"
+   ],
+   "scrollLinked": 0.15,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "i.astro-kbqgnbug",
+   "size": "312×192",
+   "tags": [
+    "fade 0.33→0.9"
+   ],
+   "scrollLinked": 0.31,
+   "kind": "one-shot (stays once played)"
+  },
+  {
+   "el": "div.v13-int-row.astro-ptnu7y4f",
+   "size": "2888×64",
+   "tags": [
+    "moveX 278px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  },
+  {
+   "el": "div.v13-int-row.is-reverse",
+   "size": "2584×64",
+   "tags": [
+    "moveX 249px"
+   ],
+   "scrollLinked": 1,
+   "kind": "scroll-linked (scrubs both ways)"
+  }
+ ],
+ "frost": [
+  [
+   "blur(12px) | bg rgba(0, 0, 0, 0.32) | border 0px rgb(255, 255, 255) | radius 9999px | shadow none",
+   2
+  ],
+  [
+   "blur(12px) | bg rgba(253, 253, 253, 0.9) | border 0px rgb(110, 113, 116) | radius 0px | shadow none",
+   1
+  ],
+  [
+   "blur(24px) | bg rgba(26, 30, 35, 0.6) | border 0px rgb(110, 113, 116) | radius 12px | shadow none",
+   1
+  ],
+  [
+   "blur(24px) | bg rgba(26, 30, 35, 0.6) | border 0px rgb(56, 65, 74) | radius 12px | shadow none",
+   1
+  ]
+ ],
+ "pins": [
+  {
+   "el": "header.site-nav.astro-zddf7e5k",
+   "runsPx": 6103,
+   "screens": 6.8,
+   "top": "0px"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+  "url": "http://localhost:3100/dev/<client>/gallery",
+  "cellSelector": "[id^='gallery-']",
+  "idPrefix": "gallery-",
+  "scopeSelector": ".client-scope",
+  "wordBudget": 70,
+  "allowedRadii": [
+    "26px",
+    "18px",
+    "11px",
+    "3px",
+    "999px",
+    "50%"
+  ],
+  "liveCellSelector": "[data-visual-id]"
+}

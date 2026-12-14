@@ -1,0 +1,335 @@
+{
+ "url": "https://unitedcarriers.com/",
+ "ground": "rgb(255, 255, 255)",
+ "h1": {
+  "fontFamily": "\"BT Steinhart\", Arial, sans-serif",
+  "fontSize": "80px",
+  "fontWeight": "700",
+  "lineHeight": "84px",
+  "letterSpacing": "normal",
+  "color": "rgb(255, 255, 255)"
+ },
+ "h1text": "EVERY\nLEG OF THE JOURNEY",
+ "h2": {
+  "fontFamily": "\"BT Steinhart\", Arial, sans-serif",
+  "fontSize": "80px",
+  "fontWeight": "700",
+  "lineHeight": "84px",
+  "letterSpacing": "normal",
+  "color": "rgb(17, 17, 17)"
+ },
+ "families": [
+  [
+   "Helvetica Neue",
+   1076
+  ],
+  [
+   "BT Steinhart Mono",
+   167
+  ],
+  [
+   "BT Steinhart",
+   87
+  ],
+  [
+   "sans-serif",
+   12
+  ]
+ ],
+ "weights": [
+  [
+   "400",
+   1155
+  ],
+  [
+   "500",
+   119
+  ],
+  [
+   "700",
+   68
+  ]
+ ],
+ "colors": [
+  [
+   "rgb(17, 17, 17)",
+   554
+  ],
+  [
+   "rgb(255, 255, 255)",
+   211
+  ],
+  [
+   "rgba(17, 17, 17, 0.72)",
+   152
+  ],
+  [
+   "rgba(255, 255, 255, 0.6)",
+   117
+  ],
+  [
+   "rgba(255, 255, 255, 0.24)",
+   92
+  ],
+  [
+   "rgba(17, 17, 17, 0.16)",
+   77
+  ],
+  [
+   "rgba(255, 255, 255, 0.7)",
+   60
+  ],
+  [
+   "rgba(17, 17, 17, 0.4)",
+   44
+  ],
+  [
+   "rgba(17, 17, 17, 0.88)",
+   15
+  ],
+  [
+   "rgb(0, 0, 0)",
+   12
+  ],
+  [
+   "rgb(0, 22, 203)",
+   7
+  ],
+  [
+   "rgba(0, 0, 0, 0)",
+   1
+  ]
+ ],
+ "sizes": [
+  [
+   "13.3333px",
+   1049
+  ],
+  [
+   "10px",
+   90
+  ],
+  [
+   "8.33333px",
+   75
+  ],
+  [
+   "20px",
+   27
+  ],
+  [
+   "26.6667px",
+   24
+  ],
+  [
+   "60px",
+   17
+  ],
+  [
+   "11.6667px",
+   16
+  ],
+  [
+   "24px",
+   12
+  ],
+  [
+   "7.5px",
+   11
+  ],
+  [
+   "23.3333px",
+   8
+  ],
+  [
+   "133.333px",
+   6
+  ],
+  [
+   "80px",
+   2
+  ]
+ ],
+ "keyframes": [
+  "spin { 0% transform: rotate(0deg); | 100% transform: rotate(360deg); }",
+  "marquee { 0% transform: translateX(0px); | 100% transform: translateX(-100%); }",
+  "wave { 0% width: 50%; height: 50%; opacity: 0; | 20%, 80% opacity: 0.65; | 60% opacity: 1; | 90% opacity: 0.9; | 100% opacity: 0; width: 120%; height: 120%; }",
+  "in-icon { 0% transform: scale(1); color: rgb(55, 55, 55); | 20% transform: scale(0.8); color: rgb(55, 55, 55); | 60% transform: scale(2.4); color: var(--_color---content--main); | 100% transform: scale(2); color: var(--_color---content--main); }",
+  "out-icon { 0% transform: scale(2); color: var(--_color---content--main); | 20% transform: scale(2.2); color: rgb(55, 55, 55); | 100% color: rgb(55, 55, 55); transform: scale(1); }",
+  "wave { 0% transform: scale(1); opacity: 0; | 20%, 80% opacity: 0.65; | 60% opacity: 1; | 100% transform: scale(3); opacity: 0; }",
+  "in-icon-new { 0% transform: scale(0.5); color: rgb(55, 55, 55); | 20% transform: scale(0.35); color: rgb(55, 55, 55); | 60% transform: scale(0.8); color: var(--_color---content--main); | 100% transform: scale(1); color: var(--_color---content--main); }",
+  "out-icon-new { 0% transform: scale(1); color: var(--_color---content--main); | 20% transform: scale(1.2); color: rgb(55, 55, 55); | 100% color: rgb(55, 55, 55); transform: scale(0.4); }",
+  "out-icon-new-services { 0% transform: scale(1); color: var(--_color---content--main); | 20% transform: scale(1.2); color: rgb(55, 55, 55); | 100% color: rgb(217, 217, 217); transform: scale(0.4); }",
+  "spin-wheel { 0% transform: rotate(0deg); | 100% transform: rotate(360deg); }",
+  "world-wide-dot { 0% transform: scale(0); color: rgb(55, 55, 55); | 50% transform: scale(1); color: rgb(55, 55, 55); | 100% transform: scale(0); color: var(--_color---content--main); }"
+ ],
+ "fontfaces": [
+  "webflow-icons w400",
+  "\"BT Steinhart\" w500",
+  "\"BT Steinhart\" w700",
+  "\"Helvetica Neue\" w500",
+  "\"Helvetica Neue\" w400",
+  "\"BT Steinhart Mono\" w400"
+ ],
+ "animations": [
+  [
+   "world-wide-dot 3s cubic-bezier(0.445, 0.05, 0.55, 0.95) xinfinite",
+   53
+  ],
+  [
+   "marquee 8s linear xinfinite",
+   6
+  ],
+  [
+   "wave 15s linear xinfinite",
+   1
+  ]
+ ],
+ "transitions": [
+  [
+   "transform | 0.7s | cubic-bezier(0.22, 1, 0.36, 1)",
+   96
+  ],
+  [
+   "opacity | 0.3s | cubic-bezier(0.445, 0.05, 0.55, 0.95)",
+   72
+  ],
+  [
+   "background-color | 0.4s | ease",
+   34
+  ],
+  [
+   "color | 0.3s | ease",
+   32
+  ],
+  [
+   "background-color | 0.3s | ease",
+   16
+  ],
+  [
+   "color | 0.4s | ease",
+   15
+  ],
+  [
+   "color, background-color | 0.5s, 0.5s | ease, ease",
+   15
+  ],
+  [
+   "transform | 0.45s | cubic-bezier(0.445, 0.05, 0.55, 0.95)",
+   15
+  ],
+  [
+   "border-color, background-color, color | 0.4s, 0.4s, 0.4s | ease, ease, ease",
+   9
+  ],
+  [
+   "transform | 0.4s | ease",
+   8
+  ],
+  [
+   "opacity | 0.4s | ease",
+   6
+  ],
+  [
+   "transform | 0.45s | ease",
+   3
+  ]
+ ],
+ "looping": [
+  "marquee 8s linear xinfinite",
+  "wave 15s linear xinfinite",
+  "world-wide-dot 3s cubic-bezier(0.445, 0.05, 0.55, 0.95) xinfinite"
+ ],
+ "willChange": 27,
+ "sticky": 16,
+ "sections": [
+  "112.5px/1498.33px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "121.667px/0px",
+  "133.333px/133.333px",
+  "133.333px/50px"
+ ],
+ "surfaces": [
+  {
+   "cls": "home-hero-globe-shadow.orange",
+   "w": 837,
+   "radius": "50%",
+   "bg": "rgb(0, 0, 0)",
+   "shadow": "rgb(255, 188, 117) 0px 0.675px 1.35px 0px, rgb(255, 131, 74) 0px 5.39167px 10.8333px 0px, rgb(255, 85, 0) 0px -45.8333px 31.6667px -35px inset, rgb(50, 21, 0) 0px -46.6667px 66.6667px 4.75px inset",
+   "border": "0px none rgb(255, 255, 255)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "home-hero-globe-shadow.blue",
+   "w": 837,
+   "radius": "50%",
+   "bg": "rgba(0, 0, 0, 0)",
+   "shadow": "rgb(1, 47, 255) 0px 59.1667px 60px -20px inset, rgb(2, 23, 119) 0px 156.667px 118.333px -34.1667px inset",
+   "border": "0px none rgb(255, 255, 255)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "home-hero-globe-shadow.blue-plus",
+   "w": 837,
+   "radius": "50%",
+   "bg": "rgb(0, 0, 0)",
+   "shadow": "rgb(117, 188, 255) -0.675px -0.675px 2px -20.8333px, rgb(71, 129, 255) -2.69167px -2.69167px 10.8333px -25.8333px, rgb(0, 70, 221) -5.39167px -8.08333px 26.6667px 0px, rgb(141, 237, 255) 0px 21.6667px 41.6667px -17.5px i",
+   "border": "0px none rgb(255, 255, 255)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "home-hero-globe-shadow.orange-plus",
+   "w": 837,
+   "radius": "50%",
+   "bg": "rgb(0, 0, 0)",
+   "shadow": "rgb(255, 209, 176) 0px -23.3333px 19.1667px -17.5px inset",
+   "border": "0px none rgb(255, 255, 255)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "loader-bg-mask.mask-1",
+   "w": 0,
+   "radius": "50%",
+   "bg": "rgba(0, 0, 0, 0)",
+   "shadow": "rgb(0, 0, 0) 0px 0px 0px 1440px",
+   "border": "0px none rgb(17, 17, 17)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "loader-bg-mask.mask-2",
+   "w": 0,
+   "radius": "50%",
+   "bg": "rgba(0, 0, 0, 0)",
+   "shadow": "rgb(24, 24, 24) 0px 0px 0px 1440px",
+   "border": "0px none rgb(17, 17, 17)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "loader-bg-mask.mask-3",
+   "w": 0,
+   "radius": "50%",
+   "bg": "rgba(0, 0, 0, 0)",
+   "shadow": "rgb(52, 52, 52) 0px 0px 0px 1440px",
+   "border": "0px none rgb(17, 17, 17)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "trans-bg-mask.mask-1",
+   "w": 0,
+   "radius": "50%",
+   "bg": "rgba(0, 0, 0, 0)",
+   "shadow": "rgb(0, 0, 0) 0px 0px 0px 1440px",
+   "border": "0px none rgb(17, 17, 17)",
+   "backdrop": "none"
+  }
+ ],
+ "docHeight": 900,
+ "probed": 371,
+ "revealed": [],
+ "revealedCount": 0
+}

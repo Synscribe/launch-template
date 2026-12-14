@@ -1,0 +1,13 @@
+{
+  "url": "http://127.0.0.1:3000/",
+  "plan": [
+    {
+      "label": "The problem",
+      "items": 4,
+      "relation": "set",
+      "shape": "four tiles",
+      "why": "independent symptoms",
+      "source": "example-set.md"
+    }
+  ]
+}
