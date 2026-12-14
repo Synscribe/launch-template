@@ -123,7 +123,7 @@
     },
     {
       "id": "BRAND-05",
-      "title": "header menus and footer links fit the client",
+      "title": "header menus and footer content fit the client",
       "priority": "P0",
       "group": "every site",
       "status": "auto",
@@ -136,6 +136,7 @@
         "- Rewrite the sentence in each dropdown, the short description of every page in it, and the icons or photos.",
         "- Replace the template's features in `src/config/site.ts`. Link to the client's feature pages when they exist.",
         "- Update the footer columns. Link every landing page from the header or the footer (`LP-01`).",
+        "- Write the paragraph beside the footer logo. It comes from the site description in `src/config/site.ts`, it appears on every page, and search engines read it there, so say what the company does and who it is for in plain words. Do not leave it as the tagline or as template wording.",
         "- Open each menu with a mouse, a tap and the keyboard, on a computer and a phone. Check that no text is cut off.",
         "- Check that the header button matches the client's main action (`HOME-01`) and that every link works (`ROUTE-01`).",
         "- Delete each `TEMPLATE_PLACEHOLDER_NAVIGATION` marker only after its file holds the client's content.",
