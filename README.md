@@ -95,7 +95,7 @@ The template code is available under the [MIT License](LICENSE).
 
 ## Configuration
 
-Global identity and navigation live in `src/config/site.ts`; `src/config/env.ts` parses the deployment-specific site URL and Wisp publication ID. Page content does not belong in global config.
+Global identity and footer links live in `src/config/site.ts`, and the header menus in `src/config/navigation.tsx`; `src/config/env.ts` parses the deployment-specific site URL and Wisp publication ID. Page content does not belong in global config.
 
 Set the server-only `WISP_BLOG_ID` to the publication used by `/blog`. Tag up to four Wisp posts `featured` to pin one lead article and three supporting cards. Optional filters are declared in `src/app/blog/blog.config.ts`. See [`docs/recipes/blog.md`](docs/recipes/blog.md) for configuration and complete removal steps.
 

@@ -2,6 +2,7 @@
   "metadata": {
     "slug": "website-migrations",
     "anchor": "Website migrations",
+    "menuDescription": "Move your site and keep your search traffic",
     "group": "migrations-and-rebuilds",
     "title": "Website migrations that protect SEO and working URLs",
     "description": "Plan redirects, protect important pages, and test the new website before launch."

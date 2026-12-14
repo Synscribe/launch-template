@@ -210,11 +210,11 @@ Run these on the draft copy before building, and again on the rendered page.
 - Route-local visuals and components: `src/app/(marketing)/_components/`
 - Route-local styling: `src/app/(marketing)/home.module.css`
 - Canonical positioning sentence, public configuration, and the primary action's label and destination: `src/config/site.ts`
-- Shared header and its action: `src/components/site-header.tsx`
+- Shared header and its action: `src/components/site-header.tsx`, with its menus in [`header.md`](header.md)
 - Metadata and FAQ/WebSite structured data: `src/lib/seo.ts`
 - Canonical readiness checks: `docs/launch/checklist.json`
 
-Keep new homepage sections route-local. Promote a component only after a second real use. Do not add proof flags or a serialized section schema. Other pages may link to homepage section ids such as `/#how-it-works`, so search for a section id before renaming it.
+Keep new homepage sections route-local. Promote a component only after a second real use. Do not add proof flags or a serialized section schema. The header menu and other pages link to homepage section ids such as `/#how-it-works`, so search for a section id before renaming it.
 
 ## Verification
 
