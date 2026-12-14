@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer";
 
+import { env } from "../config/env";
 import { siteConfig } from "../config/site";
 import type { ContactSubmission } from "./contact";
 
@@ -52,6 +53,22 @@ function safeSubjectValue(value: string): string {
   return value.replace(/[\r\n\u0000-\u001f\u007f]+/g, " ").trim();
 }
 
+/**
+ * Which website an email came from. Sites often share one SMTP account, so this
+ * names the sender and tags the subject. Without `MAIL_SENDER_NAME` it is the
+ * domain in `NEXT_PUBLIC_SITE_URL`.
+ */
+export function mailSenderName(): string {
+  const name = safeSubjectValue(process.env.MAIL_SENDER_NAME ?? "");
+  return name || new URL(env.siteUrl).host.replace(/^www\./, "");
+}
+
+/** Keeps the address in `MAIL_FROM` and replaces any name written beside it. */
+export function mailSender(from: string): { name: string; address: string } {
+  const address = /<([^<>]+)>\s*$/.exec(from)?.[1] ?? from;
+  return { name: mailSenderName(), address: address.trim() };
+}
+
 function attributionRows(submission: ContactSubmission): [string, string][] {
   const { attribution } = submission;
   return [
@@ -97,7 +114,7 @@ export function renderContactEmail(submission: ContactSubmission): {
       .join("");
 
   return {
-    subject: `New website enquiry — ${safeSubjectValue(submission.name)}`,
+    subject: `[${mailSenderName()}] New website enquiry — ${safeSubjectValue(submission.name)}`,
     text: `${siteConfig.name} received a new website enquiry.\n\n${textRows}`,
     html: [
       `<h1 style="font:600 24px/1.3 sans-serif">New website enquiry</h1>`,
@@ -133,7 +150,7 @@ export async function deliverContactSubmission(
   const email = renderContactEmail(submission);
 
   await transporter.sendMail({
-    from: configuredValue("MAIL_FROM"),
+    from: mailSender(configuredValue("MAIL_FROM") ?? ""),
     to: configuredValue("CONTACT_TO_EMAIL"),
     replyTo: submission.email,
     ...email,

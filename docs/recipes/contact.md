@@ -13,11 +13,23 @@ MAIL_HOST="smtp.example.com"
 MAIL_PORT="587"
 MAIL_USER="..."
 MAIL_PASS="..."
-MAIL_FROM="Website <website@example.com>"
+MAIL_FROM="website@example.com"
 CONTACT_TO_EMAIL="reviewed-recipient@example.com"
+MAIL_SENDER_NAME="Acme"
 ```
 
-All six values are required. The form stays visibly unavailable when one is missing, and the production launch audit fails `FORM-01`. There is no believable fallback sender or recipient.
+The first six values are required. The form stays visibly unavailable when one is missing, and the production launch audit fails `FORM-01`. There is no believable fallback sender or recipient.
+
+### When several sites share one mail account
+
+Set `MAIL_SENDER_NAME` to the client's name on each site. It does two things:
+
+- **Sender:** the email comes from `Acme <website@example.com>`. Any name written in `MAIL_FROM` is replaced.
+- **Subject:** it starts with a tag, such as `[Acme] New website enquiry`, so you can filter by it and each site gets its own thread.
+
+When it is empty, both use the domain in `NEXT_PUBLIC_SITE_URL`, such as `acme.com`.
+
+Some mail apps show the name saved in your contacts for an address and ignore the sender name. If yours does, remove that contact, or give each site its own address, such as `MAIL_FROM="website+acme@example.com"`. Check that your mail provider allows it first.
 
 SMTP delivery lives in `src/lib/contact-delivery.ts`. Replace that adapter when a project uses a transactional email API or CRM, while keeping validation and the route contract stable.
 
@@ -49,7 +61,7 @@ The included rate limit is an in-memory, per-instance baseline. For high traffic
 
 ## Verify
 
-1. Confirm the recipient and sender belong to the current project.
+1. Confirm the recipient, the sender name and the subject tag belong to the current project.
 2. Start from a URL with test UTMs, visit several same-site pages, then submit the form once.
 3. Confirm the success and failure states, stated response time, reply path, delivered field values, first landing/UTMs, external referrer, and the final five clean page paths.
 4. Confirm the received message did not preserve unrelated or sensitive query values.
@@ -66,7 +78,7 @@ When the project does not use a contact form:
 2. Remove `VisitorContextTracker` and its `Suspense` wrapper from `src/app/layout.tsx`.
 3. Remove `/contact` from `src/config/navigation.tsx`, the header CTA, footer, and `src/app/sitemap.ts`; replace the CTA with a real destination.
 4. Remove `nodemailer` and `@types/nodemailer`, then reinstall dependencies.
-5. Remove the six contact mail values and both Turnstile values from `.env.example` and every deployment. Delete `src/lib/turnstile.ts`, its test, and `src/app/contact/_components/turnstile.tsx` when no remaining form uses them.
+5. Remove the seven contact mail values and both Turnstile values from `.env.example` and every deployment. Delete `src/lib/turnstile.ts`, its test, and `src/app/contact/_components/turnstile.tsx` when no remaining form uses them.
 6. Remove the contact-specific privacy text, replace the `/contact` link in `src/components/legal-template.tsx` with another real way to reach the company, update `docs/features.md`, and mark `FORM-01` through `FORM-04` as `not_applicable`.
 7. Run the complete checks and audit every remaining CTA.
 

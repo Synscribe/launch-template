@@ -515,6 +515,8 @@ Verify old and new Search Console properties and host variants. Use Search Conso
 
 Test production delivery, the actual recipient or CRM, confirmation, failure handling, reply path, and monitoring. A form returning 200 is not enough if nobody receives the lead.
 
+Confirm the email shows this client's name as the sender and as the subject tag. Set `MAIL_SENDER_NAME`, especially when several sites share one mail account.
+
 ### FORM-02 — form input and output are bounded
 
 - [ ] **Todo**
