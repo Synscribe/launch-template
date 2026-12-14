@@ -7,6 +7,7 @@ Checklist priority, guidance, and status live only in `docs/launch/checklist.jso
 ## Available now
 
 - [`homepage.md`](homepage.md): get the customer brief, give each homepage section one job in the story arc, place real proof, keep one primary action, and test the copy for rambling.
+- [`header.md`](header.md): set up the header, its dropdown menus and the phone menu for a client, or turn a menu back into a plain link.
 - [`posthog.md`](posthog.md): configure the default client analytics integration or remove it cleanly.
 - [`use-cases.md`](use-cases.md): add validated JSON-backed pages, register React or local-file visuals, or remove the default cleanly.
 - [`comparisons.md`](comparisons.md): plan and write a short `/vs/<competitor>` page: the sections, the keyword format, what to say and avoid, and how to add or remove one.

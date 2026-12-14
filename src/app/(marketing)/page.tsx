@@ -60,21 +60,25 @@ const usualOptions = [
 
 const answers = [
   {
+    id: "easy-updates",
     title: "Claude knows where everything goes",
     body: "Built-in instructions keep the site easy to change later.",
     visual: <RepoVisual />,
   },
   {
+    id: "search-ready",
     title: "Google and AI can read every page",
     body: "SEO and AI search basics come set up.",
     visual: <ReadableVisual />,
   },
   {
+    id: "your-brand",
     title: "It looks like your brand",
     body: "Clone your current site, or point Claude at a design you like.",
     visual: <CloneVisual />,
   },
   {
+    id: "launch-checklist",
     title: "One launch checklist, built in",
     body: "You fix only what matters before going live.",
     visual: <ChecklistVisual />,
@@ -404,7 +408,7 @@ export default function HomePage() {
           </h2>
           <ul className={styles.bento}>
             {answers.map((answer) => (
-              <li key={answer.title}>
+              <li className="scroll-mt-24" id={answer.id} key={answer.title}>
                 {answer.visual}
                 <div>
                   <h3>{answer.title}</h3>

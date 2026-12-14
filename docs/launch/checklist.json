@@ -122,6 +122,32 @@
       "stage": "predeploy"
     },
     {
+      "id": "BRAND-05",
+      "title": "header menus and footer links fit the client",
+      "priority": "P0",
+      "group": "every site",
+      "status": "auto",
+      "details": [
+        "Why it matters: the header and footer are on every page. The ones that ship with this template describe Launch Template, so a client's website would introduce the wrong product everywhere.",
+        "",
+        "Check:",
+        "",
+        "- Name the menu items in the client's own words, such as Services or Industries, and keep the header to five items or fewer.",
+        "- Rewrite the sentence in each dropdown, the short description of every page in it, and the icons or photos.",
+        "- Replace the template's features in `src/config/site.ts`. Link to the client's feature pages when they exist.",
+        "- Update the footer columns. Link every landing page from the header or the footer (`LP-01`).",
+        "- Open each menu with a mouse, a tap and the keyboard, on a computer and a phone. Check that no text is cut off.",
+        "- Check that the header button matches the client's main action (`HOME-01`) and that every link works (`ROUTE-01`).",
+        "- Delete each `TEMPLATE_PLACEHOLDER_NAVIGATION` marker only after its file holds the client's content.",
+        "",
+        "The production launch audit fails while any of these markers remain. Follow `docs/recipes/header.md`."
+      ],
+      "recipe": "docs/recipes/header.md",
+      "files": ["src/config/navigation.tsx", "src/config/site.ts"],
+      "check": "no-template-placeholders",
+      "stage": "predeploy"
+    },
+    {
       "id": "HOME-01",
       "title": "the homepage keeps one primary action within reach",
       "priority": "P0",
