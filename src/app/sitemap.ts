@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { compareHubPath, comparisons } from "@/config/comparisons";
 import { usesDefaultSiteUrl } from "@/config/env";
 import { siteConfig } from "@/config/site";
 import { getAllBlogPosts, type BlogPostSummary } from "@/lib/blog";
@@ -21,6 +22,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/",
     "/uses",
     ...useCases.map((useCase) => `/uses/${useCase.metadata.slug}`),
+    compareHubPath,
+    ...comparisons.map((comparison) => comparison.href),
     "/blog",
     "/contact",
   ];

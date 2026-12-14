@@ -161,7 +161,7 @@ The ten beats are a line of reasoning. Render fewer sections when the content ca
 
 Never invent a customer, logo, number, quote, role, company, or approval to complete the layout. Omit a proof section when the project has no approved input, and tell the owner what is missing so the gap is a known decision. Do not publish sample logos as decoration.
 
-The template's homepage shows only sites the owner has identified as Launch Template projects. A client site must replace or remove those names. Never style technology names as customer logos or carry template proof into a client project.
+The template's homepage shows only sites the owner has identified as Launch Template projects. They are listed in `src/config/launched-sites.ts`, which the comparison pages also use. A client site must replace or remove those names. Never style technology names as customer logos or carry template proof into a client project.
 
 The default proof position is directly after the hero. Use a claim or title with the logos, not unexplained logos alone. Keep logos, outcome numbers, and quotes together instead of scattering weak proof across the page. Record the placement decision in the homepage source.
 

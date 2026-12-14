@@ -1,0 +1,314 @@
+/* Route-local styling for the ShipFast comparison. Colors come from the token
+   block in globals.css. */
+
+/* ---------- The login line ---------- */
+
+.line {
+  --rail: 3.25rem;
+  --login: 3.5rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.35rem;
+  background: var(--paper);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 40px 90px rgba(18, 32, 30, 0.16);
+}
+
+.line > * {
+  grid-column: 1;
+}
+
+/* A browser bar, so the card reads as a live website. */
+.chrome {
+  display: flex;
+  grid-row: 1;
+  align-items: center;
+  gap: 0.4rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--canvas);
+  padding: 0.7rem 1rem;
+  font-size: 0.74rem;
+}
+
+.chrome i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 16%, transparent);
+}
+
+.chrome span {
+  flex: 1;
+  min-width: 0;
+  margin-inline: 0.5rem;
+  border-radius: 999px;
+  background: var(--paper);
+  padding: 0.3rem 0.9rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.chrome b {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+
+.chrome b::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--mint-strong);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mint-strong) 25%, transparent);
+  content: "";
+}
+
+.lineHead {
+  display: flex;
+  grid-row: 2;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem 1.25rem 0.5rem;
+}
+
+.lineHead span,
+.app p span:first-child {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.lineHead span {
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.lineHead b {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--signal) 12%, var(--paper));
+  padding: 0.3rem 0.7rem 0.3rem 0.6rem;
+  color: var(--signal-strong);
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.lineHead b::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--signal);
+  content: "";
+}
+
+/* One bar, ours, from the first page to the Log in button. */
+.rail {
+  z-index: 1;
+  width: 1.6rem;
+  margin: 0.55rem 0 calc(var(--login) / 2)
+    calc(1rem + (var(--rail) - 1.6rem) / 2);
+  border-radius: 0.8rem 0.8rem 0 0;
+  background: var(--signal);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--signal) 30%, transparent);
+}
+
+.stop {
+  z-index: 2;
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 4.1rem;
+  padding: 0.45rem 1.25rem 0.45rem 1rem;
+}
+
+.tick {
+  display: grid;
+  place-items: center;
+  color: white;
+}
+
+.tick svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  stroke-width: 3.2;
+}
+
+.stop p {
+  display: grid;
+  gap: 0.12rem;
+  padding-left: 0.6rem;
+}
+
+.stop p b {
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.stop p span {
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+}
+
+/* The dark half: everything behind the login. It starts halfway down the
+   login row so the "Log in" button sits on the seam. */
+.appGround {
+  margin-top: calc(var(--login) / 2);
+  background:
+    radial-gradient(
+      24rem 12rem at 90% 100%,
+      color-mix(in srgb, var(--mint-strong) 16%, transparent),
+      transparent 70%
+    ),
+    var(--night);
+}
+
+.login {
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  height: var(--login);
+  padding-left: 1rem;
+}
+
+.login b {
+  border-radius: 999px;
+  background: var(--ink);
+  box-shadow:
+    0 0 0 4px var(--paper),
+    0 10px 24px rgba(18, 32, 30, 0.3);
+  padding: 0.55rem 1.15rem;
+  color: var(--paper);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.app {
+  z-index: 2;
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  align-items: start;
+  padding: 0.9rem 1.25rem 1.6rem 1rem;
+}
+
+/* The rail stops at the button. A dashed line carries on to the app, which
+   is the reader's own. */
+.appDot {
+  position: relative;
+  justify-self: center;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-top: 1.65rem;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+}
+
+.appDot::before {
+  position: absolute;
+  bottom: calc(100% + 0.3rem);
+  left: calc(50% - 1px);
+  height: 3.4rem;
+  border-left: 2px dashed rgba(255, 255, 255, 0.28);
+  content: "";
+}
+
+.app p {
+  display: grid;
+  gap: 0.2rem;
+  padding-left: 0.6rem;
+}
+
+.app p span:first-child {
+  margin-bottom: 0.2rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.app p b {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.app p span:last-child {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+@media (min-width: 640px) {
+  .line {
+    --rail: 3.75rem;
+  }
+}
+
+@media (max-width: 479px) {
+  .lineHead {
+    padding-inline: 1rem;
+  }
+
+  .lineHead span {
+    letter-spacing: 0.1em;
+  }
+}
+
+/* ---------- Motion: the bar draws down to the Log in button once, then
+   holds. With reduced motion (globals.css sets animation: none) or no
+   animation support, the finished diagram simply renders. ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .rail {
+    animation: draw 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+  }
+
+  .tick {
+    animation: appear 0.35s ease both;
+  }
+
+  .stop:nth-of-type(1) .tick {
+    animation-delay: 0.45s;
+  }
+
+  .stop:nth-of-type(2) .tick {
+    animation-delay: 0.65s;
+  }
+
+  .stop:nth-of-type(3) .tick {
+    animation-delay: 0.85s;
+  }
+
+  .stop:nth-of-type(4) .tick {
+    animation-delay: 1.05s;
+  }
+
+  @keyframes draw {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}

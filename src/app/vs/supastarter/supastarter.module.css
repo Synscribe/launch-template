@@ -1,0 +1,207 @@
+/* Route-local styling for the supastarter comparison. Colors come from the
+   token block in globals.css. */
+
+.project {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.35rem;
+  background: var(--paper);
+  box-shadow: 0 40px 90px rgba(18, 32, 30, 0.16);
+}
+
+.head {
+  border-bottom: 1px solid var(--line);
+  background: var(--canvas);
+  padding: 0.95rem 1.35rem;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.project code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+}
+
+.swap {
+  padding: 1.1rem 1.35rem 1.5rem;
+}
+
+.old {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.35rem 0 0.85rem;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+}
+
+.old code {
+  text-decoration: line-through;
+}
+
+.fresh {
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--signal) 9%, var(--paper));
+  box-shadow: inset 0 0 0 1.5px
+    color-mix(in srgb, var(--signal) 45%, transparent);
+  padding: 1.1rem 1.2rem 1.2rem;
+}
+
+.fresh p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.6rem;
+}
+
+.fresh p svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--signal-strong);
+}
+
+.fresh p b {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.fresh p span {
+  margin-left: auto;
+  color: var(--signal-strong);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.fresh ul {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.fresh li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.fresh i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 999px;
+  background: var(--mint);
+}
+
+.fresh li svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  stroke-width: 3;
+}
+
+/* Everything that is the reader's own sits on the dark ground. */
+.kept {
+  background: var(--night);
+  padding: 0.6rem 1.35rem 0.9rem;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.kept li {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 0;
+}
+
+.kept li + li {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.kept span {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.82rem;
+}
+
+.kept b {
+  color: var(--mint);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* ---------- Team ---------- */
+
+.people li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.65rem 0.2rem;
+}
+
+.people li + li {
+  border-top: 1px solid var(--line);
+}
+
+.people i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: var(--mint);
+  font-size: 0.8rem;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.people b {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.people span {
+  margin-left: auto;
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  text-align: right;
+}
+
+.total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 0.6rem;
+  border-top: 1px solid var(--ink);
+  padding: 0.9rem 0.2rem 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.total b {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+}
+
+@media (max-width: 479px) {
+  .fresh p span {
+    display: none;
+  }
+
+  .kept li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.15rem 0.75rem;
+  }
+
+  .kept span {
+    grid-row: 2;
+  }
+}
