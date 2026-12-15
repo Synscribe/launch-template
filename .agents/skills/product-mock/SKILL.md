@@ -696,7 +696,12 @@ bible** — pull the mechanism/layout, rebuild in the project's own tokens, neve
 bake the reference's colour or type, or the page becomes an effects zoo. Default
 picker: **agent picks, founder vetoes** (name the pick + 1–2 alternates). Section →
 category map, the 0-credit search loop, and the worked example (Interfere → Solder
-logo strip) live in `section-build.md`.
+logo strip) live in `section-build.md`. The founder's curated features/solution
+pool is **pre-studied** in `references/section-motion-catalogue.md` — 21 reference
+sections with their EXACT motion (easing/duration/stagger) and a four-family
+synthesis — so a picked section comes with its animation attached. Match both
+**layout AND motion** to source; a rebuilt layout with approximated motion is the
+AI tell (see `section-build.md` → "Study the animation").
 
 ### Before any route: the page plan and the forbid list
 

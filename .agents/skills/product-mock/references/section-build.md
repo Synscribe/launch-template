@@ -99,7 +99,7 @@ For **every** section with motion, before building:
    motion fidelity.
 
 The founder's curated features/solution pool is **already studied** in
-`[[section-motion-catalogue]]` — 18 references with their exact easing/duration/stagger
+`[[section-motion-catalogue]]` — 21 reference sections with their exact easing/duration/stagger
 and a four-family synthesis. Pick a section from there and the motion comes attached;
 only study a NEW reference from scratch.
 
