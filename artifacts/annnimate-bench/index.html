@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annnimate Bench</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --ink: #17171a; --ink-2: #5d5d66; --ink-3: #8a8a93; --rule: rgba(0,0,0,.10);
+    --card: #fff; --ground: #f6f6f4; --warn: #9a3412; --warn-bg: #fff7ed;
+    --frame-scale: 0.46875; /* 600px column / 1280px authored page */
+  }
+  body {
+    margin: 0; background: var(--ground); color: var(--ink);
+    font: 400 14px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1266px; margin: 0 auto; padding: 56px 24px 120px; }
+  h1 { font-size: 28px; line-height: 1.2; letter-spacing: -.5px; font-weight: 500; margin: 0 0 8px; }
+  .lede { color: var(--ink-2); max-width: 70ch; margin: 0 0 28px; }
+  .lede code { font-size: 12.5px; background: rgba(0,0,0,.05); padding: 1px 5px; border-radius: 4px; }
+  .panel {
+    background: var(--card); border-radius: 14px; padding: 20px 22px; margin: 0 0 18px;
+    box-shadow: 0 0 0 1px var(--rule), 0 1px 2px rgba(0,0,0,.03);
+  }
+  .panel h2 { font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); margin: 0 0 12px; }
+  .panel--warn { background: var(--warn-bg); box-shadow: 0 0 0 1px rgba(154,52,18,.18); }
+  .panel--warn h2 { color: var(--warn); }
+  .panel--warn p { margin: 0 0 8px; color: #7c2d12; }
+  .panel--warn p:last-child { margin-bottom: 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align: left; padding: 7px 14px 7px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-weight: 500; color: var(--ink-3); }
+  tr:last-child td { border-bottom: 0; }
+  /* Fixed 600px columns, not fluid ones. The frame has to be scaled by a bare
+     number -- scale(calc(100cqw / 1280)) computes to `none`, because a length over
+     a number is a length and scale() will not take one. A fixed column makes the
+     ratio a constant that actually applies: --frame-scale = 600/1280. */
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, 600px);
+    justify-content: center; gap: 18px; margin-top: 22px;
+  }
+  .card {
+    background: var(--card); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
+    box-shadow: 0 0 0 1px var(--rule), 0 1px 2px rgba(0,0,0,.03);
+  }
+  .card__head { padding: 16px 18px 0; }
+  .card__head h3 { font-size: 15px; font-weight: 500; margin: 0 0 8px; letter-spacing: -.1px; }
+  .card__meta { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip {
+    font-size: 10.5px; line-height: 1.6; padding: 1px 7px; border-radius: 20px;
+    background: rgba(0,0,0,.05); color: var(--ink-2); white-space: nowrap;
+  }
+  .chip--none { background: transparent; color: var(--ink-3); padding-left: 0; }
+  .chip--scroll { background: #eef2ff; color: #3730a3; }
+  .blurb { margin: 12px 18px 0; color: var(--ink-2); font-size: 13px; }
+  .numbers { margin: 12px 18px 0; }
+  .numbers dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; font-size: 12px; }
+  .numbers dt { color: var(--ink-3); }
+  .numbers dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .verdict { margin: 12px 18px 0; font-size: 12.5px; padding: 9px 11px; border-radius: 8px; }
+  .ver { margin: 10px 18px 0; font-size: 11.5px; color: var(--ink-3); }
+  .ver strong { font-weight: 500; }
+  .ver.ok strong { color: #15803d; }
+  .ver.unver strong { color: var(--warn); }
+  .chip--act { background: #ecfdf5; color: #065f46; }
+  .verdict.bad { background: var(--warn-bg); color: #7c2d12; }
+  .verdict.note { background: rgba(0,0,0,.04); color: var(--ink-2); }
+  /* Each component is authored for a ~1280px page. Shown at card width it clips
+     (curtain-slider's headline cut to "The col"). So the frame renders at its real
+     1280 and is scaled down by the card's own width -- same container-unit trick the
+     nav library uses -- which keeps every proportion the author intended. */
+  .stage {
+    margin: 14px 0 0; background: #fff;
+    border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+    height: calc(720px * var(--frame-scale)); overflow: hidden; position: relative;
+  }
+  .stage iframe {
+    position: absolute; top: 0; left: 0; width: 1280px; height: 720px; border: 0; display: block;
+    transform: scale(var(--frame-scale)); transform-origin: 0 0;
+  }
+  .card__foot { padding: 11px 18px; display: flex; gap: 14px; }
+  .card__foot a { font-size: 12px; color: var(--ink-3); text-decoration: none; }
+  .card__foot a:hover { color: var(--ink); text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Annnimate Bench</h1>
+  <p class="lede">
+    All <strong>21 components</strong> of the Annnimate starter pack, each running in its own frame.
+    Every number below is <strong>the pack's own</strong>, read out of its source &mdash; none of it is
+    measured off a live site, so it carries none of the authority of the dissections in
+    <code>product-mock/references/</code>. Generated from <code>pack/</code>; rebuild with
+    <code>gen-bench.py</code>.
+  </p>
+
+  <section class="panel panel--warn">
+    <h2>Read this before you ship any of it</h2>
+    <p>
+      The pack uses <strong>one motion signature across all 21 components</strong>: 2 house CustomEases plus
+      <code>annnimate</code>, <code>annnimateInOut</code>, <code>back.out(1.7)</code>, <code>back.out(2)</code>, <code>back.out(2.5)</code>, <code>expo.in</code>, <code>expo.inOut</code>, <code>expo.out</code>, <code>none</code>, <code>power1.in</code>, <code>power1.out</code>, <code>power2.in</code>, <code>power2.inOut</code>, <code>power2.out</code>, <code>power3.out</code>.
+      The ten navigations measured for the nav library used <strong>eight distinct curves between them</strong> &mdash; and none of them
+      was <code>expo.out</code>. A single ease everywhere is the tell of a kit, and it is the first thing to
+      re-time per project.
+    </p>
+    <p>
+      The <strong>multi-level-drawer-menu</strong> is the clearest case: it moves a panel and nothing else, yet
+      runs 400&ndash;600ms. Measured panel-only navs run <strong>171&ndash;494ms</strong>; only navs that move the whole
+      document earned 552&ndash;758ms. Take the mechanism, not the clock.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>Provenance</h2>
+    <table>
+      <tr><th>Source</th><td>annnimate-starter-pack.zip, vendored whole to <code>pack/</code> (13&nbsp;MB, 169 files)</td></tr>
+      <tr><th>Licence</th><td>The pack's README states it is free to use in any project, no attribution, no expiry. Verify before commercial use.</td></tr>
+      <tr><th>Runtime</th><td>GSAP 3.13.0 from cdnjs, plugins loaded per component. Every once-premium plugin (SplitText, ScrambleText, DrawSVG, MotionPath, Inertia) is free at this version.</td></tr>
+      <tr><th>Why iframes</th><td>10 of 21 drive ScrollTrigger. One page with 10 scroll contexts competing for the document would tell you nothing about any of them.</td></tr>
+      <tr><th>Reduced motion</th><td>Every component bails out under <code>prefers-reduced-motion: reduce</code> &mdash; this bench looks inert in a reduced-motion browser, and that is the pack behaving correctly.</td></tr>
+      <tr><th class="flag">Missing fonts</th><td><strong>20 of 21 stylesheets declare two fonts the pack never ships</strong> &mdash; <code>/fonts/Switzer-Variable.woff2</code> and <code>/fonts/geist-serif/GeistSerif-Regular.woff2</code>, at absolute paths. Neither is fetchable from Fontshare or npm. Every component silently falls back unless you source them and serve them at exactly those paths. This bench renders in the fallback stack.</td></tr>
+      <tr><th>Verified</th><td><strong>Every verdict on this page is produced by <code>check-components.sh</code></strong>, not written by hand. It provokes each component the way a person would &mdash; scroll, a real click, a hover, a pointer drag &mdash; samples the tween count in flight, and pixel-diffs the frames. 20 of 21 PASS; <code>ascii-overlay</code> needs WebGL and is skipped headless. Re-run it with <code>components.manifest.json</code>; verdicts land in <code>verification.json</code>.</td></tr>
+      <tr><th>Also ships</th><td>React (<code>.jsx</code>) and Vue (<code>.vue</code>) ports per component, in <code>pack/&lt;name&gt;/</code> &mdash; those are what a site build would actually import.</td></tr>
+    </table>
+  </section>
+
+  <div class="grid">
+
+<article class="card" id="accordion">
+  <header class="card__head">
+    <h3>accordion</h3>
+    <div class="card__meta">
+      <span class="chip">SplitText</span>
+      
+      <span class="chip chip--act">click [data-anm-accordion] button, .acc_row button</span>
+    </div>
+  </header>
+  <p class="blurb">A smooth accordion for FAQs and product details. Click a row and it opens with its height animating and the icon flipping, and the text can reveal line by line. Set it to one open at a time or several.</p>
+  <div class="numbers">
+    <dl>
+      <dt>declared durations</dt><dd>500ms</dd>
+      <dt>eases</dt><dd>expo.inOut, power2.inOut</dd>
+    </dl>
+  </div>
+  
+  <p class="ver ok"><strong>PASS</strong> &mdash; 20 tweens, changed 513,120-1167,480</p>
+  <div class="stage">
+    <iframe src="components/accordion.html" title="accordion" loading="lazy"></iframe>
+  </div>
+  <footer class="card__foot">
+    <a href="components/accordion.html" target="_blank">open alone</a>
+    
+    <a href="pack/accordion/" target="_blank">source</a>
+  </footer>
+</article>
+<article class="card" id="ascii-overlay">
+  <header class="card__head">
+    <h3>ascii-overlay</h3>
+    <div class="card__meta">
+      <span class="chip">ScrollTrigger</span><span class="chip">three.js</span>
+      <span class="chip chip--scroll">scroll inside &#8595;</span>
+      <span class="chip chip--act">scroll</span>
+    </div>
+  </header>
+  <p class="blurb">Data-styled characters bloom over a real photo or video as you scroll, tinted to the colours underneath and only appearing in the brighter areas. The photo itself never disappears - unlike ASCII effects that replace the image with characters entirely, this one only adds to it.</p>
+  <div class="numbers">
+    <dl>
+      <dt>declared durations</dt><dd>&mdash; none in source</dd>
+      <dt>eases</dt><dd>none</dd>
+    </dl>
+  </div>
+  
+  <p class="ver unver"><strong>SKIPPED (needs WebGL; headless Chromium has none)</strong> &mdash; 1 tweens, changed 0,720-1200,800</p>
+  <div class="stage">
+    <iframe src="components/ascii-overlay.html" title="ascii-overlay" loading="lazy"></iframe>
+  </div>
+  <footer class="card__foot">
+    <a href="components/ascii-overlay.html" target="_blank">open alone</a>
+    
+    <a href="pack/ascii-overlay/" target="_blank">source</a>
+  </footer>
+</article>
+<article class="card" id="curtain-slider">
+  <header class="card__head">
+    <h3>curtain-slider</h3>
+    <div class="card__meta">
+      <span class="chip">CustomEase</span>
+      
+      <span class="chip chip--act">key</span>
+    </div>
+  </header>
+  <p class="blurb">A full-bleed image slider where each slide change plays a staggered curtain: the outgoing image is divided into twelve columns and each column&#x27;s clip edge wipes sideways one after another, revealing the next image settling into place beneath. Title, chapter label, and index roll between slides, with arrow, drag, and keyboard navigation built in.</p>
+  <div class="numbers">
+    <dl>
+      <dt>declared durations</dt><dd>&mdash; none in source</dd>
+      <dt>eases</dt><dd>annnimateInOut, back.out(2), back.out(2.5), expo.inOut, expo.out, power1.in, power2.out, CustomEase M0,0 C0.3,0.9 0.1,1 1,1, CustomEase M0,0 C0.7,0 0.16,1 1,1</dd>
+    </dl>
+  </div>
+  
+  <p class="ver ok"><strong>PASS</strong> &mdash; 13 tweens, changed 0,0-1200,800</p>
+  <div class="stage">
+    <iframe src="components/curtain-slider.html" title="curtain-slider" loading="lazy"></iframe>
+  </div>
+  <footer class="card__foot">
+    <a href="components/curtain-slider.html" target="_blank">open alone</a>
+    
+    <a href="pack/curtain-slider/" target="_blank">source</a>
+  </footer>
+</article>
+<article class="card" id="diagonal-gallery">
+  <header class="card__head">
+    <h3>diagonal-gallery</h3>
+    <div class="card__meta">
+      <span class="chip">ScrollTrigger</span><span class="chip">CustomEase</span>
+      <span class="chip chip--scroll">scroll inside &#8595;</span>
+      <span class="chip chip--act">scroll</span>
+    </div>
+  </header>
+  <p class="blurb">A queue of photos on a diagonal that steps on as you scroll. The current photo sits large in the middle with its copy beside it, the next one waits small at the bottom right, and each step sends the current one up to a small thumbnail at the top left while the next grows into the middle and the step number rolls on.</p>
+  <div class="numbers">
+    <dl>
+      <dt>declared durations</dt><dd>1000ms</dd>
+      <dt>eases</dt><dd>annnimate, annnimateInOut, CustomEase M0,0 C0.3,0.9 0.1,1 1,1, CustomEase M0,0 C0.7,0 0.16,1 1,1</dd>
+    </dl>
+  </div>
+  <p class="verdict note">Up to <strong>1000ms</strong> — a staged sequence, not a single move. Judge each step, not the total.</p>
+  <p class="ver ok"><strong>PASS</strong> &mdash; 19 tweens, changed 84,254-1101,776</p>
+  <div class="stage">
+    <iframe src="components/diagonal-gallery.html" title="diagonal-gallery" loading="lazy"></iframe>
+  </div>
+  <footer class="card__foot">
+    <a href="components/diagonal-gallery.html" target="_blank">open alone</a>
+    
+    <a href="pack/diagonal-gallery/" target="_blank">source</a>
+  </footer>
+</article>
+<article class="card" id="dual-scramble">
+  <header class="card__head">
+    <h3>dual-scramble</h3>
+    <div class="card__meta">
+      <span class="chip">ScrollTrigger</span><span class="chip">ScrambleTextPlugin</span>
+      <span class="chip chip--scroll">scroll inside &#8595;</span>
+      <span class="chip chip--act">scroll</span>
+    </div>
+  </header>
+  <p class="blurb">Text scrambles through a brand colour and then settles into its final colour. Fire it on scroll, hover, click or load. No layout shift, and screen readers still get the real words.</p>
+  <div class="numbers">
+    <dl>
+      <dt>declared durations</dt><dd>600ms</dd>
+      <dt>eases</dt><dd>none</dd>
+    </dl>
+  </div>
+  
+  <p class="ver ok"><strong>PASS</strong> &mdash; 1 tweens, changed 0,100-1200,800</p>
+  <div class="stage">
+    <iframe src="components/dual-scramble.html" title="dual-scramble" loading="lazy"></iframe>
+  </div>
+  <footer class="card__foot">
+    <a href="components/dual-scramble.html" target="_blank">open alone</a>
+    
+    <a href="pack/dual-scramble/" target="_blank">source</a>
+  </footer>
+</article>
+<article class="card" id="echo-headline">
+  <header class="card__head">
+    <h3>echo-headline</h3>
+    <div class="card__meta">
+      <span class="chip">ScrollTrigger</span>
+      <span class="chip chip--scroll">scroll inside &#8595;</span>
+      <span class="chip chip--act">scroll</span>
+    </div>
+  </header>
+  <p class="blurb">A one-word headline that grows a 3D slab of its own copies as you scroll, stacking out on top into a trail of echoes that fade with depth. Tip, turn or tilt it with the X, Y and Z angles.</p>
+  <div class="numbers">
+    <dl>
+      <dt>declared durations</dt><dd>&mdash; none in source</dd>
+      <dt>eases</dt><dd>none</dd>
+    </dl>
+  </div>
+  
+  <p class="ver ok"><strong>PASS</strong> &mdash; 6 tweens, changed 297,327-914,466</p>
+  <div class="stage">
+    <iframe src="components/echo-headline.html" title="echo-headline" loading="lazy"></iframe>
+  </div>
+  <footer class="card__foot">
+    <a href="components/echo-headline.html" target="_blank">open alone</a>
+    
+    <a href="pack/echo-headline/" target="_blank">source</a>
+  </footer>
+</article>
+<article class="card" id="elastic-divider">
+  <header class="card__head">
+    <h3>elastic-divider</h3>
+    <div class="card__meta">
+      <span class="chip chip--none">gsap core only</span>
+      
+      <span class="chip chip--act">drag [data-anm-elastic-divider], .ed_wrap</span>
+    </div>
+  </header>
+  <p class="blurb">A section divider with some life in it. It is one thin line between two sections, and when the cursor sweeps across it the line springs away and rings back to rest like a guitar string, harder the faster you go. Nothing moves on scroll and nothing moves on its own.</p>
+  <div class="numbers">
+    <dl>
+      <dt>declared durations</dt><dd>&mdash; none in source</dd>
+      <dt>eases</dt><dd>expo.out</dd>
+    </dl>
+  </div>
+  
+  <p class="ver ok"><strong>PASS</strong> &mdash; 6 tweens, changed 33,413-1168,415</p>
+  <div class="stage">
+    <iframe src="components/elastic-divider.html" title="elastic-divider" loading="lazy"></iframe>
+  </div>
+  <footer class="card__foot">
+    <a href="components/elastic-divider.html" target="_blank">open alone</a>
+    
+    <a href="pack/elastic-divider/" target="_blank">source</a>
+  </footer>
+</article>
+<article class="card" id="feature-dialog">
+  <header class="card__head">
+    <h3>feature-dialog</h3>
+    <div class="card__meta">
+      <span class="chip">CustomEase</span>
+      
+      <span class="chip chip--act">click [data-anm-fdg-toggle]</span>
+    </div>
+  </header>
+  <p class="blurb">A preview tile with an expand button that opens a tall centered dialog - the page dims and blurs behind it, the dialog rises in with a fast fade, and a gradient band follows it up. Focus, Escape and the backdrop are all wired up.</p>
+  <div class="numbers">
+    <dl>
+      <dt>declared durations</dt><dd>&mdash; none in source</dd>
+      <dt>eases</dt><dd>annnimateInOut, CustomEase M0,0 C0.3,0.9 0.1,1 1,1, CustomEase M0,0 C0.7,0 0.16,1 1,1</dd>
+    </dl>
+  </div>
+  
+  <p class="ver ok"><strong>PASS</strong> &mdash; 7 tweens, changed 0,0-1200,800</p>
+  <div class="stage">
+    <iframe src="components/feature-dialog.html" title="feature-dialog" loading="lazy"></iframe>
+  </div>
+  <footer class="card__foot">
+    <a href="components/feature-dialog.html" target="_blank">open alone</a>
+    
+    <a href="pack/feature-dialog/" target="_blank">source</a>
+  </footer>
+</article>
+<article class="card" id="floating-navbar">
+  <header class="card__head">
+    <h3>floating-navbar</h3>
+    <div class="card__meta">
+      <span class="chip">ScrollTrigger</span><span class="chip">CustomEase</span>
+      <span class="chip chip--scroll">scroll inside &#8595;</span>
+      <span class="chip chip--act">scroll</span>
+    </div>
+  </header>
+  <p class="blurb">A header that sits wide open over your hero and folds into a small floating pill once people start scrolling. Scroll back to the top and it opens up again.</p>
+  <div class="numbers">
+    <dl>
+      <dt>declared durations</dt><dd>&mdash; none in source</dd>
+      <dt>eases</dt><dd>power1.out, CustomEase M0,0 C0.3,0.9 0.1,1 1,1, CustomEase M0,0 C0.7,0 0.16,1 1,1</dd>
+    </dl>
+  </div>
+  
+  <p class="ver ok"><strong>PASS</strong> &mdash; 24 tweens, changed 0,0-1200,800</p>
+  <div class="stage">
+    <iframe src="components/floating-navbar.html" title="floating-navbar" loading="lazy"></iframe>
+  </div>
+  <footer class="card__foot">
+    <a href="components/floating-navbar.html" target="_blank">open alone</a>
+    
+    <a href="pack/floating-navbar/" target="_blank">source</a>
+  </footer>
+</article>
+<article class="card" id="gooey-preloader">
+  <header class="card__head">
+    <h3>gooey-preloader</h3>
+    <div class="card__meta">
+      <span class="chip">CustomEase</span>
+      
+      <span class="chip chip--act">scroll</span>
+    </div>
+  </header>
+  <p class="blurb">A page preloader where a few blobs swirl in and melt into one disc while the counter steps across the screen to 100 in four beats. Your logo fades in on the disc, then the disc opens onto your page and grows until it is the whole hero, in one continuous move. It waits for the images on the page, with a minimum time so it never just flashes.</p>
+  <div class="numbers">
+    <dl>
+      <dt>declared durations</dt><dd>300ms, 450ms, 500ms, 600ms, 900ms</dd>
+      <dt>eases</dt><dd>annnimate, annnimateInOut, none, CustomEase M0,0 C0.3,0.9 0.1,1 1,1, CustomEase M0,0 C0.7,0 0.16,1 1,1</dd>
+    </dl>
+  </div>
+  <p class="verdict note">Up to <strong>900ms</strong> — a staged sequence, not a single move. Judge each step, not the total.</p>
+  <p class="ver ok"><strong>PASS</strong> &mdash; 8 tweens, changed 0,0-1200,800</p>
+  <div class="stage">
+    <iframe src="components/gooey-preloader.html" title="gooey-preloader" loading="lazy"></iframe>
+  </div>
+  <footer class="card__foot">
+    <a href="components/gooey-preloader.html" target="_blank">open alone</a>
+    
+    <a href="pack/gooey-preloader/" target="_blank">source</a>
+  </footer>
+</article>
+<article class="card" id="hover-index">
+  <header class="card__head">
+    <h3>hover-index</h3>
+    <div class="card__meta">
+      <span class="chip">CustomEase</span>
+      
+      <span class="chip chip--act">hover [data-anm-hover-index] a, .hi_row, .hi_item</span>
+    </div>
+  </header>
+  <p class="blurb">A dark work index where your pointer is the lens: every project name brightens by how close it sits to the cursor, so the light falls off smoothly across the list, and a large preview card in the bottom right wipes to the next photo in the direction you move.</p>
+  <div class="numbers">
+    <dl>
+      <dt>declared durations</dt><dd>1200ms</dd>
+      <dt>eases</dt><dd>annnimate, annnimateInOut, CustomEase M0,0 C0.3,0.9 0.1,1 1,1, CustomEase M0,0 C0.7,0 0.16,1 1,1</dd>
+    </dl>
+  </div>
+  <p class="verdict note">Up to <strong>1200ms</strong> — a staged sequence, not a single move. Judge each step, not the total.</p>
+  <p class="ver ok"><strong>PASS</strong> &mdash; 8 tweens, changed 34,136-1166,672</p>
+  <div class="stage">
+    <iframe src="components/hover-index.html" title="hover-index" loading="lazy"></iframe>
+  </div>
+  <footer class="card__foot">
+    <a href="components/hover-index.html" target="_blank">open alone</a>
+    
+    <a href="pack/hover-index/" target="_blank">source</a>
+  </footer>
+</article>
+<article class="card" id="image-fly-in">
+  <header class="card__head">
+    <h3>image-fly-in</h3>
+    <div class="card__meta">
+      <span class="chip">ScrollTrigger</span><span class="chip">SplitText</span><span class="chip">CustomEase</span>
+      <span class="chip chip--scroll">scroll inside &#8595;</span>
+      <span class="chip chip--act">scroll</span>
+    </div>
+  </header>
+  <p class="blurb">Imagery continuously flies in from deep inside the page toward the viewer, fading in and out around a central zone that stays clear for your content. The whole field glides softly with your cursor.</p>
+  <div class="numbers">
+    <dl>
+      <dt>declared durations</dt><dd>900ms, 1100ms</dd>
+      <dt>eases</dt><dd>annnimate, power3.out, CustomEase M0,0 C0.3,0.9 0.1,1 1,1</dd>
+    </dl>
+  </div>
+  <p class="verdict note">Up to <strong>1100ms</strong> — a staged sequence, not a single move. Judge each step, not the total.</p>
+  <p class="ver ok"><strong>PASS</strong> &mdash; 3 tweens, changed 0,3-1200,800</p>
+  <div class="stage">
+    <iframe src="components/image-fly-in.html" title="image-fly-in" loading="lazy"></iframe>
+  </div>
+  <footer class="card__foot">
+    <a href="components/image-fly-in.html" target="_blank">open alone</a>
+    
+    <a href="pack/image-fly-in/" target="_blank">source</a>
+  </footer>
+</article>
+<article class="card" id="magnetic-tag-cloud">
+  <header class="card__head">
+    <h3>magnetic-tag-cloud</h3>
+    <div class="card__meta">
+      <span class="chip">CustomEase</span><span class="chip">Draggable</span><span class="chip">InertiaPlugin</span>
+      
+      <span class="chip chip--act">drag [data-anm-magnetic-tag-cloud] .mtc_tag, .mtc_tag</span>
+    </div>
+  </header>
+  <p class="blurb">A pack of colourful tags in the middle of the page. Sweep the mouse through them and they get knocked outward, tilting as they bump into each other, harder the faster you move. Then every tag is pulled back to its own spot like a magnet. There is no gravity and no pile: the cloud always tidies itself back up.</p>
+  <div class="numbers">
+    <dl>
+      <dt>declared durations</dt><dd>&mdash; none in source</dd>
+      <dt>eases</dt><dd>annnimate, annnimateInOut, expo.in, CustomEase M0,0 C0.3,0.9 0.1,1 1,1, CustomEase M0,0 C0.7,0 0.16,1 1,1</dd>
+    </dl>
+  </div>
+  
+  <p class="ver ok"><strong>PASS (mid-flight, returns to rest)</strong> &mdash; 8 tweens, changed 279,187-879,670</p>
+  <div class="stage">
+    <iframe src="components/magnetic-tag-cloud.html" title="magnetic-tag-cloud" loading="lazy"></iframe>
+  </div>
+  <footer class="card__foot">
+    <a href="components/magnetic-tag-cloud.html" target="_blank">open alone</a>
+    
+    <a href="pack/magnetic-tag-cloud/" target="_blank">source</a>
+  </footer>
+</article>
+<article class="card" id="multi-level-drawer-menu">
+  <header class="card__head">
+    <h3>multi-level-drawer-menu</h3>
+    <div class="card__meta">
+      <span class="chip chip--none">gsap core only</span>
+      
+      <span class="chip chip--act">click [data-anm-mldm-toggle]</span>
+    </div>
+  </header>
+  <p class="blurb">A drawer menu with two panels. The first slides in, and if a category has sub-links, hovering it opens a second panel next to it. The page behind dims while the menu stays clickable, and on phones it turns into a tap-through drill-down.</p>
+  <div class="numbers">
+    <dl>
+      <dt>declared durations</dt><dd>150ms, 180ms, 400ms, 450ms, 500ms, 550ms, 600ms</dd>
+      <dt>eases</dt><dd>expo.out</dd>
+    </dl>
+  </div>
+  <p class="verdict bad"><strong>150–600ms</strong> for a panel that moves only itself. The ten measured sites put panel-only navs at <strong>171–494ms</strong>; only navs that move the document ran this slow (552–758ms). This is page-moving time spent on a panel.</p>
+  <p class="ver ok"><strong>PASS</strong> &mdash; 31 tweens, changed 0,0-1200,800</p>
+  <div class="stage">
+    <iframe src="components/multi-level-drawer-menu.html" title="multi-level-drawer-menu" loading="lazy"></iframe>
+  </div>
+  <footer class="card__foot">
+    <a href="components/multi-level-drawer-menu.html" target="_blank">open alone</a>
+    
+    <a href="pack/multi-level-drawer-menu/" target="_blank">source</a>
+  </footer>
+</article>
+<article class="card" id="pricing">
+  <header class="card__head">
+    <h3>pricing</h3>
+    <div class="card__meta">
+      <span class="chip">CustomEase</span>
+      
+      <span class="chip chip--act">scroll</span>
+    </div>
+  </header>
+  <p class="blurb">A pricing section with a monthly/yearly switch. Flip it and every price rolls to its new number digit by digit and a savings chip pops in, while each plan name carries a constant shimmer.</p>
+  <div class="numbers">
+    <dl>
+      <dt>declared durations</dt><dd>&mdash; none in source</dd>
+      <dt>eases</dt><dd>annnimate, back.out(1.7), expo.inOut, expo.out, none, power2.inOut, power2.out, power3.out, CustomEase M0,0 C0.3,0.9 0.1,1 1,1, CustomEase M0,0 C0.7,0 0.16,1 1,1</dd>
+    </dl>
+  </div>
+  
+  <p class="ver ok"><strong>PASS</strong> &mdash; 3 tweens, changed 56,267-868,282</p>
+  <div class="stage">
+    <iframe src="components/pricing.html" title="pricing" loading="lazy"></iframe>
+  </div>
+  <footer class="card__foot">
+    <a href="components/pricing.html" target="_blank">open alone</a>
+    
+    <a href="pack/pricing/" target="_blank">source</a>
+  </footer>
+</article>
+<article class="card" id="process-rail">
+  <header class="card__head">
+    <h3>process-rail</h3>
+    <div class="card__meta">
+      <span class="chip">ScrollTrigger</span><span class="chip">CustomEase</span><span class="chip">MotionPathPlugin</span><span class="chip">DrawSVGPlugin</span>
+      <span class="chip chip--scroll">scroll inside &#8595;</span>
+      <span class="chip chip--act">scroll</span>
+    </div>
+  </header>
+  <p class="blurb">A row of steps along a line. As you scroll, a small bead draws the line behind it and each step lights up as the bead reaches it, its number rolling in and its image fading in underneath and staying. For how-it-works, onboarding and process sections.</p>
+  <div class="numbers">
+    <dl>
+      <dt>declared durations</dt><dd>1000ms</dd>
+      <dt>eases</dt><dd>none, CustomEase M0,0 C0.3,0.9 0.1,1 1,1</dd>
+    </dl>
+  </div>
+  <p class="verdict note">Up to <strong>1000ms</strong> — a staged sequence, not a single move. Judge each step, not the total.</p>
+  <p class="ver ok"><strong>PASS</strong> &mdash; 11 tweens, changed 24,214-592,588</p>
+  <div class="stage">
+    <iframe src="components/process-rail.html" title="process-rail" loading="lazy"></iframe>
+  </div>
+  <footer class="card__foot">
+    <a href="components/process-rail.html" target="_blank">open alone</a>
+    
+    <a href="pack/process-rail/" target="_blank">source</a>
+  </footer>
+</article>
+<article class="card" id="rotating-words">
+  <header class="card__head">
+    <h3>rotating-words</h3>
+    <div class="card__meta">
+      <span class="chip">ScrollTrigger</span><span class="chip">CustomEase</span>
+      <span class="chip chip--scroll">scroll inside &#8595;</span>
+      <span class="chip chip--act">scroll</span>
+    </div>
+  </header>
+  <p class="blurb">A list of words on a turning wheel: the word in the middle stands out while the rest fade away above and below. Turn it with the scroll, or let it spin through the list and land on the last word.</p>
+  <div class="numbers">
+    <dl>
+      <dt>declared durations</dt><dd>&mdash; none in source</dd>
+      <dt>eases</dt><dd>none, CustomEase M0,0 C0.3,0.9 0.1,1 1,1, CustomEase M0,0 C0.7,0 0.16,1 1,1</dd>
+    </dl>
+  </div>
+  
+  <p class="ver ok"><strong>PASS</strong> &mdash; 3 tweens, changed 513,161-672,682</p>
+  <div class="stage">
+    <iframe src="components/rotating-words.html" title="rotating-words" loading="lazy"></iframe>
+  </div>
+  <footer class="card__foot">
+    <a href="components/rotating-words.html" target="_blank">open alone</a>
+    
+    <a href="pack/rotating-words/" target="_blank">source</a>
+  </footer>
+</article>
+<article class="card" id="scale-slider">
+  <header class="card__head">
+    <h3>scale-slider</h3>
+    <div class="card__meta">
+      <span class="chip">CustomEase</span><span class="chip">Draggable</span><span class="chip">InertiaPlugin</span>
+      
+      <span class="chip chip--act">drag [data-anm-scale-slider] .ss_handle, .ss_handle, [data-anm-scale-slider]</span>
+    </div>
+  </header>
+  <p class="blurb">A row of square photos that shrink away toward one edge, with the biggest one cropped right off the screen. Drag it, throw it, scroll the page, or let it drift on its own.</p>
+  <div class="numbers">
+    <dl>
+      <dt>declared durations</dt><dd>600ms, 700ms</dd>
+      <dt>eases</dt><dd>none, CustomEase M0,0 C0.3,0.9 0.1,1 1,1, CustomEase M0,0 C0.7,0 0.16,1 1,1</dd>
+    </dl>
+  </div>
+  
+  <p class="ver ok"><strong>PASS</strong> &mdash; 8 tweens, changed 0,271-1200,800</p>
+  <div class="stage">
+    <iframe src="components/scale-slider.html" title="scale-slider" loading="lazy"></iframe>
+  </div>
+  <footer class="card__foot">
+    <a href="components/scale-slider.html" target="_blank">open alone</a>
+    
+    <a href="pack/scale-slider/" target="_blank">source</a>
+  </footer>
+</article>
+<article class="card" id="split-flap-board">
+  <header class="card__head">
+    <h3>split-flap-board</h3>
+    <div class="card__meta">
+      <span class="chip">CustomEase</span>
+      
+      <span class="chip chip--act">click [data-anm-sfb-stage]</span>
+    </div>
+  </header>
+  <p class="blurb">A mechanical split-flap board, the kind that hangs in stations. Click it and every tile riffles through its flaps to the next result, rows cascading left to right, each tile landing on its own beat like a real drum.</p>
+  <div class="numbers">
+    <dl>
+      <dt>declared durations</dt><dd>&mdash; none in source</dd>
+      <dt>eases</dt><dd>back.out(2), expo.out, power1.in, power1.out, power2.in, power2.out, CustomEase M0,0 C0.3,0.9 0.1,1 1,1, CustomEase M0,0 C0.7,0 0.16,1 1,1</dd>
+    </dl>
+  </div>
+  
+  <p class="ver ok"><strong>PASS</strong> &mdash; 734 tweens, changed 295,294-901,508</p>
+  <div class="stage">
+    <iframe src="components/split-flap-board.html" title="split-flap-board" loading="lazy"></iframe>
+  </div>
+  <footer class="card__foot">
+    <a href="components/split-flap-board.html" target="_blank">open alone</a>
+    
+    <a href="pack/split-flap-board/" target="_blank">source</a>
+  </footer>
+</article>
+<article class="card" id="stacking-cards">
+  <header class="card__head">
+    <h3>stacking-cards</h3>
+    <div class="card__meta">
+      <span class="chip">ScrollTrigger</span><span class="chip">CustomEase</span>
+      <span class="chip chip--scroll">scroll inside &#8595;</span>
+      <span class="chip chip--act">scroll</span>
+    </div>
+  </header>
+  <p class="blurb">A stack of photo cards that holds the screen while you scroll. Each new card slides up through a fixed frame and covers the last one, which shrinks back, tilts and sinks out of the way underneath it. A small counter at the bottom of the frame keeps your place, and a click on it jumps to any card.</p>
+  <div class="numbers">
+    <dl>
+      <dt>declared durations</dt><dd>1000ms</dd>
+      <dt>eases</dt><dd>annnimate, none, CustomEase M0,0 C0.3,0.9 0.1,1 1,1</dd>
+    </dl>
+  </div>
+  <p class="verdict note">Up to <strong>1000ms</strong> — a staged sequence, not a single move. Judge each step, not the total.</p>
+  <p class="ver ok"><strong>PASS</strong> &mdash; 35 tweens, changed 308,217-892,582</p>
+  <div class="stage">
+    <iframe src="components/stacking-cards.html" title="stacking-cards" loading="lazy"></iframe>
+  </div>
+  <footer class="card__foot">
+    <a href="components/stacking-cards.html" target="_blank">open alone</a>
+    
+    <a href="pack/stacking-cards/" target="_blank">source</a>
+  </footer>
+</article>
+<article class="card" id="text-reveal">
+  <header class="card__head">
+    <h3>text-reveal</h3>
+    <div class="card__meta">
+      <span class="chip">ScrollTrigger</span><span class="chip">SplitText</span>
+      <span class="chip chip--scroll">scroll inside &#8595;</span>
+      <span class="chip chip--act">scroll</span>
+    </div>
+  </header>
+  <p class="blurb">Text comes in word by word or letter by letter as you scroll. Good for hero headlines that need some weight.</p>
+  <div class="numbers">
+    <dl>
+      <dt>declared durations</dt><dd>400ms, 600ms, 800ms</dd>
+      <dt>eases</dt><dd>expo.out</dd>
+    </dl>
+  </div>
+  
+  <p class="ver ok"><strong>PASS</strong> &mdash; 2 tweens, changed 0,100-1200,800</p>
+  <div class="stage">
+    <iframe src="components/text-reveal.html" title="text-reveal" loading="lazy"></iframe>
+  </div>
+  <footer class="card__foot">
+    <a href="components/text-reveal.html" target="_blank">open alone</a>
+    
+    <a href="pack/text-reveal/" target="_blank">source</a>
+  </footer>
+</article>
+  </div>
+</div>
+</body>
+</html>

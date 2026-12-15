@@ -4,7 +4,11 @@
 // Driven by dissect-site.sh, which writes the target URL for it to read.
 const url = (await readFile("dissect-target.txt")).trim();
 const page = await browser.getPage("dissect");
-await page.setViewportSize({ width: 1440, height: 900 });
+// The library had no phone-width measurement until a mobile layer got
+// INVENTED instead of measured. Width is a parameter now.
+const VW = +(await readFile("dissect-width.txt").catch(() => "")) || 1440;
+const VH = +(await readFile("dissect-height.txt").catch(() => "")) || 900;
+await page.setViewportSize({ width: VW, height: VH });
 await page.goto(url, { waitUntil: "load", timeout: 60000 });
 await page.waitForTimeout(4000);
 

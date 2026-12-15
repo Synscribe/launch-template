@@ -1,0 +1,76 @@
+{
+  "pageHeight": 8661,
+  "linkCount": 3,
+  "chosen": {
+    "tag": "footer",
+    "cls": "flex flex-col gap-2 text-[11px] text-mut",
+    "byFallback": false,
+    "fromBottom": 354,
+    "candidates": 1
+  },
+  "footer": {
+    "height": 41,
+    "share": 0.5,
+    "width": 553,
+    "widthShare": 0.38
+  },
+  "wordmark": {
+    "inFooter": {
+      "px": 11,
+      "text": "Terms",
+      "family": "Geist",
+      "weight": "400",
+      "em": -0.016
+    },
+    "biggestHeadingOnPage": {
+      "px": 81,
+      "text": "Say what you're making."
+    },
+    "ratio": 0.14
+  },
+  "columns": {
+    "count": 0,
+    "looseLinks": 2,
+    "widths": [],
+    "sameWidth": false,
+    "detail": [],
+    "track": null
+  },
+  "rhythm": {
+    "medianGaps": []
+  },
+  "ground": {
+    "body": "rgb(239, 239, 239)",
+    "footer": "rgb(239, 239, 239)",
+    "changes": false
+  },
+  "legal": {
+    "text": "\u00a9 2026 Trove. All rights reserved.",
+    "px": 11,
+    "ownBorder": false,
+    "ownGround": false,
+    "widthShare": 0.34
+  },
+  "images": [
+    {
+      "tag": "svg",
+      "box": "14\u00d714",
+      "ratio": 1,
+      "share": 0.01,
+      "objectFit": "fill",
+      "role": "mark"
+    },
+    {
+      "tag": "svg",
+      "box": "14\u00d714",
+      "ratio": 1,
+      "share": 0.01,
+      "objectFit": "fill",
+      "role": "link/logo"
+    }
+  ],
+  "types": [
+    "3\u00d7 Geist 11px w400 -0.016em \u2014 \"Terms\""
+  ],
+  "_url": "https://trove.quest/"
+}

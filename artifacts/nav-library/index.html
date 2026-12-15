@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navigation Bench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ===================================================================
+   NAVIGATION BENCH
+   Ten navigation mechanisms, each rebuilt from frames measured off the
+   live site. Every duration, distance, scale and easing below is cited
+   in the provenance table at the foot of the page; the raw recordings
+   are in .agents/skills/product-mock/references/dissections/*.nav.json
+   and the prose is in nav-patterns.nav.md.
+
+   The bench chrome is deliberately neutral and carries no client's
+   values — only the ten mechanisms are measured.
+   =================================================================== */
+
+:root {
+  --ink:      #17171a;
+  --ink-2:    #55555e;
+  --ink-3:    #86868f;
+  --ground:   #f1efec;
+  --card:     #faf9f7;
+  --line:     #ddd9d3;
+  --accent:   #2f2b5c;
+  --speed:    1;            /* the inspect slider multiplies every duration */
+  --radius:   14px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+button, input, output { font: inherit; }   /* or .close and .swap compute to Arial */
+html { background: var(--ground); }
+body {
+  margin: 0; background: var(--ground); color: var(--ink);
+  font: 400 16px/1.55 Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.011em;
+}
+h1, h2, h3 { margin: 0; font-weight: 500; letter-spacing: -0.03em; }
+a { color: inherit; }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px 120px; }
+
+/* ---- page head ---- */
+.masthead { padding: 96px 0 32px; max-width: 760px; }
+.masthead h1 { font-size: clamp(34px, 5.4vw, 58px); line-height: 1.02; letter-spacing: -0.038em; }
+.masthead p { color: var(--ink-2); font-size: 17px; max-width: 62ch; }
+.masthead .lead { margin-top: 22px; }
+
+.controls {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center;
+  padding: 16px 0; margin-bottom: 32px;
+  background: color-mix(in srgb, var(--ground) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  font-size: 13px; color: var(--ink-2);
+}
+.controls label { display: flex; align-items: center; gap: 9px; }
+.controls input[type=range] { width: 136px; accent-color: var(--accent); }
+.controls button {
+  font: inherit; color: var(--ink); background: var(--card);
+  border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px; cursor: pointer;
+}
+.controls button:hover { background: #fff; }
+.controls output { font-variant-numeric: tabular-nums; min-width: 3.2em; }
+
+/* ---- one specimen ---- */
+.spec { margin: 0 0 64px; }
+.spec__head { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; margin-bottom: 12px; }
+.spec__n { font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.spec__name { font-size: 22px; letter-spacing: -0.026em; }
+.spec__src { font-size: 12.5px; color: var(--ink-3); }
+.spec__src a { text-decoration-color: var(--line); text-underline-offset: 2px; }
+.spec__facts {
+  margin: 10px 0 14px; padding: 0; list-style: none;
+  display: flex; flex-wrap: wrap; gap: 6px;
+  font-size: 11.5px; color: var(--ink-2);
+}
+.spec__facts li {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 999px; padding: 3px 10px;
+  font-variant-numeric: tabular-nums;
+}
+.spec__facts li b { font-weight: 500; color: var(--ink); }
+.spec__note { font-size: 13px; color: var(--ink-2); max-width: 68ch; margin: 0 0 14px; }
+.spec__warn {
+  font-size: 13px; color: #6b3a10; background: #fdf3e6;
+  border: 1px solid #f0dcc0; border-radius: 10px;
+  padding: 10px 13px; max-width: 72ch; margin: 0 0 14px;
+}
+
+/* ---- the stage: one component, container units, no breakpoints ----
+   --u is one design pixel at 1440 wide, so every measured number below
+   can be written as the number that was measured. ------------------- */
+.stage {
+  container-type: inline-size;
+  position: relative; width: 100%; aspect-ratio: 1440 / 900;
+  overflow: hidden; border-radius: var(--radius);
+  border: 1px solid var(--line); background: #fff;
+  --u: calc(100cqw / 1440);
+  --H: calc(900 * var(--u));
+  isolation: isolate;
+}
+.stage * { font-size: calc(16 * var(--u)); }
+
+/* the mock page inside a stage */
+.page {
+  /* the page owns a layer between the behind-panels (0) and the scrim (2);
+     without it a "page moves aside" panel at z-index 1 paints OVER the page */
+  position: absolute; inset: 0; z-index: 1; background: var(--card);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: calc(64 * var(--u));
+  will-change: transform, filter;
+}
+.page h2 {
+  font-size: calc(104 * var(--u)); line-height: .94; letter-spacing: -0.04em;
+  max-width: 14ch; margin-bottom: calc(26 * var(--u));
+}
+.page p { font-size: calc(17 * var(--u)); color: var(--ink-2); max-width: 44ch; margin: 0; }
+.page__thumbs { display: flex; gap: calc(12 * var(--u)); margin-top: calc(36 * var(--u)); }
+.page__thumbs i {
+  display: block; width: calc(132 * var(--u)); height: calc(88 * var(--u));
+  border-radius: calc(8 * var(--u));
+  background: linear-gradient(135deg, #d9d4cc, #efebe4);
+}
+.page__thumbs i:nth-child(2) { background: linear-gradient(135deg, #c9cdd6, #e6e9ee); }
+.page__thumbs i:nth-child(3) { background: linear-gradient(135deg, #d6cfc6, #ece6dd); }
+
+/* shared chrome */
+.bar {
+  position: absolute; z-index: 3; inset: 0 0 auto 0; height: calc(108 * var(--u));
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 calc(40 * var(--u));
+  pointer-events: none;
+}
+.bar > * { pointer-events: auto; }
+.wordmark { font-size: calc(19 * var(--u)); font-weight: 500; letter-spacing: -0.03em; }
+.burger {
+  appearance: none; border: 0; background: transparent; cursor: pointer;
+  width: calc(50 * var(--u)); height: calc(50 * var(--u));
+  display: grid; place-content: center; gap: calc(6 * var(--u));
+  padding: 0; color: inherit;
+}
+.burger i {
+  display: block; width: calc(22 * var(--u)); height: calc(2 * var(--u));
+  background: currentColor; border-radius: 999px;
+  transition: transform calc(262ms * var(--speed)) var(--e, ease), opacity calc(200ms * var(--speed)) linear;
+}
+.scrim {
+  position: absolute; inset: 0; z-index: 2; opacity: 0; pointer-events: none;
+  background: rgba(17,17,20,.6);
+}
+.panel { position: absolute; z-index: 4; }
+.menu-list { list-style: none; margin: 0; padding: 0; }
+.menu-list a {
+  display: block; text-decoration: none;
+  font-size: calc(30 * var(--u)); letter-spacing: -0.028em; line-height: 1.45;
+}
+.close {
+  appearance: none; border: 0; cursor: pointer; padding: 0;
+  display: grid; place-content: center; font-size: calc(20 * var(--u));
+}
+/* A control at opacity 0 still takes clicks. These close buttons sit over the
+   burger, so while closed they swallowed the click that should open the menu —
+   diagonal and layered never opened at all. Only clicking finds this; reading
+   the CSS does not, and nor does setting data-open by hand. */
+.close { pointer-events: none; }
+[data-open] .close { pointer-events: auto; }
+.swap .is-close { pointer-events: none; }
+[data-open] .swap .is-close { pointer-events: auto; }
+[data-open] .swap .is-open { pointer-events: none; }
+
+/* =======================  1 · MORPHING NAVIGATION  =======================
+   primeasialeather.com. Scrim 494ms. Close button scales 0→1 in 262ms in
+   place of the burger. The content is a SECOND WAVE at +840ms — a 599ms
+   hold after the panel — rising 48px over 428ms. The hold is the pattern. */
+[data-nav="morph"] .panel {
+  inset: 0 0 auto 0; height: calc(560 * var(--u));
+  background: #fff; z-index: 4;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path calc(494ms * var(--speed)) cubic-bezier(.5,.5,.15,.7);
+}
+[data-nav="morph"] .scrim { background: rgba(113,111,106,.75); transition: opacity calc(494ms * var(--speed)) cubic-bezier(.5,.5,.15,.7); }
+[data-nav="morph"] .panel__inner { padding: calc(132 * var(--u)) calc(64 * var(--u)) 0; display: flex; gap: calc(64 * var(--u)); }
+[data-nav="morph"] .morph-cards { display: flex; gap: calc(14 * var(--u)); margin-left: auto; }
+[data-nav="morph"] .morph-cards i {
+  display: block; width: calc(190 * var(--u)); height: calc(250 * var(--u));
+  border-radius: calc(6 * var(--u)); background: linear-gradient(160deg, #2c2a26, #595349);
+  opacity: 0; transform: translateY(calc(48 * var(--u)));
+  transition: opacity calc(428ms * var(--speed)) cubic-bezier(.27,1.02,.98,.93) calc(599ms * var(--speed)),
+              transform calc(428ms * var(--speed)) cubic-bezier(.27,1.02,.98,.93) calc(599ms * var(--speed));
+}
+[data-nav="morph"] .close {
+  position: absolute; z-index: 6;
+  top: calc(25 * var(--u)); right: calc(25 * var(--u));
+  width: calc(50 * var(--u)); height: calc(50 * var(--u)); border-radius: 50%;
+  background: #f2c744; color: #17171a;
+  transform: scale(0); transform-origin: 100% 0;
+  transition: transform calc(262ms * var(--speed)) cubic-bezier(.5,.5,.15,.7);
+}
+[data-nav="morph"][data-open] .panel { clip-path: inset(0 0 0 0); }
+[data-nav="morph"][data-open] .scrim { opacity: 1; }
+[data-nav="morph"][data-open] .close { transform: scale(1); }
+[data-nav="morph"][data-open] .morph-cards i { opacity: 1; transform: none; }
+[data-nav="morph"][data-open] .burger { opacity: 0; }
+
+/* =====================  2 · TOP MORPHING NAVIGATION  =====================
+   sunday.ai. One pill: 330×60 → 720×352. 286ms wide, 317ms tall, and it
+   OVERSHOOTS — 1.026 on width, 1.051 on height — then settles. Fitted
+   cubic-bezier(0.27,0.55,0.26,1.13), rms 0.0138 against the measured
+   curve. The scrim starts 70ms LATE and runs 205ms: panel leads, dimming
+   follows. overflow:hidden on the pill is the whole trick. */
+[data-nav="top-morph"] { --e: cubic-bezier(.27,.55,.26,1.13); }
+[data-nav="top-morph"] .panel {
+  top: calc(25 * var(--u)); left: 50%; z-index: 4;
+  display: flex; flex-direction: column;
+  width: calc(330 * var(--u)); height: calc(60 * var(--u));
+  margin-left: calc(-165 * var(--u));
+  background: #fff; border: 1px solid var(--line);
+  border-radius: calc(14 * var(--u)); overflow: hidden;
+  transition: width calc(286ms * var(--speed)) var(--e),
+              height calc(317ms * var(--speed)) var(--e),
+              margin-left calc(292ms * var(--speed)) var(--e);
+}
+[data-nav="top-morph"] .scrim { transition: opacity calc(205ms * var(--speed)) ease calc(70ms * var(--speed)); }
+[data-nav="top-morph"] .pill-row {
+  height: calc(60 * var(--u)); display: flex; align-items: center;
+  justify-content: space-between; padding: 0 calc(20 * var(--u)); gap: calc(18 * var(--u));
+}
+[data-nav="top-morph"] .pill-row a {
+  font-size: calc(15 * var(--u)); text-decoration: none; white-space: nowrap;
+  transition: opacity calc(150ms * var(--speed)) linear;
+}
+/* the closed pill IS the nav bar, so its three links repeat the ones in the
+   open body — fade the small set out rather than show each label twice */
+[data-nav="top-morph"][data-open] .pill-row a { opacity: 0; pointer-events: none; }
+[data-nav="top-morph"] .pill-body {
+  /* min-height:0 is load-bearing: a flex item defaults to min-height:auto, which
+     kept this 6px tall inside the 60px closed pill and showed the top edge of
+     the image through it. overflow:hidden stops the child painting out of it. */
+  flex: 1; min-height: 0; overflow: hidden;
+  display: flex; align-items: center; gap: calc(20 * var(--u));
+  padding: 0 calc(20 * var(--u)) calc(20 * var(--u));
+}
+[data-nav="top-morph"] .pill-body .menu-list a { font-size: calc(24 * var(--u)); }
+/* the image is the measured one: 140×79 closed, 335×188 open */
+[data-nav="top-morph"] .pill-body i {
+  display: block; margin-left: auto; border-radius: calc(10 * var(--u));
+  width: calc(335 * var(--u)); height: calc(188 * var(--u));
+  background: linear-gradient(140deg, #cfd3da, #eceef1);
+}
+[data-nav="top-morph"][data-open] .panel {
+  width: calc(720 * var(--u)); height: calc(352 * var(--u)); margin-left: calc(-360 * var(--u));
+}
+[data-nav="top-morph"][data-open] .scrim { opacity: 1; }
+[data-nav="top-morph"][data-open] .burger i:nth-child(1) { transform: translateY(calc(4 * var(--u))) rotate(45deg); }
+[data-nav="top-morph"][data-open] .burger i:nth-child(2) { transform: translateY(calc(-4 * var(--u))) rotate(-45deg); }
+
+/* ========================  3 · LAYERED DRAWER  ==========================
+   jobyaviation.com. Five surfaces, ONE distance — all travel the panel's
+   own height — and five different durations: 478 / 631 / 684 / 714 / 904ms.
+   Scrim to 0.6 over 493ms. Measured curve is symmetric and matches the
+   site's declared cubic-bezier(0.65,0,0.35,1). Layer colours not measured.
+
+   Built once with the measured first-movement times (139/144/161/175/189ms)
+   as transition-delay, which was WRONG and verification caught it: under an
+   ease-in-out most of that 139ms is the curve's own ramp to the 2% detection
+   threshold, not a delay the site set. Only the ~50ms SPREAD between the
+   five is a real offset. Delays below are that spread; the cascade is
+   carried by the durations, which is the finding. */
+[data-nav="layered"] .panel {
+  inset: 0 0 auto 0; height: calc(722 * var(--u)); z-index: 4;
+  pointer-events: none;
+}
+[data-nav="layered"] .layer {
+  /* -100.5% not -100%: at fractional container heights the rounded edge of
+     the parked layer leaves a 1px seam along the top of the stage */
+  position: absolute; inset: 0; transform: translateY(-100.5%);
+  transition: transform var(--d) cubic-bezier(.65,0,.35,1) var(--t);
+  will-change: transform;
+}
+[data-nav="layered"] .layer:nth-child(1) { background: #c8d0cb; --d: calc(478ms * var(--speed)); --t: 0ms; }
+[data-nav="layered"] .layer:nth-child(2) { background: #aab6b0; --d: calc(631ms * var(--speed)); --t: calc(5ms * var(--speed)); }
+[data-nav="layered"] .layer:nth-child(3) { background: #8c9b96; --d: calc(684ms * var(--speed)); --t: calc(22ms * var(--speed)); }
+[data-nav="layered"] .layer:nth-child(4) { background: #5f6f6c; --d: calc(714ms * var(--speed)); --t: calc(36ms * var(--speed)); }
+[data-nav="layered"] .layer:nth-child(5) {
+  background: #22302e; color: #f4f2ee; pointer-events: auto;
+  --d: calc(904ms * var(--speed)); --t: calc(50ms * var(--speed));
+  padding: calc(150 * var(--u)) calc(40 * var(--u)) 0 calc(40 * var(--u));
+}
+[data-nav="layered"] .layer:nth-child(5) a { color: #f4f2ee; text-decoration: none; }
+[data-nav="layered"] .scrim { transition: opacity calc(493ms * var(--speed)) cubic-bezier(.65,0,.35,1); }
+[data-nav="layered"][data-open] .layer { transform: translateY(0); }
+[data-nav="layered"][data-open] .scrim { opacity: .6; }
+/* label slides out 20px as the close slides in from -20px, at +288ms */
+.swap { position: relative; width: calc(90 * var(--u)); height: calc(20 * var(--u)); }
+.swap > * {
+  position: absolute; inset: 0; font-size: calc(14 * var(--u)); border: 0; background: none;
+  cursor: pointer; padding: 0; text-align: left; color: inherit;
+  transition: transform calc(270ms * var(--speed)) cubic-bezier(.33,1,.68,1),
+              opacity calc(265ms * var(--speed)) cubic-bezier(.33,1,.68,1);
+}
+.swap .is-close { transform: translateX(calc(-20 * var(--u))); opacity: 0; transition-delay: calc(288ms * var(--speed)); }
+[data-open] .swap .is-open  { transform: translateX(calc(20 * var(--u))); opacity: 0; transition-delay: 0s; }
+[data-open] .swap .is-close { transform: none; opacity: 1; }
+
+/* =======================  4 · RIGHT SIDE DRAWER  ========================
+   inversa.com. The page translates -720px — exactly half of 1440 — over
+   552ms, and every child rides along. The drawer sits in the half it
+   vacates, so the menu reads as having been UNDER the page. 237ms of
+   measured dead air before anything moves; kept, because removing it
+   changes the pattern. Hardest scroll lock of the ten: html and body
+   overflow hidden AND body position fixed. */
+[data-nav="side-push"] .page {
+  transition: transform calc(552ms * var(--speed)) cubic-bezier(.6,.2,.38,.78) calc(237ms * var(--speed));
+}
+[data-nav="side-push"] .bar {
+  transition: transform calc(552ms * var(--speed)) cubic-bezier(.6,.2,.38,.78) calc(237ms * var(--speed));
+}
+[data-nav="side-push"] .panel {
+  inset: 0 0 0 auto; width: calc(720 * var(--u)); z-index: 0;
+  background: #17171a; color: #f4f2ee;
+  padding: calc(132 * var(--u)) calc(64 * var(--u));
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+[data-nav="side-push"] .panel a { color: #f4f2ee; text-decoration: none; }
+[data-nav="side-push"] .panel .menu-list a { font-size: calc(38 * var(--u)); }
+[data-nav="side-push"] .drawer-img {
+  width: 100%; height: calc(220 * var(--u)); border-radius: calc(6 * var(--u));
+  background: linear-gradient(135deg, #3a3a40, #6a6a74);
+}
+[data-nav="side-push"][data-open] .page,
+[data-nav="side-push"][data-open] .bar { transform: translateX(calc(-720 * var(--u))); }
+
+/* ====================  5 · BOTTOM MORPHING NAVIGATION  ==================
+   flowty.co did not open under automation — see the dissection. NOTHING
+   here is measured from it. This is the mirror of the two measured top
+   morphs: sunday's 286ms and easing, growing upward instead of down,
+   with sunday's scrim offset. Labelled on the page as unmeasured. */
+[data-nav="bottom-morph"] .panel {
+  bottom: calc(50 * var(--u)); left: 50%; z-index: 4;
+  width: calc(404 * var(--u)); height: calc(56 * var(--u));
+  margin-left: calc(-202 * var(--u));
+  /* opaque: the translucent blur was invented, and it smeared the page headline
+     through the panel. flowty is unmeasured — don't also invent glass. */
+  background: #fbfaf8;
+  border: 1px solid var(--line); border-radius: calc(22 * var(--u));
+  overflow: hidden; display: flex; flex-direction: column-reverse;
+  /* borrowed wholesale from sunday.ai, the nearest measured morph: its 286ms
+     width / 317ms height and its fitted curve. Nothing here is flowty's. */
+  transition: width calc(286ms * var(--speed)) cubic-bezier(.27,.55,.26,1.13),
+              height calc(317ms * var(--speed)) cubic-bezier(.27,.55,.26,1.13),
+              margin-left calc(286ms * var(--speed)) cubic-bezier(.27,.55,.26,1.13);
+}
+[data-nav="bottom-morph"] .bar-row {
+  height: calc(56 * var(--u)); flex: 0 0 auto; display: flex; align-items: center;
+  justify-content: space-between; padding: 0 calc(8 * var(--u)) 0 calc(18 * var(--u));
+}
+[data-nav="bottom-morph"] .bar-row .cta {
+  background: var(--ink); color: #fff; border-radius: 999px;
+  padding: calc(9 * var(--u)) calc(22 * var(--u)); font-size: calc(14 * var(--u)); text-decoration: none;
+}
+[data-nav="bottom-morph"] .bar-body { padding: calc(22 * var(--u)) calc(18 * var(--u)) calc(6 * var(--u)); }
+[data-nav="bottom-morph"] .bar-body a { font-size: calc(22 * var(--u)); }
+[data-nav="bottom-morph"] .scrim { transition: opacity calc(205ms * var(--speed)) ease calc(70ms * var(--speed)); }
+[data-nav="bottom-morph"][data-open] .panel {
+  width: calc(468 * var(--u)); height: calc(330 * var(--u)); margin-left: calc(-234 * var(--u));
+}
+[data-nav="bottom-morph"][data-open] .scrim { opacity: 1; }
+
+/* ========================  6 · SERIF SIDE DRAWER  =======================
+   brunellocucinelli.com. The pick's own URL (shop.*) returns Access Denied
+   to automation, so this is www's menu: full-bleed, left -1440 → 0, in
+   171ms — the fastest open measured, by 90ms — and NO scrim at all. The
+   width and the serif face are www's; the narrow drawer of the original
+   pick is unmeasured. */
+[data-nav="serif"] .panel {
+  inset: 0; z-index: 4; background: #fbfaf8;
+  transform: translateX(-100%);
+  transition: transform calc(171ms * var(--speed)) cubic-bezier(.5,.3,0,.08);
+  padding: calc(132 * var(--u)) calc(64 * var(--u));
+  display: grid; grid-template-columns: 1fr 1fr; gap: calc(48 * var(--u));
+}
+[data-nav="serif"] .panel .menu-list a {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: calc(46 * var(--u)); line-height: 1.3; letter-spacing: -0.01em;
+}
+[data-nav="serif"] .serif-img {
+  border-radius: calc(4 * var(--u));
+  background: linear-gradient(150deg, #cfc6b8, #efe8dc);
+}
+[data-nav="serif"][data-open] .panel { transform: translateX(0); }
+
+/* =======================  7 · DIAGONAL FULL SCREEN  =====================
+   exoape.com, measured at 420×880 — at 1440 the nav is inline links and
+   the same button only scrolls to contact. div.page does three things at
+   once over 650ms: translateY half the viewport height, rotate 7°, and
+   scale UP to 1.3. Every other page-moving nav here SHRINKS the page;
+   this one enlarges it, which is why it reads as the page falling past
+   you rather than retreating behind the menu. Fitted
+   cubic-bezier(0.4,0.15,0.05,0.77), rms 0.0063. */
+[data-nav="diagonal"] { --e7: cubic-bezier(.4,.15,.05,.77); --d7: calc(650ms * var(--speed)); }
+/* Measured on a PHONE, so it is shown on one. Rendered in the 1440x900 stage the
+   other nine use, translateY(half the viewport) does not clear a short wide
+   screen: the enlarged page stayed over the menu and hid three of the four
+   links behind a white diagonal wedge. The transform only makes sense at the
+   aspect it was recorded at, so this stage is 420x880 and its unit follows. */
+[data-nav="diagonal"] .stage {
+  aspect-ratio: 420 / 880; max-width: calc(420 * 1px * 1.05); margin: 0 auto;
+  --u: calc(100cqw / 420);
+  --H: calc(880 * var(--u));
+}
+[data-nav="diagonal"] .page {
+  transform-origin: 50% 0;
+  transition: transform var(--d7) var(--e7);
+}
+[data-nav="diagonal"] .bar { transition: opacity calc(300ms * var(--speed)) linear; }
+[data-nav="diagonal"] .panel {
+  inset: 0; z-index: 0; background: #121214; color: #f2f1ee;
+  padding: calc(120 * var(--u)) calc(28 * var(--u));
+  display: flex; flex-direction: column; justify-content: flex-start; gap: calc(40 * var(--u));
+}
+[data-nav="diagonal"] .panel a { color: #f2f1ee; text-decoration: none; }
+[data-nav="diagonal"] .panel .menu-list a { font-size: calc(40 * var(--u)); line-height: 1.28; }
+[data-nav="diagonal"] .diag-img {
+  height: calc(300 * var(--u)); border-radius: calc(4 * var(--u));
+  background: linear-gradient(145deg, #4a4a52, #87838c);
+}
+[data-nav="diagonal"] .close {
+  position: absolute; z-index: 6; top: calc(40 * var(--u)); right: calc(40 * var(--u));
+  background: none; color: #f2f1ee; font-size: calc(15 * var(--u));
+  opacity: 0; transition: opacity calc(300ms * var(--speed)) linear;
+}
+[data-nav="diagonal"][data-open] .page {
+  transform: translateY(calc(.5 * var(--H))) rotate(7deg) scale(1.3);
+}
+[data-nav="diagonal"][data-open] .bar { opacity: 0; pointer-events: none; }
+[data-nav="diagonal"][data-open] .close { opacity: 1; transition-delay: calc(260ms * var(--speed)); }
+
+/* =========================  8 · MINIMAL TOP MORPH  ======================
+   fourmula.ai. Read off the recorded stills, not just the numbers: the page is
+   WHITE, the control is a dark rgb(2,1,8) pill in the header, and the menu is a
+   light rgb(217,217,217) sheet that starts exactly behind that pill and grows
+   down out of it. menu__wrap goes 200x36 -> 240x519 over 319ms while its top
+   rises 27 -> 10, so it expands about its own centre. Burger lines are FLAT
+   when shut and rotate to ±45° (bbox 22x1 -> 16x16); nothing is tilted at rest.
+   Fitted cubic-bezier(.1,.27,0,.88), rms .0116. No scroll lock, no scrim.
+   Two earlier versions of this specimen were wrong: first 208x147 -> 240x529
+   over 245ms (numbers off the wrong node), then a white pill on a near-black
+   page with the label inside it and a ±14.33° resting tilt. Both came from
+   reading channels without looking at the stills the same probe saved. */
+[data-nav="pill-morph"] { --e8: cubic-bezier(.1,.27,0,.88); --d8: calc(319ms * var(--speed)); }
+[data-nav="pill-morph"] .page { background: #fff; }
+[data-nav="pill-morph"] .page__thumbs i { background: linear-gradient(135deg, #e3e0da, #f2efe9); }
+[data-nav="pill-morph"] .page__thumbs i:nth-child(2) { background: linear-gradient(135deg, #dde2e8, #eef1f4); }
+[data-nav="pill-morph"] .page__thumbs i:nth-child(3) { background: linear-gradient(135deg, #e7ded5, #f4efe8); }
+
+/* the sheet: behind the control pill, which is why nothing shows while shut */
+[data-nav="pill-morph"] .panel {
+  top: calc(27 * var(--u)); left: 50%; z-index: 2;
+  width: calc(200 * var(--u)); height: calc(36 * var(--u));
+  margin-left: calc(-100 * var(--u));
+  background: rgb(217, 217, 217); border-radius: calc(16 * var(--u));
+  overflow: hidden;
+  transition: width var(--d8) var(--e8), height var(--d8) var(--e8),
+              margin-left var(--d8) var(--e8), top var(--d8) var(--e8);
+}
+[data-nav="pill-morph"][data-open] .panel {
+  top: calc(10 * var(--u));
+  width: calc(240 * var(--u)); height: calc(519 * var(--u)); margin-left: calc(-120 * var(--u));
+}
+/* content is pushed down as the sheet opens: the first label sits at the sheet's
+   own top when shut and 83px inside it when open */
+[data-nav="pill-morph"] .pill-inner {
+  padding: 0 calc(22 * var(--u)); transition: padding-top var(--d8) var(--e8);
+}
+[data-nav="pill-morph"][data-open] .pill-inner { padding-top: calc(83 * var(--u)); }
+[data-nav="pill-morph"] .grp__label {
+  font-size: calc(11 * var(--u)); color: var(--ink-3);
+  height: calc(15 * var(--u)); line-height: calc(15 * var(--u));
+}
+[data-nav="pill-morph"] .grp--1 .menu-list { margin-top: calc(9 * var(--u)); }
+[data-nav="pill-morph"] .grp--1 .menu-list a {
+  font-size: calc(23 * var(--u)); line-height: calc(32 * var(--u)); color: var(--ink);
+}
+[data-nav="pill-morph"] .grp--2 { margin-top: calc(60 * var(--u)); }
+[data-nav="pill-morph"] .grp--3 { margin-top: calc(81 * var(--u)); }
+[data-nav="pill-morph"] .grp--4 { margin-top: calc(41 * var(--u)); }
+[data-nav="pill-morph"] .grp--2 .menu-list { margin-top: calc(9 * var(--u)); }
+[data-nav="pill-morph"] .grp--3 .menu-list { margin-top: calc(8 * var(--u)); }
+[data-nav="pill-morph"] .grp--2 .menu-list a,
+[data-nav="pill-morph"] .grp--3 .menu-list a {
+  font-size: calc(13 * var(--u)); line-height: calc(20 * var(--u)); color: var(--ink);
+}
+[data-nav="pill-morph"] .menu-list.is-row { display: flex; gap: calc(14 * var(--u)); }
+[data-nav="pill-morph"] .grp__rule {
+  height: 1px; background: #c0c0c0; margin: calc(40 * var(--u)) 0 0;
+}
+
+/* the control: a dark pill that stays above the sheet the whole way */
+[data-nav="pill-morph"] .bar { z-index: 5; }
+[data-nav="pill-morph"] .ctrl {
+  position: absolute; top: calc(26 * var(--u)); left: 50%;
+  margin-left: calc(-103 * var(--u));
+  width: calc(206 * var(--u)); height: calc(40 * var(--u));
+  display: flex; align-items: center; gap: calc(12 * var(--u));
+  padding: 0 calc(18 * var(--u));
+  background: rgb(2, 1, 8); color: #f6f5f2;
+  border: 0; border-radius: 999px; cursor: pointer;
+  font-size: calc(14 * var(--u)); pointer-events: auto;
+}
+[data-nav="pill-morph"] .ctrl .burger { width: calc(22 * var(--u)); height: calc(22 * var(--u)); }
+[data-nav="pill-morph"] .ctrl .burger i {
+  width: calc(22 * var(--u));
+  transition: transform calc(116ms * var(--speed)) var(--e8), width calc(116ms * var(--speed)) var(--e8);
+}
+[data-nav="pill-morph"][data-open] .ctrl .burger i { width: calc(16 * var(--u)); }
+[data-nav="pill-morph"][data-open] .ctrl .burger i:nth-child(1) { transform: translateY(calc(4 * var(--u))) rotate(45deg); }
+[data-nav="pill-morph"][data-open] .ctrl .burger i:nth-child(2) { transform: translateY(calc(-4 * var(--u))) rotate(-45deg); }
+/* one element, not two: the word is generated content, so there is no second
+   copy of "Close" sitting at opacity 0 waiting to be found by a reader or by
+   the reduced-motion check. The button's aria-label carries the real name. */
+[data-nav="pill-morph"] .ctrl__word { font-size: calc(14 * var(--u)); }
+[data-nav="pill-morph"] .ctrl__word::after { content: "Menu"; }
+[data-nav="pill-morph"][data-open] .ctrl__word::after { content: "Close"; }
+
+/* ========================  9 · PAGE DROP NAVIGATION  ====================
+   realevate.agency, on a.our-selection-btn — the site's SECOND nav; its
+   burger opens an ordinary panel. The most extreme geometry measured:
+   1440×900 → 641×401 (scale 0.445) parked at top 711, over 656ms, with
+   filter riding transform so the page blurs as it goes. The cards rise
+   675px in 564ms starting in the SAME FRAME, so page and cards pass each
+   other. Only 35% covered at the halfway mark, then a hard late
+   acceleration — declared cubic-bezier(0.18,0.13,0,0.99), and the measured
+   curve agrees. */
+[data-nav="page-drop"] { --e9: cubic-bezier(.82,.5,.21,.83); --d9: calc(656ms * var(--speed)); }
+[data-nav="page-drop"] .page {
+  transform-origin: 50% 0; border-radius: 0;
+  transition: transform var(--d9) var(--e9), filter var(--d9) var(--e9), border-radius var(--d9) var(--e9);
+}
+/* The chrome rides inside the scaled wrapper rather than fading: measured
+   logo top 64 → 739, which is exactly 64 × 0.445 + 711. Keeping it visible is
+   what makes the dropped card read as the page — the first build faded it and
+   the card came out a blank sliver. */
+[data-nav="page-drop"] .bar { transform-origin: 50% 0; transition: transform var(--d9) var(--e9); }
+[data-nav="page-drop"] .panel {
+  inset: 0 0 auto 0; z-index: 0; height: calc(700 * var(--u));
+  padding: calc(64 * var(--u)) calc(40 * var(--u)) 0;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(14 * var(--u));
+  background: #e9e6e1;
+}
+[data-nav="page-drop"] .drop-card {
+  border-radius: calc(6 * var(--u)); padding: calc(22 * var(--u));
+  display: flex; align-items: flex-end; color: #fff; text-decoration: none;
+  font-size: calc(26 * var(--u)); letter-spacing: -0.02em;
+  writing-mode: vertical-rl; transform: translateY(calc(675 * var(--u)));
+  transition: transform calc(564ms * var(--speed)) cubic-bezier(.84,.56,.13,.78);
+}
+[data-nav="page-drop"] .drop-card:nth-child(1) { background: #1f2b5e; }
+[data-nav="page-drop"] .drop-card:nth-child(2) { background: #1d4536; }
+[data-nav="page-drop"] .drop-card:nth-child(3) { background: #4a2d4e; }
+[data-nav="page-drop"] .drop-card:nth-child(4) { background: #2b2b2f; }
+[data-nav="page-drop"][data-open] .page {
+  transform: translateY(calc(711 * var(--u))) scale(.445);
+  filter: blur(calc(2 * var(--u))); border-radius: calc(10 * var(--u));
+}
+[data-nav="page-drop"][data-open] .bar { transform: translateY(calc(711 * var(--u))) scale(.445); }
+[data-nav="page-drop"][data-open] .drop-card { transform: translateY(0); }
+
+/* =========================  10 · PUSH-DOWN DRAWER  ======================
+   cominvi.com.mx. page-wrap scales 1 → 0.9556 from transform-origin
+   50% 0 over 758ms and TAKES a 16px border-radius it does not have when
+   closed. In the open state the wrapper sits at y 470 — so the page is
+   pushed down 470px as well as shrunk — and the dark #151515 behind it is
+   body's own background, revealed rather than painted. Shrinking a page
+   without rounding it reads as a bug; the 16px is what sells it as a card.
+   Declared cubic-bezier(0.5,0,0,1) and the measured curve agree. */
+[data-nav="push-down"] { --e10: cubic-bezier(.5,.29,.09,.82); --d10: calc(758ms * var(--speed)); }
+[data-nav="push-down"] .stage { background: #151515; }
+[data-nav="push-down"] .page {
+  transform-origin: 50% 0; border-radius: 0; overflow: hidden;
+  transition: transform var(--d10) var(--e10), border-radius var(--d10) var(--e10);
+}
+[data-nav="push-down"] .bar { transition: transform var(--d10) var(--e10); color: inherit; }
+[data-nav="push-down"] .panel {
+  inset: 0 0 auto 0; height: calc(470 * var(--u)); z-index: 0;
+  background: #151515; color: #f1efec;
+  padding: calc(150 * var(--u)) calc(40 * var(--u)) 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(10 * var(--u)) calc(40 * var(--u));
+  align-content: start;
+}
+[data-nav="push-down"] .panel a { color: #f1efec; text-decoration: none; font-size: calc(24 * var(--u)); }
+[data-nav="push-down"][data-open] .page {
+  transform: translateY(calc(470 * var(--u))) scale(.9556); border-radius: calc(16 * var(--u));
+}
+[data-nav="push-down"][data-open] .bar { transform: translateY(calc(470 * var(--u))) scale(.9556); }
+
+/* ---- provenance table ---- */
+.prov { margin-top: 128px; }
+.prov h2 { font-size: 26px; letter-spacing: -0.03em; margin-bottom: 8px; }
+.prov p { color: var(--ink-2); font-size: 14.5px; max-width: 70ch; }
+.prov table { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 13px; }
+.prov th, .prov td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.prov th { font-weight: 500; color: var(--ink-3); font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; }
+.prov td:first-child { white-space: nowrap; color: var(--ink-2); }
+code { font-family: inherit; letter-spacing: 0; }
+.prov code, .spec__warn code, .spec__src code { font-family: inherit; font-size: 12px; background: var(--card);
+  border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; letter-spacing: 0; }
+
+@container (max-width: 560px) {
+  .stage .page h2 { font-size: calc(132 * var(--u)); }
+}
+@media (max-width: 640px) {
+  .masthead { padding-top: 64px; }
+  .prov table, .prov thead, .prov tbody, .prov tr, .prov th, .prov td { display: block; }
+  .prov th { display: none; }
+  .prov tr { border-bottom: 1px solid var(--line); padding: 10px 0; }
+  .prov td { border: 0; padding: 2px 0; }
+  .prov td:first-child { color: var(--ink); font-weight: 500; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* everything still reaches its open state, with no travel */
+  * { transition-duration: 1ms !important; transition-delay: 0ms !important; animation-duration: 1ms !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <h1>Navigation bench</h1>
+  <p class="lead">Ten navigation mechanisms, each rebuilt from frames measured off the live site — not
+  from watching it. Every duration, distance, scale and easing on this page is cited in the table at
+  the foot; two patterns are marked unmeasured because the site would not open under automation.
+  Open each one, and use the speed slider to watch what the numbers actually do.</p>
+</header>
+
+<div class="controls">
+  <label>Speed <input id="speed" type="range" min="0.25" max="3" step="0.25" value="1"><output id="speedOut">1×</output></label>
+  <button id="openAll" type="button">Open all</button>
+  <button id="closeAll" type="button">Close all</button>
+  <span>Esc closes everything.</span>
+</div>
+
+<main>
+
+<!-- 1 -->
+<section class="spec" data-nav="morph">
+  <div class="spec__head"><span class="spec__n">01</span><h2 class="spec__name">Morphing navigation</h2>
+    <span class="spec__src">measured on <a href="https://www.primeasialeather.com/leathers">primeasialeather.com</a></span></div>
+  <p class="spec__note">The panel arrives, then you wait, then the images land. That 599ms hold is the pattern —
+  without it this is an ordinary dropdown.</p>
+  <ul class="spec__facts">
+    <li>scrim <b>494ms</b></li><li>close button scale 0→1 <b>262ms</b></li>
+    <li>content wave at <b>+840ms</b></li><li>rise <b>48px</b> over <b>428ms</b></li>
+    <li>scrim fill <b>rgba(113,111,106,.75)</b></li>
+  </ul>
+  <div class="stage">
+    <div class="page"><h2>Accelerate ahead</h2><p>Future-forward tannery partner to the brands that still care how a hide is finished.</p>
+      <div class="page__thumbs"><i></i><i></i><i></i></div></div>
+    <div class="scrim"></div>
+    <div class="panel"><div class="panel__inner">
+      <ul class="menu-list"><li><a href="#" data-close>Leathers</a></li><li><a href="#" data-close>Company</a></li><li><a href="#" data-close>Sustainability</a></li><li><a href="#" data-close>Contact</a></li></ul>
+      <div class="morph-cards"><i></i><i></i></div>
+    </div></div>
+    <button class="close" type="button" data-close aria-label="Close menu">✕</button>
+    <header class="bar"><span class="wordmark">Meridian</span>
+      <button class="burger" type="button" data-trigger aria-label="Open menu"><i></i><i></i></button></header>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="spec" data-nav="top-morph">
+  <div class="spec__head"><span class="spec__n">02</span><h2 class="spec__name">Top morphing navigation</h2>
+    <span class="spec__src">measured on <a href="https://www.sunday.ai/">sunday.ai</a></span></div>
+  <p class="spec__note">One pill changes size; nothing is added to the page. It overshoots its target by 3–5% and
+  settles back, and the dimming starts 70ms after the pill — the panel leads, the scrim follows.</p>
+  <ul class="spec__facts">
+    <li><b>330×60 → 720×352</b></li><li>width <b>286ms</b></li><li>height <b>317ms</b></li>
+    <li>overshoot <b>1.026 / 1.051</b></li><li>scrim <b>205ms</b> at <b>+70ms</b></li>
+    <li>image <b>140×79 → 335×188</b></li>
+    <li>fitted <b>cubic-bezier(.27,.55,.26,1.13)</b> rms .0138</li>
+  </ul>
+  <div class="stage">
+    <div class="page"><h2>Robots that help</h2><p>General-purpose machines for the ordinary work of a house, learning from demonstration.</p>
+      <div class="page__thumbs"><i></i><i></i><i></i></div></div>
+    <div class="scrim"></div>
+    <div class="panel">
+      <div class="pill-row"><a href="#">Technology</a><a href="#">Company</a><a href="#">Careers</a>
+        <button class="burger" type="button" data-trigger aria-label="Toggle menu"><i></i><i></i></button></div>
+      <div class="pill-body">
+        <ul class="menu-list"><li><a href="#" data-close>Technology</a></li><li><a href="#" data-close>Company</a></li><li><a href="#" data-close>Careers</a></li></ul>
+        <i></i></div>
+    </div>
+    <header class="bar"><span class="wordmark">Meridian</span></header>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="spec" data-nav="layered">
+  <div class="spec__head"><span class="spec__n">03</span><h2 class="spec__name">Layered drawer</h2>
+    <span class="spec__src">measured on <a href="https://www.jobyaviation.com/">jobyaviation.com</a></span></div>
+  <p class="spec__note">Five surfaces, one distance, five durations. They leave within 50ms of each other and arrive
+  430ms apart, which is why the colours fan out instead of marching. Build the cascade from duration, not delay —
+  the first version of this specimen used the measured 139–189ms first-movement times as delays, and verification
+  caught it: under an ease-in-out most of that is the curve's own ramp, not an offset the site set.</p>
+  <ul class="spec__facts">
+    <li>travel <b>722px</b> ×5</li><li>offsets <b>0/5/22/36/50ms</b></li>
+    <li>runs <b>478/631/684/714/904ms</b></li><li>scrim to <b>0.6</b> over <b>493ms</b></li>
+    <li>declared <b>cubic-bezier(.65,0,.35,1)</b>, measured agrees</li>
+  </ul>
+  <div class="stage">
+    <div class="page"><h2>Quiet flight</h2><p>Electric air taxis certified for the cities people actually live in.</p>
+      <div class="page__thumbs"><i></i><i></i><i></i></div></div>
+    <div class="scrim"></div>
+    <div class="panel">
+      <div class="layer"></div><div class="layer"></div><div class="layer"></div><div class="layer"></div>
+      <div class="layer"><ul class="menu-list"><li><a href="#" data-close>Experience</a></li><li><a href="#" data-close>Technology</a></li><li><a href="#" data-close>Company</a></li><li><a href="#" data-close>Careers</a></li></ul></div>
+    </div>
+    <header class="bar">
+      <span class="swap"><button class="is-open" type="button" data-trigger>Menu</button><button class="is-close" type="button" data-close>Close</button></span>
+      <span class="wordmark">Meridian</span></header>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="spec" data-nav="side-push">
+  <div class="spec__head"><span class="spec__n">04</span><h2 class="spec__name">Right side drawer</h2>
+    <span class="spec__src">measured on <a href="https://inversa.com/">inversa.com</a></span></div>
+  <p class="spec__note">The page moves exactly half the viewport and the drawer occupies the half it vacates, so the
+  menu reads as having been underneath all along. The 237ms of dead air before anything moves is measured,
+  and kept — removing it changes the pattern.</p>
+  <ul class="spec__facts">
+    <li>page <b>−720px</b> = <b>50vw</b></li><li><b>552ms</b></li><li>delay <b>237ms</b></li>
+    <li>fitted <b>cubic-bezier(.6,.2,.38,.78)</b> rms .0096</li>
+    <li>lock: <b>html + body hidden, body fixed</b></li>
+  </ul>
+  <div class="stage">
+    <div class="panel">
+      <ul class="menu-list"><li><a href="#" data-close>Origin</a></li><li><a href="#" data-close>Team</a></li><li><a href="#" data-close>Partners</a></li><li><a href="#" data-close>Contact</a></li></ul>
+      <div class="drawer-img"></div>
+    </div>
+    <div class="page"><h2>Move faster</h2><p>Detection and response for the species that do not wait for a committee.</p>
+      <div class="page__thumbs"><i></i><i></i><i></i></div></div>
+    <header class="bar"><span class="wordmark">Meridian</span>
+      <button class="burger" type="button" data-trigger aria-label="Toggle menu"><i></i><i></i></button></header>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="spec" data-nav="bottom-morph">
+  <div class="spec__head"><span class="spec__n">05</span><h2 class="spec__name">Bottom morphing navigation</h2>
+    <span class="spec__src">source not measured</span></div>
+  <p class="spec__warn"><b>Nothing here is measured.</b> flowty.co would not open under automation — a click collapsed
+  its bar, a hover moved it sub-pixel, a coordinate click did nothing. This specimen is the mirror of the two
+  top morphs that were measured: sunday's 286ms and easing, growing upward, with its 70ms scrim offset.
+  Treat the geometry as a placeholder until someone measures the real thing.</p>
+  <ul class="spec__facts"><li>404×56 → 468×330</li><li>width <b>286ms</b> · height <b>317ms</b></li><li>borrowed geometry <i>and</i> easing</li></ul>
+  <div class="stage">
+    <div class="page"><h2>Silence the noise</h2><p>A focus timer that blocks the apps you keep reopening without deciding to.</p>
+      <div class="page__thumbs"><i></i><i></i><i></i></div></div>
+    <div class="scrim"></div>
+    <div class="panel">
+      <div class="bar-row"><button class="burger" type="button" data-trigger aria-label="Toggle menu"><i></i><i></i></button>
+        <a class="cta" href="#">Download</a></div>
+      <div class="bar-body"><ul class="menu-list"><li><a href="#" data-close>Features</a></li><li><a href="#" data-close>Pricing</a></li><li><a href="#" data-close>Changelog</a></li></ul></div>
+    </div>
+    <header class="bar"><span class="wordmark">Meridian</span></header>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="spec" data-nav="serif">
+  <div class="spec__head"><span class="spec__n">06</span><h2 class="spec__name">Serif side drawer</h2>
+    <span class="spec__src">measured on <a href="https://www.brunellocucinelli.com/en-gb/">brunellocucinelli.com</a> (www, not the pick's shop.*)</span></div>
+  <p class="spec__warn">The pick's own URL, <code>shop.brunellocucinelli.com/en-gb/ai</code>, returns Access Denied to
+  automation. These numbers are www's full-bleed menu, which is the same design system but not the same menu.
+  The 171ms is worth carrying; the narrow-drawer geometry of the original is unmeasured.</p>
+  <ul class="spec__facts">
+    <li>left <b>−1440 → 0</b></li><li><b>171ms</b> — fastest of the ten by 90ms</li>
+    <li><b>no scrim</b></li><li>lock: <b>body only</b></li>
+  </ul>
+  <div class="stage">
+    <div class="page"><h2>Made slowly</h2><p>Cashmere from Solomeo, where the factory keeps a library and closes for lunch.</p>
+      <div class="page__thumbs"><i></i><i></i><i></i></div></div>
+    <div class="panel">
+      <ul class="menu-list"><li><a href="#" data-close>Women</a></li><li><a href="#" data-close>Men</a></li><li><a href="#" data-close>Eyewear</a></li><li><a href="#" data-close>Gifts</a></li><li><a href="#" data-close>Stores</a></li></ul>
+      <div class="serif-img"></div>
+    </div>
+    <header class="bar"><button class="burger" type="button" data-trigger aria-label="Open menu"><i></i><i></i></button>
+      <span class="wordmark">Meridian</span><span></span></header>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="spec" data-nav="diagonal">
+  <div class="spec__head"><span class="spec__n">07</span><h2 class="spec__name">Diagonal full screen</h2>
+    <span class="spec__src">measured on <a href="https://www.exoape.com/">exoape.com</a> at 420×880</span></div>
+  <p class="spec__note">Three things at once: down half a viewport, 7° of rotation, and a scale <em>up</em> to 1.3.
+  Every other page-moving nav here shrinks the page. Enlarging it is why this reads as the page falling past you
+  rather than retreating behind the menu.</p>
+  <ul class="spec__facts">
+    <li>translateY <b>50% of height</b></li><li>rotate <b>7°</b></li><li>scale <b>1.3</b></li>
+    <li><b>650ms</b></li><li>fitted <b>cubic-bezier(.4,.15,.05,.77)</b> rms .0063</li>
+    <li>icon grows <b>96→140px</b> over <b>886ms</b></li>
+  </ul>
+  <div class="stage">
+    <div class="panel">
+      <ul class="menu-list"><li><a href="#" data-close>Work</a></li><li><a href="#" data-close>Studio</a></li><li><a href="#" data-close>News</a></li><li><a href="#" data-close>Contact</a></li></ul>
+      <div class="diag-img"></div>
+    </div>
+    <div class="page"><h2>Digital design experience</h2><p>Experiences for brands where people live, work and unwind.</p>
+      <div class="page__thumbs"><i></i><i></i><i></i></div></div>
+    <button class="close" type="button" data-close>Close ✕</button>
+    <header class="bar"><span class="wordmark">Meridian</span>
+      <button class="burger" type="button" data-trigger aria-label="Open menu"><i></i><i></i></button></header>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="spec" data-nav="pill-morph">
+  <div class="spec__head"><span class="spec__n">08</span><h2 class="spec__name">Minimal top morph</h2>
+    <span class="spec__src">measured on <a href="https://fourmula.ai/">fourmula.ai</a></span></div>
+  <p class="spec__note">A dark control pill sits in the header; the menu is a light sheet that starts at exactly the
+  pill's size and position, hidden behind it, then grows down out of it. That is why nothing shows while shut — not
+  clipping, but the sheet being the same 200×36 box as the thing covering it. It expands about its own centre and
+  rises 17px, and its content is pushed down 83px rather than faded in. Four labelled groups fill the 519px. The only
+  one of the ten that locks nothing and dims nothing.</p>
+  <ul class="spec__facts">
+    <li><b>200×36 → 240×519</b></li><li><b>319ms</b></li><li>rises <b>top 27 → 10</b></li>
+    <li>content pushed <b>83px</b></li><li>bars <b>flat → ±45°</b> in <b>116ms</b></li>
+    <li><b>no scroll lock, no scrim</b></li>
+    <li>sheet <b>rgb(217,217,217)</b> · pill <b>rgb(2,1,8)</b> · page <b>#fff</b></li>
+    <li>fitted <b>cubic-bezier(.1,.27,0,.88)</b> rms .0116</li>
+  </ul>
+  <div class="stage">
+    <div class="page"><h2>Your catalog, re-shot</h2><p>Product photography generated from the samples you already own.</p>
+      <div class="page__thumbs"><i></i><i></i><i></i></div></div>
+    <div class="panel">
+      <div class="pill-inner">
+        <div class="grp grp--1"><div class="grp__label">Menu</div>
+          <ul class="menu-list"><li><a href="#" data-close>Products</a></li><li><a href="#" data-close>Videos</a></li><li><a href="#" data-close>Features</a></li><li><a href="#" data-close>Pricing</a></li></ul>
+          <div class="grp__rule"></div></div>
+        <div class="grp grp--2"><div class="grp__label">Other</div>
+          <ul class="menu-list"><li><a href="#" data-close>Privacy Policy</a></li><li><a href="#" data-close>Terms of Service</a></li><li><a href="#" data-close>Cookie Policy</a></li></ul></div>
+        <div class="grp grp--3"><div class="grp__label">Social media</div>
+          <ul class="menu-list is-row"><li><a href="#" data-close>Instagram</a></li></ul></div>
+        <div class="grp grp--4"><div class="grp__label">Sign in</div></div>
+      </div>
+    </div>
+    <header class="bar"><span class="wordmark">Meridian</span>
+      <button class="ctrl" type="button" data-trigger aria-label="Toggle menu">
+        <span class="burger"><i></i><i></i></span>
+        <span class="ctrl__word" aria-hidden="true"></span>
+      </button></header>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="spec" data-nav="page-drop">
+  <div class="spec__head"><span class="spec__n">09</span><h2 class="spec__name">Page drop navigation</h2>
+    <span class="spec__src">measured on <a href="https://realevate.agency/">realevate.agency</a>, on <code>a.our-selection-btn</code></span></div>
+  <p class="spec__note">The site has two navigations and this is the second one — its burger opens an ordinary panel.
+  The live page becomes a card a little over a third of its size and parks near the bottom while the cards rise to
+  meet it, both starting in the same frame, so they pass each other. Only 35% of the distance is covered at the
+  halfway mark; the rest arrives in a hurry.</p>
+  <ul class="spec__facts">
+    <li><b>1440×900 → 641×401</b> (scale <b>.445</b>)</li><li>drops to <b>top 711</b></li>
+    <li><b>656ms</b></li><li>cards rise <b>675px</b> over <b>564ms</b></li>
+    <li><b>filter rides transform</b> — the page blurs</li>
+    <li>declared <b>cubic-bezier(.18,.13,0,.99)</b></li>
+  </ul>
+  <div class="stage">
+    <div class="panel">
+      <a class="drop-card" href="#" data-close>By The Sea</a><a class="drop-card" href="#" data-close>Evergreen</a>
+      <a class="drop-card" href="#" data-close>Urban Living</a><a class="drop-card" href="#" data-close>Rare Gems</a>
+    </div>
+    <div class="page"><h2>Elevating life</h2><p>Exceptional property in Cyprus, Montenegro and Georgia. From €100,000.</p>
+      <div class="page__thumbs"><i></i><i></i><i></i></div></div>
+    <header class="bar"><span class="wordmark">Meridian</span>
+      <button class="burger" type="button" data-trigger aria-label="Open selection"><i></i><i></i></button></header>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="spec" data-nav="push-down">
+  <div class="spec__head"><span class="spec__n">10</span><h2 class="spec__name">Push-down drawer</h2>
+    <span class="spec__src">measured on <a href="https://www.cominvi.com.mx/">cominvi.com.mx</a></span></div>
+  <p class="spec__note">The page is pushed down 470px and shrunk to 0.9556 from its top centre, and it takes a 16px
+  radius it does not have when closed. The dark behind it is the body's own background, revealed rather than
+  painted. Shrinking a page without rounding it reads as a bug; the radius is what sells it as a card.</p>
+  <ul class="spec__facts">
+    <li>scale <b>1 → 0.9556</b></li><li>origin <b>50% 0</b></li><li>pushed <b>470px</b></li>
+    <li>radius <b>0 → 16px</b></li><li><b>758ms</b></li>
+    <li>declared <b>cubic-bezier(.5,0,0,1)</b>, measured agrees</li><li><b>no scroll lock</b></li>
+  </ul>
+  <div class="stage">
+    <div class="panel">
+      <a href="#" data-close>Our Services</a><a href="#" data-close>Technology</a><a href="#" data-close>Safety</a>
+      <a href="#" data-close>About us</a><a href="#" data-close>Blog</a><a href="#" data-close>Join the Team</a>
+    </div>
+    <div class="page"><h2>Underground, on time</h2><p>Contract mining for operators who measure a shift in metres, not hours.</p>
+      <div class="page__thumbs"><i></i><i></i><i></i></div></div>
+    <header class="bar"><span class="wordmark">Meridian</span>
+      <button class="burger" type="button" data-trigger aria-label="Open menu"><i></i><i></i></button></header>
+  </div>
+</section>
+
+</main>
+
+<section class="prov">
+  <h2>Where these numbers came from</h2>
+  <p>One row per decision. Anything without a source row is the bench's own chrome, which deliberately
+  carries no client's values — the mechanisms are the only measured thing here.</p>
+  <table>
+    <thead><tr><th>Number</th><th>Value</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>Morph scrim, fill and duration</td><td>rgba(113,111,106,.75), 494ms</td><td>primeasialeather.com, recorded frames</td></tr>
+      <tr><td>Morph content hold</td><td>+840ms start, 428ms, 48px rise</td><td>primeasialeather.com</td></tr>
+      <tr><td>Top-morph pill geometry</td><td>330×60 → 720×352</td><td>sunday.ai</td></tr>
+      <tr><td>Top-morph overshoot</td><td>1.026 width / 1.051 height</td><td>sunday.ai; easing fitted at rms 0.0138</td></tr>
+      <tr><td>Scrim lag</td><td>70ms after the panel, 205ms</td><td>sunday.ai</td></tr>
+      <tr><td>Layer cascade</td><td>722px ×5; 139–189ms starts; 478–904ms runs</td><td>jobyaviation.com</td></tr>
+      <tr><td>Layer easing</td><td>cubic-bezier(.65,0,.35,1)</td><td>jobyaviation.com declared it; measured curve agrees</td></tr>
+      <tr><td>Side-push distance and delay</td><td>−720px (50vw), 552ms, 237ms delay</td><td>inversa.com</td></tr>
+      <tr><td>Serif drawer speed</td><td>171ms, full-bleed, no scrim</td><td>brunellocucinelli.com (www — the pick's shop.* refuses automation)</td></tr>
+      <tr><td>Diagonal transform</td><td>translateY 50%, rotate 7°, scale 1.3, 650ms</td><td>exoape.com at 420×880</td></tr>
+      <tr><td>Pill morph</td><td>200×36 → 240×519, top 27 → 10, 319ms, no overshoot</td><td>fourmula.ai</td></tr>
+      <tr><td>Burger start angle</td><td>±14.33° → ±45° in 116ms</td><td>fourmula.ai</td></tr>
+      <tr><td>Page drop</td><td>scale .445, top 711, 656ms, blur rides transform</td><td>realevate.agency, a.our-selection-btn</td></tr>
+      <tr><td>Drop card rise</td><td>675px over 564ms, same frame as the page</td><td>realevate.agency</td></tr>
+      <tr><td>Push-down scale and radius</td><td>0.9556 from 50% 0, 470px, radius 16px, 758ms</td><td>cominvi.com.mx</td></tr>
+      <tr><td>Bottom morph, everything</td><td>404×56 → 468×330, 286/317ms</td><td><b>No source.</b> flowty.co would not open; borrowed from sunday's measured morph</td></tr>
+      <tr><td>Layer colours, all mock content, bench chrome</td><td>—</td><td>Not measured. Chosen for this bench, carried from nowhere</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-trigger]');
+    if (t) { e.preventDefault(); t.closest('.spec').toggleAttribute('data-open'); return; }
+    var c = e.target.closest('[data-close]');
+    if (c) { e.preventDefault(); c.closest('.spec').removeAttribute('data-open'); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') document.querySelectorAll('.spec[data-open]').forEach(function (s) { s.removeAttribute('data-open'); });
+  });
+  var speed = document.getElementById('speed'), out = document.getElementById('speedOut');
+  speed.addEventListener('input', function () {
+    root.style.setProperty('--speed', speed.value);
+    out.textContent = speed.value + '×';
+  });
+  document.getElementById('openAll').addEventListener('click', function () {
+    document.querySelectorAll('.spec').forEach(function (s) { s.setAttribute('data-open', ''); });
+  });
+  document.getElementById('closeAll').addEventListener('click', function () {
+    document.querySelectorAll('.spec').forEach(function (s) { s.removeAttribute('data-open'); });
+  });
+})();
+</script>
+</body>
+</html>

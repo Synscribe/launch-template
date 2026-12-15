@@ -1,0 +1,218 @@
+{
+  "url": "https://www.remoteoperative.com/",
+  "pageWidth": 1440,
+  "height": 7889,
+  "ground": "rgb(255, 198, 26)",
+  "h1": "EXCAVATOR TELEOPERATION RETROFIT KIT",
+  "face": "Archivo",
+  "sections": [
+    {
+      "i": 0,
+      "y": 66,
+      "h": 720,
+      "colsMax": 3,
+      "colsMedian": 1,
+      "align": "L",
+      "com": 0.318,
+      "measure": 58,
+      "rep": 6,
+      "repAxis": "v",
+      "media": 1,
+      "heads": 1,
+      "display": 60,
+      "density": 56,
+      "sig": "c1Lr6+vm1"
+    },
+    {
+      "i": 1,
+      "y": 786,
+      "h": 568,
+      "colsMax": 3,
+      "colsMedian": 2,
+      "align": "R",
+      "com": 0.587,
+      "measure": 51,
+      "rep": 3,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 1,
+      "display": 60,
+      "density": 73,
+      "sig": "c2Rr3h"
+    },
+    {
+      "i": 2,
+      "y": 1366,
+      "h": 2157,
+      "colsMax": 3,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.569,
+      "measure": 58,
+      "rep": 3,
+      "repAxis": "v",
+      "media": 3,
+      "heads": 6,
+      "display": 60,
+      "density": 56,
+      "sig": "c2Cr3vm3+"
+    },
+    {
+      "i": 3,
+      "y": 3523,
+      "h": 746,
+      "colsMax": 4,
+      "colsMedian": 2,
+      "align": "L",
+      "com": 0.366,
+      "measure": 53,
+      "rep": 3,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 2,
+      "display": 60,
+      "density": 72,
+      "sig": "c2Lr3h"
+    },
+    {
+      "i": 4,
+      "y": 4269,
+      "h": 612,
+      "colsMax": 4,
+      "colsMedian": 4,
+      "align": "C",
+      "com": 0.5,
+      "measure": null,
+      "rep": 4,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 5,
+      "display": 60,
+      "density": 70,
+      "sig": "c4Cr4h"
+    },
+    {
+      "i": 5,
+      "y": 4893,
+      "h": 576,
+      "colsMax": 3,
+      "colsMedian": 2,
+      "align": "R",
+      "com": 0.599,
+      "measure": 50,
+      "rep": 3,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 1,
+      "display": 60,
+      "density": 81,
+      "sig": "c2Rr3h"
+    },
+    {
+      "i": 6,
+      "y": 5481,
+      "h": 634,
+      "colsMax": 4,
+      "colsMedian": 4,
+      "align": "C",
+      "com": 0.481,
+      "measure": null,
+      "rep": 4,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 5,
+      "display": 60,
+      "density": 53,
+      "sig": "c4Cr4h"
+    },
+    {
+      "i": 7,
+      "y": 6115,
+      "h": 774,
+      "colsMax": 2,
+      "colsMedian": 2,
+      "align": "R",
+      "com": 0.644,
+      "measure": 51,
+      "rep": 7,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 8,
+      "display": 60,
+      "density": 146,
+      "sig": "c2Rr6+v"
+    },
+    {
+      "i": 8,
+      "y": 6901,
+      "h": 473,
+      "colsMax": 1,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.5,
+      "measure": 55,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 0,
+      "heads": 1,
+      "display": 72,
+      "density": 30,
+      "sig": "c1C"
+    },
+    {
+      "i": 9,
+      "y": 7374,
+      "h": 515,
+      "colsMax": 4,
+      "colsMedian": 4,
+      "align": "L",
+      "com": 0.407,
+      "measure": 45,
+      "rep": 4,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 0,
+      "display": 20,
+      "density": 81,
+      "sig": "c4Lr4v"
+    }
+  ],
+  "signatures": [
+    [
+      "c2Rr3h",
+      2
+    ],
+    [
+      "c4Cr4h",
+      2
+    ],
+    [
+      "c1Lr6+vm1",
+      1
+    ],
+    [
+      "c2Cr3vm3+",
+      1
+    ],
+    [
+      "c2Lr3h",
+      1
+    ],
+    [
+      "c2Rr6+v",
+      1
+    ],
+    [
+      "c1C",
+      1
+    ],
+    [
+      "c4Lr4v",
+      1
+    ]
+  ],
+  "distinctSkeletons": 8,
+  "dominantShare": 0.2,
+  "sigSequence": "c1Lr6+vm1 c2Rr3h c2Cr3vm3+ c2Lr3h c4Cr4h c2Rr3h c4Cr4h c2Rr6+v c1C c4Lr4v",
+  "columnProfile": "1222424214"
+}

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design bake-off</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:#0e0e10;color:#e7e5e4;font:15px/1.5 ui-sans-serif,system-ui,sans-serif}
+  header{padding:18px 20px;border-bottom:1px solid #26262a;display:flex;gap:18px;align-items:center;flex-wrap:wrap;position:sticky;top:0;background:#0e0e10;z-index:5}
+  h1{font-size:16px;font-weight:600;margin:0}
+  .muted{color:#8b8b93;font-size:13px}
+  .controls{margin-left:auto;display:flex;gap:8px;align-items:center}
+  button{background:#1c1c20;color:#e7e5e4;border:1px solid #2e2e34;border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+  button[aria-pressed="true"]{background:#e7e5e4;color:#111;border-color:#e7e5e4}
+  .row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#26262a}
+  .col{background:#0e0e10;min-width:0}
+  .label{padding:12px 16px;border-bottom:1px solid #26262a}
+  .label b{display:block;font-size:14px}
+  .label span{font-size:12px;color:#8b8b93}
+  .label a{color:#8b8b93;font-size:12px}
+  .stage{overflow:hidden;position:relative;background:#000}
+  iframe{border:0;display:block;transform-origin:0 0;background:#fff}
+  footer{padding:24px 20px 60px;max-width:900px;margin:0 auto;color:#b9b7b4;font-size:14px}
+  footer h2{font-size:15px;color:#e7e5e4;margin:28px 0 8px}
+  footer ul{padding-left:18px;margin:0}
+  footer li{margin:6px 0}
+  code{background:#1c1c20;padding:1px 5px;border-radius:4px;font-size:12.5px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Design bake-off</h1>
+  <span class="muted">Same product, same facts, three rule sets — Mole Google Indexer</span>
+  <a href="arm4-kuote.html" style="color:#e7e5e4;font-size:13px">→ Arm 4: kuote, run clean</a>
+  <a href="arm5-kuote.html" style="color:#e7e5e4;font-size:13px;margin-left:16px">→ Arm 5: rebuilt on the choreography laws</a>
+  <a href="kuote-grounds.html" style="color:#e7e5e4;font-size:13px;margin-left:16px">→ Grounds: the 8, under the shader</a>
+  <a href="map-grounds.html" style="color:#e7e5e4;font-size:13px;margin-left:16px">→ Connector map: 4 grounds, live scrim dial</a>
+  <div class="controls">
+    <span class="muted">Viewport</span>
+    <button id="w1280" aria-pressed="true">1280</button>
+    <button id="w390" aria-pressed="false">390</button>
+    <button id="sync" aria-pressed="true">Sync scroll</button>
+  </div>
+</header>
+
+<div class="row" id="row">
+  <div class="col">
+    <div class="label"><b>1 · Bare</b><span>No skill, no harness. The honest default.</span></div>
+    <div class="stage"><iframe data-src="arm1-bare.html" title="Arm 1"></iframe></div>
+  </div>
+  <div class="col">
+    <div class="label"><b>2 · AI Design Skills</b><span>elayadesign/ai-design-skills, followed literally.</span></div>
+    <div class="stage"><iframe data-src="arm2-elaya.html" title="Arm 2"></iframe></div>
+  </div>
+  <div class="col">
+    <div class="label"><b>2b · Same skill, intake answered</b><span>Direction + hero visual filled in. Nothing else changed.</span></div>
+    <div class="stage"><iframe data-src="arm2b-elaya-answered.html" title="Arm 2b"></iframe></div>
+  </div>
+  <div class="col">
+    <div class="label"><b>3 · Harness + intake</b><span>Measured laws + DESIGN-01..10 + A1 intake. <a href="arm3-style-guide.md">style file</a></span></div>
+    <div class="stage"><iframe data-src="arm3-harness.html" title="Arm 3"></iframe></div>
+  </div>
+</div>
+
+<footer>
+  <h2>What to look at</h2>
+  <ul>
+    <li><b>Invented facts.</b> Arm 1 ships 10M+ URLs, 5,000+ customers, 4.9/5 and three named people with job titles. None of it exists. Arm 2 leaves <code>{{testimonial_1}}</code> visible. Arm 3 leaves <code>TODO_CLIENT_PRICING</code> and drops the proof section entirely.</li>
+    <li><b>What the headline claims.</b> Arm 1 sells "supercharge your workflow". Arm 2 sells throughput — the category default. Arm 3 concedes the objection ("sent is not indexed") because the intake surfaced it as the top blocker.</li>
+    <li><b>Whether the product appears.</b> Arms 1 and 2 describe the product. Arm 3 shows its actual record, including a failed submitter and a page Google crawled and dropped.</li>
+    <li><b>Motion.</b> Arm 2 hides every section until you scroll to it, and the mandatory tagline reveal lights words one at a time. Arm 3 has no scroll animation at all — the measured law says reading content is never hidden before it arrives.</li>
+    <li><b>Whether arm 2 looks like the other arm-2s on the internet.</b> Black ground, Geist, white→grey gradient heading, 680px cap, word-by-word reveal. That is the skill's signature, not Mole's.</li>
+    <li><b>2 against 2b.</b> Same skill, same copy, same Part B rules. The only difference is two intake answers: design direction, and a hero visual. That is most of the distance between arm 2 and the pages in the reel — and the skill has no rule that produces either. It asks for them once in A1 and never mentions imagery again.</li>
+  </ul>
+
+  <h2>Caveat</h2>
+  <p>Arm 3 is the harness's <em>rules</em> applied by hand. The <code>DESIGN-*</code> items do not exist in
+  <code>apps/mole/docs/launch/checklist.json</code> yet and <code>scripts/checks/</code> holds three checks, none of them design.
+  Nothing here was machine-verified. The style file lists two things a strict check should reject.</p>
+</footer>
+
+<script>
+  const stages = [...document.querySelectorAll('.stage')];
+  const frames = [...document.querySelectorAll('iframe')];
+  let vw = 1280, syncOn = true;
+
+  function layout(){
+    for (const stage of stages){
+      const f = stage.querySelector('iframe');
+      const scale = stage.clientWidth / vw;
+      f.style.width = vw + 'px';
+      f.style.height = Math.round(window.innerHeight * 1.15 / scale) + 'px';
+      f.style.transform = 'scale(' + scale + ')';
+      stage.style.height = Math.round(window.innerHeight * 1.15) + 'px';
+    }
+  }
+
+  function load(){ for (const f of frames) if (!f.src) f.src = f.dataset.src; }
+
+  function setWidth(w, pressed){
+    vw = w;
+    document.getElementById('w1280').setAttribute('aria-pressed', String(w === 1280));
+    document.getElementById('w390').setAttribute('aria-pressed', String(w === 390));
+    layout();
+  }
+
+  document.getElementById('w1280').onclick = () => setWidth(1280);
+  document.getElementById('w390').onclick = () => setWidth(390);
+  document.getElementById('sync').onclick = (e) => {
+    syncOn = !syncOn;
+    e.currentTarget.setAttribute('aria-pressed', String(syncOn));
+  };
+
+  // Same-origin iframes, so scroll can be mirrored across the three.
+  let guard = false;
+  function wire(){
+    frames.forEach((f) => {
+      try {
+        f.contentWindow.addEventListener('scroll', () => {
+          if (!syncOn || guard) return;
+          guard = true;
+          const y = f.contentWindow.scrollY;
+          for (const other of frames) if (other !== f) other.contentWindow.scrollTo(0, y);
+          requestAnimationFrame(() => { guard = false; });
+        }, { passive: true });
+      } catch (err) { /* not loaded yet */ }
+    });
+  }
+
+  window.addEventListener('resize', layout);
+  load(); layout();
+  let ready = 0;
+  frames.forEach(f => f.addEventListener('load', () => { if (++ready === frames.length) wire(); layout(); }));
+</script>
+</body>
+</html>

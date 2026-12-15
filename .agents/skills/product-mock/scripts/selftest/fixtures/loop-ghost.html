@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>loop ghost</title>
+<style>
+  body { margin: 0; background: #f2f1e9; font: 14px/1.4 system-ui, sans-serif; color: #2c2623; }
+  .fv { padding: 40px; }
+  .stage { position: relative; width: 420px; height: 220px; background: #e4e2d6; }
+  .l { position: absolute; background: #fff; padding: 4px 8px; }
+  @keyframes blink { 0%,89.9% { opacity: 0 } 90%,100% { opacity: 1 } }
+  .a { left: 12px;  top: 12px }
+  .b { left: 12px;  top: 52px }
+  .c { left: 12px;  top: 92px }
+  .d { left: 12px;  top: 132px }
+  .m { left: 12px;  top: 172px; animation: blink 4s linear infinite }
+</style>
+<figure class="fv" id="fv-ghost">
+  <div class="stage">
+    <span class="l a">Labour · this week</span>
+    <span class="l b">Turns · tonight</span>
+    <span class="l c">Offline · still taking orders</span>
+    <span class="l d">Covers · 84</span>
+    <span class="l m">↑ to Stars</span>
+  </div>
+</figure>

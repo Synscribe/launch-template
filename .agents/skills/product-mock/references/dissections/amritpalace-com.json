@@ -1,0 +1,103 @@
+{
+ "url": "https://amritpalace.com/about",
+ "ground": "rgba(0, 0, 0, 0)",
+ "h1": {
+  "fontFamily": "system-ui, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+  "fontSize": "40px",
+  "fontWeight": "600",
+  "lineHeight": "50px",
+  "letterSpacing": "normal",
+  "color": "rgb(49, 49, 49)"
+ },
+ "h1text": "amritpalace.com",
+ "h2": {
+  "fontFamily": "system-ui, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+  "fontSize": "24px",
+  "fontWeight": "600",
+  "lineHeight": "30px",
+  "letterSpacing": "normal",
+  "color": "rgb(49, 49, 49)"
+ },
+ "families": [
+  [
+   "system-ui",
+   25
+  ],
+  [
+   "monospace",
+   1
+  ]
+ ],
+ "weights": [
+  [
+   "400",
+   23
+  ],
+  [
+   "600",
+   3
+  ]
+ ],
+ "colors": [
+  [
+   "rgb(49, 49, 49)",
+   24
+  ],
+  [
+   "rgb(0, 0, 238)",
+   2
+  ]
+ ],
+ "sizes": [
+  [
+   "16px",
+   13
+  ],
+  [
+   "12px",
+   10
+  ],
+  [
+   "24px",
+   2
+  ],
+  [
+   "40px",
+   1
+  ]
+ ],
+ "keyframes": [
+  "spin { 100% transform: rotate(360deg); }",
+  "scale { 0%, 100% transform: none; | 50% transform: scale3d(1, 1, 1); }",
+  "stroke { 100% stroke-dashoffset: 0; }",
+  "scale-up-center { 0% transform: scale(0.01); | 100% transform: scale(1); }",
+  "success-badge-orbit-in { 0% transform: rotate(-12deg) scale(0.6); opacity: 0; | 70% transform: rotate(2deg) scale(1.06); opacity: 1; | 100% transform: rotate(0deg) scale(1); opacity: 1; }",
+  "success-orbit-resolve { 0% transform: rotate(-80deg) scale(0.6); opacity: 0; | 20% opacity: 1; | 75% opacity: 0.8; | 100% transform: rotate(280deg) scale(0.5); opacity: 0; }",
+  "failure-orbit-break { 0% transform: rotate(-60deg) scale(0.7); opacity: 0; | 22% opacity: 1; | 68% transform: rotate(190deg) scale(1); opacity: 0.8; | 100% transform: rotate(225deg) scale(0.48); opacity: 0; }",
+  "failure-badge-settle { 0% transform: scale(0.68); opacity: 0; | 72% transform: scale(1.04); opacity: 1; | 100% transform: scale(1); opacity: 1; }",
+  "failure-mark-rise { 0% transform: translateY(2px); opacity: 0; | 100% transform: translateY(0px); opacity: 1; }",
+  "unspin { 40% stroke-width: 1px; stroke-linecap: square; stroke-dashoffset: 192; | 100% stroke-width: 0; }",
+  "dots { 0% content: \"\"; | 25% content: \".\"; | 50% content: \"..\"; | 75% content: \"...\"; | 100% content: \"\"; }",
+  "lds-ring { 0% transform: rotate(0deg); | 100% transform: rotate(360deg); }",
+  "fade-in { 0% opacity: 0; | 100% opacity: 1; }"
+ ],
+ "fontfaces": [],
+ "animations": [
+  [
+   "lds-ring 1.2s cubic-bezier(0.5, 0, 0.5, 1) xinfinite",
+   4
+  ]
+ ],
+ "transitions": [],
+ "looping": [
+  "lds-ring 1.2s cubic-bezier(0.5, 0, 0.5, 1) xinfinite"
+ ],
+ "willChange": 0,
+ "sticky": 0,
+ "sections": [],
+ "surfaces": [],
+ "docHeight": 900,
+ "probed": 0,
+ "revealed": [],
+ "revealedCount": 0
+}

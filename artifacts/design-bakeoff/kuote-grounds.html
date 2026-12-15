@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grounds — the eight, under the treatment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#f3f0e8;--leaf:#fbfaf7;--ink:#17181a;--ink-2:#5a5953;--ink-3:#8a8780;--rule:#e4dfd4;--mark:#ecdcab;--mark-deep:#8a6a12}
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;
+       font-size:15px;letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+  header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule);
+         padding:16px 28px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+  h1{font-size:17px;font-weight:500;letter-spacing:-.022em;margin:0}
+  .muted{color:var(--ink-3);font-size:13px;letter-spacing:-.006em}
+  .sliders{display:flex;gap:20px;flex-wrap:wrap;margin-left:auto;align-items:center}
+  label{display:flex;flex-direction:column;gap:3px;font-size:10px;letter-spacing:.07em;
+        text-transform:uppercase;color:var(--ink-3)}
+  label b{font-weight:500;color:var(--ink);font-size:12px;letter-spacing:-.01em;
+          font-variant-numeric:lining-nums tabular-nums}
+  input[type=range]{width:104px;accent-color:#3f5c44}
+  button{background:var(--ink);color:var(--paper);border:0;border-radius:8px;padding:7px 13px;
+         font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+  button.ghost{background:rgba(23,24,26,.07);color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;padding:28px}
+  figure{margin:0}
+  .slot{position:relative;aspect-ratio:21/9;border-radius:14px;overflow:hidden;
+        background:#cdc8bb;box-shadow:0 18px 34px -22px rgba(60,46,24,.4),0 1px 2px -1px rgba(60,46,24,.3)}
+  .slot canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .slot .raw{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .slot.compare canvas{clip-path:inset(0 0 0 50%)}
+  .slot.compare::after{content:"untreated / treated";position:absolute;left:50%;bottom:10px;
+        transform:translateX(-50%);font-size:10px;letter-spacing:.07em;text-transform:uppercase;
+        color:#fff;background:rgba(0,0,0,.38);padding:3px 9px;border-radius:999px}
+  .chips{position:absolute;left:22px;bottom:22px;display:grid;gap:7px;width:270px}
+  .slot.compare .chips{display:none}
+  .chip{background:var(--leaf);border-radius:9px;padding:7px 11px;
+        box-shadow:0 10px 20px -12px rgba(30,25,15,.5),0 1px 2px -1px rgba(30,25,15,.35)}
+  .chip b{display:block;font-size:9.5px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+  .chip .v{font-size:13px;letter-spacing:-.012em;margin-top:1px}
+  .chip .src{background:var(--mark);color:var(--mark-deep);font-size:9px;padding:0 4px;border-radius:3px;margin-left:5px}
+  figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:13px;
+             letter-spacing:-.008em;color:var(--ink-2)}
+  figcaption code{font-size:11.5px;color:var(--ink-3)}
+  footer{padding:8px 28px 60px;color:var(--ink-3);font-size:13px;max-width:70ch;line-height:1.6}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}.sliders{margin-left:0}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Grounds</h1>
+  <span class="muted">Eight images, one treatment. Pick the one that holds a white card.</span>
+  <div class="sliders">
+    <label>Blur <b id="vBlur">0.047</b><input type="range" id="blur" min="0" max="0.12" step="0.001" value="0.047"></label>
+    <label>Angle <b id="vAngle">29°</b><input type="range" id="angle" min="0" max="180" step="1" value="29"></label>
+    <label>Grain <b id="vGrain">0.10</b><input type="range" id="grain" min="0" max="0.3" step="0.005" value="0.10"></label>
+    <label>Sat <b id="vSat">0.93</b><input type="range" id="sat" min="0" max="1" step="0.01" value="0.93"></label>
+    <label>Lift <b id="vLift">0.040</b><input type="range" id="lift" min="0" max="0.2" step="0.005" value="0.04"></label>
+    <button class="ghost" id="reset">ICM</button>
+    <button class="ghost" id="split">Split</button>
+    <button id="copy">Copy preset</button>
+  </div>
+</header>
+
+<div class="grid" id="grid"></div>
+
+<footer>
+  <p>Each slot holds the same three kuote cards the hero uses, so the question is not
+  &ldquo;is the photograph nice&rdquo; but &ldquo;does a leaf-white card sit on it legibly and
+  still look like paper&rdquo;. Hit <b>Split</b> to put untreated on the left and treated on the
+  right of the same frame.</p>
+  <p>The treatment is cover-fit &rarr; 24-tap directional blur &rarr; desaturate on Rec.&nbsp;709
+  luma &rarr; lifted blacks &rarr; screen-space grain, drawn on one full-screen triangle.
+  The preset labelled ICM is 0.047 / 29&deg; / 0.10 / 0.93 / 0.04.</p>
+</footer>
+
+<script type="module">
+import { mountGround, ICM } from "./ground-shader.js";
+
+const GROUNDS = [
+  ["grounds/tuscan-hills.jpg",    "Tuscan Hills in Renaissance Light"],
+  ["grounds/umbrian-river.jpg",   "Umbrian River Valley and Stone Bridge"],
+  ["grounds/italian-lake.jpg",    "Misty Italian Lake Pasture"],
+  ["grounds/walled-orchard.jpg",  "Walled Orchard Beyond the Limestone Arch"],
+  ["grounds/english-meadows.jpg", "Misty English Meadows and Farmhouse"],
+  ["grounds/olive-stream.jpg",    "Misty Stream Through Olive Pasture"],
+  ["grounds/ivory-daisies.jpg",   "Ivory Daisies in a Sage Meadow"],
+  ["grounds/grazing-sheep.jpg",   "Overcast Meadow with Grazing Sheep"],
+];
+
+const CARDS = [
+  ["Named insured", "Brightline Haulage LLC", "ACORD 125"],
+  ["Power units", "11", "Schedule"],
+  ["Radius of operation", "left blank — no source", null],
+];
+
+const grid = document.getElementById("grid");
+const handles = [];
+
+for (const [src, name] of GROUNDS) {
+  const fig = document.createElement("figure");
+  fig.innerHTML =
+    '<div class="slot">' +
+      '<img class="raw" alt="" src="' + src + '">' +
+      "<canvas></canvas>" +
+      '<div class="chips">' + CARDS.map(([k, v, s]) =>
+        '<div class="chip"><b>' + k + "</b><div class=\"v\">" + v +
+        (s ? '<span class="src">' + s + "</span>" : "") + "</div></div>").join("") +
+      "</div>" +
+    "</div>" +
+    "<figcaption><span>" + name + "</span><code>" + src.split("/").pop() + "</code></figcaption>";
+  grid.appendChild(fig);
+  // The canvas is opaque and covers the raw <img> entirely; the <img> is there
+  // as the pre-paint state and as the untreated half in split mode.
+  const h = mountGround(fig.querySelector("canvas"), src, ICM);
+  if (h) handles.push(h);
+  else fig.querySelector("canvas").style.display = "none";
+}
+
+const ids = ["blur", "angle", "grain", "sat", "lift"];
+const fmt = { blur: (v) => v.toFixed(3), angle: (v) => v + "°", grain: (v) => v.toFixed(2),
+              sat: (v) => v.toFixed(2), lift: (v) => v.toFixed(3) };
+function read() {
+  const p = {};
+  for (const id of ids) p[id] = parseFloat(document.getElementById(id).value);
+  for (const id of ids) {
+    document.getElementById("v" + id[0].toUpperCase() + id.slice(1)).textContent = fmt[id](p[id]);
+  }
+  return p;
+}
+function apply() { const p = read(); for (const h of handles) h.setPreset(p); }
+for (const id of ids) document.getElementById(id).addEventListener("input", apply);
+
+document.getElementById("reset").onclick = () => {
+  for (const id of ids) document.getElementById(id).value = ICM[id];
+  apply();
+};
+document.getElementById("split").onclick = (e) => {
+  const on = !document.querySelector(".slot").classList.contains("compare");
+  document.querySelectorAll(".slot").forEach((s) => s.classList.toggle("compare", on));
+  e.currentTarget.textContent = on ? "Full" : "Split";
+};
+document.getElementById("copy").onclick = async (e) => {
+  const p = read();
+  const txt = "{ blur: " + p.blur + ", angle: " + p.angle + ", grain: " + p.grain +
+              ", sat: " + p.sat + ", lift: " + p.lift + " }";
+  try { await navigator.clipboard.writeText(txt); e.currentTarget.textContent = "Copied"; }
+  catch { e.currentTarget.textContent = txt; }
+  setTimeout(() => (e.currentTarget.textContent = "Copy preset"), 1600);
+};
+read();
+</script>
+</body>
+</html>

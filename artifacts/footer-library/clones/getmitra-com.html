@@ -1,0 +1,449 @@
+<!doctype html>
+<!-- cloned from https://www.getmitra.com/ · 1440x506
+     Everything client-specific is a variable:
+       {{COMPANY}} {{DOMAIN}} {{TAGLINE}} {{IMAGE}}
+       var(--ground|--ground-2|--ink|--ink-2|--line|--accent|--sans|--display)
+     Fill them from the project's design guide. The ancestor chain below is the
+     reference's own, so its layout rules apply as written. -->
+<html class="lenis lenis-autoToggle"><head><meta charset="utf-8">
+<!-- Where this footer was taken from on the live page, so a check can measure
+     the same region instead of guessing at a <footer> tag that may not exist.
+     Half these sites have no footer element; 39-bc.com's is a plain div. -->
+<meta name="fl-live-path" content="#main > div:nth-of-type(1) > div:nth-of-type(7) > div > footer">
+<meta name="fl-live-url" content="https://www.getmitra.com/">
+<style>
+:root {
+  --ground: #ffeadf;
+  --sans: sans-serif;
+  --display: "PP Neue Montreal Medium", "PP Neue Montreal Medium Placeholder", sans-serif;
+  --c1: #ffeadf;  /* the footer's own surface */
+  --c2: #000000;  /* text (passes contrast on the ground) */
+  --c3: #19181a;  /* text (passes contrast on the ground) */
+  --c4: rgba(25, 24, 26, 0.5);  /* text */
+  --c5: #242425;  /* bg */
+}
+html, body { margin: 0; background: var(--ground);  }
+[data-has-backdrop] { position: relative; }
+.fl-backdrop { pointer-events: none; }
+/* The wrapper holds the geometry measured on the live page; the copied nodes
+   fill it, because their own offsets are relative to a page that no longer
+   exists around them (without this the aurora sat 482px low). Resizing a node
+   moves the pivot of any rotation on it, so each one's transform-origin is
+   carried across in pixels at capture — see clone-footer.js. */
+.fl-backdrop > * {
+  position: absolute !important; inset: 0 !important;
+  width: 100% !important; height: 100% !important; margin: 0 !important;
+  max-width: none !important; max-height: none !important; }
+/* Only the group's own root is pinned. Its children lay themselves out, the
+   way they do on the live page — forcing them all to fill squashed
+   getmitra.com's 741px video into its 423px wrapper. */
+/* The layer has to sit over the footer's own background but under its
+   content. A negative z-index put the aurora BEHIND getmitra's peach ground
+   and it vanished; at the captured z-index it covered the link columns. So
+   lift the content instead and leave the layer at 0. */
+[data-has-backdrop] > *:not(.fl-backdrop) { position: relative; z-index: 1; }
+[data-footer-body] { position: relative; }
+.fl-wordmark { display: inline-flex; align-items: center; white-space: nowrap;
+  /* Colour, weight and any emboss come from the mark this replaced, carried
+     inline at clone time. Imposing a colour here painted vansita.design's
+     embossed cream wordmark solid black. */
+  font-family: var(--display); color: currentColor; font-weight: 600;
+  letter-spacing: -0.02em; line-height: 1; overflow: visible; }
+.fl-slot { display: inline-block; vertical-align: middle;
+  width: calc(var(--slot-w, 24) * 1px); height: calc(var(--slot-h, 24) * 1px);
+  background: var(--img-ground, color-mix(in srgb, currentColor 12%, transparent));
+  border-radius: 4px; font-size: 0; color: transparent; }
+</style>
+<style>
+@media (max-width: 809.98px) {
+  .hidden-1dtxlvg { display: none !important; }
+}
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .hidden-1l4pbvh { display: none !important; }
+}
+html, body, #main { box-sizing: border-box; margin: 0px; padding: 0px; }
+:root { -webkit-font-smoothing: antialiased; }
+* { box-sizing: border-box; -webkit-font-smoothing: inherit; }
+p { margin: 0px; }
+body { font-family: var(--sans); font-size: 12px; }
+body { --token-08d6460b-4663-4309-b0be-fde9d3697499: var(--c3); --token-b8f0ed11-f4d0-467a-8f7f-78cefb441e00: var(--c1); --token-65530639-c0ff-48b6-9e5c-88c456cdfecb: var(--c1)80; --token-7fc38c77-2486-4df4-b831-be4000781d52: var(--c5); --token-ee43ea8b-f93f-46dc-9baf-db0f71e72419: var(--c1); --token-e9304377-feb6-4f9e-9eea-7d48cef8ac2c: var(--c3)80; --token-86fc25d5-e37c-4533-9d48-806c9a938679: var(--c1); --token-a4ab8097-0c00-4497-8b0a-be3e4fbe838a: color-mix(in srgb, var(--c1) 60%, transparent); --framer-will-change-override: none; }
+body { --framer-will-change-override: transform; }
+body { --framer-will-change-filter-override: none; }
+body { --framer-will-change-filter-override: filter; }
+[data-framer-component-type] { position: absolute; }
+[data-framer-component-type="RichTextContainer"] { --framer-text-fill-shadow: initial; --framer-text-fill-text-shadow: initial; outline: none; flex-direction: column; flex-shrink: 0; justify-content: flex-start; display: flex; }
+p.framer-text { margin: 0px; padding: 0px; }
+p.framer-text { font-family: var(--sans); font-style: var(--framer-font-style-preview,var(--framer-blockquote-font-style,var(--framer-font-style,normal))); font-weight: var(--framer-font-weight-preview,var(--framer-blockquote-font-weight,var(--framer-font-weight,400))); color: var(--framer-blockquote-text-color,var(--framer-text-color,var(--c2))); font-size: calc(var(--framer-blockquote-font-size,var(--framer-font-size,16px)) * var(--framer-font-size-scale,1)); letter-spacing: var(--framer-blockquote-letter-spacing,var(--framer-letter-spacing,0)); text-transform: var(--framer-blockquote-text-transform,var(--framer-text-transform,none)); text-decoration-line: var(--framer-blockquote-text-decoration,var(--framer-text-decoration,initial)); text-decoration-style: var(--framer-blockquote-text-decoration-style,var(--framer-text-decoration-style,initial)); text-decoration-color: var(--framer-blockquote-text-decoration-color,var(--framer-text-decoration-color,initial)); text-decoration-thickness: var(--framer-blockquote-text-decoration-thickness,var(--framer-text-decoration-thickness,initial)); text-decoration-skip-ink: var(--framer-blockquote-text-decoration-skip-ink,var(--framer-text-decoration-skip-ink,initial)); text-underline-offset: var(--framer-blockquote-text-decoration-offset,var(--framer-text-decoration-offset,initial)); line-height: var(--framer-blockquote-line-height,var(--framer-line-height,1.2em)); text-align: var(--framer-blockquote-text-alignment,var(--framer-text-alignment,start)); -webkit-text-stroke-width: var(--framer-text-stroke-width,initial); -webkit-text-stroke-color: var(--framer-text-stroke-color,initial); font-feature-settings: var(--framer-font-open-type-features,initial); font-variation-settings: var(--framer-font-variation-axes-preview,var(--framer-font-variation-axes,normal)); text-wrap: var(--framer-text-wrap-override,var(--framer-text-wrap)); }
+p.framer-text { background-color: var(--framer-blockquote-text-background-color,var(--framer-text-background-color,initial)); border-radius: var(--framer-blockquote-text-background-radius,var(--framer-text-background-radius,initial)); corner-shape: var(--framer-blockquote-text-background-corner-shape,var(--framer-text-background-corner-shape,initial)); padding: var(--framer-blockquote-text-background-padding,var(--framer-text-background-padding,initial)); }
+p.framer-text { color: var(--framer-blockquote-text-color-rgb,var(--framer-blockquote-text-color,var(--framer-text-color-rgb,var(--framer-text-color,var(--c2))))); -webkit-text-stroke-color: var(--framer-text-stroke-color-rgb,var(--framer-text-stroke-color,initial)); }
+p.framer-text:not(:first-child) { margin-top: var(--framer-blockquote-paragraph-spacing,var(--framer-paragraph-spacing,0)); }
+a.framer-text { color: inherit; font-family: var(--sans); font-style: var(--framer-font-style-preview,var(--framer-link-font-style,var(--framer-blockquote-font-style,var(--framer-font-style,normal)))); font-weight: var(--framer-font-weight-preview,var(--framer-link-font-weight,var(--framer-blockquote-font-weight,var(--framer-font-weight,400)))); font-size: calc(var(--framer-blockquote-font-size,var(--framer-font-size,16px)) * var(--framer-font-size-scale,1)); text-transform: var(--framer-link-text-transform,var(--framer-blockquote-text-transform,var(--framer-text-transform,none))); cursor: var(--framer-custom-cursors,pointer); background-color: initial; border-radius: var(--framer-link-text-background-radius,initial); corner-shape: var(--framer-link-text-background-corner-shape,initial); padding: var(--framer-link-text-background-padding,initial); }
+a.framer-text { color: var(--framer-link-text-color,var(--framer-blockquote-text-color,var(--framer-text-color,var(--c2)))); text-decoration-line: var(--framer-link-text-decoration,var(--framer-blockquote-text-decoration,var(--framer-text-decoration,initial))); text-decoration-style: var(--framer-link-text-decoration-style,var(--framer-blockquote-text-decoration-style,var(--framer-text-decoration-style,initial))); text-decoration-color: var(--framer-link-text-decoration-color,var(--framer-blockquote-text-decoration-color,var(--framer-text-decoration-color,initial))); text-decoration-thickness: var(--framer-link-text-decoration-thickness,var(--framer-blockquote-text-decoration-thickness,var(--framer-text-decoration-thickness,initial))); text-decoration-skip-ink: var(--framer-link-text-decoration-skip-ink,var(--framer-blockquote-text-decoration-skip-ink,var(--framer-text-decoration-skip-ink,initial))); text-underline-offset: var(--framer-link-text-decoration-offset,var(--framer-blockquote-text-decoration-offset,var(--framer-text-decoration-offset,initial))); background-color: var(--framer-link-text-background-color,initial); }
+a.framer-text { color: var(--framer-link-text-color-rgb,var(--framer-link-text-color,var(--framer-blockquote-text-color-rgb,var(--framer-blockquote-text-color,var(--framer-text-color-rgb,var(--framer-text-color,var(--c2))))))); background-color: var(--framer-link-text-background-color-rgb,var(--framer-link-text-background-color,initial)); text-decoration-color: var(--framer-link-text-decoration-color-rgb,var(--framer-link-text-decoration-color,var(--framer-text-decoration-color-rgb,var(--framer-text-decoration-color,currentcolor)))); }
+a.framer-text:hover { color: var(--framer-link-hover-text-color,var(--framer-link-text-color,var(--framer-blockquote-text-color,var(--framer-text-color,var(--c2))))); text-decoration-line: var(--framer-link-hover-text-decoration,var(--framer-link-text-decoration,var(--framer-blockquote-text-decoration,var(--framer-text-decoration,initial)))); text-decoration-style: var(--framer-link-hover-text-decoration-style,var(--framer-link-text-decoration-style,var(--framer-blockquote-text-decoration-style,var(--framer-text-decoration-style,initial)))); text-decoration-color: var(--framer-link-hover-text-decoration-color,var(--framer-link-text-decoration-color,var(--framer-blockquote-text-decoration-color,var(--framer-text-decoration-color,initial)))); text-decoration-thickness: var(--framer-link-hover-text-decoration-thickness,var(--framer-link-text-decoration-thickness,var(--framer-blockquote-text-decoration-thickness,var(--framer-text-decoration-thickness,initial)))); text-decoration-skip-ink: var(--framer-link-hover-text-decoration-skip-ink,var(--framer-link-text-decoration-skip-ink,var(--framer-blockquote-text-decoration-skip-ink,var(--framer-text-decoration-skip-ink,initial)))); text-underline-offset: var(--framer-link-hover-text-decoration-offset,var(--framer-link-text-decoration-offset,var(--framer-blockquote-text-decoration-offset,var(--framer-text-decoration-offset,initial)))); background-color: var(--framer-link-hover-text-background-color,var(--framer-link-text-background-color,var(--framer-text-background-color,initial))); }
+a.framer-text:hover { color: var(--framer-link-hover-text-color-rgb,var(--framer-link-hover-text-color,var(--framer-link-text-color-rgb,var(--framer-link-text-color,var(--framer-blockquote-text-color-rgb,var(--framer-blockquote-text-color,var(--framer-text-color-rgb,var(--framer-text-color,var(--c2))))))))); background-color: var(--framer-link-hover-text-background-color-rgb,var(--framer-link-hover-text-background-color,var(--framer-link-text-background-color-rgb,var(--framer-link-text-background-color,var(--framer-text-background-color-rgb,var(--framer-text-background-color,initial)))))); text-decoration-color: var(--framer-link-hover-text-decoration-color-rgb,var(--framer-link-hover-text-decoration-color,var(--framer-link-text-decoration-color-rgb,var(--framer-link-text-decoration-color,var(--framer-text-decoration-color-rgb,var(--framer-text-decoration-color,currentcolor)))))); }
+:root { --overflow-clip-fallback: hidden; }
+p.framer-text { display: var(--text-truncation-display-inline-for-safari-16,revert); }
+p.framer-text::after { content: var(--text-truncation-line-break-for-safari-16); white-space: pre; }
+:root { --one-if-corner-shape-supported: 1; }
+.framer-odtQV.framer-xp7ky8 { --selection-background-color: var(--token-b8f0ed11-f4d0-467a-8f7f-78cefb441e00,var(--c1)); --selection-color: var(--token-08d6460b-4663-4309-b0be-fde9d3697499,var(--c3)); background-color: var(--token-08d6460b-4663-4309-b0be-fde9d3697499,var(--c3)); height: min-content; overflow: var(--overflow-clip-fallback,clip); flex-flow: column; place-content: center flex-start; align-items: center; gap: 0px; width: 100%; padding: 0px; display: flex; position: relative; }
+.framer-odtQV .framer-1dwrzp3 { height: min-content; overflow: var(--overflow-clip-fallback,clip); pointer-events: none; flex-flow: column; flex: 0 0 auto; order: 1003; place-content: center; align-items: center; gap: 8px; width: 100%; padding: 0px; display: flex; position: relative; }
+.framer-odtQV .framer-ue3i8i { z-index: 0; flex: 0 0 auto; gap: 80px; width: 100%; max-width: 1360px; position: absolute; top: 0px; bottom: 0px; left: calc(50% - (0.5 * min(1360px, 100%))); overflow: visible; }
+.framer-odtQV .framer-1g30ztb { background-color: var(--token-7fc38c77-2486-4df4-b831-be4000781d52,var(--c5)); overflow: var(--overflow-clip-fallback,clip); pointer-events: none; z-index: 1; flex: 0 0 auto; width: 1px; position: absolute; top: 0px; bottom: 0px; left: 40px; }
+.framer-odtQV .framer-p4mhqo { background-color: var(--token-7fc38c77-2486-4df4-b831-be4000781d52,var(--c5)); overflow: var(--overflow-clip-fallback,clip); pointer-events: none; z-index: 1; flex: 0 0 auto; width: 1px; position: absolute; top: 0px; bottom: 0px; right: 40px; }
+.framer-odtQV .framer-1tfqzrz { aspect-ratio: 4.08696 / 1; background-color: var(--token-b8f0ed11-f4d0-467a-8f7f-78cefb441e00,var(--c1)); height: auto; overflow: var(--overflow-clip-fallback,clip); pointer-events: none; z-index: 1; flex: 0 0 auto; width: 120%; position: relative; mask: linear-gradient(transparent 27%, var(--c2) 77%); }
+.framer-odtQV .framer-1wuklbx { aspect-ratio: 2.33251 / 1; height: auto; overflow: var(--overflow-clip-fallback,clip); flex: 0 0 auto; position: absolute; top: 65%; left: 0px; right: 0px; transform: translateY(-50%); mask: var(--img-ground, url("https://framerusercontent.com/images/PCPMuYHfzi20onoO316lcMewSE.svg?width=1880&height=806") 50% center / cover no-repeat alpha); }
+.framer-odtQV .framer-1vx895q-container { user-select: none; pointer-events: none; z-index: 0; flex: 0 0 auto; position: absolute; inset: 0px; }
+.framer-odtQV .framer-1dkrq3h-container { z-index: 2; flex: 0 0 auto; order: 1004; width: 100%; height: auto; position: relative; }
+.framer-odtQV[data-selection="true"] * ::selection { color: var(--selection-color,none); background-color: var(--selection-background-color,none); }
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .framer-odtQV .framer-ue3i8i { max-width: 1120px; left: calc(50% - (0.5 * min(1120px, 100%))); }
+}
+@media (max-width: 809.98px) {
+  .framer-odtQV .framer-ue3i8i { max-width: 520px; left: calc(50% - (0.5 * min(520px, 100%))); }
+  .framer-odtQV .framer-1g30ztb { left: 20px; }
+  .framer-odtQV .framer-p4mhqo { right: 20px; }
+}
+.ssr-variant { display: contents; }
+.framer-6hhbF { aspect-ratio: 2.5 / 1; background-color: var(--1y80qs7); mask: var(--img-ground, url("data:image/svg+xml,<svg display=\"block\" role=\"presentation\" viewBox=\"0 0 45 18\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M 37.503 17.363 C 35.077 17.363 33.531 16.008 33.531 13.987 C 33.531 11.371 35.386 10.539 38.525 9.992 C 40.522 9.635 41.806 9.492 41.806 8.042 C 41.806 6.806 40.998 5.973 39.048 5.973 C 36.694 5.973 35.862 6.806 35.743 8.589 L 34.103 8.589 C 34.221 6.449 35.576 4.619 39.096 4.619 C 41.331 4.619 43.304 5.569 43.304 8.47 L 43.304 14.534 C 43.304 15.508 43.447 15.96 43.994 15.96 C 44.089 15.96 44.184 15.96 44.327 15.937 L 44.327 17.054 C 44.061 17.11 43.79 17.142 43.518 17.149 C 42.496 17.149 41.901 16.745 41.806 15.223 L 41.759 15.223 C 40.926 16.603 39.476 17.363 37.502 17.363 Z M 37.693 16.008 C 40.166 16.008 41.806 14.7 41.806 12.513 L 41.806 10.253 C 41.45 10.753 40.166 11.038 38.716 11.276 C 36.361 11.704 35.148 12.298 35.148 13.844 C 35.148 15.247 35.933 16.008 37.693 16.008 Z M 32.947 4.642 C 33.375 4.642 33.708 4.665 33.994 4.712 L 33.994 6.235 C 33.751 6.188 33.504 6.163 33.257 6.163 C 31.069 6.163 29.452 7.923 29.452 10.277 L 29.452 17.054 L 27.907 17.054 L 27.907 4.927 L 29.452 4.927 L 29.452 7.4 L 29.5 7.4 C 30.118 5.807 31.236 4.642 32.947 4.642 Z M 26.853 4.93 L 26.853 6.285 L 24.403 6.285 L 24.403 13.942 C 24.403 15.44 24.736 15.797 25.925 15.797 C 26.305 15.797 26.495 15.773 26.853 15.749 L 26.853 17.057 C 26.476 17.12 26.094 17.152 25.711 17.152 C 23.951 17.152 22.858 16.557 22.858 13.918 L 22.858 6.285 L 21.074 6.285 L 21.074 4.93 L 22.858 4.93 L 22.858 0.888 L 24.403 0.888 L 24.403 4.93 Z M 20.275 2.506 L 18.278 2.506 L 18.278 0.51 L 20.275 0.51 L 20.275 2.507 Z M 20.061 17.058 L 18.515 17.058 L 18.515 4.931 L 20.061 4.931 Z M 1.738 17.098 L 0 17.098 L 0 0.001 L 2.405 0.001 L 8.143 14.755 L 8.191 14.755 L 13.953 0 L 16.358 0 L 16.358 17.097 L 14.62 17.097 L 14.62 2.464 L 14.572 2.464 L 8.952 17.098 L 7.382 17.098 L 1.785 2.464 L 1.737 2.464 L 1.737 17.098 Z\" fill=\"var(--1y80qs7, var(--c1))\" height=\"17.36299995803833px\" id=\"oeupVp8b9\" transform=\"translate(0.3 0.3)\" width=\"44.32699822998046px\"/></svg>") alpha no-repeat center / auto var(--framer-icon-mask-mode,add), var(--framer-icon-mask,none)); width: 45px; }
+.framer-FpWIq.framer-1m00abu { height: min-content; overflow-x: ; flex-flow: column; place-content: center; align-items: center; gap: 10px; width: 1200px; padding: 0px 40px; display: flex; position: relative; overflow-y: visible; }
+.framer-FpWIq .framer-1yv18rw { z-index: 1; flex-flow: column; flex: 0 0 auto; place-content: center; align-items: center; gap: 80px; width: 100%; max-width: 1280px; height: min-content; padding: 40px 0px 0px; display: flex; position: relative; overflow: visible; }
+.framer-FpWIq .framer-1nia3dd, .framer-FpWIq .framer-1yne1r9 { height: min-content; overflow: var(--overflow-clip-fallback,clip); flex-flow: row; flex: 0 0 auto; place-content: flex-start center; align-items: flex-start; gap: 20px; width: 100%; padding: 0px 80px; display: flex; position: relative; }
+.framer-FpWIq .framer-1xeyjqe { height: min-content; overflow: var(--overflow-clip-fallback,clip); flex-flow: row; flex: 2 0 0px; place-content: center flex-start; align-items: center; gap: 8px; width: 1px; padding: 0px; display: flex; position: relative; }
+.framer-FpWIq .framer-15nfhwt { flex: 0 0 auto; width: 75px; height: auto; position: relative; }
+.framer-FpWIq .framer-17wzf1r { flex-flow: row; flex: 3 0 0px; place-content: flex-start space-between; align-items: flex-start; width: 1px; height: min-content; padding: 0px; display: flex; position: relative; overflow: visible; }
+.framer-FpWIq .framer-qon97k, .framer-FpWIq .framer-12a5o3x, .framer-FpWIq .framer-1791hf6 { flex-flow: column; flex: 0 0 auto; place-content: flex-start; align-items: flex-start; gap: 8px; width: 89px; height: min-content; padding: 0px; display: flex; position: relative; overflow: visible; }
+.framer-FpWIq .framer-7x0qh8, .framer-FpWIq .framer-1mtwrsg, .framer-FpWIq .framer-s0641p, .framer-FpWIq .framer-1c35vo4, .framer-FpWIq .framer-nr6hwu, .framer-FpWIq .framer-txnztd, .framer-FpWIq .framer-1gxi3zh, .framer-FpWIq .framer-1lfv1dj, .framer-FpWIq .framer-j0fm3f, .framer-FpWIq .framer-lk4o6y, .framer-FpWIq .framer-1rxq248, .framer-FpWIq .framer-1ygit0q, .framer-FpWIq .framer-1hld4wu, .framer-FpWIq .framer-y7povp, .framer-FpWIq .framer-xive16, .framer-FpWIq .framer-a4jfxz, .framer-FpWIq .framer-1oq76j1, .framer-FpWIq .framer-23ldd6, .framer-FpWIq .framer-yitn9m, .framer-FpWIq .framer-1gh2drl, .framer-FpWIq .framer-srgvib, .framer-FpWIq .framer-12jrb2q, .framer-FpWIq .framer-dku4ld, .framer-FpWIq .framer-1iyqtka { white-space: pre; flex: 0 0 auto; width: auto; height: auto; position: relative; }
+.framer-FpWIq .framer-1se4jlb { flex-flow: column; flex: 0 0 auto; place-content: flex-start; align-items: flex-start; gap: 8px; width: 140px; height: min-content; padding: 0px; display: flex; position: relative; overflow: visible; }
+.framer-FpWIq .framer-741bdr { height: min-content; overflow: var(--overflow-clip-fallback,clip); flex-flow: column; flex: 2 0 0px; place-content: flex-start; align-items: flex-start; gap: 12px; width: 1px; padding: 0px; display: flex; position: relative; }
+.framer-FpWIq .framer-26ovef { white-space: pre-wrap; word-break: break-word; overflow-wrap: break-word; flex: 0 0 auto; width: 100%; height: auto; position: relative; }
+.framer-FpWIq .framer-j2qijp { flex-flow: wrap; flex: 0 0 auto; place-content: center flex-start; align-items: center; gap: 16px; width: 100%; height: min-content; padding: 0px; display: flex; position: relative; }
+.framer-FpWIq .framer-1jy1s2e { aspect-ratio: 2.89231 / 1; flex: 3 0 0px; gap: 68px; width: 1px; height: auto; position: relative; overflow: visible; }
+.framer-FpWIq .framer-5xuztr { flex: 0 0 auto; width: 100%; height: auto; position: absolute; top: 0px; left: 0px; right: 0px; }
+.framer-mxovi .framer-styles-preset-s7ykxr:not(.rich-text-wrapper) { --framer-font-family: var(--sans); --framer-font-open-type-features: normal; --framer-font-size: 14px; --framer-font-style: normal; --framer-font-variation-axes: normal; --framer-font-weight: 400; --framer-letter-spacing: 0em; --framer-line-height: 140%; --framer-paragraph-spacing: 20px; --framer-text-alignment: start; --framer-text-color: var(--token-08d6460b-4663-4309-b0be-fde9d3697499,var(--c3)); --framer-text-decoration: none; --framer-text-stroke-color: initial; --framer-text-stroke-width: initial; --framer-text-transform: none; }
+.framer-SML6o .framer-styles-preset-1onlzt9:not(.rich-text-wrapper) { --framer-link-hover-text-color: var(--token-e9304377-feb6-4f9e-9eea-7d48cef8ac2c,var(--c3)80); --framer-link-text-color: var(--token-08d6460b-4663-4309-b0be-fde9d3697499,var(--c3)); transition: color 0.4s cubic-bezier(0.44, 0, 0.56, 1); }
+.framer-21eLn { aspect-ratio: 3.125 / 1; background-color: var(--1y80qs7); mask: var(--img-ground, url("data:image/svg+xml,<svg display=\"block\" role=\"presentation\" viewBox=\"0 0 75 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M 68.409 20.823 C 65.983 20.823 64.437 19.468 64.437 17.447 C 64.437 14.831 66.292 13.999 69.431 13.452 C 71.428 13.095 72.712 12.952 72.712 11.502 C 72.712 10.266 71.904 9.433 69.954 9.433 C 67.6 9.433 66.768 10.266 66.649 12.049 L 65.009 12.049 C 65.127 9.909 66.482 8.079 70.002 8.079 C 72.237 8.079 74.21 9.029 74.21 11.93 L 74.21 17.994 C 74.21 18.968 74.353 19.42 74.9 19.42 C 74.995 19.42 75.09 19.42 75.233 19.397 L 75.233 20.514 C 74.967 20.57 74.696 20.602 74.424 20.609 C 73.402 20.609 72.807 20.205 72.712 18.683 L 72.665 18.683 C 71.832 20.063 70.382 20.823 68.408 20.823 Z M 68.599 19.468 C 71.072 19.468 72.712 18.16 72.712 15.973 L 72.712 13.713 C 72.356 14.213 71.072 14.498 69.622 14.736 C 67.267 15.164 66.054 15.758 66.054 17.304 C 66.054 18.707 66.839 19.468 68.599 19.468 Z M 63.853 8.102 C 64.281 8.102 64.614 8.125 64.9 8.172 L 64.9 9.695 C 64.657 9.648 64.41 9.623 64.163 9.623 C 61.975 9.623 60.358 11.383 60.358 13.737 L 60.358 20.514 L 58.813 20.514 L 58.813 8.387 L 60.358 8.387 L 60.358 10.86 L 60.406 10.86 C 61.024 9.267 62.142 8.102 63.853 8.102 Z M 57.759 8.39 L 57.759 9.745 L 55.309 9.745 L 55.309 17.402 C 55.309 18.9 55.642 19.257 56.831 19.257 C 57.211 19.257 57.401 19.233 57.759 19.209 L 57.759 20.517 C 57.382 20.58 57 20.612 56.617 20.612 C 54.857 20.612 53.764 20.017 53.764 17.378 L 53.764 9.745 L 51.98 9.745 L 51.98 8.39 L 53.764 8.39 L 53.764 4.348 L 55.309 4.348 L 55.309 8.39 Z M 51.181 5.966 L 49.184 5.966 L 49.184 3.97 L 51.181 3.97 L 51.181 5.967 Z M 50.967 20.518 L 49.421 20.518 L 49.421 8.391 L 50.967 8.391 Z M 32.644 20.558 L 30.906 20.558 L 30.906 3.461 L 33.311 3.461 L 39.049 18.215 L 39.097 18.215 L 44.859 3.46 L 47.264 3.46 L 47.264 20.557 L 45.526 20.557 L 45.526 5.924 L 45.478 5.924 L 39.858 20.558 L 38.288 20.558 L 32.691 5.924 L 32.643 5.924 L 32.643 20.558 Z M 24.164 12 C 23.167 10.643 21.948 9.464 20.56 8.511 C 20.865 6.861 20.887 5.171 20.627 3.514 C 18.958 3.255 17.257 3.277 15.595 3.58 C 14.635 2.197 13.447 0.986 12.082 0 C 10.719 0.988 9.532 2.198 8.57 3.58 C 6.908 3.277 5.207 3.255 3.538 3.514 C 3.278 5.169 3.298 6.861 3.604 8.511 C 2.216 9.464 0.997 10.643 0 12 C 0.997 13.357 2.216 14.536 3.604 15.489 C 3.3 17.139 3.277 18.829 3.538 20.486 C 5.204 20.744 6.908 20.724 8.57 20.42 C 9.53 21.803 10.717 23.014 12.082 24 C 13.445 23.012 14.633 21.802 15.595 20.42 C 17.257 20.724 18.96 20.744 20.627 20.486 C 20.887 18.831 20.866 17.139 20.56 15.489 C 21.95 14.538 23.168 13.358 24.164 12 Z M 18.468 15.662 L 16.254 16.144 L 15.769 18.343 L 13.609 17.66 L 12.082 19.324 L 10.556 17.66 L 8.395 18.343 L 7.91 16.143 L 5.696 15.663 L 6.384 13.516 L 4.708 12 L 6.384 10.484 L 5.696 8.338 L 7.91 7.856 L 8.395 5.658 L 10.555 6.34 L 12.082 4.676 L 13.61 6.34 L 15.77 5.658 L 16.255 7.856 L 18.469 8.338 L 17.782 10.484 L 19.457 12 L 17.781 13.516 Z\" fill=\"var(--1y80qs7, var(--c1))\" height=\"24px\" id=\"d3LEpyxBF\" width=\"75.23299645996093px\"/></svg>") alpha no-repeat center / auto var(--framer-icon-mask-mode,add), var(--framer-icon-mask,none)); width: 75px; }
+:root body { background: var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-autoToggle { transition-property: overflow; transition-duration: 1ms; transition-behavior: allow-discrete; }
+html body { background: var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)); }
+
+</style></head>
+<body class=""><div id="main"><div class="framer-odtQV framer-xp7ky8"><div class="framer-1dkrq3h-container"><div class="ssr-variant hidden-1l4pbvh hidden-1dtxlvg">
+
+<div data-fidelity-subject data-has-backdrop style="position:relative;padding-top:518px"><div class="fl-backdrop" data-slot="ground" aria-hidden="true" style="position:absolute;left:0px;top:95px;width:1440px;height:423px;z-index:0;pointer-events:none"><div class="framer-1dwrzp3" data-framer-name="Footer Video"><div class="framer-ue3i8i" data-framer-name="Lines"><div class="framer-1g30ztb" data-framer-name="Stroke Left"></div><div class="framer-p4mhqo" data-framer-name="Stroke Right"></div></div><div class="framer-1tfqzrz" data-framer-name="Footer Vid Wrapper"><div class="framer-1wuklbx" data-framer-name="Footer Vid"><div class="framer-1vx895q-container" draggable="false" style="transform:rotate(180deg)"><!--$--><video src="https://framerusercontent.com/assets/SeGu9GQPoZw4O7iZq14TUBoac.mp4" loop="" preload="auto" muted="" playsinline="" style="cursor:auto;width:100%;height:100%;border-radius:0px;display:block;object-fit:cover;background-color:rgba(0, 0, 0, 0);object-position:50% 50%" autoplay=""></video><!--/$--></div></div></div></div></div><footer data-footer-body class="framer-FpWIq framer-mxovi framer-SML6o framer-1m00abu framer-v-1m00abu" data-framer-name="Desktop" style="background-color: var(--token-b8f0ed11-f4d0-467a-8f7f-78cefb441e00, var(--c1)); width: 100%; opacity: 1;"><div class="framer-1yv18rw" data-framer-name="Content Wrapper" style="opacity: 1;"><div class="framer-1nia3dd" data-framer-name="Top" style="opacity: 1;"><div class="framer-1xeyjqe" data-framer-name="Logo" style="opacity: 1;"><div class="framer-21eLn framer-15nfhwt" style="--1y80qs7: var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)); opacity: 1;" data-wordmark="mask" data-brand-box="75x24"></div></div><div class="framer-17wzf1r" data-framer-name="Links" style="opacity: 1;"><div class="framer-qon97k" data-framer-name="Column" style="opacity: 1;"><div class="framer-7x0qh8" data-framer-name="Product" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv: var(--token-e9304377-feb6-4f9e-9eea-7d48cef8ac2c, var(--c4)); --framer-paragraph-spacing: 0px; transform: none; opacity: 1;"><p class="framer-text framer-styles-preset-s7ykxr" data-styles-preset="Yxv1yjYgA" style="--framer-text-color:var(--extracted-r6o4lv, var(--token-e9304377-feb6-4f9e-9eea-7d48cef8ac2c, var(--c4)))">Product</p></div><div class="framer-1mtwrsg" data-framer-name="How it works" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv: var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)); --framer-paragraph-spacing: 0px; transform: none; opacity: 1;"><p class="framer-text framer-styles-preset-s7ykxr" data-styles-preset="Yxv1yjYgA" style="--framer-text-color:var(--extracted-r6o4lv, var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)))"><!--$--><a class="framer-text framer-styles-preset-1onlzt9" data-styles-preset="sbashH9gU" href="./#features">How it works</a><!--/$--></p></div><div class="framer-s0641p" data-framer-name="Features" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv: var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)); --framer-paragraph-spacing: 0px; transform: none; opacity: 1;"><p class="framer-text framer-styles-preset-s7ykxr" data-styles-preset="Yxv1yjYgA" style="--framer-text-color:var(--extracted-r6o4lv, var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)))"><!--$--><a class="framer-text framer-styles-preset-1onlzt9" data-styles-preset="sbashH9gU" href="./#features">Features</a><!--/$--></p></div><div class="framer-1c35vo4" data-framer-name="Pricing" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv: var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)); --framer-paragraph-spacing: 0px; transform: none; opacity: 1;"><p class="framer-text framer-styles-preset-s7ykxr" data-styles-preset="Yxv1yjYgA" style="--framer-text-color:var(--extracted-r6o4lv, var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)))"><!--$--><a class="framer-text framer-styles-preset-1onlzt9" data-styles-preset="sbashH9gU" href="./pricing">Pricing</a><!--/$--></p></div><div class="framer-nr6hwu" data-framer-name="Help Center" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv: var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)); --framer-paragraph-spacing: 0px; transform: none; opacity: 1;"><p class="framer-text framer-styles-preset-s7ykxr" data-styles-preset="Yxv1yjYgA" dir="auto" style="--framer-text-alignment:start;--framer-text-color:var(--extracted-r6o4lv, var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)))"><!--$--><a class="framer-text framer-styles-preset-1onlzt9" data-styles-preset="sbashH9gU" href="./download">Download</a><!--/$--></p></div><div class="framer-txnztd" data-framer-name="MCP" data-framer-component-type="RichTextContainer" style="transform: none; opacity: 1;"><p class="framer-text framer-styles-preset-s7ykxr" data-styles-preset="Yxv1yjYgA" dir="auto" style="--framer-text-alignment:start"><!--$--><a class="framer-text framer-styles-preset-1onlzt9" data-styles-preset="sbashH9gU" href="./mcp">MCP</a><!--/$--></p></div></div><div class="framer-1se4jlb" data-framer-name="Column" style="opacity: 1;"><div class="framer-1gxi3zh" data-framer-name="Resources" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv: var(--token-e9304377-feb6-4f9e-9eea-7d48cef8ac2c, var(--c4)); --framer-paragraph-spacing: 0px; transform: none; opacity: 1;"><p class="framer-text framer-styles-preset-s7ykxr" data-styles-preset="Yxv1yjYgA" style="--framer-text-color:var(--extracted-r6o4lv, var(--token-e9304377-feb6-4f9e-9eea-7d48cef8ac2c, var(--c4)))">Resources</p></div><div class="framer-1lfv1dj" data-framer-name="Help center" data-framer-component-type="RichTextContainer" style="transform: none; opacity: 1;"><p class="framer-text framer-styles-preset-s7ykxr" data-styles-preset="Yxv1yjYgA" dir="auto" style="--framer-text-alignment:start"><!--$--><a class="framer-text framer-styles-preset-1onlzt9" data-styles-preset="sbashH9gU" href="#" rel="">Help Center</a><!--/$--></p></div><div class="framer-j0fm3f" data-framer-name="FAQ" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv: var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)); --framer-paragraph-spacing: 0px; transform: none; opacity: 1;"><p class="framer-text framer-styles-preset-s7ykxr" data-styles-preset="Yxv1yjYgA" style="--framer-text-color:var(--extracted-r6o4lv, var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)))"><!--$--><a class="framer-text framer-styles-preset-1onlzt9" data-styles-preset="sbashH9gU" href="./pricing#faq">FAQ</a><!--/$--></p></div><div class="framer-lk4o6y" data-framer-name="Help Center" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv: var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)); --framer-paragraph-spacing: 0px; transform: none; opacity: 1;"><p class="framer-text framer-styles-preset-s7ykxr" data-styles-preset="Yxv1yjYgA" style="--framer-text-color:var(--extracted-r6o4lv, var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)))"><!--$--><a class="framer-text framer-styles-preset-1onlzt9" data-styles-preset="sbashH9gU" href="mailto:hello@{{DOMAIN}}" target="_blank" rel="">Support</a><!--/$--></p></div><div class="framer-1rxq248" data-framer-name="Press Kit" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv: var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)); --framer-paragraph-spacing: 0px; transform: none; opacity: 1;"><p class="framer-text framer-styles-preset-s7ykxr" data-styles-preset="Yxv1yjYgA" style="--framer-text-color:var(--extracted-r6o4lv, var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)))"><!--$--><a class="framer-text framer-styles-preset-1onlzt9" data-styles-preset="sbashH9gU" href="./brand">Brand</a><!--/$--></p></div></div><div class="framer-12a5o3x" data-framer-name="Column" style="opacity: 1;"><div class="framer-1ygit0q" data-framer-name="Company" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv: var(--token-e9304377-feb6-4f9e-9eea-7d48cef8ac2c, var(--c4)); --framer-paragraph-spacing: 0px; transform: none; opacity: 1;"><p class="framer-text framer-styles-preset-s7ykxr" data-styles-preset="Yxv1yjYgA" style="--framer-text-color:var(--extracted-r6o4lv, var(--token-e9304377-feb6-4f9e-9eea-7d48cef8ac2c, var(--c4)))">Company</p></div><div class="framer-1hld4wu" data-framer-name="About" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv: var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)); --framer-paragraph-spacing: 0px; transform: none; opacity: 1;"><p class="framer-text framer-styles-preset-s7ykxr" data-styles-preset="Yxv1yjYgA" style="--framer-text-color:var(--extracted-r6o4lv, var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)))"><!--$--><a class="framer-text framer-styles-preset-1onlzt9" data-styles-preset="sbashH9gU" href="#" target="_blank" rel="">About</a><!--/$--></p></div><div class="framer-y7povp" data-framer-name="Careers" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv: var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)); --framer-paragraph-spacing: 0px; transform: none; opacity: 1;"><p class="framer-text framer-styles-preset-s7ykxr" data-styles-preset="Yxv1yjYgA" style="--framer-text-color:var(--extracted-r6o4lv, var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)))"><!--$--><a class="framer-text framer-styles-preset-1onlzt9" data-styles-preset="sbashH9gU" href="mailto:hello@{{DOMAIN}}" target="_blank" rel="">Careers</a><!--/$--></p></div><div class="framer-xive16" data-framer-name="Blog" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv: var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)); --framer-paragraph-spacing: 0px; transform: none; opacity: 1;"><p class="framer-text framer-styles-preset-s7ykxr" data-styles-preset="Yxv1yjYgA" dir="auto" style="--framer-text-alignment:start;--framer-text-color:var(--extracted-r6o4lv, var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)))"><!--$--><a class="framer-text framer-styles-preset-1onlzt9" data-styles-preset="sbashH9gU" href="./blog">Blog</a><!--/$--></p></div><div class="framer-a4jfxz" data-framer-name="Contact" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv: var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)); --framer-paragraph-spacing: 0px; transform: none; opacity: 1;"><p class="framer-text framer-styles-preset-s7ykxr" data-styles-preset="Yxv1yjYgA" style="--framer-text-color:var(--extracted-r6o4lv, var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)))"><!--$--><a class="framer-text framer-styles-preset-1onlzt9" data-styles-preset="sbashH9gU" href="mailto:hello@{{DOMAIN}}" target="_blank" rel="">Contact</a><!--/$--></p></div></div><div class="framer-1791hf6" data-framer-name="Column" style="opacity: 1;"><div class="framer-1oq76j1" data-framer-name="Connect" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv: var(--token-e9304377-feb6-4f9e-9eea-7d48cef8ac2c, var(--c4)); --framer-paragraph-spacing: 0px; transform: none; opacity: 1;"><p class="framer-text framer-styles-preset-s7ykxr" data-styles-preset="Yxv1yjYgA" style="--framer-text-color:var(--extracted-r6o4lv, var(--token-e9304377-feb6-4f9e-9eea-7d48cef8ac2c, var(--c4)))">Connect</p></div><div class="framer-23ldd6" data-framer-name="Community" data-framer-component-type="RichTextContainer" style="--extracted-1gvhgk8: var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)); --framer-paragraph-spacing: 0px; transform: none; opacity: 1;"><p class="framer-text framer-styles-preset-s7ykxr" data-styles-preset="Yxv1yjYgA" dir="auto" style="--framer-text-alignment:start;--framer-text-color:var(--extracted-1gvhgk8, var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)))"><!--$--><a class="framer-text framer-styles-preset-1onlzt9" data-styles-preset="sbashH9gU" href="#" rel="">Discord</a><!--/$--></p></div><div class="framer-yitn9m" data-framer-name="X (Twitter)" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv: var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)); --framer-paragraph-spacing: 0px; transform: none; opacity: 1;"><p class="framer-text framer-styles-preset-s7ykxr" data-styles-preset="Yxv1yjYgA" style="--framer-text-color:var(--extracted-r6o4lv, var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)))"><!--$--><a class="framer-text framer-styles-preset-1onlzt9" data-styles-preset="sbashH9gU" href="#" target="_blank" rel="">X (Twitter)</a><!--/$--></p></div><div class="framer-1gh2drl" data-framer-name="X (Twitter)" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv: var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)); --framer-paragraph-spacing: 0px; transform: none; opacity: 1;"><p class="framer-text framer-styles-preset-s7ykxr" data-styles-preset="Yxv1yjYgA" style="--framer-text-color:var(--extracted-r6o4lv, var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)))"><!--$--><a class="framer-text framer-styles-preset-1onlzt9" data-styles-preset="sbashH9gU" href="#" target="_blank" rel="">Instagram</a><!--/$--></p></div><div class="framer-srgvib" data-framer-name="LinkedIn" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv: var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)); --framer-paragraph-spacing: 0px; transform: none; opacity: 1;"><p class="framer-text framer-styles-preset-s7ykxr" data-styles-preset="Yxv1yjYgA" style="--framer-text-color:var(--extracted-r6o4lv, var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)))"><!--$--><a class="framer-text framer-styles-preset-1onlzt9" data-styles-preset="sbashH9gU" href="#" target="_blank" rel="">LinkedIn</a><!--/$--></p></div><div class="framer-12jrb2q" data-framer-name="LinkedIn" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv: var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)); --framer-paragraph-spacing: 0px; transform: none; opacity: 1;"><p class="framer-text framer-styles-preset-s7ykxr" data-styles-preset="Yxv1yjYgA" style="--framer-text-color:var(--extracted-r6o4lv, var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)))"><!--$--><a class="framer-text framer-styles-preset-1onlzt9" data-styles-preset="sbashH9gU" href="#" target="_blank" rel="">YouTube</a><!--/$--></p></div></div></div></div><div class="framer-1yne1r9" data-framer-name="Bot" style="opacity: 1;"><div class="framer-741bdr" data-framer-name="Legal" style="opacity: 1;"><div class="framer-26ovef" data-framer-name="© 2025 {{COMPANY}}. All rights reserved." data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv: var(--token-e9304377-feb6-4f9e-9eea-7d48cef8ac2c, var(--c4)); --framer-paragraph-spacing: 0px; transform: none; opacity: 1;"><p class="framer-text framer-styles-preset-s7ykxr" data-styles-preset="Yxv1yjYgA" dir="auto" style="--framer-text-alignment:start;--framer-text-color:var(--extracted-r6o4lv, var(--token-e9304377-feb6-4f9e-9eea-7d48cef8ac2c, var(--c4)))">© 2026 {{COMPANY}} All rights reserved.</p></div><div class="framer-j2qijp" data-framer-name="Legal Links" style="opacity: 1;"><div class="framer-dku4ld" data-framer-name="Terms of Use" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv: var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)); --framer-paragraph-spacing: 0px; transform: none; opacity: 1;"><p class="framer-text framer-styles-preset-s7ykxr" data-styles-preset="Yxv1yjYgA" style="--framer-text-color:var(--extracted-r6o4lv, var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)))"><!--$--><a class="framer-text framer-styles-preset-1onlzt9" data-styles-preset="sbashH9gU" href="./terms-of-use">Terms of Use</a><!--/$--></p></div><div class="framer-1iyqtka" data-framer-name="Privacy Policy" data-framer-component-type="RichTextContainer" style="--extracted-r6o4lv: var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)); --framer-paragraph-spacing: 0px; transform: none; opacity: 1;"><p class="framer-text framer-styles-preset-s7ykxr" data-styles-preset="Yxv1yjYgA" style="--framer-text-color:var(--extracted-r6o4lv, var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)))"><!--$--><a class="framer-text framer-styles-preset-1onlzt9" data-styles-preset="sbashH9gU" href="./privacy-policy">Privacy Policy</a><!--/$--></p></div></div></div><div class="framer-1jy1s2e" data-framer-name="Logo" style="opacity: 1;"><div class="framer-6hhbF framer-5xuztr" style="--1y80qs7: var(--token-08d6460b-4663-4309-b0be-fde9d3697499, var(--c3)); opacity: 1;" data-wordmark="mask" data-brand-box="660x264"></div></div></div></div></footer></div>
+</div></div></div></div>
+<script>
+/* Makes the clone self-sufficient: drop it anywhere, call applyBrand(), and it
+   wears that project's name and palette. The placeholders are wrapped at load
+   so they can be rewritten any number of times without reparsing, which is what
+   lets one control panel restyle a whole library at once. */
+(function () {
+  var ROLE = { COMPANY: "company", TAGLINE: "tagline", DOMAIN: "domain" };
+  var re = /\{\{(COMPANY|TAGLINE|DOMAIN)\}\}/g;
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  var hits = [];
+  while (walker.nextNode()) {
+    re.lastIndex = 0;
+    var par = walker.currentNode.parentElement;
+    // An HTML <span> inside an <svg> is in the wrong namespace and draws
+    // nothing, and an element already marked as a brand slot sets its own
+    // text. Both are handled elsewhere.
+    if (!par || par.closest("svg") || par.hasAttribute("data-brand")) continue;
+    if (re.test(walker.currentNode.nodeValue)) hits.push(walker.currentNode);
+  }
+  hits.forEach(function (node) {
+    var s = node.nodeValue, frag = document.createDocumentFragment(), last = 0, m;
+    re.lastIndex = 0;
+    while ((m = re.exec(s))) {
+      if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+      var sp = document.createElement("span");
+      sp.setAttribute("data-brand", ROLE[m[1]]);
+      sp.textContent = "{{" + m[1] + "}}";
+      frag.appendChild(sp);
+      last = re.lastIndex;
+    }
+    if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  });
+  window.applyBrand = function (b) {
+    b = b || {};
+    if (b.tokens) {
+      for (var k in b.tokens) document.documentElement.style.setProperty(k, b.tokens[k]);
+    }
+    var map = { company: b.company, tagline: b.tagline, domain: b.domain };
+    document.querySelectorAll("[data-brand]").forEach(function (el) {
+      var v = map[el.getAttribute("data-brand")];
+      if (v != null && v !== "") el.textContent = v;
+    });
+    if (b.domain) {
+      document.querySelectorAll('a[href*="DOMAIN"]').forEach(function (a) {
+        a.setAttribute("href", a.getAttribute("href").replace(/\{\{DOMAIN\}\}/g, b.domain));
+      });
+    }
+    // Fit each wordmark to the box the reference's own mark occupied. The new
+    // name is rarely the old one's length — "Peekshifts" against "Mitra" — so a
+    // fixed size would either overflow the footer or sit lost inside it. Start
+    // from the height, then shrink until the width fits.
+    // SVG wordmark: the <text> replaced outlined letterforms, so the viewBox
+    // has to follow the new name's measured advance width or the glyphs are
+    // squeezed into the old name's proportions.
+    // A giant display wordmark KEEPS its frame and crops, the way cooldock's
+    // and vansita's do on the live sites. A small logo in a row of links must
+    // not: "Peekshifts" in luffu.com's frame, built for "Luffu", came out as
+    // "Acl". So the small ones grow sideways — height held, never shrunk,
+    // which is the move a real rebrand would make.
+    document.querySelectorAll('svg[data-wordmark="svg"]').forEach(function (svg) {
+      var t = svg.querySelector('[data-brand="company"]');
+      if (!t || !t.getBBox) return;
+      var box = svg.getBoundingClientRect();
+      if (box.height > 90 || box.width > window.innerWidth * 0.45) {
+        // NEVER crop sideways when there is room. The frame grows to hold the
+        // new name, and max-width scales the whole mark down uniformly if the
+        // footer is narrower than that — smaller type, every letter present,
+        // and the mark still centred in the space it has. (The bottom crop,
+        // which is the reference's own, comes from the frame's height and is
+        // untouched by this.)
+        try {
+          var dvb = (svg.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+          if (dvb.length !== 4) return;
+          var db = t.getBBox();
+          if (!db.width) return;
+          var inset = Math.max(0, parseFloat(t.getAttribute("x") || dvb[0]) - dvb[0]);
+          var need = (db.x - dvb[0]) + db.width + inset;
+          if (need > dvb[2]) {
+            svg.setAttribute("viewBox", dvb[0] + " " + dvb[1] + " " + need + " " + dvb[3]);
+            if (box.height > 2) svg.style.width = (box.height * (need / dvb[3])) + "px";
+          }
+          svg.style.maxWidth = "100%";
+        } catch (e) { }
+        return;
+      }
+      try {
+        var bb = t.getBBox();
+        if (!bb.width || !bb.height) return;
+        var vb = (svg.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+        if (vb.length !== 4) return;
+        var need = (bb.x + bb.width) + vb[3] * 0.06;
+        if (need <= vb[2]) return;                       // the name already fits
+        svg.setAttribute("viewBox", vb[0] + " " + vb[1] + " " + need + " " + vb[3]);
+        if (box.height > 2) svg.style.width = (box.height * (need / vb[3])) + "px";
+      } catch (e) { /* a detached svg cannot be measured */ }
+    });
+
+    // Mask wordmark: the box behind it — its gradient, its animation — is left
+    // exactly as the reference wrote it. Only the mask is rebuilt, from the new
+    // name set as SVG text, so the effect shows through the new letters.
+    // cooldock.app's word is an HTML <p> in a <foreignObject>, sized in CSS,
+    // so it overflows rather than scaling. Same rule: shrink it until the
+    // whole name is on screen.
+    document.querySelectorAll('svg[data-wordmark="svg-html"]').forEach(function (svg) {
+      var el = svg.querySelector('[data-brand="company"]');
+      if (!el) return;
+      var fo = svg.querySelector("foreignObject");
+      var room = fo ? parseFloat(fo.getAttribute("width") || "0") : 0;
+      if (!room) return;
+      el.style.whiteSpace = "nowrap";
+      el.style.textAlign = "center";
+      for (var i = 0; i < 14 && el.scrollWidth > room; i++) {
+        var fs = parseFloat(getComputedStyle(el).fontSize);
+        if (!fs) break;
+        el.style.fontSize = (fs * Math.max(0.78, room / el.scrollWidth)) + "px";
+      }
+    });
+
+    document.querySelectorAll('[data-wordmark="mask"]').forEach(function (el) {
+      var name = (b.company || "Company");
+      var box = (el.getAttribute("data-brand-box") || "0x0").split("x").map(Number);
+      var boxH = box[1] || el.getBoundingClientRect().height || 40;
+      var face = getComputedStyle(el).getPropertyValue("--display").trim()
+                 || "Georgia, serif";
+      // Measure the name before writing the mask: the viewBox must be the
+      // name's own bounding box or the letters come out stretched.
+      var ns = "http://www.w3.org/2000/svg";
+      var probe = document.createElementNS(ns, "svg");
+      probe.setAttribute("style",
+        "position:absolute;left:-9999px;top:0;width:10px;height:10px;overflow:visible");
+      var pt = document.createElementNS(ns, "text");
+      pt.setAttribute("font-size", "100");
+      pt.setAttribute("font-family", face);
+      pt.setAttribute("font-weight", "700");
+      pt.textContent = name;
+      probe.appendChild(pt);
+      document.body.appendChild(probe);
+      var bb;
+      try { bb = pt.getBBox(); } catch (e) { bb = null; }
+      document.body.removeChild(probe);
+      if (!bb || !bb.width || !bb.height) return;
+
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' +
+                bb.x + " " + bb.y + " " + bb.width + " " + bb.height +
+                '"><text x="0" y="0" font-size="100" font-family="' +
+                face.replace(/"/g, "'") + '" font-weight="700" fill="#fff">' +
+                name.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</text></svg>";
+      var url = 'url("data:image/svg+xml,' + encodeURIComponent(svg).replace(/'/g, "%27") + '")';
+      el.style.maskImage = url;
+      el.style.webkitMaskImage = url;
+      el.style.maskRepeat = el.style.webkitMaskRepeat = "no-repeat";
+      el.style.maskSize = el.style.webkitMaskSize = "100% 100%";
+      el.style.maskPosition = el.style.webkitMaskPosition = "left center";
+      // Same height as the reference's mark, width as the new name needs —
+      // but never past the edge of the screen. getmitra.com's mark starts at
+      // x=620 inside a 660px parent with overflow visible, so the width the
+      // new name wanted put 328px of "Peekshifts" off the right of a 1440px
+      // window and the clone read "Peeks". Clamp the width to the room there
+      // actually is and take the height down with it, so the letterforms
+      // stay the shape the reference drew.
+      var wantW = boxH * (bb.width / bb.height);
+      var mb = el.getBoundingClientRect();
+      var lim = document.documentElement.clientWidth;
+      for (var a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+        var ov = getComputedStyle(a);
+        if (/hidden|clip|scroll|auto/.test(ov.overflowX + ov.overflow)) {
+          lim = a.getBoundingClientRect().right;
+          break;
+        }
+      }
+      var maskRoom = Math.max(40, Math.floor(lim - mb.left - 16));
+      // Shrinking is the LAST resort. getmitra.com's "Mitra" is cut off by the
+      // footer's bottom edge — that crop is the design — and scaling the mark
+      // down to make a longer name fit sideways throws it away. There are
+      // 600-odd empty pixels to the mark's left, so slide into those first,
+      // which is the move a real rebrand would make, and keep the reference's
+      // size and its bottom crop intact.
+      var shift = 0;
+      if (wantW > maskRoom) {
+        var stage = el.closest("[data-fidelity-subject]") || document.body;
+        var leftFloor = stage.getBoundingClientRect().left + 24;
+        shift = Math.min(wantW - maskRoom, Math.max(0, mb.left - leftFloor));
+        if (shift > 0) {
+          var had = el.style.transform || "";
+          el.style.transform = (had ? had + " " : "") + "translateX(" + (-shift) + "px)";
+          maskRoom += shift;
+        }
+      }
+      var scale = wantW > maskRoom ? maskRoom / wantW : 1;
+      el.style.height = (boxH * scale) + "px";
+      el.style.width = (wantW * scale) + "px";
+      el.style.aspectRatio = "auto";
+    });
+
+    document.querySelectorAll(".fl-wordmark").forEach(function (el) {
+      var boxH = parseFloat(el.style.height) || el.clientHeight || 40;
+      var boxW = parseFloat(el.style.width) || el.clientWidth || 200;
+      // Fill the HEIGHT the reference's letterforms filled. Do not GUESS the
+      // ratio of font size to ink: assuming caps are 0.72 of the size pushed
+      // every mark to about 140% of its box, because the ink measured here runs
+      // ascender to descender, not cap height. Set a size, measure what it
+      // actually drew, and scale once by the error. Exact in one step, and it
+      // stays exact whatever typeface the project picks.
+      var size = boxH;
+      // Width is bounded by the room actually available, not by the old mark's
+      // width. "Peekshifts" is ten letters where "Arlo" was four; measuring
+      // against Arlo's box shrank it to half height while the space to its
+      // right sat empty. Overflow is visible, so it may use that space.
+      // The room is the page's right edge, not the old mark's box. A giant
+      // wordmark sits in a band with empty space beside it; measuring against
+      // the parent alone left joinarlo's name at 55% of its height with half
+      // the footer blank to its right.
+      var eb = el.getBoundingClientRect();
+      // Stop at the first ancestor that would CUT the name off, and use its
+      // edge. Measuring to the viewport let cooldock's name run 93px past a
+      // footer with overflow hidden, so the fit said 94% while the reader saw
+      // the last letters sliced away.
+      var edge = document.documentElement.clientWidth;
+      for (var a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+        var o = getComputedStyle(a);
+        if (/hidden|clip|scroll|auto/.test(o.overflowX + o.overflow)) {
+          edge = a.getBoundingClientRect().right;
+          break;
+        }
+      }
+      // What is actually on screen, NOT the reference's own box. boxW was cut
+      // to the REFERENCE's name: keeping it as a floor sliced baseten's small
+      // mark in half (91px of box, 178px of word) and pushed its giant one
+      // 300px off a 1100px window, because the loop below saw "enough room".
+      var room = Math.max(40, Math.floor(edge - eb.left - 16));
+      el.style.width = "auto";
+      el.style.maxWidth = room + "px";
+      el.style.fontSize = size + "px";
+      var rng = document.createRange();
+      rng.selectNodeContents(el);
+      var ink = rng.getBoundingClientRect().height;
+      if (ink > 1) {
+        size = size * (boxH / ink);
+        el.style.fontSize = size + "px";
+      }
+      // Only now, and only if it is too wide for the room, give up some height.
+      for (var i = 0; i < 60 && el.scrollWidth > room && size > 6; i++) {
+        size *= 0.97;
+        el.style.fontSize = size + "px";
+      }
+    });
+    // LAST: sit the new letters where the reference's letters sat.
+    //
+    // Every branch above fits the name INSIDE the mark's box and stops there,
+    // which assumes the new type fills the box the way the old type did. It
+    // does not — descender depth is a property of the typeface. getmitra.com's
+    // "Mitra" is cut flush by the footer's bottom edge and good-fella's word
+    // all but touches it, while ours floated well above both. So measure the
+    // ink that actually got drawn and drop it until its bottom lands on the
+    // box bottom: where the reference clipped, this clips too.
+    document.querySelectorAll("[data-wordmark]").forEach(function (el) {
+      var ink = el.querySelector('[data-brand="company"]');
+      if (!ink || !ink.getBoundingClientRect) return;
+      var box = el.getBoundingClientRect();
+      var ib = ink.getBoundingClientRect();
+      if (!ib.height || box.height < 90) return;   // display marks only
+      var dy = box.bottom - ib.bottom;
+      if (Math.abs(dy) < 1.5) return;
+      if (ink.namespaceURI === "http://www.w3.org/2000/svg") {
+        // SVG user units, not screen pixels: the frame is scaled.
+        var vb = (el.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+        var k = (vb.length === 4 && box.height) ? vb[3] / box.height : 1;
+        ink.setAttribute("transform", "translate(0," + (dy * k) + ")");
+      } else {
+        var had = ink.style.transform || "";
+        ink.style.transform = (had ? had + " " : "") + "translateY(" + dy + "px)";
+      }
+    });
+
+    // A .fl-wordmark span holds its name as plain text, so it has no inner
+    // [data-brand] node for the pass above to measure — joinarlo.com's word
+    // kept a band of empty footer under it. Measure the text itself.
+    document.querySelectorAll(".fl-wordmark").forEach(function (el) {
+      var box = el.getBoundingClientRect();
+      if (box.height < 90) return;
+      var rng = document.createRange();
+      rng.selectNodeContents(el);
+      var ib = rng.getBoundingClientRect();
+      if (!ib.height) return;
+      var dy = box.bottom - ib.bottom;
+      if (Math.abs(dy) < 1.5) return;
+      var had = el.style.transform || "";
+      el.style.transform = (had ? had + " " : "") + "translateY(" + dy + "px)";
+    });
+
+    document.documentElement.setAttribute("data-branded", "1");
+    window.__flBrand = b;
+  };
+
+  /* Fitting a wordmark means MEASURING it, and the measurement only holds for
+     the font and the window it was taken in. The webfont settles after the
+     first pass and the frame is whatever width the browser is, so a name
+     fitted at load came out overflowing a moment later. */
+  var refit = null;
+  function reflow() {
+    if (!window.__flBrand) return;
+    clearTimeout(refit);
+    refit = setTimeout(function () { window.applyBrand(window.__flBrand); }, 60);
+  }
+  window.addEventListener("resize", reflow);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reflow);
+  /* A clone opened on its own still has to look like something, so it brands
+     itself with the defaults rather than showing raw {{COMPANY}} braces. */
+  window.applyBrand({ company: "Acme", tagline: "The one line that says what it does.",
+                      domain: "acme.com" });
+})();
+</script>
+</body></html>

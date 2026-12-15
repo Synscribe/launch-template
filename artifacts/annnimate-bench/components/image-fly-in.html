@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>image-fly-in</title>
+<style>
+  /* bench chrome only -- nothing here overrides the component's own CSS */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scrollbar-width: thin; }
+  body {
+    margin: 0; background: #fff; color: #17171a;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    
+  }
+  .anm-room { min-height: 100vh; padding-bottom: 110vh; }
+</style>
+<style>
+/* Image Fly-In
+   Dark full-viewport 3D depth field. Imagery flies in from deep inside the
+   page toward the viewer around a central content hole, with cursor-bend
+   parallax on the whole 3D stage. No Webflow - CSS variables and @font-face
+   allowed. */
+
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/Switzer-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Serif';
+  src: url('/fonts/geist-serif/GeistSerif-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* ---- Tokens ---- */
+.ifi_section {
+  --ifi-bg:      #121212;
+  --ifi-tile:    #1c1c1b;
+  --ifi-ink:     #f2f2ef;
+  --ifi-grey:    #7c7c78;
+  --ifi-muted:   #7c7c78;
+  --ifi-line:    rgba(255, 255, 255, 0.14);
+  --ifi-focus:   rgba(255, 255, 255, 0.35);
+  --ifi-margin:  clamp(20px, 2.8vw, 48px);
+  --ifi-gutter:  clamp(12px, 1.4vw, 24px);
+  --ifi-display: clamp(40px, 4.2vw, 80px);
+  --ifi-radius:  20px;
+  --ifi-sans:    'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ifi-serif:   'Geist Serif', Georgia, serif;
+  --ifi-perspective: 1200px;
+}
+
+/* ---- Root ---- */
+.ifi_section {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  box-sizing: border-box;
+  background: var(--ifi-bg, #121212);
+  color: var(--ifi-ink, #f2f2ef);
+  letter-spacing: -0.02em;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: var(--ifi-perspective);
+  font-family: var(--ifi-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The 3D stage: preserves 3D for all card children, bent toward the cursor by
+   JS (rotationX/rotationY via quickTo). Fills the section. */
+.ifi_stage {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* ---- Manifesto headline block ----
+   Sits outside the rotating stage (own layer) so it stays readable; carries
+   only a small counter-tilt set directly by JS. */
+.ifi_content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px;
+  text-align: center;
+  transform-style: preserve-3d;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.ifi_headline {
+  font-family: var(--ifi-serif, Georgia, serif);
+  font-weight: 400;
+  font-size: var(--ifi-display, 60px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  color: var(--ifi-ink, #f2f2ef);
+  margin: 0;
+  overflow-x: visible;
+  overflow-y: visible;
+}
+
+/* SplitText mask: "lines" wraps each line in its own clip box; the padding
+   grows the line box so the mask clips below descenders at tight leading. */
+.ifi_headline_line {
+  padding-bottom: 0.18em;
+}
+
+.ifi_headline_grey {
+  color: var(--ifi-grey, #7c7c78);
+}
+
+.ifi_support {
+  font-family: var(--ifi-sans, 'Switzer', sans-serif);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--ifi-muted, #7c7c78);
+  margin: 24px auto 0;
+  max-width: 380px;
+}
+
+.ifi_support b {
+  font-weight: 400;
+  color: var(--ifi-ink, #f2f2ef);
+}
+
+.ifi_support_line {
+  padding-bottom: 0.18em;
+}
+
+/* ---- Image cards ----
+   Positioned at the stage centre; JS drives x/y/z/opacity per-card via
+   quickSetters. transform-origin centre so depth scaling reads naturally
+   through the perspective. Native aspect ratio per card - set inline via a
+   per-card modifier class matched to its own image's w/h so nothing crops. */
+.ifi_card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: var(--ifi-radius, 20px);
+  background: var(--ifi-tile, #1c1c1b);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  opacity: 0;
+  backface-visibility: hidden;
+}
+
+.ifi_card_img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Card size registers, matched to each image's native aspect so cover never
+   mismatch-crops. Widths scale between mobile and desktop via clamp. */
+.ifi_card_portrait_sm {
+  width: clamp(90px, 8vw, 140px);
+  aspect-ratio: 3072 / 3840;
+}
+
+.ifi_card_portrait_md {
+  width: clamp(130px, 11vw, 190px);
+  aspect-ratio: 2888 / 3840;
+}
+
+.ifi_card_portrait_lg {
+  width: clamp(170px, 14vw, 260px);
+  aspect-ratio: 3072 / 3840;
+}
+
+.ifi_card_landscape_sm {
+  width: clamp(140px, 12vw, 210px);
+  aspect-ratio: 3840 / 2568;
+}
+
+.ifi_card_landscape_lg {
+  width: clamp(190px, 16vw, 260px);
+  aspect-ratio: 3840 / 2568;
+}
+
+.ifi_card_square_sm {
+  width: clamp(100px, 9vw, 150px);
+  aspect-ratio: 1 / 1;
+}
+
+.ifi_card_square_lg {
+  width: clamp(150px, 13vw, 220px);
+  aspect-ratio: 1 / 1;
+}
+
+/* ---- Responsive: deliberate mobile field, not a squashed desktop ----
+   Fewer cards, smaller scale range, no cursor parallax (handled in JS via
+   pointer:coarse guard), headline already scales via clamp. */
+@media (max-width: 767px), (pointer: coarse) {
+  .ifi_card_hide_mobile {
+    display: none;
+  }
+
+  .ifi_card_portrait_sm,
+  .ifi_card_square_sm {
+    width: clamp(70px, 20vw, 100px);
+  }
+
+  .ifi_card_portrait_md {
+    width: clamp(90px, 24vw, 120px);
+  }
+
+  .ifi_card_portrait_lg,
+  .ifi_card_landscape_lg,
+  .ifi_card_square_lg {
+    width: clamp(110px, 30vw, 160px);
+  }
+
+  .ifi_card_landscape_sm {
+    width: clamp(100px, 26vw, 140px);
+  }
+
+  .ifi_content {
+    padding: 0 20px;
+  }
+
+  .ifi_support {
+    max-width: 280px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ifi_card,
+  .ifi_stage,
+  .ifi_content {
+    will-change: auto;
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="anm-room">
+<!-- Demo images are from Arqe (arqe.ai). They are placeholders: swap them for your own before going live. Using them in your own product needs your own Arqe plan. -->
+<!-- Image Fly-In - Merid editorial sport objects demo
+     Root carries data-anm-image-fly-in. Full-viewport dark 3D depth field: 12
+     product/texture images fly in from deep in the page toward the viewer
+     around a centered manifesto headline. Images are real <img> elements so
+     buyers can swap sources directly in markup. -->
+
+<section class="ifi_section" data-anm-image-fly-in
+  data-anm-duration="10"
+  data-anm-depth="2000"
+  data-anm-speed="1"
+  data-anm-scroll-boost="3.5"
+  data-anm-pan="40"
+  data-anm-hole-buffer="120">
+
+  <!-- 3D stage: panned with the cursor by JS. Holds all 12 image cards, each
+       driven independently by a single ticker loop (x/y/z/opacity). -->
+  <div class="ifi_stage" data-anm-ifi-stage>
+
+    <div class="ifi_card ifi_card_portrait_lg" data-anm-ifi-card>
+      <img class="ifi_card_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/product_padel_01.jpg?width=640&amp;format=auto" alt="Padel racket on black">
+    </div>
+
+    <div class="ifi_card ifi_card_portrait_md" data-anm-ifi-card>
+      <img class="ifi_card_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/product_tennis-racket_02.jpg?width=640&amp;format=auto" alt="Black tennis racket">
+    </div>
+
+    <div class="ifi_card ifi_card_portrait_sm" data-anm-ifi-card>
+      <img class="ifi_card_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/product_sunglasses_01.jpg?width=640&amp;format=auto" alt="Silver shield sunglasses">
+    </div>
+
+    <div class="ifi_card ifi_card_portrait_lg ifi_card_hide_mobile" data-anm-ifi-card>
+      <img class="ifi_card_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/product_football_01.jpg?width=640&amp;format=auto" alt="Dark leather ball">
+    </div>
+
+    <div class="ifi_card ifi_card_portrait_md" data-anm-ifi-card>
+      <img class="ifi_card_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/product_bike-frame_01.jpg?width=640&amp;format=auto" alt="Dark carbon bike frame and saddle">
+    </div>
+
+    <div class="ifi_card ifi_card_portrait_sm ifi_card_hide_mobile" data-anm-ifi-card>
+      <img class="ifi_card_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/portrait_snowboarder_01.jpg?width=640&amp;format=auto" alt="Snowboarder in goggles and a white jacket">
+    </div>
+
+    <div class="ifi_card ifi_card_portrait_lg ifi_card_hide_mobile" data-anm-ifi-card>
+      <img class="ifi_card_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/product_table-tennis_02.jpg?width=640&amp;format=auto" alt="Table tennis paddle edge on dark red">
+    </div>
+
+    <div class="ifi_card ifi_card_landscape_lg" data-anm-ifi-card>
+      <img class="ifi_card_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/texture_leaf_01.jpg?width=640&amp;format=auto" alt="Leaf macro on black">
+    </div>
+
+    <div class="ifi_card ifi_card_landscape_sm ifi_card_hide_mobile" data-anm-ifi-card>
+      <img class="ifi_card_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/product_surfboard_01.jpg?width=640&amp;format=auto" alt="Cream surfboard nose on deep red">
+    </div>
+
+    <div class="ifi_card ifi_card_square_lg" data-anm-ifi-card>
+      <img class="ifi_card_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/product_padel_03.jpg?width=640&amp;format=auto" alt="Padel racket face with holes, macro">
+    </div>
+
+    <div class="ifi_card ifi_card_square_sm ifi_card_hide_mobile" data-anm-ifi-card>
+      <img class="ifi_card_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/action_color-blur_01.jpg?width=640&amp;format=auto" alt="Red and violet helmet blur on black">
+    </div>
+
+    <div class="ifi_card ifi_card_square_sm" data-anm-ifi-card>
+      <img class="ifi_card_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/product_matcha_01.jpg?width=640&amp;format=auto" alt="Spoon of matcha on a white floor">
+    </div>
+
+  </div>
+
+  <!-- Centre content, own layer above the stage - never moves with the pan. -->
+  <div class="ifi_content" data-anm-ifi-content>
+    <h2 class="ifi_headline" data-anm-ifi-headline><span>Everything else</span><br><span class="ifi_headline_grey">is noise.</span></h2>
+    <p class="ifi_support" data-anm-ifi-support>What is left when the season <b>strips away the rest</b>.</p>
+  </div>
+
+</section>
+
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/CustomEase.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  // Standard viewport gate: data-anm-disable="mobile,landscape,tablet,desktop".
+  function isDisabledOnViewport(el) {
+    const disable = el.dataset.anmDisable;
+    if (!disable) return false;
+    const breakpoints = {
+      mobile: '(max-width: 479px)',
+      landscape: '(orientation: landscape) and (max-width: 767px)',
+      tablet: '(max-width: 991px)',
+      desktop: '(min-width: 992px)',
+    };
+    return disable.split(',').some(function (v) {
+      const q = breakpoints[v.trim()];
+      return q && window.matchMedia(q).matches;
+    });
+  }
+
+  function initImageFlyIn(container) {
+    if (isDisabledOnViewport(container)) return null;
+
+    // --- 1. Selectors ---
+    const stage       = container.querySelector('[data-anm-ifi-stage]');
+    const cardEls      = container.querySelectorAll('[data-anm-ifi-card]');
+    const content       = container.querySelector('[data-anm-ifi-content]');
+    const headline     = container.querySelector('[data-anm-ifi-headline]');
+    const support      = container.querySelector('[data-anm-ifi-support]');
+
+    if (!stage || !cardEls.length) return;
+
+    const cards = Array.prototype.slice.call(cardEls);
+
+    // --- 2. Config ---
+    const cycleDuration = parseFloat(container.dataset.anmDuration || '10');
+    const spawnDepth     = parseFloat(container.dataset.anmDepth || '2000');
+    const speed          = parseFloat(container.dataset.anmSpeed || '1');
+    const scrollBoostMax = parseFloat(container.dataset.anmScrollBoost || '3.5');
+    const panMax          = parseFloat(container.dataset.anmPan || '40');
+    const holeBuffer      = parseFloat(container.dataset.anmHoleBuffer || '120');
+
+    // --- 3. Constants ---
+    const EXIT_Z          = 400;   // depth at which a card has fully faded on the way out
+    const PLATEAU_Z_START = -200;  // opacity reaches 1 by this depth
+    const PLATEAU_Z_END   = -80;   // opacity holds at 1 until this depth, then fades early
+    const HOLE_X_MAX      = 0.42;  // caps so the exclusion never eats the whole viewport
+    const HOLE_Y_MAX      = 0.35;
+    const HOLE_SOFT_EDGE  = 80;    // px band outside the zone where cards fade back in
+    const VELOCITY_LERP   = 0.06;  // per-frame ease-back for the scroll-velocity boost
+    const VELOCITY_DIVISOR = 60;   // px/frame of scroll needed to reach full boost
+    const PAN_LERP_DUR    = 1.2;   // seconds, quickTo ease duration - fluid, never twitchy
+    const PAN_Y_RATIO     = 0.8;   // vertical pan is slightly smaller than horizontal
+    const RESIZE_DEBOUNCE = 150;   // ms
+
+    // --- 4. State ---
+    let ticker = null;
+    let running = false;
+    let reduced = false;
+    let isCoarsePointer = false;
+    let viewportW = window.innerWidth;
+    let viewportH = window.innerHeight;
+    let velocityMultiplier = 1;
+    let lastScrollY = window.scrollY || window.pageYOffset || 0;
+    let quickPanX = null;
+    let quickPanY = null;
+    let holeXHalfPx = 0;
+    let holeYHalfPx = 0;
+    let perspectivePx = 1200;
+    const cardHalfW = [];
+    const cardHalfH = [];
+    let split = null;
+    let supportSplit = null;
+    let revealTl = null;
+    let revealTriggerSt = null;
+    const cardStates = [];
+    const setters = [];
+
+    // --- 5. Helpers ---
+
+    // Smoothstep-style opacity ramp: 0 at spawn, 1 across the plateau, back to 0
+    // at exit. Never a linear step - the ramp itself should feel eased.
+    function opacityForZ(z) {
+      if (z <= -spawnDepth) return 0;
+      if (z < PLATEAU_Z_START) {
+        const t = (z + spawnDepth) / (PLATEAU_Z_START + spawnDepth);
+        return smoothstep(clamp01(t));
+      }
+      if (z <= PLATEAU_Z_END) return 1;
+      if (z < EXIT_Z) {
+        const t = (z - PLATEAU_Z_END) / (EXIT_Z - PLATEAU_Z_END);
+        return 1 - smoothstep(clamp01(t));
+      }
+      return 0;
+    }
+
+    function smoothstep(t) {
+      return t * t * (3 - 2 * t);
+    }
+
+    function clamp01(v) {
+      return v < 0 ? 0 : v > 1 ? 1 : v;
+    }
+
+    // Measure the centre content element and derive the spawn-free zone from
+    // its actual rectangle plus the buffer. No content element = no
+    // exclusion. Re-run on resize and after fonts load - the box depends on
+    // both.
+    function measureHole() {
+      holeXHalfPx = 0;
+      holeYHalfPx = 0;
+      if (!content) return;
+      const rect = content.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      holeXHalfPx = Math.min(rect.width / 2 + holeBuffer, viewportW * HOLE_X_MAX);
+      holeYHalfPx = Math.min(rect.height / 2 + holeBuffer, viewportH * HOLE_Y_MAX);
+    }
+
+    // Cache each card's untransformed half size - the spawn test and the
+    // per-frame zone fade both need the card EDGES, not just its centre.
+    function measureCards() {
+      cards.forEach(function (card, i) {
+        cardHalfW[i] = card.offsetWidth / 2;
+        cardHalfH[i] = card.offsetHeight / 2;
+      });
+    }
+
+    // Random x/y (as fractions of viewport, -0.5 to 0.5) whose card RECT
+    // clears the measured content zone at rest depth.
+    function randomScatterPosition(halfW, halfH) {
+      let x, y;
+      let attempts = 0;
+      do {
+        x = (Math.random() - 0.5);
+        y = (Math.random() - 0.5);
+        attempts += 1;
+      } while (
+        Math.abs(x) * viewportW < holeXHalfPx + halfW &&
+        Math.abs(y) * viewportH < holeYHalfPx + halfH &&
+        attempts < 12
+      );
+      return { xFrac: x, yFrac: y };
+    }
+
+    function spawnCard(state, delayIntoCycle, i) {
+      const pos = randomScatterPosition(cardHalfW[i] || 0, cardHalfH[i] || 0);
+      state.xFrac = pos.xFrac;
+      state.yFrac = pos.yFrac;
+      state.z = -spawnDepth - Math.random() * spawnDepth * 0.25;
+      state.startZ = state.z;
+      state.progress = delayIntoCycle || 0;
+    }
+
+    // How much to dim a card so it never reads on top of the content zone.
+    // Works in PROJECTED screen space: the perspective divide pulls far cards
+    // toward the centre and the cursor pan shifts the whole field, so a
+    // spawn-time test alone cannot keep the zone clear. 0 inside the zone,
+    // ramps to 1 across the soft edge just outside it.
+    function holeFadeFactor(i, z, panX, panY) {
+      if (!holeXHalfPx && !holeYHalfPx) return 1;
+      const s = perspectivePx / (perspectivePx - z);
+      const state = cardStates[i];
+      const projX = (state.xFrac * viewportW + panX) * s;
+      const projY = (state.yFrac * viewportH + panY) * s;
+      const sepX = Math.abs(projX) - (holeXHalfPx + (cardHalfW[i] || 0) * s);
+      const sepY = Math.abs(projY) - (holeYHalfPx + (cardHalfH[i] || 0) * s);
+      const sep = Math.max(sepX, sepY);
+      return smoothstep(clamp01(sep / HOLE_SOFT_EDGE));
+    }
+
+    // --- 6. Animation routines ---
+
+    function buildCardStates() {
+      cardStates.length = 0;
+      setters.length = 0;
+      cards.forEach(function (card, i) {
+        const state = {
+          xFrac: 0,
+          yFrac: 0,
+          z: -spawnDepth,
+          startZ: -spawnDepth,
+          progress: (i / cards.length), // stagger initial phase across the field
+        };
+        cardStates.push(state);
+        spawnCard(state, i / cards.length, i);
+        setters.push({
+          x: gsap.quickSetter(card, 'x', 'px'),
+          y: gsap.quickSetter(card, 'y', 'px'),
+          z: gsap.quickSetter(card, 'z', 'px'),
+          opacity: gsap.quickSetter(card, 'opacity'),
+        });
+      });
+    }
+
+    // Advance every card's cycle progress by dt (seconds), driven by a single
+    // gsap.ticker callback. progress 0->1 maps to z: startZ -> EXIT_Z.
+    function tick() {
+      if (!running) return;
+      const dt = gsap.ticker.deltaRatio(60) / 60;
+      const rate = (speed * velocityMultiplier) / cycleDuration;
+
+      // ease the scroll-velocity boost back toward 1 every frame
+      velocityMultiplier += (1 - velocityMultiplier) * VELOCITY_LERP;
+
+      const totalTravel = EXIT_Z - (-spawnDepth);
+
+      // Live stage pan - the zone fade must account for it, or panned cards
+      // slide over the content.
+      const panX = quickPanX ? Number(gsap.getProperty(stage, 'x')) || 0 : 0;
+      const panY = quickPanY ? Number(gsap.getProperty(stage, 'y')) || 0 : 0;
+
+      for (let i = 0; i < cardStates.length; i++) {
+        const state = cardStates[i];
+        state.progress += rate * dt;
+        if (state.progress >= 1) {
+          spawnCard(state, state.progress - 1, i);
+        }
+        const z = -spawnDepth + state.progress * totalTravel;
+        state.z = z;
+
+        const opacity = opacityForZ(z) * holeFadeFactor(i, z, panX, panY);
+        const x = state.xFrac * viewportW;
+        const y = state.yFrac * viewportH;
+
+        setters[i].x(x);
+        setters[i].y(y);
+        setters[i].z(z);
+        setters[i].opacity(opacity);
+      }
+    }
+
+    function startTicker() {
+      if (running) return;
+      running = true;
+      gsap.ticker.add(tick);
+    }
+
+    function stopTicker() {
+      running = false;
+      gsap.ticker.remove(tick);
+    }
+
+    // Cursor parallax: pan the stage WITH the pointer (no rotation) - move the
+    // cursor left and the field slides further left, like looking around the
+    // space. The perspective projection makes near cards shift more than far
+    // ones, so depth parallax comes for free. quickTo with a long duration
+    // keeps it fluid rather than responsive. The centre content sits outside
+    // the stage and never moves.
+    function setupParallax() {
+      if (isCoarsePointer || reduced || panMax <= 0) return;
+
+      quickPanX = gsap.quickTo(stage, 'x', { duration: PAN_LERP_DUR, ease: 'power3.out' });
+      quickPanY = gsap.quickTo(stage, 'y', { duration: PAN_LERP_DUR, ease: 'power3.out' });
+
+      container.addEventListener('pointermove', onPointerMove);
+      container.addEventListener('pointerleave', onPointerLeave);
+    }
+
+    function onPointerMove(e) {
+      const rect = container.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;  // -1..1
+      const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;  // -1..1
+
+      quickPanX(nx * panMax);
+      quickPanY(ny * panMax * PAN_Y_RATIO);
+    }
+
+    function onPointerLeave() {
+      quickPanX(0);
+      quickPanY(0);
+    }
+
+    // Ordinary scroll-enter reveal for the headline + support line: line-masked
+    // rise via SplitText, house ease. Not an entrance system - a normal section
+    // reveal that plays once on scroll-in (or immediately if already in view).
+    function buildHeadlineReveal() {
+      if (!headline) return;
+
+      if (typeof SplitText !== 'undefined') {
+        split = SplitText.create(headline, { type: 'lines', mask: 'lines', linesClass: 'ifi_headline_line' });
+        if (support) {
+          supportSplit = SplitText.create(support, { type: 'lines', mask: 'lines', linesClass: 'ifi_support_line' });
+        }
+      }
+
+      const headlineLines = split ? split.lines : [headline];
+      const supportLines = supportSplit ? supportSplit.lines : (support ? [support] : []);
+
+      gsap.set(headlineLines, { yPercent: 110, y: 0 });
+      if (supportLines.length) gsap.set(supportLines, { yPercent: 110, y: 0 });
+
+      revealTl = gsap.timeline({ paused: true, defaults: { ease: 'annnimate', force3D: true } });
+      revealTl.fromTo(headlineLines,
+        { yPercent: 110, y: 0 },
+        { yPercent: 0, y: 0, duration: 1.1, stagger: 0.08, data: { label: 'Headline lines rise through masks' } }
+      );
+      if (supportLines.length) {
+        revealTl.fromTo(supportLines,
+          { yPercent: 110, y: 0 },
+          { yPercent: 0, y: 0, duration: 0.9, stagger: 0.05, data: { label: 'Support lines follow' } },
+          '-=0.6'
+        );
+      }
+    }
+
+    function playHeadlineReveal() {
+      if (!revealTl) return;
+      revealTl.restart();
+    }
+
+    function inFirstViewport() {
+      const r = container.getBoundingClientRect();
+      return r.top < window.innerHeight && r.bottom > 0;
+    }
+
+    // --- 7. Event listeners ---
+
+    let resizeTimer;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        viewportW = window.innerWidth;
+        viewportH = window.innerHeight;
+        measureHole();
+        measureCards();
+        ScrollTrigger.refresh();
+      }, RESIZE_DEBOUNCE);
+    });
+
+    window.addEventListener('scroll', function () {
+      const y = window.scrollY || window.pageYOffset || 0;
+      const delta = Math.abs(y - lastScrollY);
+      lastScrollY = y;
+      if (scrollBoostMax > 0) {
+        const boost = 1 + Math.min(delta / VELOCITY_DIVISOR, 1) * (scrollBoostMax - 1);
+        velocityMultiplier = Math.max(velocityMultiplier, boost);
+      }
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        stopTicker();
+        gsap.globalTimeline.pause();
+      } else {
+        gsap.globalTimeline.resume();
+        if (isIntersecting) startTicker();
+      }
+    });
+
+    let isIntersecting = true;
+    let io = null;
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          isIntersecting = entry.isIntersecting;
+          if (isIntersecting && !document.hidden) startTicker();
+          else stopTicker();
+        });
+      }, { threshold: 0 });
+      io.observe(container);
+    }
+
+    // --- 8. Initial DOM state ---
+    isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+    perspectivePx = parseFloat(getComputedStyle(container).perspective) || 1200;
+    measureHole();
+    measureCards();
+    buildCardStates();
+    // The content box grows when the web font arrives - re-measure so late
+    // spawns respect the real rectangle.
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { measureHole(); });
+    }
+    gsap.set(cards, { force3D: true, willChange: 'transform, opacity' });
+    gsap.set(stage, { force3D: true });
+    if (content) gsap.set(content, { force3D: true });
+    buildHeadlineReveal();
+    setupParallax();
+
+    requestAnimationFrame(function () {
+      if (inFirstViewport()) {
+        playHeadlineReveal();
+      } else {
+        revealTriggerSt = ScrollTrigger.create({
+          trigger: container,
+          start: 'top 80%',
+          once: true,
+          onEnter: playHeadlineReveal,
+        });
+      }
+      ScrollTrigger.refresh();
+    });
+
+    if (!reduced) startTicker();
+
+    // --- 9. Reduced motion ---
+    gsap.matchMedia().add('(prefers-reduced-motion: reduce)', function () {
+      reduced = true;
+      stopTicker();
+      container.removeEventListener('pointermove', onPointerMove);
+      container.removeEventListener('pointerleave', onPointerLeave);
+      gsap.set(stage, { x: 0, y: 0 });
+
+      // Park cards at scattered rest positions, mid-depth, near-full opacity,
+      // no drift.
+      cards.forEach(function (card, i) {
+        const state = cardStates[i];
+        const x = state.xFrac * viewportW;
+        const y = state.yFrac * viewportH;
+        gsap.set(card, { x: x, y: y, z: -200, opacity: 0.9 });
+      });
+
+      if (revealTl) revealTl.timeScale(20);
+    });
+
+    // --- 10. Public API ---
+    return {
+      play: function () { startTicker(); playHeadlineReveal(); },
+      pause: stopTicker,
+      refresh: function () {
+        viewportW = window.innerWidth;
+        viewportH = window.innerHeight;
+        measureHole();
+        measureCards();
+        buildCardStates();
+      },
+      kill: function () {
+        stopTicker();
+        if (revealTl) revealTl.kill();
+        if (revealTriggerSt) revealTriggerSt.kill();
+        if (split) split.revert();
+        if (supportSplit) supportSplit.revert();
+        container.removeEventListener('pointermove', onPointerMove);
+        container.removeEventListener('pointerleave', onPointerLeave);
+        if (io) io.disconnect();
+      },
+    };
+  }
+
+  function waitForGSAP(cb, attempts) {
+    attempts = attempts || 0;
+    if (
+      typeof gsap !== 'undefined' &&
+      typeof ScrollTrigger !== 'undefined' &&
+      typeof SplitText !== 'undefined' &&
+      typeof CustomEase !== 'undefined'
+    ) { cb(); return; }
+    if (attempts < 100) setTimeout(function () { waitForGSAP(cb, attempts + 1); }, 50);
+    else console.error('[Annnimate] gsap/ScrollTrigger/SplitText/CustomEase failed to load');
+  }
+
+  waitForGSAP(function () {
+    gsap.registerPlugin(ScrollTrigger, SplitText, CustomEase);
+    CustomEase.create('annnimate', 'M0,0 C0.3,0.9 0.1,1 1,1');
+
+    const instances = [];
+    document.querySelectorAll('[data-anm-image-fly-in]').forEach(function (el) {
+      const api = initImageFlyIn(el);
+      if (api) instances.push(api);
+    });
+    window.Anm = window.Anm || {};
+    window.Anm.ImageFlyIn = {
+      play:    function () { instances.forEach(function (i) { i.play(); }); },
+      pause:   function () { instances.forEach(function (i) { i.pause(); }); },
+      refresh: function () { instances.forEach(function (i) { i.refresh(); }); },
+      kill:    function () { instances.forEach(function (i) { i.kill(); }); },
+    };
+  });
+})();
+
+</script>
+</body>
+</html>

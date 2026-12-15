@@ -1,0 +1,77 @@
+<!-- Demo images are from Arqe (arqe.ai). They are placeholders: swap them for your own before going live. Using them in your own product needs your own Arqe plan. -->
+<!-- Process Rail - a how-it-works row on a line.
+     The root is a scroll track and its stage is position: sticky (no JS pin);
+     one scrubbed timeline moves the bead along the live path
+     (desktop or mobile), draws the line up to it and brings up each step's
+     image as the bead arrives. The line is fitted to the steps at runtime (desktop: the rail's full
+     width; mobile: first number to last);
+     steps space themselves evenly along it in DOM order. -->
+
+<section class="prl_wrap" data-anm-process-rail
+  data-anm-scrub="0.6"
+  data-anm-bead-size="10"
+  data-anm-sticky="true"
+  data-anm-stagger="0.08">
+
+  <div class="prl_stage">
+
+  <div class="prl_rail" data-anm-prl-rail>
+
+    <svg class="prl_svg prl_svg_desktop" viewBox="0 0 1200 40" aria-hidden="true" focusable="false">
+      <path class="prl_path" data-anm-prl-path="desktop" d="M 20 20 L 1180 20" />
+    </svg>
+
+    <svg class="prl_svg prl_svg_mobile" viewBox="0 0 80 560" aria-hidden="true" focusable="false">
+      <path class="prl_path" data-anm-prl-path="mobile" d="M 40 16 L 40 544" />
+    </svg>
+
+    <span class="prl_bead" data-anm-prl-bead></span>
+
+    <ol class="prl_steps">
+      <li class="prl_step" data-anm-prl-step>
+        <button type="button" class="prl_step_btn">
+          <span class="prl_step_num" data-anm-prl-num aria-hidden="true">01</span>
+          <span class="prl_step_title">Scout</span>
+          <span class="prl_step_text">We walk every route before anyone rides it.</span>
+          <span class="prl_step_media" data-anm-prl-media>
+            <img src="https://annnimate.b-cdn.net/preview-assets/arqe/landscape_mountain-figure_01.jpg?width=960&amp;format=auto" alt="Walker in a blue jacket above misty hills" loading="lazy" />
+          </span>
+        </button>
+      </li>
+      <li class="prl_step" data-anm-prl-step>
+        <button type="button" class="prl_step_btn">
+          <span class="prl_step_num" data-anm-prl-num aria-hidden="true">02</span>
+          <span class="prl_step_title">Map</span>
+          <span class="prl_step_text">Climbs, water and shelter marked to the metre.</span>
+          <span class="prl_step_media" data-anm-prl-media>
+            <img src="https://annnimate.b-cdn.net/preview-assets/arqe/landscape_canyon-river_01.jpg?width=960&amp;format=auto" alt="Aerial view of a turquoise river through a rust canyon" loading="lazy" />
+          </span>
+        </button>
+      </li>
+      <li class="prl_step" data-anm-prl-step>
+        <button type="button" class="prl_step_btn">
+          <span class="prl_step_num" data-anm-prl-num aria-hidden="true">03</span>
+          <span class="prl_step_title">Camp</span>
+          <span class="prl_step_text">A tent pitched at the col before the group arrives.</span>
+          <span class="prl_step_media" data-anm-prl-media>
+            <img src="https://annnimate.b-cdn.net/preview-assets/arqe/landscape_alpine-tent_01.jpg?width=960&amp;format=auto" alt="Open tent door onto snowy peaks" loading="lazy" />
+          </span>
+        </button>
+      </li>
+      <li class="prl_step" data-anm-prl-step>
+        <button type="button" class="prl_step_btn">
+          <span class="prl_step_num" data-anm-prl-num aria-hidden="true">04</span>
+          <span class="prl_step_title">Ride</span>
+          <span class="prl_step_text">Six riders, one guide, and the bikes already set up.</span>
+          <span class="prl_step_media" data-anm-prl-media>
+            <img src="https://annnimate.b-cdn.net/preview-assets/arqe/landscape_canyon-bird_01.jpg?width=960&amp;format=auto" alt="A bird over a deep green canyon" loading="lazy" />
+          </span>
+        </button>
+      </li>
+    </ol>
+
+  </div>
+
+  </div>
+
+</section>

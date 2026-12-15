@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arm 3 — Harness</title>
+<meta name="description" content="Mole submits every page you publish through three submitters and holds it in Requested until Google or Bing confirms it.">
+<!--
+  ARM 3 — the harness rules, plus the intake step borrowed from arm 2.
+  Governed by: .agents/skills/product-mock/references/library.md (measured laws),
+  docs/superpowers/specs/2026-11-30-guided-website-design-harness-design.md (DESIGN-01..10),
+  apps/mole/AGENTS.md (TODO_CLIENT_* sentinel, no believable fictional values),
+  apps/mole/src/app/globals.css (the real Mole palette — not invented here).
+  Style file: ./arm3-style-guide.md
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Lifted verbatim from apps/mole/src/app/globals.css. DESIGN-02: these are the
+       client's tokens, and none is named after its colour. */
+    --canvas:#f1eee9; --paper:#f8f6f3; --ink:#1a1c1e; --ink-muted:#5e5a55; --ink-faint:#837c73;
+    --line:#e9e5df; --signal:#41603a; --signal-strong:#36512f; --mint:#e3e7e2;
+    --radius-card:16px;
+    /* Measured law: floating surfaces get a two-layer shadow tinted to their own content. */
+    --shadow-card:0 1px 2px rgba(66,48,30,.10), 0 6px 16px rgba(66,48,30,.09);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:var(--canvas);color:var(--ink);
+       font-family:"Instrument Sans",system-ui,sans-serif;font-weight:400;
+       font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;text-wrap:pretty}
+  /* One face, one weight. 500 appears only on the two buttons and the table head. */
+
+  .wrap{max-width:1060px;margin:0 auto;padding:0 28px}
+  a{color:var(--signal)}
+  .skip{position:absolute;left:-9999px;top:12px}
+  .skip:focus{left:12px;background:var(--paper);padding:8px 12px;border-radius:8px;z-index:9}
+  :focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:4px}
+
+  header.site{padding:22px 0;border-bottom:1px solid var(--line)}
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{display:flex;align-items:center;gap:9px;font-size:16px;letter-spacing:-.01em}
+  .brand i{width:9px;height:9px;border-radius:9px;background:var(--signal);display:block}
+  .nav{display:flex;gap:22px;font-size:15px}
+  .nav a{color:var(--ink-muted);text-decoration:none}
+  .nav a:hover{color:var(--ink)}
+
+  .btn{display:inline-block;padding:11px 18px;border-radius:10px;font-size:15px;font-weight:500;
+       text-decoration:none;border:1px solid transparent;transition:background-color .18s ease-out}
+  .btn-p{background:var(--signal);color:#fff}
+  .btn-p:hover{background:var(--signal-strong)}
+  .btn-p:active{transform:translateY(1px)}
+  .btn-s{background:rgba(26,28,30,.06);color:var(--ink)} /* wash, not a border or a white fill */
+  .btn-s:hover{background:rgba(26,28,30,.10)}
+
+  .hero{padding:84px 0 56px}
+  h1{font-size:54px;line-height:1.04;letter-spacing:-.032em;font-weight:400;margin:0 0 20px;max-width:17ch;text-wrap:balance}
+  .dek{font-size:19px;line-height:1.5;color:var(--ink-muted);max-width:56ch;margin:0 0 28px;letter-spacing:-.012em}
+  .ctas{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .under{font-size:14px;color:var(--ink-faint);margin:14px 0 0}
+
+  section{padding:56px 0}
+  h2{font-size:28px;line-height:1.2;letter-spacing:-.028em;font-weight:400;margin:0 0 10px;max-width:24ch;text-wrap:balance}
+  .sub{color:var(--ink-muted);margin:0 0 28px;max-width:62ch;font-size:16px}
+
+  /* DESIGN-10 — the load-bearing panel. This is the indexer's own record, not a decoration:
+     three submitters, the Google queue position, and the separate confirm step. */
+  .panel{background:var(--paper);border-radius:var(--radius-card);box-shadow:var(--shadow-card);overflow:hidden}
+  .panel .head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+               padding:16px 20px;border-bottom:1px solid var(--line)}
+  .panel .head h3{font-size:15px;font-weight:500;margin:0;letter-spacing:-.01em}
+  .panel .head span{font-size:13px;color:var(--ink-faint)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;font-weight:500;color:var(--ink-faint);font-size:12px;letter-spacing:.04em;
+     text-transform:uppercase;padding:12px 20px;border-bottom:1px solid var(--line)}
+  td{padding:14px 20px;border-bottom:1px solid var(--line);vertical-align:middle}
+  tr:last-child td{border-bottom:0}
+  .url{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px;display:block}
+  .subs{display:flex;gap:5px;align-items:center}
+  .sq{width:9px;height:9px;border-radius:3px;background:var(--signal)}
+  .sq.off{background:#d8d2c8}
+  .subs em{font-style:normal;font-size:12px;color:var(--ink-faint);margin-left:4px}
+  .tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:999px;background:var(--mint);color:var(--signal-strong)}
+  .tag.wait{background:#eae6e0;color:var(--ink-muted)}
+  .tag.need{background:#f2e3cf;color:#8a6a1e}
+  .why{font-size:13px;color:var(--ink-muted)}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+  .num{font-size:40px;line-height:1;letter-spacing:-.03em;margin:0 0 6px}
+  .numlabel{color:var(--ink-muted);font-size:15px;margin:0}
+  .rule{border:0;border-top:1px solid var(--line);margin:0}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+  .step{padding:22px 24px 22px 0;border-right:1px solid var(--line)}
+  .step:last-child{border-right:0;padding-right:0}
+  .step:not(:first-child){padding-left:24px}
+  .step b{display:block;font-weight:400;color:var(--ink-faint);font-size:13px;margin-bottom:8px}
+  .step p{margin:0;font-size:15px;color:var(--ink-muted)}
+  .step p strong{font-weight:400;color:var(--ink)}
+
+  dl{margin:0}
+  dt{font-size:17px;margin:0 0 6px;letter-spacing:-.012em}
+  dd{margin:0 0 24px;color:var(--ink-muted);font-size:16px;max-width:68ch}
+
+  .todo{background:#f2e3cf;color:#6b5112;border-radius:6px;padding:1px 7px;font-size:13px}
+
+  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--ink-faint);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer a{color:var(--ink-faint);text-decoration:none}
+  footer a:hover{color:var(--ink)}
+
+  @media(max-width:820px){
+    .two,.steps{grid-template-columns:1fr}
+    .step{border-right:0;border-bottom:1px solid var(--line);padding:20px 0}
+    .step:not(:first-child){padding-left:0}
+    h1{font-size:36px}
+    .nav{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms !important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <span class="brand"><i></i>Mole</span>
+    <nav class="nav" aria-label="Primary"><a href="#record">The record</a><a href="#how">Setup</a><a href="#faq">FAQ</a></nav>
+    <a class="btn btn-p" href="#start">Connect Search Console</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="hero">
+    <div class="wrap">
+      <h1>Sent is not indexed. Mole waits for the answer.</h1>
+      <p class="dek">Every page you publish goes out through three submitters. Mole holds each URL in Requested until Google or Bing confirms the page, and brings back only the ones that stalled.</p>
+      <div class="ctas">
+        <a class="btn btn-p" href="#start">Connect Search Console</a>
+        <a class="btn btn-s" href="#record">See the record</a>
+      </div>
+      <p class="under">Search Console takes about ten URLs a day. Mole takes up to 200 through Google, plus IndexNow and Fast lane, which are not part of that count.</p>
+    </div>
+  </div>
+
+  <section id="record">
+    <div class="wrap">
+      <h2>The list this produces</h2>
+      <p class="sub">One row per URL. The three squares are the three submitters, and a URL counts as requested only once a submitter confirms it sent — so a submitter that quietly fails reads 2 of 3 instead of passing.</p>
+
+      <div class="panel">
+        <div class="head">
+          <h3>Indexing · mole.com</h3>
+          <span>Google queue: 41 of 200 used today · next send 14:20</span>
+        </div>
+        <table>
+          <thead><tr><th>Page</th><th>Submitters</th><th>Google</th><th>Bing</th><th>Needs you</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="url">/features/google-indexer</span></td>
+              <td><span class="subs"><i class="sq"></i><i class="sq"></i><i class="sq"></i><em>3 of 3</em></span></td>
+              <td><span class="tag">Indexed</span></td>
+              <td><span class="tag">Indexed</span></td>
+              <td class="why">—</td>
+            </tr>
+            <tr>
+              <td><span class="url">/blog/indexnow-explained</span></td>
+              <td><span class="subs"><i class="sq"></i><i class="sq"></i><i class="sq"></i><em>3 of 3</em></span></td>
+              <td><span class="tag wait">Requested</span></td>
+              <td><span class="tag">Indexed</span></td>
+              <td class="why">—</td>
+            </tr>
+            <tr>
+              <td><span class="url">/use-cases/agencies</span></td>
+              <td><span class="subs"><i class="sq"></i><i class="sq"></i><i class="sq off"></i><em>2 of 3</em></span></td>
+              <td><span class="tag wait">Queued · position 12</span></td>
+              <td><span class="tag wait">Requested</span></td>
+              <td class="why">IndexNow key file returned 404</td>
+            </tr>
+            <tr>
+              <td><span class="url">/pricing</span></td>
+              <td><span class="subs"><i class="sq"></i><i class="sq"></i><i class="sq"></i><em>3 of 3</em></span></td>
+              <td><span class="tag need">Crawled, not indexed</span></td>
+              <td><span class="tag wait">Requested</span></td>
+              <td class="why">Google crawled it on 28 Nov and did not keep it</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="under">Rows above are the real shape of the record. Live counts come from your own account.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <hr class="rule">
+      <div class="steps">
+        <div class="step"><b>What Search Console does</b><p>Takes <strong>about ten URLs a day</strong>, one at a time, pasted into a form.</p></div>
+        <div class="step"><b>What Mole submits</b><p>Up to <strong>200 a day through Google</strong>, plus IndexNow and Fast lane, which send within seconds.</p></div>
+        <div class="step"><b>What closes a page</b><p>A confirmation from <strong>Google or Bing</strong>. Not a successful send.</p></div>
+      </div>
+      <hr class="rule">
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="two">
+        <div>
+          <h2>What you connect, once</h2>
+          <p class="sub">Three connections, and then nothing to remember on publish day.</p>
+        </div>
+        <dl>
+          <dt>Google Search Console</dt>
+          <dd>Your property, for submission through the Indexing API and for the indexed check.</dd>
+          <dt>Bing Webmaster Tools</dt>
+          <dd>For Bing status. Bing confirms separately, and a page can be live on one and not the other.</dd>
+          <dt>An IndexNow key file</dt>
+          <dd>A verification file on your own site. The row above shows what it looks like when this one is missing.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Questions people ask before connecting</h2>
+      <dl style="margin-top:24px">
+        <dt>Does a submission mean the page is indexed?</dt>
+        <dd>No. A submission is a request that left the building. Mole keeps the URL in Requested until Google or Bing confirms the page, which is why the two statuses sit in separate columns above.</dd>
+        <dt>What are the three submitters?</dt>
+        <dd>Fast lane and IndexNow send within seconds of publishing. The Google Indexing API runs through a capped queue, so each URL shows its position in line and when it goes.</dd>
+        <dt>How many pages a day?</dt>
+        <dd>Up to 200 URLs a day through Google. IndexNow and Fast lane are not part of that count.</dd>
+        <dt>What happens to a page Google crawled and did not keep?</dt>
+        <dd>It comes back to you with that reason in plain words, as in the fourth row. Those are the only ones that ask for a person.</dd>
+        <dt>What does it cost?</dt>
+        <dd><span class="todo">TODO_CLIENT_PRICING</span> — no price is published on this page until a real one is supplied.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Connect Search Console and read one list</h2>
+      <p class="sub">The pages that need you are the only ones that will ask.</p>
+      <a class="btn btn-p" href="#start" id="start">Connect Search Console</a>
+      <p class="under"><span class="todo">TODO_CLIENT_RISK_REVERSAL</span></p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Mole</span>
+    <span><a href="#">Privacy</a> · <a href="#">Terms</a></span>
+  </div>
+</footer>
+</body>
+</html>

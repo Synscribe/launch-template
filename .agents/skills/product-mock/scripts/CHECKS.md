@@ -1,6 +1,6 @@
 # Conformance checks
 
-Seven instruments ported from the kuote build — three dev-browser route/gallery
+Instruments ported from the kuote build — three dev-browser route/gallery
 sweeps, two static source gates, and two dev-browser family gates. Each one
 prints an explicit per-subject `ok` / `FAIL` line plus a final `VERDICT:` line,
 and its `.sh` exits non-zero on FAIL — gate on the exit code. All site-specific
@@ -25,9 +25,80 @@ palette, the heading-emphasis rule (b/strong in a heading = parent weight +
 token scopes (`tokenScope` elements where `scopeVar` doesn't resolve), page
 JS errors, and banned copy — `bannedCopy` regexes matched case-insensitively
 (the "Free plan" lesson), `bannedCopyCaseSensitive` for words like "Bound"
-whose lowercase form is ordinary English. Run:
-`./check-conformance.sh conf.json` with
-`{ "base", "routes", "tokens", "fontFamily", "maxWeight", "emphasisRGB", "tokenScope", "scopeVar", "bannedCopy", "bannedCopyCaseSensitive" }`.
+whose lowercase form is ordinary English.
+
+Three additions from the 12 Dec 2026 review, where a founder said "the whole
+website sucks" about defects this sweep was already pointed at the right pages
+to find:
+
+- **contrast** — every element's own text against its real composited
+  background, at the WCAG floor (`minContrast`, 4.5, automatically 3.0 for
+  large text). **Both colours in an invisible control are usually legal
+  tokens**, so the palette rule above cannot see it: moving a brand scope onto
+  `<body>` made every dark button's label ink-on-ink, and nothing flagged it.
+  `contrastIgnore` exempts selectors.
+- **family** — text whose computed family is not one of `families` is text no
+  stylesheet reached. A footer scoped under a class it rendered outside of fell
+  back to the browser's serif on nine routes and shipped that way. Omit
+  `families` and the rule is skipped, and the output says which rules did not
+  run rather than passing quietly.
+- **`bannedCopyFile`** — a patterns file merged into `bannedCopy`, so a list can
+  be shared across clients instead of rewritten per client. Point it at
+  `banned-template-copy.txt` beside this script: it holds the launch template's
+  own demo copy, which two client routes still carried weeks into a build
+  because the banned list was per-client and nobody writes their own template's
+  strings from memory. A named file that cannot be read fails the run.
+
+A route where no text was measured now fails as `noText`, and a config with no
+routes fails outright. Run: `./check-conformance.sh conf.json` with
+`{ "base", "routes", "tokens", "fontFamily", "maxWeight", "emphasisRGB", "tokenScope", "scopeVar", "bannedCopy", "bannedCopyCaseSensitive", "bannedCopyFile", "families", "minContrast", "contrastIgnore" }`.
+
+**check-loop-frames.sh** — is every FRAME of a looping visual presentable, or
+only the one somebody screenshotted? A founder reviewing a 26-scene gallery
+caught the same class of defect six times in one night: a ticket pill parked on
+another ticket, a phone thread caught nearly empty with its last line clipped,
+a receipt caught mid-print with rows missing, a chip hidden for most of its
+loop. Every one of those scenes animated, had been screenshotted once, and was
+reported fixed. `check-components.sh` answers a different question — provoke a
+component and prove it moved — which is about the trigger; an always-running
+scene has no resting pose, so one screenshot certifies one frame out of
+hundreds. This one scrolls each cell into view, samples it across a full loop
+and reports, with a frame count on every finding so there is no argument about
+whether a screenshot was representative: `clipped` (content crossing outside
+its stage), `overlap` (two labelled things colliding), `ghost` (an element
+visible in a sliver of the loop), `assembling` (a stage whole in fewer than
+half its frames — measured against the busiest frame the scene itself reaches,
+so a scene may assemble, it may not spend the loop assembling). Reduced motion
+is deliberately NOT emulated; parking the animations would measure nothing and
+report PASS. Matching no visual fails. Run:
+`./check-loop-frames.sh loop.json` with
+`{ "url", "cellSelector", "stageSelector", "idPrefix", "loopMs", "samples", "minVisibleFraction", "minFullFraction", "ignoreSelector", "allowOverlap" }`.
+
+**blind-read.sh** + **check-blind-read.sh** — can somebody who has never seen
+the feature list say what each scene shows? A build reported "I spot-read the
+KDS, loyalty, and fraud receipts myself — each one answers 'what am I looking
+at' in under a second", and the founder's next message was "i still dk what is
+going on". The builder cannot assess its own scene: it knows what the scene is
+for, so it can always see it there. This is the repo's own rule that the judge
+of done is not the writer, applied to pictures.
+
+`blind-read.sh` shoots each cell cropped to itself (a caption two inches away is
+the answer) at an arbitrary point in its loop, and writes `shots/`,
+`questions.txt` for the reader, and `key.tsv` withheld from them.
+`check-blind-read.sh` grades the answers: an answer passes when it contains one
+of that visual's `accept` words and none of its `reject` words. **The key is
+graded before the reader**, because a loose key certifies nothing — fewer than
+two accept words fails, and an accept word shared by two visuals fails, since a
+word that identifies two scenes identifies neither (which is the "they all look
+the same" finding, caught in the key instead of after 26 builds). A visual with
+no answer fails rather than being skipped; answers for visuals outside the key
+void the reading; an unnamed reader fails.
+
+What it cannot check is that the reader was blind — no shell script can tell a
+fresh agent's answer from the builder's own. The boundary is stated instead of
+papered over: the answers file must name its reader, and the skill's dispatch
+rule says who may be one. Run: `./blind-read.sh br.json out/` then
+`./check-blind-read.sh out/ answers.tsv`.
 
 **audit-visual-family.sh** — audits a gallery of product visuals as a family.
 A settled pass (reduced motion + step-scroll, since scrub timelines only
@@ -138,3 +209,278 @@ hence chrome-only scopes and the query in the key), fails any destination
 carrying two labels; same-label repeats pass (the CTA legitimately
 recurs), image-only logo anchors are skipped. Run:
 `./check-duplicate-links.sh d.json` with `{ "urls", "scopes"?, "allow"? }`.
+
+**dissect-composition.sh** — the skeleton dissector, companion to
+`dissect-site.sh`. That one measures paint (ground, type, radius, shadow,
+motion); this one measures structure: columns per section (text blocks that
+share a horizontal band and do not overlap each other), horizontal centre of
+mass, text measure in characters, what repeats and on which axis, and the
+count of **distinct section shapes**. Scrolls the whole page first, because
+reveal-on-scroll sections measure as empty and read as a simpler skeleton
+than the page has. Run: `./dissect-composition.sh <url> <slug> [--no-bank]`,
+banks `references/dissections/<slug>.comp.json`. Bank one for every
+composition master — a master whose skeleton was never measured cannot be
+built from, which is the whole Peekshifts failure.
+
+**check-composition.sh** — the stage 2 gate, run BEFORE the founder sees a
+candidate. Fails three ways: (1) one section shape covering over half the
+page, one alignment everywhere, or one column count everywhere — a skeleton
+restyled rather than composed; (2) a candidate reaching under half its
+declared master's column count, or dropping the master's asymmetry — it took
+the paint, not the structure; (3) two candidates sharing over half their
+section shapes — the mechanical form of "crops of two candidates must never
+be mistakable". A master measuring as one trivial shape did not render, so
+the gate warns and compares nothing rather than excusing the candidate
+(the zero-input false PASS, gated as a class). Run:
+`./check-composition.sh c.json` with `{ "candidates": [{ "name", "url",
+"masters": [] }], "maxDominantShare"?, "minAlignVariety"?, "minColumnRange"?,
+"maxSiblingOverlap"? }`.
+
+**check-page-plan.sh** — does each section's SHAPE match what its items are to
+each other? A founder reviewing a finished home page said the layout "isn't
+intentional or doesn't make sense for a user", and was right in a way no other
+gate could see: every section was a label, a heading and a white card, whatever
+was inside it — four independent symptoms, a three-step mechanism, a five-module
+catalogue, a two-plan comparison. One shape doing every job. Measured, that page
+ran nine distinct skeletons across ten sections while five of them wore an
+identical costume: monotonous in treatment, incoherent in structure. Twice the
+shape contradicted the copy, most plainly in a section headed *"Five pieces.
+Start with one."* that rendered as 01–05 stacked in order. A section's shape is a
+**claim** about how its items relate, so the plan states the relation — `set`,
+`sequence`, `comparison`, `dominant`, `single` — and the gate checks the page
+against it: a sequence must show an order signal (ordinals or arrows), a set must
+not, a comparison may not render in one column, a single claim may not have three
+repeated items beside it, declared and rendered item counts must agree, every row
+needs a recorded `why`, and two sections of DIFFERENT relation may not render the
+same skeleton — the "one layout doing every job" failure, measured. Every row
+also names the dissection record its shape was **measured from**, and the gate
+checks that file is on disk; `"none"` is allowed only with a `sourceWhy`, so
+"built without a reference" is a stated decision rather than a blank. That rule
+came from a footer: `footer.design` was named in SKILL.md from the start but had
+no row in `build-sources.md` and no records behind it —
+`references/dissections/` held 12 `*.nav.*` and **zero** `*.footer.*` — so "use
+the footer library for reference" resolved to browsing and building from memory,
+and the footer that shipped had a 216px wordmark (7.7× anything else in it, the
+loudest element on an 11,144px page), three content-width link columns of
+178/82/47px, a column holding one link, and a 0px gap between links. Every
+number a browser default. A gallery with no dissections behind it is not a
+library, and this field is what says so at build time. **It ships no
+shapes.** The relation vocabulary transfers between clients; the shapes come from
+each project's own dissected references, so two companies reach different answers
+for the same relation. Run with no `plan` and it prints a scaffold measured off
+the page — label, item count and a blank relation per section — so the plan is
+written against what renders rather than from memory; that run fails on purpose,
+a scaffold is not a plan. The dominant-skeleton share is REPORTED, never failed
+on: no ceiling for it has been measured, and an invented threshold is the thing
+this harness exists to stop. Run: `./check-page-plan.sh page-plan.json` with
+`{ "url", "plan": [{ "label", "items", "relation", "shape", "why", "source",
+"sourceWhy"?, "itemSelector"? }], "dissectionsDir"?, "width"?,
+"minSectionHeight"? }`. The item count is measured
+as the largest set of same-shaped siblings, which is right for a stack of tiles
+and wrong for a two-column comparison whose columns each hold five rows — there
+it counts the rows, so such a row names its items with `itemSelector`.
+Template: `templates/page-plan.md`.
+
+**check-forbids.sh** — does the page break anything this project already decided
+never ships? Every style guide ends with a Forbids section, and it is prose, so
+nothing reads it. On Peekshifts the founder said the full-width hairline made the
+brand look cheap; the build removed one instance and not the class, and the same
+complaint had to be made three times. The same week a prototype introduced a
+fourth visual device family that the guide's own surface-family law forbids, and
+that was caught by eye too. A forbid is cheap to write once and free to check
+forever — the founder's corrections stop evaporating into a chat log the moment
+they become entries. **This gate ships three KINDS of check and not one rule.**
+It does not know what a hairline, a card, a halo or a camera frame is: `absent`
+(nothing matches a selector), `geometry` (nothing matches a measured SHAPE — a
+width fraction and a height range, as an element's own box or as a border on one,
+which is how "no full-width hairline" is expressed without the harness learning
+what a hairline is), and `declared` (everything matching a selector carries an
+attribute whose value is in an allowed set — how "only these three device
+families" becomes checkable). `absent` deliberately ignores visibility: a
+retired class left in the markup is the rule waiting to come back the next time
+somebody styles it, which is exactly how that hairline returned twice. Each
+entry carries the project's own `reason`,
+printed on a hit, so the report reads back the decision instead of a code. A
+malformed entry FAILS rather than being skipped quietly, because a rule nobody
+ran is a rule nobody has; so does a `declared` selector that matched nothing, an
+empty list, and a page with almost nothing on it. Run:
+`./check-forbids.sh forbids.json` with `{ "url", "forbids": [{ "name", "reason",
+"kind", … }] }`. Worked example: `templates/gate-configs/forbids.json`.
+
+**init-client.sh** + **preflight-build.sh** — the two scripts that make the
+other thirty do anything. "Gate configs copied into the client tree as `gates/`
+on day one" sat in the stage-6 checklist as prose for weeks. Altair ran none of
+its gates for six days because the folder did not exist. Peekshifts went the
+whole way to a finished, founder-rejected home page with all 32 scripts
+vendored in its repo, no `gates/` directory, and not one gate ever run against
+the page — built by eye in parallel with a harness nobody pointed at it, the
+last commits reading "containment pass — clean cards, tighter rows" and "footer
+on the savor pattern". A checklist item that creates a folder is a script, and
+a gate nobody is forced to run is a gate that does not exist.
+
+`init-client.sh <client-dir> [base-url]` writes `brand/` from the templates and
+`gates/` from the worked configs. It never overwrites: anything already there
+is kept and reported. Crucially it **empties every client-specific list on the
+way in** — the forbid entries, the page plan, the token sheets, the banned
+copy, the candidates — so the fresh tree's gates FAIL until filled, which is
+correct: an empty forbid list forbids nothing and a plan with no rows grades
+nothing, and both say so. A config that passed on arrival would be kuote's
+rules wearing another client's name, the same leak as a hex carried between
+projects. It also writes `gates/precommit.txt` with the static gates for
+`install-gate-hook.sh`.
+
+`preflight-build.sh <client-dir> [url ...]` is the stage-5/6 counterpart of
+`preflight-candidates.sh`: it runs every gate that has a config, prints one
+table, dumps the output of each failure, and exits non-zero on any. A missing
+`gates/` directory fails immediately and names the fix. A gate that does not
+apply to this client is removed by DELETING its config — an explicit act,
+visible in the diff — never by leaving it unconfigured; a config present but
+unfilled fails. Zero gates run is a FAIL, not a pass. Gates with no selftest
+fixture are labelled **UNPROVEN** in the table so a PASS from one is not
+mistaken for evidence. `composition.json` is skipped here because stage 2 owns
+it.
+
+**install-skill.sh** — `check-skill-sync.sh` could tell you four copies of a
+skill had diverged; it could not give you a fifth. Every repo carrying this
+harness got it from somebody running `cp -R` by hand, which is precisely how
+micro-ui split into four different skills with the same name, each holding
+rules the others lacked, reconciled by hand on 10 Dec 2026 and drifted again
+within hours. A vendoring step only a human performs is a vendoring step that
+drifts. `install-skill.sh <target-repo> [skill]` copies the skill, links
+`.claude/skills/<name>` at it (the repo convention: that path is ALWAYS the
+symlink, and a real directory there fails loudly as the inversion it is),
+records provenance, then **runs check-skill-sync.sh and refuses to report
+success if the copy does not verify**. The measured library travels with it —
+`references/dissections/` is the point of the thing, so the next project starts
+further along than the last; a copy without it is a harness with nothing to
+build FROM. It never deletes in the target: files there and not here are
+reported as drift and left alone, `--prune` removes them. Provenance is written
+*beside* the tree, not inside it — the first version wrote
+`<skill>/.vendored-from` and the sync check correctly called the fresh install
+drift, and excluding it would have carved a special case into the one
+instrument whose value is having none.
+
+**stage-gate.sh** — the seven stages have been ordered since the skill was
+written ("no page before the guide, no guide before a measured direction") and
+the ordering lived entirely in prose, so it got skipped: Peekshifts shipped
+routes before a page plan existed, and Altair showed four rounds of candidates
+before any had composition masters ("basic and amateur", four times). Both were
+one move — starting a stage whose input had never been produced. Prose cannot
+refuse. `stage-gate.sh <client-dir>` reports where a tree stands and names the
+next allowed step; with a stage number it exits non-zero if that stage's inputs
+are not on disk, so it can sit in front of the work. Two subtleties it earned
+the hard way. **A marker cannot tell a filled file from the form it was printed
+on:** the first version grepped for `PICKED`, the Gaps heading and placeholder
+tokens, and called a tree of untouched templates DONE at stages 0, 2 and 3,
+because the templates carry those markers as their own examples — so `written()`
+now means *differs from the template it came from*, which has nothing to guess.
+And **entry artifacts block their own stage:** the page plan and `gates/` are
+written at the START of stage 5, so checking only stages 0..N-1 let an empty
+page plan answer "yes, the build may start". It reports existence only, and says
+so — that every stage is present does not mean any of it is good, and the judge
+of done is never the writer.
+
+---
+
+## Process gates — added 10 Dec 2026
+
+The gates above judge a page. These three judge the **work**, because the
+10 Dec review found that every failure had the same shape: a check said "fine"
+without looking, and a commit could not tell a fixed page from a moved gate.
+
+**selftest.sh** — proves the gates work, by handing them pages whose verdict is
+known in advance. Checks the REASON and not only the exit signal (failing for
+the wrong reason is a coincidence), requires a reason on `pass` rows too (a
+gate that prints nothing and a gate that looked and approved are otherwise the
+same result), and lists gates with no fixture as **UNPROVEN** instead of
+counting them as fine. Run: `./selftest.sh`. Every gate it has covered so far
+turned out to be broken in some way, including the test itself twice — treat
+the UNPROVEN list as "probably broken", not "probably fine".
+
+**check-ledger.sh** — the cursor. Proves the pipeline is linear: a stage closes
+only when the files it owes are on disk, nothing past the open stage may be
+closed, and no founder comment is left without a landing. What a stage owes is
+baked into the gate, never into the ledger it reads — a ledger that declared
+its own requirements could be closed by deleting a line, which is the same
+circularity as a rhythm check reading its unit off the page it grades. Run:
+`./check-ledger.sh <client-dir>`, reading `brand/ledger.md`
+(`templates/ledger.md`).
+
+**detect.sh** + **check-falsifications.sh** — the detector, written down. The
+first runs impeccable and records every finding to
+`brand/.detect-record.txt`; the second grades that record, so filtering the
+terminal buys nothing (every Peekshifts detector call ended `| grep -v crea…`).
+A finding must be fixed, or falsified with the finding verbatim, a reason, and
+an **artifact on disk** — a crop, a measured number. It refuses a record over
+an hour old, and fails on more than three open findings at once. Run:
+`./detect.sh <client-dir> <file-or-url>…` then
+`./check-falsifications.sh <client-dir>`.
+
+**check-skill-sync.sh** — are the vendored copies of a skill actually the same
+skill? `micro-ui` had split into four copies with the same name, each holding
+rules the others lacked, so "are we even using the correct skill?" could not be
+answered without reading all four; reconciled by hand, they drifted again within
+hours. Both sides are canonicalised through prettier with one shared config and
+then diffed, because formatting cannot be normalised by hand — re-wrapping ADDS
+trailing commas, semicolons and JSX parentheses, and a sed-based version of this
+kept reporting formatting as content until it would have been ignored. Markdown,
+where the rules live, canonicalises exactly; a deliberately expanded object
+literal still reports as a difference (prettier's `objectWrap` arrived in 3.5,
+this repo is on 3.4.2), which errs toward asking someone to look. Fails on a
+file present in only one copy, and on comparing nothing at all. Run:
+`./check-skill-sync.sh <skill> <canonical-repo> <other-repo>…`
+
+**install-gate-hook.sh** — installs the pre-commit gate in a client repo, so a
+red check stops the work instead of printing. Runs the ledger plus anything in
+`gates/precommit.txt` (static gates only — the browser gates take minutes and
+belong to stage 6). Run: `./install-gate-hook.sh <client-repo>`.
+
+## Run isolation (added 2026-12-10, Peekshifts)
+
+`verify-build.sh` runs back-to-back can smear state through `~/.dev-browser/tmp`
+— observed as one page reporting another page's exact gap signature, and as
+phantom mobile H-SCROLL failures immediately after a prettier write. Before
+acting on a surprising failure from a batch loop, re-run that page alone; the
+isolated result is the real one. The fix the instrument still owes: write
+per-run output files (keyed by slug) instead of the shared verify-out.json.
+
+## The stage 2 reference sheet — added 10 Dec 2026
+
+`build-reference-sheet.sh <config.json>` renders the pick page: a full-page crop
+per site with its measured grammar beside it, and a link to the live page. Real
+sites cannot be put in an iframe — most send `X-Frame-Options` — so the sheet
+shows crops, which is also what makes two rows comparable at a glance.
+
+It is a gate as much as a renderer, and it refuses a sheet that is not
+deliberately composed: no rows at all, a row with no stated reason, a row whose
+role is not `peer | ceiling | anti`, a sheet of one role, a `ruledOut` entry
+naming no constraint, and — the Peekshifts failure exactly — **a row with the
+paint measured and no skeleton**. Paint alone licenses ground, face and weights;
+only a `.comp.json` licenses a layout decision.
+
+`--check-only` grades the config and stops before any page load. It prints
+`config ok`, never `VERDICT: PASS`: a config that parses is not a sheet, and a
+gate that says PASS about what it never looked at is the failure four other
+gates were carrying until this week.
+
+**Why the sheet exists at all.** Stage 2 used to ask the founder for two
+adjectives, invent two or three whole pages from them, and have the founder pick
+one of those. Two words are not enough to design a page from, so the gap got
+filled by association — a product that watches a dining room was given a
+restaurant menu and a newspaper — and three pages built in a hurry came out as
+one skeleton repainted. The pick now happens before anything is built, against
+real shipped sites, so output quality is bounded by the reference rather than by
+what an agent invents from a mood.
+
+**check-section-manifest.sh** — the section-build provenance gate. `references/
+section-build.md` says to dissect a measured reference per section and match BOTH
+its layout AND its motion; that was prose an agent could skip. This makes the loop
+leave a trace: `brand/section-manifest.md`, one row per built section (slot · source
+id · scroll-kind · motion-matched · contrast). The gate FAILS on any blank / `TODO`
+/ `?` cell, so a section can't ship without recording where it came from and that its
+motion was matched. Header-only (nothing built yet) passes, so it doesn't block
+stages 0-4. Static + fast → it's in the default `gates/precommit.txt` (init-client.sh)
+and runs in the pre-commit hook. It proves provenance was recorded, not that the DOM
+matches it — `check-page-plan.sh` grades the built shapes and `check-clone-motion.js`
+proves the motion actually runs; this is the third leg. Run:
+`./check-section-manifest.sh <client-dir>`.

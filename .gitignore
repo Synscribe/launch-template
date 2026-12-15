@@ -7,7 +7,22 @@ out/
 
 # tests and reports
 coverage/
-artifacts/
+
+# artifacts/ is a local scratch area, but the design-harness bench/library
+# folders are tracked so the harness travels with the skills that reference them
+artifacts/*
+!artifacts/annnimate-bench/
+!artifacts/bencho-bench/
+!artifacts/bencho-clones/
+!artifacts/design-bakeoff/
+!artifacts/feature-visual-kit/
+!artifacts/footer-library/
+!artifacts/gap-variations/
+!artifacts/micro-ui-library/
+!artifacts/nav-library/
+# but not generated scratch inside them: verifier screenshots and bench lockfiles
+artifacts/footer-library/_verify/shots/
+artifacts/*/package-lock.json
 
 # local environment
 .env

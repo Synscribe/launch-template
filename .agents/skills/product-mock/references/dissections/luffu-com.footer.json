@@ -1,0 +1,105 @@
+{
+  "pageHeight": 4655,
+  "linkCount": 12,
+  "chosen": {
+    "tag": "footer",
+    "cls": "footer full-width",
+    "byFallback": false,
+    "fromBottom": 0,
+    "candidates": 6
+  },
+  "footer": {
+    "height": 292,
+    "share": 6.3,
+    "width": 1440,
+    "widthShare": 1
+  },
+  "wordmark": {
+    "inFooter": {
+      "px": 16,
+      "text": "Luffu Link",
+      "family": "ABCArizonaSans",
+      "weight": "400",
+      "em": -0.013
+    },
+    "biggestHeadingOnPage": {
+      "px": 64,
+      "text": "You don\u2019t have to carry it all alone"
+    },
+    "ratio": 0.25
+  },
+  "columns": {
+    "count": 2,
+    "looseLinks": 3,
+    "widths": [
+      101,
+      67
+    ],
+    "sameWidth": false,
+    "detail": [
+      {
+        "items": 5,
+        "width": 101,
+        "x": 812,
+        "gaps": [
+          12,
+          12,
+          12,
+          12
+        ],
+        "medianGap": 12,
+        "heading": null
+      },
+      {
+        "items": 4,
+        "width": 67,
+        "x": 953,
+        "gaps": [
+          12,
+          12,
+          12
+        ],
+        "medianGap": 12,
+        "heading": null
+      }
+    ],
+    "track": {
+      "display": "flex",
+      "cols": "none",
+      "gap": "40px"
+    }
+  },
+  "rhythm": {
+    "medianGaps": [
+      12,
+      12
+    ]
+  },
+  "ground": {
+    "body": "rgb(215, 215, 203)",
+    "footer": "rgb(228, 231, 218)",
+    "changes": true
+  },
+  "legal": {
+    "text": "Privacy PolicyTerms",
+    "px": 10,
+    "ownBorder": false,
+    "ownGround": false,
+    "widthShare": 0.39
+  },
+  "images": [
+    {
+      "tag": "svg",
+      "box": "234\u00d775",
+      "ratio": 3.13,
+      "share": 0.16,
+      "objectFit": "fill",
+      "role": "link/logo"
+    }
+  ],
+  "types": [
+    "9\u00d7 ABCArizonaSans 16px w400 -0.013em \u2014 \"Luffu Link\"",
+    "3\u00d7 ABCArizonaSans 14px w400 -0.02em \u2014 \"\u00a9Luffu All Rights Reserved.\""
+  ],
+  "_url": "https://luffu.com/"
+}

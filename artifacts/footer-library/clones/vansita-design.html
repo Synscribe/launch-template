@@ -1,0 +1,495 @@
+<!doctype html>
+<!-- cloned from https://vansita.design/ · 1440x662
+     Everything client-specific is a variable:
+       {{COMPANY}} {{DOMAIN}} {{TAGLINE}} {{IMAGE}}
+       var(--ground|--ground-2|--ink|--ink-2|--line|--accent|--sans|--display)
+     Fill them from the project's design guide. The ancestor chain below is the
+     reference's own, so its layout rules apply as written. -->
+<html class="footer-shutter-zone"><head><meta charset="utf-8">
+<!-- Where this footer was taken from on the live page, so a check can measure
+     the same region instead of guessing at a <footer> tag that may not exist.
+     Half these sites have no footer element; 39-bc.com's is a plain div. -->
+<meta name="fl-live-path" content="#contact">
+<meta name="fl-live-url" content="https://vansita.design/">
+<style>
+:root {
+  --ground: #f9eed8;
+  --sans: -apple-system, "system-ui", "Segoe UI", sans-serif;
+  --display: "PS Times Regular", "Times New Roman", serif;
+  --c1: #f9eed8;  /* the footer's own surface */
+  --c2: #29272a;  /* text (passes contrast on the ground) */
+  --c3: rgba(255, 255, 255, 0.533);  /* line */
+  --c4: #272727;  /* text (passes contrast on the ground) */
+  --c5: #ffffff;  /* bg */
+  --c6: rgba(255, 255, 255, 0.18);  /* line */
+  --c7: #d8d5da;  /* line */
+  --c8: #777179;  /* text */
+  --c9: #000000;  /* text (passes contrast on the ground) */
+}
+html, body { margin: 0; background: var(--ground);  }
+[data-has-backdrop] { position: relative; }
+.fl-backdrop { pointer-events: none; }
+/* The wrapper holds the geometry measured on the live page; the copied nodes
+   fill it, because their own offsets are relative to a page that no longer
+   exists around them (without this the aurora sat 482px low). Resizing a node
+   moves the pivot of any rotation on it, so each one's transform-origin is
+   carried across in pixels at capture — see clone-footer.js. */
+.fl-backdrop > * {
+  position: absolute !important; inset: 0 !important;
+  width: 100% !important; height: 100% !important; margin: 0 !important;
+  max-width: none !important; max-height: none !important; }
+/* Only the group's own root is pinned. Its children lay themselves out, the
+   way they do on the live page — forcing them all to fill squashed
+   getmitra.com's 741px video into its 423px wrapper. */
+/* The layer has to sit over the footer's own background but under its
+   content. A negative z-index put the aurora BEHIND getmitra's peach ground
+   and it vanished; at the captured z-index it covered the link columns. So
+   lift the content instead and leave the layer at 0. */
+[data-has-backdrop] > *:not(.fl-backdrop) { position: relative; z-index: 1; }
+[data-footer-body] { position: relative; }
+.fl-wordmark { display: inline-flex; align-items: center; white-space: nowrap;
+  /* Colour, weight and any emboss come from the mark this replaced, carried
+     inline at clone time. Imposing a colour here painted vansita.design's
+     embossed cream wordmark solid black. */
+  font-family: var(--display); color: currentColor; font-weight: 600;
+  letter-spacing: -0.02em; line-height: 1; overflow: visible; }
+.fl-slot { display: inline-block; vertical-align: middle;
+  width: calc(var(--slot-w, 24) * 1px); height: calc(var(--slot-h, 24) * 1px);
+  background: var(--img-ground, color-mix(in srgb, currentColor 12%, transparent));
+  border-radius: 4px; font-size: 0; color: transparent; }
+</style>
+<style>
+* { box-sizing: border-box; }
+html { background: var(--c3); color-scheme: light only; }
+body { margin: 0px; background: var(--c3); color: var(--c4); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: var(--c8) solid 2px; outline-offset: 6px; }
+html, body, body * { scrollbar-width: none !important; scrollbar-gutter: auto !important; }
+html::-webkit-scrollbar, body::-webkit-scrollbar, body ::-webkit-scrollbar { display: none; width: 0px; height: 0px; }
+:root { --portfolio-max: 1456px; --portfolio-gutter: max(28px,5vw); --serif: "PS Times Regular","Times New Roman",serif; }
+@media (max-width: 809.98px) {
+  :root { --portfolio-gutter: 20px; }
+}
+html.footer-shutter-zone { overscroll-behavior-y: none; }
+.page-paper { position: relative; z-index: 1; display: flow-root; background: var(--c3); border-radius: 0px; overflow: clip; }
+.personal-footer { --about-serif: 'PS Times Regular','Times New Roman',serif; --about-sans: Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; box-sizing: border-box; color: var(--c2); }
+.footer-bubbles { position: fixed; z-index: 0; inset: auto 0px 0px; height: min(42svh, 360px); overflow: hidden; pointer-events: none; contain: layout paint; opacity: 0; }
+.footer-bubble { position: absolute; left: 0px; top: 0px; border-radius: 50%; box-sizing: border-box; border: 1px solid var(--c3); transform-origin: 50% 0%; background: radial-gradient(at 28% 22%, color-mix(in srgb, var(--c3) 60%, transparent) 0%, color-mix(in srgb, var(--c1) 7%, transparent) 13%, transparent 35%), radial-gradient(circle at 53% 52%, transparent 48%, color-mix(in srgb, var(--c1) 16%, transparent) 69%, color-mix(in srgb, var(--c1) 53%, transparent) 91%, color-mix(in srgb, var(--c7) 67%, transparent) 97%); box-shadow: color-mix(in srgb, var(--c3) 60%, transparent) 2px 2px 4px inset, color-mix(in srgb, var(--c7) 20%, transparent) -3px -4px 6px inset, color-mix(in srgb, var(--c3) 60%, transparent) 0px 0px 1px; will-change: transform, opacity; }
+.footer-bubble::before { content: ""; position: absolute; left: 19%; top: 14%; width: 13%; height: 25%; border-radius: 50%; background: var(--c3); filter: blur(0.4px); rotate: 34deg; opacity: 0.9; }
+.footer-bubble::after { content: ""; position: absolute; right: 19%; top: 15%; width: 6%; height: 12%; border-radius: 50%; background: var(--c3); rotate: -32deg; opacity: 0.65; }
+.personal-footer { --footer-wash-height: calc(min(170px,9.5625vw) + 6px); position: relative; height: clamp(550px, 46vw, 720px); background-color: var(--c1); background-image: linear-gradient(180deg,var(--c5) calc(100% - var(--footer-wash-height)),var(--c3) calc(100% - var(--footer-wash-height) * .45),var(--c1) 100%); background-size: 100% 100%; background-position: center bottom; background-repeat: no-repeat; touch-action: pan-y; }
+.footer-paper { position: absolute; inset: 0px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 74px 5vw 6px; }
+.footer-contact { text-align: center; }
+.footer-contact h2 { font: 350 clamp(42px,4.5vw,62px)/1.1 var(--about-serif); letter-spacing: -1px; margin: 0px 0px 25px; }
+.footer-contact__actions { display: flex; justify-content: center; gap: 12px; }
+.footer-contact__actions a { display: grid; place-items: center; min-width: 132px; padding: 13px 25px; border-radius: 99px; font: 400 15px/1.3 var(--about-sans); transition: transform 180ms, background 180ms; }
+.footer-contact__primary { background: var(--c2); color: var(--c3); }
+.footer-contact__secondary { background: color-mix(in srgb, var(--c3) 60%, transparent); border: 1px solid var(--c7); color: var(--c2); }
+@media (hover: hover) and (pointer: fine) {
+  .footer-contact__actions a:hover { transform: translateY(-2px); }
+}
+.footer-contact__primary:hover { background: var(--c2); }
+.footer-contact__secondary:hover { background: var(--c3); }
+.footer-contact__actions a:focus-visible { outline: var(--c8) solid 2px; outline-offset: 5px; }
+.footer-name { display: block; width: 100%; max-width: 1600px; height: auto; overflow: visible; user-select: none; font: 350 400px/1 var(--about-serif); letter-spacing: -0.025em; }
+.footer-name__faint { fill: var(--c1); filter: drop-shadow(color-mix(in srgb, var(--c7) 33%, transparent) 0px -0.5px 0.3px) drop-shadow(var(--c5) 0px 0.8px 0.4px); }
+.footer-name__pressed { fill: var(--c7); opacity: 0; }
+@media (min-width: 1700px) {
+  .personal-footer { height: 720px; }
+}
+@media (max-width: 650px) {
+  .personal-footer { --footer-wash-height: calc((100vw - 28px) * .10625 + 9px); height: 410px; }
+  .footer-paper { padding: 66px 14px 9px; }
+  .footer-contact h2 { font-size: 44px; }
+  .footer-contact__actions a { min-width: 126px; padding: 12px 22px; }
+}
+@media (max-width: 360px) {
+  .personal-footer { height: 390px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-contact__actions a { transition: none; }
+}
+.footer-contact__socials { display: flex; justify-content: center; gap: 24px; margin-top: 24px; font: 400 13px/1.4 var(--about-sans); color: var(--c8); }
+.footer-contact__socials a { text-decoration: none; transition: color 160ms; }
+.footer-contact__socials a:hover { color: var(--c2); text-decoration: underline; text-underline-offset: 4px; }
+.footer-contact__socials a:focus-visible { outline: var(--c8) solid 2px; outline-offset: 5px; border-radius: 2px; }
+@media (max-width: 650px) {
+  .page-paper { border-radius: 0px; }
+}
+:is(.hero-two .actions, .footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid color-mix(in srgb, var(--c6) 10%, transparent); border-radius: 60px; font-weight: 400; text-decoration: none; text-shadow: none; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); -webkit-tap-highlight-color: transparent; }
+:is(.hero-two .actions, .footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button--dark { color: var(--c3); background: linear-gradient(color-mix(in srgb, var(--c6) 10%, transparent), transparent), linear-gradient(var(--c4) 0%, var(--c4) 50%, var(--c4) 100%), linear-gradient(90deg, var(--c7), var(--c7)); box-shadow: color-mix(in srgb, var(--c7) 10%, transparent) 0px 24px 24px, color-mix(in srgb, var(--c6) 10%, transparent) 0px 4px 20px, color-mix(in srgb, var(--c6) 20%, transparent) 0px 0px 20px inset; backdrop-filter: blur(10px); }
+@media (hover: hover) and (pointer: fine) {
+  :is(.hero-two .actions, .footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button:hover { transform: translateY(-1px); }
+}
+:is(.hero-two .actions, .footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button:active { transform: scale(0.97); transition-duration: 100ms; }
+:is(.hero-two .actions, .footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button:focus-visible { outline: var(--c8) solid 2px; outline-offset: 5px; }
+:is(.hero-two .actions, .footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button:focus-visible { transform: none; transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  :is(.hero-two .actions, .footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button, :is(.hero-two .actions, .footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button:is(:hover, :active) { transform: none; transition: none; }
+}
+:is(.hero-two .actions, .footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button--outline { color: var(--c2); background: var(--c3); border: 1px solid var(--c7); box-shadow: color-mix(in srgb, var(--c1) 3%, transparent) 0px 2px 4px; }
+:is(.footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button { min-height: 40px; height: 40px; min-width: 0px; padding: 10px 16px; font: 400 15px / 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: normal; white-space: nowrap; box-sizing: border-box; }
+@media (pointer: coarse) {
+  :is(.footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button { min-height: 44px; height: 44px; }
+}
+::selection { background: color-mix(in srgb, var(--c1) 15%, transparent); color: var(--c8); }
+body.home-bubble-experience .footer-contact__actions { align-items: center; }
+body.home-bubble-experience :is(.creative-menu .contact-actions, .footer-contact__actions) a.soft-button--dark { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; height: 54px; min-height: 54px; padding: 16px 24px; color: var(--c3); font: 400 16px / 20px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: normal; white-space: nowrap; text-decoration: none; border: 1px solid var(--c6); border-radius: 999px; background: linear-gradient(var(--c8), var(--c2)); box-shadow: color-mix(in srgb, var(--c7) 10%, transparent) 0px 7px 14px, color-mix(in srgb, var(--c1) 6%, transparent) 0px 2px 3px, color-mix(in srgb, var(--c6) 26%, transparent) 0px 1px 1px inset, color-mix(in srgb, var(--c7) 20%, transparent) 0px -2px 2px inset; text-shadow: color-mix(in srgb, var(--c7) 12%, transparent) 0px 1px 1px; backdrop-filter: none; filter: brightness(1); transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1), filter 180ms; -webkit-tap-highlight-color: transparent; }
+body.home-bubble-experience .footer-contact__actions a.soft-button--outline { height: 54px; min-height: 54px; padding-inline: 24px; }
+@media (hover: hover) and (pointer: fine) {
+  body.home-bubble-experience :is(.creative-menu .contact-actions, .footer-contact__actions) a.soft-button--dark:hover { transform: translateY(-2px); filter: brightness(1.14); }
+}
+body.home-bubble-experience :is(.creative-menu .contact-actions, .footer-contact__actions) a.soft-button--dark:active { transform: translateY(1px) scale(0.99); }
+body.home-bubble-experience :is(.creative-menu .contact-actions, .footer-contact__actions) a.soft-button--dark:focus-visible { outline: var(--c8) solid 2px; outline-offset: 5px; transform: none; filter: brightness(1.14); }
+@media (prefers-reduced-motion: reduce) {
+  body.home-bubble-experience :is(.creative-menu .contact-actions, .footer-contact__actions) a.soft-button--dark { transition: none; }
+  body.home-bubble-experience :is(.creative-menu .contact-actions, .footer-contact__actions) a.soft-button--dark:is(:hover, :active) { transform: none; }
+}
+
+</style></head>
+<body class="hero-two-page home-bubble-experience"><div class="page-paper">
+
+<div data-fidelity-subject data-has-backdrop style="position:relative;padding-top:0px"><div class="fl-backdrop" data-slot="ground" aria-hidden="true" style="position:absolute;left:0px;top:662px;width:1440px;height:360px;z-index:0;pointer-events:none"><div class="footer-bubbles" aria-hidden="true" style="opacity: 1;"><span class="footer-bubble" data-phase="falling" style="opacity: 1; height: 62.9582px; width: 62.9582px; transform-origin: 50% 100%; transform: translate3d(927.83px, 36.59px, 0px) scale(1, 1);"></span><span class="footer-bubble" data-phase="falling" style="opacity: 1; height: 109.983px; width: 109.983px; transform-origin: 50% 100%; transform: translate3d(348.67px, -26.96px, 0px) scale(1, 1);"></span><span class="footer-bubble" data-phase="falling" style="opacity: 1; height: 80.0986px; width: 80.0986px; transform-origin: 50% 100%; transform: translate3d(424.62px, 45.56px, 0px) scale(1, 1);"></span><span class="footer-bubble" data-phase="falling" style="opacity: 1; height: 158.143px; width: 158.143px; transform-origin: 50% 100%; transform: translate3d(366.87px, -0.88px, 0px) scale(1, 1);"></span><span class="footer-bubble" data-phase="falling" style="opacity: 1; height: 155.154px; width: 155.154px; transform-origin: 50% 100%; transform: translate3d(88.91px, -51.21px, 0px) scale(1, 1);"></span><span class="footer-bubble" data-phase="falling" style="opacity: 1; height: 128.909px; width: 128.909px; transform-origin: 50% 100%; transform: translate3d(622.18px, -17.64px, 0px) scale(1, 1);"></span></div></div><footer data-footer-body class="personal-footer" id="contact" aria-label="{{COMPANY}}" data-motion-ready="true" data-footer-state="falling" data-footer-sound-ready="false"><div class="footer-paper">
+<div class="footer-contact">
+ <h2>Let’s talk.</h2>
+ <div class="footer-contact__actions">
+  <a class="footer-contact__primary soft-button soft-button--dark" href="mailto:hello@{{DOMAIN}}">Contact Me</a>
+  <a class="footer-contact__secondary soft-button soft-button--outline" href="/assets/vansita-addanki-resume.pdf" target="_blank" rel="noopener">Resume</a>
+ </div>
+ <nav class="footer-contact__socials" aria-label="Social links"><a href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="#" target="_blank" rel="noopener noreferrer">X</a><a href="#" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+</div>
+<svg class="footer-name" viewBox="0 0 1600 340" role="img" aria-label="{{COMPANY}}" data-wordmark="svg-text">
+ <defs>
+  <filter id="pressed-paper" x="-3%" y="-6%" width="106%" height="115%" color-interpolation-filters="sRGB">
+   <feOffset in="SourceAlpha" dx="2.5" dy="3" result="down"></feOffset>
+   <feGaussianBlur in="down" stdDeviation="1.5" result="soft-down"></feGaussianBlur>
+   <feComposite in="SourceAlpha" in2="soft-down" operator="out" result="inset-top"></feComposite>
+   <feFlood flood-color="var(--c8)" flood-opacity=".48"></feFlood>
+   <feComposite in2="inset-top" operator="in" result="shadow"></feComposite>
+   <feOffset in="SourceAlpha" dx="-2" dy="-3" result="up"></feOffset>
+   <feGaussianBlur in="up" stdDeviation="1.4" result="soft-up"></feGaussianBlur>
+   <feComposite in="SourceAlpha" in2="soft-up" operator="out" result="inset-bottom"></feComposite>
+   <feFlood flood-color="var(--c3)" flood-opacity=".8"></feFlood>
+   <feComposite in2="inset-bottom" operator="in" result="light"></feComposite>
+   <feMerge><feMergeNode in="SourceGraphic"></feMergeNode><feMergeNode in="shadow"></feMergeNode><feMergeNode in="light"></feMergeNode></feMerge>
+  </filter>
+  <text id="footer-lettering" x="30" y="318" textLength="1540" lengthAdjust="spacingAndGlyphs" data-brand="company">{{COMPANY}}</text>
+ </defs>
+ <use href="#footer-lettering" class="footer-name__faint"></use>
+ <use href="#footer-lettering" class="footer-name__pressed" filter="url(#pressed-paper)" style="opacity: 0;"></use>
+</svg></div></footer></div>
+</div>
+<script>
+/* Makes the clone self-sufficient: drop it anywhere, call applyBrand(), and it
+   wears that project's name and palette. The placeholders are wrapped at load
+   so they can be rewritten any number of times without reparsing, which is what
+   lets one control panel restyle a whole library at once. */
+(function () {
+  var ROLE = { COMPANY: "company", TAGLINE: "tagline", DOMAIN: "domain" };
+  var re = /\{\{(COMPANY|TAGLINE|DOMAIN)\}\}/g;
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  var hits = [];
+  while (walker.nextNode()) {
+    re.lastIndex = 0;
+    var par = walker.currentNode.parentElement;
+    // An HTML <span> inside an <svg> is in the wrong namespace and draws
+    // nothing, and an element already marked as a brand slot sets its own
+    // text. Both are handled elsewhere.
+    if (!par || par.closest("svg") || par.hasAttribute("data-brand")) continue;
+    if (re.test(walker.currentNode.nodeValue)) hits.push(walker.currentNode);
+  }
+  hits.forEach(function (node) {
+    var s = node.nodeValue, frag = document.createDocumentFragment(), last = 0, m;
+    re.lastIndex = 0;
+    while ((m = re.exec(s))) {
+      if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+      var sp = document.createElement("span");
+      sp.setAttribute("data-brand", ROLE[m[1]]);
+      sp.textContent = "{{" + m[1] + "}}";
+      frag.appendChild(sp);
+      last = re.lastIndex;
+    }
+    if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  });
+  window.applyBrand = function (b) {
+    b = b || {};
+    if (b.tokens) {
+      for (var k in b.tokens) document.documentElement.style.setProperty(k, b.tokens[k]);
+    }
+    var map = { company: b.company, tagline: b.tagline, domain: b.domain };
+    document.querySelectorAll("[data-brand]").forEach(function (el) {
+      var v = map[el.getAttribute("data-brand")];
+      if (v != null && v !== "") el.textContent = v;
+    });
+    if (b.domain) {
+      document.querySelectorAll('a[href*="DOMAIN"]').forEach(function (a) {
+        a.setAttribute("href", a.getAttribute("href").replace(/\{\{DOMAIN\}\}/g, b.domain));
+      });
+    }
+    // Fit each wordmark to the box the reference's own mark occupied. The new
+    // name is rarely the old one's length — "Peekshifts" against "Mitra" — so a
+    // fixed size would either overflow the footer or sit lost inside it. Start
+    // from the height, then shrink until the width fits.
+    // SVG wordmark: the <text> replaced outlined letterforms, so the viewBox
+    // has to follow the new name's measured advance width or the glyphs are
+    // squeezed into the old name's proportions.
+    // A giant display wordmark KEEPS its frame and crops, the way cooldock's
+    // and vansita's do on the live sites. A small logo in a row of links must
+    // not: "Peekshifts" in luffu.com's frame, built for "Luffu", came out as
+    // "Acl". So the small ones grow sideways — height held, never shrunk,
+    // which is the move a real rebrand would make.
+    document.querySelectorAll('svg[data-wordmark="svg"]').forEach(function (svg) {
+      var t = svg.querySelector('[data-brand="company"]');
+      if (!t || !t.getBBox) return;
+      var box = svg.getBoundingClientRect();
+      if (box.height > 90 || box.width > window.innerWidth * 0.45) {
+        // NEVER crop sideways when there is room. The frame grows to hold the
+        // new name, and max-width scales the whole mark down uniformly if the
+        // footer is narrower than that — smaller type, every letter present,
+        // and the mark still centred in the space it has. (The bottom crop,
+        // which is the reference's own, comes from the frame's height and is
+        // untouched by this.)
+        try {
+          var dvb = (svg.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+          if (dvb.length !== 4) return;
+          var db = t.getBBox();
+          if (!db.width) return;
+          var inset = Math.max(0, parseFloat(t.getAttribute("x") || dvb[0]) - dvb[0]);
+          var need = (db.x - dvb[0]) + db.width + inset;
+          if (need > dvb[2]) {
+            svg.setAttribute("viewBox", dvb[0] + " " + dvb[1] + " " + need + " " + dvb[3]);
+            if (box.height > 2) svg.style.width = (box.height * (need / dvb[3])) + "px";
+          }
+          svg.style.maxWidth = "100%";
+        } catch (e) { }
+        return;
+      }
+      try {
+        var bb = t.getBBox();
+        if (!bb.width || !bb.height) return;
+        var vb = (svg.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+        if (vb.length !== 4) return;
+        var need = (bb.x + bb.width) + vb[3] * 0.06;
+        if (need <= vb[2]) return;                       // the name already fits
+        svg.setAttribute("viewBox", vb[0] + " " + vb[1] + " " + need + " " + vb[3]);
+        if (box.height > 2) svg.style.width = (box.height * (need / vb[3])) + "px";
+      } catch (e) { /* a detached svg cannot be measured */ }
+    });
+
+    // Mask wordmark: the box behind it — its gradient, its animation — is left
+    // exactly as the reference wrote it. Only the mask is rebuilt, from the new
+    // name set as SVG text, so the effect shows through the new letters.
+    // cooldock.app's word is an HTML <p> in a <foreignObject>, sized in CSS,
+    // so it overflows rather than scaling. Same rule: shrink it until the
+    // whole name is on screen.
+    document.querySelectorAll('svg[data-wordmark="svg-html"]').forEach(function (svg) {
+      var el = svg.querySelector('[data-brand="company"]');
+      if (!el) return;
+      var fo = svg.querySelector("foreignObject");
+      var room = fo ? parseFloat(fo.getAttribute("width") || "0") : 0;
+      if (!room) return;
+      el.style.whiteSpace = "nowrap";
+      el.style.textAlign = "center";
+      for (var i = 0; i < 14 && el.scrollWidth > room; i++) {
+        var fs = parseFloat(getComputedStyle(el).fontSize);
+        if (!fs) break;
+        el.style.fontSize = (fs * Math.max(0.78, room / el.scrollWidth)) + "px";
+      }
+    });
+
+    document.querySelectorAll('[data-wordmark="mask"]').forEach(function (el) {
+      var name = (b.company || "Company");
+      var box = (el.getAttribute("data-brand-box") || "0x0").split("x").map(Number);
+      var boxH = box[1] || el.getBoundingClientRect().height || 40;
+      var face = getComputedStyle(el).getPropertyValue("--display").trim()
+                 || "Georgia, serif";
+      // Measure the name before writing the mask: the viewBox must be the
+      // name's own bounding box or the letters come out stretched.
+      var ns = "http://www.w3.org/2000/svg";
+      var probe = document.createElementNS(ns, "svg");
+      probe.setAttribute("style",
+        "position:absolute;left:-9999px;top:0;width:10px;height:10px;overflow:visible");
+      var pt = document.createElementNS(ns, "text");
+      pt.setAttribute("font-size", "100");
+      pt.setAttribute("font-family", face);
+      pt.setAttribute("font-weight", "700");
+      pt.textContent = name;
+      probe.appendChild(pt);
+      document.body.appendChild(probe);
+      var bb;
+      try { bb = pt.getBBox(); } catch (e) { bb = null; }
+      document.body.removeChild(probe);
+      if (!bb || !bb.width || !bb.height) return;
+
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' +
+                bb.x + " " + bb.y + " " + bb.width + " " + bb.height +
+                '"><text x="0" y="0" font-size="100" font-family="' +
+                face.replace(/"/g, "'") + '" font-weight="700" fill="#fff">' +
+                name.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</text></svg>";
+      var url = 'url("data:image/svg+xml,' + encodeURIComponent(svg).replace(/'/g, "%27") + '")';
+      el.style.maskImage = url;
+      el.style.webkitMaskImage = url;
+      el.style.maskRepeat = el.style.webkitMaskRepeat = "no-repeat";
+      el.style.maskSize = el.style.webkitMaskSize = "100% 100%";
+      el.style.maskPosition = el.style.webkitMaskPosition = "left center";
+      // Same height as the reference's mark, width as the new name needs —
+      // but never past the edge of the screen. getmitra.com's mark starts at
+      // x=620 inside a 660px parent with overflow visible, so the width the
+      // new name wanted put 328px of "Peekshifts" off the right of a 1440px
+      // window and the clone read "Peeks". Clamp the width to the room there
+      // actually is and take the height down with it, so the letterforms
+      // stay the shape the reference drew.
+      var wantW = boxH * (bb.width / bb.height);
+      var mb = el.getBoundingClientRect();
+      var lim = document.documentElement.clientWidth;
+      for (var a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+        var ov = getComputedStyle(a);
+        if (/hidden|clip|scroll|auto/.test(ov.overflowX + ov.overflow)) {
+          lim = a.getBoundingClientRect().right;
+          break;
+        }
+      }
+      var maskRoom = Math.max(40, Math.floor(lim - mb.left - 16));
+      // Shrinking is the LAST resort. getmitra.com's "Mitra" is cut off by the
+      // footer's bottom edge — that crop is the design — and scaling the mark
+      // down to make a longer name fit sideways throws it away. There are
+      // 600-odd empty pixels to the mark's left, so slide into those first,
+      // which is the move a real rebrand would make, and keep the reference's
+      // size and its bottom crop intact.
+      var shift = 0;
+      if (wantW > maskRoom) {
+        var stage = el.closest("[data-fidelity-subject]") || document.body;
+        var leftFloor = stage.getBoundingClientRect().left + 24;
+        shift = Math.min(wantW - maskRoom, Math.max(0, mb.left - leftFloor));
+        if (shift > 0) {
+          var had = el.style.transform || "";
+          el.style.transform = (had ? had + " " : "") + "translateX(" + (-shift) + "px)";
+          maskRoom += shift;
+        }
+      }
+      var scale = wantW > maskRoom ? maskRoom / wantW : 1;
+      el.style.height = (boxH * scale) + "px";
+      el.style.width = (wantW * scale) + "px";
+      el.style.aspectRatio = "auto";
+    });
+
+    document.querySelectorAll(".fl-wordmark").forEach(function (el) {
+      var boxH = parseFloat(el.style.height) || el.clientHeight || 40;
+      var boxW = parseFloat(el.style.width) || el.clientWidth || 200;
+      // Fill the HEIGHT the reference's letterforms filled. Do not GUESS the
+      // ratio of font size to ink: assuming caps are 0.72 of the size pushed
+      // every mark to about 140% of its box, because the ink measured here runs
+      // ascender to descender, not cap height. Set a size, measure what it
+      // actually drew, and scale once by the error. Exact in one step, and it
+      // stays exact whatever typeface the project picks.
+      var size = boxH;
+      // Width is bounded by the room actually available, not by the old mark's
+      // width. "Peekshifts" is ten letters where "Arlo" was four; measuring
+      // against Arlo's box shrank it to half height while the space to its
+      // right sat empty. Overflow is visible, so it may use that space.
+      // The room is the page's right edge, not the old mark's box. A giant
+      // wordmark sits in a band with empty space beside it; measuring against
+      // the parent alone left joinarlo's name at 55% of its height with half
+      // the footer blank to its right.
+      var eb = el.getBoundingClientRect();
+      // Stop at the first ancestor that would CUT the name off, and use its
+      // edge. Measuring to the viewport let cooldock's name run 93px past a
+      // footer with overflow hidden, so the fit said 94% while the reader saw
+      // the last letters sliced away.
+      var edge = document.documentElement.clientWidth;
+      for (var a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+        var o = getComputedStyle(a);
+        if (/hidden|clip|scroll|auto/.test(o.overflowX + o.overflow)) {
+          edge = a.getBoundingClientRect().right;
+          break;
+        }
+      }
+      // What is actually on screen, NOT the reference's own box. boxW was cut
+      // to the REFERENCE's name: keeping it as a floor sliced baseten's small
+      // mark in half (91px of box, 178px of word) and pushed its giant one
+      // 300px off a 1100px window, because the loop below saw "enough room".
+      var room = Math.max(40, Math.floor(edge - eb.left - 16));
+      el.style.width = "auto";
+      el.style.maxWidth = room + "px";
+      el.style.fontSize = size + "px";
+      var rng = document.createRange();
+      rng.selectNodeContents(el);
+      var ink = rng.getBoundingClientRect().height;
+      if (ink > 1) {
+        size = size * (boxH / ink);
+        el.style.fontSize = size + "px";
+      }
+      // Only now, and only if it is too wide for the room, give up some height.
+      for (var i = 0; i < 60 && el.scrollWidth > room && size > 6; i++) {
+        size *= 0.97;
+        el.style.fontSize = size + "px";
+      }
+    });
+    // LAST: sit the new letters where the reference's letters sat.
+    //
+    // Every branch above fits the name INSIDE the mark's box and stops there,
+    // which assumes the new type fills the box the way the old type did. It
+    // does not — descender depth is a property of the typeface. getmitra.com's
+    // "Mitra" is cut flush by the footer's bottom edge and good-fella's word
+    // all but touches it, while ours floated well above both. So measure the
+    // ink that actually got drawn and drop it until its bottom lands on the
+    // box bottom: where the reference clipped, this clips too.
+    document.querySelectorAll("[data-wordmark]").forEach(function (el) {
+      var ink = el.querySelector('[data-brand="company"]');
+      if (!ink || !ink.getBoundingClientRect) return;
+      var box = el.getBoundingClientRect();
+      var ib = ink.getBoundingClientRect();
+      if (!ib.height || box.height < 90) return;   // display marks only
+      var dy = box.bottom - ib.bottom;
+      if (Math.abs(dy) < 1.5) return;
+      if (ink.namespaceURI === "http://www.w3.org/2000/svg") {
+        // SVG user units, not screen pixels: the frame is scaled.
+        var vb = (el.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+        var k = (vb.length === 4 && box.height) ? vb[3] / box.height : 1;
+        ink.setAttribute("transform", "translate(0," + (dy * k) + ")");
+      } else {
+        var had = ink.style.transform || "";
+        ink.style.transform = (had ? had + " " : "") + "translateY(" + dy + "px)";
+      }
+    });
+
+    // A .fl-wordmark span holds its name as plain text, so it has no inner
+    // [data-brand] node for the pass above to measure — joinarlo.com's word
+    // kept a band of empty footer under it. Measure the text itself.
+    document.querySelectorAll(".fl-wordmark").forEach(function (el) {
+      var box = el.getBoundingClientRect();
+      if (box.height < 90) return;
+      var rng = document.createRange();
+      rng.selectNodeContents(el);
+      var ib = rng.getBoundingClientRect();
+      if (!ib.height) return;
+      var dy = box.bottom - ib.bottom;
+      if (Math.abs(dy) < 1.5) return;
+      var had = el.style.transform || "";
+      el.style.transform = (had ? had + " " : "") + "translateY(" + dy + "px)";
+    });
+
+    document.documentElement.setAttribute("data-branded", "1");
+    window.__flBrand = b;
+  };
+
+  /* Fitting a wordmark means MEASURING it, and the measurement only holds for
+     the font and the window it was taken in. The webfont settles after the
+     first pass and the frame is whatever width the browser is, so a name
+     fitted at load came out overflowing a moment later. */
+  var refit = null;
+  function reflow() {
+    if (!window.__flBrand) return;
+    clearTimeout(refit);
+    refit = setTimeout(function () { window.applyBrand(window.__flBrand); }, 60);
+  }
+  window.addEventListener("resize", reflow);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reflow);
+  /* A clone opened on its own still has to look like something, so it brands
+     itself with the defaults rather than showing raw {{COMPANY}} braces. */
+  window.applyBrand({ company: "Acme", tagline: "The one line that says what it does.",
+                      domain: "acme.com" });
+})();
+</script>
+</body></html>

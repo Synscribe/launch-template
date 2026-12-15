@@ -1,0 +1,143 @@
+{
+  "url": "https://www.7shifts.com/",
+  "pageWidth": 1440,
+  "height": 11581,
+  "ground": "rgba(0, 0, 0, 0)",
+  "h1": "The platform behind great restaurant teams",
+  "face": "medium",
+  "sections": [
+    {
+      "i": 0,
+      "y": 6037,
+      "h": 708,
+      "colsMax": 3,
+      "colsMedian": 1,
+      "align": "L",
+      "com": 0.363,
+      "measure": null,
+      "rep": 26,
+      "repAxis": "v",
+      "media": 4,
+      "heads": 1,
+      "display": 36,
+      "density": 14,
+      "sig": "c1Lr6+vm3+"
+    },
+    {
+      "i": 1,
+      "y": 6745,
+      "h": 1376,
+      "colsMax": 13,
+      "colsMedian": 4,
+      "align": "C",
+      "com": 0.521,
+      "measure": 30,
+      "rep": 4,
+      "repAxis": "h",
+      "media": 8,
+      "heads": 2,
+      "display": 72,
+      "density": 95,
+      "sig": "c4Cr4hm3+"
+    },
+    {
+      "i": 2,
+      "y": 8121,
+      "h": 652,
+      "colsMax": 3,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.478,
+      "measure": null,
+      "rep": 3,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 4,
+      "display": 48,
+      "density": 72,
+      "sig": "c2Cr3h"
+    },
+    {
+      "i": 3,
+      "y": 8773,
+      "h": 874,
+      "colsMax": 2,
+      "colsMedian": 1,
+      "align": "R",
+      "com": 0.618,
+      "measure": 80,
+      "rep": 5,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 8,
+      "display": 48,
+      "density": 231,
+      "sig": "c1Rr5v"
+    },
+    {
+      "i": 4,
+      "y": 9607,
+      "h": 440,
+      "colsMax": 3,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.51,
+      "measure": 49,
+      "rep": 3,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 1,
+      "display": 64,
+      "density": 45,
+      "sig": "c1Cr3v"
+    },
+    {
+      "i": 5,
+      "y": 10618,
+      "h": 963,
+      "colsMax": 8,
+      "colsMedian": 5,
+      "align": "C",
+      "com": 0.491,
+      "measure": null,
+      "rep": 17,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 9,
+      "display": 40,
+      "density": 98,
+      "sig": "c5Cr6+v"
+    }
+  ],
+  "droppedShort": 1,
+  "signatures": [
+    [
+      "c1Lr6+vm3+",
+      1
+    ],
+    [
+      "c4Cr4hm3+",
+      1
+    ],
+    [
+      "c2Cr3h",
+      1
+    ],
+    [
+      "c1Rr5v",
+      1
+    ],
+    [
+      "c1Cr3v",
+      1
+    ],
+    [
+      "c5Cr6+v",
+      1
+    ]
+  ],
+  "distinctSkeletons": 6,
+  "dominantShare": 0.17,
+  "sigSequence": "c1Lr6+vm3+ c4Cr4hm3+ c2Cr3h c1Rr5v c1Cr3v c5Cr6+v",
+  "columnProfile": "142115"
+}

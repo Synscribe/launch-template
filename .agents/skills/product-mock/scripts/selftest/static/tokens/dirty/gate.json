@@ -1,0 +1,8 @@
+{
+  "tokenSheets": [
+    "tokens.css"
+  ],
+  "sources": [
+    "src"
+  ]
+}

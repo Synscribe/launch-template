@@ -1,0 +1,320 @@
+{
+ "url": "https://www.ledeliziedeltartufo.com/",
+ "ground": "rgb(255, 255, 255)",
+ "h1": {
+  "fontFamily": "\"The Seasons\", Arial, sans-serif",
+  "fontSize": "87.84px",
+  "fontWeight": "400",
+  "lineHeight": "105.408px",
+  "letterSpacing": "normal",
+  "color": "rgb(236, 209, 198)"
+ },
+ "h1text": "Our Catalogue",
+ "h2": {
+  "fontFamily": "\"The Seasons\", serif",
+  "fontSize": "40px",
+  "fontWeight": "400",
+  "lineHeight": "normal",
+  "letterSpacing": "normal",
+  "color": "rgb(32, 46, 32)"
+ },
+ "families": [
+  [
+   "Work Sans",
+   661
+  ],
+  [
+   "sans-serif",
+   124
+  ],
+  [
+   "The Seasons",
+   99
+  ],
+  [
+   "Helvetica",
+   1
+  ],
+  [
+   "Playfair Display",
+   1
+  ]
+ ],
+ "weights": [
+  [
+   "400",
+   725
+  ],
+  [
+   "500",
+   138
+  ],
+  [
+   "700",
+   22
+  ],
+  [
+   "300",
+   1
+  ]
+ ],
+ "colors": [
+  [
+   "rgb(236, 209, 198)",
+   269
+  ],
+  [
+   "rgb(23, 33, 23)",
+   173
+  ],
+  [
+   "rgb(0, 0, 0)",
+   144
+  ],
+  [
+   "rgb(1, 20, 8)",
+   144
+  ],
+  [
+   "rgb(94, 22, 21)",
+   59
+  ],
+  [
+   "rgb(237, 209, 199)",
+   36
+  ],
+  [
+   "rgb(32, 46, 32)",
+   29
+  ],
+  [
+   "rgb(49, 24, 13)",
+   22
+  ],
+  [
+   "rgb(255, 255, 255)",
+   7
+  ],
+  [
+   "rgb(23, 33, 24)",
+   2
+  ],
+  [
+   "rgb(116, 32, 36)",
+   1
+  ]
+ ],
+ "sizes": [
+  [
+   "20px",
+   497
+  ],
+  [
+   "16px",
+   173
+  ],
+  [
+   "12px",
+   94
+  ],
+  [
+   "56px",
+   41
+  ],
+  [
+   "40px",
+   21
+  ],
+  [
+   "8px",
+   16
+  ],
+  [
+   "72px",
+   16
+  ],
+  [
+   "24px",
+   11
+  ],
+  [
+   "14px",
+   6
+  ],
+  [
+   "48px",
+   5
+  ],
+  [
+   "32px",
+   3
+  ],
+  [
+   "87.84px",
+   3
+  ]
+ ],
+ "keyframes": [
+  "spin { 0% transform: rotate(0deg); | 100% transform: rotate(360deg); }",
+  "ldt-home-carousel-enter { 0% opacity: 0; transform: translate3d(0,var(--ldt-carousel-enter-distance,100vh),0); | 100% opacity: 1; transform: translateZ(0px); }",
+  "ldt-edu-organic-float { 0%, 100% transform: translateZ(0px) rotate(0deg); | 25% transform: translate3d(2px, -5px, 0px) rotate(0.3deg); | 50% transform: translate3d(0px, -8px, 0px) rotate(0deg); | 75% transform: translate3d(-2px, -5px, 0px) rotate(-0.3deg); }",
+  "ldt-cassino-zoom { 0% transform: scale(1); | 100% transform: scale(1.16); }",
+  "ldt-loader-appear { 100% opacity: 1; }",
+  "ldt-loader-dog { 0% opacity: 0; filter: blur(0.45px); | 100% opacity: 1; filter: blur(0px); }",
+  "ldt-tooltip-overflow-scroll { 0% transform: translateZ(0px); | 100% transform: translate3d(calc(-1 * var(--ldt-tooltip-scroll-distance)),0,0); }",
+  "ldtTileKenBurnsR3 { 0% transform: scale(1.025) translate3d(1%, 0.5%, 0px); | 100% transform: scale(1.27) translate3d(-3%, -2.5%, 0px); }",
+  "ldtCatalogueKenBurns { 0% transform: scale(1.02) translate3d(0px, 0px, 0px); | 100% transform: scale(1.12) translate3d(-1.6%, -1.2%, 0px); }",
+  "ldt-price-skeleton { 0% background-position: 100% 0px; | 100% background-position: 0px 0px; }",
+  "navOverlayIn { 0% box-shadow: transparent 0px 0px 0px 100vmax; | 100% box-shadow: rgba(0, 0, 0, 0.8) 0px 0px 0px 100vmax; }",
+  "pulsaPunti { 0% width: 4px; height: 4px; | 100% width: 38px; }",
+  "ldt-empty-dog-fade { 0% opacity: 0; | 100% opacity: 1; }",
+  "ldt-category-ken-burns { 0% transform: scale(1) translate(0px, 0px); | 100% transform: scale(1.08) translate(-1%, 0.5%); }",
+  "ldt-dl-fade { 0% opacity: 0; | 100% opacity: 1; }",
+  "ldt-dl-sphere { 0% transform: scale(0); | 100% transform: scale(1); }",
+  "ldt-dl-tick { 0% stroke-dashoffset: 21; | 100% stroke-dashoffset: 0; }",
+  "ldt-dl-entry { 0% transform: translateX(100vw); | 100% transform: translateX(0px); }",
+  "ldtCartIndicatorBounce { 0%, 100% top: 0px; | 35% top: -6px; | 65% top: 0px; | 82% top: -2px; }",
+  "ldt-legacy-ken-burns { 0% transform: translate3d(-0.4%, 0.4%, 0px) scale(1.025); | 100% transform: translate3d(0.8%, -0.8%, 0px) scale(1.105); }"
+ ],
+ "fontfaces": [
+  "webflow-icons wnormal",
+  "\"The Seasons\" w400",
+  "\"The Seasons\" w700",
+  "\"Work Sans\" w300",
+  "\"Work Sans\" w500",
+  "\"Work Sans\" w400",
+  "\"Work Sans\" w700",
+  "\"Work Sans\" w100 900",
+  "\"Playfair Display\" w400"
+ ],
+ "animations": [
+  [
+   "ldt-edu-organic-float 18s ease-in-out xinfinite",
+   5
+  ],
+  [
+   "ldt-loader-appear 1.2s cubic-bezier(0.45, 0, 0.55, 1) x1",
+   2
+  ],
+  [
+   "pulsaPunti 4s ease-out x1",
+   2
+  ],
+  [
+   "ldt-legacy-ken-burns 18s ease-in-out xinfinite",
+   2
+  ],
+  [
+   "ldt-loader-dog 1.2s cubic-bezier(0.45, 0, 0.55, 1) x1",
+   1
+  ],
+  [
+   "ldt-loader-appear 0.85s cubic-bezier(0.45, 0, 0.55, 1) x1",
+   1
+  ],
+  [
+   "ldt-cassino-zoom 18s ease-in-out xinfinite",
+   1
+  ],
+  [
+   "ldt-home-carousel-enter 0.6s ease-in-out x1",
+   1
+  ]
+ ],
+ "transitions": [
+  [
+   "background-size, color | 0.6s, 0.6s | ease-in-out, ease-in-out",
+   28
+  ],
+  [
+   "all | 0.3s | ease",
+   10
+  ],
+  [
+   "color | 0.6s | ease",
+   6
+  ],
+  [
+   "background-color | 0.3s | ease",
+   6
+  ],
+  [
+   "transform | 0.8s | cubic-bezier(0.4, 0, 0.2, 1)",
+   6
+  ],
+  [
+   "background-color | 0.6s | ease-in-out",
+   5
+  ],
+  [
+   "background-color, color, border-color | 0.6s, 0.6s, 0.6s | ease-in-out, ease-in-out, ease-in-out",
+   5
+  ],
+  [
+   "opacity, transform | 0.3s, 0.3s | ease-in-out, ease-in-out",
+   4
+  ],
+  [
+   "opacity, transform, visibility | 0.18s, 0.22s, 0.18s | ease, cubic-bezier(0.2, 0.65, 0.3, 1), ease",
+   3
+  ],
+  [
+   "top, transform | 0.2s, 0.2s | ease-out, ease-out",
+   2
+  ],
+  [
+   "opacity | 0.18s | ease",
+   2
+  ],
+  [
+   "transform | 1s | cubic-bezier(0.45, 0, 0.55, 1)",
+   1
+  ]
+ ],
+ "looping": [
+  "ldt-cassino-zoom 18s ease-in-out xinfinite",
+  "ldt-legacy-ken-burns 18s ease-in-out xinfinite",
+  "ldt-edu-organic-float 18s ease-in-out xinfinite"
+ ],
+ "willChange": 28,
+ "sticky": 0,
+ "sections": [
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px"
+ ],
+ "surfaces": [
+  {
+   "cls": "ldt-category-hover-badge",
+   "w": 57,
+   "radius": "200px",
+   "bg": "rgba(255, 255, 255, 0.01)",
+   "shadow": "rgba(255, 255, 255, 0.64) 0.6px 0.6px 1px 0px inset, rgba(255, 255, 255, 0.16) -0.6px -0.6px 1px 0px inset, rgba(49, 24, 13, 0.12) 0px 2px 5px 0px",
+   "border": "0px none rgb(23, 33, 24)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "ldt-category-hover-badge",
+   "w": 57,
+   "radius": "200px",
+   "bg": "rgba(255, 255, 255, 0.01)",
+   "shadow": "rgba(255, 255, 255, 0.64) 0.6px 0.6px 1px 0px inset, rgba(255, 255, 255, 0.16) -0.6px -0.6px 1px 0px inset, rgba(49, 24, 13, 0.12) 0px 2px 5px 0px",
+   "border": "0px none rgb(23, 33, 24)",
+   "backdrop": "none"
+  },
+  {
+   "cls": "ldt-category-hover-badge",
+   "w": 57,
+   "radius": "200px",
+   "bg": "rgba(255, 255, 255, 0.01)",
+   "shadow": "rgba(255, 255, 255, 0.64) 0.6px 0.6px 1px 0px inset, rgba(255, 255, 255, 0.16) -0.6px -0.6px 1px 0px inset, rgba(49, 24, 13, 0.12) 0px 2px 5px 0px",
+   "border": "0px none rgb(23, 33, 24)",
+   "backdrop": "none"
+  }
+ ],
+ "docHeight": 4308,
+ "probed": 15,
+ "revealed": [],
+ "revealedCount": 0
+}

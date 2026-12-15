@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clone Fidelity</title>
+<style>
+  :root { --bg:#fff; --ink:#15161a; --dim:#6b7280; --line:#e5e7eb;
+           --good:#15803d; --warn:#b45309; --bad:#b91c1c; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg:#0e0f12; --ink:#e8e8ea; --dim:#9aa0a8; --line:#24262c; } }
+  :root[data-theme="dark"] { --bg:#0e0f12; --ink:#e8e8ea; --dim:#9aa0a8; --line:#24262c; }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--ink);
+          font:15px/1.55 ui-sans-serif,system-ui,sans-serif }
+  header { padding:36px 28px 20px; border-bottom:1px solid var(--line) }
+  h1 { margin:0 0 8px; font-size:25px; font-weight:600; letter-spacing:-.01em }
+  .lede { color:var(--dim); max-width:66ch; margin:0 }
+  .key { display:flex; gap:22px; flex-wrap:wrap; padding:16px 28px;
+          border-bottom:1px solid var(--line); font-size:13px; color:var(--dim) }
+  .sw { display:inline-block; width:11px; height:11px; border-radius:2px;
+         margin-right:6px; vertical-align:-1px }
+  .tabs { display:flex; gap:8px; padding:14px 28px; border-bottom:1px solid var(--line);
+           position:sticky; top:0; background:var(--bg); z-index:9 }
+  .tabs button { font:13px ui-monospace,monospace; padding:6px 12px; border-radius:6px;
+                  border:1px solid var(--line); background:none; color:var(--ink); cursor:pointer }
+  .tabs button[aria-pressed="true"] { background:var(--ink); color:var(--bg) }
+  .row { padding:26px 28px; border-bottom:1px solid var(--line) }
+  .head { display:flex; gap:14px; align-items:baseline; flex-wrap:wrap; margin-bottom:14px }
+  .name { font-weight:600 }
+  .pct { font-family:ui-monospace,monospace; font-weight:600 }
+  .pct.good { color:var(--good) } .pct.warn { color:var(--warn) } .pct.bad { color:var(--bad) }
+  .verdict { font-size:13px; color:var(--dim) }
+  .cols { display:grid; grid-template-columns:repeat(3,1fr); gap:14px }
+  @media (max-width:860px) { .cols { grid-template-columns:1fr } }
+  figure { margin:0 }
+  figcaption { font:12px ui-monospace,monospace; color:var(--dim); margin-bottom:6px }
+  .shot { border:1px solid var(--line); border-radius:7px; overflow:hidden; background:#f6f6f6 }
+  .shot img { display:block; width:100%; height:auto }
+  .note { margin-top:12px; font-size:13px; color:var(--dim) }
+  .hidden { display:none }
+</style></head><body>
+<header>
+  <h1>Clone Fidelity</h1>
+  <p class="lede">Each cloned footer photographed beside the live site, and the
+  difference between them. <strong>Red marks every pixel that differs</strong>; the
+  pale ghost behind it is the live footer, so you can see where the red lands. Judge
+  the clone from the pictures &mdash; the percentage only says how much, never what.</p>
+</header>
+<div class="key">
+  <span><span class="sw" style="background:#b91c1c"></span>pixels that differ</span>
+  <span><span class="sw" style="background:#15803d"></span>under 5% &mdash; a match</span>
+  <span><span class="sw" style="background:#b45309"></span>5&ndash;15%</span>
+  <span><span class="sw" style="background:#b91c1c"></span>over 15% &mdash; something is wrong, or unclonable</span>
+</div>
+<div class="tabs">
+  <button data-w="1440" aria-pressed="true">1440px</button>
+  <button data-w="768" aria-pressed="false">768px</button>
+</div>
+<section class="row" data-w="1440">
+  <div class="head">
+    <span class="name">good-fella-com</span>
+    <span class="pct good">0.31% differ</span>
+    <span class="verdict">a match</span>
+  </div>
+  <div class="cols">
+    <figure><figcaption>live site</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-good-fella-com-1440-live.png" alt="live good-fella-com"></div></figure>
+    <figure><figcaption>the clone</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-good-fella-com-1440-clone.png" alt="clone good-fella-com"></div></figure>
+    <figure><figcaption>difference &mdash; red is what differs</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-good-fella-com-1440-diff.png" alt="diff good-fella-com"></div></figure>
+  </div>
+  <p class="note">Most of the difference &mdash; 45% of it &mdash; is in the band 100&ndash;200px from the top of the footer.</p>
+</section>
+<section class="row" data-w="768">
+  <div class="head">
+    <span class="name">joinarlo-com</span>
+    <span class="pct good">0.85% differ</span>
+    <span class="verdict">a match</span>
+  </div>
+  <div class="cols">
+    <figure><figcaption>live site</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-joinarlo-com-768-live.png" alt="live joinarlo-com"></div></figure>
+    <figure><figcaption>the clone</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-joinarlo-com-768-clone.png" alt="clone joinarlo-com"></div></figure>
+    <figure><figcaption>difference &mdash; red is what differs</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-joinarlo-com-768-diff.png" alt="diff joinarlo-com"></div></figure>
+  </div>
+  <p class="note">Most of the difference &mdash; 53% of it &mdash; is in the band 200&ndash;300px from the top of the footer.</p>
+</section>
+<section class="row" data-w="1440">
+  <div class="head">
+    <span class="name">joinarlo-com</span>
+    <span class="pct good">3.32% differ</span>
+    <span class="verdict">a match</span>
+  </div>
+  <div class="cols">
+    <figure><figcaption>live site</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-joinarlo-com-1440-live.png" alt="live joinarlo-com"></div></figure>
+    <figure><figcaption>the clone</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-joinarlo-com-1440-clone.png" alt="clone joinarlo-com"></div></figure>
+    <figure><figcaption>difference &mdash; red is what differs</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-joinarlo-com-1440-diff.png" alt="diff joinarlo-com"></div></figure>
+  </div>
+  <p class="note">Most of the difference &mdash; 26% of it &mdash; is in the band 200&ndash;300px from the top of the footer.</p>
+</section>
+<section class="row" data-w="768">
+  <div class="head">
+    <span class="name">vansita-design</span>
+    <span class="pct good">4.64% differ</span>
+    <span class="verdict">a match</span>
+  </div>
+  <div class="cols">
+    <figure><figcaption>live site</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-vansita-design-768-live.png" alt="live vansita-design"></div></figure>
+    <figure><figcaption>the clone</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-vansita-design-768-clone.png" alt="clone vansita-design"></div></figure>
+    <figure><figcaption>difference &mdash; red is what differs</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-vansita-design-768-diff.png" alt="diff vansita-design"></div></figure>
+  </div>
+  <p class="note">Most of the difference &mdash; 55% of it &mdash; is in the band 0&ndash;100px from the top of the footer.</p>
+</section>
+<section class="row" data-w="1440">
+  <div class="head">
+    <span class="name">vansita-design</span>
+    <span class="pct good">4.65% differ</span>
+    <span class="verdict">a match</span>
+  </div>
+  <div class="cols">
+    <figure><figcaption>live site</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-vansita-design-1440-live.png" alt="live vansita-design"></div></figure>
+    <figure><figcaption>the clone</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-vansita-design-1440-clone.png" alt="clone vansita-design"></div></figure>
+    <figure><figcaption>difference &mdash; red is what differs</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-vansita-design-1440-diff.png" alt="diff vansita-design"></div></figure>
+  </div>
+  <p class="note">Most of the difference &mdash; 55% of it &mdash; is in the band 0&ndash;100px from the top of the footer.</p>
+</section>
+<section class="row" data-w="768">
+  <div class="head">
+    <span class="name">39bc-com</span>
+    <span class="pct good">4.74% differ</span>
+    <span class="verdict">a match</span>
+  </div>
+  <div class="cols">
+    <figure><figcaption>live site</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-39bc-com-768-live.png" alt="live 39bc-com"></div></figure>
+    <figure><figcaption>the clone</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-39bc-com-768-clone.png" alt="clone 39bc-com"></div></figure>
+    <figure><figcaption>difference &mdash; red is what differs</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-39bc-com-768-diff.png" alt="diff 39bc-com"></div></figure>
+  </div>
+  <p class="note">Most of the difference &mdash; 25% of it &mdash; is in the band 1000&ndash;1100px from the top of the footer.</p>
+</section>
+<section class="row" data-w="1440">
+  <div class="head">
+    <span class="name">39bc-com</span>
+    <span class="pct warn">6.31% differ</span>
+    <span class="verdict">close, with a visible difference</span>
+  </div>
+  <div class="cols">
+    <figure><figcaption>live site</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-39bc-com-1440-live.png" alt="live 39bc-com"></div></figure>
+    <figure><figcaption>the clone</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-39bc-com-1440-clone.png" alt="clone 39bc-com"></div></figure>
+    <figure><figcaption>difference &mdash; red is what differs</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-39bc-com-1440-diff.png" alt="diff 39bc-com"></div></figure>
+  </div>
+  <p class="note">Most of the difference &mdash; 33% of it &mdash; is in the band 500&ndash;600px from the top of the footer.</p>
+</section>
+<section class="row" data-w="768">
+  <div class="head">
+    <span class="name">good-fella-com</span>
+    <span class="pct warn">6.75% differ</span>
+    <span class="verdict">close, with a visible difference</span>
+  </div>
+  <div class="cols">
+    <figure><figcaption>live site</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-good-fella-com-768-live.png" alt="live good-fella-com"></div></figure>
+    <figure><figcaption>the clone</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-good-fella-com-768-clone.png" alt="clone good-fella-com"></div></figure>
+    <figure><figcaption>difference &mdash; red is what differs</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-good-fella-com-768-diff.png" alt="diff good-fella-com"></div></figure>
+  </div>
+  <p class="note">Most of the difference &mdash; 42% of it &mdash; is in the band 900&ndash;1000px from the top of the footer.</p>
+</section>
+<section class="row" data-w="768">
+  <div class="head">
+    <span class="name">baba-com</span>
+    <span class="pct warn">11.69% differ</span>
+    <span class="verdict">close, with a visible difference</span>
+  </div>
+  <div class="cols">
+    <figure><figcaption>live site</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-baba-com-768-live.png" alt="live baba-com"></div></figure>
+    <figure><figcaption>the clone</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-baba-com-768-clone.png" alt="clone baba-com"></div></figure>
+    <figure><figcaption>difference &mdash; red is what differs</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-baba-com-768-diff.png" alt="diff baba-com"></div></figure>
+  </div>
+  <p class="note">Most of the difference &mdash; 39% of it &mdash; is in the band 0&ndash;100px from the top of the footer.</p>
+</section>
+<section class="row" data-w="1440">
+  <div class="head">
+    <span class="name">getmitra-com</span>
+    <span class="pct warn">13.38% differ</span>
+    <span class="verdict">close, with a visible difference</span>
+  </div>
+  <div class="cols">
+    <figure><figcaption>live site</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-getmitra-com-1440-live.png" alt="live getmitra-com"></div></figure>
+    <figure><figcaption>the clone</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-getmitra-com-1440-clone.png" alt="clone getmitra-com"></div></figure>
+    <figure><figcaption>difference &mdash; red is what differs</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-getmitra-com-1440-diff.png" alt="diff getmitra-com"></div></figure>
+  </div>
+  <p class="note">Most of the difference &mdash; 95% of it &mdash; is in the band 0&ndash;100px from the top of the footer.</p>
+</section>
+<section class="row" data-w="768">
+  <div class="head">
+    <span class="name">getnudge-info</span>
+    <span class="pct warn">13.60% differ</span>
+    <span class="verdict">close, with a visible difference</span>
+  </div>
+  <div class="cols">
+    <figure><figcaption>live site</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-getnudge-info-768-live.png" alt="live getnudge-info"></div></figure>
+    <figure><figcaption>the clone</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-getnudge-info-768-clone.png" alt="clone getnudge-info"></div></figure>
+    <figure><figcaption>difference &mdash; red is what differs</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-getnudge-info-768-diff.png" alt="diff getnudge-info"></div></figure>
+  </div>
+  <p class="note">Most of the difference &mdash; 36% of it &mdash; is in the band 1100&ndash;1200px from the top of the footer.</p>
+</section>
+<section class="row" data-w="768">
+  <div class="head">
+    <span class="name">cooldock-app</span>
+    <span class="pct warn">14.31% differ</span>
+    <span class="verdict">close, with a visible difference</span>
+  </div>
+  <div class="cols">
+    <figure><figcaption>live site</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-cooldock-app-768-live.png" alt="live cooldock-app"></div></figure>
+    <figure><figcaption>the clone</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-cooldock-app-768-clone.png" alt="clone cooldock-app"></div></figure>
+    <figure><figcaption>difference &mdash; red is what differs</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-cooldock-app-768-diff.png" alt="diff cooldock-app"></div></figure>
+  </div>
+  <p class="note">Most of the difference &mdash; 38% of it &mdash; is in the band 1600&ndash;1700px from the top of the footer.</p>
+</section>
+<section class="row" data-w="1440">
+  <div class="head">
+    <span class="name">getnudge-info</span>
+    <span class="pct bad">15.56% differ</span>
+    <span class="verdict">substantially different</span>
+  </div>
+  <div class="cols">
+    <figure><figcaption>live site</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-getnudge-info-1440-live.png" alt="live getnudge-info"></div></figure>
+    <figure><figcaption>the clone</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-getnudge-info-1440-clone.png" alt="clone getnudge-info"></div></figure>
+    <figure><figcaption>difference &mdash; red is what differs</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-getnudge-info-1440-diff.png" alt="diff getnudge-info"></div></figure>
+  </div>
+  <p class="note">Most of the difference &mdash; 39% of it &mdash; is in the band 1200&ndash;1300px from the top of the footer.</p>
+</section>
+<section class="row" data-w="1440">
+  <div class="head">
+    <span class="name">baba-com</span>
+    <span class="pct bad">16.48% differ</span>
+    <span class="verdict">substantially different</span>
+  </div>
+  <div class="cols">
+    <figure><figcaption>live site</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-baba-com-1440-live.png" alt="live baba-com"></div></figure>
+    <figure><figcaption>the clone</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-baba-com-1440-clone.png" alt="clone baba-com"></div></figure>
+    <figure><figcaption>difference &mdash; red is what differs</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-baba-com-1440-diff.png" alt="diff baba-com"></div></figure>
+  </div>
+  <p class="note">Most of the difference &mdash; 73% of it &mdash; is in the band 0&ndash;100px from the top of the footer.</p>
+</section>
+<section class="row" data-w="1440">
+  <div class="head">
+    <span class="name">pengon-dev</span>
+    <span class="pct bad">18.18% differ</span>
+    <span class="verdict">substantially different</span>
+  </div>
+  <div class="cols">
+    <figure><figcaption>live site</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-pengon-dev-1440-live.png" alt="live pengon-dev"></div></figure>
+    <figure><figcaption>the clone</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-pengon-dev-1440-clone.png" alt="clone pengon-dev"></div></figure>
+    <figure><figcaption>difference &mdash; red is what differs</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-pengon-dev-1440-diff.png" alt="diff pengon-dev"></div></figure>
+  </div>
+  <p class="note">Most of the difference &mdash; 44% of it &mdash; is in the band 0&ndash;100px from the top of the footer.</p>
+</section>
+<section class="row" data-w="768">
+  <div class="head">
+    <span class="name">leedlime-com</span>
+    <span class="pct bad">19.20% differ</span>
+    <span class="verdict">substantially different</span>
+  </div>
+  <div class="cols">
+    <figure><figcaption>live site</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-leedlime-com-768-live.png" alt="live leedlime-com"></div></figure>
+    <figure><figcaption>the clone</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-leedlime-com-768-clone.png" alt="clone leedlime-com"></div></figure>
+    <figure><figcaption>difference &mdash; red is what differs</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-leedlime-com-768-diff.png" alt="diff leedlime-com"></div></figure>
+  </div>
+  <p class="note">Most of the difference &mdash; 57% of it &mdash; is in the band 700&ndash;800px from the top of the footer.</p>
+</section>
+<section class="row" data-w="768">
+  <div class="head">
+    <span class="name">getfernand-com</span>
+    <span class="pct bad">20.23% differ</span>
+    <span class="verdict">substantially different</span>
+  </div>
+  <div class="cols">
+    <figure><figcaption>live site</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-getfernand-com-768-live.png" alt="live getfernand-com"></div></figure>
+    <figure><figcaption>the clone</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-getfernand-com-768-clone.png" alt="clone getfernand-com"></div></figure>
+    <figure><figcaption>difference &mdash; red is what differs</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-getfernand-com-768-diff.png" alt="diff getfernand-com"></div></figure>
+  </div>
+  <p class="note">Most of the difference &mdash; 70% of it &mdash; is in the band 0&ndash;100px from the top of the footer.</p>
+</section>
+<section class="row" data-w="1440">
+  <div class="head">
+    <span class="name">baseten-co</span>
+    <span class="pct bad">21.05% differ</span>
+    <span class="verdict">substantially different</span>
+  </div>
+  <div class="cols">
+    <figure><figcaption>live site</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-baseten-co-1440-live.png" alt="live baseten-co"></div></figure>
+    <figure><figcaption>the clone</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-baseten-co-1440-clone.png" alt="clone baseten-co"></div></figure>
+    <figure><figcaption>difference &mdash; red is what differs</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-baseten-co-1440-diff.png" alt="diff baseten-co"></div></figure>
+  </div>
+  <p class="note">Most of the difference &mdash; 33% of it &mdash; is in the band 100&ndash;200px from the top of the footer.</p>
+</section>
+<section class="row" data-w="1440">
+  <div class="head">
+    <span class="name">getfernand-com</span>
+    <span class="pct bad">21.64% differ</span>
+    <span class="verdict">substantially different</span>
+  </div>
+  <div class="cols">
+    <figure><figcaption>live site</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-getfernand-com-1440-live.png" alt="live getfernand-com"></div></figure>
+    <figure><figcaption>the clone</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-getfernand-com-1440-clone.png" alt="clone getfernand-com"></div></figure>
+    <figure><figcaption>difference &mdash; red is what differs</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-getfernand-com-1440-diff.png" alt="diff getfernand-com"></div></figure>
+  </div>
+  <p class="note">Most of the difference &mdash; 81% of it &mdash; is in the band 0&ndash;100px from the top of the footer.</p>
+</section>
+<section class="row" data-w="1440">
+  <div class="head">
+    <span class="name">leedlime-com</span>
+    <span class="pct bad">23.18% differ</span>
+    <span class="verdict">substantially different</span>
+  </div>
+  <div class="cols">
+    <figure><figcaption>live site</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-leedlime-com-1440-live.png" alt="live leedlime-com"></div></figure>
+    <figure><figcaption>the clone</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-leedlime-com-1440-clone.png" alt="clone leedlime-com"></div></figure>
+    <figure><figcaption>difference &mdash; red is what differs</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-leedlime-com-1440-diff.png" alt="diff leedlime-com"></div></figure>
+  </div>
+  <p class="note">Most of the difference &mdash; 43% of it &mdash; is in the band 700&ndash;800px from the top of the footer.</p>
+</section>
+<section class="row" data-w="768">
+  <div class="head">
+    <span class="name">pengon-dev</span>
+    <span class="pct bad">25.86% differ</span>
+    <span class="verdict">substantially different</span>
+  </div>
+  <div class="cols">
+    <figure><figcaption>live site</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-pengon-dev-768-live.png" alt="live pengon-dev"></div></figure>
+    <figure><figcaption>the clone</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-pengon-dev-768-clone.png" alt="clone pengon-dev"></div></figure>
+    <figure><figcaption>difference &mdash; red is what differs</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-pengon-dev-768-diff.png" alt="diff pengon-dev"></div></figure>
+  </div>
+  <p class="note">Most of the difference &mdash; 42% of it &mdash; is in the band 0&ndash;100px from the top of the footer.</p>
+</section>
+<section class="row" data-w="768">
+  <div class="head">
+    <span class="name">luffu-com</span>
+    <span class="pct bad">26.53% differ</span>
+    <span class="verdict">substantially different</span>
+  </div>
+  <div class="cols">
+    <figure><figcaption>live site</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-luffu-com-768-live.png" alt="live luffu-com"></div></figure>
+    <figure><figcaption>the clone</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-luffu-com-768-clone.png" alt="clone luffu-com"></div></figure>
+    <figure><figcaption>difference &mdash; red is what differs</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-luffu-com-768-diff.png" alt="diff luffu-com"></div></figure>
+  </div>
+  <p class="note">Most of the difference &mdash; 99% of it &mdash; is in the band 0&ndash;100px from the top of the footer.</p>
+</section>
+<section class="row" data-w="1440">
+  <div class="head">
+    <span class="name">luffu-com</span>
+    <span class="pct bad">30.08% differ</span>
+    <span class="verdict">substantially different</span>
+  </div>
+  <div class="cols">
+    <figure><figcaption>live site</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-luffu-com-1440-live.png" alt="live luffu-com"></div></figure>
+    <figure><figcaption>the clone</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-luffu-com-1440-clone.png" alt="clone luffu-com"></div></figure>
+    <figure><figcaption>difference &mdash; red is what differs</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-luffu-com-1440-diff.png" alt="diff luffu-com"></div></figure>
+  </div>
+  <p class="note">Most of the difference &mdash; 100% of it &mdash; is in the band 0&ndash;100px from the top of the footer.</p>
+</section>
+<section class="row" data-w="768">
+  <div class="head">
+    <span class="name">baseten-co</span>
+    <span class="pct bad">33.15% differ</span>
+    <span class="verdict">substantially different</span>
+  </div>
+  <div class="cols">
+    <figure><figcaption>live site</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-baseten-co-768-live.png" alt="live baseten-co"></div></figure>
+    <figure><figcaption>the clone</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-baseten-co-768-clone.png" alt="clone baseten-co"></div></figure>
+    <figure><figcaption>difference &mdash; red is what differs</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-baseten-co-768-diff.png" alt="diff baseten-co"></div></figure>
+  </div>
+  <p class="note">Most of the difference &mdash; 30% of it &mdash; is in the band 0&ndash;100px from the top of the footer.</p>
+</section>
+<section class="row" data-w="1440">
+  <div class="head">
+    <span class="name">cooldock-app</span>
+    <span class="pct bad">44.73% differ</span>
+    <span class="verdict">substantially different</span>
+  </div>
+  <div class="cols">
+    <figure><figcaption>live site</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-cooldock-app-1440-live.png" alt="live cooldock-app"></div></figure>
+    <figure><figcaption>the clone</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-cooldock-app-1440-clone.png" alt="clone cooldock-app"></div></figure>
+    <figure><figcaption>difference &mdash; red is what differs</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-cooldock-app-1440-diff.png" alt="diff cooldock-app"></div></figure>
+  </div>
+  <p class="note">Most of the difference &mdash; 29% of it &mdash; is in the band 400&ndash;500px from the top of the footer.</p>
+</section>
+<section class="row" data-w="768">
+  <div class="head">
+    <span class="name">getmitra-com</span>
+    <span class="pct bad">88.42% differ</span>
+    <span class="verdict">substantially different</span>
+  </div>
+  <div class="cols">
+    <figure><figcaption>live site</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-getmitra-com-768-live.png" alt="live getmitra-com"></div></figure>
+    <figure><figcaption>the clone</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-getmitra-com-768-clone.png" alt="clone getmitra-com"></div></figure>
+    <figure><figcaption>difference &mdash; red is what differs</figcaption>
+      <div class="shot"><img loading="lazy" src="shots/fid-getmitra-com-768-diff.png" alt="diff getmitra-com"></div></figure>
+  </div>
+  <p class="note">The difference is spread across the footer rather than concentrated anywhere.</p>
+</section>
+<script>
+  const btns = document.querySelectorAll(".tabs button");
+  const show = (w) => {
+    btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.w === w)));
+    document.querySelectorAll(".row").forEach((r) => {
+      r.classList.toggle("hidden", r.dataset.w !== w);
+    });
+  };
+  btns.forEach((b) => b.addEventListener("click", () => show(b.dataset.w)));
+  show("1440");
+</script>
+</body></html>

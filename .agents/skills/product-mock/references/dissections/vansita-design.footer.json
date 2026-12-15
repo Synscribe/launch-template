@@ -1,0 +1,65 @@
+{
+  "pageHeight": 6545,
+  "linkCount": 5,
+  "chosen": {
+    "tag": "footer",
+    "cls": "personal-footer",
+    "byFallback": false,
+    "fromBottom": 0,
+    "candidates": 3
+  },
+  "footer": {
+    "height": 662,
+    "share": 10.1,
+    "width": 1440,
+    "widthShare": 1
+  },
+  "wordmark": {
+    "inFooter": {
+      "px": 62,
+      "text": "Let\u2019s talk.",
+      "family": "PS Times Regular",
+      "weight": "350",
+      "em": -0.016
+    },
+    "biggestHeadingOnPage": {
+      "px": 51,
+      "text": "Selected work"
+    },
+    "ratio": 1.22
+  },
+  "columns": {
+    "count": 0,
+    "looseLinks": 5,
+    "widths": [],
+    "sameWidth": false,
+    "detail": [],
+    "track": null
+  },
+  "rhythm": {
+    "medianGaps": []
+  },
+  "ground": {
+    "body": "rgb(255, 255, 255)",
+    "footer": "rgb(249, 238, 216)",
+    "changes": true
+  },
+  "legal": null,
+  "images": [
+    {
+      "tag": "svg",
+      "box": "1296\u00d7275",
+      "ratio": 4.71,
+      "share": 0.9,
+      "objectFit": "fill",
+      "role": "band"
+    }
+  ],
+  "types": [
+    "3\u00d7 Inter 13px w400 0em \u2014 \"LinkedIn\"",
+    "1\u00d7 PS Times Regular 62px w350 -0.016em \u2014 \"Let\u2019s talk.\"",
+    "1\u00d7 -apple-system 16px w400 0em \u2014 \"Contact Me\"",
+    "1\u00d7 -apple-system 15px w400 0em \u2014 \"Resume\""
+  ],
+  "_url": "https://vansita.design/"
+}

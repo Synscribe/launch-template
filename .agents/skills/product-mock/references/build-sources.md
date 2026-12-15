@@ -54,10 +54,14 @@ browsing one to find out what to decide, stop and do the intake.
 | Need | Reach for | Status | Notes |
 |---|---|---|---|
 | Copy-paste React animation components | **react-bits** — `react-bits.dev` | **Verified** | Copy-paste, not a dependency. Read what you paste; several entries animate content in, against the law above. |
+| Interaction/micro-interaction mechanics (press · drag · hover · select · type · slide) | **Bencho** — `bencho.dev/blocks` | **Live 14 Dec 2026, licence UNREAD** — full source + MCP are **Pro** (€99/yr or pay-once); free tier previews a subset only | 43 copy-paste React blocks tagged by gesture (Slide-to-confirm, Rolling counter, Toast stack, Liquid toggle, Image compare, Tilt card…). Two cautions. **(1) Rights unconfirmed:** `/licence` and `/terms` would not render their clauses over fetch — read them in a browser before any block reaches a client page, and note the source itself is paywalled. **(2) For `micro-ui`, these are not drop-ins.** They are *operable* interactions; micro-ui visuals are non-operable 7–9s loops (SKILL.md: "No hover states, no click targets. These are illustrations"). Take the **mechanic** — the slide gesture, the counter roll, the toast cascade — and rebuild it as a loop on `_kit`, dropping the interactivity. Resolves the old "Bencho — Lead" in Sound below. |
 | shadcn-convention building blocks | **Origin UI** (`syntax-syndicate/origin-ui`) | **Verified** | The reel says "OriginKit"; no such thing resolved. Strongest on form controls. Our repo is already shadcn — these drop in. |
 | Component gallery / search | **21st.dev** | **Verified** | A registry over many authors. Quality varies per author, so treat a component as a lead until read. |
-| Tailwind-native component set | **Spell UI** — `spell.sh`, MIT, ~23–27 components | **Verified** | Marquee, tilt card, shimmer text. Shimmer text is a slop tell in 2026; take the mechanics, not the effect. |
-| Premium landing sections | **unsection**, **details.so**, **Supahero** | **Lead** — none resolved | `details.so` is already recorded in the harness spec as a subscription trial, out of scope. |
+| Tailwind-native component set | **Spell UI** — `spell.sh`, MIT, ~33 components | **Verified — registry wired 14 Dec 2026** | Marquee, tilt card, shimmer text. Shimmer text is a slop tell in 2026; take the mechanics, not the effect. **Its "MCP" is the shadcn registry mechanism, not a server:** `@spell` → `https://spell.sh/r/{name}.json` is added to the repo-root `components.json`, so `pnpm dlx shadcn@latest add @spell/<name>` (or the shadcn MCP) pulls a block in. Free, no auth. We are already shadcn, so these drop straight in. |
+| Premium landing sections | **unsection**, **details.so**, **Supahero** | **details.so verified via MCP**; the other two unresolved | `details.so` is reachable as an MCP, not only a subscription site — `search_inspirations` free, `get_inspiration` 3 credits. **Search SaaS and the structural part, never the client's customer industry**: its tags name the business in the picture, so a hospitality client returns restaurants and hotels. SKILL.md 1b has the rule and the evidence. |
+
+| Footers | **footer.design** | **Verified** — HTTP 200, 14 Dec 2026 | Named in SKILL.md since the start but absent from this table until today, which is how "use the footer library for reference" resolved to browsing and building from memory: `references/dissections/` holds 12 `*.nav.*` records and **zero** `*.footer.*`. A gallery with no dissections behind it is not a library. Measure before building from it. |
+| Navigation | **nav.supply** | **Verified** — HTTP 200, 14 Dec 2026 | Same omission, but navs escaped it: `scripts/dissect-nav.sh` plus 12 measured records exist, so there is something to build FROM. That pairing — a source on the shelf AND measured records behind it — is what makes a part buildable. |
 
 ### Type
 
@@ -73,7 +77,7 @@ browsing one to find out what to decide, stop and do the intake.
 | Need | Reach for | Status | Notes |
 |---|---|---|---|
 | Interface sound | **uisfx** — `romainsimon/uisfx` | **Verified** — MIT code, **CC0 audio**, 10.2 kB runtime, zero deps | 78 semantic cues; call by meaning (`success`), not filename. Best licence on this page. Not `uifx`, which is a different, older package that ships no sounds. |
-| The other reel name | **Bencho** | **Lead** — did not resolve | |
+| The other reel name | **Bencho** — `bencho.dev` | **Resolved 14 Dec 2026** (founder link) | Not a sound library — it is the React **block** catalog now in the Components table above. It does sell sounds, but they are Pro-gated; **uisfx above stays the pick** (CC0, free, better licence). |
 
 ### Inspiration (not sources — inputs to a dissection)
 
@@ -147,3 +151,8 @@ Reels sent by Jaz 2026-12-01, watched and transcribed the same session
 (`@fifbuilds`, `@hugomxnning`). The 24 names in the second reel were read off frames and a
 whisper transcript; roughly half did not resolve to a real product, which is why every row
 above carries a status. Do not restore a name to **Verified** without opening it.
+
+Bencho resolved 2026-12-14 from a founder link (`bencho.dev/blocks`) — a React block catalog,
+not the sound tool the reel implied. It is **not** Verified: the link is live but the licence
+pages would not render their terms over fetch and the source is Pro-gated, so the rights have
+not been read. Open `/licence` in a browser to close that out.

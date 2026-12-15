@@ -1,0 +1,278 @@
+{
+ "url": "https://www.verkada.com/",
+ "ground": "rgba(0, 0, 0, 0)",
+ "h1": {
+  "fontFamily": "normsPro, \"normsPro Fallback\", sans-serif",
+  "fontSize": "56px",
+  "fontWeight": "600",
+  "lineHeight": "56px",
+  "letterSpacing": "normal",
+  "color": "rgb(255, 255, 255)"
+ },
+ "h1text": "AI to protect the physical world",
+ "h2": {
+  "fontFamily": "normsPro, \"normsPro Fallback\", sans-serif",
+  "fontSize": "46px",
+  "fontWeight": "600",
+  "lineHeight": "46px",
+  "letterSpacing": "normal",
+  "color": "rgb(3, 14, 22)"
+ },
+ "families": [
+  [
+   "normsPro",
+   730
+  ],
+  [
+   "Arial",
+   126
+  ],
+  [
+   "WistiaPlayerInter",
+   8
+  ]
+ ],
+ "weights": [
+  [
+   "400",
+   617
+  ],
+  [
+   "500",
+   149
+  ],
+  [
+   "600",
+   64
+  ],
+  [
+   "300",
+   20
+  ],
+  [
+   "700",
+   14
+  ]
+ ],
+ "colors": [
+  [
+   "rgb(3, 14, 22)",
+   567
+  ],
+  [
+   "rgb(14, 14, 14)",
+   95
+  ],
+  [
+   "rgb(255, 255, 255)",
+   88
+  ],
+  [
+   "rgb(105, 105, 105)",
+   26
+  ],
+  [
+   "rgb(0, 0, 0)",
+   24
+  ],
+  [
+   "rgba(0, 0, 0, 0)",
+   22
+  ],
+  [
+   "rgb(0, 127, 175)",
+   13
+  ],
+  [
+   "rgb(138, 145, 149)",
+   12
+  ],
+  [
+   "rgb(58, 193, 235)",
+   7
+  ],
+  [
+   "rgb(148, 156, 165)",
+   4
+  ],
+  [
+   "rgb(101, 101, 101)",
+   2
+  ],
+  [
+   "rgb(85, 85, 85)",
+   2
+  ]
+ ],
+ "sizes": [
+  [
+   "16px",
+   456
+  ],
+  [
+   "14px",
+   235
+  ],
+  [
+   "18px",
+   42
+  ],
+  [
+   "12px",
+   37
+  ],
+  [
+   "20px",
+   30
+  ],
+  [
+   "36px",
+   13
+  ],
+  [
+   "24px",
+   12
+  ],
+  [
+   "12.992px",
+   10
+  ],
+  [
+   "30px",
+   9
+  ],
+  [
+   "14.4px",
+   5
+  ],
+  [
+   "56px",
+   4
+  ],
+  [
+   "13.6px",
+   4
+  ]
+ ],
+ "keyframes": [
+  "logo-carousel { 0% transform: translate(0px); | 100% transform: translate(-50%); }",
+  "glide-down { 0% opacity: 0; transform: translateY(-5px); | 50% opacity: 1; transform: translate(0px, 0px); | 100% opacity: 0; transform: translateY(5px); }",
+  "glide-up { 0% opacity: 0; transform: translateY(80px); | 100% opacity: 1; transform: translateY(0px); }",
+  "growth-knob-breathe { 0%, 100% width: 1.625rem; height: 1.625rem; | 50% width: 2rem; height: 2rem; }",
+  "pulse { 50% opacity: 0.5; }",
+  "scale-up { 0% opacity: 0; transform: scale(0.8); | 100% opacity: 1; transform: scale(1); }",
+  "site-search-chunk-fade-in { 0% opacity: 0; transform: translateY(4px); | 100% opacity: 1; transform: translateY(0px); }",
+  "spin { 100% transform: rotate(360deg); }",
+  "onetrust-fade-in { 0% opacity: 0; | 100% opacity: 1; }",
+  "bprogress-spinner { 0% transform: rotate(0deg); | 100% transform: rotate(360deg); }",
+  "bprogress-indeterminate-increase { 0% left: -5%; width: 5%; | 100% left: 130%; width: 100%; }",
+  "bprogress-indeterminate-decrease { 0% left: -80%; width: 80%; | 100% left: 110%; width: 10%; }",
+  "VOLUME_SMALL_WAVE_FLASH { 0% opacity: 0; | 33% opacity: 1; | 66% opacity: 1; | 100% opacity: 0; }",
+  "VOLUME_LARGE_WAVE_FLASH { 0% opacity: 0; | 33% opacity: 1; | 66% opacity: 1; | 100% opacity: 0; }"
+ ],
+ "fontfaces": [
+  "normsPro w300",
+  "normsPro w400",
+  "normsPro w500",
+  "normsPro w600",
+  "\"normsPro Fallback\" w",
+  "mPlus1 w",
+  "\"mPlus1 Fallback\" w",
+  "pretendard w",
+  "\"pretendard Fallback\" w",
+  "WistiaPlayerInterNumbersSemiBold w"
+ ],
+ "animations": [
+  [
+   "spin 5s linear xinfinite",
+   18
+  ],
+  [
+   "VOLUME_SMALL_WAVE_FLASH 2s ease xinfinite",
+   8
+  ],
+  [
+   "VOLUME_LARGE_WAVE_FLASH 2s ease xinfinite",
+   8
+  ],
+  [
+   "onetrust-fade-in 0.4s ease-in-out x1",
+   2
+  ],
+  [
+   "logo-carousel 45s linear xinfinite",
+   1
+  ]
+ ],
+ "transitions": [
+  [
+   "all | 0.5s | cubic-bezier(0.4, 0, 0.2, 1)",
+   27
+  ],
+  [
+   "all | 0.5s | cubic-bezier(0.475, 0.425, 0, 0.995)",
+   18
+  ],
+  [
+   "opacity, transform | 0s, 0s | ease, ease",
+   16
+  ],
+  [
+   "opacity | 0.2s | ease",
+   14
+  ],
+  [
+   "transform | 0.5s | cubic-bezier(0.475, 0.425, 0, 0.995)",
+   11
+  ],
+  [
+   "opacity | 1s | cubic-bezier(0.475, 0.425, 0, 0.995)",
+   10
+  ],
+  [
+   "transform | 0.3s | cubic-bezier(0.4, 0, 0.2, 1)",
+   10
+  ],
+  [
+   "max-width | 0.2s | ease",
+   8
+  ],
+  [
+   "opacity, transform | 0.2s, 0.6s | ease, ease",
+   8
+  ],
+  [
+   "opacity, height | 1s, 0.5s | ease, ease",
+   8
+  ],
+  [
+   "width | 0.5s | ease-out",
+   8
+  ],
+  [
+   "all | 0.7s | cubic-bezier(0.475, 0.425, 0, 0.995)",
+   8
+  ]
+ ],
+ "looping": [
+  "VOLUME_SMALL_WAVE_FLASH 2s ease xinfinite",
+  "VOLUME_LARGE_WAVE_FLASH 2s ease xinfinite",
+  "spin 5s linear xinfinite",
+  "logo-carousel 45s linear xinfinite"
+ ],
+ "willChange": 0,
+ "sticky": 2,
+ "sections": [
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px",
+  "0px/0px"
+ ],
+ "surfaces": [],
+ "docHeight": 8055,
+ "probed": 52,
+ "revealed": [],
+ "revealedCount": 0
+}

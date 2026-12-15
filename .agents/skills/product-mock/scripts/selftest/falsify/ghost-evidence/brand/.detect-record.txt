@@ -1,0 +1,5 @@
+# detect record — fixture
+# every finding below must be fixed, or falsified with evidence in brand/falsifications.md
+target: brand/directions/home.html
+  [low-contrast] 1.0:1 (need 3:1) — text #f0f1e7 on #f2f1e9
+count: 1

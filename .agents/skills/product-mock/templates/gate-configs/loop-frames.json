@@ -1,0 +1,12 @@
+{
+  "url": "http://localhost:3100/dev/client/gallery",
+  "cellSelector": "[id^='gallery-']",
+  "stageSelector": ".stage",
+  "idPrefix": "gallery-",
+  "loopMs": 4000,
+  "samples": 16,
+  "minVisibleFraction": 0.25,
+  "minFullFraction": 0.5,
+  "ignoreSelector": [],
+  "allowOverlap": []
+}

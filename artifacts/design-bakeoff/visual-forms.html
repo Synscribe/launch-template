@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>kuote — visual forms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --paper:#f3f0e8; --leaf:#fbfaf7; --ink:#17181a; --ink-2:#5a5953; --ink-3:#6f6d66;
+  --rule:#e4dfd4; --faint:#b9b3a4; --seal:#3f5c44; --seal-tint:#dfe7e0;
+  --flag:#9b4a2f; --flag-tint:#f1e2db; --mark:#ecdcab; --mark-deep:#6b510a;
+  --raised:0 14px 24px -14px rgba(34,30,14,.5), 0 2px 4px -2px rgba(34,30,14,.32);
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--paper); color:var(--ink);
+  font-family:Inter,-apple-system,sans-serif; font-weight:400;
+  font-size:16px; line-height:1.6; letter-spacing:-0.0117em}
+.wrap{max-width:1016px; margin:0 auto; padding:0 24px}
+h1{font-size:44px; line-height:1; letter-spacing:-0.05em; font-weight:400; margin:0 0 16px}
+h2{font-size:23px; line-height:1.3; letter-spacing:-0.024em; font-weight:500; margin:0}
+.lede{font-size:20px; line-height:1.45; letter-spacing:-0.018em; color:var(--ink-2); max-width:686px}
+.meta{font-size:13.5px; letter-spacing:-0.008em; color:var(--ink-3)}
+.eyebrow{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); font-weight:500}
+header{padding:80px 0 40px; border-bottom:1px solid var(--rule)}
+.form{padding:64px 0; border-bottom:1px solid var(--rule)}
+.form-head{display:flex; gap:16px; align-items:baseline; margin-bottom:8px}
+.form-n{font-size:13px; color:var(--faint); min-width:28px; font-variant-numeric:tabular-nums}
+.why{max-width:686px; margin:8px 0 32px; color:var(--ink-2)}
+.stage{background:var(--paper); padding:40px; border-radius:7px; border:1px dashed var(--rule)}
+.chip{font-size:10px; padding:2px 6px; border-radius:3px; white-space:nowrap}
+.src{color:var(--seal); background:var(--seal-tint)}
+.blank{color:var(--flag); background:var(--flag-tint)}
+
+/* ===== FORM A — the card we have now (reference) ===== */
+.A{background:var(--leaf); border-radius:7px; box-shadow:var(--raised); max-width:620px; overflow:hidden}
+.A .h{padding:20px 24px; border-bottom:1px solid var(--rule)}
+.A .t{font-size:17px; font-weight:500; letter-spacing:-0.012em}
+.A .s{font-size:12.5px; color:var(--ink-3); margin-top:3px}
+.A .b{padding:4px 24px 18px}
+.A .r{display:flex; justify-content:space-between; align-items:baseline; gap:12px;
+  padding:9px 0; border-bottom:1px solid var(--rule)}
+.A .r:last-child{border-bottom:0}
+.A .l{font-size:9px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3)}
+.A .v{font-size:14px}
+
+/* ===== FORM B — no card. On paper, hairlines only, air. ===== */
+.B{max-width:620px}
+.B .t{font-size:23px; font-weight:400; letter-spacing:-0.024em; line-height:1.3}
+.B .s{font-size:17px; color:var(--ink-2); margin-top:8px; line-height:1.6; letter-spacing:-0.012em}
+.B .b{margin-top:32px; border-top:1px solid var(--rule)}
+.B .r{display:flex; justify-content:space-between; align-items:baseline; gap:24px;
+  padding:16px 0; border-bottom:1px solid var(--rule)}
+.B .l{font-size:13.5px; color:var(--ink-3); letter-spacing:-0.008em}
+.B .v{font-size:17px; letter-spacing:-0.012em}
+
+/* ===== FORM C — full-bleed ground. The photo IS the surface. ===== */
+.C{max-width:620px; border-radius:7px; overflow:hidden; position:relative; isolation:isolate;
+  box-shadow:var(--raised)}
+.C img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.C .scrim{position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(128% 104% at 50% 42%, rgba(243,240,232,.90) 0%, rgba(243,240,232,.86) 52%, rgba(243,240,232,.80) 100%)}
+.C .inner{position:relative; padding:32px}
+.C .t{font-size:23px; font-weight:400; letter-spacing:-0.024em}
+.C .s{font-size:15px; color:var(--ink-2); margin-top:6px}
+.C .b{margin-top:28px}
+.C .r{display:flex; justify-content:space-between; align-items:baseline; gap:24px;
+  padding:13px 0; border-bottom:1px solid rgba(34,30,14,.10)}
+.C .r:last-child{border-bottom:0}
+.C .l{font-size:13px; color:var(--ink-3)}
+.C .v{font-size:16px}
+
+/* ===== FORM D — editorial. One statement carries it, rows support. ===== */
+.D{max-width:620px}
+.D .big{font-size:34px; line-height:1.12; letter-spacing:-0.03em; font-weight:400; max-width:520px}
+.D .big em{font-style:normal; color:var(--flag)}
+.D .s{font-size:15px; color:var(--ink-3); margin-top:16px; letter-spacing:-0.01em}
+.D .b{margin-top:40px; display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+  background:var(--rule); border:1px solid var(--rule); border-radius:7px; overflow:hidden}
+.D .cell{background:var(--leaf); padding:16px}
+.D .n{font-size:23px; letter-spacing:-0.024em; font-variant-numeric:tabular-nums}
+.D .cl{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); margin-top:6px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Decision · the form, not the tokens</div>
+    <h1 style="margin-top:12px">Visual forms</h1>
+    <p class="lede">Swapping hexes and 2px of type size did not change the character, because the
+      character is not in the tokens — it is in the <b style="font-weight:500">form</b>. Same
+      content, same palette, four shapes.</p>
+    <p class="meta" style="margin-top:16px">Pick the shape. Then it gets applied to all three
+      visuals in React, with motion.</p>
+  </div>
+</header>
+
+<section class="form">
+  <div class="wrap">
+    <div class="form-head"><span class="form-n">A</span><h2>The card — what we have</h2></div>
+    <p class="why">A white-ish plate with a drop shadow, dense rows, 9–17px type. Perfectly
+      competent, and it would sit happily on almost any B2B SaaS page — which is the problem.
+      Nothing about it is kuote.</p>
+    <div class="stage">
+      <div class="A">
+        <div class="h"><div class="t">One client file, read once</div>
+          <div class="s">Every value shows the document it came from</div></div>
+        <div class="b">
+          <div class="r"><span class="l">Named insured</span>
+            <span class="v">Brightline Haulage LLC <span class="chip src">ACORD 125 · p.1</span></span></div>
+          <div class="r"><span class="l">Radius of operation</span>
+            <span class="v">500 mi <span class="chip src">ACORD 126 · p.2</span></span></div>
+          <div class="r"><span class="l">Power units</span>
+            <span class="v">18 <span class="chip src">Schedule.xlsx</span></span></div>
+          <div class="r"><span class="l">Garaging address</span>
+            <span class="v"><span class="chip blank">no source — left blank</span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="form">
+  <div class="wrap">
+    <div class="form-head"><span class="form-n">B</span><h2>No card</h2></div>
+    <p class="why">The plate chrome goes away entirely. Content sits directly on paper, separated by
+      hairlines, with the page's own type scale — 23px head, 17px values, 13.5px labels — and real
+      air between rows. This is how arm5 itself handles a table.</p>
+    <div class="stage">
+      <div class="B">
+        <div class="t">One client file, read once</div>
+        <div class="s">Every value shows the document it came from</div>
+        <div class="b">
+          <div class="r"><span class="l">Named insured</span>
+            <span class="v">Brightline Haulage LLC <span class="chip src">ACORD 125 · p.1</span></span></div>
+          <div class="r"><span class="l">Radius of operation</span>
+            <span class="v">500 mi <span class="chip src">ACORD 126 · p.2</span></span></div>
+          <div class="r"><span class="l">Power units</span>
+            <span class="v">18 <span class="chip src">Schedule.xlsx</span></span></div>
+          <div class="r"><span class="l">Garaging address</span>
+            <span class="v"><span class="chip blank">no source — left blank</span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="form">
+  <div class="wrap">
+    <div class="form-head"><span class="form-n">C</span><h2>Full-bleed ground</h2></div>
+    <p class="why">The photograph becomes the surface of the whole visual rather than a panel inside
+      it, scrimmed hard enough that it reads as warm paper with a landscape underneath. This is the
+      only form where the imagery is doing what it does on the page.</p>
+    <div class="stage">
+      <div class="C">
+        <img alt="" src="grounds/english-meadows.jpg" />
+        <div class="scrim"></div>
+        <div class="inner">
+          <div class="t">One client file, read once</div>
+          <div class="s">Every value shows the document it came from</div>
+          <div class="b">
+            <div class="r"><span class="l">Named insured</span>
+              <span class="v">Brightline Haulage LLC <span class="chip src">ACORD 125 · p.1</span></span></div>
+            <div class="r"><span class="l">Radius of operation</span>
+              <span class="v">500 mi <span class="chip src">ACORD 126 · p.2</span></span></div>
+            <div class="r"><span class="l">Power units</span>
+              <span class="v">18 <span class="chip src">Schedule.xlsx</span></span></div>
+            <div class="r"><span class="l">Garaging address</span>
+              <span class="v"><span class="chip blank">no source — left blank</span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="form" style="border-bottom:0">
+  <div class="wrap">
+    <div class="form-head"><span class="form-n">D</span><h2>Editorial</h2></div>
+    <p class="why">Stops imitating a UI altogether. One 34px statement carries the feature, three
+      figures support it, and the rust lands inside the sentence. Closest to the page's own voice,
+      furthest from "here is a screenshot of the product".</p>
+    <div class="stage">
+      <div class="D">
+        <div class="big">Five documents in. Four fields keyed.
+          <em>One left blank, because nothing in the file said so.</em></div>
+        <div class="s">Every value carries the document and page it came from.</div>
+        <div class="b">
+          <div class="cell"><div class="n">5</div><div class="cl">documents read</div></div>
+          <div class="cell"><div class="n">4</div><div class="cl">fields keyed</div></div>
+          <div class="cell"><div class="n" style="color:var(--flag)">1</div>
+            <div class="cl">left blank</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer style="padding:48px 0 80px"><div class="wrap">
+  <p class="meta">B and C combine — no card, on a ground. D is a different argument about what a
+    feature visual is for.</p>
+</div></footer>
+
+</body>
+</html>

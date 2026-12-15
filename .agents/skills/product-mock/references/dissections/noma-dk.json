@@ -1,0 +1,242 @@
+{
+ "url": "https://noma.dk/",
+ "ground": "rgb(249, 249, 243)",
+ "h1": {
+  "fontFamily": "Reckless-Neue, serif",
+  "fontSize": "72px",
+  "fontWeight": "500",
+  "lineHeight": "0px",
+  "letterSpacing": "-1.44px",
+  "color": "rgb(255, 255, 255)"
+ },
+ "h1text": "",
+ "h2": {
+  "fontFamily": "Reckless-Neue, serif",
+  "fontSize": "18px",
+  "fontWeight": "400",
+  "lineHeight": "21.6px",
+  "letterSpacing": "-0.36px",
+  "color": "rgb(41, 56, 43)"
+ },
+ "families": [
+  [
+   "Reckless",
+   243
+  ],
+  [
+   "Roobert",
+   60
+  ],
+  [
+   "Times",
+   36
+  ],
+  [
+   "Reckless-Neue",
+   33
+  ],
+  [
+   "Arial",
+   1
+  ]
+ ],
+ "weights": [
+  [
+   "400",
+   352
+  ],
+  [
+   "500",
+   15
+  ],
+  [
+   "700",
+   6
+  ]
+ ],
+ "colors": [
+  [
+   "rgb(41, 56, 43)",
+   274
+  ],
+  [
+   "rgb(0, 0, 0)",
+   49
+  ],
+  [
+   "rgb(255, 255, 255)",
+   42
+  ],
+  [
+   "rgb(0, 128, 0)",
+   4
+  ],
+  [
+   "rgb(249, 249, 243)",
+   2
+  ],
+  [
+   "rgb(236, 239, 223)",
+   1
+  ],
+  [
+   "rgb(8, 22, 47)",
+   1
+  ]
+ ],
+ "sizes": [
+  [
+   "16px",
+   142
+  ],
+  [
+   "18px",
+   140
+  ],
+  [
+   "15px",
+   46
+  ],
+  [
+   "30px",
+   33
+  ],
+  [
+   "14px",
+   5
+  ],
+  [
+   "12px",
+   3
+  ],
+  [
+   "36px",
+   2
+  ],
+  [
+   "17px",
+   1
+  ],
+  [
+   "20px",
+   1
+  ]
+ ],
+ "keyframes": [
+  "show-content-image { 0% visibility: hidden; | 99% visibility: hidden; | 100% visibility: visible; }",
+  "turn-on-visibility { 0% opacity: 0; | 100% opacity: 1; }",
+  "turn-off-visibility { 0% opacity: 1; visibility: visible; | 99% opacity: 0; visibility: visible; | 100% opacity: 0; visibility: hidden; }",
+  "lightbox-zoom-in { 0% clip-path: var(--wp--lightbox-initial-clip); transform: translate(calc((-100vw + var(--wp--lightbox-scrollbar-width))/2 + var(--wp--lightbox-initial-left-position)),calc(-50vh + var(--wp--lightbox-initial-top-position))) scale(var(--wp--lightbox-scale)); | 100% clip-path: inset(0px); transform: t }",
+  "lightbox-zoom-out { 0% clip-path: inset(0px); transform: translate(-50%, -50%) scale(1); visibility: visible; | 99% visibility: visible; | 100% clip-path: var(--wp--lightbox-initial-clip); transform: translate(calc((-100vw + var(--wp--lightbox-scrollbar-width))/2 + var(--wp--lightbox-initial-left-position)),calc(-50vh  }",
+  "spin { 0% transform: rotate(0deg); | 100% transform: rotate(360deg); }",
+  "blink { 0% opacity: 0; | 50% opacity: 1; | 100% opacity: 0; }",
+  "cmplz-fadein { 0% opacity: 0; | 100% opacity: 1; }",
+  "fadeVideoIn { 0% opacity: 0; | 100% opacity: 1; }",
+  "slide { 0% bottom: -100%; | 100% bottom: 0px; }",
+  "navigationFadeIn { 0% opacity: 0; transform: scaleY(0); | 100% opacity: 1; transform: scaleY(1); }",
+  "contentFadeIn { 0% opacity: 0; | 100% opacity: 1; }",
+  "navigationFadeOut { 0% opacity: 1; | 100% opacity: 0; }",
+  "mc_slideIn { 100% bottom: 0px; }",
+  "mc_slideOut { 100% bottom: var(--cmplz-manage-consent-offset); }",
+  "fadeIn { 0% opacity: 0; | 100% opacity: 1; }",
+  "klaviyo-fadein { 0% opacity: 0; | 100% opacity: 1; }",
+  "klaviyo-fadeout { 0% opacity: 1; | 100% opacity: 0; }",
+  "klaviyo-slideinleft { 0% transform: translate3d(-100%, 0px, 0px); visibility: visible; | 100% transform: translate3d(0px, 0px, 0px); }",
+  "klaviyo-slideinright { 0% transform: translate3d(100%, 0px, 0px); visibility: visible; | 100% transform: translate3d(0px, 0px, 0px); }",
+  "klaviyo-slideinup { 0% transform: translate3d(0px, -100%, 0px); visibility: visible; | 100% transform: translate3d(0px, 0px, 0px); }",
+  "klaviyo-slideindown { 0% transform: translate3d(0px, 100%, 0px); visibility: visible; | 100% transform: translate3d(0px, 0px, 0px); }",
+  "klaviyo-fadeinup { 0% opacity: 0; transform: translate3d(0px, 10%, 0px); visibility: visible; | 100% opacity: 1; transform: translate3d(0px, 0px, 0px); }",
+  "klaviyo-slideintopleft { 0% transform: translate3d(-100%, -100%, 0px); visibility: visible; | 100% transform: translate3d(0px, 0px, 0px); }",
+  "klaviyo-slideintopright { 0% transform: translate3d(100%, -100%, 0px); visibility: visible; | 100% transform: translate3d(0px, 0px, 0px); }",
+  "klaviyo-slideinbottomright { 0% transform: translate3d(100%, 100%, 0px); visibility: visible; | 100% transform: translate3d(0px, 0px, 0px); }",
+  "klaviyo-slideinbottomleft { 0% transform: translate3d(-100%, 100%, 0px); visibility: visible; | 100% transform: translate3d(0px, 0px, 0px); }",
+  "klaviyo-spinner { 100% transform: rotate(360deg); }",
+  "klaviyo-flash { 0%, 50%, 100% opacity: 1; | 25%, 75% opacity: 0; }",
+  "klaviyo-heartbeat { 0% transform: scale(1); | 14% transform: scale(1.3); | 28% transform: scale(1); | 42% transform: scale(1.3); | 70% transform: scale(1); }",
+  "klaviyo-pulse { 0% transform: scale3d(1, 1, 1); | 50% transform: scale3d(1.1, 1.1, 1.1); | 100% transform: scale3d(1, 1, 1); }",
+  "klaviyo-flipTop { 0% transform: rotateX(0deg); z-index: 2; | 0%, 99% opacity: 0.99; | 100% transform: rotateX(-90deg); opacity: 0; }",
+  "klaviyo-flipBottom { 0%, 50% z-index: -1; transform: rotateX(90deg); opacity: 0; | 51% opacity: 0.99; | 100% opacity: 0.99; transform: rotateX(0deg); z-index: 5; }",
+  "kl_reviews__list_loading__spinner { 0% transform: rotate(0deg); | 100% transform: rotate(360deg); }",
+  "fadein { 0% opacity: 0; | 100% opacity: 1; }",
+  "go966318201 { 0% opacity: 0; | 100% opacity: 1; }",
+  "go2757218945 { 0% opacity: 0; transform: translate3d(0px, 24px, 0px); | 100% opacity: 1; transform: translate3d(0px, 0px, 0px); }",
+  "go754900079 { 0% opacity: 0; transform: translate3d(0px, 48px, 0px); | 100% opacity: 1; transform: translate3d(0px, 0px, 0px); }",
+  "go814515624 { 0% opacity: 0; transform: translate3d(0px, -48px, 0px); | 100% opacity: 1; transform: translate3d(0px, 0px, 0px); }",
+  "go3954843876 { 0% opacity: 0; transform: translate3d(-48px, 0px, 0px); | 100% opacity: 1; transform: translate3d(0px, 0px, 0px); }",
+  "go3772274831 { 0% opacity: 0; transform: translate3d(48px, 0px, 0px); | 100% opacity: 1; transform: translate3d(0px, 0px, 0px); }",
+  "go674278489 { 0% opacity: 0; transform: scale(0.85); | 100% opacity: 1; transform: scale(1); }",
+  "go721801061 { 0% transform: scale(1); | 50% transform: scale(1.06); | 100% transform: scale(1); }"
+ ],
+ "fontfaces": [
+  "Reckless-Neue w400",
+  "Reckless-Neue w500",
+  "Reckless w400",
+  "Reckless w600",
+  "Roobert w400",
+  "social-logos w400",
+  "Pressura w700",
+  "Pressura w400",
+  "\"Pressura Mono\" w400",
+  "Reckless w700"
+ ],
+ "animations": [
+  [
+   "fadeVideoIn 1s ease x1",
+   2
+  ],
+  [
+   "mc_slideOut 0.5s ease x1",
+   1
+  ],
+  [
+   "klaviyo-slideindown 0.4s ease x1",
+   1
+  ],
+  [
+   "klaviyo-fadein 0.35s ease x1",
+   1
+  ]
+ ],
+ "transitions": [
+  [
+   "all | 0.3s | ease",
+   13
+  ],
+  [
+   "text-decoration-color | 0.15s | ease-in-out",
+   12
+  ],
+  [
+   "opacity | 0.5s | ease-in-out",
+   8
+  ],
+  [
+   "filter | 0.15s | ease-in-out",
+   6
+  ],
+  [
+   "all | 0.5s | ease",
+   4
+  ],
+  [
+   "opacity | 0.15s | ease-in-out",
+   4
+  ],
+  [
+   "opacity | 0.3s | ease-in-out",
+   2
+  ]
+ ],
+ "looping": [],
+ "willChange": 0,
+ "sticky": 0,
+ "sections": [
+  "0px/0px",
+  "0px/0px"
+ ],
+ "surfaces": [],
+ "docHeight": 6974,
+ "probed": 14,
+ "revealed": [],
+ "revealedCount": 0
+}

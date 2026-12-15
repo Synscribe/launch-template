@@ -1,0 +1,32 @@
+/*
+ * Bench palette — monochrome ink on white, matching Bencho's own look
+ * (measured: ground #fff, ink rgb(11,11,12)/rgb(23,24,26), translucent grey
+ * tints, no coloured accent). The kit's role tokens all resolve to ink/grey
+ * here so the visuals read as one restrained system. In a real client these
+ * live in the app's globals.css and can carry the brand's accent instead.
+ */
+:root {
+  --paper: #ffffff;
+  --ink: #16171a;
+  --ink-muted: #5b5f66;
+  --ink-faint: #8c9199;
+  --ink-soft: #c7cace;
+  --line: #ececed;
+  --muted: #f4f4f5;
+
+  /* every role → ink / grey (no hue) */
+  --mint: #f1f1f2;
+  --mint-strong: #0b0b0c;
+  --mint-deep: #16171a;
+
+  --signal: #0b0b0c;
+  --signal-strong: #16171a;
+  --signal-soft: #f1f1f2;
+
+  --accent: #0b0b0c;
+  --accent-tint: #f1f1f2;
+  --accent-deep: #16171a;
+
+  --radius-card: 16px;
+  --shadow-card: 0 18px 40px -28px rgba(16, 17, 20, 0.22), 0 4px 10px -8px rgba(16, 17, 20, 0.1);
+}

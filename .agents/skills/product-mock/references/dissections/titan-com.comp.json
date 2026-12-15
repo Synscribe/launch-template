@@ -1,0 +1,202 @@
+{
+  "url": "https://www.titan.com/",
+  "pageWidth": 1440,
+  "height": 19478,
+  "ground": "rgb(253, 254, 250)",
+  "h1": "The wealth manager for tech professionals.",
+  "face": "neueMontreal",
+  "sections": [
+    {
+      "i": 0,
+      "y": 1871,
+      "h": 3500,
+      "colsMax": 1,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.5,
+      "measure": null,
+      "rep": 6,
+      "repAxis": "h",
+      "media": 10,
+      "heads": 9,
+      "display": 48,
+      "density": 1,
+      "sig": "c1Cr6+hm3+"
+    },
+    {
+      "i": 1,
+      "y": 5371,
+      "h": 991,
+      "colsMax": 1,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.5,
+      "measure": null,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 1,
+      "heads": 0,
+      "display": 14,
+      "density": 8,
+      "sig": "c1Cm1"
+    },
+    {
+      "i": 2,
+      "y": 6362,
+      "h": 1700,
+      "colsMax": 1,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.459,
+      "measure": 189,
+      "rep": 3,
+      "repAxis": "h",
+      "media": 1,
+      "heads": 4,
+      "display": 48,
+      "density": 84,
+      "sig": "c1Cr3hm1"
+    },
+    {
+      "i": 3,
+      "y": 8062,
+      "h": 3000,
+      "colsMax": 1,
+      "colsMedian": 1,
+      "align": "L",
+      "com": 0.409,
+      "measure": null,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 2,
+      "heads": 2,
+      "display": 48,
+      "density": 3,
+      "sig": "c1Lm2"
+    },
+    {
+      "i": 4,
+      "y": 11062,
+      "h": 1000,
+      "colsMax": 4,
+      "colsMedian": 4,
+      "align": "C",
+      "com": 0.508,
+      "measure": 37,
+      "rep": 4,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 5,
+      "display": 48,
+      "density": 45,
+      "sig": "c4Cr4h"
+    },
+    {
+      "i": 5,
+      "y": 12062,
+      "h": 1700,
+      "colsMax": 1,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.5,
+      "measure": null,
+      "rep": 5,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 6,
+      "display": 48,
+      "density": 12,
+      "sig": "c1Cr5v"
+    },
+    {
+      "i": 6,
+      "y": 13762,
+      "h": 971,
+      "colsMax": 2,
+      "colsMedian": 2,
+      "align": "R",
+      "com": 0.712,
+      "measure": 61,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 3,
+      "heads": 1,
+      "display": 48,
+      "density": 14,
+      "sig": "c2Rm3+"
+    },
+    {
+      "i": 7,
+      "y": 14733,
+      "h": 3000,
+      "colsMax": 1,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.5,
+      "measure": null,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 1,
+      "heads": 1,
+      "display": 48,
+      "density": 2,
+      "sig": "c1Cm1"
+    },
+    {
+      "i": 8,
+      "y": 17733,
+      "h": 1745,
+      "colsMax": 5,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.505,
+      "measure": null,
+      "rep": 16,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 0,
+      "display": 20,
+      "density": 291,
+      "sig": "c1Cr6+v"
+    }
+  ],
+  "droppedShort": 1,
+  "signatures": [
+    [
+      "c1Cm1",
+      2
+    ],
+    [
+      "c1Cr6+hm3+",
+      1
+    ],
+    [
+      "c1Cr3hm1",
+      1
+    ],
+    [
+      "c1Lm2",
+      1
+    ],
+    [
+      "c4Cr4h",
+      1
+    ],
+    [
+      "c1Cr5v",
+      1
+    ],
+    [
+      "c2Rm3+",
+      1
+    ],
+    [
+      "c1Cr6+v",
+      1
+    ]
+  ],
+  "distinctSkeletons": 8,
+  "dominantShare": 0.22,
+  "sigSequence": "c1Cr6+hm3+ c1Cm1 c1Cr3hm1 c1Lm2 c4Cr4h c1Cr5v c2Rm3+ c1Cm1 c1Cr6+v",
+  "columnProfile": "111141211"
+}

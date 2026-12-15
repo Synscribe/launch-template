@@ -1,0 +1,70 @@
+/* MULTIPLICITY — showing that there are MANY of a thing, and that they recede.
+   Measured on grail-app.com, grida.co, elevenlabs/creative and griflan.com. */
+
+/* --- 6. SCATTERED DECK (grail) + the shear that passes through square ----
+   grail's rows rake at 6.9deg (lefts 168/151/133/116/99, -17px per 141px row),
+   pass through EXACTLY 0deg -- 40/40/40/40/40, square -- at the moment they
+   are centred, then rake the opposite way (121/138/156/173/190).
+   The content is only straight while you are meant to read it.
+   Built from PER-ROW OFFSETS, never a parent transform, so the type stays
+   crisp instead of being resampled by a rotate. */
+.scatter-deck { display: grid; gap: var(--row-gap, 10px); }
+.scatter-deck__row {
+  /* --rake runs +1 -> 0 -> -1; the row's own index decides how far it slides */
+  transform: translateX(calc(var(--rake, 0) * var(--i) * var(--per-row, -17px)));
+  will-change: transform;
+}
+
+/* --- 7. RECEDING SIZE-GRADED ROW (grida) --------------------------------
+   The finding that makes this reusable: it is a SCALE FIELD, not a set of
+   chosen sizes. Every card is authored at one size (grida: 400x580) and
+   rendered at 0.6557 / 0.4175 / 0.2982 / 0.2092 / 0.1945. Only the focus card
+   is labelled -- the rest are shapes, which is why it reads as depth and not
+   as an unreadable list. */
+.graded-row { display: flex; align-items: center; gap: var(--gap, 14px); }
+.graded-row__item {
+  flex: none; width: var(--w, 400px); height: var(--h, 580px);
+  transform: scale(var(--s)); transform-origin: center;
+  /* collapse the layout box to the SCALED size, or the row is mostly air */
+  margin-right: calc(var(--w, 400px) * (var(--s) - 1));
+  margin-top: calc(var(--h, 580px) * (var(--s) - 1) / 2);
+  margin-bottom: calc(var(--h, 580px) * (var(--s) - 1) / 2);
+}
+.graded-row__label { opacity: var(--labelled, 0); transition: opacity .3s; }
+
+/* --- 8. DIAGONAL CASCADE (elevenlabs/creative) --------------------------
+   One artwork, many variants, stepped on a constant diagonal so the eye reads
+   "and so on" rather than counting them. */
+.cascade { position: relative; }
+.cascade__item {
+  position: absolute;
+  left: calc(var(--i) * var(--dx, 38px));
+  top: calc(var(--i) * var(--dy, 26px));
+  z-index: calc(100 - var(--i));
+  box-shadow: 0 6px 22px rgba(0,0,0,.13);
+  border-radius: 10px; overflow: hidden;
+}
+
+/* --- 9. ONE TILE, ONE MEDIUM (griflan) ----------------------------------
+   griflan is the counter-example in the whole sample: no pins, no scrubs,
+   static full-bleed stills. Each tile holds ONE medium edge to edge with no
+   card, no padding and no inset caption. Nothing is illegible. */
+.medium-tiles { display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); gap: var(--gap, 10px); }
+.medium-tiles__t { position: relative; aspect-ratio: var(--ar, 4 / 5); overflow: hidden; border-radius: var(--r, 10px); }
+.medium-tiles__t > * { width: 100%; height: 100%; object-fit: cover; display: block; }
+.medium-tiles__cap { font-size: 12.5px; color: #6f6d66; margin-top: 7px; }
+
+/* --- 19. DEVICE + FLOATING CHIPS + SKELETON -----------------------------
+   The body is skeleton bars and only the LABELS read -- telli's builder card
+   had just `{} personaName` legible. Deliberate illegibility: the shape of the
+   product is the message, the content is not. */
+.device { position: relative; border-radius: var(--r, 16px); background: #fff;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.07), 0 10px 30px rgba(0,0,0,.08); overflow: hidden; }
+.device__bar { height: 34px; display: flex; align-items: center; gap: 7px; padding: 0 12px;
+  border-bottom: 1px solid rgba(0,0,0,.06); }
+.device__dot { width: 8px; height: 8px; border-radius: 50%; background: #d9d9de; }
+.skeleton { height: var(--h, 9px); border-radius: 99px; background: rgba(0,0,0,.075);
+  width: var(--w, 100%); }
+.chip { position: absolute; background: #fff; border-radius: 999px; padding: 5px 11px;
+  font-size: 12px; white-space: nowrap;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.07), 0 3px 10px rgba(0,0,0,.08); }

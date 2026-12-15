@@ -1,0 +1,153 @@
+{
+  "pageHeight": 12515,
+  "linkCount": 37,
+  "chosen": {
+    "tag": "footer",
+    "cls": "",
+    "byFallback": false,
+    "fromBottom": 0,
+    "candidates": 4
+  },
+  "footer": {
+    "height": 417,
+    "share": 3.3,
+    "width": 1440,
+    "widthShare": 1
+  },
+  "wordmark": {
+    "inFooter": {
+      "px": 15,
+      "text": "Product",
+      "family": "Inter",
+      "weight": "400",
+      "em": 0
+    },
+    "biggestHeadingOnPage": {
+      "px": 38,
+      "text": "Calm customer support for modern com"
+    },
+    "ratio": 0.39
+  },
+  "columns": {
+    "count": 5,
+    "looseLinks": 0,
+    "widths": [
+      213,
+      114,
+      157,
+      126,
+      182
+    ],
+    "sameWidth": false,
+    "detail": [
+      {
+        "items": 9,
+        "width": 213,
+        "x": 75,
+        "gaps": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "medianGap": 3,
+        "heading": "Product"
+      },
+      {
+        "items": 10,
+        "width": 114,
+        "x": 348,
+        "gaps": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "medianGap": 3,
+        "heading": "Integrations"
+      },
+      {
+        "items": 9,
+        "width": 157,
+        "x": 521,
+        "gaps": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "medianGap": 3,
+        "heading": "Alternatives"
+      },
+      {
+        "items": 4,
+        "width": 126,
+        "x": 738,
+        "gaps": [
+          3,
+          3,
+          3
+        ],
+        "medianGap": 3,
+        "heading": "Legal"
+      },
+      {
+        "items": 5,
+        "width": 182,
+        "x": 1183,
+        "gaps": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "medianGap": 3,
+        "heading": "Fernand"
+      }
+    ],
+    "track": {
+      "display": "block",
+      "cols": "none",
+      "gap": "normal"
+    }
+  },
+  "rhythm": {
+    "medianGaps": [
+      3,
+      3,
+      3,
+      3,
+      3
+    ]
+  },
+  "ground": {
+    "body": "rgb(255, 255, 255)",
+    "footer": "rgb(21, 22, 24)",
+    "changes": true
+  },
+  "legal": {
+    "text": "\u00a9 2026 Fernand SAS",
+    "px": 15,
+    "ownBorder": false,
+    "ownGround": false,
+    "widthShare": 0.13
+  },
+  "images": [],
+  "types": [
+    "43\u00d7 Inter 15px w400 0em \u2014 \"Product\""
+  ],
+  "_url": "https://getfernand.com"
+}

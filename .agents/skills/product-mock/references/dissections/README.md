@@ -41,6 +41,14 @@ as you scroll, you need the choreography file, not the build file.
 | [teklafabrics-com](teklafabrics-com.md) | Quiet-luxury commerce: ONE family w300, **14px ×252 of 281** — no display type at all; diptych hero, flush hairline grid (no cards), captions outside the image, crops through objects |
 | [wff-opportunity](wff-opportunity.md) | The report document-type: **212px compressed serif** statements at lh 0.90 over 16px body, folio chrome (`01/08`), `[03]` chapter indices, photos as left-anchored plates with a paper strip, one acid-yellow highlighter ×25 |
 | [casamomo-at](casamomo-at.md) | The fact-sheet document-type: **one weight ×2,282**, wordmark split across viewport corners over the hero, key-value spec table with hairlines, staggered numbered cards, old-web link blue ×186 as a device |
+| [owner-com](owner-com.md) | **Peekshifts industry floor** — the best-built restaurant-software page: one face ×1583 (97%), two weights, ink `rgb(44,44,44)` on white, 64px rhythm, zero-spread two-layer shadows, **scroll reveal 0 of 548** |
+| [7shifts-com](7shifts-com.md) | **Peekshifts industry floor** — restaurant team ops: **all 8 surfaces at r40**, a handwriting face (nanumPenScript ×32) as the human accent, the only site in the scan that reveals on scroll (54/137) |
+| [squareup-restaurants](squareup-restaurants.md) | **Peekshifts anti-reference** — the POS category default: two display faces at 64/36%, one weight, display tracking **−0.0078em** (near zero), single-layer shadow, zero motion. The look to leave |
+| [verkada-com](verkada-com.md) | **Peekshifts adjacent floor** — selling cameras that watch a space: near-black `rgb(3,14,22)` ×567, 56px display at `letter-spacing: normal`, **zero floating surfaces**, will-change 0 |
+| [leica-camera-com](leica-camera-com.md) | **Peekshifts outside-category** — optics: **99.6% one-face dominance** (highest in the library), light cut ×830, 18px dominant body, no cards, no loops, hierarchy from photographic scale alone |
+| [shireintelligence-com](shireintelligence-com.md) | **Peekshifts client baseline** (pre-rebrand) — right instincts, broken execution: warm bone `rgb(247,246,243)` and a real frosted header, against **seven weights** (incl. 650/750) and **five radii on one page**, 12px dominant body ×340 |
+| [carbonenewyork-com](carbonenewyork-com.md) | **Peekshifts ICP native voice** — what a restaurant looks like when it dresses itself: cream `rgb(255,249,240)`, **83% serif dominance and no grotesk**, two weights, 18px body ×191, **four colours total**, zero surfaces, zero loops |
+| [noma-dk](noma-dk.md) | **Peekshifts ICP native voice** (the Nordic end) — warm off-white `rgb(249,249,243)`, serif-led with grotesk in support, w400 at 94%, 16–18px two-size body, ink is a **green**-black `rgb(41,56,43)` ×274, 72px display at −0.020em |
 
 ## Choreography
 
@@ -86,3 +94,23 @@ scripts/check-components.sh <manifest.json> [baseUrl]
 a build and diffs the closed stage against the same stage with the panel removed. It
 exists because the nav library shipped with three menus visible while closed and two
 that could not be opened, and nothing else in this skill could see either fault.
+
+`amritpalace-com.md` — a working restaurant's own site, read from its captured
+stylesheet (2,115 rules). Corrects the library's ICP row: a restaurant splits
+serif display from grotesk body, grounds on a deep beige rather than a cream,
+sets its display uppercase at 14–16em, flanks it with captions on a
+`.75fr .42fr .75fr` grid, and keeps both actions in the chrome at every width.
+
+## Phone-width reads
+
+`mobile-390-2026-12-09.md` — leica, tekla, carbone, noma and delta at 390×844.
+The phone laws: the body never shrinks, the display collapses on its own and
+still clears the body by 1.75–4.9×, leading tightens, tracking is carried per
+em, the page gutter goes to zero, media runs edge to edge, and every one
+collapses its nav to a single control.
+| pave-ai.md | computer vision on a physical object, sold to operators — scan line + pulsing hotspots over photography, frosted status strip, 144px rhythm | 2026-12-10 |
+| pools-capital.md | SaaS hero carried by photography + 104px white serif at -0.025em on warm paper; heroDrift 1→1.08; one easing | 2026-12-10 |
+| appliedcompute-com.md | light SaaS register from type alone: serif 72px -0.04em + mono data + orange accent; zero section padding, borders carry rhythm | 2026-12-10 |
+| reddottours-com.md | founder type reference: F37 Wicklow Light display + PP Neue Montreal body, warm brown ink rgb(92,84,72) on warm paper, everything weight 400/300 | 2026-12-10 |
+| ledeliziedeltartufo-com.md | founder ref #2: "The Seasons" 88px w400 blush display over deep green; Work Sans body | 2026-12-10 |
+| casamomo-boutique.md | founder ref #3: one family one weight, Lay Grotesk 180px, cream #fff0ca on green-black #0e1201 | 2026-12-10 |

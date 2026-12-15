@@ -88,17 +88,34 @@ add("Neutral text ramp ≤ 4 steps", neutrals.length <= 4,
 // scale." This is the check that would have caught the 200/160/184 raggedness.
 const rhythm = await page.evaluate((sel) => {
   const secs = [...document.querySelectorAll(sel)];
+  // Ink is what a reader SEES. A child clipped by an overflow-hidden parent —
+  // a bleeding drawing, a cropped plate — is not ink hanging below the
+  // section, and counting its full box made a section look 230px taller than
+  // it renders, which reported a quantised page as ragged.
+  const clipRect = (el) => {
+    let r = el.getBoundingClientRect();
+    let top = r.top, bottom = r.bottom, left = r.left, right = r.right;
+    for (let p = el.parentElement; p && p !== document.documentElement; p = p.parentElement) {
+      const o = getComputedStyle(p);
+      if (/hidden|clip|scroll|auto/.test(o.overflow + " " + o.overflowX + " " + o.overflowY)) {
+        const pr = p.getBoundingClientRect();
+        top = Math.max(top, pr.top); bottom = Math.min(bottom, pr.bottom);
+        left = Math.max(left, pr.left); right = Math.min(right, pr.right);
+      }
+    }
+    return { top, bottom, height: bottom - top, width: right - left };
+  };
   const ink = (s) => {
     let top = Infinity, bot = -Infinity;
     for (const el of s.querySelectorAll("*")) {
-      if (!el.firstChild) continue;
-      const q = el.getBoundingClientRect();
+      if (!el.firstChild || el.ownerSVGElement) continue;
+      const q = clipRect(el);
       if (q.height < 1 || q.width < 1) continue;
       const cs = getComputedStyle(el);
       if (+cs.opacity === 0 || cs.visibility === "hidden") continue;
       top = Math.min(top, q.top); bot = Math.max(bot, q.bottom);
     }
-    return { id: s.id || s.className.split(" ")[0] || s.tagName.toLowerCase(),
+    return { id: s.id || ((s.getAttribute("class") || "").trim().split(/\s+/)[0]) || s.tagName.toLowerCase(),
              top: top + scrollY, bot: bot + scrollY };
   };
   const rows = secs.map(ink).filter((r) => isFinite(r.top));
@@ -110,14 +127,57 @@ const rhythm = await page.evaluate((sel) => {
   return gaps;
 }, OPT.sectionSelector || "main > section, main > .hero, main > div[id]");
 
-// Infer the unit rather than demanding one: the GCD of the observed gaps is
-// the scale the page is actually on, if it is on one at all.
-const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+// Infer the unit rather than demanding one: the largest unit every observed
+// gap is a multiple of is the scale the page is actually on, if it is on one.
+//
+// A plain GCD cannot be used on measured pixels. A page whose gaps are 48, 49,
+// 48, 48 — one subpixel rounding away from a perfect 48 rhythm — has a GCD of
+// 1 and used to FAIL, and so did 121/120/120 on a 120 rhythm. The reported
+// defect was the checker's: `getBoundingClientRect` returns fractions, and
+// `Math.round` on each end can shift a gap by a pixel either way. So allow
+// each gap ±1px of a multiple, and report the slack when it is used.
 const vals = rhythm.map((g) => g.px).filter((v) => v > 0);
-const unit = OPT.unit || (vals.length ? vals.reduce(gcd) : 0);
-const offUnit = rhythm.filter((g) => g.px > 0 && (!unit || g.px % unit !== 0));
+// Ink extents differ by a pixel or two between blocks with different
+// descenders, so a page on one rhythm measures 143/144/141. The window is
+// 2px: wide enough for type metrics, far too narrow to admit 200/160/184.
+const SLACK = 2;
+const fits = (u) => vals.every((v) => {
+  const off = Math.abs(v - Math.round(v / u) * u);
+  return Math.round(v / u) >= 1 && off <= SLACK;
+});
+// Of the units that fit, report the one the page is actually on: the largest
+// candidate, then refined to whichever nearby value the gaps sit closest to,
+// so a 48px rhythm reports 48 and not 49.
+const drift = (u) => vals.reduce((s, v) => s + Math.abs(v - Math.round(v / u) * u), 0);
+// A unit small enough to divide anything is not a rhythm: 8px "fits"
+// 193/200/225 and would pass a page with no vertical system at all. The
+// floor is 24px, which is the smallest gap any site in the library uses.
+const MIN_UNIT = 24;
+let unit = OPT.unit || 0;
+if (!unit && vals.length) {
+  for (let u = Math.min(...vals) + SLACK; u >= MIN_UNIT; u--) if (fits(u)) { unit = u; break; }
+  if (unit) {
+    for (let u = unit - SLACK; u <= unit + SLACK; u++) {
+      if (u >= 8 && fits(u) && drift(u) < drift(unit)) unit = u;
+    }
+  }
+}
+const offUnit = rhythm.filter((g) => g.px > 0 && (!unit ||
+  Math.abs(g.px - Math.round(g.px / unit) * unit) > SLACK));
 out.rhythm = { gaps: rhythm, unit };
-add("Section rhythm quantised", unit >= 8 && offUnit.length === 0,
+// "No common unit" and "I found nothing to measure" used to print the same
+// line, so a page whose sections the selector never matched reported what
+// looked like a design verdict, and an agent would go off tuning spacing that
+// was never the problem. Caught by selftest.sh: ragged.html and a page with
+// no matching sections produced the identical message. Say which it is.
+add("Section rhythm measurable", vals.length >= 2,
+    vals.length >= 2 ? `${vals.length} gaps between ${rhythm.length + 1} sections`
+                     : `only ${vals.length} gap(s) found — the section selector `
+                       + `matched ${rhythm.length + 1} element(s) on this page. `
+                       + `Nothing was measured, so the rhythm result below means nothing. `
+                       + `Pass sectionSelector for this page's own markup.`,
+    "a gate that cannot tell 'ragged' from 'measured nothing' is not a gate");
+add("Section rhythm quantised", vals.length >= 2 && unit >= 8 && offUnit.length === 0,
     unit >= 8 ? `unit ${unit}px · ${[...new Set(vals)].sort((a, b) => a - b).join(", ")}`
               : `no common unit — gaps ${vals.join(", ")}`,
     "library: one unit and its double (littlebird 136/270, titan 168)");
@@ -169,8 +229,8 @@ for (const h of heights) {
         if (!kid.textContent.trim()) continue;      // decoration may bleed; copy may not
         if (stagedKid(kid)) continue;
         if (k.bottom > b.bottom + 2 || k.top < b.top - 2) {
-          out.push((box.id || box.className.split(" ")[0]) + " clips " +
-                   (kid.id || kid.className.split(" ")[0] || kid.tagName.toLowerCase()));
+          out.push((box.id || ((box.getAttribute("class") || "").trim().split(/\s+/)[0])) + " clips " +
+                   (kid.id || ((kid.getAttribute("class") || "").trim().split(/\s+/)[0]) || kid.tagName.toLowerCase()));
           break;
         }
       }
@@ -283,7 +343,7 @@ for (let gi = 0; gi < nGrounds; gi++) {
         if (a <= 0) continue;
         const c = parse(cs.backgroundColor);
         bg = [0, 1, 2].map((k) => c[k] * a + bg[k] * (1 - a));
-        used.push((el.className.toString().split(" ")[0] || el.tagName) + " " + cs.backgroundColor);
+        used.push((((el.getAttribute("class") || "").trim().split(/\s+/)[0]) || el.tagName) + " " + cs.backgroundColor);
       }
 
       const ts = getComputedStyle(t);
@@ -295,7 +355,7 @@ for (let gi = 0; gi < nGrounds; gi++) {
       const got = ratio(bg, eff);
       const path = [];
       for (let p = t; p && p !== document.body; p = p.parentElement) {
-        path.unshift(p.id ? "#" + p.id : (p.className.toString().split(" ")[0] || p.tagName.toLowerCase()));
+        path.unshift(p.id ? "#" + p.id : (((p.getAttribute("class") || "").trim().split(/\s+/)[0]) || p.tagName.toLowerCase()));
       }
       rows.push({ text: t.textContent.trim().slice(0, 34), size: Math.round(size),
                   where: path.slice(-3).join(" > "), ground: g.id || g.tagName,
@@ -366,14 +426,29 @@ await mob.setViewportSize(MOBILE);
 await mob.goto(bust(URL), { waitUntil: "networkidle" });
 await mob.waitForTimeout(SETTLE);
 const mobile = await mob.evaluate(() => {
+  // An element reaching past the viewport is only a defect if the page can
+  // actually scroll to it. Two things reach past it BY DESIGN and used to be
+  // reported as bugs: anything inside an <svg>, which its root clips, and a
+  // deliberate bleed inside an overflow-hidden parent. Both are still caught
+  // by the h-scroll test above them, which is the thing a reader feels.
+  const clipped = (e) => {
+    if (e.ownerSVGElement) return true;
+    for (let p = e.parentElement; p && p !== document.documentElement; p = p.parentElement) {
+      const o = getComputedStyle(p);
+      if (o.overflowX === "hidden" || o.overflowX === "clip" ||
+          o.overflow === "hidden" || o.overflow === "clip") return true;
+    }
+    return false;
+  };
   const over = [...document.querySelectorAll("*")].filter((e) => {
     const r = e.getBoundingClientRect();
-    return r.width > 0 && r.right > innerWidth + 1 && getComputedStyle(e).position !== "fixed";
+    return r.width > 0 && r.right > innerWidth + 1 &&
+           getComputedStyle(e).position !== "fixed" && !clipped(e);
   });
   const all = [...document.querySelectorAll("p, h1, h2, h3, dt, dd")]
     .filter((e) => e.textContent.trim() && e.getBoundingClientRect().width > 8);
   return { hScroll: document.documentElement.scrollWidth > innerWidth + 1,
-           overflowing: over.slice(0, 3).map((e) => e.id || e.className.split(" ")[0] || e.tagName),
+           overflowing: over.slice(0, 3).map((e) => e.id || ((e.getAttribute("class") || "").trim().split(/\s+/)[0]) || e.tagName),
            hidden: all.filter((e) => +getComputedStyle(e).opacity < .9).length, total: all.length };
 });
 out.mobile = mobile;

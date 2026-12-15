@@ -1,6 +1,7 @@
 import type { ChecklistItem, LaunchChecklist } from "../launch-checklist";
 
 import { checkLandingPageCount } from "./landing-page-count";
+import { checkInternalMailCredential } from "./internal-mail-credential";
 import { checkLegalTemplateUnchanged } from "./legal-template-unchanged";
 import { checkLlmsTxtReady } from "./llms-txt-ready";
 import { checkNoTemplatePlaceholders } from "./no-template-placeholders";
@@ -13,6 +14,7 @@ import { checkUseCaseSections } from "./use-case-sections";
 export type { AutomatedCheckFinding, AutomatedCheckResult } from "./types";
 
 export const AUTOMATED_CHECKS = {
+  "internal-mail-credential": checkInternalMailCredential,
   "landing-page-count": checkLandingPageCount,
   "legal-template-unchanged": checkLegalTemplateUnchanged,
   "llms-txt-ready": checkLlmsTxtReady,

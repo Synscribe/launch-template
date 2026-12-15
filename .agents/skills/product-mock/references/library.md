@@ -115,21 +115,28 @@ preferences; they are what the sites the founder picked actually do. Full
 workings in [`dissections/`](dissections/README.md) — add a site with
 `scripts/dissect-site.sh <url> <slug>` before citing it.
 
-**Sample: 13 sites, all measured, raw JSON in [`dissections/`](dissections/README.md).**
+**Sample: 21 sites, all measured, raw JSON in [`dissections/`](dissections/README.md).**
+The six added on 2026-12-09 are the Peekshifts restaurant-software scan — owner,
+7shifts, squareup/restaurants, verkada, leica-camera and the client's own
+shireintelligence.com — plus carbonenewyork and noma, measured the same day as
+the buyer's own world.
 The first four held. **Two did not** and are struck below — they were drawn from
 two calm sites and do not survive the wider sample. Do not cite a struck law.
 
 | Law | Status | Evidence |
 |---|---|---|
-| **Content is never invisible before it arrives.** | **Holds, refined** | Zero scroll-reveals on 7 of 13: griflan 0/156, guise 0/47, mymind 0/383, savvia 0/191, titan 0/78, unitedcarriers 0/371, itsasidejob 0/0. skydive 1/130, littlebird 2/148. The four apparent exceptions are not content: pageloop's 7/287 are all Tailwind `invisible.absolute` scaffolding; grail-app's 5/70 are `_rays_`/`_tile_` decoration; grida's 27/153 start at `opacity:1` and move by transform only; joinvoy's 90/207 are `canvas-art` layers at `opacity:0 scale(.72) blur(8px)` while its `canvas-parallax` content sits at `opacity:1`. **Refined law: reading content is never hidden; decorative and canvas layers may be.** |
+| **Content is never invisible before it arrives.** | **Holds, refined** | Zero scroll-reveals on 7 of 13: griflan 0/156, guise 0/47, mymind 0/383, savvia 0/191, titan 0/78, unitedcarriers 0/371, itsasidejob 0/0. skydive 1/130, littlebird 2/148. The 2026-12-09 restaurant scan adds four more at zero, including the largest probe in the library: **owner 0 of 548**, squareup 0/78, verkada 0/52, leica 0/0 — and one real exception, 7shifts at **54/137**. The four apparent exceptions are not content: pageloop's 7/287 are all Tailwind `invisible.absolute` scaffolding; grail-app's 5/70 are `_rays_`/`_tile_` decoration; grida's 27/153 start at `opacity:1` and move by transform only; joinvoy's 90/207 are `canvas-art` layers at `opacity:0 scale(.72) blur(8px)` while its `canvas-parallax` content sits at `opacity:1`. **Refined law: reading content is never hidden; decorative and canvas layers may be.** |
 | **One face dominates, whatever the family count.** | **Holds** | The dominant family carries 60–100% of text nodes on 11 of 13. itsasidejob and titan load exactly one (KH Teka 517; neueMontreal 283). The *count* is noisy — littlebird's 6 are really LBFP Sohne 748 + Sohne Buch 158 (two cuts of one face) plus fallbacks, and mymind's 12 are Wix leftovers — so **measure dominance, not the number of `@font-face` rules.** |
 | **One weight carries the page.** | **Holds** | Top weight ≥ 60% of text nodes on 11 of 13: mymind 400 ×100%, titan 400 ×100%, griflan 400 ×98%, littlebird 400 ×93%, grida 400 ×90%, unitedcarriers 400 ×86%, savvia 400 ×77%, pageloop 400 ×64%, itsasidejob 500 ×63%, skydive 400 ×61%, guise 400 ×60%. Only joinvoy (42%) and grail-app (39%) spread wider, and both are the least calm sites in the set. |
-| **Nothing loops except a live-state indicator.** | **Holds, with a stated exception** | 4 of 13 loop nothing at all (griflan, itsasidejob, mymind, titan). littlebird loops one 5-bar waveform on a "Live transcript" row. The rest loop 1–7, and where they do it is a marquee, a caret, a typing dot, or a parallax band — states and atmosphere, never content. See "When atmosphere may loop". |
+| **Nothing loops except a live-state indicator.** | **Holds, with a stated exception** | 4 of 13 loop nothing at all (griflan, itsasidejob, mymind, titan). littlebird loops one 5-bar waveform on a "Live transcript" row. The rest loop 1–7, and where they do it is a marquee, a caret, a typing dot, or a parallax band — states and atmosphere, never content. See "When atmosphere may loop". The restaurant scan makes the marquee the category tell specifically: 4 of 6 loop a logo or badge strip and nothing else — owner `grow-marquee 60s` plus `translateX`/`translateXRev` at **165.6s**, 7shifts `built-for-marquee 30s`, verkada `logo-carousel 45s`, shireintelligence `shire-logo-marquee 20s`; squareup and leica loop nothing. |
 | ~~**`will-change` is 0.**~~ | **Falsified** | 0 on only 4 of 13 (littlebird, mymind, titan, and griflan at 2). The rest: grail-app **166**, pageloop 75, guise 71, itsasidejob 70, unitedcarriers 27, savvia 23, skydive 23, joinvoy 17. **Replacement: a high count is a smell, not a technique.** grail-app's 166 sit on a static backdrop that never animates. The calmest sites in the set are still the ones at 0, so write 0 by default — but do not claim the references do. |
 | ~~**`position: sticky` is 0.**~~ | **Falsified** | unitedcarriers **16**, titan 5, grail-app 4, skydive 4, grida 3, pageloop 3, guise 2, savvia 2, joinvoy 1. Only littlebird, mymind, griflan and itsasidejob are at 0. Sticky is ordinary; it was never a law. |
 | **Body copy is 17–18px, not 16.** | **Untested beyond 2** | littlebird 17px ×290, mymind 18px ×587. Not re-measured across the other 11 — treat as a two-site observation, not a law. |
 | **Floating surfaces get a two-layer shadow tinted to their own content.** | **Holds** | littlebird tints per pane (olive / green / plum / navy); mymind to its accent `#ff5924`; skydive `rgba(24,24,27,.14)` + `.04`, two layers. None uses four neutral greys. |
 | **Quiet-luxury grammars: whisper type, photographic drama.** | **Holds on the 2 measured + 2 prior** | normcph 11px ×724 of ~950 nodes (30px Caslon titles only); teklafabrics one family w300, 14px ×252 of 281 — no display type at all; charles one weight 400 ×204 = 100%; berry's drama is one Literata 300 @72 moment on a tinted ground. In these vocabularies hierarchy comes from full-bleed photo scale, confident crops, hairline-divided flush grids and emptiness — a big display headline over sparse centered columns is the amateur inversion (the Altair craft-round catch, 2026-12-08). Captions sit OUTSIDE the image (norm, tekla). |
+| **A category has one ground, and leaving it is the cheapest differentiation there is.** | **Holds on the restaurant scan (6)** | Restaurant software is white: owner `rgb(255,255,255)`, squareup `rgb(255,255,255)`, 7shifts transparent with white sections (its warm `rgb(241,240,236)` reaches only 17 nodes). The adjacent camera category inverts to near-black — verkada's ink `rgb(3,14,22)` on 567 nodes. The one warm ground in the set belongs to the client's own pre-rebrand site, `rgb(247,246,243)`. So the ground is the first thing a direction should decide and the last thing to copy from the category — and a treated photographic ground has no peer in this sector at all. |
+| **Display tracking is not a craft value; it is a category marker.** | **Observation on 6, counted** | The independent-SaaS band goes tight: owner **−0.040em** (80px/w600), shireintelligence **−0.045em** (96px/w600), 7shifts **−0.030em** (64px/w500). The incumbent at scale is effectively untracked: squareup **−0.0078em** at 64px/w400. Both non-software references set `letter-spacing: normal` outright — verkada 56px/w600, leica 76px/w400. Tight display tracking therefore reads as "a startup's landing page", not as quality; pick it on purpose or not at all. |
+| **An industry and the software sold to that industry dress in opposite directions.** | **Holds on the 2026-12-09 restaurant scan (5)** | Restaurants, dressing themselves: carbone cream `rgb(255,249,240)` with **83% serif dominance and no grotesk at all**, 18px body ×191, four colours, zero surfaces; noma warm off-white `rgb(249,249,243)`, serif-led, 16–18px body, ink a green-black `rgb(41,56,43)` ×274. Software sold to restaurants: owner and squareup both flat `rgb(255,255,255)`, grotesk-only, 16px body, card surfaces at r12–r16; 7shifts the same with r40. **Not one of the three software sites uses a serif or a warm ground; not one of the two restaurants uses a card or a loop.** So the buyer's own aesthetic world is unoccupied territory in the category that sells to them — and importing it is character taken from the ICP rather than from taste. |
 
 ### The shadow formula
 
@@ -248,6 +255,25 @@ a `2.6u` bezel and `3.8u` light rim is for anything, like a notification, where
 the device needs a visible edge.
 
 ---
+
+## Added 2026-12-10 — the Peekshifts luxury-hospitality references
+
+Three founder-sent references (reddottours-com.md, ledeliziedeltartufo-com.md,
+casamomo-boutique.md) agreed with each other on a register, measured:
+
+| Law | Held on | Counts |
+|---|---|---|
+| Display is a light flared serif at weight 400 — never a didone, never bold | 2 of 3 (casamomo goes giant grotesk, still single-weight) | Wicklow Light ×216 at 30.7–56.1px; "The Seasons" 87.8px w400; Lay Grotesk 180px w400 |
+| One weight carries the whole site; bold barely exists | 3 of 3 | reddottours w400 ×767 (700 ×1); tartufo w400 ×725; casamomo w400 ×1238 (only weight) |
+| Page ink is warm, never black | 3 of 3 | rgb(92,84,72) ×468; deep green rgb(23,33,23) ×173; cream-on-green-black #fff0ca/#0e1201 |
+| Type on photographs is warm-tinted, not pure white | 2 of 3 (pools.capital uses pure white — the counterexample is recorded) | casamomo cream rgb(255,240,202) ×479; tartufo blush rgb(236,209,198) ×269 |
+| Surfaces are box-free: text sits on hairline rules or directly on photographs | 3 of 3 | zero bordered cards on any of the three (the Peekshifts thread box was a build invention and was removed for it) |
+
+Instrument lesson from the same build: back-to-back `verify-build.sh` runs can
+smear state through `~/.dev-browser/tmp` (one page reports another's gap
+signature, or a phantom mobile H-SCROLL right after a prettier write). Isolate
+runs — a sleep between them, or re-run any surprising failure alone before
+acting on it. Two false fails and one swapped rhythm signature on 2026-12-10.
 
 # Measured laws — choreography
 
@@ -374,3 +400,29 @@ under automation and contributes nothing.
 
 Rebuilt from these numbers as a live bench: `artifacts/nav-library/index.html`
 — ten specimens, each annotated with its own measurements and a provenance row.
+
+### A phone layout is a different composition, not a scaled one
+Measured on five sites at 390×844 on 2026-12-09 (`dissections/mobile-390-2026-12-09.md`).
+The body text does not shrink — 14–16px, the same as the desktop. The display
+collapses on its own (leica 76→44, noma 72→28) and still clears the body by
+1.75× to 4.9×. Leading tightens rather than loosens (0.80 / 1.05 / 1.11 / 1.20),
+tracking is carried per em rather than re-chosen, the page gutter drops to zero
+with the text block keeping its own inset, media runs edge to edge, and every
+one of the five collapses its nav to a single control. The failure this law
+exists to stop: scaling the desktop by viewport ratio, which rendered a hero
+headline at 10.8px — smaller than its own body text.
+
+### A restaurant that is open does not look like the restaurant on the award list
+Measured 2026-12-10 (`dissections/amritpalace-com.md`) against the two
+fine-dining flagships already in the library. The flagships are one-face sites:
+carbone 83% serif with no grotesk at all, noma serif-led at w400 ×94%, both on
+a cream (`rgb(255,249,240)`, `rgb(249,249,243)`). A working restaurant splits
+the job instead — a high-contrast serif in 29 rules for `h1`/`h2`/`h3`, a
+grotesk for the body at weight 500 and −.01em — grounds on a deep beige
+(`#d8cbb8`), sets its display UPPERCASE at 14–16em, flanks it with captions on
+a `.75fr .42fr .75fr` grid (two sibling rules prove it is a system), keeps one
+amber as a FILL and never as type, uses a 3px radius that reads as stock rather
+than as a card, and carries both actions in the chrome at every width, docking
+them to a fixed bottom bar at ≤479px. **Scanning a category's flagships is not
+scanning the category**, and the difference is the whole brief when the buyer
+is the ordinary operator rather than the award winner.

@@ -70,5 +70,15 @@ for (const v of r) {
     (v.pass ? "" : " floating=" + v.floating + " e.g. " + JSON.stringify(v.samples)),
   );
 }
-console.log(fails === 0 ? "NO FLOATING TEXT — ALL PASS" : fails + " VISUAL(S) WITH FLOATING TEXT");
-console.log(fails === 0 ? "\nVERDICT: PASS" : `\nVERDICT: FAIL — ${fails} of ${r.length} visuals`);
+// Matching no visual printed "NO FLOATING TEXT — ALL PASS". Found by
+// preflight-build.sh's first run, 14 Dec 2026, against a config whose
+// cellSelector had not been pointed at anything yet. "No text is floating"
+// and "no visual was looked at" are not the same sentence, and only the gate
+// can tell them apart.
+if (r.length === 0) {
+  console.log(`  FAIL  no visual matched ${JSON.stringify(CFG.cellSelector)} — nothing here was checked`);
+  console.log("\nVERDICT: FAIL — matched no visual");
+} else {
+  console.log(fails === 0 ? `NO FLOATING TEXT — ALL PASS (${r.length} visuals)` : fails + " VISUAL(S) WITH FLOATING TEXT");
+  console.log(fails === 0 ? "\nVERDICT: PASS" : `\nVERDICT: FAIL — ${fails} of ${r.length} visuals`);
+}

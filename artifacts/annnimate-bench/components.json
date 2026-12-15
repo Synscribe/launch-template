@@ -1,0 +1,441 @@
+[
+ {
+  "name": "accordion",
+  "blurb": "A smooth accordion for FAQs and product details. Click a row and it opens with its height animating and the icon flipping, and the text can reveal line by line. Set it to one open at a time or several.",
+  "plugins": [
+   "SplitText"
+  ],
+  "three": false,
+  "scroll": false,
+  "durations": [
+   500
+  ],
+  "named": [
+   "expo.inOut",
+   "power2.inOut"
+  ],
+  "custom": [],
+  "preview": false
+ },
+ {
+  "name": "ascii-overlay",
+  "blurb": "Data-styled characters bloom over a real photo or video as you scroll, tinted to the colours underneath and only appearing in the brighter areas. The photo itself never disappears - unlike ASCII effects that replace the image with characters entirely, this one only adds to it.",
+  "plugins": [
+   "ScrollTrigger"
+  ],
+  "three": true,
+  "scroll": true,
+  "durations": [],
+  "named": [
+   "none"
+  ],
+  "custom": [],
+  "preview": false
+ },
+ {
+  "name": "curtain-slider",
+  "blurb": "A full-bleed image slider where each slide change plays a staggered curtain: the outgoing image is divided into twelve columns and each column's clip edge wipes sideways one after another, revealing the next image settling into place beneath. Title, chapter label, and index roll between slides, with arrow, drag, and keyboard navigation built in.",
+  "plugins": [
+   "CustomEase"
+  ],
+  "three": false,
+  "scroll": false,
+  "durations": [],
+  "named": [
+   "annnimateInOut",
+   "back.out(2)",
+   "back.out(2.5)",
+   "expo.inOut",
+   "expo.out",
+   "power1.in",
+   "power2.out"
+  ],
+  "custom": [
+   "M0,0 C0.3,0.9 0.1,1 1,1",
+   "M0,0 C0.7,0 0.16,1 1,1"
+  ],
+  "preview": false
+ },
+ {
+  "name": "diagonal-gallery",
+  "blurb": "A queue of photos on a diagonal that steps on as you scroll. The current photo sits large in the middle with its copy beside it, the next one waits small at the bottom right, and each step sends the current one up to a small thumbnail at the top left while the next grows into the middle and the step number rolls on.",
+  "plugins": [
+   "ScrollTrigger",
+   "CustomEase"
+  ],
+  "three": false,
+  "scroll": true,
+  "durations": [
+   1000
+  ],
+  "named": [
+   "annnimate",
+   "annnimateInOut"
+  ],
+  "custom": [
+   "M0,0 C0.3,0.9 0.1,1 1,1",
+   "M0,0 C0.7,0 0.16,1 1,1"
+  ],
+  "preview": false
+ },
+ {
+  "name": "dual-scramble",
+  "blurb": "Text scrambles through a brand colour and then settles into its final colour. Fire it on scroll, hover, click or load. No layout shift, and screen readers still get the real words.",
+  "plugins": [
+   "ScrollTrigger",
+   "ScrambleTextPlugin"
+  ],
+  "three": false,
+  "scroll": true,
+  "durations": [
+   600
+  ],
+  "named": [
+   "none"
+  ],
+  "custom": [],
+  "preview": false
+ },
+ {
+  "name": "echo-headline",
+  "blurb": "A one-word headline that grows a 3D slab of its own copies as you scroll, stacking out on top into a trail of echoes that fade with depth. Tip, turn or tilt it with the X, Y and Z angles.",
+  "plugins": [
+   "ScrollTrigger"
+  ],
+  "three": false,
+  "scroll": true,
+  "durations": [],
+  "named": [
+   "none"
+  ],
+  "custom": [],
+  "preview": false
+ },
+ {
+  "name": "elastic-divider",
+  "blurb": "A section divider with some life in it. It is one thin line between two sections, and when the cursor sweeps across it the line springs away and rings back to rest like a guitar string, harder the faster you go. Nothing moves on scroll and nothing moves on its own.",
+  "plugins": [],
+  "three": false,
+  "scroll": false,
+  "durations": [],
+  "named": [
+   "expo.out"
+  ],
+  "custom": [],
+  "preview": false
+ },
+ {
+  "name": "feature-dialog",
+  "blurb": "A preview tile with an expand button that opens a tall centered dialog - the page dims and blurs behind it, the dialog rises in with a fast fade, and a gradient band follows it up. Focus, Escape and the backdrop are all wired up.",
+  "plugins": [
+   "CustomEase"
+  ],
+  "three": false,
+  "scroll": false,
+  "durations": [],
+  "named": [
+   "annnimateInOut"
+  ],
+  "custom": [
+   "M0,0 C0.3,0.9 0.1,1 1,1",
+   "M0,0 C0.7,0 0.16,1 1,1"
+  ],
+  "preview": false
+ },
+ {
+  "name": "floating-navbar",
+  "blurb": "A header that sits wide open over your hero and folds into a small floating pill once people start scrolling. Scroll back to the top and it opens up again.",
+  "plugins": [
+   "ScrollTrigger",
+   "CustomEase"
+  ],
+  "three": false,
+  "scroll": true,
+  "durations": [],
+  "named": [
+   "power1.out"
+  ],
+  "custom": [
+   "M0,0 C0.3,0.9 0.1,1 1,1",
+   "M0,0 C0.7,0 0.16,1 1,1"
+  ],
+  "preview": false
+ },
+ {
+  "name": "gooey-preloader",
+  "blurb": "A page preloader where a few blobs swirl in and melt into one disc while the counter steps across the screen to 100 in four beats. Your logo fades in on the disc, then the disc opens onto your page and grows until it is the whole hero, in one continuous move. It waits for the images on the page, with a minimum time so it never just flashes.",
+  "plugins": [
+   "CustomEase"
+  ],
+  "three": false,
+  "scroll": false,
+  "durations": [
+   300,
+   450,
+   500,
+   600,
+   900
+  ],
+  "named": [
+   "annnimate",
+   "annnimateInOut",
+   "none"
+  ],
+  "custom": [
+   "M0,0 C0.3,0.9 0.1,1 1,1",
+   "M0,0 C0.7,0 0.16,1 1,1"
+  ],
+  "preview": false
+ },
+ {
+  "name": "hover-index",
+  "blurb": "A dark work index where your pointer is the lens: every project name brightens by how close it sits to the cursor, so the light falls off smoothly across the list, and a large preview card in the bottom right wipes to the next photo in the direction you move.",
+  "plugins": [
+   "CustomEase"
+  ],
+  "three": false,
+  "scroll": false,
+  "durations": [
+   1200
+  ],
+  "named": [
+   "annnimate",
+   "annnimateInOut"
+  ],
+  "custom": [
+   "M0,0 C0.3,0.9 0.1,1 1,1",
+   "M0,0 C0.7,0 0.16,1 1,1"
+  ],
+  "preview": false
+ },
+ {
+  "name": "image-fly-in",
+  "blurb": "Imagery continuously flies in from deep inside the page toward the viewer, fading in and out around a central zone that stays clear for your content. The whole field glides softly with your cursor.",
+  "plugins": [
+   "ScrollTrigger",
+   "SplitText",
+   "CustomEase"
+  ],
+  "three": false,
+  "scroll": true,
+  "durations": [
+   900,
+   1100
+  ],
+  "named": [
+   "annnimate",
+   "power3.out"
+  ],
+  "custom": [
+   "M0,0 C0.3,0.9 0.1,1 1,1"
+  ],
+  "preview": false
+ },
+ {
+  "name": "magnetic-tag-cloud",
+  "blurb": "A pack of colourful tags in the middle of the page. Sweep the mouse through them and they get knocked outward, tilting as they bump into each other, harder the faster you move. Then every tag is pulled back to its own spot like a magnet. There is no gravity and no pile: the cloud always tidies itself back up.",
+  "plugins": [
+   "CustomEase",
+   "Draggable",
+   "InertiaPlugin"
+  ],
+  "three": false,
+  "scroll": false,
+  "durations": [],
+  "named": [
+   "annnimate",
+   "annnimateInOut",
+   "expo.in"
+  ],
+  "custom": [
+   "M0,0 C0.3,0.9 0.1,1 1,1",
+   "M0,0 C0.7,0 0.16,1 1,1"
+  ],
+  "preview": false
+ },
+ {
+  "name": "multi-level-drawer-menu",
+  "blurb": "A drawer menu with two panels. The first slides in, and if a category has sub-links, hovering it opens a second panel next to it. The page behind dims while the menu stays clickable, and on phones it turns into a tap-through drill-down.",
+  "plugins": [],
+  "three": false,
+  "scroll": false,
+  "durations": [
+   150,
+   180,
+   400,
+   450,
+   500,
+   550,
+   600
+  ],
+  "named": [
+   "expo.out"
+  ],
+  "custom": [],
+  "preview": false
+ },
+ {
+  "name": "pricing",
+  "blurb": "A pricing section with a monthly/yearly switch. Flip it and every price rolls to its new number digit by digit and a savings chip pops in, while each plan name carries a constant shimmer.",
+  "plugins": [
+   "CustomEase"
+  ],
+  "three": false,
+  "scroll": false,
+  "durations": [],
+  "named": [
+   "annnimate",
+   "back.out(1.7)",
+   "expo.inOut",
+   "expo.out",
+   "none",
+   "power2.inOut",
+   "power2.out",
+   "power3.out"
+  ],
+  "custom": [
+   "M0,0 C0.3,0.9 0.1,1 1,1",
+   "M0,0 C0.7,0 0.16,1 1,1"
+  ],
+  "preview": false
+ },
+ {
+  "name": "process-rail",
+  "blurb": "A row of steps along a line. As you scroll, a small bead draws the line behind it and each step lights up as the bead reaches it, its number rolling in and its image fading in underneath and staying. For how-it-works, onboarding and process sections.",
+  "plugins": [
+   "ScrollTrigger",
+   "CustomEase",
+   "MotionPathPlugin",
+   "DrawSVGPlugin"
+  ],
+  "three": false,
+  "scroll": true,
+  "durations": [
+   1000
+  ],
+  "named": [
+   "none"
+  ],
+  "custom": [
+   "M0,0 C0.3,0.9 0.1,1 1,1"
+  ],
+  "preview": false
+ },
+ {
+  "name": "rotating-words",
+  "blurb": "A list of words on a turning wheel: the word in the middle stands out while the rest fade away above and below. Turn it with the scroll, or let it spin through the list and land on the last word.",
+  "plugins": [
+   "ScrollTrigger",
+   "CustomEase"
+  ],
+  "three": false,
+  "scroll": true,
+  "durations": [],
+  "named": [
+   "none"
+  ],
+  "custom": [
+   "M0,0 C0.3,0.9 0.1,1 1,1",
+   "M0,0 C0.7,0 0.16,1 1,1"
+  ],
+  "preview": false
+ },
+ {
+  "name": "scale-slider",
+  "blurb": "A row of square photos that shrink away toward one edge, with the biggest one cropped right off the screen. Drag it, throw it, scroll the page, or let it drift on its own.",
+  "plugins": [
+   "CustomEase",
+   "Draggable",
+   "InertiaPlugin"
+  ],
+  "three": false,
+  "scroll": false,
+  "durations": [
+   600,
+   700
+  ],
+  "named": [
+   "none"
+  ],
+  "custom": [
+   "M0,0 C0.3,0.9 0.1,1 1,1",
+   "M0,0 C0.7,0 0.16,1 1,1"
+  ],
+  "preview": false
+ },
+ {
+  "name": "split-flap-board",
+  "blurb": "A mechanical split-flap board, the kind that hangs in stations. Click it and every tile riffles through its flaps to the next result, rows cascading left to right, each tile landing on its own beat like a real drum.",
+  "plugins": [
+   "CustomEase"
+  ],
+  "three": false,
+  "scroll": false,
+  "durations": [],
+  "named": [
+   "back.out(2)",
+   "expo.out",
+   "power1.in",
+   "power1.out",
+   "power2.in",
+   "power2.out"
+  ],
+  "custom": [
+   "M0,0 C0.3,0.9 0.1,1 1,1",
+   "M0,0 C0.7,0 0.16,1 1,1"
+  ],
+  "preview": false
+ },
+ {
+  "name": "stacking-cards",
+  "blurb": "A stack of photo cards that holds the screen while you scroll. Each new card slides up through a fixed frame and covers the last one, which shrinks back, tilts and sinks out of the way underneath it. A small counter at the bottom of the frame keeps your place, and a click on it jumps to any card.",
+  "plugins": [
+   "ScrollTrigger",
+   "CustomEase"
+  ],
+  "three": false,
+  "scroll": true,
+  "durations": [
+   1000
+  ],
+  "named": [
+   "annnimate",
+   "none"
+  ],
+  "custom": [
+   "M0,0 C0.3,0.9 0.1,1 1,1"
+  ],
+  "preview": false
+ },
+ {
+  "name": "text-reveal",
+  "blurb": "Text comes in word by word or letter by letter as you scroll. Good for hero headlines that need some weight.",
+  "plugins": [
+   "ScrollTrigger",
+   "SplitText"
+  ],
+  "three": false,
+  "scroll": true,
+  "durations": [
+   400,
+   600,
+   800
+  ],
+  "named": [
+   "expo.out"
+  ],
+  "custom": [],
+  "preview": false
+ },
+ {
+  "name": "two-level-drawer",
+  "blurb": "",
+  "plugins": [],
+  "three": false,
+  "scroll": false,
+  "durations": [],
+  "named": [],
+  "custom": [],
+  "preview": false
+ }
+]

@@ -454,6 +454,36 @@
       "stage": "predeploy"
     },
     {
+      "id": "SEC-02",
+      "title": "the shared mail credential stays internal",
+      "priority": "P0",
+      "group": "every site",
+      "status": "auto",
+      "details": [
+        "Why it matters: the contact form's mail account is a shared internal resource. Reusing it across sites we build and operate ourselves is fine. Handing it to a client, an external operator, or a repository we do not control is not, and the way it gets handed over is by being committed.",
+        "",
+        "Check:",
+        "",
+        "- The six mail values live in a local env file or a deployment variable, never in a tracked file.",
+        "- Every `.env*.local` that holds them is git-ignored, so staging everything cannot publish them.",
+        "- `.env.example` documents shape only, with the placeholders from the recipe.",
+        "- No tracked file carries a credential shape: an AWS access key id, an SES SMTP endpoint, or an assigned `MAIL_PASS`.",
+        "",
+        "The automated check reads the live values from the environment and from the local env files, then searches every tracked file for them, so it searches for this key rather than guessing what a key looks like. It fails when it examined no files.",
+        "",
+        "Rotate the credential when it has been committed, pasted into a log or transcript, or shared outside the team."
+      ],
+      "files": [
+        ".env.example",
+        "src/lib/contact-delivery.ts",
+        "scripts/checks/internal-mail-credential.ts"
+      ],
+      "check": "internal-mail-credential",
+      "recipe": "docs/recipes/contact.md",
+      "stage": "predeploy",
+      "owner": "agent"
+    },
+    {
       "id": "LEGAL-01",
       "title": "legal content describes the real site",
       "priority": "P0",

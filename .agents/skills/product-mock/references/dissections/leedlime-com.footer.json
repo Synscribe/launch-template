@@ -1,0 +1,674 @@
+{
+  "pageHeight": 11348,
+  "linkCount": 87,
+  "chosen": {
+    "tag": "footer",
+    "cls": "w-full border-none border-border bg-back",
+    "byFallback": false,
+    "fromBottom": 0,
+    "candidates": 1
+  },
+  "footer": {
+    "height": 860,
+    "share": 7.6,
+    "width": 1238,
+    "widthShare": 0.86
+  },
+  "wordmark": {
+    "inFooter": {
+      "px": 24,
+      "text": "Leedlime",
+      "family": "Inter Sans",
+      "weight": "400",
+      "em": 0
+    },
+    "biggestHeadingOnPage": {
+      "px": 72,
+      "text": "Stop guessing who your next customer"
+    },
+    "ratio": 0.33
+  },
+  "columns": {
+    "count": 3,
+    "looseLinks": 72,
+    "widths": [
+      227
+    ],
+    "sameWidth": true,
+    "detail": [
+      {
+        "items": 7,
+        "width": 227,
+        "x": 546,
+        "gaps": [
+          24,
+          24,
+          24,
+          24,
+          24,
+          24
+        ],
+        "medianGap": 24,
+        "heading": "Product"
+      },
+      {
+        "items": 4,
+        "width": 227,
+        "x": 805,
+        "gaps": [
+          24,
+          24,
+          24
+        ],
+        "medianGap": 24,
+        "heading": "Company"
+      },
+      {
+        "items": 4,
+        "width": 227,
+        "x": 1064,
+        "gaps": [
+          24,
+          24,
+          24
+        ],
+        "medianGap": 24,
+        "heading": "Legal"
+      }
+    ],
+    "track": {
+      "display": "block",
+      "cols": "none",
+      "gap": "normal"
+    }
+  },
+  "rhythm": {
+    "medianGaps": [
+      24,
+      24,
+      24
+    ]
+  },
+  "ground": {
+    "body": "rgb(249, 248, 246)",
+    "footer": "rgb(249, 248, 246)",
+    "changes": false
+  },
+  "legal": {
+    "text": "\u00a9 2026 Leedlime. Crafted with \ud83d\udc9a by WilloScreens",
+    "px": 14,
+    "ownBorder": false,
+    "ownGround": false,
+    "widthShare": 0.24
+  },
+  "images": [
+    {
+      "tag": "img",
+      "box": "24\u00d724",
+      "ratio": 1,
+      "share": 0.02,
+      "objectFit": "fill",
+      "role": "link/logo"
+    },
+    {
+      "tag": "svg",
+      "box": "20\u00d720",
+      "ratio": 1,
+      "share": 0.01,
+      "objectFit": "fill",
+      "role": "link/logo"
+    },
+    {
+      "tag": "svg",
+      "box": "20\u00d720",
+      "ratio": 1,
+      "share": 0.01,
+      "objectFit": "fill",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "89\u00d724",
+      "ratio": 3.7,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "89\u00d724",
+      "ratio": 3.7,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "134\u00d724",
+      "ratio": 5.59,
+      "share": 0.09,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "76\u00d724",
+      "ratio": 3.16,
+      "share": 0.05,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "93\u00d724",
+      "ratio": 3.85,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "82\u00d724",
+      "ratio": 3.41,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "83\u00d724",
+      "ratio": 3.45,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "79\u00d724",
+      "ratio": 3.28,
+      "share": 0.05,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "95\u00d724",
+      "ratio": 3.94,
+      "share": 0.07,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "92\u00d724",
+      "ratio": 3.83,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "77\u00d724",
+      "ratio": 3.22,
+      "share": 0.05,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "118\u00d724",
+      "ratio": 4.91,
+      "share": 0.08,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "93\u00d724",
+      "ratio": 3.87,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "92\u00d724",
+      "ratio": 3.85,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "100\u00d724",
+      "ratio": 4.15,
+      "share": 0.07,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "91\u00d724",
+      "ratio": 3.8,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "92\u00d724",
+      "ratio": 3.81,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "97\u00d724",
+      "ratio": 4.06,
+      "share": 0.07,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "80\u00d724",
+      "ratio": 3.32,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "76\u00d724",
+      "ratio": 3.16,
+      "share": 0.05,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "76\u00d724",
+      "ratio": 3.16,
+      "share": 0.05,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "68\u00d724",
+      "ratio": 2.84,
+      "share": 0.05,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "89\u00d724",
+      "ratio": 3.7,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "89\u00d724",
+      "ratio": 3.7,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "134\u00d724",
+      "ratio": 5.59,
+      "share": 0.09,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "76\u00d724",
+      "ratio": 3.16,
+      "share": 0.05,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "93\u00d724",
+      "ratio": 3.85,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "82\u00d724",
+      "ratio": 3.41,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "83\u00d724",
+      "ratio": 3.45,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "79\u00d724",
+      "ratio": 3.28,
+      "share": 0.05,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "95\u00d724",
+      "ratio": 3.94,
+      "share": 0.07,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "92\u00d724",
+      "ratio": 3.83,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "77\u00d724",
+      "ratio": 3.22,
+      "share": 0.05,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "118\u00d724",
+      "ratio": 4.91,
+      "share": 0.08,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "93\u00d724",
+      "ratio": 3.87,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "92\u00d724",
+      "ratio": 3.85,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "100\u00d724",
+      "ratio": 4.15,
+      "share": 0.07,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "91\u00d724",
+      "ratio": 3.8,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "92\u00d724",
+      "ratio": 3.81,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "97\u00d724",
+      "ratio": 4.06,
+      "share": 0.07,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "80\u00d724",
+      "ratio": 3.32,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "76\u00d724",
+      "ratio": 3.16,
+      "share": 0.05,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "76\u00d724",
+      "ratio": 3.16,
+      "share": 0.05,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "68\u00d724",
+      "ratio": 2.84,
+      "share": 0.05,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "89\u00d724",
+      "ratio": 3.7,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "89\u00d724",
+      "ratio": 3.7,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "134\u00d724",
+      "ratio": 5.59,
+      "share": 0.09,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "76\u00d724",
+      "ratio": 3.16,
+      "share": 0.05,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "93\u00d724",
+      "ratio": 3.85,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "82\u00d724",
+      "ratio": 3.41,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "83\u00d724",
+      "ratio": 3.45,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "79\u00d724",
+      "ratio": 3.28,
+      "share": 0.05,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "95\u00d724",
+      "ratio": 3.94,
+      "share": 0.07,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "92\u00d724",
+      "ratio": 3.83,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "77\u00d724",
+      "ratio": 3.22,
+      "share": 0.05,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "118\u00d724",
+      "ratio": 4.91,
+      "share": 0.08,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "93\u00d724",
+      "ratio": 3.87,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "92\u00d724",
+      "ratio": 3.85,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "100\u00d724",
+      "ratio": 4.15,
+      "share": 0.07,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "91\u00d724",
+      "ratio": 3.8,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "92\u00d724",
+      "ratio": 3.81,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "97\u00d724",
+      "ratio": 4.06,
+      "share": 0.07,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "80\u00d724",
+      "ratio": 3.32,
+      "share": 0.06,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "76\u00d724",
+      "ratio": 3.16,
+      "share": 0.05,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "76\u00d724",
+      "ratio": 3.16,
+      "share": 0.05,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "68\u00d724",
+      "ratio": 2.84,
+      "share": 0.05,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "1238\u00d7248",
+      "ratio": 5,
+      "share": 0.86,
+      "objectFit": "cover",
+      "role": "band"
+    }
+  ],
+  "types": [
+    "19\u00d7 Inter Sans 14px w400 0em \u2014 \"How it works\"",
+    "3\u00d7 ui-monospace 11px w400 0.12em \u2014 \"Product\"",
+    "1\u00d7 Inter Sans 24px w400 0em \u2014 \"Leedlime\"",
+    "1\u00d7 Inter Sans 16px w300 0em \u2014 \"Know exactly who to reach ou\"",
+    "1\u00d7 Inter Sans 14px w500 0em \u2014 \"Start free trial \u2192\""
+  ],
+  "_url": "https://leedlime.com/"
+}
