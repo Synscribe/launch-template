@@ -1,0 +1,1553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>multi-level-drawer-menu</title>
+<style>
+  /* bench chrome only -- nothing here overrides the component's own CSS */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scrollbar-width: thin; }
+  body {
+    margin: 0; background: #fff; color: #17171a;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    min-height: 100%;
+  }
+  .anm-room { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+</style>
+<style>
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/Switzer-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Serif';
+  src: url('/fonts/geist-serif/GeistSerif-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+.mldm_wrap {
+  --mldm-bg: #f2f2ef;
+  --mldm-tile: #fafaf8;
+  --mldm-tile-2: #e8e8e4;
+  --mldm-fg: #141314;
+  --mldm-grey: #9a9a96;
+  --mldm-line: rgba(20, 19, 20, 0.12);
+  --mldm-focus: rgba(16, 16, 16, 0.3);
+  --mldm-accent: #33452d;
+  --mldm-on-accent: #dee1da;
+  --mldm-margin: clamp(20px, 2.8vw, 48px);
+  --mldm-gutter: clamp(12px, 1.4vw, 24px);
+  --mldm-col: calc((100% - 2 * var(--mldm-margin, 40px) - 11 * var(--mldm-gutter, 20px)) / 12);
+  --mldm-display: clamp(40px, 4.2vw, 80px);
+  --mldm-label: clamp(18px, 1.4vw, 28px);
+  --mldm-sans: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mldm-serif: 'Geist Serif', Georgia, serif;
+  --mldm-ease: cubic-bezier(0.3, 0.9, 0.1, 1);
+
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--mldm-bg, #f2f2ef);
+  font-family: var(--mldm-sans, 'Switzer', sans-serif);
+  letter-spacing: -0.02em;
+  -webkit-font-smoothing: antialiased;
+  color: var(--mldm-fg, #141314);
+}
+
+.mldm_page {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: var(--mldm-bg, #f2f2ef);
+  overflow: hidden;
+}
+
+.mldm_page_hero {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 7rem var(--mldm-margin, 40px) 4rem var(--mldm-margin, 40px);
+  box-sizing: border-box;
+  display: flex;
+  align-items: stretch;
+}
+
+.mldm_page_inner {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--mldm-gutter, 20px);
+  width: 100%;
+  align-items: end;
+}
+
+.mldm_page_text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  grid-column: 1 / 6;
+}
+
+.mldm_page_eyebrow {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--mldm-grey, #9a9a96);
+}
+
+.mldm_page_heading {
+  margin: 0;
+  font-family: var(--mldm-serif, Georgia, serif);
+  font-size: var(--mldm-display, 60px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  color: var(--mldm-fg, #141314);
+}
+
+.mldm_page_heading_line {
+  display: block;
+}
+
+.mldm_page_heading_dim {
+  color: var(--mldm-grey, #9a9a96);
+}
+
+.mldm_page_sub {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  color: var(--mldm-grey, #9a9a96);
+  max-width: 36ch;
+  line-height: 1.35;
+}
+
+.mldm_page_sub b {
+  font-weight: 400;
+  color: var(--mldm-fg, #141314);
+}
+
+.mldm_page_poster {
+  position: relative;
+  align-self: end;
+  grid-column: 7 / 13;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: var(--mldm-tile-2, #e8e8e4);
+}
+
+.mldm_page_poster_img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 60%;
+  display: block;
+}
+
+.mldm_logo {
+  position: absolute;
+  top: 1.75rem;
+  left: var(--mldm-margin, 40px);
+  z-index: 50;
+  display: inline-block;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--mldm-fg, #141314);
+  white-space: nowrap;
+  pointer-events: none;
+  will-change: color;
+}
+
+.mldm_toggle {
+  position: absolute;
+  top: 1.75rem;
+  right: var(--mldm-margin, 40px);
+  z-index: 200;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+  color: var(--mldm-fg, #141314);
+  will-change: color;
+}
+
+.mldm_toggle_label_wrap {
+  position: relative;
+  display: block;
+  width: 3em;
+  height: 1em;
+  font-size: 15px;
+  line-height: 1;
+  overflow: hidden;
+  text-align: left;
+}
+
+.mldm_toggle_label_track {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  will-change: transform;
+}
+
+.mldm_toggle_label {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  height: 1em;
+  white-space: nowrap;
+  user-select: none;
+  color: inherit;
+}
+
+.mldm_toggle_icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  pointer-events: none;
+}
+
+.mldm_toggle_line {
+  position: absolute;
+  display: block;
+  width: 1rem;
+  height: 1.5px;
+  background-color: currentColor;
+  border-radius: 2px;
+  transform-origin: center;
+  will-change: transform, background-color;
+}
+
+.mldm_overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: transparent;
+  pointer-events: none;
+}
+
+.mldm_overlay[aria-hidden="false"] {
+  pointer-events: auto;
+}
+
+/* Dim - darkens the page underneath; sits below trigger + panels. Click closes. */
+.mldm_scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: rgba(18, 18, 18, 0.55);
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.mldm_panel {
+  position: absolute;
+  z-index: 3;
+  top: 1rem;
+  bottom: 1rem;
+  background-color: var(--mldm-tile, #fafaf8);
+  border-radius: 8px;
+  overflow: hidden;
+  clip-path: inset(0% 100% 0% 0% round 8px);
+  will-change: clip-path;
+}
+
+.mldm_panel_inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 2.5rem 2.5rem 2.5rem 2.5rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.mldm_panel_primary {
+  left: var(--mldm-margin, 40px);
+  width: 420px;
+}
+
+.mldm_panel_secondary {
+  left: calc(var(--mldm-margin, 40px) + 420px + 0.5rem);
+  width: 280px;
+}
+
+.mldm_back {
+  display: none;
+  position: absolute;
+  top: 1.5rem;
+  left: 2.5rem;
+  z-index: 5;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem 0;
+  font-family: inherit;
+  color: var(--mldm-fg, #141314);
+}
+
+.mldm_back_icon {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-top: 1.25px solid currentColor;
+  border-left: 1.25px solid currentColor;
+  transform: rotate(-45deg);
+  flex-shrink: 0;
+  margin-right: 0.25rem;
+}
+
+.mldm_back_label {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.mldm_list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mldm_item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--mldm-line, rgba(20, 19, 20, 0.12));
+  counter-increment: mldm-i;
+}
+
+.mldm_item::after {
+  content: counter(mldm-i, decimal-leading-zero);
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--mldm-grey, #9a9a96);
+}
+
+.mldm_list {
+  counter-reset: mldm-i;
+}
+
+.mldm_primary_nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.mldm_primary_nav .mldm_list {
+  gap: 0;
+}
+
+.mldm_primary_nav .mldm_item {
+  padding: 14px 0;
+}
+
+.mldm_primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  color: var(--mldm-grey, #9a9a96);
+  text-align: left;
+  font-family: inherit;
+}
+
+.mldm_primary_dot {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--mldm-fg, #141314);
+  transform: translate(0, -50%) scale(0);
+  transform-origin: center;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.mldm_primary_label {
+  display: inline-block;
+  font-family: var(--mldm-serif, Georgia, serif);
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  color: inherit;
+  will-change: transform, color;
+}
+
+.mldm_primary:hover {
+  color: var(--mldm-fg, #141314);
+}
+
+.mldm_explore {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--mldm-fg, #141314);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.35s var(--mldm-ease, cubic-bezier(0.3, 0.9, 0.1, 1));
+}
+
+.mldm_explore:hover {
+  color: var(--mldm-grey, #9a9a96);
+}
+
+.mldm_cards {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.mldm_card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--mldm-fg, #141314);
+}
+
+.mldm_card_media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: var(--mldm-tile-2, #e8e8e4);
+}
+
+.mldm_card_img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  will-change: transform;
+}
+
+.mldm_card_label {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--mldm-fg, #141314);
+}
+
+.mldm_footer_nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.mldm_footer_link {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--mldm-grey, #9a9a96);
+  text-decoration: none;
+  transition: color 0.35s var(--mldm-ease, cubic-bezier(0.3, 0.9, 0.1, 1));
+}
+
+.mldm_footer_link:hover {
+  color: var(--mldm-fg, #141314);
+}
+
+.mldm_sublist_stack {
+  position: relative;
+  width: 100%;
+  flex: 1;
+}
+
+.mldm_sublist {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.mldm_sublist_active {
+  visibility: visible;
+  pointer-events: auto;
+  position: relative;
+}
+
+.mldm_sublist .mldm_list {
+  gap: 0;
+}
+
+.mldm_sublist .mldm_item {
+  padding: 6px 0;
+}
+
+.mldm_sublink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem 0;
+  color: var(--mldm-grey, #9a9a96);
+  text-align: left;
+  font-family: inherit;
+  flex: 1;
+}
+
+.mldm_sublink_dot {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  display: inline-block;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  background-color: var(--mldm-fg, #141314);
+  transform: translate(0, -50%) scale(0);
+  transform-origin: center;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.mldm_sublink_label {
+  display: inline-block;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: inherit;
+  will-change: transform, color;
+}
+
+.mldm_sublink:hover {
+  color: var(--mldm-fg, #141314);
+}
+
+.mldm_sub_explore {
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--mldm-fg, #141314);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.35s var(--mldm-ease, cubic-bezier(0.3, 0.9, 0.1, 1));
+}
+
+.mldm_sub_explore:hover {
+  color: var(--mldm-grey, #9a9a96);
+}
+
+.mldm_toggle:focus-visible,
+.mldm_back:focus-visible,
+.mldm_primary:focus-visible,
+.mldm_sublink:focus-visible,
+.mldm_explore:focus-visible,
+.mldm_sub_explore:focus-visible,
+.mldm_card:focus-visible,
+.mldm_footer_link:focus-visible {
+  outline: 1px solid var(--mldm-focus, rgba(16, 16, 16, 0.3));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mldm_card_img {
+    transition: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .mldm_panel_primary {
+    width: 360px;
+  }
+
+  .mldm_panel_secondary {
+    left: calc(var(--mldm-margin, 20px) + 360px + 0.5rem);
+    width: 240px;
+  }
+
+  .mldm_primary_label {
+    font-size: 26px;
+  }
+
+  .mldm_sublink_label {
+    font-size: 18px;
+  }
+
+  .mldm_page_hero {
+    padding: 6rem var(--mldm-margin, 20px) 2rem var(--mldm-margin, 20px);
+  }
+}
+
+@media (max-width: 767px) {
+  /* Push panels below the fixed header so the logo + trigger don't overlap */
+  .mldm_panel {
+    top: 5rem;
+  }
+
+  /* Both panels share the exact same left/right/width on mobile.
+     Panel 2 sits on top of panel 1 (higher z-index) as a drill-down overlay. */
+  .mldm_panel_primary {
+    left: var(--mldm-margin, 20px);
+    right: var(--mldm-margin, 20px);
+    width: auto;
+    max-width: none;
+    z-index: 3;
+  }
+
+  .mldm_panel_secondary {
+    left: var(--mldm-margin, 20px);
+    right: var(--mldm-margin, 20px);
+    width: auto;
+    /* slide-in initial state - shift by full viewport width so panel 2 is
+       guaranteed fully off-screen regardless of viewport size (translateX 100%
+       alone would leave a 1rem sliver visible due to the left offset) */
+    clip-path: inset(0% 0% 0% 0% round 8px);
+    transform: translateX(100vw);
+    z-index: 20;
+  }
+
+  .mldm_panel_secondary .mldm_panel_inner {
+    padding-top: 4.5rem;
+  }
+
+  .mldm_back {
+    display: inline-flex;
+  }
+
+  .mldm_page_hero {
+    padding: 5rem var(--mldm-margin, 20px) 1.5rem var(--mldm-margin, 20px);
+  }
+
+  .mldm_page_inner {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2rem;
+  }
+
+  .mldm_page_text,
+  .mldm_page_poster {
+    grid-column: 1;
+  }
+
+  .mldm_logo {
+    top: 1.25rem;
+  }
+
+  .mldm_toggle {
+    top: 1.25rem;
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="anm-room">
+<!-- Demo images are from Arqe (arqe.ai). They are placeholders: swap them for your own before going live. Using them in your own product needs your own Arqe plan. -->
+<!-- Multi-Level Drawer Menu -->
+<!-- Cascading two-panel drawer: clip-path L→R reveal, hover-driven primary/sub active states, swapping stage image -->
+
+<div class="mldm_wrap" data-anm-multi-level-drawer-menu data-anm-duration="0.9" data-anm-ease="expo.out" data-anm-stagger="0.06" data-anm-panel-bg="#fafaf8">
+
+  <!-- Page content sits below the drawer; never transforms on open -->
+  <div class="mldm_page" data-anm-mldm-page>
+    <section class="mldm_page_hero">
+      <div class="mldm_page_inner">
+        <div class="mldm_page_text">
+          <p class="mldm_page_eyebrow">Spring routes / 03</p>
+          <h1 class="mldm_page_heading"><span class="mldm_page_heading_line">The shape</span> <span class="mldm_page_heading_line mldm_page_heading_dim">of distance.</span></h1>
+          <p class="mldm_page_sub">Objects and routes for the <b>long way home</b>.</p>
+        </div>
+        <div class="mldm_page_poster">
+          <img class="mldm_page_poster_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/landscape_golden-hills_01.jpg?width=960&amp;format=auto" alt="Misty golden hills under a pale sky" />
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Logo (left). Sits BELOW the drawer overlay so the drawer covers it on open. -->
+  <span class="mldm_logo" data-anm-mldm-logo>Merid</span>
+
+  <!-- Toggle (right). Sits ABOVE the drawer overlay so it stays clickable when open. -->
+  <button
+    class="mldm_toggle"
+    data-anm-mldm-toggle
+    aria-expanded="false"
+    aria-controls="mldm_overlay"
+    aria-label="Open navigation menu"
+  >
+    <span class="mldm_toggle_label_wrap">
+      <span class="mldm_toggle_label_track" data-anm-mldm-label-track>
+        <span class="mldm_toggle_label mldm_toggle_label_open" data-anm-mldm-label-open>Menu</span>
+        <span class="mldm_toggle_label mldm_toggle_label_close">Close</span>
+      </span>
+    </span>
+    <span class="mldm_toggle_icon" aria-hidden="true">
+      <span class="mldm_toggle_line mldm_toggle_line_top" data-anm-mldm-icon-top></span>
+      <span class="mldm_toggle_line mldm_toggle_line_bottom" data-anm-mldm-icon-bottom></span>
+    </span>
+  </button>
+
+  <!-- Drawer overlay — fixed full-viewport. Closed by default; clip-path reveals panels + stage L→R on open. -->
+  <div
+    class="mldm_overlay"
+    id="mldm_overlay"
+    data-anm-mldm-overlay
+    role="dialog"
+    aria-modal="true"
+    aria-label="Navigation"
+    aria-hidden="true"
+    inert
+  >
+    <!-- Scrim tinted with the sage page bg — tap to close -->
+    <button class="mldm_scrim" data-anm-mldm-scrim aria-label="Close menu" tabindex="-1"></button>
+
+    <!-- Panel 1 — primary categories. 32px margin from top/left/bottom. -->
+    <aside class="mldm_panel mldm_panel_primary" data-anm-mldm-panel data-anm-mldm-panel-level="1">
+      <div class="mldm_panel_inner">
+
+        <nav class="mldm_primary_nav" aria-label="Primary categories">
+          <ul class="mldm_list">
+            <li class="mldm_item">
+              <button
+                class="mldm_primary"
+                data-anm-mldm-primary
+                data-anm-mldm-target="running"
+                aria-expanded="false"
+              >
+                <span class="mldm_primary_dot" aria-hidden="true"></span>
+                <span class="mldm_primary_label">Rides</span>
+              </button>
+            </li>
+            <li class="mldm_item">
+              <button
+                class="mldm_primary"
+                data-anm-mldm-primary
+                data-anm-mldm-target="cycling"
+                aria-expanded="false"
+              >
+                <span class="mldm_primary_dot" aria-hidden="true"></span>
+                <span class="mldm_primary_label">Objects</span>
+              </button>
+            </li>
+            <li class="mldm_item">
+              <button
+                class="mldm_primary"
+                data-anm-mldm-primary
+                data-anm-mldm-target="tennis"
+                aria-expanded="false"
+              >
+                <span class="mldm_primary_dot" aria-hidden="true"></span>
+                <span class="mldm_primary_label">Journal</span>
+              </button>
+            </li>
+            <li class="mldm_item">
+              <button
+                class="mldm_primary"
+                data-anm-mldm-primary
+                data-anm-mldm-target="track"
+                aria-expanded="false"
+              >
+                <span class="mldm_primary_dot" aria-hidden="true"></span>
+                <span class="mldm_primary_label">About</span>
+              </button>
+            </li>
+          </ul>
+
+          <a class="mldm_explore" data-anm-mldm-secondary href="#">Explore all</a>
+        </nav>
+
+        <div class="mldm_cards">
+          <a class="mldm_card" data-anm-mldm-secondary href="#">
+            <span class="mldm_card_media">
+              <img class="mldm_card_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/landscape_ocean-wave_03.jpg?width=960&amp;format=auto" alt="A wave rolling in at dusk" />
+            </span>
+            <span class="mldm_card_label">The coast</span>
+          </a>
+          <a class="mldm_card" data-anm-mldm-secondary href="#">
+            <span class="mldm_card_media">
+              <img class="mldm_card_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/product_tennis-racket_03.jpg?width=960&amp;format=auto" alt="White racket on a wooden bench" />
+            </span>
+            <span class="mldm_card_label">Linea Lite</span>
+          </a>
+        </div>
+
+        <nav class="mldm_footer_nav" aria-label="Secondary">
+          <a class="mldm_footer_link" data-anm-mldm-secondary href="#">Clubs</a>
+          <a class="mldm_footer_link" data-anm-mldm-secondary href="#">Contact</a>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Panel 2 — subcategories. Stacked sublists, current one visible. -->
+    <aside class="mldm_panel mldm_panel_secondary" data-anm-mldm-panel data-anm-mldm-panel-level="2">
+      <button
+        class="mldm_back"
+        data-anm-mldm-back
+        aria-label="Back to primary categories"
+      >
+        <span class="mldm_back_icon" aria-hidden="true"></span>
+        <span class="mldm_back_label">Back</span>
+      </button>
+      <div class="mldm_panel_inner">
+
+        <div class="mldm_sublist_stack" data-anm-mldm-sublist-stack>
+
+          <div class="mldm_sublist mldm_sublist_active" data-anm-mldm-sublist data-anm-mldm-sublist-for="running" aria-hidden="false">
+            <ul class="mldm_list">
+              <li class="mldm_item">
+                <button class="mldm_sublink" data-anm-mldm-secondary-link>
+                  <span class="mldm_sublink_dot" aria-hidden="true"></span>
+                  <span class="mldm_sublink_label">Gravel</span>
+                </button>
+              </li>
+              <li class="mldm_item">
+                <button class="mldm_sublink" data-anm-mldm-secondary-link>
+                  <span class="mldm_sublink_dot" aria-hidden="true"></span>
+                  <span class="mldm_sublink_label">Road</span>
+                </button>
+              </li>
+              <li class="mldm_item">
+                <button class="mldm_sublink" data-anm-mldm-secondary-link>
+                  <span class="mldm_sublink_dot" aria-hidden="true"></span>
+                  <span class="mldm_sublink_label">Coast</span>
+                </button>
+              </li>
+              <li class="mldm_item">
+                <button class="mldm_sublink" data-anm-mldm-secondary-link>
+                  <span class="mldm_sublink_dot" aria-hidden="true"></span>
+                  <span class="mldm_sublink_label">Alpine</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mldm_sublist" data-anm-mldm-sublist data-anm-mldm-sublist-for="cycling" aria-hidden="true">
+            <ul class="mldm_list">
+              <li class="mldm_item">
+                <button class="mldm_sublink" data-anm-mldm-secondary-link>
+                  <span class="mldm_sublink_dot" aria-hidden="true"></span>
+                  <span class="mldm_sublink_label">Wheels</span>
+                </button>
+              </li>
+              <li class="mldm_item">
+                <button class="mldm_sublink" data-anm-mldm-secondary-link>
+                  <span class="mldm_sublink_dot" aria-hidden="true"></span>
+                  <span class="mldm_sublink_label">Rackets</span>
+                </button>
+              </li>
+              <li class="mldm_item">
+                <button class="mldm_sublink" data-anm-mldm-secondary-link>
+                  <span class="mldm_sublink_dot" aria-hidden="true"></span>
+                  <span class="mldm_sublink_label">Flasks</span>
+                </button>
+              </li>
+              <li class="mldm_item">
+                <button class="mldm_sublink" data-anm-mldm-secondary-link>
+                  <span class="mldm_sublink_dot" aria-hidden="true"></span>
+                  <span class="mldm_sublink_label">Clips</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mldm_sublist" data-anm-mldm-sublist data-anm-mldm-sublist-for="tennis" aria-hidden="true">
+            <ul class="mldm_list">
+              <li class="mldm_item">
+                <button class="mldm_sublink" data-anm-mldm-secondary-link>
+                  <span class="mldm_sublink_dot" aria-hidden="true"></span>
+                  <span class="mldm_sublink_label">Latest</span>
+                </button>
+              </li>
+              <li class="mldm_item">
+                <button class="mldm_sublink" data-anm-mldm-secondary-link>
+                  <span class="mldm_sublink_dot" aria-hidden="true"></span>
+                  <span class="mldm_sublink_label">Training</span>
+                </button>
+              </li>
+              <li class="mldm_item">
+                <button class="mldm_sublink" data-anm-mldm-secondary-link>
+                  <span class="mldm_sublink_dot" aria-hidden="true"></span>
+                  <span class="mldm_sublink_label">Care</span>
+                </button>
+              </li>
+              <li class="mldm_item">
+                <button class="mldm_sublink" data-anm-mldm-secondary-link>
+                  <span class="mldm_sublink_dot" aria-hidden="true"></span>
+                  <span class="mldm_sublink_label">Repairs</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mldm_sublist" data-anm-mldm-sublist data-anm-mldm-sublist-for="track" aria-hidden="true">
+            <ul class="mldm_list">
+              <li class="mldm_item">
+                <button class="mldm_sublink" data-anm-mldm-secondary-link>
+                  <span class="mldm_sublink_dot" aria-hidden="true"></span>
+                  <span class="mldm_sublink_label">Workshop</span>
+                </button>
+              </li>
+              <li class="mldm_item">
+                <button class="mldm_sublink" data-anm-mldm-secondary-link>
+                  <span class="mldm_sublink_dot" aria-hidden="true"></span>
+                  <span class="mldm_sublink_label">Ridge camp</span>
+                </button>
+              </li>
+              <li class="mldm_item">
+                <button class="mldm_sublink" data-anm-mldm-secondary-link>
+                  <span class="mldm_sublink_dot" aria-hidden="true"></span>
+                  <span class="mldm_sublink_label">Clubs</span>
+                </button>
+              </li>
+              <li class="mldm_item">
+                <button class="mldm_sublink" data-anm-mldm-secondary-link>
+                  <span class="mldm_sublink_dot" aria-hidden="true"></span>
+                  <span class="mldm_sublink_label">Contact</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+        <a class="mldm_sub_explore" data-anm-mldm-secondary href="#">Explore all</a>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  // Standard viewport gate: data-anm-disable="mobile,landscape,tablet,desktop".
+  function isDisabledOnViewport(el) {
+    const disable = el.dataset.anmDisable;
+    if (!disable) return false;
+    const breakpoints = {
+      mobile: '(max-width: 479px)',
+      landscape: '(orientation: landscape) and (max-width: 767px)',
+      tablet: '(max-width: 991px)',
+      desktop: '(min-width: 992px)',
+    };
+    return disable.split(',').some(function (v) {
+      const q = breakpoints[v.trim()];
+      return q && window.matchMedia(q).matches;
+    });
+  }
+
+  function initMultiLevelDrawerMenu(container) {
+    if (isDisabledOnViewport(container)) return null;
+
+    let toggle        = container.querySelector('[data-anm-mldm-toggle]');
+    let overlay       = container.querySelector('[data-anm-mldm-overlay]');
+    let scrim         = container.querySelector('[data-anm-mldm-scrim]');
+    let panel1        = container.querySelector('[data-anm-mldm-panel-level="1"]');
+    let panel2        = container.querySelector('[data-anm-mldm-panel-level="2"]');
+    let primaryNav    = container.querySelector('.mldm_primary_nav');
+    let primaries     = container.querySelectorAll('[data-anm-mldm-primary]');
+    let sublists      = container.querySelectorAll('[data-anm-mldm-sublist]');
+    let labelTrack    = container.querySelector('[data-anm-mldm-label-track]');
+    let labelOpen     = container.querySelector('[data-anm-mldm-label-open]');
+    let iconTop       = container.querySelector('[data-anm-mldm-icon-top]');
+    let iconBottom    = container.querySelector('[data-anm-mldm-icon-bottom]');
+    let logoEl        = container.querySelector('[data-anm-mldm-logo]');
+    let backBtn       = container.querySelector('[data-anm-mldm-back]');
+
+    function isMobile() {
+      return window.matchMedia('(max-width: 767px)').matches;
+    }
+
+    function setPanel2InitialState() {
+      if (isMobile()) {
+        // Shift by viewport width - guarantees panel 2 is fully off-screen
+        // regardless of viewport (xPercent 100 alone leaves a 1rem sliver
+        // visible because panel 2 has a 1rem left offset)
+        gsap.set(panel2, { clipPath: CLIP_VISIBLE, xPercent: 0, x: '100vw' });
+      } else {
+        gsap.set(panel2, { clipPath: CLIP_HIDDEN, xPercent: 0, x: 0 });
+      }
+    }
+
+    if (!toggle || !overlay || !panel1) return;
+
+    // --- Config ---------------------------------------------------------------
+    let duration  = parseFloat(container.dataset.anmDuration  || '0.9');
+    let ease      = container.dataset.anmEase                  || 'expo.out';
+    let stagger   = parseFloat(container.dataset.anmStagger   || '0.06');
+    let panelBg   = container.dataset.anmPanelBg               || '#ececec';
+
+    if (panel1) panel1.style.backgroundColor = panelBg;
+    if (panel2) panel2.style.backgroundColor = panelBg;
+
+    // --- Constants -----------------------------------------------------------
+    let HOVER_DUR        = 0.4;
+    let HOVER_EASE       = 'back.out';
+    let DOT_GAP_PRIMARY  = 12;
+    let DOT_GAP_SUB      = 10;
+    let ICON_BURGER_OFFSET = 3;
+    let PANEL_RADIUS     = 8;
+    let CLOSE_PANEL2_DELAY = 200; // ms - buffer when leaving panel 1 nav
+
+    // Clip-path with rounded corners so the reveal always shows a rounded edge
+    let CLIP_HIDDEN  = 'inset(0% 100% 0% 0% round ' + PANEL_RADIUS + 'px)';
+    let CLIP_VISIBLE = 'inset(0% 0% 0% 0% round '   + PANEL_RADIUS + 'px)';
+
+    let TOGGLE_DARK  = '#141314';
+    let TOGGLE_LIGHT = '#f2f2ef';
+
+    // --- State ----------------------------------------------------------------
+    let isOpen          = false;
+    let panel2Open      = false;
+    let activeSubId     = null;
+    let openTl          = null;
+    let closeTl         = null;
+    let panel2CloseTimer = null;
+
+    // --- Helpers --------------------------------------------------------------
+    function getSublistFor(id) {
+      return id ? container.querySelector('[data-anm-mldm-sublist][data-anm-mldm-sublist-for="' + id + '"]') : null;
+    }
+    function hasSublistFor(id) { return !!getSublistFor(id); }
+
+    function setActiveSublist(id) {
+      sublists.forEach(function (sl) {
+        let isMatch = sl.dataset.anmMldmSublistFor === id;
+        sl.classList.toggle('mldm_sublist_active', isMatch);
+        sl.setAttribute('aria-hidden', String(!isMatch));
+        sl.style.visibility    = isMatch ? 'visible' : 'hidden';
+        sl.style.pointerEvents = isMatch ? 'auto'    : 'none';
+      });
+      activeSubId = id;
+      primaries.forEach(function (btn) {
+        btn.setAttribute('aria-expanded', String(btn.dataset.anmMldmTarget === id));
+      });
+    }
+
+    function resetSubLinkVisuals(sublist) {
+      if (!sublist) return;
+      sublist.querySelectorAll('[data-anm-mldm-secondary-link]').forEach(function (item) {
+        let lbl = item.querySelector('.mldm_sublink_label');
+        let dot = item.querySelector('.mldm_sublink_dot');
+        if (lbl) gsap.set(lbl, { x: 0, opacity: 0 });
+        if (dot) gsap.set(dot, { scale: 0 });
+      });
+    }
+
+    function cancelPanel2CloseTimer() {
+      if (panel2CloseTimer) {
+        clearTimeout(panel2CloseTimer);
+        panel2CloseTimer = null;
+      }
+    }
+    function schedulePanel2Close() {
+      cancelPanel2CloseTimer();
+      panel2CloseTimer = setTimeout(function () {
+        panel2CloseTimer = null;
+        closePanel2();
+      }, CLOSE_PANEL2_DELAY);
+    }
+
+    // --- Hover (mirror fullscreen-slide-menu link hover) ---------------------
+    function attachPrimaryHover(btn) {
+      let dot = btn.querySelector('.mldm_primary_dot');
+      let lbl = btn.querySelector('.mldm_primary_label');
+      if (!dot || !lbl) return;
+      function enter() {
+        let offset = dot.offsetWidth + DOT_GAP_PRIMARY;
+        gsap.to(dot, { scale: 1,  duration: HOVER_DUR, ease: HOVER_EASE, overwrite: 'auto', force3D: true });
+        gsap.to(lbl, { x: offset, duration: HOVER_DUR, ease: HOVER_EASE, overwrite: 'auto', force3D: true });
+      }
+      function leave() {
+        gsap.to(dot, { scale: 0, duration: HOVER_DUR, ease: HOVER_EASE, overwrite: 'auto', force3D: true });
+        gsap.to(lbl, { x: 0,     duration: HOVER_DUR, ease: HOVER_EASE, overwrite: 'auto', force3D: true });
+      }
+      btn.addEventListener('mouseenter', enter);
+      btn.addEventListener('mouseleave', leave);
+    }
+
+    function attachSubHover(btn) {
+      let dot = btn.querySelector('.mldm_sublink_dot');
+      let lbl = btn.querySelector('.mldm_sublink_label');
+      if (!dot || !lbl) return;
+      function enter() {
+        let offset = dot.offsetWidth + DOT_GAP_SUB;
+        gsap.to(dot, { scale: 1,  duration: HOVER_DUR, ease: HOVER_EASE, overwrite: 'auto', force3D: true });
+        gsap.to(lbl, { x: offset, duration: HOVER_DUR, ease: HOVER_EASE, overwrite: 'auto', force3D: true });
+      }
+      function leave() {
+        gsap.to(dot, { scale: 0, duration: HOVER_DUR, ease: HOVER_EASE, overwrite: 'auto', force3D: true });
+        gsap.to(lbl, { x: 0,     duration: HOVER_DUR, ease: HOVER_EASE, overwrite: 'auto', force3D: true });
+      }
+      btn.addEventListener('mouseenter', enter);
+      btn.addEventListener('mouseleave', leave);
+    }
+
+    // --- Panel 2: open / close / swap content (hover-driven) -----------------
+    function openPanel2(targetId) {
+      cancelPanel2CloseTimer();
+      let sublist = getSublistFor(targetId);
+      if (!sublist) { closePanel2(); return; }
+      if (panel2Open && activeSubId === targetId) return;
+      if (panel2Open && activeSubId !== targetId) {
+        swapSublistContent(targetId);
+        return;
+      }
+      panel2Open = true;
+      setActiveSublist(targetId);
+      resetSubLinkVisuals(sublist);
+
+      if (isMobile()) {
+        gsap.to(panel2, {
+          x: 0,
+          duration: 0.5,
+          ease: 'expo.out',
+          easeReverse: true,
+          force3D: true,
+          overwrite: 'auto'
+        });
+      } else {
+        gsap.to(panel2, {
+          clipPath: CLIP_VISIBLE,
+          duration: 0.6,
+          ease: 'expo.out',
+          easeReverse: true,
+          force3D: true,
+          overwrite: 'auto'
+        });
+      }
+
+      let labels = sublist.querySelectorAll('.mldm_sublink_label');
+      gsap.fromTo(labels,
+        { opacity: 0, x: -16 },
+        {
+          opacity: 1, x: 0,
+          duration: 0.5,
+          stagger: stagger,
+          ease: 'expo.out',
+          easeReverse: true,
+          force3D: true,
+          overwrite: 'auto',
+          delay: 0.1
+        }
+      );
+    }
+
+    function closePanel2() {
+      cancelPanel2CloseTimer();
+      if (!panel2Open) return;
+      panel2Open = false;
+      if (isMobile()) {
+        gsap.to(panel2, {
+          x: '100vw',
+          duration: 0.4,
+          ease: 'expo.out',
+          force3D: true,
+          overwrite: 'auto'
+        });
+      } else {
+        gsap.to(panel2, {
+          clipPath: CLIP_HIDDEN,
+          duration: 0.45,
+          ease: 'expo.out',
+          force3D: true,
+          overwrite: 'auto'
+        });
+      }
+    }
+
+    function swapSublistContent(newId) {
+      let oldSublist = getSublistFor(activeSubId);
+      let newSublist = getSublistFor(newId);
+      if (!newSublist) return;
+
+      function showNew() {
+        setActiveSublist(newId);
+        resetSubLinkVisuals(newSublist);
+        let labels = newSublist.querySelectorAll('.mldm_sublink_label');
+        gsap.fromTo(labels,
+          { opacity: 0, x: -16 },
+          {
+            opacity: 1, x: 0,
+            duration: 0.45,
+            ease: 'expo.out',
+            easeReverse: true,
+            stagger: stagger,
+            force3D: true,
+            overwrite: 'auto'
+          }
+        );
+      }
+
+      if (oldSublist) {
+        let oldLabels = oldSublist.querySelectorAll('.mldm_sublink_label');
+        gsap.to(oldLabels, {
+          opacity: 0, x: -8,
+          duration: 0.18,
+          ease: 'expo.out',
+          stagger: stagger * 0.3,
+          overwrite: 'auto',
+          onComplete: showNew
+        });
+      } else {
+        showNew();
+      }
+    }
+
+    // --- Build paired open + close timelines ---------------------------------
+    function buildTimelines() {
+      if (openTl)  openTl.kill();
+      if (closeTl) closeTl.kill();
+
+      let primaryItems  = container.querySelectorAll('[data-anm-mldm-primary]');
+      let primaryLabels = container.querySelectorAll('.mldm_primary_label');
+      let explore       = container.querySelector('.mldm_explore');
+      let cards         = container.querySelectorAll('.mldm_card');
+      let footerLinks   = container.querySelectorAll('.mldm_footer_link');
+
+      let labelHeight = labelOpen ? labelOpen.offsetHeight : 16;
+      let trackOpenY  = -(labelHeight + 2);
+
+      let p1Extras = [];
+      if (explore) p1Extras.push(explore);
+      cards.forEach(function (c) { p1Extras.push(c); });
+      footerLinks.forEach(function (f) { p1Extras.push(f); });
+
+      let navAll = [].slice.call(primaryLabels).concat(p1Extras);
+
+      // --- OPEN TIMELINE ----------------------------------------------------
+      openTl = gsap.timeline({
+        paused: true,
+        defaults: { ease: ease, easeReverse: true, force3D: true },
+        onStart: function () {
+          overlay.removeAttribute('inert');
+          overlay.setAttribute('aria-hidden', 'false');
+          container.dispatchEvent(new CustomEvent('anm-mldm-open', { bubbles: true, detail: { container: container } }));
+        }
+      });
+
+      // Lock starting state at the very beginning of the timeline (panel 2 is
+      // initialized separately via setPanel2InitialState - different per viewport)
+      openTl.set(panel1, { clipPath: CLIP_HIDDEN });
+      openTl.set(scrim,            { opacity: 0 });
+      openTl.set(toggle,           { color: TOGGLE_DARK });
+      if (logoEl) openTl.set(logoEl, { color: TOGGLE_DARK });
+      openTl.set(labelTrack,       { y: 0 });
+      openTl.set(iconTop,          { y: -ICON_BURGER_OFFSET, rotation: 0 });
+      openTl.set(iconBottom,       { y:  ICON_BURGER_OFFSET, rotation: 0 });
+      primaryItems.forEach(function (btn) {
+        let dot = btn.querySelector('.mldm_primary_dot');
+        if (dot) openTl.set(dot, { scale: 0 });
+      });
+      openTl.set(navAll, { opacity: 0, x: -16 });
+
+      // Dim fades in
+      openTl.to(scrim, { opacity: 1, duration: duration * 0.75, data: { label: 'Dim fades in' } }, 0);
+      // Panel 1 clip reveal L->R (rounded corners)
+      openTl.to(panel1, { clipPath: CLIP_VISIBLE, duration: duration, data: { label: 'Panel sweeps open' } }, 0.05);
+      // Toggle + logo colors shift to light
+      openTl.to(toggle, { color: TOGGLE_LIGHT, duration: duration * 0.6, data: { label: 'Toggle shifts to light' } }, duration * 0.2);
+      if (logoEl) openTl.to(logoEl, { color: TOGGLE_LIGHT, duration: duration * 0.6, data: { label: 'Logo shifts to light' } }, duration * 0.2);
+      // Toggle label + icon morph
+      if (labelTrack)              openTl.to(labelTrack, { y: trackOpenY,      duration: duration * 0.55, data: { label: 'Label rolls to Close' } }, duration * 0.2);
+      if (iconTop && iconBottom) {
+        openTl.to(iconTop,    { y: 0, rotation: 45,  duration: duration * 0.6, data: { label: 'Icon morphs to an X' } }, duration * 0.2);
+        openTl.to(iconBottom, { y: 0, rotation: -45, duration: duration * 0.6, data: { label: 'Icon morphs to an X' } }, duration * 0.2);
+      }
+      // Primary labels - opacity + x stagger
+      openTl.to(primaryLabels, { opacity: 1, x: 0, duration: 0.55, stagger: stagger, data: { label: 'Menu items slide in' } }, duration * 0.35);
+      // Bottom-row extras
+      if (p1Extras.length) {
+        openTl.to(p1Extras, { opacity: 1, x: 0, duration: 0.55, stagger: stagger * 0.7, data: { label: 'Bottom row follows' } }, duration * 0.45);
+      }
+
+      // --- CLOSE TIMELINE ---------------------------------------------------
+      // Faster than open, nav items just fade out (no x animation)
+      let closeDur = duration * 0.55; // ~0.5s
+      closeTl = gsap.timeline({
+        paused: true,
+        defaults: { ease: 'expo.out', force3D: true },
+        onComplete: function () {
+          overlay.setAttribute('inert', '');
+          overlay.setAttribute('aria-hidden', 'true');
+          container.dispatchEvent(new CustomEvent('anm-mldm-close', { bubbles: true, detail: { container: container } }));
+        }
+      });
+
+      // Nav fades out fast (opacity only - no x reverse per design)
+      closeTl.to(navAll, {
+        opacity: 0,
+        duration: 0.15,
+        stagger: stagger * 0.3,
+        data: { label: 'Nav fades out fast' }
+      }, 0);
+      // Panel 1 clip back to hidden
+      closeTl.to(panel1, { clipPath: CLIP_HIDDEN, duration: closeDur, data: { label: 'Panel sweeps shut' } }, 0.05);
+      // Dim fades out
+      closeTl.to(scrim, { opacity: 0, duration: closeDur * 0.8, data: { label: 'Dim lifts' } }, 0.1);
+      // Toggle + logo colors back to dark
+      closeTl.to(toggle, { color: TOGGLE_DARK, duration: closeDur * 0.6, data: { label: 'Toggle back to dark' } }, 0.05);
+      if (logoEl) closeTl.to(logoEl, { color: TOGGLE_DARK, duration: closeDur * 0.6, data: { label: 'Logo back to dark' } }, 0.05);
+      // Toggle label + icon morph back
+      if (labelTrack)              closeTl.to(labelTrack, { y: 0, duration: closeDur * 0.55, data: { label: 'Label rolls to Menu' } }, 0.05);
+      if (iconTop && iconBottom) {
+        closeTl.to(iconTop,    { y: -ICON_BURGER_OFFSET, rotation: 0, duration: closeDur * 0.6, data: { label: 'Icon returns to burger' } }, 0.05);
+        closeTl.to(iconBottom, { y:  ICON_BURGER_OFFSET, rotation: 0, duration: closeDur * 0.6, data: { label: 'Icon returns to burger' } }, 0.05);
+      }
+    }
+
+    // --- Open / Close ---------------------------------------------------------
+    function open() {
+      if (isOpen) return;
+      isOpen = true;
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', 'Close navigation menu');
+      panel2Open = false;
+      activeSubId = null;
+      setPanel2InitialState();
+      buildTimelines();
+      if (closeTl) closeTl.pause(0);
+      openTl.restart();
+    }
+
+    function close() {
+      if (!isOpen) return;
+      isOpen = false;
+      closePanel2();
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open navigation menu');
+      if (document.hasFocus()) toggle.focus();
+      if (openTl)  openTl.pause();
+      if (closeTl) closeTl.restart();
+    }
+
+    function toggleMenu() { isOpen ? close() : open(); }
+
+    // --- Primary interactions: hover + click for keyboard parity -------------
+    primaries.forEach(function (btn) {
+      attachPrimaryHover(btn);
+
+      btn.addEventListener('mouseenter', function () {
+        if (!isOpen) return;
+        if (isMobile()) return; // mobile uses click, not hover
+        cancelPanel2CloseTimer();
+        let targetId = btn.dataset.anmMldmTarget;
+        if (targetId && hasSublistFor(targetId)) {
+          openPanel2(targetId);
+        } else {
+          schedulePanel2Close();
+        }
+      });
+
+      btn.addEventListener('click', function (e) {
+        if (!isOpen) return;
+        e.preventDefault();
+        cancelPanel2CloseTimer();
+        let targetId = btn.dataset.anmMldmTarget;
+        if (targetId && hasSublistFor(targetId)) {
+          openPanel2(targetId);
+        } else {
+          closePanel2();
+        }
+      });
+    });
+
+    if (backBtn) {
+      backBtn.addEventListener('click', function () {
+        if (!isOpen) return;
+        closePanel2();
+      });
+    }
+
+    container.querySelectorAll('[data-anm-mldm-secondary-link]').forEach(attachSubHover);
+
+    // Card hover -- JS-driven so it works in Webflow (parent:hover-child gets stripped)
+    container.querySelectorAll('.mldm_card').forEach(function (card) {
+      let img = card.querySelector('.mldm_card_img');
+      if (!img) return;
+      card.addEventListener('mouseenter', function () {
+        gsap.to(img, { scale: 1.04, duration: 0.6, ease: 'expo.out', overwrite: 'auto', force3D: true });
+      });
+      card.addEventListener('mouseleave', function () {
+        gsap.to(img, { scale: 1, duration: 0.6, ease: 'expo.out', overwrite: 'auto', force3D: true });
+      });
+    });
+
+    // Panel 1 nav: schedule close on leave unless heading into panel 2 (desktop only)
+    if (primaryNav) {
+      primaryNav.addEventListener('mouseleave', function (e) {
+        if (!isOpen || isMobile()) return;
+        if (panel2 && panel2.contains(e.relatedTarget)) return;
+        schedulePanel2Close();
+      });
+    }
+    // Panel 2: while cursor is inside, never close. Cancel any pending close on enter.
+    if (panel2) {
+      panel2.addEventListener('mouseenter', function () {
+        if (isMobile()) return;
+        cancelPanel2CloseTimer();
+      });
+      panel2.addEventListener('mouseleave', function (e) {
+        if (!isOpen || isMobile()) return;
+        if (primaryNav && primaryNav.contains(e.relatedTarget)) return;
+        schedulePanel2Close();
+      });
+    }
+
+    // --- Events ---------------------------------------------------------------
+    toggle.addEventListener('click', toggleMenu);
+    if (scrim) scrim.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isOpen) close();
+    });
+
+    // Debounced resize: if user crosses the mobile/desktop boundary while the
+    // drawer is closed, re-snap panel 2 to the right initial state for that
+    // viewport (clip-path on desktop, off-screen translate on mobile). While
+    // the drawer is open we just close it -- mid-flight viewport swaps are
+    // not worth the state complexity.
+    let resizeTimer;
+    let wasMobile = isMobile();
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        let nowMobile = isMobile();
+        if (nowMobile !== wasMobile) {
+          wasMobile = nowMobile;
+          if (isOpen) {
+            close();
+          } else {
+            setPanel2InitialState();
+          }
+        }
+      }, 150);
+    });
+
+    // Pause global timeline when tab is hidden so off-screen animation doesn't
+    // burn cycles. Restored on visibility.
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        gsap.globalTimeline.pause();
+      } else {
+        gsap.globalTimeline.resume();
+      }
+    });
+
+    // --- Initial closed state ------------------------------------------------
+    overlay.setAttribute('inert', '');
+    overlay.setAttribute('aria-hidden', 'true');
+    gsap.set(panel1, { clipPath: CLIP_HIDDEN });
+    setPanel2InitialState();
+    gsap.set(scrim,  { opacity: 0 });
+    gsap.set(toggle, { color: TOGGLE_DARK });
+    if (logoEl) gsap.set(logoEl, { color: TOGGLE_DARK });
+    gsap.set(labelTrack, { y: 0 });
+    gsap.set(iconTop,    { y: -ICON_BURGER_OFFSET, rotation: 0 });
+    gsap.set(iconBottom, { y:  ICON_BURGER_OFFSET, rotation: 0 });
+    sublists.forEach(function (sl) {
+      sl.classList.remove('mldm_sublist_active');
+      sl.setAttribute('aria-hidden', 'true');
+      sl.style.visibility = 'hidden';
+      sl.style.pointerEvents = 'none';
+    });
+
+    // --- Reduced motion -------------------------------------------------------
+    gsap.matchMedia().add('(prefers-reduced-motion: reduce)', function () {
+      gsap.globalTimeline.timeScale(20);
+    });
+
+    return {
+      open: open,
+      close: close,
+      toggle: toggleMenu,
+      // Timeline inspector demo (ADR-0011): open once, hold, close back to
+      // idle. Returns the open timeline.
+      demo: function () {
+        if (isOpen) return null;
+        open();
+        const handle = openTl;
+        setTimeout(function () { if (isOpen) close(); }, 2200);
+        return handle;
+      }
+    };
+  }
+
+  function waitForGSAP(cb, attempts) {
+    attempts = attempts || 0;
+    if (typeof gsap !== 'undefined') { cb(); return; }
+    if (attempts < 100) setTimeout(function () { waitForGSAP(cb, attempts + 1); }, 50);
+    else console.error('[Annnimate] gsap failed to load');
+  }
+
+  waitForGSAP(function () {
+    let instances = [];
+    document.querySelectorAll('[data-anm-multi-level-drawer-menu]').forEach(function (el) {
+      let api = initMultiLevelDrawerMenu(el);
+      if (api) instances.push(api);
+    });
+    window.Anm = window.Anm || {};
+    window.Anm.MultiLevelDrawerMenu = {
+      refresh: function () {
+        instances.length = 0;
+        document.querySelectorAll('[data-anm-multi-level-drawer-menu]').forEach(function (el) {
+          let api = initMultiLevelDrawerMenu(el);
+          if (api) instances.push(api);
+        });
+      },
+      open:  function () { instances.forEach(function (i) { i.open(); }); },
+      close: function () { instances.forEach(function (i) { i.close(); }); },
+      demo:  function () { return instances[0] ? instances[0].demo() : null; }
+    };
+  });
+
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arm 2 — AI Design Skills</title>
+<meta name="description" content="Mole submits every page you publish through three submitters, then waits for Google and Bing to confirm before it calls the page indexed.">
+<!--
+  ARM 2 — elayadesign/ai-design-skills, landing-page-design/SKILL.md, followed literally.
+  A1 intake answered from the Mole brief. A2 structure, A5 copy, A6 build order.
+  B1 Geist, no italics, cap semibold, named text styles, Tailwind scale.
+  B2 spacing scale only. B3 nested radius. B4 flat backgrounds, no one-sided borders,
+  dark greys from the permitted six. B5 hero gradient text + 680px caps.
+  B6 Phosphor icons. B7 base curve. B8 no invented facts. B9 states. B10 ship. B11 tagline reveal.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* B2 — the only spacing values on this page */
+  :root{
+    --s25:2px; --s50:4px; --s75:8px; --s100:12px; --s200:16px; --s300:24px;
+    --s400:32px; --s500:40px; --s600:48px; --s700:64px; --s800:80px; --s900:96px;
+    /* B4 — permitted dark backgrounds, nothing else */
+    --bg:#000000; --surface:#181818; --surface-2:#1F1F1F; --surface-3:#272727; --line:#313131;
+    --text:#FFFFFF; --text-2:#9B9B9B;
+    --curve:cubic-bezier(0.22,1,0.36,1); /* B7 base curve */
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font-family:Geist,sans-serif;font-weight:400;font-size:16px;line-height:24px;
+       -webkit-font-smoothing:antialiased;text-wrap:pretty}
+
+  /* B1 — named text styles. Defined once, applied by name. */
+  .heading-1{font-size:60px;line-height:1;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+  .heading-3{font-size:36px;line-height:40px;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+  .heading-5{font-size:24px;line-height:32px;font-weight:600;text-wrap:balance}
+  .heading-6{font-size:20px;line-height:28px;font-weight:600}
+  .title-3{font-size:16px;line-height:24px;font-weight:500}
+  .title-4{font-size:14px;line-height:20px;font-weight:500}
+  .body-3{font-size:16px;line-height:24px;font-weight:400;color:var(--text-2)}
+  .body-6{font-size:14px;line-height:20px;font-weight:400;color:var(--text-2)}
+  .button-md{font-size:16px;line-height:24px;font-weight:600}
+  .button-sm{font-size:14px;line-height:20px;font-weight:600}
+  .caption-5{font-size:12px;line-height:16px;font-weight:400;color:var(--text-2)}
+  .mono{font-family:"Geist Mono",monospace}
+
+  .skip{position:absolute;left:-9999px;top:var(--s200)}
+  .skip:focus{left:var(--s200);background:var(--surface-3);padding:var(--s75) var(--s100);border-radius:8px;z-index:60}
+  :focus-visible{outline:2px solid #FFFFFF;outline-offset:3px;border-radius:4px}
+
+  .wrap{max-width:1120px;margin:0 auto;padding:0 var(--s300)}
+
+  /* B7 navigation — floats off the top edge, sized to content, translucent over blur */
+  nav{position:fixed;top:var(--s200);left:50%;transform:translateX(-50%);z-index:50;
+      display:flex;align-items:center;gap:var(--s300);
+      background:rgba(24,24,24,.72);backdrop-filter:blur(16px);
+      border:1px solid var(--line);border-radius:16px;padding:var(--s75) var(--s100)}
+  nav a{color:var(--text-2);text-decoration:none;transition:color .3s var(--curve)}
+  nav a:hover{color:var(--text)}
+  nav a[aria-current="page"]{color:var(--text)}
+  .brand{display:flex;align-items:center;gap:var(--s75);color:var(--text)}
+  .dot{width:8px;height:8px;border-radius:8px;background:var(--text)}
+
+  /* B3 — nested radius. Outer 16px, 8px gap, inner 8px. */
+  .btn{display:inline-flex;align-items:center;gap:var(--s75);
+       padding:var(--s75) var(--s100);border-radius:8px;border:1px solid transparent;
+       text-decoration:none;cursor:pointer;
+       transition:transform .5s var(--curve),background-color .3s var(--curve),color .3s var(--curve)}
+  .btn-p{background:var(--text);color:#000}
+  .btn-p:hover{transform:translateY(-1px)}
+  .btn-p:active{transform:scale(.98)}
+  .btn-s{background:transparent;color:var(--text);border-color:var(--line)}
+  .btn-s:hover{background:var(--surface-2)}
+  .btn-s:active{transform:scale(.98)}
+
+  header.hero{padding:calc(var(--s900) + var(--s700)) 0 var(--s900);text-align:center}
+  .hero h1{max-width:680px;margin:0 auto var(--s300);
+           background:linear-gradient(90deg,#FFFFFF,#9B9B9B);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.sub{max-width:680px;margin:0 auto var(--s400)}
+  .ctas{display:flex;gap:var(--s100);justify-content:center;flex-wrap:wrap}
+  .proof{margin-top:var(--s300)}
+
+  section{padding:var(--s900) 0}
+  .eyebrow{color:var(--text-2);margin:0 0 var(--s100)}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s300);margin-top:var(--s600)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:var(--s300);
+        transition:background-color .3s var(--curve)}
+  .card:hover{background:var(--surface-2)}
+  .card h3{margin:var(--s200) 0 var(--s75)}
+  .card p{margin:0}
+  .icon{width:40px;height:40px;border-radius:8px;background:var(--surface-3);display:grid;place-items:center}
+  .icon svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.5}
+
+  /* B11 — the mandatory tagline reveal */
+  .tagline{text-align:center}
+  .tagline .line{max-width:680px;margin:0 auto}
+  .tagline .w{color:rgba(255,255,255,.3);transition:color .5s var(--curve)}
+  .tagline .w.on{color:#fff}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s300);margin-top:var(--s600);counter-reset:s}
+  .step{border:1px solid var(--line);border-radius:16px;padding:var(--s300);background:var(--surface)}
+  .step .n{color:var(--text-2);margin-bottom:var(--s200)}
+  .step p{margin:var(--s75) 0 0}
+
+  .faq{max-width:680px;margin:var(--s600) auto 0}
+  details{border-bottom:1px solid var(--line);padding:var(--s300) 0}
+  details summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:var(--s200);align-items:center}
+  details summary::-webkit-details-marker{display:none}
+  details summary .plus{color:var(--text-2);transition:transform .5s var(--curve)}
+  details[open] summary .plus{transform:rotate(45deg)}
+  details p{margin:var(--s200) 0 0}
+
+  .final{text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;
+         padding:var(--s800) var(--s300)}
+  .final h2{max-width:680px;margin:0 auto var(--s200)}
+  .final p{max-width:680px;margin:0 auto var(--s400)}
+
+  footer{border-top:1px solid var(--line);padding:var(--s500) 0;display:flex;justify-content:space-between;gap:var(--s300);flex-wrap:wrap}
+  footer a{color:var(--text-2);text-decoration:none}
+  footer a:hover{color:var(--text)}
+  .flinks{display:flex;gap:var(--s300)}
+
+  /* B7 — scroll reveals: rise 32px, fade, 700ms, once */
+  .reveal{opacity:0;transform:translateY(32px);transition:opacity .7s var(--curve),transform .7s var(--curve)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .tagline .w{color:#fff;transition:none}
+    *{transition-duration:.01ms !important}
+  }
+  @media(max-width:860px){
+    .cards,.steps{grid-template-columns:1fr}
+    .hero h1{font-size:36px;line-height:40px}
+    nav{gap:var(--s200)}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav aria-label="Primary">
+  <span class="brand title-4"><span class="dot"></span>Mole</span>
+  <a class="title-4" href="#how" aria-current="page">How it works</a>
+  <a class="title-4" href="#faq">FAQ</a>
+  <a class="btn btn-p button-sm" href="#start">Connect Search Console</a>
+</nav>
+
+<main id="main">
+
+  <header class="hero">
+    <div class="wrap">
+      <h1 class="heading-1">Every page you publish,<br>submitted and confirmed</h1>
+      <p class="sub body-3">Mole sends each new page through three submitters, then waits for Google and Bing to confirm it before calling the page indexed. Search Console takes about ten URLs a day. Mole takes up to 200.</p>
+      <div class="ctas">
+        <a class="btn btn-p button-md" href="#start">Connect Search Console</a>
+        <a class="btn btn-s button-md" href="#how">See how it works</a>
+      </div>
+      <p class="proof caption-5">Used by {{customer_count}} teams · {{proof_logo_strip}}</p>
+    </div>
+  </header>
+
+  <section id="problem">
+    <div class="wrap reveal">
+      <p class="eyebrow title-4">The gap</p>
+      <h2 class="heading-3">Publishing is not indexing, and nothing tells you which</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></div>
+          <h3 class="heading-6">The page is live and Google has never seen it</h3>
+          <p class="body-6">A published page sits on your site. That is not the same as a search engine having stored it. Nothing in your stack says which pages are in that gap.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/></svg></div>
+          <h3 class="heading-6">Ten a day, pasted one at a time</h3>
+          <p class="body-6">Search Console caps manual requests at roughly ten URLs a day. A launch of three hundred pages becomes a month of opening the same form.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+          <h3 class="heading-6">Sent is not the same as indexed</h3>
+          <p class="body-6">A successful submission means a request left the building. Whether the page was indexed is a separate question, and most tools stop at the first one.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- B11 mandatory tagline reveal. Words activate one at a time in reading order. -->
+  <section class="tagline">
+    <div class="wrap">
+      <h2 class="heading-3 line" id="tagline">Sent is not indexed. Mole waits for Google and Bing to say so before it moves a page to done.</h2>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap reveal">
+      <p class="eyebrow title-4">How it works</p>
+      <h2 class="heading-3">Three steps, and then it runs without you</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="n mono title-4">01</div>
+          <h3 class="heading-6">Connect</h3>
+          <p class="body-6">Google Search Console for submission, Bing Webmaster Tools for Bing status, and an IndexNow verification file on your site.</p>
+        </div>
+        <div class="step">
+          <div class="n mono title-4">02</div>
+          <h3 class="heading-6">Publish</h3>
+          <p class="body-6">Every page you publish goes to the Indexing API, IndexNow and Fast lane. The queue shows each page its position and when its turn comes.</p>
+        </div>
+        <div class="step">
+          <div class="n mono title-4">03</div>
+          <h3 class="heading-6">Read one list</h3>
+          <p class="body-6">Each URL carries its stage. Only the stalled ones ask for a person, each with the reason written in plain words.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proof">
+    <div class="wrap reveal">
+      <p class="eyebrow title-4">Proof</p>
+      <h2 class="heading-3">What customers say</h2>
+      <div class="cards">
+        <article class="card"><p class="body-6">{{testimonial_1}}</p><p class="caption-5" style="margin-top:var(--s200)">{{testimonial_1_name}}, {{testimonial_1_role}}</p></article>
+        <article class="card"><p class="body-6">{{testimonial_2}}</p><p class="caption-5" style="margin-top:var(--s200)">{{testimonial_2_name}}, {{testimonial_2_role}}</p></article>
+        <article class="card"><p class="body-6">{{testimonial_3}}</p><p class="caption-5" style="margin-top:var(--s200)">{{testimonial_3_name}}, {{testimonial_3_role}}</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap reveal">
+      <p class="eyebrow title-4">Questions</p>
+      <h2 class="heading-3">Before you connect anything</h2>
+      <div class="faq">
+        <details open><summary><span class="title-3">How is this different from Search Console?</span><span class="plus" aria-hidden="true">+</span></summary>
+          <p class="body-6">Search Console takes one URL at a time and caps you at about ten a day, then tells you nothing afterwards unless you go looking. Mole submits each published page through three submitters, then checks Google and Bing until they confirm it, and shows one list with the stage of every URL.</p></details>
+        <details><summary><span class="title-3">What are the three submitters?</span><span class="plus" aria-hidden="true">+</span></summary>
+          <p class="body-6">Fast lane and IndexNow both send within seconds of publishing. The Google Indexing API runs through a capped queue, so each URL shows its position in line and when it goes. A URL counts as requested only once a submitter confirms it sent, so a submitter that quietly fails shows as 2 of 3 rather than passing.</p></details>
+        <details><summary><span class="title-3">Does a submission mean the page is indexed?</span><span class="plus" aria-hidden="true">+</span></summary>
+          <p class="body-6">No. A submission is a request. Mole keeps the URL in Requested until Google or Bing confirms the page, which is why the two statuses are tracked separately.</p></details>
+        <details><summary><span class="title-3">What do I need to set up?</span><span class="plus" aria-hidden="true">+</span></summary>
+          <p class="body-6">Connect Google Search Console for your site and Bing Webmaster Tools for Bing status checks. IndexNow needs a verification file on your website. Then turn on automatic submission, or add page addresses yourself.</p></details>
+        <details><summary><span class="title-3">How many pages a day?</span><span class="plus" aria-hidden="true">+</span></summary>
+          <p class="body-6">Up to 200 URLs a day through Google, plus IndexNow and Fast lane, which send straight away and are not part of that count.</p></details>
+        <details><summary><span class="title-3">What does it cost?</span><span class="plus" aria-hidden="true">+</span></summary>
+          <p class="body-6">{{price}}</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="final reveal">
+        <h2 class="heading-3">Connect Search Console and watch one list instead of three</h2>
+        <p class="body-3">{{risk_reversal}}</p>
+        <a class="btn btn-p button-md" href="#start" id="start">Connect Search Console</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:var(--s300);flex-wrap:wrap;width:100%">
+    <span class="caption-5">© 2026 Mole</span>
+    <span class="flinks caption-5"><a href="#">Privacy policy</a><a href="#">Terms</a></span>
+  </div>
+</footer>
+
+<script>
+  // B7 — IntersectionObserver, never an unthrottled scroll listener. Reveal once.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // B11 — split the tagline into words and light them one at a time in reading order.
+    const t = document.getElementById('tagline');
+    t.innerHTML = t.textContent.trim().split(/\s+/)
+      .map(w => `<span class="w">${w}</span>`).join(' ');
+    const words = [...t.querySelectorAll('.w')];
+    const wo = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) {
+        const i = words.indexOf(e.target);
+        e.target.style.transitionDelay = (i % 6) * 40 + 'ms';
+        e.target.classList.add('on');
+        wo.unobserve(e.target);
+      }
+    }, { rootMargin: '0px 0px -35% 0px' });
+    words.forEach(w => wo.observe(w));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
+</script>
+</body>
+</html>

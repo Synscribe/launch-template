@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Footer Library</title>
+<style>
+  :root { --page:#fff; --pink:#15161a; --pdim:#6b7280; --pline:#e5e7eb; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --page:#0e0f12; --pink:#e8e8ea; --pdim:#9aa0a8; --pline:#24262c; } }
+  :root[data-theme="dark"] { --page:#0e0f12; --pink:#e8e8ea; --pdim:#9aa0a8; --pline:#24262c; }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--page); color:var(--pink);
+          font:15px/1.55 ui-sans-serif,system-ui,sans-serif }
+  header { padding:36px 28px 18px }
+  h1 { margin:0 0 8px; font-size:25px; font-weight:600; letter-spacing:-.01em }
+  .lede { color:var(--pdim); max-width:68ch; margin:0 }
+  .panel { position:sticky; top:0; z-index:40; background:var(--page);
+            border-top:1px solid var(--pline); border-bottom:1px solid var(--pline);
+            padding:16px 28px; display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center }
+  .tok { display:flex; align-items:center; gap:7px; font:12px ui-monospace,monospace }
+  .tok label { color:var(--pdim) }
+  .tok input[type=color] { width:28px; height:26px; padding:0; border:1px solid var(--pline);
+                            border-radius:5px; background:none; cursor:pointer }
+  .tok input[type=text] { font:12px ui-monospace,monospace; padding:5px 8px;
+                           border:1px solid var(--pline); border-radius:5px;
+                           background:var(--page); color:var(--pink); width:118px }
+  .tok input.wide { width:200px }
+  .tok input.xwide { width:265px }
+  .item { border-bottom:1px solid var(--pline) }
+  .meta { display:flex; gap:12px; align-items:baseline; flex-wrap:wrap;
+           padding:16px 28px 10px; font-size:13px }
+  .meta .n { font-family:ui-monospace,monospace; color:var(--pdim) }
+  .meta .name { font-weight:600; font-size:15px }
+  .meta a { color:var(--pdim) }
+  .meta .box { font-family:ui-monospace,monospace; color:var(--pdim) }
+  iframe { display:block; width:100%; border:0; background:transparent }
+</style></head><body>
+<header>
+  <h1>Footer Library</h1>
+  <p class="lede">14 footers cloned from live sites &mdash; their real markup, CSS, hover
+  states and keyframes. The name, the colours and the faces below are the only things
+  on these footers that are not theirs. Change them and every footer follows.</p>
+</header>
+<div class="panel" id="panel">
+  <span class="tok"><label for="company">company</label>
+    <input type="text" id="company" class="wide" value="Peekshifts"></span>
+  <span class="tok"><label for="tagline">tagline</label>
+    <input type="text" id="tagline" class="xwide" value="Every shift covered, before you ask."></span>
+  <span class="tok"><label>--ground</label><input type="color" data-token="--ground" value="#f2f1e9" title="the footer's own surface"><input type="text" data-token="--ground" value="reference" data-reference="reference" placeholder="reference"></span>
+  <span class="tok"><label>--ground-2</label><input type="color" data-token="--ground-2" value="#faf9f2" title="a secondary surface inside it"><input type="text" data-token="--ground-2" value="reference" data-reference="reference" placeholder="reference"></span>
+  <span class="tok"><label>--ink</label><input type="color" data-token="--ink" value="#2c2623" title="primary text"><input type="text" data-token="--ink" value="reference" data-reference="reference" placeholder="reference"></span>
+  <span class="tok"><label>--ink-2</label><input type="color" data-token="--ink-2" value="#6e675c" title="secondary text, dimmed links"><input type="text" data-token="--ink-2" value="reference" data-reference="reference" placeholder="reference"></span>
+  <span class="tok"><label>--line</label><input type="color" data-token="--line" value="#dbd9c9" title="borders and rules"><input type="text" data-token="--line" value="reference" data-reference="reference" placeholder="reference"></span>
+  <span class="tok"><label>--accent</label><input type="color" data-token="--accent" value="#8d4a22" title="the one colour it may shout with"><input type="text" data-token="--accent" value="reference" data-reference="reference" placeholder="reference"></span>
+  <span class="tok"><label>--sans</label><input type="text" class="wide" data-token="--sans" value="reference" data-reference="reference" placeholder="reference" title="the working face"></span>
+  <span class="tok"><label>--display</label><input type="text" class="wide" data-token="--display" value="reference" data-reference="reference" placeholder="reference" title="the display face"></span>
+</div>
+<section class="item" id="39bc-com">
+  <div class="meta"><span class="n">01</span><span class="name">39bc-com</span>
+    <a href="https://39-bc.com/" target="_blank" rel="noopener">live site &rarr;</a>
+    <span class="box">1440x648</span></div>
+  <iframe data-src="clones/39bc-com.html" title="39bc-com footer" scrolling="no"
+          style="height:648px"></iframe>
+</section>
+<section class="item" id="baba-com">
+  <div class="meta"><span class="n">02</span><span class="name">baba-com</span>
+    <a href="https://www.baba.com/" target="_blank" rel="noopener">live site &rarr;</a>
+    <span class="box">1440x611</span></div>
+  <iframe data-src="clones/baba-com.html" title="baba-com footer" scrolling="no"
+          style="height:611px"></iframe>
+</section>
+<section class="item" id="baseten-co">
+  <div class="meta"><span class="n">03</span><span class="name">baseten-co</span>
+    <a href="https://www.baseten.co/" target="_blank" rel="noopener">live site &rarr;</a>
+    <span class="box">1440x925</span></div>
+  <iframe data-src="clones/baseten-co.html" title="baseten-co footer" scrolling="no"
+          style="height:925px"></iframe>
+</section>
+<section class="item" id="cooldock-app">
+  <div class="meta"><span class="n">04</span><span class="name">cooldock-app</span>
+    <a href="https://cooldock.app/" target="_blank" rel="noopener">live site &rarr;</a>
+    <span class="box">1440x760</span></div>
+  <iframe data-src="clones/cooldock-app.html" title="cooldock-app footer" scrolling="no"
+          style="height:760px"></iframe>
+</section>
+<section class="item" id="getfernand-com">
+  <div class="meta"><span class="n">05</span><span class="name">getfernand-com</span>
+    <a href="https://getfernand.com" target="_blank" rel="noopener">live site &rarr;</a>
+    <span class="box">1440x417</span></div>
+  <iframe data-src="clones/getfernand-com.html" title="getfernand-com footer" scrolling="no"
+          style="height:417px"></iframe>
+</section>
+<section class="item" id="getmitra-com">
+  <div class="meta"><span class="n">06</span><span class="name">getmitra-com</span>
+    <a href="https://www.getmitra.com/" target="_blank" rel="noopener">live site &rarr;</a>
+    <span class="box">1440x506</span></div>
+  <iframe data-src="clones/getmitra-com.html" title="getmitra-com footer" scrolling="no"
+          style="height:506px"></iframe>
+</section>
+<section class="item" id="getnudge-info">
+  <div class="meta"><span class="n">07</span><span class="name">getnudge-info</span>
+    <a href="https://getnudge.info/" target="_blank" rel="noopener">live site &rarr;</a>
+    <span class="box">1440x1295</span></div>
+  <iframe data-src="clones/getnudge-info.html" title="getnudge-info footer" scrolling="no"
+          style="height:1295px"></iframe>
+</section>
+<section class="item" id="good-fella-com">
+  <div class="meta"><span class="n">08</span><span class="name">good-fella-com</span>
+    <a href="https://good-fella.com/" target="_blank" rel="noopener">live site &rarr;</a>
+    <span class="box">1440x1000</span></div>
+  <iframe data-src="clones/good-fella-com.html" title="good-fella-com footer" scrolling="no"
+          style="height:1000px"></iframe>
+</section>
+<section class="item" id="joinarlo-com">
+  <div class="meta"><span class="n">09</span><span class="name">joinarlo-com</span>
+    <a href="https://www.joinarlo.com/" target="_blank" rel="noopener">live site &rarr;</a>
+    <span class="box">1376x701</span></div>
+  <iframe data-src="clones/joinarlo-com.html" title="joinarlo-com footer" scrolling="no"
+          style="height:701px"></iframe>
+</section>
+<section class="item" id="leedlime-com">
+  <div class="meta"><span class="n">10</span><span class="name">leedlime-com</span>
+    <a href="https://leedlime.com/" target="_blank" rel="noopener">live site &rarr;</a>
+    <span class="box">1238x860</span></div>
+  <iframe data-src="clones/leedlime-com.html" title="leedlime-com footer" scrolling="no"
+          style="height:860px"></iframe>
+</section>
+<section class="item" id="luffu-com">
+  <div class="meta"><span class="n">11</span><span class="name">luffu-com</span>
+    <a href="https://luffu.com/" target="_blank" rel="noopener">live site &rarr;</a>
+    <span class="box">1440x292</span></div>
+  <iframe data-src="clones/luffu-com.html" title="luffu-com footer" scrolling="no"
+          style="height:292px"></iframe>
+</section>
+<section class="item" id="pengon-dev">
+  <div class="meta"><span class="n">12</span><span class="name">pengon-dev</span>
+    <a href="https://pengon.dev/" target="_blank" rel="noopener">live site &rarr;</a>
+    <span class="box">1440x755</span></div>
+  <iframe data-src="clones/pengon-dev.html" title="pengon-dev footer" scrolling="no"
+          style="height:755px"></iframe>
+</section>
+<section class="item" id="vansita-design">
+  <div class="meta"><span class="n">13</span><span class="name">vansita-design</span>
+    <a href="https://vansita.design/" target="_blank" rel="noopener">live site &rarr;</a>
+    <span class="box">1440x662</span></div>
+  <iframe data-src="clones/vansita-design.html" title="vansita-design footer" scrolling="no"
+          style="height:662px"></iframe>
+</section>
+<section class="item" id="withotter-com">
+  <div class="meta"><span class="n">14</span><span class="name">withotter-com</span>
+    <a href="https://withotter.com/" target="_blank" rel="noopener">live site &rarr;</a>
+    <span class="box">1440x574</span></div>
+  <iframe data-src="clones/withotter-com.html" title="withotter-com footer" scrolling="no"
+          style="height:574px"></iframe>
+</section>
+<script>
+  const TOKENS = ["--ground", "--ground-2", "--ink", "--ink-2", "--line", "--accent", "--sans", "--display"];
+  const frames = [...document.querySelectorAll("iframe")];
+
+  // Load each clone at a fresh address. The filename never changes, so a
+  // browser keeps serving the copy it cached the first time — which is why a
+  // rebuilt clone looked identical for a whole session while every check,
+  // which added its own ?v=, read the new file. The page must bust its own
+  // cache or the person is looking at history.
+  const stamp = Date.now();
+  frames.forEach((f) => {
+    const src = f.getAttribute("data-src");
+    if (src) f.setAttribute("src", src + "?v=" + stamp);
+  });
+
+  // Send only the tokens someone has actually CHANGED.
+  //
+  // The panel used to push its full palette into every frame on load, which
+  // overrode each clone's own :root — so baba's red footer in Söhne rendered
+  // cream in Georgia, and all fourteen footers came out looking like each
+  // other. The library's question is "this footer, as my company": until a
+  // brand guide says otherwise, the reference's own values are the right ones,
+  // and the panel speaks only when spoken to.
+  const readTokens = () => {
+    const t = {};
+    TOKENS.forEach((name) => {
+      const el = document.querySelector('[data-token="' + name + '"][type="text"]')
+              || document.querySelector('[data-token="' + name + '"]');
+      if (!el) return;
+      const v = (el.value || "").trim();
+      if (v && v !== (el.dataset.reference || "")) t[name] = v;
+    });
+    return t;
+  };
+
+  const brand = () => {
+    const company = document.getElementById("company").value || "Company";
+    // The domain follows the name. A footer still showing someone else's
+    // address would be the loudest leak on the page.
+    const domain = company.toLowerCase().replace(/[^a-z0-9]+/g, "-")
+                          .replace(/^-|-$/g, "") + ".com";
+    return { company: company, domain: domain,
+             tagline: document.getElementById("tagline").value || "",
+             tokens: readTokens() };
+  };
+
+  const apply = (frame) => {
+    try {
+      const w = frame.contentWindow;
+      if (w && typeof w.applyBrand === "function") w.applyBrand(brand());
+    } catch (e) { /* still loading; its own load handler will brand it */ }
+  };
+
+  const fit = (frame) => {
+    try {
+      const d = frame.contentDocument;
+      if (!d || !d.body) return;
+      // Measure the document rather than bake a height in: a footer's height
+      // moves with the name length and the viewport, and a stale number clips it.
+      const h = Math.max(d.body.scrollHeight, d.documentElement.scrollHeight);
+      if (h > 40) frame.style.height = h + "px";
+    } catch (e) { /* same-origin here, so this should not happen */ }
+  };
+
+  const refresh = () => frames.forEach((f) => { apply(f); setTimeout(() => fit(f), 60); });
+
+  frames.forEach((f) => {
+    f.addEventListener("load", () => { apply(f); fit(f); setTimeout(() => fit(f), 400); });
+    try {
+      if (f.contentDocument && f.contentDocument.readyState === "complete") { apply(f); fit(f); }
+    } catch (e) { /* not ready yet */ }
+  });
+
+  document.getElementById("panel").addEventListener("input", (e) => {
+    const el = e.target;
+    const name = el.dataset ? el.dataset.token : null;
+    if (name) {
+      // Keep the swatch and the hex field in step, whichever one was touched.
+      document.querySelectorAll('[data-token="' + name + '"]').forEach((twin) => {
+        if (twin !== el && twin.value !== el.value) twin.value = el.value;
+      });
+    }
+    refresh();
+  });
+  window.addEventListener("resize", () => frames.forEach(fit));
+  refresh();
+</script>
+</body></html>

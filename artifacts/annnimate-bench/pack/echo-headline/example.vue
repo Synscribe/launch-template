@@ -1,0 +1,23 @@
+<script setup>
+import EchoHeadline from './echo-headline.vue'
+import './echo-headline.css'
+</script>
+
+<template>
+  <div class="eh_page">
+    <EchoHeadline
+      text="Distance"
+      :copies="8"
+      :depth="1"
+      :rotate-x="20"
+      :rotate-y="20"
+      :rotate-z="0"
+      fade="opacity"
+      trigger="scrub"
+      :scrub="0.5"
+      :hold="0.2"
+      :once="false"
+    />
+    <div class="eh_cover"></div>
+  </div>
+</template>

@@ -1,0 +1,15 @@
+/* DEPTH-LADDER — grida.co's parallax, which is one number and a depth list.
+   Measured durations 875 / 318.1818 / 155.5556 / 93.3333 / 70s are not five
+   chosen values: they are ONE 70s base at depths 8 / 22 / 45 / 75 / 100%.
+       duration = base * 100 / depth
+   Authoring the five durations by hand is how parallax drifts out of true;
+   authoring the base and the depths keeps the field coherent when you add a
+   sixth layer. */
+.depth-ladder { position: relative; overflow: hidden; }
+.depth-ladder__layer {
+  position: absolute; inset: 0;
+  display: flex; gap: var(--gap, 18px); align-items: center;
+  animation: depth-ladder-drift var(--dur) linear infinite;
+  will-change: transform;
+}
+@keyframes depth-ladder-drift { to { transform: translateX(-50%); } }

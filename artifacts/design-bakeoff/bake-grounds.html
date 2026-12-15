@@ -1,0 +1,49 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>ground baker</title>
+<!-- Bakes the site's own shader treatment into static images, so the twelve
+     feature visuals can carry treated grounds without running a canvas each.
+     The page's grounds stay live; these are for the places a <canvas> per
+     visual would be twelve canvases too many. -->
+<style>
+  body { margin: 0; background: #f3f0e8; }
+  canvas { display: block; width: 960px; height: 1280px; margin: 0 0 8px; }
+</style>
+<canvas id="c-tuscan-hills" width="960" height="1280"></canvas>
+<canvas id="c-english-meadows" width="960" height="1280"></canvas>
+<canvas id="c-italian-lake" width="960" height="1280"></canvas>
+<script type="module">
+  import { ICM, mountGround } from "./ground-shader.js";
+  const names = ["tuscan-hills", "english-meadows", "italian-lake"];
+  window.__handles = {};
+  window.__ready = {};
+  for (const n of names) {
+    const canvas = document.getElementById("c-" + n);
+    window.__handles[n] = mountGround(canvas, "grounds/" + n + ".jpg", ICM);
+  }
+  // ready when a canvas stops being uniformly blank
+  const blank = (canvas) => {
+    const probe = document.createElement("canvas");
+    probe.width = probe.height = 8;
+    const ctx = probe.getContext("2d");
+    ctx.drawImage(canvas, 0, 0, 8, 8);
+    const d = ctx.getImageData(0, 0, 8, 8).data;
+    let min = 255, max = 0;
+    for (let i = 0; i < d.length; i += 4) { min = Math.min(min, d[i]); max = Math.max(max, d[i]); }
+    return max - min < 3;
+  };
+  const tick = () => {
+    for (const n of names) {
+      window.__ready[n] = !blank(document.getElementById("c-" + n));
+    }
+    if (!names.every((n) => window.__ready[n])) setTimeout(tick, 150);
+  };
+  tick();
+  // capture in the same task as a fresh draw, so WebGL's unpreserved buffer
+  // cannot have been cleared between draw and read
+  window.__capture = (n) => {
+    const h = window.__handles[n];
+    if (h && h.redraw) h.redraw();
+    return document.getElementById("c-" + n).toDataURL("image/jpeg", 0.86);
+  };
+</script>

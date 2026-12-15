@@ -1,0 +1,58 @@
+/* PULL-BACK — savvia.studio's dolly that runs backwards.
+   You begin INSIDE the screen and scroll pulls the camera out of it.
+
+   The measured fact that makes this reusable: savvia's scene scales
+   4.8954 -> 1.0000 while the screen content goes 1.0000 -> 0.2043, and the
+   ratio is 0.2043 at EVERY sample. One scalar times a constant. And the
+   constant is not taste, it is geometry:
+       1730x940 viewport  x 0.2043 = 353x192   = the glass on the desk
+       4.8954 = viewport / glass
+   So the only real parameter is the glass rectangle. Give the part the glass
+   width as a fraction of the stage and both scales fall out of it:
+       --glass-ratio: 0.2043
+       start scale   = 1 / 0.2043 = 4.8954
+   Never hard-code 4.8954. It is a consequence, not a setting. */
+.pull-back {
+  --glass-ratio: .2043;          /* the glass's width / the stage's width */
+  --p: 0;                        /* scroll progress 0..1, written by JS */
+  position: relative; width: 100%; aspect-ratio: 16 / 9;
+  overflow: hidden; border-radius: inherit;
+}
+/* The whole scene, scaled from "filling the frame" down to true size. The
+   start scale is derived, so changing --glass-ratio alone stays consistent. */
+.pull-back__scene {
+  position: absolute; inset: 0;
+  transform: scale(calc(1 / var(--glass-ratio) - (1 / var(--glass-ratio) - 1) * var(--p)));
+  transform-origin: var(--glass-x, 50%) var(--glass-y, 50%);
+  will-change: transform;
+}
+.pull-back__room { position: absolute; inset: 0; }
+/* The glass sits at its true position in the room and never moves; the scene
+   transform is what travels. */
+.pull-back__glass {
+  position: absolute;
+  left: var(--glass-left, 39%); top: var(--glass-top, 38%);
+  width: calc(var(--glass-ratio) * 100%);
+  aspect-ratio: var(--glass-aspect, 348 / 189);
+  overflow: hidden; background: #f5f5f7;
+  border-radius: calc(var(--p) * 3px);
+  /* Payload type MUST be sized against this box, not the viewport. A scene
+     transform does not change what 1vw means, so vw-sized type stays at its
+     start size while the glass shrinks around it and gets clipped mid-word.
+     Size payload text in cqw and it tracks the dolly for free. */
+  container-type: inline-size;
+}
+/* THE SECOND MOVE: the payload degrades with the frame. While the glass fills
+   the view it holds set type at 1:1; as it shrinks past the handover the type
+   is replaced by a reel and a chrome bar, because 12px type in a 348px pane is
+   noise. Both payloads are always in the DOM; opacity picks. */
+.pull-back__payload { position: absolute; inset: 0; transition: opacity .25s linear; }
+.pull-back__payload--near { opacity: calc(1 - var(--handover)); }
+.pull-back__payload--far  { opacity: var(--handover); }
+/* Affordance copy lives INSIDE the scene at the scene's scale, so it shrinks
+   with the room instead of floating above it as UI. */
+.pull-back__hint {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  bottom: 4%; font-size: 11px; letter-spacing: .02em;
+  color: rgba(0,0,0,.45); opacity: calc(1 - var(--p)); pointer-events: none;
+}

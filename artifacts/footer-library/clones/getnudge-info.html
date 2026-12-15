@@ -1,0 +1,454 @@
+<!doctype html>
+<!-- cloned from https://getnudge.info/ · 1440x2515
+     Everything client-specific is a variable:
+       {{COMPANY}} {{DOMAIN}} {{TAGLINE}} {{IMAGE}}
+       var(--ground|--ground-2|--ink|--ink-2|--line|--accent|--sans|--display)
+     Fill them from the project's design guide. The ancestor chain below is the
+     reference's own, so its layout rules apply as written. -->
+<html class=""><head><meta charset="utf-8">
+<!-- Where this footer was taken from on the live page, so a check can measure
+     the same region instead of guessing at a <footer> tag that may not exist.
+     Half these sites have no footer element; 39-bc.com's is a plain div. -->
+<meta name="fl-live-path" content="#main-content > div > div">
+<meta name="fl-live-url" content="https://getnudge.info/">
+<style>
+:root {
+  --ground: #f2f1e9;
+  --sans: Inter, ui-sans-serif, system-ui;
+  --display: Inter, ui-sans-serif, system-ui;
+  --c1: #000000;  /* text */
+  --c2: #6f6c5b;  /* text */
+  --c3: #26251e;  /* text */
+  --c4: #a9a593;  /* text (passes contrast on the ground) */
+  --c5: #fcfdfd;  /* bg */
+  --c6: #545244;  /* text */
+  --c7: #f3f2eb;  /* bg */
+  --c8: #e8e6d9;  /* line */
+}
+html, body { margin: 0; background: var(--ground);  }
+.fl-wordmark { display: inline-flex; align-items: center; white-space: nowrap;
+  /* Colour, weight and any emboss come from the mark this replaced, carried
+     inline at clone time. Imposing a colour here painted vansita.design's
+     embossed cream wordmark solid black. */
+  font-family: var(--display); color: currentColor; font-weight: 600;
+  letter-spacing: -0.02em; line-height: 1; overflow: visible; }
+.fl-slot { display: inline-block; vertical-align: middle;
+  width: calc(var(--slot-w, 24) * 1px); height: calc(var(--slot-h, 24) * 1px);
+  background: var(--img-ground, color-mix(in srgb, currentColor 12%, transparent));
+  border-radius: 4px; font-size: 0; color: transparent; }
+</style>
+<style>
+*, ::after, ::before { --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: var(--c5); --tw-ring-color: color-mix(in srgb, var(--c6) 50%, transparent); --tw-ring-offset-shadow: 0 0 transparent; --tw-ring-shadow: 0 0 transparent; --tw-shadow: 0 0 transparent; --tw-shadow-colored: 0 0 transparent; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; box-sizing: border-box; border: 0px solid var(--c7); }
+::backdrop { --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: var(--c5); --tw-ring-color: color-mix(in srgb, var(--c6) 50%, transparent); --tw-ring-offset-shadow: 0 0 transparent; --tw-ring-shadow: 0 0 transparent; --tw-shadow: 0 0 transparent; --tw-shadow-colored: 0 0 transparent; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; }
+::after, ::before { --tw-content: ""; }
+:host, html { text-size-adjust: 100%; tab-size: 4; font-feature-settings: normal; font-variation-settings: normal; -webkit-tap-highlight-color: transparent; font-family: var(--sans); line-height: 1.5; }
+body { line-height: inherit; margin: 0px; }
+h2 { font-size: inherit; font-weight: inherit; }
+a { color: inherit; text-decoration: inherit; }
+::-webkit-inner-spin-button { height: auto; }
+::-webkit-outer-spin-button { height: auto; }
+::-webkit-search-decoration { appearance: none; }
+::-webkit-file-upload-button { appearance: button; font: inherit; }
+h2, p { margin: 0px; }
+ul { padding: 0px; }
+ul { margin: 0px; list-style: none; }
+:disabled { cursor: default; }
+img, svg { vertical-align: middle; display: block; }
+img { max-width: 100%; height: auto; }
+:root { --primary-50: var(--c5); --primary-100: var(--c7); --primary-200: var(--c8); --primary-300: var(--c8); --primary-400: var(--c4); --primary-500: var(--c4); --primary-600: var(--c2); --primary-700: var(--c2); --primary-800: var(--c6); --primary-900: var(--c3); --primary-950: var(--c3); }
+::selection { --tw-bg-opacity: 1; background-color: rgb(38 37 30/var(--tw-bg-opacity,1)); --tw-text-opacity: 1; color: rgb(252 253 253/var(--tw-text-opacity,1)); }
+::selection { --tw-bg-opacity: 1; background-color: rgb(38 37 30/var(--tw-bg-opacity,1)); --tw-text-opacity: 1; color: rgb(252 253 253/var(--tw-text-opacity,1)); }
+.pointer-events-none { pointer-events: none; }
+.absolute { position: absolute; }
+.relative { position: relative; }
+.inset-0 { inset: 0px; }
+.inset-x-0 { left: 0px; right: 0px; }
+.-left-\[300px\] { left: -300px; }
+.-right-\[600px\] { right: -600px; }
+.bottom-0 { bottom: 0px; }
+.left-1\/2 { left: 50%; }
+.left-\[1000px\] { left: 1000px; }
+.left-\[300px\] { left: 300px; }
+.top-\[100px\] { top: 100px; }
+.top-\[120px\] { top: 120px; }
+.top-\[60px\] { top: 60px; }
+.top-\[80px\] { top: 80px; }
+.z-10 { z-index: 10; }
+.col-span-2 { grid-column: span 2 / span 2; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.mb-3 { margin-bottom: 0.75rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mt-12 { margin-top: 3rem; }
+.block { display: block; }
+.inline-block { display: inline-block; }
+.flex { display: flex; }
+.inline-flex { display: inline-flex; }
+.grid { display: grid; }
+.hidden { display: none; }
+.h-10 { height: 2.5rem; }
+.h-2\/3 { height: 66.6667%; }
+.h-4 { height: 1rem; }
+.h-\[200px\] { height: 200px; }
+.h-\[540px\] { height: 540px; }
+.h-auto { height: auto; }
+.h-full { height: 100%; }
+.min-h-screen { min-height: 100vh; }
+.w-10 { width: 2.5rem; }
+.w-\[150vw\] { width: 150vw; }
+.w-\[900px\] { width: 900px; }
+.w-full { width: 100%; }
+.max-w-2xl { max-width: 42rem; }
+.max-w-4xl { max-width: 56rem; }
+.max-w-6xl { max-width: 72rem; }
+.flex-1 { flex: 1 1 0%; }
+.-translate-x-1\/2 { --tw-translate-x: -50%; }
+.-translate-x-1\/2, .-translate-y-4, .active\:scale-95:active, .scale-x-\[-1\], .transform { transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+.-translate-y-4 { --tw-translate-y: -1rem; }
+.scale-x-\[-1\] { --tw-scale-x: -1; }
+.cursor-pointer { cursor: pointer; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0px, 1fr)); }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+.flex-col { flex-direction: column; }
+.items-start { align-items: flex-start; }
+.items-center { align-items: center; }
+.justify-end { justify-content: flex-end; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: 0.5rem; }
+.gap-4 { gap: 1rem; }
+.gap-x-6 { column-gap: 1.5rem; }
+.gap-y-10 { row-gap: 2.5rem; }
+.overflow-hidden { overflow: hidden; }
+.whitespace-nowrap { white-space: nowrap; }
+.text-balance { text-wrap: balance; }
+.text-pretty { text-wrap: pretty; }
+.rounded-full { border-radius: 9999px; }
+.rounded-xl { border-radius: 0.75rem; }
+.border-t { border-top-width: 1px; }
+.border-primary-200 { --tw-border-opacity: 1; border-color: rgb(232 230 217/var(--tw-border-opacity,1)); }
+.bg-primary-100 { --tw-bg-opacity: 1; background-color: rgb(243 242 235/var(--tw-bg-opacity,1)); }
+.bg-primary-50 { --tw-bg-opacity: 1; background-color: rgb(252 253 253/var(--tw-bg-opacity,1)); }
+.bg-primary-950 { --tw-bg-opacity: 1; background-color: rgb(38 37 30/var(--tw-bg-opacity,1)); }
+.bg-gradient-to-b { background-image: linear-gradient(to bottom,var(--tw-gradient-stops)); }
+.bg-gradient-to-t { background-image: linear-gradient(to top,var(--tw-gradient-stops)); }
+.from-primary-100 { --tw-gradient-from: var(--c7) var(--tw-gradient-from-position); --tw-gradient-to: var(--c7)00 var(--tw-gradient-to-position); }
+.from-primary-100, .from-primary-50 { --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.from-primary-50 { --tw-gradient-from: var(--c5) var(--tw-gradient-from-position); --tw-gradient-to: var(--c5)00 var(--tw-gradient-to-position); }
+.via-horizon-mist { --tw-gradient-to: transparent var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--c8) var(--tw-gradient-via-position), var(--tw-gradient-to); }
+.via-primary-50 { --tw-gradient-to: var(--c5)00 var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--c5) var(--tw-gradient-via-position), var(--tw-gradient-to); }
+.to-horizon-sky { --tw-gradient-to: var(--c8) var(--tw-gradient-to-position); }
+.to-transparent { --tw-gradient-to: transparent var(--tw-gradient-to-position); }
+.object-contain { object-fit: contain; }
+.object-cover { object-fit: cover; }
+.p-6 { padding: 1.5rem; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+.pt-6 { padding-top: 1.5rem; }
+.pt-8 { padding-top: 2rem; }
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-2xl { font-size: 1.5rem; line-height: 2rem; }
+.text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+.text-base { font-size: 1rem; line-height: 1.5rem; }
+.text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.text-xs { font-size: 0.75rem; line-height: 1rem; }
+.font-medium { font-weight: 500; }
+.leading-none { line-height: 1; }
+.tracking-tight { letter-spacing: -0.025em; }
+.text-primary-50, .text-primary-500, .text-primary-700, .text-primary-800, .text-primary-950 { --tw-text-opacity: 1; }
+.text-primary-50 { color: rgb(252 253 253/var(--tw-text-opacity,1)); }
+.text-primary-500 { color: rgb(169 165 147/var(--tw-text-opacity,1)); }
+.text-primary-700 { color: rgb(111 108 91/var(--tw-text-opacity,1)); }
+.text-primary-800 { color: rgb(84 82 68/var(--tw-text-opacity,1)); }
+.text-primary-950 { color: rgb(38 37 30/var(--tw-text-opacity,1)); }
+.transition-all, .transition-colors { transition-duration: 0.15s; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+.transition-all { transition-property: all; }
+.transition-colors { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke; }
+.will-change-transform { will-change: transform; }
+body { --font-settings: "cv01", "ss03"; --font-variations: "opsz" auto; font-optical-sizing: auto; text-rendering: geometricprecision; -webkit-font-smoothing: antialiased; font-feature-settings: var(--font-settings); font-weight: 400; }
+a, div, h2, li, p { font-variation-settings: var(--font-variations); }
+.hover\:bg-primary-200:hover { --tw-bg-opacity: 1; background-color: rgb(232 230 217/var(--tw-bg-opacity,1)); }
+.hover\:bg-primary-900:hover { --tw-bg-opacity: 1; background-color: rgb(59 57 47/var(--tw-bg-opacity,1)); }
+.hover\:text-primary-950:hover { --tw-text-opacity: 1; color: rgb(38 37 30/var(--tw-text-opacity,1)); }
+.focus-visible\:outline-none:focus-visible { outline-offset: 2px; outline: transparent solid 2px; }
+.focus-visible\:ring-2:focus-visible { --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color); --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color); box-shadow: var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 transparent); }
+.focus-visible\:ring-primary-950:focus-visible { --tw-ring-opacity: 1; --tw-ring-color: rgb(38 37 30/var(--tw-ring-opacity,1)); }
+.focus-visible\:ring-offset-2:focus-visible { --tw-ring-offset-width: 2px; }
+.active\:scale-95:active { --tw-scale-x: .95; --tw-scale-y: .95; }
+@media (width >= 640px) {
+  .sm\:flex-row { flex-direction: row; }
+  .sm\:gap-6 { gap: 1.5rem; }
+}
+@media (width >= 768px) {
+  .md\:col-span-1 { grid-column: span 1 / span 1; }
+  .md\:mt-16 { margin-top: 4rem; }
+  .md\:mt-8 { margin-top: 2rem; }
+  .md\:block { display: block; }
+  .md\:hidden { display: none; }
+  .md\:h-\[400px\] { height: 400px; }
+  .md\:max-w-\[24ch\] { max-width: 24ch; }
+  .md\:max-w-\[60ch\] { max-width: 60ch; }
+  .md\:translate-y-10 { --tw-translate-y: 2.5rem; transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+  .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0px, 1fr)); }
+  .md\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0px, 1fr)); }
+  .md\:p-6 { padding: 1.5rem; }
+  .md\:p-8 { padding: 2rem; }
+  .md\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .md\:py-16 { padding-top: 4rem; padding-bottom: 4rem; }
+  .md\:py-24 { padding-top: 6rem; padding-bottom: 6rem; }
+  .md\:py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+  .md\:pt-16 { padding-top: 4rem; }
+  .md\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+}
+@media (width >= 1024px) {
+  .lg\:mt-32 { margin-top: 8rem; }
+  .lg\:-translate-y-16 { --tw-translate-y: -4rem; transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+  .lg\:flex-row { flex-direction: row; }
+  .lg\:items-start { align-items: flex-start; }
+  .lg\:justify-between { justify-content: space-between; }
+  .lg\:gap-6 { gap: 1.5rem; }
+  .lg\:gap-8 { gap: 2rem; }
+  .lg\:text-6xl { font-size: 3.75rem; line-height: 1; }
+  .lg\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+}
+:root { --swiper-navigation-size: 44px; }
+:is(.swiper-button-next, .swiper-button-prev) svg { object-fit: contain; transform-origin: 50% center; fill: currentcolor; pointer-events: none; width: 100%; height: 100%; }
+:root { --swiper-theme-color: var(--c2); }
+:host { z-index: 1; margin-left: auto; margin-right: auto; display: block; position: relative; }
+:where(.i-heroicons\:arrow-left) { display: inline-block; width: 1em; height: 1em; background-color: currentcolor; mask-image: var(--svg); mask-repeat: no-repeat; mask-size: 100% 100%; --svg: var(--img-ground, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24'%3E%3Cpath fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18'/%3E%3C/svg%3E")); }
+:where(.i-heroicons\:arrow-right) { display: inline-block; width: 1em; height: 1em; background-color: currentcolor; mask-image: var(--svg); mask-repeat: no-repeat; mask-size: 100% 100%; --svg: var(--img-ground, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24'%3E%3Cpath fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3'/%3E%3C/svg%3E")); }
+:where(.i-ph\:arrow-right) { display: inline-block; width: 1em; height: 1em; background-color: currentcolor; mask-image: var(--svg); mask-repeat: no-repeat; mask-size: 100% 100%; --svg: var(--img-ground, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' width='256' height='256'%3E%3Cpath fill='black' d='m221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32'/%3E%3C/svg%3E")); }
+:where(.i-ph\:caret-down) { display: inline-block; width: 1em; height: 1em; background-color: currentcolor; mask-image: var(--svg); mask-repeat: no-repeat; mask-size: 100% 100%; --svg: var(--img-ground, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' width='256' height='256'%3E%3Cpath fill='black' d='m213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32'/%3E%3C/svg%3E")); }
+
+</style></head>
+<body class=""><div id="__nuxt"><main id="main-content" class="min-h-screen bg-primary-50"><div class="min-h-screen bg-primary-50">
+
+<div data-fidelity-subject data-fl-band="3"><section class="py-12 md:py-16"><!--[--><div class="w-full max-w-6xl mx-auto px-4"><!--[--><div class="w-full"><div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-2 lg:gap-6 text-pretty"><div class="flex flex-col items-start text-left flex-1"><!----><h2 class="text-2xl md:max-w-[24ch] tracking-tight md:text-4xl font-medium text-primary-950 mb-3">Partners</h2><p class="text-base text-primary-800 md:max-w-[60ch] text-balance">Trusted by leaders advancing behavioral healthcare.</p></div><!----></div></div><div class="mt-12 md:mt-16 grid"><!--[--><a href="/partners/kuducare" class="grid grid-cols-1 md:grid-cols-3 rounded-xl bg-primary-100 transition-colors hover:bg-primary-200 relative overflow-hidden group h-[540px]" hide-=""><div class="absolute inset-0"><img data-nuxt-img="" srcset="https://getnudge.info/_amplify/image?url=%2Fimages%2Fpartners.webp&amp;w=1536&amp;q=100 1x, https://getnudge.info/_amplify/image?url=%2Fimages%2Fpartners.webp&amp;w=1536&amp;q=100 2x" onerror="this.setAttribute('data-error', 1)" alt="KuduCare background" class="w-full h-full object-cover" src="https://getnudge.info/_amplify/image?url=%2Fimages%2Fpartners.webp&amp;w=1536&amp;q=100" loading="eager" decoding="sync" data-fl-w="1120" data-fl-h="540" data-slot="image"></div><div class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-primary-100 via-primary-50 to-transparent md:hidden pointer-events-none"></div><div class="relative z-10 md:col-span-1 p-6 md:p-8 flex flex-col justify-end h-full"><!--[--><div class="px-4 pt-6 md:p-6"><div class="mb-4"><span class="fl-wordmark" data-brand="company" style="width:95px;height:16px;color:var(--c1);-webkit-text-stroke:0px var(--c1);opacity:1;font-weight:400">{{COMPANY}}</span></div><p class="text-base text-primary-800">Supporting caregivers with timely guidance, emotional support strategies, and pathways to mental health care.</p></div><!--]--></div></a><!--]--></div><!--]--><!----></div><!--]--></section><section class="py-8 md:py-24"><!--[--><div class="w-full max-w-6xl mx-auto px-4"><!--[--><div class="flex flex-col items-center text-center gap-4 lg:gap-8"><h2 class="text-4xl lg:text-6xl tracking-tight text-balance font-medium text-primary-950 max-w-4xl">Let's talk</h2><p class="text-lg lg:text-xl text-primary-800 max-w-2xl text-balance">Contact us to explore how {{COMPANY}} can strengthen engagement, adherence, and between-visit support.</p><a href="/contact" class="cursor-pointer leading-none inline-flex items-center justify-center font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 whitespace-nowrap px-4 py-3 md:py-3 bg-primary-950 text-primary-50 rounded-full hover:bg-primary-900 focus-visible:ring-primary-950 active:scale-95 text-base"><!--[-->Get in touch<!--]--><!----></a></div><!--]--><!----></div><!--]--></section><footer class="border-t border-primary-200 bg-gradient-to-b from-primary-50 via-horizon-mist to-horizon-sky"><div class="w-full max-w-6xl mx-auto px-4"><!--[--><div class="w-full px-3 md:px-6 pt-8 md:pt-16"><nav aria-label="Footer" class="grid grid-cols-2 md:grid-cols-5 gap-x-6 gap-y-10"><div class="col-span-2 md:col-span-1"><a aria-current="page" href="/" class="router-link-active router-link-exact-active inline-block" aria-label="{{COMPANY}} home"><img width="40" data-nuxt-img="" srcset="https://getnudge.info/_amplify/image?url=%2Fimages%2Fnudge-logo.png&amp;w=40&amp;q=100 1x, https://getnudge.info/_amplify/image?url=%2Fimages%2Fnudge-logo.png&amp;w=80&amp;q=100 2x" onerror="this.setAttribute('data-error', 1)" alt="" class="h-10 w-10" src="https://getnudge.info/_amplify/image?url=%2Fimages%2Fnudge-logo.png&amp;w=40&amp;q=100" loading="eager" decoding="sync" data-fl-w="40" data-fl-h="40" data-slot="image"></a></div><!--[--><div><p class="mb-4 text-xs font-medium text-primary-500">Platform</p><ul class="flex flex-col gap-2"><!--[--><li><a href="/platform" class="text-primary-700 hover:text-primary-950 transition-colors font-medium text-sm"><!--[-->Platform overview<!--]--></a></li><li><a href="/platform/nudge-builder" class="text-primary-700 hover:text-primary-950 transition-colors font-medium text-sm"><!--[-->{{COMPANY}} Builder<!--]--></a></li><li><a href="/platform/workflows" class="text-primary-700 hover:text-primary-950 transition-colors font-medium text-sm"><!--[-->Workflow Engine<!--]--></a></li><li><a href="/platform/rtm" class="text-primary-700 hover:text-primary-950 transition-colors font-medium text-sm"><!--[-->RTM &amp; Clinical Monitoring<!--]--></a></li><li><a href="/platform/insights" class="text-primary-700 hover:text-primary-950 transition-colors font-medium text-sm"><!--[-->AI Insights &amp; Analytics<!--]--></a></li><li><a href="/platform/rewards" class="text-primary-700 hover:text-primary-950 transition-colors font-medium text-sm"><!--[-->Rewards &amp; Incentives<!--]--></a></li><li><a href="/platform/patient-portal" class="text-primary-700 hover:text-primary-950 transition-colors font-medium text-sm"><!--[-->Patient Portal<!--]--></a></li><li><a href="/platform/custom-branding" class="text-primary-700 hover:text-primary-950 transition-colors font-medium text-sm"><!--[-->Custom Branding<!--]--></a></li><li><a href="/platform/compliance" class="text-primary-700 hover:text-primary-950 transition-colors font-medium text-sm"><!--[-->Compliance &amp; Security<!--]--></a></li><!--]--></ul></div><div><p class="mb-4 text-xs font-medium text-primary-500">Use cases</p><ul class="flex flex-col gap-2"><!--[--><li><a href="/use-cases/mental-wellness" class="text-primary-700 hover:text-primary-950 transition-colors font-medium text-sm"><!--[-->Mental Wellness<!--]--></a></li><li><a href="/use-cases/caregivers" class="text-primary-700 hover:text-primary-950 transition-colors font-medium text-sm"><!--[-->Caregivers<!--]--></a></li><li><a href="/use-cases/cpap-adherence" class="text-primary-700 hover:text-primary-950 transition-colors font-medium text-sm"><!--[-->CPAP Adherence<!--]--></a></li><li><a href="/use-cases/provider-activation" class="text-primary-700 hover:text-primary-950 transition-colors font-medium text-sm"><!--[-->Provider Activation<!--]--></a></li><li><a href="/use-cases/medication-adherence" class="text-primary-700 hover:text-primary-950 transition-colors font-medium text-sm"><!--[-->Medication Adherence<!--]--></a></li><li><a href="/use-cases/post-procedure-recovery" class="text-primary-700 hover:text-primary-950 transition-colors font-medium text-sm"><!--[-->Post-Procedure Recovery<!--]--></a></li><li><a href="/use-cases/remote-therapeutic-monitoring" class="text-primary-700 hover:text-primary-950 transition-colors font-medium text-sm"><!--[-->Remote Therapeutic Monitoring<!--]--></a></li><li><a href="/use-cases" class="text-primary-700 hover:text-primary-950 transition-colors font-medium text-sm"><!--[-->All use cases<!--]--></a></li><!--]--></ul></div><div><p class="mb-4 text-xs font-medium text-primary-500">Who it's for</p><ul class="flex flex-col gap-2"><!--[--><li><a href="/for-practices" class="text-primary-700 hover:text-primary-950 transition-colors font-medium text-sm"><!--[-->For Practices<!--]--></a></li><li><a href="/for-therapists" class="text-primary-700 hover:text-primary-950 transition-colors font-medium text-sm"><!--[-->For Therapists<!--]--></a></li><li><a href="/for-primary-care" class="text-primary-700 hover:text-primary-950 transition-colors font-medium text-sm"><!--[-->For Primary Care<!--]--></a></li><li><a href="/for-health-plans" class="text-primary-700 hover:text-primary-950 transition-colors font-medium text-sm"><!--[-->For Health Plans<!--]--></a></li><li><a href="/for-patients" class="text-primary-700 hover:text-primary-950 transition-colors font-medium text-sm"><!--[-->For Patients<!--]--></a></li><!--]--></ul></div><div><p class="mb-4 text-xs font-medium text-primary-500">Company</p><ul class="flex flex-col gap-2"><!--[--><li><a href="/partners" class="text-primary-700 hover:text-primary-950 transition-colors font-medium text-sm"><!--[-->Partners<!--]--></a></li><li><a href="/blog" class="text-primary-700 hover:text-primary-950 transition-colors font-medium text-sm"><!--[-->Blog<!--]--></a></li><li><a href="/contact" class="text-primary-700 hover:text-primary-950 transition-colors font-medium text-sm"><!--[-->Contact<!--]--></a></li><li><a href="/support" class="text-primary-700 hover:text-primary-950 transition-colors font-medium text-sm"><!--[-->Support<!--]--></a></li><!--]--></ul></div><!--]--></nav><div class="mt-12 md:mt-8 lg:mt-32 transform -translate-y-4 md:translate-y-10 lg:-translate-y-16"><a aria-current="page" href="/" class="router-link-active router-link-exact-active block" style="opacity: 1; translate: none; rotate: none; scale: none; transform: translate(0px, 0px);"><svg width="100%" viewBox="0 0 1294 447" fill="none" class="w-full text-primary-950" data-wordmark="svg" preserveAspectRatio="xMinYMid meet" style="width: 1072px; height: 370px; max-width: 100%;"><text fill="var(--c3)" x="0.00006103519990574569" y="446.27601623535156" font-size="619.8278003268772" font-family="var(--display)" font-weight="700" data-brand="company" data-fit="svg">{{COMPANY}}</text></svg></a></div><nav class="flex flex-col sm:flex-row justify-between items-center gap-2" style="opacity: 1; translate: none; rotate: none; scale: none; transform: translate(0px, 0px);"><p class="text-sm text-primary-500">{{COMPANY}} Technologies LLC</p><div class="flex gap-2 sm:gap-6"><a href="/legal/privacy" class="text-primary-700 hover:text-primary-950 transition-colors font-medium text-sm"><!--[--> Privacy <!--]--></a><a href="/legal/terms" class="text-primary-700 hover:text-primary-950 transition-colors font-medium text-sm"><!--[--> Terms <!--]--></a></div></nav></div><!--]--><!----></div><div class="w-full h-[200px] md:h-[400px] relative overflow-hidden"><div class="block md:hidden absolute top-[60px] left-1/2 -translate-x-1/2 w-[150vw] will-change-transform" style="translate: none; rotate: none; scale: none; transform: translate3d(-1080px, -71.8491px, 0px);"><img data-nuxt-img="" srcset="https://getnudge.info/_amplify/image?url=%2Fimages%2Ftrees.webp&amp;w=1536&amp;q=100 1x, https://getnudge.info/_amplify/image?url=%2Fimages%2Ftrees.webp&amp;w=1536&amp;q=100 2x" alt="Tree line decoration" class="w-full h-auto block" src="https://getnudge.info/_amplify/image?url=%2Fimages%2Ftrees.webp&amp;w=1536&amp;q=100" loading="eager" decoding="sync" data-fl-w="200" data-fl-h="84" data-slot="image"></div><div class="hidden md:block absolute top-[120px] -left-[300px] w-[900px] will-change-transform" style="translate: none; rotate: none; scale: none; transform: translate3d(0px, 20.3046px, 0px);"><img data-nuxt-img="" srcset="https://getnudge.info/_amplify/image?url=%2Fimages%2Ftrees.webp&amp;w=1536&amp;q=100 1x, https://getnudge.info/_amplify/image?url=%2Fimages%2Ftrees.webp&amp;w=1536&amp;q=100 2x" alt="Tree line decoration" class="w-full h-auto block" src="https://getnudge.info/_amplify/image?url=%2Fimages%2Ftrees.webp&amp;w=1536&amp;q=100" loading="eager" decoding="sync" data-fl-w="900" data-fl-h="379" data-slot="image"></div><div class="hidden md:block absolute top-[100px] left-[300px] w-[900px] will-change-transform" style="translate: none; rotate: none; scale: none; transform: translate3d(0px, -35.6707px, 0px);"><img data-nuxt-img="" srcset="https://getnudge.info/_amplify/image?url=%2Fimages%2Ftrees.webp&amp;w=1536&amp;q=100 1x, https://getnudge.info/_amplify/image?url=%2Fimages%2Ftrees.webp&amp;w=1536&amp;q=100 2x" alt="Tree line decoration" class="w-full h-auto block" src="https://getnudge.info/_amplify/image?url=%2Fimages%2Ftrees.webp&amp;w=1536&amp;q=100" loading="eager" decoding="sync" data-fl-w="900" data-fl-h="379" data-slot="image"></div><div class="hidden md:block absolute top-[80px] left-[1000px] w-[900px] will-change-transform" style="translate: none; rotate: none; scale: none; transform: translate3d(0px, 27.919px, 0px);"><img data-nuxt-img="" srcset="https://getnudge.info/_amplify/image?url=%2Fimages%2Ftrees.webp&amp;w=1536&amp;q=100 1x, https://getnudge.info/_amplify/image?url=%2Fimages%2Ftrees.webp&amp;w=1536&amp;q=100 2x" alt="Tree line decoration" class="w-full h-auto block" src="https://getnudge.info/_amplify/image?url=%2Fimages%2Ftrees.webp&amp;w=1536&amp;q=100" loading="eager" decoding="sync" data-fl-w="900" data-fl-h="379" data-slot="image"></div><div class="hidden md:block absolute top-[100px] -right-[600px] w-[900px] will-change-transform" style="translate: none; rotate: none; scale: none; transform: translate3d(0px, 20.3046px, 0px);"><img data-nuxt-img="" srcset="https://getnudge.info/_amplify/image?url=%2Fimages%2Ftrees.webp&amp;w=1536&amp;q=100 1x, https://getnudge.info/_amplify/image?url=%2Fimages%2Ftrees.webp&amp;w=1536&amp;q=100 2x" alt="Tree line decoration" class="w-full h-auto block scale-x-[-1]" src="https://getnudge.info/_amplify/image?url=%2Fimages%2Ftrees.webp&amp;w=1536&amp;q=100" loading="eager" decoding="sync" data-fl-w="900" data-fl-h="379" data-slot="image"></div></div></footer></div>
+</div></main></div>
+<script>
+/* Makes the clone self-sufficient: drop it anywhere, call applyBrand(), and it
+   wears that project's name and palette. The placeholders are wrapped at load
+   so they can be rewritten any number of times without reparsing, which is what
+   lets one control panel restyle a whole library at once. */
+(function () {
+  var ROLE = { COMPANY: "company", TAGLINE: "tagline", DOMAIN: "domain" };
+  var re = /\{\{(COMPANY|TAGLINE|DOMAIN)\}\}/g;
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  var hits = [];
+  while (walker.nextNode()) {
+    re.lastIndex = 0;
+    var par = walker.currentNode.parentElement;
+    // An HTML <span> inside an <svg> is in the wrong namespace and draws
+    // nothing, and an element already marked as a brand slot sets its own
+    // text. Both are handled elsewhere.
+    if (!par || par.closest("svg") || par.hasAttribute("data-brand")) continue;
+    if (re.test(walker.currentNode.nodeValue)) hits.push(walker.currentNode);
+  }
+  hits.forEach(function (node) {
+    var s = node.nodeValue, frag = document.createDocumentFragment(), last = 0, m;
+    re.lastIndex = 0;
+    while ((m = re.exec(s))) {
+      if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+      var sp = document.createElement("span");
+      sp.setAttribute("data-brand", ROLE[m[1]]);
+      sp.textContent = "{{" + m[1] + "}}";
+      frag.appendChild(sp);
+      last = re.lastIndex;
+    }
+    if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  });
+  window.applyBrand = function (b) {
+    b = b || {};
+    if (b.tokens) {
+      for (var k in b.tokens) document.documentElement.style.setProperty(k, b.tokens[k]);
+    }
+    var map = { company: b.company, tagline: b.tagline, domain: b.domain };
+    document.querySelectorAll("[data-brand]").forEach(function (el) {
+      var v = map[el.getAttribute("data-brand")];
+      if (v != null && v !== "") el.textContent = v;
+    });
+    if (b.domain) {
+      document.querySelectorAll('a[href*="DOMAIN"]').forEach(function (a) {
+        a.setAttribute("href", a.getAttribute("href").replace(/\{\{DOMAIN\}\}/g, b.domain));
+      });
+    }
+    // Fit each wordmark to the box the reference's own mark occupied. The new
+    // name is rarely the old one's length — "Peekshifts" against "Mitra" — so a
+    // fixed size would either overflow the footer or sit lost inside it. Start
+    // from the height, then shrink until the width fits.
+    // SVG wordmark: the <text> replaced outlined letterforms, so the viewBox
+    // has to follow the new name's measured advance width or the glyphs are
+    // squeezed into the old name's proportions.
+    // A giant display wordmark KEEPS its frame and crops, the way cooldock's
+    // and vansita's do on the live sites. A small logo in a row of links must
+    // not: "Peekshifts" in luffu.com's frame, built for "Luffu", came out as
+    // "Acl". So the small ones grow sideways — height held, never shrunk,
+    // which is the move a real rebrand would make.
+    document.querySelectorAll('svg[data-wordmark="svg"]').forEach(function (svg) {
+      var t = svg.querySelector('[data-brand="company"]');
+      if (!t || !t.getBBox) return;
+      var box = svg.getBoundingClientRect();
+      if (box.height > 90 || box.width > window.innerWidth * 0.45) {
+        // A display mark keeps its frame, so a long name would run off the
+        // edge mid-word. Two things have to be true at once: every letter is
+        // there, and the mark is CENTRED, so what little does hang over
+        // trims the first and the last letter by the same amount — a tail cut
+        // off at the right edge reads as a bug, an even bleed reads as a crop.
+        try {
+          var dvb = (svg.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+          if (dvb.length !== 4) return;
+          var db = t.getBBox();
+          if (!db.width) return;
+          var room = dvb[2] * 1.06;              // a sliver of bleed each side
+          var fs = parseFloat(t.getAttribute("font-size") || "0");
+          if (db.width > room && fs > 0) {
+            t.setAttribute("font-size", String(fs * (room / db.width)));
+            db = t.getBBox();
+          }
+          if (db.width > dvb[2] * 0.98) {
+            t.setAttribute("text-anchor", "middle");
+            t.setAttribute("x", String(dvb[0] + dvb[2] / 2));
+          }
+        } catch (e) { }
+        return;
+      }
+      try {
+        var bb = t.getBBox();
+        if (!bb.width || !bb.height) return;
+        var vb = (svg.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+        if (vb.length !== 4) return;
+        var need = (bb.x + bb.width) + vb[3] * 0.06;
+        if (need <= vb[2]) return;                       // the name already fits
+        svg.setAttribute("viewBox", vb[0] + " " + vb[1] + " " + need + " " + vb[3]);
+        if (box.height > 2) svg.style.width = (box.height * (need / vb[3])) + "px";
+      } catch (e) { /* a detached svg cannot be measured */ }
+    });
+
+    // Mask wordmark: the box behind it — its gradient, its animation — is left
+    // exactly as the reference wrote it. Only the mask is rebuilt, from the new
+    // name set as SVG text, so the effect shows through the new letters.
+    // cooldock.app's word is an HTML <p> in a <foreignObject>, sized in CSS,
+    // so it overflows rather than scaling. Same rule: shrink it until the
+    // whole name is on screen.
+    document.querySelectorAll('svg[data-wordmark="svg-html"]').forEach(function (svg) {
+      var el = svg.querySelector('[data-brand="company"]');
+      if (!el) return;
+      var fo = svg.querySelector("foreignObject");
+      var room = fo ? parseFloat(fo.getAttribute("width") || "0") : 0;
+      if (!room) return;
+      var bleed = room * 1.06;
+      for (var i = 0; i < 12 && el.scrollWidth > bleed + 1; i++) {
+        var fs = parseFloat(getComputedStyle(el).fontSize);
+        if (!fs) break;
+        el.style.fontSize = (fs * Math.max(0.8, bleed / el.scrollWidth)) + "px";
+      }
+      // Centre it so the overhang trims both ends evenly.
+      if (el.scrollWidth > room * 0.98) {
+        el.style.whiteSpace = "nowrap";
+        el.style.width = "max-content";
+        el.style.marginLeft = "50%";
+        el.style.transform = "translateX(-50%)";
+      }
+    });
+
+    document.querySelectorAll('[data-wordmark="mask"]').forEach(function (el) {
+      var name = (b.company || "Company");
+      var box = (el.getAttribute("data-brand-box") || "0x0").split("x").map(Number);
+      var boxH = box[1] || el.getBoundingClientRect().height || 40;
+      var face = getComputedStyle(el).getPropertyValue("--display").trim()
+                 || "Georgia, serif";
+      // Measure the name before writing the mask: the viewBox must be the
+      // name's own bounding box or the letters come out stretched.
+      var ns = "http://www.w3.org/2000/svg";
+      var probe = document.createElementNS(ns, "svg");
+      probe.setAttribute("style",
+        "position:absolute;left:-9999px;top:0;width:10px;height:10px;overflow:visible");
+      var pt = document.createElementNS(ns, "text");
+      pt.setAttribute("font-size", "100");
+      pt.setAttribute("font-family", face);
+      pt.setAttribute("font-weight", "700");
+      pt.textContent = name;
+      probe.appendChild(pt);
+      document.body.appendChild(probe);
+      var bb;
+      try { bb = pt.getBBox(); } catch (e) { bb = null; }
+      document.body.removeChild(probe);
+      if (!bb || !bb.width || !bb.height) return;
+
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' +
+                bb.x + " " + bb.y + " " + bb.width + " " + bb.height +
+                '"><text x="0" y="0" font-size="100" font-family="' +
+                face.replace(/"/g, "'") + '" font-weight="700" fill="#fff">' +
+                name.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</text></svg>";
+      var url = 'url("data:image/svg+xml,' + encodeURIComponent(svg).replace(/'/g, "%27") + '")';
+      el.style.maskImage = url;
+      el.style.webkitMaskImage = url;
+      el.style.maskRepeat = el.style.webkitMaskRepeat = "no-repeat";
+      el.style.maskSize = el.style.webkitMaskSize = "100% 100%";
+      el.style.maskPosition = el.style.webkitMaskPosition = "left center";
+      // Same height as the reference's mark, width as the new name needs.
+      el.style.height = boxH + "px";
+      el.style.width = (boxH * (bb.width / bb.height)) + "px";
+      el.style.aspectRatio = "auto";
+    });
+
+    document.querySelectorAll(".fl-wordmark").forEach(function (el) {
+      var boxH = parseFloat(el.style.height) || el.clientHeight || 40;
+      var boxW = parseFloat(el.style.width) || el.clientWidth || 200;
+      // Fill the HEIGHT the reference's letterforms filled. Do not GUESS the
+      // ratio of font size to ink: assuming caps are 0.72 of the size pushed
+      // every mark to about 140% of its box, because the ink measured here runs
+      // ascender to descender, not cap height. Set a size, measure what it
+      // actually drew, and scale once by the error. Exact in one step, and it
+      // stays exact whatever typeface the project picks.
+      var size = boxH;
+      // Width is bounded by the room actually available, not by the old mark's
+      // width. "Peekshifts" is ten letters where "Arlo" was four; measuring
+      // against Arlo's box shrank it to half height while the space to its
+      // right sat empty. Overflow is visible, so it may use that space.
+      // The room is the page's right edge, not the old mark's box. A giant
+      // wordmark sits in a band with empty space beside it; measuring against
+      // the parent alone left joinarlo's name at 55% of its height with half
+      // the footer blank to its right.
+      var eb = el.getBoundingClientRect();
+      // Stop at the first ancestor that would CUT the name off, and use its
+      // edge. Measuring to the viewport let cooldock's name run 93px past a
+      // footer with overflow hidden, so the fit said 94% while the reader saw
+      // the last letters sliced away.
+      var edge = document.documentElement.clientWidth;
+      for (var a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+        var o = getComputedStyle(a);
+        if (/hidden|clip|scroll|auto/.test(o.overflowX + o.overflow)) {
+          edge = a.getBoundingClientRect().right;
+          break;
+        }
+      }
+      var room = Math.max(boxW, Math.floor(edge - eb.left - 16));
+      el.style.fontSize = size + "px";
+      var rng = document.createRange();
+      rng.selectNodeContents(el);
+      var ink = rng.getBoundingClientRect().height;
+      if (ink > 1) {
+        size = size * (boxH / ink);
+        el.style.fontSize = size + "px";
+      }
+      // Only now, and only if it is too wide for the room, give up some height.
+      for (var i = 0; i < 60 && el.scrollWidth > room && size > 6; i++) {
+        size *= 0.97;
+        el.style.fontSize = size + "px";
+      }
+    });
+    document.documentElement.setAttribute("data-branded", "1");
+  };
+  /* A clone opened on its own still has to look like something, so it brands
+     itself with the defaults rather than showing raw {{COMPANY}} braces. */
+  window.applyBrand({ company: "Acme", tagline: "The one line that says what it does.",
+                      domain: "acme.com" });
+})();
+</script>
+</body></html>

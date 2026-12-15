@@ -1,0 +1,517 @@
+<!doctype html>
+<!-- cloned from https://leedlime.com/ · 1238x860
+     Everything client-specific is a variable:
+       {{COMPANY}} {{DOMAIN}} {{TAGLINE}} {{IMAGE}}
+       var(--ground|--ground-2|--ink|--ink-2|--line|--accent|--sans|--display)
+     Fill them from the project's design guide. The ancestor chain below is the
+     reference's own, so its layout rules apply as written. -->
+<html class="scroll-smooth"><head><meta charset="utf-8">
+<!-- Where this footer was taken from on the live page, so a check can measure
+     the same region instead of guessing at a <footer> tag that may not exist.
+     Half these sites have no footer element; 39-bc.com's is a plain div. -->
+<meta name="fl-live-path" content="body > div > footer">
+<meta name="fl-live-url" content="https://leedlime.com/">
+<style>
+:root {
+  --ground: #f9f8f6;
+  --sans: "Inter Sans", -apple-system, "system-ui", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --display: "Inter Sans", -apple-system, "system-ui", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --c1: #f9f8f6;  /* the footer's own surface */
+  --c2: #161412;  /* text (passes contrast on the ground) */
+  --c3: rgba(22, 20, 18, 0.5);  /* text */
+  --c4: rgba(22, 20, 18, 0.8);  /* text (passes contrast on the ground) */
+  --c5: rgba(0, 0, 0, 0.05);  /* line */
+  --c6: #000000;  /* text (passes contrast on the ground) */
+  --c7: rgba(22, 20, 18, 0.7);  /* text (passes contrast on the ground) */
+  --c8: rgba(22, 20, 18, 0.9);  /* text (passes contrast on the ground) */
+}
+html, body { margin: 0; background: var(--ground);  }
+.fl-wordmark { display: inline-flex; align-items: center; white-space: nowrap;
+  /* Colour, weight and any emboss come from the mark this replaced, carried
+     inline at clone time. Imposing a colour here painted vansita.design's
+     embossed cream wordmark solid black. */
+  font-family: var(--display); color: currentColor; font-weight: 600;
+  letter-spacing: -0.02em; line-height: 1; overflow: visible; }
+.fl-slot { display: inline-block; vertical-align: middle;
+  width: calc(var(--slot-w, 24) * 1px); height: calc(var(--slot-h, 24) * 1px);
+  background: var(--img-ground, color-mix(in srgb, currentColor 12%, transparent));
+  border-radius: 4px; font-size: 0; color: transparent; }
+</style>
+<style>
+*, ::before, ::after { --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: var(--c1); --tw-ring-color: color-mix(in srgb, var(--c5) 50%, transparent); --tw-ring-offset-shadow: 0 0 transparent; --tw-ring-shadow: 0 0 transparent; --tw-shadow: 0 0 transparent; --tw-shadow-colored: 0 0 transparent; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; }
+::backdrop { --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: var(--c1); --tw-ring-color: color-mix(in srgb, var(--c5) 50%, transparent); --tw-ring-offset-shadow: 0 0 transparent; --tw-ring-shadow: 0 0 transparent; --tw-shadow: 0 0 transparent; --tw-shadow-colored: 0 0 transparent; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; }
+*, ::before, ::after { box-sizing: border-box; border-width: 0px; border-style: solid; border-color: var(--c5); }
+::before, ::after { --tw-content: ""; }
+html, :host { line-height: 1.5; text-size-adjust: 100%; tab-size: 4; font-family: var(--sans); font-feature-settings: normal; font-variation-settings: normal; -webkit-tap-highlight-color: transparent; }
+body { margin: 0px; line-height: inherit; }
+h3 { font-size: inherit; font-weight: inherit; }
+a { color: inherit; text-decoration: inherit; }
+::-webkit-inner-spin-button, ::-webkit-outer-spin-button { height: auto; }
+::-webkit-search-decoration { appearance: none; }
+::-webkit-file-upload-button { appearance: button; font: inherit; }
+h3, p { margin: 0px; }
+ul { list-style: none; margin: 0px; padding: 0px; }
+:disabled { cursor: default; }
+img, svg, iframe { display: block; vertical-align: middle; }
+img { max-width: 100%; height: auto; }
+.pointer-events-none { pointer-events: none; }
+.absolute { position: absolute; }
+.relative { position: relative; }
+.inset-x-0 { left: 0px; right: 0px; }
+.-top-\[42px\] { top: -42px; }
+.bottom-8 { bottom: 2rem; }
+.left-0 { left: 0px; }
+.top-0 { top: 0px; }
+.z-0 { z-index: 0; }
+.z-10 { z-index: 10; }
+.z-20 { z-index: 20; }
+.mx-2 { margin-left: 0.5rem; margin-right: 0.5rem; }
+.mb-20 { margin-bottom: 5rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.mb-8 { margin-bottom: 2rem; }
+.mt-auto { margin-top: auto; }
+.block { display: block; }
+.flex { display: flex; }
+.inline-flex { display: inline-flex; }
+.grid { display: grid; }
+.hidden { display: none; }
+.h-32 { height: 8rem; }
+.h-6 { height: 1.5rem; }
+.h-auto { height: auto; }
+.min-h-\[500px\] { min-height: 500px; }
+.min-h-screen { min-height: 100vh; }
+.w-6 { width: 1.5rem; }
+.w-auto { width: auto; }
+.w-full { width: 100%; }
+.max-w-\[1240px\] { max-width: 1240px; }
+.max-w-sm { max-width: 24rem; }
+.flex-none { flex: 0 0 auto; }
+.shrink-0 { flex-shrink: 0; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0px, 1fr)); }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.gap-12 { gap: 3rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-4 { gap: 1rem; }
+.gap-6 { gap: 1.5rem; }
+.gap-8 { gap: 2rem; }
+.overflow-hidden { overflow: hidden; }
+.overflow-x-hidden { overflow-x: hidden; }
+.scroll-smooth { scroll-behavior: smooth; }
+.border-x { border-left-width: 1px; border-right-width: 1px; }
+.border-none { border-style: none; }
+.border-border { border-color: var(--c5); }
+.border-foreground\/10 { border-color: color-mix(in srgb, var(--c5) 10%, transparent); }
+.bg-background { --tw-bg-opacity: 1; background-color: rgb(249 248 246 / var(--tw-bg-opacity, 1)); }
+.bg-gradient-to-b { background-image: linear-gradient(to bottom,var(--tw-gradient-stops)); }
+.from-background { --tw-gradient-from: var(--c1) var(--tw-gradient-from-position); --tw-gradient-to: transparent var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.to-transparent { --tw-gradient-to: transparent var(--tw-gradient-to-position); }
+.object-contain { object-fit: contain; }
+.object-cover { object-fit: cover; }
+.px-8 { padding-left: 2rem; padding-right: 2rem; }
+.pb-20 { padding-bottom: 5rem; }
+.pt-24 { padding-top: 6rem; }
+.pt-8 { padding-top: 2rem; }
+.font-sans { font-family: var(--sans); }
+.text-2xl { font-size: 1.5rem; line-height: 2rem; }
+.text-base { font-size: 1rem; line-height: 1.5rem; }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.font-light { font-weight: 300; }
+.font-medium { font-weight: 500; }
+.leading-relaxed { line-height: 1.625; }
+.text-foreground { --tw-text-opacity: 1; color: rgb(22 20 18 / var(--tw-text-opacity, 1)); }
+.text-foreground\/50 { color: var(--c3); }
+.text-foreground\/70 { color: var(--c7); }
+.text-foreground\/80 { color: var(--c4); }
+.text-foreground\/90 { color: var(--c8); }
+.antialiased { -webkit-font-smoothing: antialiased; }
+.opacity-90 { opacity: 0.9; }
+.opacity-\[0\.01\] { opacity: 0.01; }
+.shadow-sm { --tw-shadow: 0 1px 2px 0 color-mix(in srgb, var(--c5) 5%, transparent); --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color); box-shadow: var(--tw-ring-offset-shadow, 0 0 transparent),var(--tw-ring-shadow, 0 0 transparent),var(--tw-shadow); }
+.transition-colors { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 0.15s; }
+.transition-opacity { transition-property: opacity; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 0.15s; }
+.selection\:bg-primary ::selection { --tw-bg-opacity: 1; background-color: rgb(17 17 17 / var(--tw-bg-opacity, 1)); }
+.selection\:text-primary-foreground ::selection { --tw-text-opacity: 1; color: rgb(255 255 255 / var(--tw-text-opacity, 1)); }
+.selection\:bg-primary::selection { --tw-bg-opacity: 1; background-color: rgb(17 17 17 / var(--tw-bg-opacity, 1)); }
+.selection\:text-primary-foreground::selection { --tw-text-opacity: 1; color: rgb(255 255 255 / var(--tw-text-opacity, 1)); }
+.hover\:text-foreground:hover { --tw-text-opacity: 1; color: rgb(22 20 18 / var(--tw-text-opacity, 1)); }
+.hover\:opacity-80:hover { opacity: 0.8; }
+@media (min-width: 768px) {
+  .md\:block { display: block; }
+  .md\:flex { display: flex; }
+  .md\:hidden { display: none; }
+  .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+  .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0px, 1fr)); }
+  .md\:flex-row { flex-direction: row; }
+  .md\:px-12 { padding-left: 3rem; padding-right: 3rem; }
+}
+@media (min-width: 1024px) {
+  .lg\:col-span-2 { grid-column: span 2 / span 2; }
+  .lg\:col-span-4 { grid-column: span 4 / span 4; }
+  .lg\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0px, 1fr)); }
+}
+*, ::before, ::after { --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: var(--c1); --tw-ring-color: color-mix(in srgb, var(--c5) 50%, transparent); --tw-ring-offset-shadow: 0 0 transparent; --tw-ring-shadow: 0 0 transparent; --tw-shadow: 0 0 transparent; --tw-shadow-colored: 0 0 transparent; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; }
+::backdrop { --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: var(--c1); --tw-ring-color: color-mix(in srgb, var(--c5) 50%, transparent); --tw-ring-offset-shadow: 0 0 transparent; --tw-ring-shadow: 0 0 transparent; --tw-shadow: 0 0 transparent; --tw-shadow-colored: 0 0 transparent; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; }
+*, ::before, ::after { box-sizing: border-box; border-width: 0px; border-style: solid; border-color: var(--c5); }
+::before, ::after { --tw-content: ""; }
+html, :host { line-height: 1.5; text-size-adjust: 100%; tab-size: 4; font-family: var(--sans); font-feature-settings: normal; font-variation-settings: normal; -webkit-tap-highlight-color: transparent; }
+body { margin: 0px; line-height: inherit; }
+h3 { font-size: inherit; font-weight: inherit; }
+a { color: inherit; text-decoration: inherit; }
+::-webkit-inner-spin-button, ::-webkit-outer-spin-button { height: auto; }
+::-webkit-search-decoration { appearance: none; }
+::-webkit-file-upload-button { appearance: button; font: inherit; }
+h3, p { margin: 0px; }
+ul { list-style: none; margin: 0px; padding: 0px; }
+:disabled { cursor: default; }
+img, svg, iframe { display: block; vertical-align: middle; }
+img { max-width: 100%; height: auto; }
+:root { --selection-bg: color-mix(in srgb, var(--c2) 90%, transparent); --selection-text: var(--c1); }
+* { border-color: var(--c5); }
+body { --tw-bg-opacity: 1; background-color: rgb(249 248 246 / var(--tw-bg-opacity, 1)); --tw-text-opacity: 1; color: rgb(22 20 18 / var(--tw-text-opacity, 1)); }
+::selection { background-color: var(--selection-bg); color: var(--selection-text); }
+.pointer-events-none { pointer-events: none; }
+.absolute { position: absolute; }
+.relative { position: relative; }
+.inset-x-0 { left: 0px; right: 0px; }
+.-top-\[42px\] { top: -42px; }
+.bottom-8 { bottom: 2rem; }
+.left-0 { left: 0px; }
+.top-0 { top: 0px; }
+.z-0 { z-index: 0; }
+.z-10 { z-index: 10; }
+.z-20 { z-index: 20; }
+.mx-2 { margin-left: 0.5rem; margin-right: 0.5rem; }
+.mb-20 { margin-bottom: 5rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.mb-8 { margin-bottom: 2rem; }
+.mt-auto { margin-top: auto; }
+.block { display: block; }
+.flex { display: flex; }
+.inline-flex { display: inline-flex; }
+.grid { display: grid; }
+.hidden { display: none; }
+.h-32 { height: 8rem; }
+.h-6 { height: 1.5rem; }
+.h-auto { height: auto; }
+.min-h-\[500px\] { min-height: 500px; }
+.min-h-screen { min-height: 100vh; }
+.w-6 { width: 1.5rem; }
+.w-auto { width: auto; }
+.w-full { width: 100%; }
+.max-w-\[1240px\] { max-width: 1240px; }
+.max-w-sm { max-width: 24rem; }
+.flex-none { flex: 0 0 auto; }
+.shrink-0 { flex-shrink: 0; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0px, 1fr)); }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.gap-12 { gap: 3rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-4 { gap: 1rem; }
+.gap-6 { gap: 1.5rem; }
+.gap-8 { gap: 2rem; }
+.overflow-hidden { overflow: hidden; }
+.overflow-x-hidden { overflow-x: hidden; }
+.scroll-smooth { scroll-behavior: smooth; }
+.border-x { border-left-width: 1px; border-right-width: 1px; }
+.border-none { border-style: none; }
+.border-border { border-color: var(--c5); }
+.border-foreground\/10 { border-color: color-mix(in srgb, var(--c5) 10%, transparent); }
+.bg-background { --tw-bg-opacity: 1; background-color: rgb(249 248 246 / var(--tw-bg-opacity, 1)); }
+.bg-gradient-to-b { background-image: linear-gradient(to bottom,var(--tw-gradient-stops)); }
+.from-background { --tw-gradient-from: var(--c1) var(--tw-gradient-from-position); --tw-gradient-to: transparent var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.to-transparent { --tw-gradient-to: transparent var(--tw-gradient-to-position); }
+.object-contain { object-fit: contain; }
+.object-cover { object-fit: cover; }
+.px-8 { padding-left: 2rem; padding-right: 2rem; }
+.pb-20 { padding-bottom: 5rem; }
+.pt-24 { padding-top: 6rem; }
+.pt-8 { padding-top: 2rem; }
+.font-sans { font-family: var(--sans); }
+.text-2xl { font-size: 1.5rem; line-height: 2rem; }
+.text-base { font-size: 1rem; line-height: 1.5rem; }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.font-light { font-weight: 300; }
+.font-medium { font-weight: 500; }
+.leading-relaxed { line-height: 1.625; }
+.text-foreground { --tw-text-opacity: 1; color: rgb(22 20 18 / var(--tw-text-opacity, 1)); }
+.text-foreground\/50 { color: var(--c3); }
+.text-foreground\/70 { color: var(--c7); }
+.text-foreground\/80 { color: var(--c4); }
+.text-foreground\/90 { color: var(--c8); }
+.antialiased { -webkit-font-smoothing: antialiased; }
+.opacity-90 { opacity: 0.9; }
+.opacity-\[0\.01\] { opacity: 0.01; }
+.shadow-sm { --tw-shadow: 0 1px 2px 0 color-mix(in srgb, var(--c5) 5%, transparent); --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color); box-shadow: var(--tw-ring-offset-shadow, 0 0 transparent),var(--tw-ring-shadow, 0 0 transparent),var(--tw-shadow); }
+.transition-colors { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 0.15s; }
+.transition-opacity { transition-property: opacity; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 0.15s; }
+.text-eyebrow { font-family: var(--sans); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; }
+.selection\:bg-primary ::selection { --tw-bg-opacity: 1; background-color: rgb(17 17 17 / var(--tw-bg-opacity, 1)); }
+.selection\:text-primary-foreground ::selection { --tw-text-opacity: 1; color: rgb(255 255 255 / var(--tw-text-opacity, 1)); }
+.selection\:bg-primary::selection { --tw-bg-opacity: 1; background-color: rgb(17 17 17 / var(--tw-bg-opacity, 1)); }
+.selection\:text-primary-foreground::selection { --tw-text-opacity: 1; color: rgb(255 255 255 / var(--tw-text-opacity, 1)); }
+.hover\:text-foreground:hover { --tw-text-opacity: 1; color: rgb(22 20 18 / var(--tw-text-opacity, 1)); }
+.hover\:opacity-80:hover { opacity: 0.8; }
+@media (min-width: 768px) {
+  .md\:block { display: block; }
+  .md\:flex { display: flex; }
+  .md\:hidden { display: none; }
+  .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+  .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0px, 1fr)); }
+  .md\:flex-row { flex-direction: row; }
+  .md\:px-12 { padding-left: 3rem; padding-right: 3rem; }
+}
+@media (min-width: 1024px) {
+  .lg\:col-span-2 { grid-column: span 2 / span 2; }
+  .lg\:col-span-4 { grid-column: span 4 / span 4; }
+  .lg\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0px, 1fr)); }
+}
+.marquee-container[data-astro-cid-sz7xmlte] { width: max-content; animation: 60s linear 0s infinite normal none running marquee; }
+@keyframes spin { 
+  100% { transform: rotate(360deg); }
+}
+@keyframes marquee { 
+  0% { transform: translate(0px); }
+  100% { transform: translate(-50%); }
+}
+</style></head>
+<body class="min-h-screen bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground overflow-x-hidden flex flex-col items-center"><div class="w-full max-w-[1240px] bg-background border-x border-border flex flex-col min-h-screen shadow-sm relative">
+
+<footer data-fidelity-subject class="w-full border-none border-border bg-background text-foreground relative flex flex-col justify-between min-h-[500px]" data-astro-cid-sz7xmlte=""> <div class="w-full px-8 md:px-12 pt-24 z-10" data-astro-cid-sz7xmlte=""> <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-12 mb-20" data-astro-cid-sz7xmlte="">  <div class="lg:col-span-2" data-astro-cid-sz7xmlte=""> <a href="/" class="font-sans text-2xl inline-flex items-center gap-2 mb-6 hover:opacity-80 transition-opacity text-foreground" data-astro-cid-sz7xmlte=""> <img src="https://leedlime.com/logo.svg" alt="{{COMPANY}}" class="w-6 h-6" onerror="this.style.display='none'" data-astro-cid-sz7xmlte="" loading="eager" decoding="sync" data-fl-w="24" data-fl-h="24" data-slot="image">{{COMPANY}}</a> <p class="text-foreground/70 text-base font-light leading-relaxed max-w-sm mb-8" data-astro-cid-sz7xmlte="">
+Know exactly who to reach out to. Accurate, verified LinkedIn leads, tailored to your ICP.
+</p> <div class="flex gap-4" data-astro-cid-sz7xmlte=""> <a href="#" target="_blank" aria-label="Follow {{COMPANY}} on X (Twitter)" class="text-foreground/50 hover:text-foreground transition-colors" data-astro-cid-sz7xmlte=""> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-twitter" aria-hidden="true" data-astro-cid-sz7xmlte="true"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg> </a> <a href="#" target="_blank" aria-label="Follow {{COMPANY}} on LinkedIn" class="text-foreground/50 hover:text-foreground transition-colors" data-astro-cid-sz7xmlte=""> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin" aria-hidden="true" data-astro-cid-sz7xmlte="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg> </a> </div> </div>  <div class="lg:col-span-4 grid grid-cols-2 md:grid-cols-3 gap-8" data-astro-cid-sz7xmlte=""> <div data-astro-cid-sz7xmlte=""> <h3 class="text-eyebrow mb-6 text-foreground/50" data-astro-cid-sz7xmlte="">Product</h3> <ul class="space-y-4" data-astro-cid-sz7xmlte=""> <li data-astro-cid-sz7xmlte=""> <a href="/#how-it-works" class="text-sm text-foreground/80 hover:text-foreground transition-colors" data-astro-cid-sz7xmlte=""> How it works </a> </li><li data-astro-cid-sz7xmlte=""> <a href="/#pricing" class="text-sm text-foreground/80 hover:text-foreground transition-colors" data-astro-cid-sz7xmlte=""> Pricing </a> </li><li data-astro-cid-sz7xmlte=""> <a href="/#faq" class="text-sm text-foreground/80 hover:text-foreground transition-colors" data-astro-cid-sz7xmlte=""> FAQ </a> </li><li data-astro-cid-sz7xmlte=""> <a href="/games/" class="text-sm text-foreground/80 hover:text-foreground transition-colors" data-astro-cid-sz7xmlte=""> Games </a> </li><li data-astro-cid-sz7xmlte=""> <a href="/chrome/" class="text-sm text-foreground/80 hover:text-foreground transition-colors" data-astro-cid-sz7xmlte=""> Chrome Extension </a> </li><li data-astro-cid-sz7xmlte=""> <a href="/free-trial/" class="text-sm text-foreground/80 hover:text-foreground transition-colors" data-astro-cid-sz7xmlte=""> Start Free Trial </a> </li><li data-astro-cid-sz7xmlte=""> <a href="#" class="text-sm text-foreground/80 hover:text-foreground transition-colors" data-astro-cid-sz7xmlte=""> LinkedIn Preview </a> </li> </ul> </div> <div data-astro-cid-sz7xmlte=""> <h3 class="text-eyebrow mb-6 text-foreground/50" data-astro-cid-sz7xmlte="">Company</h3> <ul class="space-y-4" data-astro-cid-sz7xmlte=""> <li data-astro-cid-sz7xmlte=""> <a href="/about/" class="text-sm text-foreground/80 hover:text-foreground transition-colors" data-astro-cid-sz7xmlte=""> About </a> </li><li data-astro-cid-sz7xmlte=""> <a href="/contact/" class="text-sm text-foreground/80 hover:text-foreground transition-colors" data-astro-cid-sz7xmlte=""> Contact </a> </li><li data-astro-cid-sz7xmlte=""> <a href="/blog/" class="text-sm text-foreground/80 hover:text-foreground transition-colors" data-astro-cid-sz7xmlte=""> Blog </a> </li><li data-astro-cid-sz7xmlte=""> <a href="/social/" class="text-sm text-foreground/80 hover:text-foreground transition-colors" data-astro-cid-sz7xmlte=""> Social </a> </li> </ul> </div> <div data-astro-cid-sz7xmlte=""> <h3 class="text-eyebrow mb-6 text-foreground/50" data-astro-cid-sz7xmlte="">Legal</h3> <ul class="space-y-4" data-astro-cid-sz7xmlte=""> <li data-astro-cid-sz7xmlte=""> <a href="/privacy-policy/" class="text-sm text-foreground/80 hover:text-foreground transition-colors" data-astro-cid-sz7xmlte=""> Privacy Policy </a> </li><li data-astro-cid-sz7xmlte=""> <a href="/terms-of-service/" class="text-sm text-foreground/80 hover:text-foreground transition-colors" data-astro-cid-sz7xmlte=""> Terms of Service </a> </li><li data-astro-cid-sz7xmlte=""> <a href="/refund-policy/" class="text-sm text-foreground/80 hover:text-foreground transition-colors" data-astro-cid-sz7xmlte=""> Refund Policy </a> </li><li data-astro-cid-sz7xmlte=""> <a href="/privacy-policy-chrome-extension/" class="text-sm text-foreground/80 hover:text-foreground transition-colors" data-astro-cid-sz7xmlte=""> Extension Privacy </a> </li> </ul> </div> </div> </div>  <div class="pt-8 border-none border-foreground/10 flex flex-col md:flex-row justify-between items-center gap-6 pb-20 relative" data-astro-cid-sz7xmlte="">  <div class="absolute -top-[42px] left-0 hidden md:block" data-astro-cid-sz7xmlte=""> <span class="fl-slot" data-slot="image" style="width:250px;height:30px;" role="img" aria-label="image"></span> </div> <div class="md:hidden w-full mb-4" data-astro-cid-sz7xmlte=""> <span class="fl-slot" data-slot="image" style="width:250px;height:30px;" role="img" aria-label="image"></span> </div> <div class="text-sm text-foreground/50 shrink-0 z-20" data-astro-cid-sz7xmlte="">
+© 2026 {{COMPANY}}.
+<span class="mx-2" data-astro-cid-sz7xmlte="">Crafted with 💚 by <a href="#" target="_blank" data-astro-cid-sz7xmlte="">WilloScreens</a></span> </div> <div class="flex items-center gap-6 shrink-0 z-20" data-astro-cid-sz7xmlte=""> <a href="#" class="text-sm text-foreground/50 hover:text-foreground transition-colors" data-astro-cid-sz7xmlte="">Log in</a> <a href="#" class="text-sm text-foreground/90 hover:text-foreground transition-colors font-medium" data-astro-cid-sz7xmlte="">Start free trial →</a> </div> </div>  <div class="absolute inset-x-0 bottom-8 overflow-hidden opacity-[0.01] pointer-events-none z-0 hidden md:flex items-center justify-center" data-astro-cid-sz7xmlte=""> <div class="marquee-container flex items-center" data-astro-cid-sz7xmlte=""> <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on Wired Business" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://wired.business/badge0-dark.svg" alt="Featured on Wired Business" width="200" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="89" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on Twelve Tools" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://twelve.tools/badge0-dark.svg" alt="Featured on Twelve Tools" width="200" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="89" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on DailyPings" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://dailypings.com/badge.svg" alt="Featured on DailyPings" width="179" height="32" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="134" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on Findly.tools" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://findly.tools/badges/findly-tools-badge-light.svg" alt="Featured on Findly.tools" width="132" height="16" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="76" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on LaunchIgniter" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://launchigniter.com/api/badge/leedlime?theme=neutral" alt="Featured on LaunchIgniter" width="132" height="16" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="93" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on Aura++" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://auraplusplus.com/images/badges/featured-on-dark.svg" alt="Featured on Aura++" width="132" height="16" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="82" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on IndieHunt" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://indiehunt.io/badges/indiehunt-badge-dark.svg" alt="Featured on IndieHunt" width="132" height="16" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="83" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on EarlyHunt" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://earlyhunt.com/badges/earlyhunt-badge-light.svg" alt="Featured on EarlyHunt" width="132" height="16" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="79" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on AI X Collection" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://aixcollection.com/assets/images/badge.png" alt="Featured on AI X Collection" width="130" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="95" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on Good AI Tools" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://goodaitools.com/assets/images/badge.png" alt="Featured on Good AI Tools" width="130" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="92" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Million Dot Homepage" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://milliondothomepage.com/assets/images/badge.png" alt="Million Dot Homepage" width="130" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="77" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Startup Benchmarks" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://startupbenchmarks.com/assets/images/badge.png" alt="Startup Benchmarks" width="130" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="118" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="The App Tools" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://theapptools.com/assets/images/badge.png" alt="The App Tools" width="130" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="93" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="The Key Tools" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://thekeytools.com/assets/images/badge.png" alt="The Key Tools" width="130" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="92" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Top Trend Tools" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://toptrendtools.com/assets/images/badge.png" alt="Top Trend Tools" width="130" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="100" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="We Like Tools" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://weliketools.com/assets/images/badge.png" alt="We Like Tools" width="130" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="91" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Smart Kit Hub" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://smartkithub.com/assets/images/badge.png" alt="Smart Kit Hub" width="130" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="92" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Stack Directory" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://stackdirectory.com/assets/images/badge.png" alt="Stack Directory" width="130" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="97" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Listed on Uno Directory" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://uno.directory/uno-directory.svg" alt="Listed on Uno Directory" width="120" height="30" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="80" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on Startup Fame" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://startupfa.me/badges/featured-badge.webp" alt="Featured on Startup Fame" width="171" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="76" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on neeed.directory" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://neeed.directory/badges/neeed-badge-light.svg" alt="Featured on neeed.directory" width="139" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="76" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on ListMySaaS" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://listmysaas.xyz/listmysaasbadgenormal.svg" alt="Featured on ListMySaaS" width="125" height="44" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="68" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on Wired Business" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://wired.business/badge0-dark.svg" alt="Featured on Wired Business" width="200" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="89" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on Twelve Tools" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://twelve.tools/badge0-dark.svg" alt="Featured on Twelve Tools" width="200" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="89" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on DailyPings" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://dailypings.com/badge.svg" alt="Featured on DailyPings" width="179" height="32" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="134" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on Findly.tools" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://findly.tools/badges/findly-tools-badge-light.svg" alt="Featured on Findly.tools" width="132" height="16" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="76" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on LaunchIgniter" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://launchigniter.com/api/badge/leedlime?theme=neutral" alt="Featured on LaunchIgniter" width="132" height="16" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="93" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on Aura++" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://auraplusplus.com/images/badges/featured-on-dark.svg" alt="Featured on Aura++" width="132" height="16" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="82" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on IndieHunt" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://indiehunt.io/badges/indiehunt-badge-dark.svg" alt="Featured on IndieHunt" width="132" height="16" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="83" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on EarlyHunt" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://earlyhunt.com/badges/earlyhunt-badge-light.svg" alt="Featured on EarlyHunt" width="132" height="16" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="79" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on AI X Collection" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://aixcollection.com/assets/images/badge.png" alt="Featured on AI X Collection" width="130" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="95" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on Good AI Tools" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://goodaitools.com/assets/images/badge.png" alt="Featured on Good AI Tools" width="130" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="92" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Million Dot Homepage" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://milliondothomepage.com/assets/images/badge.png" alt="Million Dot Homepage" width="130" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="77" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Startup Benchmarks" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://startupbenchmarks.com/assets/images/badge.png" alt="Startup Benchmarks" width="130" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="118" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="The App Tools" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://theapptools.com/assets/images/badge.png" alt="The App Tools" width="130" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="93" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="The Key Tools" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://thekeytools.com/assets/images/badge.png" alt="The Key Tools" width="130" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="92" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Top Trend Tools" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://toptrendtools.com/assets/images/badge.png" alt="Top Trend Tools" width="130" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="100" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="We Like Tools" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://weliketools.com/assets/images/badge.png" alt="We Like Tools" width="130" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="91" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Smart Kit Hub" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://smartkithub.com/assets/images/badge.png" alt="Smart Kit Hub" width="130" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="92" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Stack Directory" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://stackdirectory.com/assets/images/badge.png" alt="Stack Directory" width="130" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="97" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Listed on Uno Directory" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://uno.directory/uno-directory.svg" alt="Listed on Uno Directory" width="120" height="30" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="80" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on Startup Fame" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://startupfa.me/badges/featured-badge.webp" alt="Featured on Startup Fame" width="171" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="76" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on neeed.directory" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://neeed.directory/badges/neeed-badge-light.svg" alt="Featured on neeed.directory" width="139" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="76" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on ListMySaaS" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://listmysaas.xyz/listmysaasbadgenormal.svg" alt="Featured on ListMySaaS" width="125" height="44" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="68" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on Wired Business" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://wired.business/badge0-dark.svg" alt="Featured on Wired Business" width="200" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="89" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on Twelve Tools" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://twelve.tools/badge0-dark.svg" alt="Featured on Twelve Tools" width="200" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="89" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on DailyPings" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://dailypings.com/badge.svg" alt="Featured on DailyPings" width="179" height="32" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="134" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on Findly.tools" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://findly.tools/badges/findly-tools-badge-light.svg" alt="Featured on Findly.tools" width="132" height="16" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="76" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on LaunchIgniter" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://launchigniter.com/api/badge/leedlime?theme=neutral" alt="Featured on LaunchIgniter" width="132" height="16" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="93" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on Aura++" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://auraplusplus.com/images/badges/featured-on-dark.svg" alt="Featured on Aura++" width="132" height="16" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="82" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on IndieHunt" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://indiehunt.io/badges/indiehunt-badge-dark.svg" alt="Featured on IndieHunt" width="132" height="16" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="83" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on EarlyHunt" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://earlyhunt.com/badges/earlyhunt-badge-light.svg" alt="Featured on EarlyHunt" width="132" height="16" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="79" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on AI X Collection" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://aixcollection.com/assets/images/badge.png" alt="Featured on AI X Collection" width="130" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="95" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on Good AI Tools" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://goodaitools.com/assets/images/badge.png" alt="Featured on Good AI Tools" width="130" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="92" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Million Dot Homepage" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://milliondothomepage.com/assets/images/badge.png" alt="Million Dot Homepage" width="130" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="77" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Startup Benchmarks" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://startupbenchmarks.com/assets/images/badge.png" alt="Startup Benchmarks" width="130" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="118" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="The App Tools" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://theapptools.com/assets/images/badge.png" alt="The App Tools" width="130" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="93" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="The Key Tools" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://thekeytools.com/assets/images/badge.png" alt="The Key Tools" width="130" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="92" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Top Trend Tools" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://toptrendtools.com/assets/images/badge.png" alt="Top Trend Tools" width="130" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="100" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="We Like Tools" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://weliketools.com/assets/images/badge.png" alt="We Like Tools" width="130" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="91" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Smart Kit Hub" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://smartkithub.com/assets/images/badge.png" alt="Smart Kit Hub" width="130" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="92" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Stack Directory" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://stackdirectory.com/assets/images/badge.png" alt="Stack Directory" width="130" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="97" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Listed on Uno Directory" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://uno.directory/uno-directory.svg" alt="Listed on Uno Directory" width="120" height="30" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="80" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on Startup Fame" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://startupfa.me/badges/featured-badge.webp" alt="Featured on Startup Fame" width="171" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="76" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on neeed.directory" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://neeed.directory/badges/neeed-badge-light.svg" alt="Featured on neeed.directory" width="139" height="54" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="76" data-fl-h="24" data-slot="image"> </a><a href="#" target="_blank" rel="noopener noreferrer" aria-label="Featured on ListMySaaS" class="flex-none px-8 block" data-astro-cid-sz7xmlte=""> <img src="https://listmysaas.xyz/listmysaasbadgenormal.svg" alt="Featured on ListMySaaS" width="125" height="44" class="h-6 w-auto object-contain block" loading="eager" data-astro-cid-sz7xmlte="" decoding="sync" data-fl-w="68" data-fl-h="24" data-slot="image"> </a> </div> </div> </div>  <div class="relative w-full mt-auto pointer-events-none" data-astro-cid-sz7xmlte="">  <div class="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-background to-transparent z-10" data-astro-cid-sz7xmlte=""></div> <img src="https://leedlime.com/images/lime-field-paint.jpg" alt="" class="w-full h-auto block object-cover opacity-90" aria-hidden="true" data-astro-cid-sz7xmlte="" loading="eager" decoding="sync" data-fl-w="1238" data-fl-h="248" data-slot="image"> </div> </footer>
+</div>
+<script>
+/* Makes the clone self-sufficient: drop it anywhere, call applyBrand(), and it
+   wears that project's name and palette. The placeholders are wrapped at load
+   so they can be rewritten any number of times without reparsing, which is what
+   lets one control panel restyle a whole library at once. */
+(function () {
+  var ROLE = { COMPANY: "company", TAGLINE: "tagline", DOMAIN: "domain" };
+  var re = /\{\{(COMPANY|TAGLINE|DOMAIN)\}\}/g;
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  var hits = [];
+  while (walker.nextNode()) {
+    re.lastIndex = 0;
+    var par = walker.currentNode.parentElement;
+    // An HTML <span> inside an <svg> is in the wrong namespace and draws
+    // nothing, and an element already marked as a brand slot sets its own
+    // text. Both are handled elsewhere.
+    if (!par || par.closest("svg") || par.hasAttribute("data-brand")) continue;
+    if (re.test(walker.currentNode.nodeValue)) hits.push(walker.currentNode);
+  }
+  hits.forEach(function (node) {
+    var s = node.nodeValue, frag = document.createDocumentFragment(), last = 0, m;
+    re.lastIndex = 0;
+    while ((m = re.exec(s))) {
+      if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+      var sp = document.createElement("span");
+      sp.setAttribute("data-brand", ROLE[m[1]]);
+      sp.textContent = "{{" + m[1] + "}}";
+      frag.appendChild(sp);
+      last = re.lastIndex;
+    }
+    if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  });
+  window.applyBrand = function (b) {
+    b = b || {};
+    if (b.tokens) {
+      for (var k in b.tokens) document.documentElement.style.setProperty(k, b.tokens[k]);
+    }
+    var map = { company: b.company, tagline: b.tagline, domain: b.domain };
+    document.querySelectorAll("[data-brand]").forEach(function (el) {
+      var v = map[el.getAttribute("data-brand")];
+      if (v != null && v !== "") el.textContent = v;
+    });
+    if (b.domain) {
+      document.querySelectorAll('a[href*="DOMAIN"]').forEach(function (a) {
+        a.setAttribute("href", a.getAttribute("href").replace(/\{\{DOMAIN\}\}/g, b.domain));
+      });
+    }
+    // Fit each wordmark to the box the reference's own mark occupied. The new
+    // name is rarely the old one's length — "Peekshifts" against "Mitra" — so a
+    // fixed size would either overflow the footer or sit lost inside it. Start
+    // from the height, then shrink until the width fits.
+    // SVG wordmark: the <text> replaced outlined letterforms, so the viewBox
+    // has to follow the new name's measured advance width or the glyphs are
+    // squeezed into the old name's proportions.
+    // A giant display wordmark KEEPS its frame and crops, the way cooldock's
+    // and vansita's do on the live sites. A small logo in a row of links must
+    // not: "Peekshifts" in luffu.com's frame, built for "Luffu", came out as
+    // "Acl". So the small ones grow sideways — height held, never shrunk,
+    // which is the move a real rebrand would make.
+    document.querySelectorAll('svg[data-wordmark="svg"]').forEach(function (svg) {
+      var t = svg.querySelector('[data-brand="company"]');
+      if (!t || !t.getBBox) return;
+      var box = svg.getBoundingClientRect();
+      if (box.height > 90 || box.width > window.innerWidth * 0.45) {
+        // A display mark keeps its frame, so a long name would run off the
+        // edge mid-word. Two things have to be true at once: every letter is
+        // there, and the mark is CENTRED, so what little does hang over
+        // trims the first and the last letter by the same amount — a tail cut
+        // off at the right edge reads as a bug, an even bleed reads as a crop.
+        try {
+          var dvb = (svg.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+          if (dvb.length !== 4) return;
+          var db = t.getBBox();
+          if (!db.width) return;
+          var room = dvb[2] * 1.06;              // a sliver of bleed each side
+          var fs = parseFloat(t.getAttribute("font-size") || "0");
+          if (db.width > room && fs > 0) {
+            t.setAttribute("font-size", String(fs * (room / db.width)));
+            db = t.getBBox();
+          }
+          if (db.width > dvb[2] * 0.98) {
+            t.setAttribute("text-anchor", "middle");
+            t.setAttribute("x", String(dvb[0] + dvb[2] / 2));
+          }
+        } catch (e) { }
+        return;
+      }
+      try {
+        var bb = t.getBBox();
+        if (!bb.width || !bb.height) return;
+        var vb = (svg.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+        if (vb.length !== 4) return;
+        var need = (bb.x + bb.width) + vb[3] * 0.06;
+        if (need <= vb[2]) return;                       // the name already fits
+        svg.setAttribute("viewBox", vb[0] + " " + vb[1] + " " + need + " " + vb[3]);
+        if (box.height > 2) svg.style.width = (box.height * (need / vb[3])) + "px";
+      } catch (e) { /* a detached svg cannot be measured */ }
+    });
+
+    // Mask wordmark: the box behind it — its gradient, its animation — is left
+    // exactly as the reference wrote it. Only the mask is rebuilt, from the new
+    // name set as SVG text, so the effect shows through the new letters.
+    // cooldock.app's word is an HTML <p> in a <foreignObject>, sized in CSS,
+    // so it overflows rather than scaling. Same rule: shrink it until the
+    // whole name is on screen.
+    document.querySelectorAll('svg[data-wordmark="svg-html"]').forEach(function (svg) {
+      var el = svg.querySelector('[data-brand="company"]');
+      if (!el) return;
+      var fo = svg.querySelector("foreignObject");
+      var room = fo ? parseFloat(fo.getAttribute("width") || "0") : 0;
+      if (!room) return;
+      var bleed = room * 1.06;
+      for (var i = 0; i < 12 && el.scrollWidth > bleed + 1; i++) {
+        var fs = parseFloat(getComputedStyle(el).fontSize);
+        if (!fs) break;
+        el.style.fontSize = (fs * Math.max(0.8, bleed / el.scrollWidth)) + "px";
+      }
+      // Centre it so the overhang trims both ends evenly.
+      if (el.scrollWidth > room * 0.98) {
+        el.style.whiteSpace = "nowrap";
+        el.style.width = "max-content";
+        el.style.marginLeft = "50%";
+        el.style.transform = "translateX(-50%)";
+      }
+    });
+
+    document.querySelectorAll('[data-wordmark="mask"]').forEach(function (el) {
+      var name = (b.company || "Company");
+      var box = (el.getAttribute("data-brand-box") || "0x0").split("x").map(Number);
+      var boxH = box[1] || el.getBoundingClientRect().height || 40;
+      var face = getComputedStyle(el).getPropertyValue("--display").trim()
+                 || "Georgia, serif";
+      // Measure the name before writing the mask: the viewBox must be the
+      // name's own bounding box or the letters come out stretched.
+      var ns = "http://www.w3.org/2000/svg";
+      var probe = document.createElementNS(ns, "svg");
+      probe.setAttribute("style",
+        "position:absolute;left:-9999px;top:0;width:10px;height:10px;overflow:visible");
+      var pt = document.createElementNS(ns, "text");
+      pt.setAttribute("font-size", "100");
+      pt.setAttribute("font-family", face);
+      pt.setAttribute("font-weight", "700");
+      pt.textContent = name;
+      probe.appendChild(pt);
+      document.body.appendChild(probe);
+      var bb;
+      try { bb = pt.getBBox(); } catch (e) { bb = null; }
+      document.body.removeChild(probe);
+      if (!bb || !bb.width || !bb.height) return;
+
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' +
+                bb.x + " " + bb.y + " " + bb.width + " " + bb.height +
+                '"><text x="0" y="0" font-size="100" font-family="' +
+                face.replace(/"/g, "'") + '" font-weight="700" fill="#fff">' +
+                name.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</text></svg>";
+      var url = 'url("data:image/svg+xml,' + encodeURIComponent(svg).replace(/'/g, "%27") + '")';
+      el.style.maskImage = url;
+      el.style.webkitMaskImage = url;
+      el.style.maskRepeat = el.style.webkitMaskRepeat = "no-repeat";
+      el.style.maskSize = el.style.webkitMaskSize = "100% 100%";
+      el.style.maskPosition = el.style.webkitMaskPosition = "left center";
+      // Same height as the reference's mark, width as the new name needs.
+      el.style.height = boxH + "px";
+      el.style.width = (boxH * (bb.width / bb.height)) + "px";
+      el.style.aspectRatio = "auto";
+    });
+
+    document.querySelectorAll(".fl-wordmark").forEach(function (el) {
+      var boxH = parseFloat(el.style.height) || el.clientHeight || 40;
+      var boxW = parseFloat(el.style.width) || el.clientWidth || 200;
+      // Fill the HEIGHT the reference's letterforms filled. Do not GUESS the
+      // ratio of font size to ink: assuming caps are 0.72 of the size pushed
+      // every mark to about 140% of its box, because the ink measured here runs
+      // ascender to descender, not cap height. Set a size, measure what it
+      // actually drew, and scale once by the error. Exact in one step, and it
+      // stays exact whatever typeface the project picks.
+      var size = boxH;
+      // Width is bounded by the room actually available, not by the old mark's
+      // width. "Peekshifts" is ten letters where "Arlo" was four; measuring
+      // against Arlo's box shrank it to half height while the space to its
+      // right sat empty. Overflow is visible, so it may use that space.
+      // The room is the page's right edge, not the old mark's box. A giant
+      // wordmark sits in a band with empty space beside it; measuring against
+      // the parent alone left joinarlo's name at 55% of its height with half
+      // the footer blank to its right.
+      var eb = el.getBoundingClientRect();
+      // Stop at the first ancestor that would CUT the name off, and use its
+      // edge. Measuring to the viewport let cooldock's name run 93px past a
+      // footer with overflow hidden, so the fit said 94% while the reader saw
+      // the last letters sliced away.
+      var edge = document.documentElement.clientWidth;
+      for (var a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+        var o = getComputedStyle(a);
+        if (/hidden|clip|scroll|auto/.test(o.overflowX + o.overflow)) {
+          edge = a.getBoundingClientRect().right;
+          break;
+        }
+      }
+      var room = Math.max(boxW, Math.floor(edge - eb.left - 16));
+      el.style.fontSize = size + "px";
+      var rng = document.createRange();
+      rng.selectNodeContents(el);
+      var ink = rng.getBoundingClientRect().height;
+      if (ink > 1) {
+        size = size * (boxH / ink);
+        el.style.fontSize = size + "px";
+      }
+      // Only now, and only if it is too wide for the room, give up some height.
+      for (var i = 0; i < 60 && el.scrollWidth > room && size > 6; i++) {
+        size *= 0.97;
+        el.style.fontSize = size + "px";
+      }
+    });
+    document.documentElement.setAttribute("data-branded", "1");
+  };
+  /* A clone opened on its own still has to look like something, so it brands
+     itself with the defaults rather than showing raw {{COMPANY}} braces. */
+  window.applyBrand({ company: "Acme", tagline: "The one line that says what it does.",
+                      domain: "acme.com" });
+})();
+</script>
+</body></html>

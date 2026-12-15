@@ -1,0 +1,490 @@
+<!doctype html>
+<!-- cloned from https://cooldock.app/ · 1440x760
+     Everything client-specific is a variable:
+       {{COMPANY}} {{DOMAIN}} {{TAGLINE}} {{IMAGE}}
+       var(--ground|--ground-2|--ink|--ink-2|--line|--accent|--sans|--display)
+     Fill them from the project's design guide. The ancestor chain below is the
+     reference's own, so its layout rules apply as written. -->
+<html class="motion-safe:scroll-smooth cd-js cc--darkmode"><head><meta charset="utf-8">
+<!-- Where this footer was taken from on the live page, so a check can measure
+     the same region instead of guessing at a <footer> tag that may not exist.
+     Half these sites have no footer element; 39-bc.com's is a plain div. -->
+<meta name="fl-live-path" content="body > footer">
+<meta name="fl-live-url" content="https://cooldock.app/">
+<style>
+:root {
+  --ground: #edeceb;
+  --sans: "Inter Display", Inter, -apple-system, "system-ui", "SF Pro Text", "Segoe UI", sans-serif;
+  --display: "Inter Display", Inter, sans-serif;
+  --c1: #edeceb;  /* the footer's own surface */
+  --c2: #000000;  /* text (passes contrast on the ground) */
+  --c3: #ffffff;  /* text */
+}
+html, body { margin: 0; background: var(--ground);  }
+.fl-wordmark { display: inline-flex; align-items: center; white-space: nowrap;
+  /* Colour, weight and any emboss come from the mark this replaced, carried
+     inline at clone time. Imposing a colour here painted vansita.design's
+     embossed cream wordmark solid black. */
+  font-family: var(--display); color: currentColor; font-weight: 600;
+  letter-spacing: -0.02em; line-height: 1; overflow: visible; }
+.fl-slot { display: inline-block; vertical-align: middle;
+  width: calc(var(--slot-w, 24) * 1px); height: calc(var(--slot-h, 24) * 1px);
+  background: var(--img-ground, color-mix(in srgb, currentColor 12%, transparent));
+  border-radius: 4px; font-size: 0; color: transparent; }
+</style>
+<style>
+:root { --cc-font-family: var(--sans); --cc-modal-border-radius: .5rem; --cc-btn-border-radius: .4rem; --cc-modal-transition-duration: .25s; --cc-link-color: var(--cc-btn-primary-bg); --cc-modal-margin: 1rem; --cc-z-index: 2147483647; --cc-bg: var(--c3); --cc-primary-color: var(--c2); --cc-secondary-color: var(--c2); --cc-btn-primary-bg: var(--c2); --cc-btn-primary-color: var(--c3); --cc-btn-primary-border-color: var(--cc-btn-primary-bg); --cc-btn-primary-hover-bg: var(--c2); --cc-btn-primary-hover-color: var(--c3); --cc-btn-primary-hover-border-color: var(--cc-btn-primary-hover-bg); --cc-btn-secondary-bg: var(--c1); --cc-btn-secondary-color: var(--cc-primary-color); --cc-btn-secondary-border-color: var(--cc-btn-secondary-bg); --cc-btn-secondary-hover-bg: var(--c1); --cc-btn-secondary-hover-color: var(--c2); --cc-btn-secondary-hover-border-color: var(--c1); --cc-separator-border-color: var(--c1); --cc-toggle-on-bg: var(--cc-btn-primary-bg); --cc-toggle-off-bg: var(--c2); --cc-toggle-on-knob-bg: var(--c3); --cc-toggle-off-knob-bg: var(--cc-toggle-on-knob-bg); --cc-toggle-enabled-icon-color: var(--cc-bg); --cc-toggle-disabled-icon-color: var(--cc-bg); --cc-toggle-readonly-bg: var(--c1); --cc-toggle-readonly-knob-bg: var(--c3); --cc-toggle-readonly-knob-icon-color: var(--cc-toggle-readonly-bg); --cc-section-category-border: var(--cc-cookie-category-block-bg); --cc-cookie-category-block-bg: var(--c1); --cc-cookie-category-block-border: var(--c1); --cc-cookie-category-block-hover-bg: var(--c1); --cc-cookie-category-block-hover-border: var(--c1); --cc-cookie-category-expanded-block-bg: transparent; --cc-cookie-category-expanded-block-hover-bg: var(--c1); --cc-overlay-bg: color-mix(in srgb, var(--c2) 65%, transparent); --cc-webkit-scrollbar-bg: var(--cc-section-category-border); --cc-webkit-scrollbar-hover-bg: var(--cc-btn-primary-hover-bg); --cc-footer-bg: var(--cc-btn-secondary-bg); --cc-footer-color: var(--cc-secondary-color); --cc-footer-border-color: var(--c1); --cc-pm-toggle-border-radius: 4em; }
+.cc--darkmode { --cc-bg: var(--c2); --cc-primary-color: var(--c1); --cc-secondary-color: var(--c1); --cc-btn-primary-bg: var(--c1); --cc-btn-primary-color: var(--cc-bg); --cc-btn-primary-border-color: var(--cc-btn-primary-bg); --cc-btn-primary-hover-bg: var(--c1); --cc-btn-primary-hover-color: var(--c2); --cc-btn-primary-hover-border-color: var(--cc-btn-primary-hover-bg); --cc-btn-secondary-bg: var(--c2); --cc-btn-secondary-color: var(--cc-primary-color); --cc-btn-secondary-border-color: var(--cc-btn-secondary-bg); --cc-btn-secondary-hover-bg: var(--c2); --cc-btn-secondary-hover-color: var(--c3); --cc-btn-secondary-hover-border-color: var(--cc-btn-secondary-hover-bg); --cc-separator-border-color: var(--c2); --cc-toggle-on-bg: var(--cc-btn-primary-bg); --cc-toggle-off-bg: var(--c2); --cc-toggle-on-knob-bg: var(--cc-btn-primary-color); --cc-toggle-off-knob-bg: var(--cc-btn-primary-color); --cc-toggle-enabled-icon-color: var(--cc-btn-primary-color); --cc-toggle-disabled-icon-color: var(--cc-btn-primary-color); --cc-toggle-readonly-bg: var(--c2); --cc-toggle-readonly-knob-bg: var(--c2); --cc-toggle-readonly-knob-icon-color: var(--cc-toggle-readonly-bg); --cc-section-category-border: var(--c2); --cc-cookie-category-block-bg: var(--c2); --cc-cookie-category-block-border: var(--cc-section-category-border); --cc-cookie-category-block-hover-bg: var(--c2); --cc-cookie-category-block-hover-border: var(--c2); --cc-cookie-category-expanded-block-bg: transparent; --cc-cookie-category-expanded-block-hover-bg: var(--cc-toggle-readonly-bg); --cc-overlay-bg: color-mix(in srgb, var(--c2) 65%, transparent); --cc-webkit-scrollbar-bg: var(--cc-section-category-border); --cc-webkit-scrollbar-hover-bg: var(--cc-btn-primary-hover-bg); --cc-footer-bg: var(--c2); --cc-footer-color: var(--cc-secondary-color); --cc-footer-border-color: var(--c2); }
+*, ::before, ::after, ::backdrop { --tw-translate-x: 0; --tw-translate-y: 0; --tw-translate-z: 0; --tw-rotate-x: initial; --tw-rotate-y: initial; --tw-rotate-z: initial; --tw-skew-x: initial; --tw-skew-y: initial; --tw-space-y-reverse: 0; --tw-divide-y-reverse: 0; --tw-border-style: solid; --tw-gradient-position: initial; --tw-gradient-from: transparent; --tw-gradient-via: transparent; --tw-gradient-to: transparent; --tw-gradient-stops: initial; --tw-gradient-via-stops: initial; --tw-gradient-from-position: 0%; --tw-gradient-via-position: 50%; --tw-gradient-to-position: 100%; --tw-leading: initial; --tw-font-weight: initial; --tw-tracking: initial; --tw-shadow: 0 0 transparent; --tw-shadow-color: initial; --tw-shadow-alpha: 100%; --tw-inset-shadow: 0 0 transparent; --tw-inset-shadow-color: initial; --tw-inset-shadow-alpha: 100%; --tw-ring-color: initial; --tw-ring-shadow: 0 0 transparent; --tw-inset-ring-color: initial; --tw-inset-ring-shadow: 0 0 transparent; --tw-ring-inset: initial; --tw-ring-offset-width: 0px; --tw-ring-offset-color: var(--c3); --tw-ring-offset-shadow: 0 0 transparent; --tw-outline-style: solid; --tw-backdrop-blur: initial; --tw-backdrop-brightness: initial; --tw-backdrop-contrast: initial; --tw-backdrop-grayscale: initial; --tw-backdrop-hue-rotate: initial; --tw-backdrop-invert: initial; --tw-backdrop-opacity: initial; --tw-backdrop-saturate: initial; --tw-backdrop-sepia: initial; --tw-duration: initial; --tw-ease: initial; --tw-scale-x: 1; --tw-scale-y: 1; --tw-scale-z: 1; --tw-content: ""; }
+:root, :host { --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; --color-red-50: var(--c3); --color-red-200: var(--c1); --color-red-500: var(--c2); --color-red-600: var(--c2); --color-red-700: var(--c2); --color-red-900: var(--c2); --color-amber-100: var(--c1); --color-amber-200: var(--c1); --color-amber-300: var(--c1); --color-amber-400: var(--c1); --color-amber-500: var(--c1); --color-amber-800: var(--c2); --color-green-600: var(--c2); --color-emerald-50: var(--c1); --color-emerald-300: var(--c1); --color-emerald-600: var(--c2); --color-emerald-900: var(--c2); --color-blue-50: var(--c3); --color-blue-200: var(--c1); --color-blue-300: var(--c1); --color-blue-700: var(--c2); --color-blue-800: var(--c2); --color-blue-900: var(--c2); --color-purple-600: var(--c1); --color-pink-300: var(--c1); --color-pink-400: var(--c1); --color-pink-500: var(--c1); --color-gray-100: var(--c1); --color-gray-200: var(--c1); --color-gray-300: var(--c1); --color-gray-400: var(--c1); --color-gray-500: var(--c2); --color-gray-600: var(--c2); --color-gray-700: var(--c2); --color-gray-800: var(--c2); --color-gray-900: var(--c2); --color-zinc-200: var(--c1); --color-zinc-600: var(--c2); --color-neutral-50: oklch(98.5% 0 none); --color-neutral-100: oklch(97% 0 none); --color-neutral-200: oklch(92.2% 0 none); --color-neutral-300: oklch(87% 0 none); --color-neutral-500: oklch(55.6% 0 none); --color-neutral-600: oklch(43.9% 0 none); --color-neutral-700: oklch(37.1% 0 none); --color-neutral-800: oklch(26.9% 0 none); --color-neutral-900: oklch(20.5% 0 none); --color-neutral-950: oklch(14.5% 0 none); --color-black: var(--c2); --color-white: var(--c3); --spacing: .25rem; --container-xs: 20rem; --container-xl: 36rem; --container-2xl: 42rem; --container-3xl: 48rem; --container-4xl: 56rem; --container-6xl: 72rem; --container-7xl: 80rem; --text-xs: .75rem; --text-xs--line-height: calc(1 / .75); --text-sm: .875rem; --text-sm--line-height: calc(1.25 / .875); --text-base: 1rem; --text-base--line-height: calc(1.5 / 1); --text-lg: 1.125rem; --text-lg--line-height: calc(1.75 / 1.125); --text-xl: 1.25rem; --text-xl--line-height: calc(1.75 / 1.25); --text-2xl: 1.5rem; --text-2xl--line-height: calc(2 / 1.5); --text-3xl: 1.875rem; --text-3xl--line-height: calc(2.25 / 1.875); --text-4xl: 2.25rem; --text-4xl--line-height: calc(2.5 / 2.25); --text-5xl: 3rem; --text-5xl--line-height: 1; --text-6xl: 3.75rem; --text-6xl--line-height: 1; --font-weight-normal: 400; --font-weight-medium: 500; --font-weight-semibold: 600; --font-weight-bold: 700; --leading-tight: 1.25; --leading-relaxed: 1.625; --radius-sm: .25rem; --radius-md: .375rem; --radius-lg: .5rem; --radius-xl: .75rem; --radius-2xl: 1rem; --radius-3xl: 1.5rem; --ease-in-out: cubic-bezier(.4, 0, .2, 1); --aspect-video: 16 / 9; --default-transition-duration: .15s; --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1); --default-font-family: var(--sans); --default-mono-font-family: var(--sans); }
+*, ::after, ::before, ::backdrop { box-sizing: border-box; border: 0px solid; margin: 0px; padding: 0px; }
+::file-selector-button { box-sizing: border-box; border: 0px solid; margin: 0px; padding: 0px; }
+html, :host { text-size-adjust: 100%; tab-size: 4; line-height: 1.5; font-family: var(--sans); font-feature-settings: var(--default-font-feature-settings,normal); font-variation-settings: var(--default-font-variation-settings,normal); -webkit-tap-highlight-color: transparent; }
+h2 { font-size: inherit; font-weight: inherit; }
+a { color: inherit; text-decoration: inherit; }
+ul { list-style: none; }
+img, svg, video { vertical-align: middle; display: block; }
+img, video { max-width: 100%; height: auto; }
+button { font: inherit; letter-spacing: inherit; color: inherit; opacity: 1; background-color: transparent; border-radius: 0px; }
+::file-selector-button { font: inherit; letter-spacing: inherit; color: inherit; opacity: 1; background-color: transparent; border-radius: 0px; }
+::file-selector-button { margin-inline-end: 4px; }
+::placeholder { opacity: 1; }
+::placeholder { color: currentcolor; }
+::placeholder { color: color-mix(currentcolor, transparent); }
+::-webkit-search-decoration { appearance: none; }
+::-webkit-date-and-time-value { min-height: 1lh; text-align: inherit; }
+::-webkit-datetime-edit { display: inline-flex; }
+::-webkit-datetime-edit-fields-wrapper { padding: 0px; }
+::-webkit-datetime-edit { padding-block: 0px; }
+::-webkit-datetime-edit-year-field { padding-block: 0px; }
+::-webkit-datetime-edit-month-field { padding-block: 0px; }
+::-webkit-datetime-edit-day-field { padding-block: 0px; }
+::-webkit-datetime-edit-hour-field { padding-block: 0px; }
+::-webkit-datetime-edit-minute-field { padding-block: 0px; }
+::-webkit-datetime-edit-second-field { padding-block: 0px; }
+::-webkit-datetime-edit-millisecond-field { padding-block: 0px; }
+::-webkit-datetime-edit-meridiem-field { padding-block: 0px; }
+::-webkit-calendar-picker-indicator { line-height: 1; }
+button { appearance: button; }
+::file-selector-button { appearance: button; }
+::-webkit-inner-spin-button { height: auto; }
+::-webkit-outer-spin-button { height: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .motion-safe\:scroll-smooth { scroll-behavior: smooth; }
+}
+:root { --cd-hero-final-delay: 1.5s; --cd-hero-screen-delay: 1s; --cd-hero-intro-ease: cubic-bezier(.25, .75, .25, 1); --cd-brand: var(--c1); --cd-ink: var(--c2); --cd-canvas: var(--c1); --cd-surface: var(--c3); --cd-white: var(--c3); --cd-muted: var(--c2); --cd-line: var(--c2)14; --cd-shadow: 0 22px 70px color-mix(in srgb, var(--c1) 12%, transparent); --cd-shell: 1200px; --cd-radius-small: 10px; --cd-radius: 20px; --cd-radius-large: 40px; --cd-ease: cubic-bezier(.2, .7, .2, 1); }
+.cooldock-site { min-width: 320px; min-height: 100vh; color: var(--cd-ink); background: var(--cd-canvas); text-rendering: optimizelegibility; -webkit-font-smoothing: antialiased; margin: 0px; font-family: var(--sans); font-size: 16px; line-height: 1.45; overflow-x: clip; }
+.cooldock-site *, .cooldock-site ::before, .cooldock-site ::after { box-sizing: border-box; }
+.cooldock-site img { max-width: 100%; height: auto; display: block; }
+.cooldock-site :focus-visible { outline: 3px solid var(--cd-brand); outline-offset: 4px; }
+.cd-app-icon { border-radius: 25%; flex: 0 0 auto; box-shadow: color-mix(in srgb, var(--c1) 14%, transparent) 0px 3px 12px; }
+.cd-apple-mark { flex: 0 0 auto; display: block; overflow: visible; }
+.cd-brand { letter-spacing: -0.32px; flex: 0 0 auto; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; line-height: 19.2px; text-decoration: none; display: inline-flex; }
+.cd-brand .cd-app-icon { border-radius: 8px; width: 30px; height: 30px; }
+.cd-footer ul { margin: 0px; padding: 0px; list-style: none; }
+:root { --cd-hero-intro-ease: linear(0, .08125, .24218, .41161, .56054, .68051, .77231, .84018, .88917, .92389, .94816, .96493, .97641, .98421, .98948, .99302, .99538, .99695, .998, .99869, 1); }
+.cd-footer { background: var(--cd-canvas); flex-direction: column; justify-content: center; align-items: center; width: 100%; padding: 0px; display: flex; position: relative; overflow: hidden; }
+.cd-footer__content { z-index: 1; width: min(100%, var(--cd-shell)); grid-template-columns: 2fr repeat(5, 1fr); justify-content: center; align-items: flex-start; gap: 32px; padding: 100px 40px 80px; display: grid; position: relative; }
+.cd-footer__column { flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 20px; min-width: 0px; display: flex; position: relative; }
+.cd-footer__logo { height: 30px; color: var(--cd-ink); overflow: hidden; }
+.cd-footer__logo .cd-app-icon { width: 30px; height: 30px; }
+.cd-footer__brand-heading, .cd-footer__column > h2 { color: var(--cd-ink); letter-spacing: -0.8px; margin: 0px; font-size: 16px; font-weight: 700; line-height: 16px; }
+.cd-footer__column > .cd-footer__brand-heading { letter-spacing: -1px; width: 100%; font-size: 20px; line-height: 20px; }
+.cd-footer__summary { width: 100%; color: var(--cd-ink); letter-spacing: -0.14px; margin: 0px; font-size: 14px; line-height: 19.6px; }
+.cd-footer__cta { width: max-content; height: 32.797px; color: var(--cd-white); background: var(--cd-ink); border-radius: 8px; justify-content: center; align-items: center; gap: 6px; padding: 8px 16px; text-decoration: none; display: inline-flex; overflow: clip; }
+.cd-footer__cta svg { flex: 0 0 auto; width: 12px; height: 16px; }
+.cd-footer__cta span { font-size: 12px; font-weight: 600; line-height: 16.8px; }
+.cd-footer__cta:hover { background: color-mix(in srgb, var(--c2) 80%, transparent); }
+.cd-footer__cta:active { border-radius: 40px; }
+.cd-footer__copyright { width: 100%; color: var(--cd-ink); margin: 0px; font-family: var(--sans); font-size: 12px; line-height: 19.2px; }
+.cd-footer__credit { justify-content: center; align-items: center; gap: 10px; width: max-content; height: 24px; display: flex; overflow: hidden; }
+.cd-footer__credit p { text-align: center; margin: 0px; font-size: 12px; font-weight: 500; line-height: 19.2px; }
+.cd-footer__credit a { height: 24px; color: var(--cd-ink); justify-content: center; align-items: center; gap: 5px; text-decoration: none; display: flex; }
+.cd-footer__credit img { border-radius: 30px; flex: 0 0 auto; width: 24px; height: 24px; }
+.cd-footer__credit a span { text-align: center; font-size: 12px; font-weight: 500; line-height: 19.2px; }
+.cd-footer__menu { flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 15px; width: 100%; display: flex; overflow: hidden; }
+.cd-footer__menu li { margin: 0px; font-size: 14px; line-height: 22.4px; }
+.cd-footer__menu a { color: var(--cd-ink); font-size: 14px; line-height: 22.4px; text-decoration: none; }
+.cd-footer__menu--compact li, .cd-footer__menu--compact a { letter-spacing: -0.28px; line-height: 16.8px; }
+.cd-footer__privacy-choice { color: var(--cd-ink); text-align: left; cursor: pointer; background: 0px 0px; border: 0px; align-items: center; margin: 0px; padding: 0px; font-size: 14px; line-height: 22.4px; display: inline-flex; }
+.cd-footer__privacy-choice:focus-visible { outline-offset: 4px; outline: solid 2px; }
+.cd-footer__bottom { z-index: 1; width: min(100%, var(--cd-shell)); flex: 0 0 auto; justify-content: flex-start; align-items: center; height: 260px; display: flex; position: relative; overflow: visible; }
+.cd-footer__bottom svg { flex: 0 0 auto; width: 100%; height: auto; display: flex; position: relative; overflow: hidden; }
+.cd-footer__bottom p { color: var(--cd-canvas); letter-spacing: -18px; white-space: nowrap; margin: 0px; font-family: var(--sans); font-size: 319.909px; font-weight: 600; line-height: 319.909px; }
+.cd-footer__background { z-index: 0; height: 536px; position: absolute; bottom: 0px; left: 0px; right: 0px; overflow: clip; }
+.cd-footer__background video { z-index: 1; object-fit: cover; object-position: 50% 50%; width: 100%; height: 100%; display: block; position: absolute; inset: 0px; }
+.cd-footer__fade { z-index: 2; pointer-events: none; display: block; position: absolute; left: 0px; right: 0px; overflow: clip; }
+.cd-footer__fade--top { background: linear-gradient(var(--cd-canvas) 0%, transparent 100%); height: 225px; top: 0px; }
+.cd-footer__fade--bottom { background: linear-gradient(transparent 0%, var(--cd-canvas) 100%); height: 260px; bottom: 0px; }
+@media (width <= 809.98px) {
+  .cd-footer__content { flex-direction: column; gap: 32px; width: 100%; padding: 100px 40px 230px; display: flex; }
+  .cd-footer__column { width: 100%; }
+  .cd-footer__bottom { width: 100%; height: 89px; }
+  .cd-footer__background { height: 379px; }
+  .cd-footer__fade--bottom { height: 146px; }
+}
+@media (width >= 810px) and (width <= 1199.98px) {
+  .cd-footer__content { grid-template-columns: repeat(3, minmax(0px, 1fr)); width: 100%; padding: 100px 40px 110px; }
+  .cd-footer__brand-column { grid-column: 1 / -1; }
+  .cd-footer__bottom { width: 100%; height: 180px; }
+  .cd-footer__background { height: 439px; }
+  .cd-footer__fade--top { height: 206px; }
+  .cd-footer__fade--bottom { height: 226px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cooldock-site *, .cooldock-site ::before, .cooldock-site ::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; }
+}
+@keyframes cd-hero-intro { 
+  100% { opacity: 1; filter: none; translate: none; }
+}
+</style></head>
+<body class="cooldock-site cd-home">
+
+<footer data-fidelity-subject class="cd-footer" aria-label="{{COMPANY}} footer">
+    <div class="cd-footer__content">
+        <section class="cd-footer__column cd-footer__brand-column" aria-labelledby="cd-footer-brand-heading">
+            <a class="cd-brand cd-footer__logo" href="#" aria-label="{{COMPANY}} home">
+                <img class="cd-app-icon" src="https://assets.appitstudio.com/cooldock/ed4d3a592470c148/images/cooldock/brand/cooldock-icon-128.webp" alt="" width="30" height="30" decoding="sync" loading="eager" data-fl-w="30" data-fl-h="30" data-slot="image">
+                <span>{{COMPANY}}</span>
+            </a>
+
+            <h2 id="cd-footer-brand-heading" class="cd-footer__brand-heading">Your smart second Dock</h2>
+            <p class="cd-footer__summary">{{COMPANY}} brings music, todos, events, weather, search, stats, quick actions, and more useful widgets into one beautiful live dock beside your original Mac Dock.</p>
+
+            <a class="cd-footer__cta" href="#">
+                <svg class="cd-apple-mark" viewBox="4.9 3.5 14.5 17.5" aria-hidden="true">
+                    <path fill="currentColor" d="M16.7 12.8c0-2.2 1.8-3.3 1.9-3.4a4.1 4.1 0 0 0-3.2-1.7c-1.4-.1-2.7.8-3.4.8-.7 0-1.7-.8-2.9-.8a4.4 4.4 0 0 0-3.7 2.2c-1.6 2.8-.4 6.8 1.1 9 .8 1.1 1.6 2.2 2.8 2.1 1.1 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2-1.1 2.7-2.2.9-1.3 1.2-2.6 1.2-2.7-.1 0-2.5-1-2.5-3.3Zm-2.2-6.5a3.7 3.7 0 0 0 .9-2.7 3.8 3.8 0 0 0-2.5 1.3 3.5 3.5 0 0 0-.9 2.6c.9.1 1.8-.4 2.5-1.2Z"></path>
+                </svg>
+                <span>Download for macOS</span>
+            </a>
+
+            <p class="cd-footer__copyright">© 2026 {{COMPANY}} All rights reserved</p>
+
+            <div class="cd-footer__credit">
+                <p>Built with 🧡 by</p>
+                <a href="#" target="_blank" rel="noopener noreferrer">
+                    <img src="https://assets.appitstudio.com/cooldock/6d559e928ec08023/images/cooldock/footer/appit-studio-mark.png" alt="" width="24" height="24" loading="eager" decoding="sync" data-fl-w="24" data-fl-h="24" data-slot="image">
+                    <span>AppitStudio</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="cd-footer__column" aria-labelledby="cd-footer-quick-links">
+            <h2 id="cd-footer-quick-links">Quick Links</h2>
+            <ul class="cd-footer__menu">
+                                    <li><a href="#">Manage Licenses</a></li>
+                                    <li><a data-website-interaction="download_clicked" href="#">Download</a></li>
+                                    <li><a href="#">Share feedback</a></li>
+                                    <li><a href="#">Reviews</a></li>
+                                    <li><a href="#">Roadmap</a></li>
+                                    <li><a href="#">Privacy policy</a></li>
+                                    <li><a href="#">Terms of service</a></li>
+                                                    <li>
+                        <button type="button" data-cc="show-preferences" class="cd-footer__privacy-choice">
+                            Privacy choices
+                        </button>
+                    </li>
+                            </ul>
+        </section>
+
+        <section class="cd-footer__column" aria-labelledby="cd-footer-resource-links">
+            <h2 id="cd-footer-resource-links">Resources</h2>
+            <ul class="cd-footer__menu cd-footer__menu--compact">
+                                    <li><a href="#">Docs</a></li>
+                                    <li><a href="#">Widgets</a></li>
+                                    <li><a href="#">Guides</a></li>
+                                    <li><a href="#">Updates</a></li>
+                                    <li><a href="#">Press kit</a></li>
+                                <li><a href="#" target="_blank" rel="noopener noreferrer">{{COMPANY}} on Awwwards</a></li>
+            </ul>
+        </section>
+
+        <section class="cd-footer__column" aria-labelledby="cd-footer-product-links">
+            <h2 id="cd-footer-product-links">Our Apps</h2>
+            <ul class="cd-footer__menu">
+                                    <li>
+                        <a href="#" target="_blank" rel="noopener">DockFlow</a>
+                    </li>
+                                    <li>
+                        <a href="#" target="_blank" rel="noopener">ExtraDock</a>
+                    </li>
+                                    <li>
+                        <a href="#" target="_blank" rel="noopener">ExtraBar</a>
+                    </li>
+                                    <li>
+                        <a href="#" target="_blank" rel="noopener">Shiori</a>
+                    </li>
+                                    <li>
+                        <a href="#" target="_blank" rel="noopener">Kapoof</a>
+                    </li>
+                                    <li>
+                        <a href="#" target="_blank" rel="noopener">Bundle</a>
+                    </li>
+                            </ul>
+        </section>
+
+        <section class="cd-footer__column" aria-labelledby="cd-footer-partner-links">
+            <h2 id="cd-footer-partner-links">Partners</h2>
+            <ul class="cd-footer__menu cd-footer__menu--compact">
+                                    <li>
+                        <a href="#" target="_blank" rel="noopener noreferrer">Affiliate program</a>
+                    </li>
+                                    <li>
+                        <a href="#" target="_blank" rel="noopener noreferrer">background.supply</a>
+                    </li>
+                                    <li>
+                        <a href="#" target="_blank" rel="noopener noreferrer">LnkFlow</a>
+                    </li>
+                            </ul>
+        </section>
+
+        <section class="cd-footer__column" aria-labelledby="cd-footer-contact-links">
+            <h2 id="cd-footer-contact-links">Get in touch</h2>
+            <ul class="cd-footer__menu cd-footer__menu--compact">
+                <li><a data-website-interaction="support_clicked" href="mailto:hello@{{DOMAIN}}">Support</a></li>
+                <li><a href="mailto:hello@{{DOMAIN}}">Partnerships</a></li>
+            </ul>
+        </section>
+    </div>
+
+    <div class="cd-footer__bottom" aria-hidden="true">
+        <svg viewBox="0 0 1260 320" preserveAspectRatio="xMidYMid meet" role="presentation" data-wordmark="svg-html">
+            <foreignObject width="1260" height="320">
+                <p data-brand="company">{{COMPANY}}</p>
+            </foreignObject>
+        </svg>
+    </div>
+
+    <div class="cd-footer__background" aria-hidden="true">
+        <span class="cd-footer__fade cd-footer__fade--bottom"></span>
+        <span class="cd-footer__fade cd-footer__fade--top"></span>
+        <span class="fl-slot" data-slot="image" style="" role="img" aria-label="image"></span>
+        <noscript>
+            <img src="https://assets.appitstudio.com/{{COMPANY}}/63e9b7b6e1ffb3cb/images/{{COMPANY}}/hero/scene-poster-1600.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" data-slot="image">
+        </noscript>
+    </div>
+</footer>
+
+<script>
+/* Makes the clone self-sufficient: drop it anywhere, call applyBrand(), and it
+   wears that project's name and palette. The placeholders are wrapped at load
+   so they can be rewritten any number of times without reparsing, which is what
+   lets one control panel restyle a whole library at once. */
+(function () {
+  var ROLE = { COMPANY: "company", TAGLINE: "tagline", DOMAIN: "domain" };
+  var re = /\{\{(COMPANY|TAGLINE|DOMAIN)\}\}/g;
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  var hits = [];
+  while (walker.nextNode()) {
+    re.lastIndex = 0;
+    var par = walker.currentNode.parentElement;
+    // An HTML <span> inside an <svg> is in the wrong namespace and draws
+    // nothing, and an element already marked as a brand slot sets its own
+    // text. Both are handled elsewhere.
+    if (!par || par.closest("svg") || par.hasAttribute("data-brand")) continue;
+    if (re.test(walker.currentNode.nodeValue)) hits.push(walker.currentNode);
+  }
+  hits.forEach(function (node) {
+    var s = node.nodeValue, frag = document.createDocumentFragment(), last = 0, m;
+    re.lastIndex = 0;
+    while ((m = re.exec(s))) {
+      if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+      var sp = document.createElement("span");
+      sp.setAttribute("data-brand", ROLE[m[1]]);
+      sp.textContent = "{{" + m[1] + "}}";
+      frag.appendChild(sp);
+      last = re.lastIndex;
+    }
+    if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  });
+  window.applyBrand = function (b) {
+    b = b || {};
+    if (b.tokens) {
+      for (var k in b.tokens) document.documentElement.style.setProperty(k, b.tokens[k]);
+    }
+    var map = { company: b.company, tagline: b.tagline, domain: b.domain };
+    document.querySelectorAll("[data-brand]").forEach(function (el) {
+      var v = map[el.getAttribute("data-brand")];
+      if (v != null && v !== "") el.textContent = v;
+    });
+    if (b.domain) {
+      document.querySelectorAll('a[href*="DOMAIN"]').forEach(function (a) {
+        a.setAttribute("href", a.getAttribute("href").replace(/\{\{DOMAIN\}\}/g, b.domain));
+      });
+    }
+    // Fit each wordmark to the box the reference's own mark occupied. The new
+    // name is rarely the old one's length — "Peekshifts" against "Mitra" — so a
+    // fixed size would either overflow the footer or sit lost inside it. Start
+    // from the height, then shrink until the width fits.
+    // SVG wordmark: the <text> replaced outlined letterforms, so the viewBox
+    // has to follow the new name's measured advance width or the glyphs are
+    // squeezed into the old name's proportions.
+    // A giant display wordmark KEEPS its frame and crops, the way cooldock's
+    // and vansita's do on the live sites. A small logo in a row of links must
+    // not: "Peekshifts" in luffu.com's frame, built for "Luffu", came out as
+    // "Acl". So the small ones grow sideways — height held, never shrunk,
+    // which is the move a real rebrand would make.
+    document.querySelectorAll('svg[data-wordmark="svg"]').forEach(function (svg) {
+      var t = svg.querySelector('[data-brand="company"]');
+      if (!t || !t.getBBox) return;
+      var box = svg.getBoundingClientRect();
+      if (box.height > 90 || box.width > window.innerWidth * 0.45) {
+        // A display mark keeps its frame, so a long name would run off the
+        // edge mid-word. Two things have to be true at once: every letter is
+        // there, and the mark is CENTRED, so what little does hang over
+        // trims the first and the last letter by the same amount — a tail cut
+        // off at the right edge reads as a bug, an even bleed reads as a crop.
+        try {
+          var dvb = (svg.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+          if (dvb.length !== 4) return;
+          var db = t.getBBox();
+          if (!db.width) return;
+          var room = dvb[2] * 1.06;              // a sliver of bleed each side
+          var fs = parseFloat(t.getAttribute("font-size") || "0");
+          if (db.width > room && fs > 0) {
+            t.setAttribute("font-size", String(fs * (room / db.width)));
+            db = t.getBBox();
+          }
+          if (db.width > dvb[2] * 0.98) {
+            t.setAttribute("text-anchor", "middle");
+            t.setAttribute("x", String(dvb[0] + dvb[2] / 2));
+          }
+        } catch (e) { }
+        return;
+      }
+      try {
+        var bb = t.getBBox();
+        if (!bb.width || !bb.height) return;
+        var vb = (svg.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+        if (vb.length !== 4) return;
+        var need = (bb.x + bb.width) + vb[3] * 0.06;
+        if (need <= vb[2]) return;                       // the name already fits
+        svg.setAttribute("viewBox", vb[0] + " " + vb[1] + " " + need + " " + vb[3]);
+        if (box.height > 2) svg.style.width = (box.height * (need / vb[3])) + "px";
+      } catch (e) { /* a detached svg cannot be measured */ }
+    });
+
+    // Mask wordmark: the box behind it — its gradient, its animation — is left
+    // exactly as the reference wrote it. Only the mask is rebuilt, from the new
+    // name set as SVG text, so the effect shows through the new letters.
+    // cooldock.app's word is an HTML <p> in a <foreignObject>, sized in CSS,
+    // so it overflows rather than scaling. Same rule: shrink it until the
+    // whole name is on screen.
+    document.querySelectorAll('svg[data-wordmark="svg-html"]').forEach(function (svg) {
+      var el = svg.querySelector('[data-brand="company"]');
+      if (!el) return;
+      var fo = svg.querySelector("foreignObject");
+      var room = fo ? parseFloat(fo.getAttribute("width") || "0") : 0;
+      if (!room) return;
+      var bleed = room * 1.06;
+      for (var i = 0; i < 12 && el.scrollWidth > bleed + 1; i++) {
+        var fs = parseFloat(getComputedStyle(el).fontSize);
+        if (!fs) break;
+        el.style.fontSize = (fs * Math.max(0.8, bleed / el.scrollWidth)) + "px";
+      }
+      // Centre it so the overhang trims both ends evenly.
+      if (el.scrollWidth > room * 0.98) {
+        el.style.whiteSpace = "nowrap";
+        el.style.width = "max-content";
+        el.style.marginLeft = "50%";
+        el.style.transform = "translateX(-50%)";
+      }
+    });
+
+    document.querySelectorAll('[data-wordmark="mask"]').forEach(function (el) {
+      var name = (b.company || "Company");
+      var box = (el.getAttribute("data-brand-box") || "0x0").split("x").map(Number);
+      var boxH = box[1] || el.getBoundingClientRect().height || 40;
+      var face = getComputedStyle(el).getPropertyValue("--display").trim()
+                 || "Georgia, serif";
+      // Measure the name before writing the mask: the viewBox must be the
+      // name's own bounding box or the letters come out stretched.
+      var ns = "http://www.w3.org/2000/svg";
+      var probe = document.createElementNS(ns, "svg");
+      probe.setAttribute("style",
+        "position:absolute;left:-9999px;top:0;width:10px;height:10px;overflow:visible");
+      var pt = document.createElementNS(ns, "text");
+      pt.setAttribute("font-size", "100");
+      pt.setAttribute("font-family", face);
+      pt.setAttribute("font-weight", "700");
+      pt.textContent = name;
+      probe.appendChild(pt);
+      document.body.appendChild(probe);
+      var bb;
+      try { bb = pt.getBBox(); } catch (e) { bb = null; }
+      document.body.removeChild(probe);
+      if (!bb || !bb.width || !bb.height) return;
+
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' +
+                bb.x + " " + bb.y + " " + bb.width + " " + bb.height +
+                '"><text x="0" y="0" font-size="100" font-family="' +
+                face.replace(/"/g, "'") + '" font-weight="700" fill="#fff">' +
+                name.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</text></svg>";
+      var url = 'url("data:image/svg+xml,' + encodeURIComponent(svg).replace(/'/g, "%27") + '")';
+      el.style.maskImage = url;
+      el.style.webkitMaskImage = url;
+      el.style.maskRepeat = el.style.webkitMaskRepeat = "no-repeat";
+      el.style.maskSize = el.style.webkitMaskSize = "100% 100%";
+      el.style.maskPosition = el.style.webkitMaskPosition = "left center";
+      // Same height as the reference's mark, width as the new name needs.
+      el.style.height = boxH + "px";
+      el.style.width = (boxH * (bb.width / bb.height)) + "px";
+      el.style.aspectRatio = "auto";
+    });
+
+    document.querySelectorAll(".fl-wordmark").forEach(function (el) {
+      var boxH = parseFloat(el.style.height) || el.clientHeight || 40;
+      var boxW = parseFloat(el.style.width) || el.clientWidth || 200;
+      // Fill the HEIGHT the reference's letterforms filled. Do not GUESS the
+      // ratio of font size to ink: assuming caps are 0.72 of the size pushed
+      // every mark to about 140% of its box, because the ink measured here runs
+      // ascender to descender, not cap height. Set a size, measure what it
+      // actually drew, and scale once by the error. Exact in one step, and it
+      // stays exact whatever typeface the project picks.
+      var size = boxH;
+      // Width is bounded by the room actually available, not by the old mark's
+      // width. "Peekshifts" is ten letters where "Arlo" was four; measuring
+      // against Arlo's box shrank it to half height while the space to its
+      // right sat empty. Overflow is visible, so it may use that space.
+      // The room is the page's right edge, not the old mark's box. A giant
+      // wordmark sits in a band with empty space beside it; measuring against
+      // the parent alone left joinarlo's name at 55% of its height with half
+      // the footer blank to its right.
+      var eb = el.getBoundingClientRect();
+      // Stop at the first ancestor that would CUT the name off, and use its
+      // edge. Measuring to the viewport let cooldock's name run 93px past a
+      // footer with overflow hidden, so the fit said 94% while the reader saw
+      // the last letters sliced away.
+      var edge = document.documentElement.clientWidth;
+      for (var a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+        var o = getComputedStyle(a);
+        if (/hidden|clip|scroll|auto/.test(o.overflowX + o.overflow)) {
+          edge = a.getBoundingClientRect().right;
+          break;
+        }
+      }
+      var room = Math.max(boxW, Math.floor(edge - eb.left - 16));
+      el.style.fontSize = size + "px";
+      var rng = document.createRange();
+      rng.selectNodeContents(el);
+      var ink = rng.getBoundingClientRect().height;
+      if (ink > 1) {
+        size = size * (boxH / ink);
+        el.style.fontSize = size + "px";
+      }
+      // Only now, and only if it is too wide for the room, give up some height.
+      for (var i = 0; i < 60 && el.scrollWidth > room && size > 6; i++) {
+        size *= 0.97;
+        el.style.fontSize = size + "px";
+      }
+    });
+    document.documentElement.setAttribute("data-branded", "1");
+  };
+  /* A clone opened on its own still has to look like something, so it brands
+     itself with the defaults rather than showing raw {{COMPANY}} braces. */
+  window.applyBrand({ company: "Acme", tagline: "The one line that says what it does.",
+                      domain: "acme.com" });
+})();
+</script>
+</body></html>

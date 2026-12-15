@@ -1,0 +1,336 @@
+<!doctype html>
+<!-- cloned from https://luffu.com/ · 1440x292
+     Everything client-specific is a variable:
+       {{COMPANY}} {{DOMAIN}} {{TAGLINE}} {{IMAGE}}
+       var(--ground|--ground-2|--ink|--ink-2|--line|--accent|--sans|--display)
+     Fill them from the project's design guide. The ancestor chain below is the
+     reference's own, so its layout rules apply as written. -->
+<html class=""><head><meta charset="utf-8">
+<!-- Where this footer was taken from on the live page, so a check can measure
+     the same region instead of guessing at a <footer> tag that may not exist.
+     Half these sites have no footer element; 39-bc.com's is a plain div. -->
+<meta name="fl-live-path" content="#shopify-section-sections--21840655483034__footer">
+<meta name="fl-live-url" content="https://luffu.com/">
+<style>
+:root {
+  --ground: #d7d7cb;
+  --sans: ABCArizonaSans, sans-serif;
+  --display: ABCArizonaSans, sans-serif;
+  --c1: #192830;  /* text */
+  --c2: #2f3136;  /* text */
+  --c3: #000000;  /* text */
+  --c4: #d7d7cb;  /* bg */
+  --c5: #e4e7da;  /* bg */
+  --c6: color(srgb 0.0980392 0.156863 0.188235 / 0.3);  /* line */
+}
+html, body { margin: 0; background: var(--ground);  }
+.fl-wordmark { display: inline-flex; align-items: center; white-space: nowrap;
+  /* Colour, weight and any emboss come from the mark this replaced, carried
+     inline at clone time. Imposing a colour here painted vansita.design's
+     embossed cream wordmark solid black. */
+  font-family: var(--display); color: currentColor; font-weight: 600;
+  letter-spacing: -0.02em; line-height: 1; overflow: visible; }
+.fl-slot { display: inline-block; vertical-align: middle;
+  width: calc(var(--slot-w, 24) * 1px); height: calc(var(--slot-h, 24) * 1px);
+  background: var(--img-ground, color-mix(in srgb, currentColor 12%, transparent));
+  border-radius: 4px; font-size: 0; color: transparent; }
+</style>
+<style>
+:root { --font-family-sans: 'ABCArizonaSans', sans-serif; --font-family-display: 'ABCArizonaFlare', Georgia, serif; --font-h1: var(--font-family-display); --font-h2: var(--font-family-display); --font-h3: var(--font-family-display); --font-h4: var(--font-family-display); --font-h5: var(--font-family-display); --font-body-1: var(--font-family-sans); --font-body-2: var(--font-family-sans); --font-body-3: var(--font-family-sans); --font-md-trimmed: var(--font-family-sans); --font-cta: var(--font-family-sans); --font-legal: var(--font-family-sans); --gutter-inline: 16px; --header-height: 7.2rem; --container-radius: 8px; --pagination-dot-size: 1.2rem; --pagination-dot-gap: 1.6rem; --pagination-dot-active-width: 4.8rem; --color-white: var(--c5); --color-background: var(--c4); --color-tan: var(--c5); --color-tan-2: var(--c5); --color-police-blue: var(--c2); --color-inverted-text: var(--c5); --color-darker-tan: var(--c4); --color-text-body: var(--c2); --color-text: var(--c1); --color-dim: color-mix(in srgb, var(--color-text) 40%, transparent); --easing-sharp: cubic-bezier(0.4, 0, 0.6, 1); }
+:root:has([data-header-banner]) { --header-banner-offset: calc(4rem - 1px); }
+@media (min-width: 768px) {
+  :root { --gutter-inline: 4rem; --header-height: 8.8rem; }
+}
+* { box-sizing: border-box; margin: 0px; }
+body { display: flex; flex-direction: column; margin: 0px; min-height: 100svh; font-family: var(--sans); background-color: var(--color-background); color: var(--color-foreground); }
+html:has(dialog[scroll-lock]:modal) { overflow: hidden; }
+html { font-size: clamp(62.5%, 2.66667vw, 100%); }
+@media (min-width: 768px) {
+  html { font-size: max(62.5%, 0.694444vw); }
+}
+svg { display: block; max-width: 100%; height: auto; }
+p { text-wrap: pretty; }
+p { overflow-wrap: break-word; }
+p:empty { display: none; }
+:is(p, h1, h2, h3, h4, h5, h6):first-child { margin-block-start: 0px; }
+:is(p, h1, h2, h3, h4, h5, h6):last-child { margin-block-end: 0px; }
+*, ::before, ::after { text-box-edge: cap alphabetic; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+.shopify-section { padding-inline: var(--gutter-inline); }
+.shopify-section:has(> .full-width) { padding-inline: 0px; }
+.text-body-2 { font-family: var(--sans); font-weight: 400; font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.02rem; }
+.text-legal { font-family: var(--sans); font-weight: 400; font-size: 1.2rem; line-height: 1.2; letter-spacing: -0.02em; }
+@media (min-width: 768px) {
+  .text-body-2 { font-size: 1.6rem; }
+  .text-legal { font-size: 1.4rem; }
+}
+::slotted(more-payment-options-link) { text-align: center; margin-top: 1em; display: block; }
+.footer { --color-divider: color-mix(in srgb, var(--color-text) 30%, transparent); background-color: var(--color-tan); color: var(--color-text); border-top: 1px solid var(--color-divider); }
+.footer__inner { position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; align-items: start; gap: 4rem 0px; padding: 2.4rem var(--gutter-inline) 2.4rem; max-width: 119.2rem; margin: 0px auto; }
+.footer__inner::before { content: ""; position: absolute; top: 0px; bottom: 0px; left: 50%; width: 1px; background-color: var(--color-divider); }
+.footer__logo { grid-area: 1 / 1; color: var(--color-text); display: inline-block; width: 12.3rem; transition: opacity 0.24s ease-in-out; }
+.footer__logo:hover, .footer__logo:focus-visible { opacity: 0.5; }
+.footer__logo svg { width: 100%; height: auto; display: block; }
+.footer__nav { grid-area: 1 / 2; display: flex; flex-direction: column; gap: 1.2rem; padding-left: 1.65rem; }
+.footer__menu { display: flex; flex-direction: column; gap: 1.2rem; list-style: none; padding: 0px; margin: 0px; }
+.footer__menu a { color: var(--color-text-body); text-decoration: none; transition: opacity 0.24s ease-in-out; }
+.footer__menu a:hover, .footer__menu a:focus-visible { opacity: 0.5; }
+.footer__copyright { grid-area: 2 / 1; align-self: end; opacity: 0.8; margin: 0px; }
+.footer__legal { grid-area: 2 / 2; align-self: end; display: flex; justify-content: space-between; gap: 1rem; list-style: none; padding: 0px 0px 0px 1.4rem; margin: 0px; }
+@media (min-width: 768px) {
+  .footer__legal { justify-content: flex-start; gap: 2.4rem; }
+}
+.footer__legal a { color: var(--color-text); text-decoration: none; transition: opacity 0.24s ease-in-out; }
+.footer__legal a:hover, .footer__legal a:focus-visible { opacity: 0.5; }
+@media (min-width: 768px) {
+  .footer__inner { row-gap: 6.4rem; padding: 3.8rem var(--gutter-inline) 2.8rem; }
+  .footer__logo { width: 23.4rem; }
+  .footer__nav { flex-direction: row; gap: 4rem; padding-left: 9.2rem; }
+  .footer__legal { padding-left: 9.2rem; gap: 3.2rem; }
+}
+
+</style></head>
+<body class="">
+
+<div data-fidelity-subject id="shopify-section-sections--21840655483034__footer" class="shopify-section shopify-section-group-footer-group"><footer class="footer full-width" data-sticky-cta-hide="">
+  <div class="footer__inner">
+    <a href="/" class="footer__logo" aria-label="{{COMPANY}}">
+      <svg width="325" height="104" viewBox="0 0 325 104" fill="none" data-wordmark="svg" preserveAspectRatio="xMinYMid meet" style="width: 234px; height: 75px; max-width: 100%;">
+<path d="M48.9001 11.5081C47.6243 5.03767 41.9904 0.0890823 35.2493 0.00121684C31.443 -0.0479878 27.8581 1.39652 25.1518 4.06763C22.4456 6.73874 20.9554 10.3061 20.9554 14.1089V20.9519H14.1124C10.3096 20.9519 6.74226 22.4421 4.07115 25.1483C1.40004 27.8546 -0.0444698 31.4395 0.00473489 35.2458C0.103144 42.9217 6.51381 49.1672 14.2917 49.1672H47.0936C48.2429 49.1672 49.1742 48.2358 49.1742 47.0866V13.6661C49.1742 12.9245 49.0758 12.2005 48.9036 11.5046L48.9001 11.5081ZM28.0619 7.041C29.9704 5.15013 32.5114 4.12738 35.1966 4.16253C35.4743 4.16604 35.7484 4.1801 36.019 4.20822C36.9399 4.2996 37.1753 5.53323 36.36 5.96552C36.1139 6.09557 35.8714 6.24318 35.6324 6.39783C33.1581 8.03564 31.7277 10.8614 31.7277 13.8277V19.8166C31.7277 20.3614 31.3059 20.8183 30.7612 20.8535C29.3167 20.9448 27.8194 21.2401 26.4874 21.7075C25.8161 21.943 25.1132 21.4334 25.1132 20.7234V14.2881C25.1132 11.5819 26.1359 8.94592 28.0619 7.041ZM4.16253 35.1966C4.12738 32.515 5.14662 29.9844 7.02694 28.076C8.93186 26.143 11.5713 25.1132 14.2846 25.1132H18.9942C19.8448 25.1132 20.3298 26.0762 19.8307 26.7686C18.1683 29.0917 17.1842 31.9315 17.1842 34.9998C17.1842 38.0681 18.1964 41.0063 19.9115 43.3505C20.4176 44.0429 19.9361 45.0129 19.0786 45.0129H14.2846C8.77019 45.0129 4.22579 40.6091 4.1555 35.1966H4.16253ZM43.7653 45.0129H31.5309C26.0481 45.0129 21.4544 40.6759 21.3525 35.1931C21.2471 29.5838 25.7774 24.9866 31.3657 24.9866H33.8083C34.9576 24.9866 35.889 24.0553 35.889 22.906V13.7856C35.889 12.1723 36.6833 10.6329 38.054 9.78592C39.4036 8.95295 41.0555 8.87563 42.4789 9.58207C43.6493 10.162 44.4893 11.1882 44.8337 12.3973C44.9497 13.0123 45.0129 13.6415 45.0129 14.2881V43.7617C45.0129 44.4506 44.4541 45.0094 43.7653 45.0094V45.0129ZM54.8293 13.6696V14.2881V47.0901C54.8293 48.2394 55.7606 49.1707 56.9099 49.1707H89.7119C97.4897 49.1707 103.9 42.9253 103.999 35.2493C104.048 31.443 102.603 27.8581 99.9324 25.1518C97.2613 22.4456 93.6939 20.9554 89.8911 20.9554H83.0481V14.1124C83.0481 10.3096 81.5579 6.74226 78.8517 4.07115C76.1454 1.40004 72.5605 -0.0444698 68.7542 0.00473489C62.0167 0.0926004 56.3792 5.04118 55.1034 11.5116C54.9277 12.2075 54.8328 12.9315 54.8328 13.6731L54.8293 13.6696ZM78.8868 14.2881V20.7234C78.8868 21.4334 78.1874 21.943 77.5126 21.7075C76.1806 21.2401 74.6833 20.9483 73.2388 20.8535C72.6941 20.8183 72.2723 20.3649 72.2723 19.8166V13.8277C72.2723 10.8614 70.8454 8.03564 68.3676 6.39783C68.1286 6.23967 67.8861 6.09557 67.6401 5.96552C66.8212 5.52971 67.0601 4.29608 67.981 4.20822C68.2516 4.1801 68.5257 4.16604 68.8034 4.16253C71.4886 4.12738 74.0261 5.15013 75.9381 7.041C77.8606 8.94592 78.8868 11.5819 78.8868 14.2881ZM89.7119 45.0129H84.9179C84.0604 45.0129 83.5789 44.0429 84.085 43.3505C85.8001 41.0063 86.8123 38.1208 86.8123 34.9998C86.8123 31.9315 85.8317 29.0882 84.1658 26.7686C83.6702 26.0762 84.1517 25.1132 85.0023 25.1132H89.7119C92.4251 25.1132 95.0646 26.143 96.9695 28.076C98.8534 29.9844 99.8691 32.5114 99.834 35.1966C99.7637 40.6091 95.2193 45.0129 89.7048 45.0129H89.7119ZM58.9906 43.7653V14.2917C58.9906 13.645 59.0538 13.0123 59.1698 12.4008C59.5178 11.1918 60.3543 10.1655 61.5246 9.58558C62.9445 8.87914 64.5999 8.95647 65.9495 9.78943C67.3237 10.6365 68.1145 12.1759 68.1145 13.7891V22.9095C68.1145 24.0588 69.0459 24.9902 70.1952 24.9902H72.6378C78.2226 24.9902 82.7564 29.5873 82.651 35.1966C82.5455 40.6794 77.9555 45.0165 72.4727 45.0165H60.2383C59.5494 45.0165 58.9906 44.4576 58.9906 43.7688V43.7653ZM49.1707 90.3304V56.9099C49.1707 55.7606 48.2394 54.8293 47.0901 54.8293H14.2881C6.51029 54.8293 0.0996262 61.0747 0.00121684 68.7507C-0.0479878 72.557 1.39652 76.1419 4.06763 78.8482C6.73874 81.5544 10.3061 83.0446 14.1089 83.0446H20.9519V89.8876C20.9519 93.6904 22.4421 97.2577 25.1483 99.9288C27.8546 102.6 31.4395 104.044 35.2458 103.995C41.9833 103.907 47.6208 98.9588 48.8966 92.4884C49.0723 91.7925 49.1672 91.0685 49.1672 90.3269L49.1707 90.3304ZM25.1132 89.7119V83.2766C25.1132 82.5666 25.8126 82.057 26.4874 82.2925C27.8194 82.7599 29.3167 83.0517 30.7612 83.1466C31.3059 83.1817 31.7277 83.6351 31.7277 84.1834V90.1723C31.7277 93.1386 33.1546 95.9644 35.6324 97.6022C35.8714 97.7603 36.1139 97.9044 36.36 98.0345C37.1789 98.4703 36.9399 99.7039 36.019 99.7918C35.7484 99.8199 35.4743 99.834 35.1966 99.8375C32.5114 99.8726 29.9739 98.8499 28.0619 96.959C26.1394 95.0541 25.1132 92.4181 25.1132 89.7119ZM14.2917 58.9906H19.0856C19.9432 58.9906 20.4247 59.9606 19.9186 60.653C18.2034 62.9972 17.1912 65.8828 17.1912 69.0037C17.1912 72.1247 18.1718 74.9153 19.8377 77.235C20.3333 77.9273 19.8518 78.8903 19.0012 78.8903H14.2917C11.5784 78.8903 8.9389 77.8606 7.03397 75.9275C5.12905 73.9945 4.13441 71.4921 4.16955 68.8069C4.23985 63.3944 8.78425 58.9906 14.2987 58.9906H14.2917ZM45.0129 60.2383V89.7119C45.0129 90.3585 44.9497 90.9912 44.8337 91.6027C44.4857 92.8117 43.6493 93.838 42.4789 94.4179C41.059 95.1244 39.4036 95.047 38.054 94.2141C36.6798 93.3671 35.889 91.8277 35.889 90.2144V81.094C35.889 79.9447 34.9576 79.0134 33.8083 79.0134H31.3657C25.7809 79.0134 21.2471 74.4162 21.3525 68.8069C21.458 63.3241 26.0481 58.9871 31.5309 58.9871H43.7653C44.4541 58.9871 45.0129 59.5459 45.0129 60.2348V60.2383ZM55.0999 92.4919C56.3757 98.9623 62.0096 103.911 68.7507 103.999C72.557 104.048 76.1419 102.603 78.8482 99.9324C81.5544 97.2613 83.0446 93.6939 83.0446 89.8911V83.0481H89.8876C93.6904 83.0481 97.2577 81.5579 99.9288 78.8517C102.6 76.1454 104.044 72.5605 103.995 68.7542C103.897 61.0783 97.4862 54.8328 89.7084 54.8328H56.9064C55.7571 54.8328 54.8258 55.7642 54.8258 56.9134V89.7154V90.3339C54.8258 91.0755 54.9242 91.7995 55.0964 92.4954L55.0999 92.4919ZM75.9381 96.959C74.0296 98.8499 71.4886 99.8726 68.8034 99.8375C68.5257 99.834 68.2516 99.8199 67.981 99.7918C67.0601 99.7004 66.8247 98.4668 67.6401 98.0345C67.8861 97.9044 68.1286 97.7568 68.3676 97.6022C70.8419 95.9644 72.2723 93.1386 72.2723 90.1723V84.1834C72.2723 83.6386 72.6941 83.1817 73.2388 83.1466C74.6833 83.0552 76.1806 82.7599 77.5126 82.2925C78.1839 82.057 78.8868 82.5666 78.8868 83.2766V89.7119C78.8868 92.4181 77.8641 95.0541 75.9381 96.959ZM99.8375 68.8069C99.8726 71.4886 98.8534 74.0191 96.9731 75.9275C95.0681 77.8606 92.4287 78.8903 89.7154 78.8903H85.0058C84.1553 78.8903 83.6702 77.9273 84.1693 77.235C85.8317 74.9118 86.8158 72.072 86.8158 69.0037C86.8158 65.8828 85.8036 62.9972 84.0885 60.653C83.5824 59.9606 84.0639 58.9906 84.9214 58.9906H89.7154C95.2298 58.9906 99.7742 63.3944 99.8445 68.8069H99.8375ZM60.2383 58.9906H72.4727C77.9555 58.9906 82.5491 63.3276 82.651 68.8104C82.7564 74.4198 78.2261 79.0169 72.6378 79.0169H70.1952C69.0459 79.0169 68.1145 79.9482 68.1145 81.0975V90.218C68.1145 91.8312 67.3202 93.3706 65.9495 94.2176C64.5999 95.0506 62.948 95.1279 61.5246 94.4214C60.3543 93.8415 59.5143 92.8153 59.1698 91.6062C59.0538 90.9912 58.9906 90.3621 58.9906 89.7154V60.2418C58.9906 59.5529 59.5494 58.9941 60.2383 58.9941V58.9906Z" fill="currentColor"></path>
+
+<text fill="var(--c1)" x="118.00006103515625" y="104.00020599365234" font-size="144.44473054673938" font-family="var(--display)" font-weight="700" data-brand="company" data-fit="svg-lockup">{{COMPANY}}</text></svg>
+
+    </a>
+
+    <nav class="footer__nav" aria-label="Footer"><ul class="footer__menu footer__menu--main" role="list"><li><a class="text-body-2" href="/products/luffu-link">{{COMPANY}} Link</a></li><li><a class="text-body-2" href="/pages/life-with-luffu">Life With {{COMPANY}}</a></li><li><a class="text-body-2" href="/products/luffu-frame">What's Next</a></li><li><a class="text-body-2" href="/pages/our-story">Our Story</a></li><li><a class="text-body-2" href="mailto:hello@{{DOMAIN}}">Contact</a></li></ul><ul class="footer__menu footer__menu--social" role="list"><li><a class="text-body-2" href="#">Instagram</a></li><li><a class="text-body-2" href="#">X</a></li><li><a class="text-body-2" href="#">Facebook</a></li><li><a class="text-body-2" href="#">LinkedIn</a></li></ul></nav>
+
+    <p class="footer__copyright text-legal">©{{COMPANY}} All Rights Reserved.</p><ul class="footer__legal" role="list"><li><a class="text-legal" href="/policies/privacy-policy">Privacy Policy</a></li><li><a class="text-legal" href="/pages/license-agreement">Terms</a></li></ul></div>
+</footer>
+
+
+
+
+</div>
+
+<script>
+/* Makes the clone self-sufficient: drop it anywhere, call applyBrand(), and it
+   wears that project's name and palette. The placeholders are wrapped at load
+   so they can be rewritten any number of times without reparsing, which is what
+   lets one control panel restyle a whole library at once. */
+(function () {
+  var ROLE = { COMPANY: "company", TAGLINE: "tagline", DOMAIN: "domain" };
+  var re = /\{\{(COMPANY|TAGLINE|DOMAIN)\}\}/g;
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  var hits = [];
+  while (walker.nextNode()) {
+    re.lastIndex = 0;
+    var par = walker.currentNode.parentElement;
+    // An HTML <span> inside an <svg> is in the wrong namespace and draws
+    // nothing, and an element already marked as a brand slot sets its own
+    // text. Both are handled elsewhere.
+    if (!par || par.closest("svg") || par.hasAttribute("data-brand")) continue;
+    if (re.test(walker.currentNode.nodeValue)) hits.push(walker.currentNode);
+  }
+  hits.forEach(function (node) {
+    var s = node.nodeValue, frag = document.createDocumentFragment(), last = 0, m;
+    re.lastIndex = 0;
+    while ((m = re.exec(s))) {
+      if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+      var sp = document.createElement("span");
+      sp.setAttribute("data-brand", ROLE[m[1]]);
+      sp.textContent = "{{" + m[1] + "}}";
+      frag.appendChild(sp);
+      last = re.lastIndex;
+    }
+    if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  });
+  window.applyBrand = function (b) {
+    b = b || {};
+    if (b.tokens) {
+      for (var k in b.tokens) document.documentElement.style.setProperty(k, b.tokens[k]);
+    }
+    var map = { company: b.company, tagline: b.tagline, domain: b.domain };
+    document.querySelectorAll("[data-brand]").forEach(function (el) {
+      var v = map[el.getAttribute("data-brand")];
+      if (v != null && v !== "") el.textContent = v;
+    });
+    if (b.domain) {
+      document.querySelectorAll('a[href*="DOMAIN"]').forEach(function (a) {
+        a.setAttribute("href", a.getAttribute("href").replace(/\{\{DOMAIN\}\}/g, b.domain));
+      });
+    }
+    // Fit each wordmark to the box the reference's own mark occupied. The new
+    // name is rarely the old one's length — "Peekshifts" against "Mitra" — so a
+    // fixed size would either overflow the footer or sit lost inside it. Start
+    // from the height, then shrink until the width fits.
+    // SVG wordmark: the <text> replaced outlined letterforms, so the viewBox
+    // has to follow the new name's measured advance width or the glyphs are
+    // squeezed into the old name's proportions.
+    // A giant display wordmark KEEPS its frame and crops, the way cooldock's
+    // and vansita's do on the live sites. A small logo in a row of links must
+    // not: "Peekshifts" in luffu.com's frame, built for "Luffu", came out as
+    // "Acl". So the small ones grow sideways — height held, never shrunk,
+    // which is the move a real rebrand would make.
+    document.querySelectorAll('svg[data-wordmark="svg"]').forEach(function (svg) {
+      var t = svg.querySelector('[data-brand="company"]');
+      if (!t || !t.getBBox) return;
+      var box = svg.getBoundingClientRect();
+      if (box.height > 90 || box.width > window.innerWidth * 0.45) {
+        // A display mark keeps its frame, so a long name would run off the
+        // edge mid-word. Two things have to be true at once: every letter is
+        // there, and the mark is CENTRED, so what little does hang over
+        // trims the first and the last letter by the same amount — a tail cut
+        // off at the right edge reads as a bug, an even bleed reads as a crop.
+        try {
+          var dvb = (svg.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+          if (dvb.length !== 4) return;
+          var db = t.getBBox();
+          if (!db.width) return;
+          var room = dvb[2] * 1.06;              // a sliver of bleed each side
+          var fs = parseFloat(t.getAttribute("font-size") || "0");
+          if (db.width > room && fs > 0) {
+            t.setAttribute("font-size", String(fs * (room / db.width)));
+            db = t.getBBox();
+          }
+          if (db.width > dvb[2] * 0.98) {
+            t.setAttribute("text-anchor", "middle");
+            t.setAttribute("x", String(dvb[0] + dvb[2] / 2));
+          }
+        } catch (e) { }
+        return;
+      }
+      try {
+        var bb = t.getBBox();
+        if (!bb.width || !bb.height) return;
+        var vb = (svg.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+        if (vb.length !== 4) return;
+        var need = (bb.x + bb.width) + vb[3] * 0.06;
+        if (need <= vb[2]) return;                       // the name already fits
+        svg.setAttribute("viewBox", vb[0] + " " + vb[1] + " " + need + " " + vb[3]);
+        if (box.height > 2) svg.style.width = (box.height * (need / vb[3])) + "px";
+      } catch (e) { /* a detached svg cannot be measured */ }
+    });
+
+    // Mask wordmark: the box behind it — its gradient, its animation — is left
+    // exactly as the reference wrote it. Only the mask is rebuilt, from the new
+    // name set as SVG text, so the effect shows through the new letters.
+    // cooldock.app's word is an HTML <p> in a <foreignObject>, sized in CSS,
+    // so it overflows rather than scaling. Same rule: shrink it until the
+    // whole name is on screen.
+    document.querySelectorAll('svg[data-wordmark="svg-html"]').forEach(function (svg) {
+      var el = svg.querySelector('[data-brand="company"]');
+      if (!el) return;
+      var fo = svg.querySelector("foreignObject");
+      var room = fo ? parseFloat(fo.getAttribute("width") || "0") : 0;
+      if (!room) return;
+      var bleed = room * 1.06;
+      for (var i = 0; i < 12 && el.scrollWidth > bleed + 1; i++) {
+        var fs = parseFloat(getComputedStyle(el).fontSize);
+        if (!fs) break;
+        el.style.fontSize = (fs * Math.max(0.8, bleed / el.scrollWidth)) + "px";
+      }
+      // Centre it so the overhang trims both ends evenly.
+      if (el.scrollWidth > room * 0.98) {
+        el.style.whiteSpace = "nowrap";
+        el.style.width = "max-content";
+        el.style.marginLeft = "50%";
+        el.style.transform = "translateX(-50%)";
+      }
+    });
+
+    document.querySelectorAll('[data-wordmark="mask"]').forEach(function (el) {
+      var name = (b.company || "Company");
+      var box = (el.getAttribute("data-brand-box") || "0x0").split("x").map(Number);
+      var boxH = box[1] || el.getBoundingClientRect().height || 40;
+      var face = getComputedStyle(el).getPropertyValue("--display").trim()
+                 || "Georgia, serif";
+      // Measure the name before writing the mask: the viewBox must be the
+      // name's own bounding box or the letters come out stretched.
+      var ns = "http://www.w3.org/2000/svg";
+      var probe = document.createElementNS(ns, "svg");
+      probe.setAttribute("style",
+        "position:absolute;left:-9999px;top:0;width:10px;height:10px;overflow:visible");
+      var pt = document.createElementNS(ns, "text");
+      pt.setAttribute("font-size", "100");
+      pt.setAttribute("font-family", face);
+      pt.setAttribute("font-weight", "700");
+      pt.textContent = name;
+      probe.appendChild(pt);
+      document.body.appendChild(probe);
+      var bb;
+      try { bb = pt.getBBox(); } catch (e) { bb = null; }
+      document.body.removeChild(probe);
+      if (!bb || !bb.width || !bb.height) return;
+
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' +
+                bb.x + " " + bb.y + " " + bb.width + " " + bb.height +
+                '"><text x="0" y="0" font-size="100" font-family="' +
+                face.replace(/"/g, "'") + '" font-weight="700" fill="#fff">' +
+                name.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</text></svg>";
+      var url = 'url("data:image/svg+xml,' + encodeURIComponent(svg).replace(/'/g, "%27") + '")';
+      el.style.maskImage = url;
+      el.style.webkitMaskImage = url;
+      el.style.maskRepeat = el.style.webkitMaskRepeat = "no-repeat";
+      el.style.maskSize = el.style.webkitMaskSize = "100% 100%";
+      el.style.maskPosition = el.style.webkitMaskPosition = "left center";
+      // Same height as the reference's mark, width as the new name needs.
+      el.style.height = boxH + "px";
+      el.style.width = (boxH * (bb.width / bb.height)) + "px";
+      el.style.aspectRatio = "auto";
+    });
+
+    document.querySelectorAll(".fl-wordmark").forEach(function (el) {
+      var boxH = parseFloat(el.style.height) || el.clientHeight || 40;
+      var boxW = parseFloat(el.style.width) || el.clientWidth || 200;
+      // Fill the HEIGHT the reference's letterforms filled. Do not GUESS the
+      // ratio of font size to ink: assuming caps are 0.72 of the size pushed
+      // every mark to about 140% of its box, because the ink measured here runs
+      // ascender to descender, not cap height. Set a size, measure what it
+      // actually drew, and scale once by the error. Exact in one step, and it
+      // stays exact whatever typeface the project picks.
+      var size = boxH;
+      // Width is bounded by the room actually available, not by the old mark's
+      // width. "Peekshifts" is ten letters where "Arlo" was four; measuring
+      // against Arlo's box shrank it to half height while the space to its
+      // right sat empty. Overflow is visible, so it may use that space.
+      // The room is the page's right edge, not the old mark's box. A giant
+      // wordmark sits in a band with empty space beside it; measuring against
+      // the parent alone left joinarlo's name at 55% of its height with half
+      // the footer blank to its right.
+      var eb = el.getBoundingClientRect();
+      // Stop at the first ancestor that would CUT the name off, and use its
+      // edge. Measuring to the viewport let cooldock's name run 93px past a
+      // footer with overflow hidden, so the fit said 94% while the reader saw
+      // the last letters sliced away.
+      var edge = document.documentElement.clientWidth;
+      for (var a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+        var o = getComputedStyle(a);
+        if (/hidden|clip|scroll|auto/.test(o.overflowX + o.overflow)) {
+          edge = a.getBoundingClientRect().right;
+          break;
+        }
+      }
+      var room = Math.max(boxW, Math.floor(edge - eb.left - 16));
+      el.style.fontSize = size + "px";
+      var rng = document.createRange();
+      rng.selectNodeContents(el);
+      var ink = rng.getBoundingClientRect().height;
+      if (ink > 1) {
+        size = size * (boxH / ink);
+        el.style.fontSize = size + "px";
+      }
+      // Only now, and only if it is too wide for the room, give up some height.
+      for (var i = 0; i < 60 && el.scrollWidth > room && size > 6; i++) {
+        size *= 0.97;
+        el.style.fontSize = size + "px";
+      }
+    });
+    document.documentElement.setAttribute("data-branded", "1");
+  };
+  /* A clone opened on its own still has to look like something, so it brands
+     itself with the defaults rather than showing raw {{COMPANY}} braces. */
+  window.applyBrand({ company: "Acme", tagline: "The one line that says what it does.",
+                      domain: "acme.com" });
+})();
+</script>
+</body></html>

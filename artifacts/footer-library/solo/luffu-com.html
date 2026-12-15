@@ -1,0 +1,75 @@
+<!doctype html><html><head><meta charset='utf-8'><style>:root{--ground:#f2f1e9;--ground-2:#faf9f2;--ink:#2c2623;--ink-2:#6e675c;
+--line:#dbd9c9;--accent:#8d4a22;--sans:system-ui,sans-serif;--display:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:var(--ground)}
+.fl-slot{display:inline-block;vertical-align:middle;
+width:calc(var(--slot-w,24)*1px);height:calc(var(--slot-h,24)*1px);
+background:color-mix(in srgb,var(--ink) 12%,transparent);border-radius:4px;font-size:0;color:transparent}</style></head><body><!-- cloned from https://luffu.com/ · 1440x292
+     Everything client-specific is a variable:
+       Peekshifts  the company name  (12 occurrence(s))
+           an image slot      (0 img, 0 background)
+       var(--ground|--ground-2|--ink|--ink-2|--line|--accent|--sans)
+     Fill them from the project's design guide. A literal hex or a logo file
+     left in here is the reference's brand shipping into the next build. -->
+<style>
+#fl-luffu-com { --font-family-sans: 'ABCArizonaSans', sans-serif; --font-family-display: 'ABCArizonaFlare', Georgia, serif; --font-h1: var(--font-family-display); --font-h2: var(--font-family-display); --font-h3: var(--font-family-display); --font-h4: var(--font-family-display); --font-h5: var(--font-family-display); --font-body-1: var(--font-family-sans); --font-body-2: var(--font-family-sans); --font-body-3: var(--font-family-sans); --font-md-trimmed: var(--font-family-sans); --font-cta: var(--font-family-sans); --font-legal: var(--font-family-sans); --gutter-inline: 16px; --header-height: 7.2rem; --container-radius: 8px; --pagination-dot-size: 1.2rem; --pagination-dot-gap: 1.6rem; --pagination-dot-active-width: 4.8rem; --color-white: var(--ground-2); --color-background: var(--ground-2); --color-tan: var(--ground-2); --color-tan-2: var(--ground-2); --color-police-blue: var(--ink); --color-inverted-text: var(--ground-2); --color-darker-tan: var(--ground-2); --color-text-body: var(--ink); --color-text: var(--ink-2); --color-dim: color-mix(in srgb, var(--color-text) 40%, transparent); --easing-sharp: cubic-bezier(0.4, 0, 0.6, 1); }
+#fl-luffu-com :where(:root:has([data-header-banner])), #fl-luffu-com:where(:root:has([data-header-banner])) { --header-banner-offset: calc(4rem - 1px); }
+@media (min-width: 768px) {#fl-luffu-com { --gutter-inline: 4rem; --header-height: 8.8rem; }
+}
+#fl-luffu-com :where(*), #fl-luffu-com:where(*) { box-sizing: border-box; margin: 0px; }
+#fl-luffu-com :where(svg), #fl-luffu-com:where(svg) { display: block; max-width: 100%; height: auto; }
+#fl-luffu-com :where(p), #fl-luffu-com:where(p) { text-wrap: pretty; }
+#fl-luffu-com :where(p), #fl-luffu-com:where(p) { overflow-wrap: break-word; }
+#fl-luffu-com :where(p:empty), #fl-luffu-com:where(p:empty) { display: none; }
+#fl-luffu-com :where(:is(p, h1, h2, h3, h4, h5, h6):first-child), #fl-luffu-com:where(:is(p, h1, h2, h3, h4, h5, h6):first-child) { margin-block-start: 0px; }
+#fl-luffu-com :where(:is(p, h1, h2, h3, h4, h5, h6):last-child), #fl-luffu-com:where(:is(p, h1, h2, h3, h4, h5, h6):last-child) { margin-block-end: 0px; }
+#fl-luffu-com :where(*), #fl-luffu-com:where(*), #fl-luffu-com :where(::before), #fl-luffu-com:where(::before), #fl-luffu-com :where(::after), #fl-luffu-com:where(::after) { text-box-edge: cap alphabetic; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+#fl-luffu-com :where(.shopify-section), #fl-luffu-com:where(.shopify-section) { padding-inline: var(--gutter-inline); }
+#fl-luffu-com :where(.shopify-section:has(> .full-width)), #fl-luffu-com:where(.shopify-section:has(> .full-width)) { padding-inline: 0px; }
+#fl-luffu-com :where(.text-body-2), #fl-luffu-com:where(.text-body-2) { font-family: var(--sans); font-weight: 400; font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.02rem; }
+#fl-luffu-com :where(.text-legal), #fl-luffu-com:where(.text-legal) { font-family: var(--sans); font-weight: 400; font-size: 1.2rem; line-height: 1.2; letter-spacing: -0.02em; }
+@media (min-width: 768px) {#fl-luffu-com :where(.text-body-2), #fl-luffu-com:where(.text-body-2) { font-size: 1.6rem; }
+#fl-luffu-com :where(.text-legal), #fl-luffu-com:where(.text-legal) { font-size: 1.4rem; }
+}
+#fl-luffu-com :where(::slotted(more-payment-options-link)), #fl-luffu-com:where(::slotted(more-payment-options-link)) { text-align: center; margin-top: 1em; display: block; }
+#fl-luffu-com :where(.footer), #fl-luffu-com:where(.footer) { --color-divider: color-mix(in srgb, var(--color-text) 30%, transparent); background-color: var(--color-tan); color: var(--color-text); border-top: 1px solid var(--color-divider); }
+#fl-luffu-com :where(.footer__inner), #fl-luffu-com:where(.footer__inner) { position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; align-items: start; gap: 4rem 0px; padding: 2.4rem var(--gutter-inline) 2.4rem; max-width: 119.2rem; margin: 0px auto; }
+#fl-luffu-com :where(.footer__inner::before), #fl-luffu-com:where(.footer__inner::before) { content: ""; position: absolute; top: 0px; bottom: 0px; left: 50%; width: 1px; background-color: var(--color-divider); }
+#fl-luffu-com :where(.footer__logo), #fl-luffu-com:where(.footer__logo) { grid-area: 1 / 1; color: var(--color-text); display: inline-block; width: 12.3rem; transition: opacity 0.24s ease-in-out; }
+#fl-luffu-com :where(.footer__logo:hover), #fl-luffu-com:where(.footer__logo:hover), #fl-luffu-com :where(.footer__logo:focus-visible), #fl-luffu-com:where(.footer__logo:focus-visible) { opacity: 0.5; }
+#fl-luffu-com :where(.footer__logo svg), #fl-luffu-com:where(.footer__logo svg) { width: 100%; height: auto; display: block; }
+#fl-luffu-com :where(.footer__nav), #fl-luffu-com:where(.footer__nav) { grid-area: 1 / 2; display: flex; flex-direction: column; gap: 1.2rem; padding-left: 1.65rem; }
+#fl-luffu-com :where(.footer__menu), #fl-luffu-com:where(.footer__menu) { display: flex; flex-direction: column; gap: 1.2rem; list-style: none; padding: 0px; margin: 0px; }
+#fl-luffu-com :where(.footer__menu a), #fl-luffu-com:where(.footer__menu a) { color: var(--color-text-body); text-decoration: none; transition: opacity 0.24s ease-in-out; }
+#fl-luffu-com :where(.footer__menu a:hover), #fl-luffu-com:where(.footer__menu a:hover), #fl-luffu-com :where(.footer__menu a:focus-visible), #fl-luffu-com:where(.footer__menu a:focus-visible) { opacity: 0.5; }
+#fl-luffu-com :where(.footer__copyright), #fl-luffu-com:where(.footer__copyright) { grid-area: 2 / 1; align-self: end; opacity: 0.8; margin: 0px; }
+#fl-luffu-com :where(.footer__legal), #fl-luffu-com:where(.footer__legal) { grid-area: 2 / 2; align-self: end; display: flex; justify-content: space-between; gap: 1rem; list-style: none; padding: 0px 0px 0px 1.4rem; margin: 0px; }
+@media (min-width: 768px) {#fl-luffu-com :where(.footer__legal), #fl-luffu-com:where(.footer__legal) { justify-content: flex-start; gap: 2.4rem; }
+}
+#fl-luffu-com :where(.footer__legal a), #fl-luffu-com:where(.footer__legal a) { color: var(--color-text); text-decoration: none; transition: opacity 0.24s ease-in-out; }
+#fl-luffu-com :where(.footer__legal a:hover), #fl-luffu-com:where(.footer__legal a:hover), #fl-luffu-com :where(.footer__legal a:focus-visible), #fl-luffu-com:where(.footer__legal a:focus-visible) { opacity: 0.5; }
+@media (min-width: 768px) {#fl-luffu-com :where(.footer__inner), #fl-luffu-com:where(.footer__inner) { row-gap: 6.4rem; padding: 3.8rem var(--gutter-inline) 2.8rem; }
+#fl-luffu-com :where(.footer__logo), #fl-luffu-com:where(.footer__logo) { width: 23.4rem; }
+#fl-luffu-com :where(.footer__nav), #fl-luffu-com:where(.footer__nav) { flex-direction: row; gap: 4rem; padding-left: 9.2rem; }
+#fl-luffu-com :where(.footer__legal), #fl-luffu-com:where(.footer__legal) { padding-left: 9.2rem; gap: 3.2rem; }
+}
+
+</style>
+<div id="fl-luffu-com" class="fl-clone">
+<div id="shopify-section-sections--21840655483034__footer" class="shopify-section shopify-section-group-footer-group"><footer class="footer full-width" data-sticky-cta-hide="">
+  <div class="footer__inner">
+    <a href="/" class="footer__logo" aria-label="Peekshifts">
+      <span class="fl-slot" data-slot="wordmark" role="img" aria-label="wordmark" style="--slot-w:234;--slot-h:75"></span>
+
+    </a>
+
+    <nav class="footer__nav" aria-label="Footer"><ul class="footer__menu footer__menu--main" role="list"><li><a class="text-body-2" href="/products/Peekshifts-link">Peekshifts Link</a></li><li><a class="text-body-2" href="/pages/life-with-Peekshifts">Life With Peekshifts</a></li><li><a class="text-body-2" href="/products/Peekshifts-frame">What's Next</a></li><li><a class="text-body-2" href="/pages/our-story">Our Story</a></li><li><a class="text-body-2" href="mailto:hello@peekshifts.com">Contact</a></li></ul><ul class="footer__menu footer__menu--social" role="list"><li><a class="text-body-2" href="#">Instagram</a></li><li><a class="text-body-2" href="#">X</a></li><li><a class="text-body-2" href="#">Facebook</a></li><li><a class="text-body-2" href="#">LinkedIn</a></li></ul></nav>
+
+    <p class="footer__copyright text-legal">©Peekshifts All Rights Reserved.</p><ul class="footer__legal" role="list"><li><a class="text-legal" href="/policies/privacy-policy">Privacy Policy</a></li><li><a class="text-legal" href="/pages/license-agreement">Terms</a></li></ul></div>
+</footer>
+
+
+
+
+</div>
+</div>
+</body></html>

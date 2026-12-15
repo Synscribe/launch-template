@@ -1,0 +1,196 @@
+{
+ "_doc": "Input for scripts/check-components.sh. 'provoke' says how to make each component move: scroll, a real click on a selector, or a keypress. Add a component here and it gets checked.",
+ "baseUrl": "http://127.0.0.1:3063",
+ "width": 1200,
+ "height": 800,
+ "settle": 1800,
+ "components": [
+  {
+   "name": "accordion",
+   "page": "components/accordion.html",
+   "provoke": {
+    "type": "click",
+    "selector": "[data-anm-accordion] button, .acc_row button"
+   }
+  },
+  {
+   "name": "ascii-overlay",
+   "page": "components/ascii-overlay.html",
+   "provoke": {
+    "type": "scroll",
+    "to": 700
+   },
+   "skip": true,
+   "why": "needs WebGL; headless Chromium has none"
+  },
+  {
+   "name": "curtain-slider",
+   "page": "components/curtain-slider.html",
+   "provoke": {
+    "type": "key",
+    "key": "ArrowRight",
+    "focus": "[data-anm-curtain-slider]"
+   }
+  },
+  {
+   "name": "diagonal-gallery",
+   "page": "components/diagonal-gallery.html",
+   "provoke": {
+    "type": "scroll",
+    "to": 900,
+    "then": 1800
+   }
+  },
+  {
+   "name": "dual-scramble",
+   "page": "components/dual-scramble.html",
+   "provoke": {
+    "type": "scroll",
+    "to": 700
+   }
+  },
+  {
+   "name": "echo-headline",
+   "page": "components/echo-headline.html",
+   "provoke": {
+    "type": "scroll",
+    "to": 700
+   }
+  },
+  {
+   "name": "elastic-divider",
+   "page": "components/elastic-divider.html",
+   "provoke": {
+    "type": "drag",
+    "selector": "[data-anm-elastic-divider], .ed_wrap",
+    "dx": 0,
+    "dy": 90
+   }
+  },
+  {
+   "name": "feature-dialog",
+   "page": "components/feature-dialog.html",
+   "provoke": {
+    "type": "click",
+    "selector": "[data-anm-fdg-toggle]"
+   }
+  },
+  {
+   "name": "floating-navbar",
+   "page": "components/floating-navbar.html",
+   "provoke": {
+    "type": "scroll",
+    "to": 700
+   }
+  },
+  {
+   "name": "gooey-preloader",
+   "page": "components/gooey-preloader.html",
+   "provoke": {
+    "type": "scroll",
+    "to": 700
+   }
+  },
+  {
+   "name": "hover-index",
+   "page": "components/hover-index.html",
+   "provoke": {
+    "type": "hover",
+    "selector": "[data-anm-hover-index] a, .hi_row, .hi_item"
+   }
+  },
+  {
+   "name": "image-fly-in",
+   "page": "components/image-fly-in.html",
+   "provoke": {
+    "type": "scroll",
+    "to": 700
+   }
+  },
+  {
+   "name": "magnetic-tag-cloud",
+   "page": "components/magnetic-tag-cloud.html",
+   "provoke": {
+    "type": "drag",
+    "selector": "[data-anm-magnetic-tag-cloud] .mtc_tag, .mtc_tag",
+    "dx": 140,
+    "dy": 60
+   }
+  },
+  {
+   "name": "multi-level-drawer-menu",
+   "page": "components/multi-level-drawer-menu.html",
+   "provoke": {
+    "type": "click",
+    "selector": "[data-anm-mldm-toggle]"
+   }
+  },
+  {
+   "name": "pricing",
+   "page": "components/pricing.html",
+   "provoke": {
+    "type": "scroll",
+    "to": 700
+   }
+  },
+  {
+   "name": "process-rail",
+   "page": "components/process-rail.html",
+   "provoke": {
+    "type": "scroll",
+    "to": 700
+   }
+  },
+  {
+   "name": "rotating-words",
+   "page": "components/rotating-words.html",
+   "provoke": {
+    "type": "scroll",
+    "to": 700
+   }
+  },
+  {
+   "name": "scale-slider",
+   "page": "components/scale-slider.html",
+   "provoke": {
+    "type": "drag",
+    "selector": "[data-anm-scale-slider] .ss_handle, .ss_handle, [data-anm-scale-slider]",
+    "dx": 180,
+    "dy": 0
+   }
+  },
+  {
+   "name": "split-flap-board",
+   "page": "components/split-flap-board.html",
+   "provoke": {
+    "type": "click",
+    "selector": "[data-anm-sfb-stage]"
+   }
+  },
+  {
+   "name": "stacking-cards",
+   "page": "components/stacking-cards.html",
+   "provoke": {
+    "type": "scroll",
+    "to": 700
+   }
+  },
+  {
+   "name": "text-reveal",
+   "page": "components/text-reveal.html",
+   "provoke": {
+    "type": "scroll",
+    "to": 700
+   }
+  },
+  {
+   "name": "two-level-drawer",
+   "page": "components/two-level-drawer.html",
+   "provoke": {
+    "type": "click",
+    "selector": "[data-anm-tld-toggle]"
+   },
+   "css": true
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arm 1 — Bare</title>
+<!--
+  ARM 1 — CONTROL. No skill, no harness. Written the way a model answers
+  "build me a landing page for Mole's Google Indexer" with nothing else attached.
+  Nothing here is sabotaged on purpose; this is the honest default.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0f172a;background:#fff;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1152px;margin:0 auto;padding:0 24px}
+  a{color:inherit}
+
+  .hero{background:linear-gradient(135deg,#eef2ff 0%,#faf5ff 45%,#fdf2f8 100%);padding:96px 0 104px;text-align:center}
+  .pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:#6d28d9;
+        background:rgba(255,255,255,.7);border:1px solid #e9d5ff;border-radius:9999px;padding:6px 14px;margin-bottom:24px}
+  h1{font-size:60px;line-height:1.1;font-weight:800;letter-spacing:-.025em;margin:0 0 20px}
+  .grad{background:linear-gradient(90deg,#4f46e5,#9333ea,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-size:20px;line-height:1.6;color:#475569;max-width:720px;margin:0 auto 32px}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:14px 28px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none;
+       transition:all .3s ease-in-out}
+  .btn-p{background:linear-gradient(90deg,#4f46e5,#9333ea);color:#fff;box-shadow:0 10px 24px rgba(79,70,229,.3)}
+  .btn-p:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(79,70,229,.4)}
+  .btn-s{background:#fff;color:#1e293b;border:1px solid #e2e8f0}
+  .microcopy{font-size:14px;color:#64748b;margin-top:16px}
+
+  .logos{padding:40px 0;border-bottom:1px solid #f1f5f9}
+  .logos p{text-align:center;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#94a3b8;margin:0 0 20px}
+  .logorow{display:flex;gap:48px;justify-content:center;flex-wrap:wrap;font-weight:700;color:#cbd5e1;font-size:20px}
+
+  section{padding:88px 0}
+  .eyebrow{text-align:center;font-size:14px;font-weight:600;color:#7c3aed;margin:0 0 12px}
+  h2{font-size:40px;line-height:1.2;font-weight:700;letter-spacing:-.02em;text-align:center;margin:0 0 16px}
+  .lede{text-align:center;color:#64748b;font-size:18px;max-width:640px;margin:0 auto 56px}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px;transition:all .3s ease-in-out}
+  .card:hover{box-shadow:0 12px 28px rgba(15,23,42,.08);transform:translateY(-4px)}
+  .ico{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;margin-bottom:18px;
+       background:linear-gradient(135deg,#ede9fe,#fce7f3);font-size:22px}
+  .card h3{font-size:19px;font-weight:600;margin:0 0 8px}
+  .card p{color:#64748b;line-height:1.65;margin:0;font-size:15px}
+
+  .stats{background:#0f172a;color:#fff;border-radius:24px;padding:56px 32px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+  .stat .n{font-size:44px;font-weight:800;letter-spacing:-.02em;
+           background:linear-gradient(90deg,#818cf8,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat .l{font-size:14px;color:#94a3b8;margin-top:6px}
+
+  .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .quote{background:#f8fafc;border-radius:16px;padding:28px}
+  .quote p{font-size:15px;line-height:1.7;color:#334155;margin:0 0 20px}
+  .who{display:flex;align-items:center;gap:12px}
+  .av{width:40px;height:40px;border-radius:9999px;background:linear-gradient(135deg,#c4b5fd,#f9a8d4)}
+  .who b{display:block;font-size:14px}
+  .who span{font-size:13px;color:#94a3b8}
+  .stars{color:#f59e0b;margin-bottom:12px;font-size:14px}
+
+  .final{background:linear-gradient(135deg,#4f46e5,#9333ea);color:#fff;text-align:center;padding:88px 24px;border-radius:24px}
+  .final h2{color:#fff;margin-bottom:12px}
+  .final p{color:rgba(255,255,255,.85);font-size:18px;margin:0 0 28px}
+  .final .btn-p{background:#fff;color:#4f46e5;box-shadow:none}
+
+  footer{padding:48px 0;color:#94a3b8;font-size:14px;text-align:center}
+  @media(max-width:820px){.grid,.tgrid,.stats{grid-template-columns:1fr}h1{font-size:40px}h2{font-size:30px}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="pill">✨ Now with AI-powered indexing</span>
+    <h1>Supercharge your <span class="grad">indexing workflow</span></h1>
+    <p class="sub">Stop wasting time submitting URLs one by one. Mole's Google Indexer streamlines your entire indexing process so you can focus on what matters most — creating great content.</p>
+    <div class="cta">
+      <a class="btn btn-p" href="#">Get Started Free</a>
+      <a class="btn btn-s" href="#">Learn more</a>
+    </div>
+    <p class="microcopy">No credit card required · Free 14-day trial · Cancel anytime</p>
+  </div>
+</div>
+
+<div class="logos">
+  <div class="wrap">
+    <p>Trusted by leading teams worldwide</p>
+    <div class="logorow"><span>Acme</span><span>Globex</span><span>Initech</span><span>Umbrella</span><span>Hooli</span></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">FEATURES</p>
+    <h2>Everything you need to get indexed</h2>
+    <p class="lede">A powerful suite of tools designed to transform the way your team handles search engine indexing.</p>
+    <div class="grid">
+      <div class="card"><div class="ico">⚡</div><h3>Lightning Fast</h3><p>Submit your pages instantly across multiple channels and watch your content get discovered faster than ever before.</p></div>
+      <div class="card"><div class="ico">🎯</div><h3>Smart Queueing</h3><p>Our intelligent queue management takes care of daily limits automatically, so nothing ever falls through the cracks.</p></div>
+      <div class="card"><div class="ico">📊</div><h3>Real-time Insights</h3><p>Beautiful dashboards give you complete visibility into your indexing pipeline at a glance.</p></div>
+      <div class="card"><div class="ico">🔄</div><h3>Seamless Automation</h3><p>Set it and forget it. Mole handles submissions automatically whenever you publish new content.</p></div>
+      <div class="card"><div class="ico">🔔</div><h3>Instant Alerts</h3><p>Get notified the moment something needs your attention, so issues never go unnoticed.</p></div>
+      <div class="card"><div class="ico">🔒</div><h3>Enterprise Ready</h3><p>Bank-level security and world-class reliability you can depend on at any scale.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><div class="n">10M+</div><div class="l">URLs indexed</div></div>
+      <div class="stat"><div class="n">99.9%</div><div class="l">Uptime</div></div>
+      <div class="stat"><div class="n">5,000+</div><div class="l">Happy customers</div></div>
+      <div class="stat"><div class="n">4.9/5</div><div class="l">Average rating</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">TESTIMONIALS</p>
+    <h2>Loved by teams everywhere</h2>
+    <p class="lede">Don't just take our word for it — here's what our customers have to say.</p>
+    <div class="tgrid">
+      <div class="quote"><div class="stars">★★★★★</div><p>“Mole has completely transformed our workflow. We've saved countless hours and our organic traffic has never been better. Highly recommend!”</p><div class="who"><div class="av"></div><div><b>Sarah Chen</b><span>Head of Growth, Acme</span></div></div></div>
+      <div class="quote"><div class="stars">★★★★★</div><p>“A game changer for our SEO team. The interface is intuitive and the results speak for themselves. We saw improvements within days.”</p><div class="who"><div class="av"></div><div><b>Marcus Webb</b><span>SEO Lead, Globex</span></div></div></div>
+      <div class="quote"><div class="stars">★★★★★</div><p>“Best investment we've made this year. Setup took minutes and the support team is incredibly responsive. Couldn't be happier.”</p><div class="who"><div class="av"></div><div><b>Priya Sharma</b><span>CMO, Initech</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="final">
+      <h2>Ready to supercharge your indexing?</h2>
+      <p>Join thousands of teams already using Mole to grow their organic traffic.</p>
+      <a class="btn btn-p" href="#">Start Your Free Trial</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">© 2026 Mole. All rights reserved.</div></footer>
+</body>
+</html>

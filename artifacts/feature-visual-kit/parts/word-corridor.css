@@ -1,0 +1,20 @@
+/* WORD-CORRIDOR — vestris' pinned paragraph, and skydive's reading corridor.
+   Measured on score.vestris.ai: 33 words, opacity 0.22 -> 1.00, a lit front
+   EXACTLY 3 words wide, a 0.260 step between adjacent words identical at all
+   four samples, 26.5px of scroll per word. Scrubs both ways.
+
+   The trick is the dim floor, not the lit word. The text sits ON the painted
+   illustration and the unlit words read as part of the picture, so nothing has
+   to move aside to make room for the paragraph. A floor of 0 would make it a
+   typewriter effect; 0.22 makes it a texture that resolves. */
+.word-corridor {
+  --dim: .22;          /* the floor. unlit words are visible, not absent */
+  --lit: 3;            /* how many words are lit at once */
+  --step: .26;         /* opacity fall-off per word behind the front */
+  --px-per-word: 26.5; /* scroll distance that advances the front one word */
+  line-height: 1.45;
+}
+.word-corridor__w {
+  opacity: var(--o, var(--dim));
+  transition: opacity .12s linear; /* smooths the step without lagging the scrub */
+}

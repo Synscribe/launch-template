@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>accordion</title>
+<style>
+  /* bench chrome only -- nothing here overrides the component's own CSS */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scrollbar-width: thin; }
+  body {
+    margin: 0; background: #fff; color: #17171a;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    min-height: 100%;
+  }
+  .anm-room { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+</style>
+<style>
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/Switzer-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Serif';
+  src: url('/fonts/geist-serif/GeistSerif-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Demo page wrapper */
+.accordion_demo_wrap {
+  --acc-bg: #f2f2ef;
+  --acc-tile: #fafaf8;
+  --acc-tile-2: #e8e8e4;
+  --acc-fg: #141314;
+  --acc-grey: #9a9a96;
+  --acc-line: rgba(20, 19, 20, 0.12);
+  --acc-focus: rgba(16, 16, 16, 0.3);
+  --acc-accent: #33452d;
+  --acc-on-accent: #dee1da;
+  --acc-margin: clamp(20px, 2.8vw, 48px);
+  --acc-gutter: clamp(12px, 1.4vw, 24px);
+  --acc-col: calc((100% - 2 * var(--acc-margin, 40px) - 11 * var(--acc-gutter, 20px)) / 12);
+  --acc-display: clamp(40px, 4.2vw, 80px);
+  --acc-label: clamp(18px, 1.4vw, 28px);
+  --acc-sans: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
+  --acc-serif: 'Geist Serif', Georgia, serif;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--acc-gutter, 20px);
+  align-content: start;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(48px, 8vw, 120px) var(--acc-margin, 40px);
+  background: var(--acc-bg, #f2f2ef);
+  color: var(--acc-fg, #141314);
+  font-family: var(--acc-sans, 'Switzer', sans-serif);
+  letter-spacing: -0.02em;
+  -webkit-font-smoothing: antialiased;
+}
+
+.accordion_section {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0;
+  border-top: 1px solid var(--acc-line, rgba(20, 19, 20, 0.12));
+}
+
+/* Individual accordion item */
+.accordion_item {
+  border-bottom: 1px solid var(--acc-line, rgba(20, 19, 20, 0.12));
+}
+
+/* Trigger button */
+.accordion_trigger {
+  display: flex;
+  width: 100%;
+  padding: 1.25rem 0;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  letter-spacing: inherit;
+  color: var(--acc-grey, #9a9a96);
+  transition: color 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Hover state - ink color inherited by children */
+.accordion_trigger:hover {
+  color: var(--acc-fg, #141314);
+}
+
+/* Active state - ink color */
+.accordion_trigger[aria-expanded="true"] {
+  color: var(--acc-fg, #141314);
+}
+
+.accordion_trigger:focus {
+  outline: none;
+}
+
+.accordion_trigger:focus-visible {
+  outline: 1px solid var(--acc-focus, rgba(16, 16, 16, 0.3));
+  outline-offset: 2px;
+}
+
+/* Question text - inherits color from trigger */
+.accordion_title {
+  font-size: var(--acc-label, 20px);
+  font-weight: 400;
+  color: inherit;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+/* Icon container - inherits color from trigger */
+.accordion_icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  color: inherit;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Icon paths - GPU accelerated */
+[data-anm-accordion-icon-vertical],
+[data-anm-accordion-icon-horizontal] {
+  transform: translateZ(0);
+  will-change: opacity;
+}
+
+/* Content wrapper */
+.accordion_content {
+  overflow: hidden;
+  transform: translateZ(0);
+  will-change: height;
+}
+
+/* Answer text */
+.accordion_text {
+  max-width: 44ch;
+  padding-bottom: 1.25rem;
+  font-size: 15px;
+  color: var(--acc-grey, #9a9a96);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Split text lines - for stagger animation */
+.accordion_split_line {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Left column - Title */
+.accordion_demo_title {
+  grid-column: 1 / 5;
+  font-family: var(--acc-serif, Georgia, serif);
+  font-size: var(--acc-display, 60px);
+  font-weight: 400;
+  color: var(--acc-fg, #141314);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  margin: 0;
+  position: sticky;
+  top: 2rem;
+  align-self: start;
+}
+
+.accordion_demo_title_grey {
+  display: block;
+  color: var(--acc-grey, #9a9a96);
+}
+
+/* Right column - Accordion */
+.accordion_demo_content {
+  grid-column: 6 / 13;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .accordion_trigger,
+  .accordion_icon,
+  .accordion_content {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .accordion_item {
+    border-width: 2px;
+  }
+
+  .accordion_trigger:focus-visible {
+    outline-width: 3px;
+  }
+}
+
+@media (max-width: 991px) {
+  .accordion_demo_wrap {
+    row-gap: 3rem;
+  }
+
+  .accordion_demo_title {
+    grid-column: 1 / -1;
+    position: static;
+  }
+
+  .accordion_demo_content {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 479px) {
+  .accordion_trigger {
+    padding: 1rem 0;
+  }
+
+  .accordion_text {
+    padding-bottom: 1rem;
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="anm-room">
+<!-- Accordion - FAQ Section -->
+<!-- Clean FAQ layout with animated accordion items -->
+
+<div class="accordion_demo_wrap">
+  <h1 class="accordion_demo_title">Questions <span class="accordion_demo_title_grey">before you ride</span></h1>
+
+  <div class="accordion_demo_content">
+    <div
+      data-anm-accordion
+      data-anm-allow-multiple="false"
+      class="accordion_section"
+    >
+      <!-- Item 1 - Starts Open -->
+      <div
+        data-anm-accordion-item
+        data-anm-open="true"
+        class="accordion_item"
+      >
+        <button
+          data-anm-accordion-trigger
+          class="accordion_trigger"
+        >
+          <span class="accordion_title">How long does a wheel take?</span>
+          <svg
+            data-anm-accordion-icon
+            class="accordion_icon"
+            viewBox="0 0 16 16"
+            fill="none"
+          >
+            <path
+              data-anm-accordion-icon-vertical
+              d="M8 1V15"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+            <path
+              data-anm-accordion-icon-horizontal
+              d="M1 8H15"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+        <div data-anm-accordion-content data-anm-accordion-stagger-text class="accordion_content">
+          <p class="accordion_text">
+            Three weeks from the fitting, laced and trued by hand in Vienna.
+          </p>
+        </div>
+      </div>
+
+      <!-- Item 2 -->
+      <div
+        data-anm-accordion-item
+        class="accordion_item"
+      >
+        <button
+          data-anm-accordion-trigger
+          class="accordion_trigger"
+        >
+          <span class="accordion_title">Can I ride before I buy?</span>
+          <svg
+            data-anm-accordion-icon
+            class="accordion_icon"
+            viewBox="0 0 16 16"
+            fill="none"
+          >
+            <path
+              data-anm-accordion-icon-vertical
+              d="M8 1V15"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+            <path
+              data-anm-accordion-icon-horizontal
+              d="M1 8H15"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+        <div data-anm-accordion-content data-anm-accordion-stagger-text class="accordion_content">
+          <p class="accordion_text">
+            Every route weekend comes with a demo bike set up to your fit.
+          </p>
+        </div>
+      </div>
+
+      <!-- Item 3 -->
+      <div
+        data-anm-accordion-item
+        class="accordion_item"
+      >
+        <button
+          data-anm-accordion-trigger
+          class="accordion_trigger"
+        >
+          <span class="accordion_title">What if it does not fit?</span>
+          <svg
+            data-anm-accordion-icon
+            class="accordion_icon"
+            viewBox="0 0 16 16"
+            fill="none"
+          >
+            <path
+              data-anm-accordion-icon-vertical
+              d="M8 1V15"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+            <path
+              data-anm-accordion-icon-horizontal
+              d="M1 8H15"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+        <div data-anm-accordion-content data-anm-accordion-stagger-text class="accordion_content">
+          <p class="accordion_text">
+            We refit it once for free in the first season.
+          </p>
+        </div>
+      </div>
+
+      <!-- Item 4 -->
+      <div
+        data-anm-accordion-item
+        class="accordion_item"
+      >
+        <button
+          data-anm-accordion-trigger
+          class="accordion_trigger"
+        >
+          <span class="accordion_title">Do you ship outside Austria?</span>
+          <svg
+            data-anm-accordion-icon
+            class="accordion_icon"
+            viewBox="0 0 16 16"
+            fill="none"
+          >
+            <path
+              data-anm-accordion-icon-vertical
+              d="M8 1V15"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+            <path
+              data-anm-accordion-icon-horizontal
+              d="M1 8H15"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+        <div data-anm-accordion-content class="accordion_content">
+          <p class="accordion_text">
+            Across the EU, insured, in a box we take back.
+          </p>
+        </div>
+      </div>
+
+      <!-- Item 5 -->
+      <div
+        data-anm-accordion-item
+        class="accordion_item"
+      >
+        <button
+          data-anm-accordion-trigger
+          class="accordion_trigger"
+        >
+          <span class="accordion_title">How do I book a guide?</span>
+          <svg
+            data-anm-accordion-icon
+            class="accordion_icon"
+            viewBox="0 0 16 16"
+            fill="none"
+          >
+            <path
+              data-anm-accordion-icon-vertical
+              d="M8 1V15"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+            <path
+              data-anm-accordion-icon-horizontal
+              d="M1 8H15"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+        <div data-anm-accordion-content class="accordion_content">
+          <p class="accordion_text">
+            Pick a route and a date; we confirm within two days.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+<script>
+'use strict';
+
+if (typeof gsap !== "undefined" && typeof SplitText !== "undefined") {
+  gsap.registerPlugin(SplitText);
+}
+
+function initAccordion() {
+  // Skip if reduced motion is preferred
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const sections = document.querySelectorAll("[data-anm-accordion]");
+  if (!sections.length) return;
+
+  // Default configuration
+  const defaults = {
+    duration: 0.5,
+    ease: "expo.inOut",
+    iconRotation: -180,
+    allowMultiple: false,
+    // Text stagger defaults
+    staggerDuration: 0.4,
+    staggerDelay: 0.08,
+    staggerEase: "expo.out",
+    staggerYPercent: 110,
+  };
+
+  // Helper: Get config from element attributes
+  const getConfig = (el, attr, defaultValue) => {
+    const value = el.getAttribute(`data-anm-${attr}`);
+    if (value === null) return defaultValue;
+    if (value === "true") return true;
+    if (value === "false") return false;
+    return isNaN(value) ? value : parseFloat(value);
+  };
+
+  // Helper: Check if disabled on current viewport
+  const isDisabled = (el) => {
+    const disable = el.dataset.anmDisable;
+    if (!disable) return false;
+
+    const breakpoints = {
+      mobile: "(max-width: 479px)",
+      tablet: "(max-width: 991px)",
+      landscape: "(orientation: landscape) and (max-width: 767px)",
+      desktop: "(min-width: 992px)",
+    };
+
+    return disable
+      .split(",")
+      .some(
+        (v) =>
+          breakpoints[v.trim()] &&
+          window.matchMedia(breakpoints[v.trim()]).matches
+      );
+  };
+
+  // Setup each accordion section
+  sections.forEach((section) => {
+    if (isDisabled(section)) return;
+
+    const allowMultiple =
+      getConfig(section, "allow-multiple", defaults.allowMultiple) === true;
+    const items = section.querySelectorAll("[data-anm-accordion-item]");
+    let openItems = [];
+
+    items.forEach((item) => {
+      if (isDisabled(item)) return;
+
+      const trigger = item.querySelector("[data-anm-accordion-trigger]");
+      const content = item.querySelector("[data-anm-accordion-content]");
+      const icon = item.querySelector("[data-anm-accordion-icon]");
+      const verticalBar = icon?.querySelector(
+        "[data-anm-accordion-icon-vertical]"
+      );
+      const horizontalBar = icon?.querySelector(
+        "[data-anm-accordion-icon-horizontal]"
+      );
+
+      if (!trigger || !content) return;
+
+      // Get item-specific configuration with fallbacks
+      let isOpen = getConfig(item, "open", false) === true;
+      const duration = getConfig(item, "duration", defaults.duration);
+      const delay = getConfig(item, "delay", 0);
+      const ease = getConfig(item, "ease", defaults.ease);
+      // Read icon-mode from section (accordion container) first, then icon, then default
+      const iconMode = getConfig(section, "icon-mode", null) ||
+        (icon ? getConfig(icon, "icon-mode", "both") : "both");
+      const iconRotation = icon
+        ? getConfig(icon, "icon-rotation", defaults.iconRotation)
+        : defaults.iconRotation;
+
+      // Text stagger configuration
+      const hasStaggerText = content.hasAttribute(
+        "data-anm-accordion-stagger-text"
+      );
+      const staggerDuration = getConfig(
+        content,
+        "stagger-duration",
+        defaults.staggerDuration
+      );
+      const staggerDelay = getConfig(
+        content,
+        "stagger-delay",
+        defaults.staggerDelay
+      );
+      const staggerEase = getConfig(
+        content,
+        "stagger-ease",
+        defaults.staggerEase
+      );
+      const staggerYPercent = getConfig(
+        content,
+        "stagger-y-percent",
+        defaults.staggerYPercent
+      );
+
+      // Track SplitText instance and animation state
+      let splitInstance = null;
+      let textAnimated = false;
+      let textTl = null;
+
+      // Set initial state - content hidden
+      gsap.set(content, {
+        height: 0,
+        overflow: "hidden",
+        force3D: true,
+        willChange: "height",
+      });
+
+      // Create timeline for this item
+      const tl = gsap.timeline({
+        paused: true,
+        defaults: { duration, ease },
+      });
+
+      // Content animation - smooth height expansion
+      tl.to(
+        content,
+        {
+          height: "auto",
+          duration,
+          ease,
+        },
+        0
+      );
+
+      // Icon animation based on mode
+      if (icon) {
+        // Rotate animation (for "rotate" and "both" modes)
+        if (iconMode === "rotate" || iconMode === "both") {
+          tl.to(
+            icon,
+            {
+              rotation: iconRotation,
+              duration,
+              ease,
+            },
+            0
+          );
+        }
+
+        // Fade vertical bar animation (for "fade" and "both" modes)
+        // Starts at 25% of animation, uses power2.inOut for smoother fade
+        if ((iconMode === "fade" || iconMode === "both") && verticalBar) {
+          tl.to(
+            verticalBar,
+            {
+              opacity: 0,
+              duration: duration * 0.5,
+              ease: "power2.inOut",
+            },
+            duration * 0.25
+          );
+        }
+      }
+
+      // Function to create and play text stagger animation
+      const animateTextStagger = () => {
+        if (!hasStaggerText || textAnimated || typeof SplitText === "undefined")
+          return;
+
+        // Find text elements within content
+        const textElements = content.querySelectorAll(
+          ".accordion_text, p, span"
+        );
+        if (!textElements.length) return;
+
+        textElements.forEach((textElement) => {
+          // Create SplitText with line masking
+          splitInstance = SplitText.create(textElement, {
+            type: "lines",
+            mask: "lines",
+            linesClass: "accordion_split_line",
+            onSplit: function (instance) {
+              const lines = instance.lines;
+
+              // Set initial state - lines hidden below mask
+              gsap.set(lines, {
+                yPercent: staggerYPercent,
+                force3D: true,
+              });
+
+              // Create text animation timeline
+              textTl = gsap.timeline();
+              textTl.to(lines, {
+                yPercent: 0,
+                duration: staggerDuration,
+                stagger: staggerDelay,
+                ease: staggerEase,
+                force3D: true,
+              });
+            },
+          });
+        });
+
+        textAnimated = true;
+      };
+
+      // Function to reset text stagger animation
+      const resetTextStagger = () => {
+        if (!hasStaggerText || !splitInstance) return;
+
+        // Kill any running text animation
+        if (textTl) {
+          textTl.kill();
+          textTl = null;
+        }
+
+        // Revert split and reset state
+        if (splitInstance && splitInstance.revert) {
+          splitInstance.revert();
+        }
+        splitInstance = null;
+        textAnimated = false;
+      };
+
+      // Handle initially open items
+      if (isOpen) {
+        tl.progress(1);
+        openItems.push(item);
+        trigger.setAttribute("aria-expanded", "true");
+
+        // Animate text on load if stagger enabled
+        if (hasStaggerText) {
+          document.fonts.ready.then(() => {
+            setTimeout(animateTextStagger, 100);
+          });
+        }
+      } else {
+        trigger.setAttribute("aria-expanded", "false");
+      }
+
+      // Set up ARIA
+      content.setAttribute("aria-hidden", isOpen ? "false" : "true");
+      if (!trigger.hasAttribute("aria-controls")) {
+        const contentId =
+          content.id ||
+          `accordion-content-${Math.random().toString(36).substr(2, 9)}`;
+        content.id = contentId;
+        trigger.setAttribute("aria-controls", contentId);
+      }
+
+      // Click handler
+      const toggle = () => {
+        if (!isOpen) {
+          // Opening this item
+          // Close other items if not allowing multiple
+          if (!allowMultiple) {
+            openItems.forEach((openItem) => {
+              if (openItem !== item) {
+                const openTrigger = openItem.querySelector(
+                  "[data-anm-accordion-trigger]"
+                );
+                if (openTrigger) {
+                  openTrigger.click();
+                }
+              }
+            });
+          }
+
+          isOpen = true;
+          openItems.push(item);
+          tl.play();
+          trigger.setAttribute("aria-expanded", "true");
+          content.setAttribute("aria-hidden", "false");
+
+          // Trigger text stagger animation after accordion starts opening
+          if (hasStaggerText) {
+            // Wait for height animation to progress, then animate text
+            const staggerStartDelay = getConfig(
+              content,
+              "stagger-start-delay",
+              200
+            );
+            setTimeout(() => {
+              document.fonts.ready.then(animateTextStagger);
+            }, staggerStartDelay);
+          }
+
+          // Dispatch custom event
+          item.dispatchEvent(
+            new CustomEvent("anm-accordion-open", {
+              detail: { item, content },
+              bubbles: true,
+            })
+          );
+        } else {
+          // Closing this item
+          isOpen = false;
+          openItems = openItems.filter((i) => i !== item);
+          tl.reverse();
+          trigger.setAttribute("aria-expanded", "false");
+          content.setAttribute("aria-hidden", "true");
+
+          // Reset text stagger for next open
+          resetTextStagger();
+
+          // Dispatch custom event
+          item.dispatchEvent(
+            new CustomEvent("anm-accordion-close", {
+              detail: { item, content },
+              bubbles: true,
+            })
+          );
+        }
+      };
+
+      // Attach event listeners
+      trigger.addEventListener("click", toggle);
+
+      // Keyboard accessibility
+      trigger.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggle();
+        }
+      });
+    });
+  });
+
+  // Pause animations when tab is hidden (performance)
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      sections.forEach((section) => {
+        gsap.killTweensOf(section);
+      });
+    }
+  });
+}
+
+// Wait for GSAP and optionally SplitText to load
+function waitForGSAP(callback, attempts = 0) {
+  if (typeof gsap !== "undefined") {
+    // SplitText is optional, proceed even if not loaded
+    callback();
+  } else if (attempts < 50) {
+    setTimeout(() => waitForGSAP(callback, attempts + 1), 100);
+  } else {
+    console.warn("GSAP not found");
+  }
+}
+
+// Initialize when DOM is ready
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", () =>
+    waitForGSAP(initAccordion)
+  );
+} else {
+  waitForGSAP(initAccordion);
+}
+
+// Public API
+window.Anm = window.Anm || {};
+window.Anm.Accordion = {
+  refresh: initAccordion,
+};
+
+</script>
+</body>
+</html>

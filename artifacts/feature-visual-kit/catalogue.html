@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grammar Catalogue</title>
+<link rel="stylesheet" href="parts/topology.css?v=1796292719">
+<link rel="stylesheet" href="parts/multiplicity.css?v=1796292719">
+<link rel="stylesheet" href="parts/surfaces.css?v=1796292719">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:#fbfbfa;color:#17181a;
+    font:400 15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:44px 24px 90px}
+  h1{font-size:27px;font-weight:400;letter-spacing:-.6px;margin:0 0 8px}
+  .lede{color:#5a5953;max-width:76ch;margin:0 0 8px}
+  section{margin-top:38px;padding-top:26px;border-top:1px solid rgba(0,0,0,.08)}
+  h2{font-size:16.5px;font-weight:500;margin:0 0 3px;letter-spacing:-.2px}
+  .src{font-size:12.5px;color:#9b9790;margin:0 0 9px}
+  .note{color:#6f6d66;font-size:13.5px;margin:0 0 12px;max-width:74ch}
+  .note code{background:rgba(0,0,0,.05);padding:1px 5px;border-radius:4px;font-size:12.5px}
+  .stage{position:relative;border-radius:14px;background:#fff;
+    box-shadow:0 0 0 1px rgba(0,0,0,.07);padding:22px;overflow:hidden}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+</style></head>
+<body><div class="wrap">
+  <h1>Grammar Catalogue</h1>
+  <p class="lede">The remaining measured grammars, each as a part that takes
+  content as an argument. Numbers live in the CSS beside the comment that says
+  which site they came from.</p>
+
+  <section><h2>11 / 12 — Wired hub</h2><p class="src">telli.com</p>
+  <p class="note">Hub at the exact centre of a 440&times;240 box; the first
+  control handle sits only <code>12%</code> along, so the wire leaves straight
+  and bends late. <code>pathLength="1"</code> makes all wires draw in unison.</p>
+  <div class="stage" id="hub"></div></section>
+
+  <section><h2>14 — Labelled points along an arc</h2><p class="src">biograph.com</p>
+  <p class="note">A full circle, cropped. Radius 174px, step exactly 15&deg;,
+  diameters cycling 26-32-35-36-34-30 on a 6-position period. The "fade at both
+  ends" is size, not opacity.</p>
+  <div class="stage" id="arc" style="max-width:433px"></div></section>
+
+  <section><h2>15 / 16 / 20 — Cluster, sequence, statistic</h2>
+  <p class="src">biograph &middot; cal.com &middot; littlebird</p>
+  <p class="note">cal.com's connector is a <code>1&times;20px</code> span at
+  <code>rgb(222,225,230)</code> — no arrow, no SVG.</p>
+  <div class="two">
+    <div class="stage" id="cluster"></div>
+    <div class="stage"><div id="seq"></div><div id="stat" style="margin-top:26px"></div></div>
+  </div></section>
+
+  <section><h2>6 — Scattered deck, sheared through square</h2><p class="src">grail-app.com</p>
+  <p class="note">Rows rake 6.9&deg;, pass through <strong>exactly 0&deg;</strong>
+  when centred, then rake the other way. Per-row offsets, never a parent
+  rotate, so type stays crisp. Drag the slider.</p>
+  <div class="stage"><div id="deck"></div>
+    <input id="rake" type="range" min="-1" max="1" step="0.01" value="1"
+      style="width:260px;margin-top:16px">
+    <span id="rake-v" style="font-size:12.5px;color:#6f6d66;margin-left:10px"></span>
+  </div></section>
+
+  <section><h2>7 — Receding size-graded row</h2><p class="src">grida.co</p>
+  <p class="note">A scale field, not chosen sizes: every card authored at one
+  size, rendered at 0.6557 / 0.4175 / 0.2982 / 0.2092 / 0.1945. Only the focus
+  card is labelled.</p>
+  <div class="stage" id="graded" style="padding-bottom:46px"></div></section>
+
+  <section><h2>8 / 9 — Diagonal cascade &middot; one tile one medium</h2>
+  <p class="src">elevenlabs/creative &middot; griflan.com</p>
+  <div class="two">
+    <div class="stage" id="casc"></div>
+    <div class="stage" id="tiles"></div>
+  </div></section>
+
+  <section><h2>19 — Device, floating chips, skeleton body</h2><p class="src">telli / reference</p>
+  <p class="note">Only the labels read. The shape of the product is the
+  message; the content deliberately is not.</p>
+  <div class="stage" id="device"></div></section>
+
+  <section><h2>1 — Tone-on-tone</h2><p class="src">mymind.com</p>
+  <p class="note">De-emphasis is a tint of the ground's own hue, not a fade.
+  Zero CSS blur. The field is one hairline and a glyph.</p>
+  <div class="stage" id="tone" style="padding:0;border:0;box-shadow:none"></div></section>
+
+  <section><h2>17 — Cropped window, faded at the cut</h2><p class="src">voiceflow.com</p>
+  <p class="note">The mask is on the <strong>child fragment</strong>, not the
+  panel. Top ramp 48px in five 9.6px steps (0 / .04 / .2 / .5 / .82 / 1), bottom
+  32px in three. Asymmetric on purpose.</p>
+  <div class="stage" id="crop"></div></section>
+
+  <section><h2>2 / 4 / 5 / 10 — Photo row, atmosphere, cream cards, bleed</h2>
+  <p class="src">getfernand &middot; guise &middot; titan</p>
+  <p class="note">getfernand's photos are <code>filter: none</code> — sharp,
+  caption below. Soft focus only where a card sits on the photo.</p>
+  <div class="stage" id="photos"></div>
+  <div class="stage" id="atmo" style="margin-top:16px;padding:0"></div>
+  <div class="stage" id="bleed" style="margin-top:16px;padding:22px 0"></div></section>
+</div>
+
+<script type="module">
+import { wiredHub, arcPoints, sequence, markCluster, stat } from './parts/topology.js?v=1796292719';
+import { scatterDeck, gradedRow, cascade, mediumTiles, deviceShot,
+         toneOnTone, fadedCrop, photoRow, atmosphere, bleedCircles } from './parts/catalogue.js?v=1796292719';
+
+const sq = (hu, s) => 'data:image/svg+xml;utf8,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160">' +
+  '<rect width="160" height="160" fill="hsl(' + hu + ' ' + (s||42) + '% 68%)"/></svg>');
+const box = (hu, t) => '<div style="width:100%;height:100%;background:hsl(' + hu +
+  ' 38% 72%);display:grid;place-items:center;color:#fff;font-size:13px">' + (t||'') + '</div>';
+
+wiredHub(document.getElementById('hub'), [
+  { label: 'Calendar',  at: [0.14, 0.17] }, { label: 'CRM',      at: [0.13, 0.76] },
+  { label: 'Telephony', at: [0.86, 0.19] }, { label: 'Billing',  at: [0.88, 0.74] },
+  { label: 'Knowledge', at: [0.5,  0.92] }
+], { hub: '<div style="width:58px;height:58px;border-radius:50%;background:#17181a;color:#fff;' +
+      'display:grid;place-items:center;font-size:13px">Alex</div>' });
+
+arcPoints(document.getElementById('arc'),
+  Array.from({ length: 24 }, (_, i) => sq(195 + i * 6)));
+
+markCluster(document.getElementById('cluster'),
+  Array.from({ length: 11 }, (_, i) => sq(20 + i * 24, 50)),
+  { mark: '<div style="width:52px;height:52px;border-radius:14px;background:#17181a"></div>',
+    r: 118, jitter: 18 });
+
+const card = (t, b) => '<div style="background:#fff;border-radius:12px;padding:13px 15px;' +
+  'box-shadow:0 0 0 1px rgba(0,0,0,.07)"><div style="font-weight:500;font-size:13px">' + t +
+  '</div><div style="font-size:12.5px;color:#6f6d66;margin-top:3px">' + b + '</div></div>';
+sequence(document.getElementById('seq'),
+  [card('Draft', 'Written from the brief'), card('Review', 'A person signs it off')]);
+stat(document.getElementById('stat'), { n: '200', unit: '/day', caption: 'URLs submitted for indexing' });
+
+const rowHtml = i => '<div style="display:flex;gap:8px">' +
+  Array.from({ length: 5 }, (_, k) => '<div style="height:28px;flex:1;border-radius:6px;' +
+    'background:hsl(' + (200 + i * 12 + k * 6) + ' 36% ' + (84 - k * 3) + '%)"></div>').join('') + '</div>';
+const deck = scatterDeck(document.getElementById('deck'),
+  Array.from({ length: 5 }, (_, i) => rowHtml(i)));
+const rake = document.getElementById('rake'), rakeV = document.getElementById('rake-v');
+function applyRake() {
+  deck.setRake(+rake.value);
+  rakeV.textContent = (+rake.value === 0 ? 'square — 0°' : (+rake.value).toFixed(2));
+}
+rake.addEventListener('input', applyRake); applyRake();
+
+gradedRow(document.getElementById('graded'),
+  [{ html: box(210, 'focus'), label: 'Only this one is labelled' },
+   box(224), box(238), box(252), box(266)],
+  { w: 400, hgt: 300 });
+
+cascade(document.getElementById('casc'),
+  Array.from({ length: 5 }, (_, i) => box(268 + i * 9, 'variant ' + (i + 1))));
+
+mediumTiles(document.getElementById('tiles'),
+  [{ html: box(28), caption: 'Still, full bleed' },
+   { html: box(44), caption: 'No card, no inset' },
+   { html: box(12), caption: 'Nothing illegible' }], { cols: 3 });
+
+deviceShot(document.getElementById('device'), {
+  labels: ['{} personaName', '', '{} lastName', '', '', ''],
+  chips: [{ text: 'Parallel calls', at: [2, 6] }, { text: 'Voice: warm', at: [74, 2] },
+          { text: '38% billing', at: [80, 82] }],
+  hgt: 236 });
+
+toneOnTone(document.getElementById('tone'), {
+  ground: '#ff5924', query: 'things I saved about colour',
+  cards: [{ html: 'Full strength', recede: 0 },
+          { html: 'Receding into the ground', recede: .55 },
+          { html: 'Furthest back', recede: .82 }] });
+
+fadedCrop(document.getElementById('crop'),
+  '<div style="padding:0 18px;display:grid;gap:9px">' +
+  Array.from({ length: 11 }, (_, i) => '<div style="display:flex;gap:9px;align-items:center">' +
+    '<div style="width:22px;height:22px;border-radius:6px;background:#dcdce1"></div>' +
+    '<div class="skeleton" style="--w:' + [78, 62, 86, 54, 71][i % 5] + '%"></div></div>').join('') +
+  '</div>', { height: 300 });
+
+photoRow(document.getElementById('photos'),
+  [{ html: box(18), caption: 'Sharp, filter: none' },
+   { html: box(150), caption: 'Caption below the photo' },
+   { html: box(205), caption: '20px gutters' }]);
+
+atmosphere(document.getElementById('atmo'),
+  '<div style="padding:30px"><div style="font:500 26px/1.2 Inter;letter-spacing:-.6px;max-width:22ch">' +
+  'Atmosphere only — no object at all</div>' +
+  '<div class="cream-card" style="margin-top:18px;max-width:330px">' +
+  'A cream card on a painterly ground.</div></div>', { height: 250 });
+
+bleedCircles(document.getElementById('bleed'),
+  Array.from({ length: 8 }, (_, i) => '<img src="' + sq(30 + i * 28, 46) + '" alt="">'));
+</script>
+</body></html>

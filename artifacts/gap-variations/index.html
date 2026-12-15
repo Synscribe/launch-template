@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The gap — two shapes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet" />
+<style>
+/* Peekshifts tokens — copied from brand/system/tokens.css, not invented here. */
+:root{
+  --paper:#f2f1e9; --ink:#2c2623; --ink-2:#5c5448; --ink-3:#6e675c;
+  --ember:#8d4a22; --line:#dbd9c9; --paper-2:#faf9f2;
+  --sans:"Switzer",system-ui,-apple-system,sans-serif;
+  --display:"Newsreader",Georgia,serif;
+  --draw:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+     -webkit-font-smoothing:antialiased}
+
+/* ---- comparison chrome (not part of the design) ---- */
+.bar{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;gap:8px;
+     align-items:center;padding:10px 16px;background:rgba(242,241,233,.92);
+     backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+     font-size:12px;color:var(--ink-3)}
+.bar b{font-weight:600;color:var(--ink);margin-right:10px;font-size:12px}
+.bar button{font:inherit;font-size:12px;padding:5px 11px;border:1px solid var(--line);
+     background:var(--paper-2);color:var(--ink);border-radius:2px;cursor:pointer}
+.bar button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.variant{display:none;padding:96px 0 120px}
+.variant.on{display:block}
+
+/* ---- shared section furniture ---- */
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.eyebrow{font-size:13px;color:var(--ink-3);margin:0 0 14px}
+.lede{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);
+      gap:48px;align-items:end;margin-bottom:72px}
+h2{font-family:var(--display);font-weight:300;font-size:clamp(30px,3.4vw,44px);
+   line-height:1.12;letter-spacing:-.012em;margin:0;max-width:17ch}
+.lede p{font-size:15px;line-height:1.6;color:var(--ink-2);margin:0;max-width:40ch}
+
+.cell h3{font-family:var(--sans);font-weight:600;font-size:17px;line-height:1.25;
+         margin:0 0 8px;letter-spacing:-.005em}
+.cell p{font-size:14px;line-height:1.55;color:var(--ink-2);margin:0;max-width:30ch}
+.tag{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-3);
+     margin-bottom:22px;transition:transform .4s var(--draw)}
+.dot{width:6px;height:6px;background:var(--ember);opacity:0;
+     transition:opacity .4s var(--draw)}
+.cell:hover .dot,.cell:focus-within .dot{opacity:1}
+.cell:hover .tag,.cell:focus-within .tag{transform:translateX(10px)}
+
+/* the drawing: strokes redraw on hover, as the reference does */
+.art{display:block;width:100%;height:auto;margin-bottom:26px}
+.art path,.art circle,.art line,.art rect,.art ellipse{
+  fill:none;stroke:var(--ink-3);stroke-width:1;
+  vector-effect:non-scaling-stroke;transition:stroke .4s var(--draw)}
+.cell:hover .art path,.cell:hover .art circle,.cell:hover .art line,
+.cell:hover .art rect,.cell:hover .art ellipse{stroke:var(--ink)}
+.cell:hover .d,.cell:focus-within .d{animation:draw 1.3s var(--draw) forwards}
+.d{stroke-dasharray:var(--len);stroke-dashoffset:0}
+@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+.flow{stroke:var(--ember);stroke-dasharray:3 5;opacity:0}
+.cell:hover .flow,.cell:focus-within .flow{opacity:.85;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-16}}
+
+/* A — four peers, equal. Separated by ground, not rules: this project
+   rejected hairline dividers, so the reference's rules are not carried over. */
+#a .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+#a .cell{padding:22px 20px 26px;transition:background .4s var(--draw)}
+#a .cell:hover,#a .cell:focus-within{background:var(--paper-2)}
+
+/* B — same four, unequal. The silent table leads because it is the one the
+   hero and the operator quote both already use. */
+#b .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 30px}
+#b .cell{padding:22px 20px 26px;transition:background .4s var(--draw)}
+#b .cell:hover,#b .cell:focus-within{background:var(--paper-2)}
+/* the lead takes the full first row, text and drawing side by side */
+#b .lead{grid-column:1 / -1;display:grid;
+         grid-template-columns:minmax(0,5fr) minmax(0,5fr);gap:56px;align-items:center}
+#b .lead h3{font-family:var(--display);font-weight:300;font-size:34px;line-height:1.14;
+            margin-bottom:14px}
+#b .lead p{font-size:16px;max-width:38ch}
+#b .lead .art{margin:0;width:auto;max-width:100%;max-height:230px;justify-self:start}
+#b .evidence{margin-top:16px;font-size:13px;color:var(--ink-3);max-width:38ch}
+
+@media (max-width:1000px){
+  #a .grid{grid-template-columns:repeat(2,1fr)}
+  #b .grid{grid-template-columns:repeat(2,1fr)}
+  #b .lead{grid-column:1 / -1;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+  #b .lead .art{max-height:180px}
+  .lede{grid-template-columns:1fr;gap:22px;align-items:start}
+}
+@media (max-width:560px){
+  .wrap{padding:0 20px}
+  #a .grid,#b .grid{grid-template-columns:1fr}
+  /* the lead's own two columns have to collapse too, or its heading
+     wraps to a three-line sliver — caught on the 390px check */
+  #b .lead{grid-column:auto;grid-template-columns:1fr;gap:24px}
+  #b .lead .art{max-height:200px;justify-self:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .cell:hover .d,.cell:focus-within .d,
+  .cell:hover .flow,.cell:focus-within .flow{animation:none}
+  .flow{opacity:.85}
+  .tag{transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <b>The gap</b>
+  <button data-v="a" aria-pressed="true">A · four peers, equal</button>
+  <button data-v="b" aria-pressed="false">B · one leads, three support</button>
+  <span style="margin-left:auto">set of 4 · no order · no numbering</span>
+</div>
+
+<!-- ============================ A ============================ -->
+<section class="variant on" id="a">
+  <div class="wrap">
+    <div class="lede">
+      <div>
+        <p class="eyebrow">The gap</p>
+        <h2>A POS knows when the order went in. It knows nothing about what happened in between.</h2>
+      </div>
+      <p>Your till records the transaction. The twelve minutes before it, the section
+         that quietly fell behind, the dish still selling online after you killed it —
+         none of that reaches a screen you look at.</p>
+    </div>
+
+    <div class="grid">
+      <div class="cell" tabindex="0">
+        <div class="tag"><span class="dot"></span>Service</div>
+        <svg class="art" viewBox="0 0 200 150" aria-hidden="true">
+          <rect class="d" style="--len:420" x="40" y="62" width="120" height="44" rx="2"/>
+          <path class="d" style="--len:120" d="M52 106v22M148 106v22"/>
+          <circle class="d" style="--len:150" cx="100" cy="40" r="24"/>
+          <path class="d" style="--len:40" d="M100 28v12l9 6"/>
+          <path class="flow" d="M64 84h72"/>
+        </svg>
+        <h3>The silent table</h3>
+        <p>Seated twelve minutes, nothing rung in.</p>
+      </div>
+
+      <div class="cell" tabindex="0">
+        <div class="tag"><span class="dot"></span>Coverage</div>
+        <svg class="art" viewBox="0 0 200 150" aria-hidden="true">
+          <rect class="d" style="--len:440" x="34" y="34" width="132" height="86" rx="2"/>
+          <path class="d" style="--len:180" d="M100 34v86"/>
+          <circle class="d" style="--len:70" cx="58" cy="56" r="7"/>
+          <circle class="d" style="--len:70" cx="58" cy="84" r="7"/>
+          <circle class="d" style="--len:70" cx="80" cy="70" r="7"/>
+          <circle class="d" style="--len:70" cx="58" cy="104" r="7"/>
+          <circle class="d" style="--len:70" cx="134" cy="70" r="7"/>
+          <path class="flow" d="M34 120h66"/>
+        </svg>
+        <h3>The section that's drowning</h3>
+        <p>Building, and nobody sees it.</p>
+      </div>
+
+      <div class="cell" tabindex="0">
+        <div class="tag"><span class="dot"></span>Stock</div>
+        <svg class="art" viewBox="0 0 200 150" aria-hidden="true">
+          <ellipse class="d" style="--len:300" cx="100" cy="80" rx="48" ry="26"/>
+          <ellipse class="d" style="--len:190" cx="100" cy="80" rx="30" ry="16"/>
+          <path class="d" style="--len:130" d="M64 50l72 60"/>
+          <path class="d" style="--len:90" d="M100 30v16M74 36l8 14M126 36l-8 14"/>
+          <path class="flow" d="M148 80h26"/>
+        </svg>
+        <h3>The 86 that doesn't travel</h3>
+        <p>Online is still selling it.</p>
+      </div>
+
+      <div class="cell" tabindex="0">
+        <div class="tag"><span class="dot"></span>Close</div>
+        <svg class="art" viewBox="0 0 200 150" aria-hidden="true">
+          <path class="d" style="--len:330" d="M66 30h68v92l-12-8-10 8-12-8-10 8-12-8-12 8z"/>
+          <path class="d" style="--len:150" d="M80 50h40M80 64h40M80 78h24"/>
+          <path class="d" style="--len:60" d="M134 30a10 10 0 0 1 20 0v70"/>
+          <path class="flow" d="M100 110h34"/>
+        </svg>
+        <h3>Close of day</h3>
+        <p>Rebuilt from paper and memory.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ B ============================ -->
+<section class="variant" id="b">
+  <div class="wrap">
+    <div class="lede">
+      <div>
+        <p class="eyebrow">The gap</p>
+        <h2>A POS knows when the order went in. It knows nothing about what happened in between.</h2>
+      </div>
+      <p>Your till records the transaction. The twelve minutes before it, the section
+         that quietly fell behind, the dish still selling online after you killed it —
+         none of that reaches a screen you look at.</p>
+    </div>
+
+    <div class="grid">
+      <div class="cell lead" tabindex="0">
+        <div>
+          <div class="tag"><span class="dot"></span>Service</div>
+          <h3>The silent table</h3>
+          <p>Seated twelve minutes, nothing rung in. By the time it reaches the till
+             it is already the guest's story about the night.</p>
+          <p class="evidence">The one the operator quote is about, and the one the hero
+             already shows live. It carries the most weight, so it gets the most room.</p>
+        </div>
+        <svg class="art" viewBox="0 0 260 180" aria-hidden="true">
+          <rect class="d" style="--len:520" x="52" y="78" width="156" height="56" rx="2"/>
+          <path class="d" style="--len:160" d="M68 134v26M192 134v26"/>
+          <circle class="d" style="--len:190" cx="130" cy="46" r="30"/>
+          <path class="d" style="--len:50" d="M130 30v16l11 8"/>
+          <path class="flow" d="M80 106h100"/>
+        </svg>
+      </div>
+
+      <div class="cell" tabindex="0">
+        <div class="tag"><span class="dot"></span>Coverage</div>
+        <svg class="art" viewBox="0 0 200 110" aria-hidden="true">
+          <rect class="d" style="--len:400" x="34" y="20" width="132" height="70" rx="2"/>
+          <path class="d" style="--len:150" d="M100 20v70"/>
+          <circle class="d" style="--len:70" cx="58" cy="40" r="7"/>
+          <circle class="d" style="--len:70" cx="58" cy="64" r="7"/>
+          <circle class="d" style="--len:70" cx="80" cy="52" r="7"/>
+          <circle class="d" style="--len:70" cx="134" cy="52" r="7"/>
+          <path class="flow" d="M34 90h66"/>
+        </svg>
+        <h3>The section that's drowning</h3>
+        <p>Building, and nobody sees it.</p>
+      </div>
+
+      <div class="cell" tabindex="0">
+        <div class="tag"><span class="dot"></span>Stock</div>
+        <svg class="art" viewBox="0 0 200 110" aria-hidden="true">
+          <ellipse class="d" style="--len:280" cx="100" cy="58" rx="46" ry="24"/>
+          <ellipse class="d" style="--len:180" cx="100" cy="58" rx="28" ry="14"/>
+          <path class="d" style="--len:120" d="M66 32l68 54"/>
+          <path class="flow" d="M146 58h26"/>
+        </svg>
+        <h3>The 86 that doesn't travel</h3>
+        <p>Online is still selling it.</p>
+      </div>
+
+      <div class="cell" tabindex="0">
+        <div class="tag"><span class="dot"></span>Close</div>
+        <svg class="art" viewBox="0 0 200 110" aria-hidden="true">
+          <path class="d" style="--len:300" d="M70 14h64v80l-11-7-10 7-11-7-10 7-11-7-11 7z"/>
+          <path class="d" style="--len:130" d="M84 34h36M84 48h36M84 62h22"/>
+          <path class="flow" d="M100 80h32"/>
+        </svg>
+        <h3>Close of day</h3>
+        <p>Rebuilt from paper and memory.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const bar = document.querySelector('.bar');
+  bar.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-v]');
+    if (!b) return;
+    bar.querySelectorAll('button[data-v]').forEach((x) =>
+      x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('.variant').forEach((s) =>
+      s.classList.toggle('on', s.id === b.dataset.v));
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!-- Demo images are from Arqe (arqe.ai). They are placeholders: swap them for your own before going live. Using them in your own product needs your own Arqe plan. -->
+<!-- Image Fly-In - Merid editorial sport objects demo
+     Root carries data-anm-image-fly-in. Full-viewport dark 3D depth field: 12
+     product/texture images fly in from deep in the page toward the viewer
+     around a centered manifesto headline. Images are real <img> elements so
+     buyers can swap sources directly in markup. -->
+
+<section class="ifi_section" data-anm-image-fly-in
+  data-anm-duration="10"
+  data-anm-depth="2000"
+  data-anm-speed="1"
+  data-anm-scroll-boost="3.5"
+  data-anm-pan="40"
+  data-anm-hole-buffer="120">
+
+  <!-- 3D stage: panned with the cursor by JS. Holds all 12 image cards, each
+       driven independently by a single ticker loop (x/y/z/opacity). -->
+  <div class="ifi_stage" data-anm-ifi-stage>
+
+    <div class="ifi_card ifi_card_portrait_lg" data-anm-ifi-card>
+      <img class="ifi_card_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/product_padel_01.jpg?width=640&amp;format=auto" alt="Padel racket on black">
+    </div>
+
+    <div class="ifi_card ifi_card_portrait_md" data-anm-ifi-card>
+      <img class="ifi_card_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/product_tennis-racket_02.jpg?width=640&amp;format=auto" alt="Black tennis racket">
+    </div>
+
+    <div class="ifi_card ifi_card_portrait_sm" data-anm-ifi-card>
+      <img class="ifi_card_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/product_sunglasses_01.jpg?width=640&amp;format=auto" alt="Silver shield sunglasses">
+    </div>
+
+    <div class="ifi_card ifi_card_portrait_lg ifi_card_hide_mobile" data-anm-ifi-card>
+      <img class="ifi_card_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/product_football_01.jpg?width=640&amp;format=auto" alt="Dark leather ball">
+    </div>
+
+    <div class="ifi_card ifi_card_portrait_md" data-anm-ifi-card>
+      <img class="ifi_card_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/product_bike-frame_01.jpg?width=640&amp;format=auto" alt="Dark carbon bike frame and saddle">
+    </div>
+
+    <div class="ifi_card ifi_card_portrait_sm ifi_card_hide_mobile" data-anm-ifi-card>
+      <img class="ifi_card_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/portrait_snowboarder_01.jpg?width=640&amp;format=auto" alt="Snowboarder in goggles and a white jacket">
+    </div>
+
+    <div class="ifi_card ifi_card_portrait_lg ifi_card_hide_mobile" data-anm-ifi-card>
+      <img class="ifi_card_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/product_table-tennis_02.jpg?width=640&amp;format=auto" alt="Table tennis paddle edge on dark red">
+    </div>
+
+    <div class="ifi_card ifi_card_landscape_lg" data-anm-ifi-card>
+      <img class="ifi_card_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/texture_leaf_01.jpg?width=640&amp;format=auto" alt="Leaf macro on black">
+    </div>
+
+    <div class="ifi_card ifi_card_landscape_sm ifi_card_hide_mobile" data-anm-ifi-card>
+      <img class="ifi_card_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/product_surfboard_01.jpg?width=640&amp;format=auto" alt="Cream surfboard nose on deep red">
+    </div>
+
+    <div class="ifi_card ifi_card_square_lg" data-anm-ifi-card>
+      <img class="ifi_card_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/product_padel_03.jpg?width=640&amp;format=auto" alt="Padel racket face with holes, macro">
+    </div>
+
+    <div class="ifi_card ifi_card_square_sm ifi_card_hide_mobile" data-anm-ifi-card>
+      <img class="ifi_card_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/action_color-blur_01.jpg?width=640&amp;format=auto" alt="Red and violet helmet blur on black">
+    </div>
+
+    <div class="ifi_card ifi_card_square_sm" data-anm-ifi-card>
+      <img class="ifi_card_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/product_matcha_01.jpg?width=640&amp;format=auto" alt="Spoon of matcha on a white floor">
+    </div>
+
+  </div>
+
+  <!-- Centre content, own layer above the stage - never moves with the pan. -->
+  <div class="ifi_content" data-anm-ifi-content>
+    <h2 class="ifi_headline" data-anm-ifi-headline><span>Everything else</span><br><span class="ifi_headline_grey">is noise.</span></h2>
+    <p class="ifi_support" data-anm-ifi-support>What is left when the season <b>strips away the rest</b>.</p>
+  </div>
+
+</section>

@@ -1,0 +1,438 @@
+<!doctype html>
+<!-- cloned from https://pengon.dev/ · 1440x755
+     Everything client-specific is a variable:
+       {{COMPANY}} {{DOMAIN}} {{TAGLINE}} {{IMAGE}}
+       var(--ground|--ground-2|--ink|--ink-2|--line|--accent|--sans|--display)
+     Fill them from the project's design guide. The ancestor chain below is the
+     reference's own, so its layout rules apply as written. -->
+<html class="lenis"><head><meta charset="utf-8">
+<!-- Where this footer was taken from on the live page, so a check can measure
+     the same region instead of guessing at a <footer> tag that may not exist.
+     Half these sites have no footer element; 39-bc.com's is a plain div. -->
+<meta name="fl-live-path" content="body > footer">
+<meta name="fl-live-url" content="https://pengon.dev/">
+<style>
+:root {
+  --ground: #f2f1e9;
+  --sans: "ZT Hakimi", -apple-system, "system-ui", "Segoe UI", Roboto, sans-serif;
+  --display: "ZT Hakimi", -apple-system, "system-ui", "Segoe UI", Roboto, sans-serif;
+  --c1: #ffffff;  /* text (passes contrast on the ground) */
+  --c2: rgba(255, 255, 255, 0.68);  /* text (passes contrast on the ground) */
+  --c3: rgba(255, 255, 255, 0.88);  /* text (passes contrast on the ground) */
+  --c4: rgba(255, 255, 255, 0.52);  /* text (passes contrast on the ground) */
+  --c5: #0b1020;  /* text */
+  --c6: #f6f8fc;  /* bg */
+  --c7: rgba(255, 255, 255, 0.16);  /* bg */
+  --c8: color(srgb 1 1 1 / 0.167059);  /* line */
+  --c9: #1f9d55;  /* bg */
+  --c10: #0c1f6e;  /* bg */
+  --c11: #081549;  /* bg */
+  --c12: #04060c;  /* bg */
+}
+html, body { margin: 0; background: var(--ground);  }
+.fl-wordmark { display: inline-flex; align-items: center; white-space: nowrap;
+  /* Colour, weight and any emboss come from the mark this replaced, carried
+     inline at clone time. Imposing a colour here painted vansita.design's
+     embossed cream wordmark solid black. */
+  font-family: var(--display); color: currentColor; font-weight: 600;
+  letter-spacing: -0.02em; line-height: 1; overflow: visible; }
+.fl-slot { display: inline-block; vertical-align: middle;
+  width: calc(var(--slot-w, 24) * 1px); height: calc(var(--slot-h, 24) * 1px);
+  background: var(--img-ground, color-mix(in srgb, currentColor 12%, transparent));
+  border-radius: 4px; font-size: 0; color: transparent; }
+</style>
+<style>
+:root { --cloud-icon: var(--img-ground, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Ccircle cx='7' cy='10' r='5'/%3E%3Ccircle cx='13' cy='7' r='6.5'/%3E%3Ccircle cx='19' cy='10.5' r='4.5'/%3E%3Crect x='2' y='10' width='21.5' height='6' rx='3'/%3E%3C/svg%3E")); --bg: var(--c6); --paper: var(--c1); --paper-2: var(--c6); --paper-3: var(--c6); --ink: var(--c5); --ink-2: var(--c7); --muted: var(--c4); --subtle: var(--c4); --line: var(--c6); --line-strong: var(--c3); --accent: var(--c4); --accent-hover: var(--c4); --accent-rgb: 80, 115, 255; --signal: var(--c4); --tint-spam: 249, 115, 22; --tint-clean: 34, 197, 94; --tint-recovered: 245, 158, 11; --tint-all: 59, 130, 246; --font-body: "ZT Hakimi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace; --radius: 6px; --radius-sm: 4px; --ease: cubic-bezier(.4, 0, .2, 1); }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { color: var(--ink); margin: 0px; }
+html { background: var(--bg); }
+html.lenis, html.lenis body { height: auto; }
+body { font-family: var(--sans); -webkit-font-smoothing: antialiased; font-size: 0.9375rem; line-height: 1.55; }
+a { color: var(--ink); }
+p, li { text-wrap: pretty; }
+@media (width >= 881px) {
+  body { overflow-x: clip; }
+}
+::view-transition-old(preview-feed) { animation-duration: 0.42s; animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1); }
+::view-transition-new(preview-feed) { animation-duration: 0.42s; animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1); }
+.ftr { background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: saturate(180%) blur(14px); border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent); width: 100%; padding: 3rem 0px 2rem; }
+.ftr { background: color-mix(in srgb, var(--bg) 96%, transparent); }
+.ftr-top { grid-template-columns: 1.4fr 1fr; align-items: stretch; gap: 3rem; max-width: 80rem; margin: 0px auto; padding: 0px 2.5rem; display: grid; }
+.ftr-brand { flex-direction: column; gap: 0.85rem; max-width: 30rem; display: flex; }
+.ftr-logo { align-self: flex-start; align-items: center; gap: 11px; line-height: 0; display: flex; }
+.ftr-logo a { flex: 0 0 auto; text-decoration: none; display: block; }
+.ftr-logo img { width: auto; height: 30px; display: block; }
+.ftr-logo-rule { opacity: 0.4; background: var(--c12); flex: 0 0 auto; width: 1px; height: 25px; }
+.ftr-logo a:focus-visible { outline-offset: 4px; outline: solid 2px; }
+.ftr-note-group { flex-direction: column; gap: 0.15rem; display: flex; }
+.ftr-note { font-family: var(--sans); color: var(--muted); letter-spacing: 0px; text-transform: none; margin: 0px; font-size: 12px; line-height: 1.65; }
+.ftr-note a { color: var(--muted); text-underline-offset: 2px; text-decoration: underline; }
+.ftr-note a:hover { color: var(--ink); }
+.ftr-clocks { flex-wrap: wrap; gap: 1.3rem; margin: 0.4rem 0px 0px; padding: 0px; list-style: none; display: flex; }
+.ftr-clock { flex-direction: column; gap: 0.1rem; display: flex; }
+.ftr-clock-time { --odo-h: 1.05em; line-height: 1; font-family: var(--sans); font-variant-numeric: tabular-nums; letter-spacing: 0px; color: var(--ink); align-items: center; font-size: 0.8rem; display: inline-flex; }
+.ftr-clock-time .odo-d { height: var(--odo-h); display: inline-block; overflow: hidden; }
+.ftr-clock-time .odo-reel { will-change: transform; transition: transform 0.55s cubic-bezier(0.2, 0.85, 0.25, 1); display: block; }
+.ftr-clock-time .odo-reel > span { height: var(--odo-h); line-height: var(--odo-h); text-align: center; display: block; }
+.ftr-clock-time .odo-colon { padding: 0px 0.05em; }
+@media (prefers-reduced-motion: reduce) {
+  .ftr-clock-time .odo-reel { transition: none; }
+}
+.ftr-clock-city { font-family: var(--sans); color: var(--muted); font-size: 11px; }
+.ftr-clock-cont { font-family: var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--subtle); font-size: 9px; }
+.ftr-cols { flex-wrap: wrap; justify-content: flex-end; gap: 3.5rem; display: flex; }
+.ftr-col { flex-direction: column; gap: 0.6rem; display: flex; }
+.ftr-col-label { font-family: var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.2rem; font-size: 11px; }
+.ftr-col a { font-family: var(--sans); color: var(--muted); font-size: 0.92rem; text-decoration: none; }
+.ftr-col a:hover { color: var(--ink); }
+@media (width >= 761px) {
+  .ftr-col a:first-of-type { margin-top: auto; }
+}
+.ftr-forum-link { align-items: center; gap: 0.35rem; display: inline-flex; }
+.ftr-forum-link .arrow-circle { width: 19px; height: 19px; }
+.ftr-bottom { border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent); max-width: 80rem; font-family: var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.85rem; margin: 4rem auto 0px; padding: 1.6rem 2.5rem 0px; font-size: 11px; display: flex; }
+.ftr-bottom .sep { opacity: 0.35; background: currentcolor; width: 1px; height: 0.95em; display: inline-block; }
+.ftr-bottom a { color: inherit; text-underline-offset: 2px; text-decoration: underline color-mix(in srgb, var(--c7) 40%, transparent); }
+.ftr-bottom a:hover { color: var(--ink); }
+.ftr-legal { text-align: center; max-width: 80rem; color: var(--muted); margin: 0.9rem auto 0px; padding: 0px 2.5rem; font-size: 10.5px; line-height: 1.5; }
+.ftr-scene { aspect-ratio: 1200 / 300; margin: 3.5rem 0px -2rem; position: relative; }
+.ftr-scene-layer { mask: var(--scene-mask) bottom center / 100% auto no-repeat; --c: 10, 10, 10; background-image: radial-gradient(rgba(var(--c), var(--d1)) 1.3px, transparent 1.7px), radial-gradient(rgba(var(--c), var(--d2)) 1.3px, transparent 1.7px); background-position: 0px 0px, 3px 3px; background-size: 6px 6px, 6px 6px; position: absolute; inset: 0px; }
+.ftr-scene-ridge { --scene-mask: var(--img-ground, url("https://pengon.dev/footer-scene/ridge.svg")); --d1: .3; --d2: .14; }
+.ftr-scene-peak { --scene-mask: var(--img-ground, url("https://pengon.dev/footer-scene/peak.svg")); --d1: .45; --d2: .22; }
+.ftr-scene-sun { --scene-mask: var(--img-ground, url("https://pengon.dev/footer-scene/sun.svg")); --d1: .55; --d2: .28; --c: 234, 88, 12; }
+.ftr-scene-forest { --scene-mask: var(--img-ground, url("https://pengon.dev/footer-scene/forest.svg")); --d1: .62; --d2: .34; --c: 21, 128, 61; }
+.ftr-scene-bird { width: 30px; height: 13px; position: absolute; top: 17%; left: 67%; }
+.ftr-scene-bird-b { width: 23px; height: 10px; top: 8%; left: 70.5%; }
+.ftr-scene-bird-wing { background-image: radial-gradient(color-mix(in srgb, var(--c12) 55%, transparent) 1.3px, transparent 1.7px), radial-gradient(color-mix(in srgb, var(--c12) 28%, transparent) 1.3px, transparent 1.7px); background-position: 0px 0px, 3px 3px; background-size: 6px 6px, 6px 6px; position: absolute; inset: 0px; mask: var(--img-ground, url("https://pengon.dev/footer-scene/bird.svg") 50% center / 100% 100% no-repeat); }
+@media (prefers-reduced-motion: no-preference) {
+  .ftr-scene-bird { animation: 26s ease-in-out 0s infinite alternate none running ftr-bird-drift; }
+  .ftr-scene-bird-b { animation-duration: 34s; animation-delay: -9s; }
+  .ftr-scene-bird-wing { transform-origin: 50% 80%; animation: 0.62s ease-in-out 0s infinite alternate none running ftr-bird-flap; }
+  .ftr-scene-bird-b .ftr-scene-bird-wing { animation-duration: 0.74s; animation-delay: -0.2s; }
+}
+@media (width <= 600px), (width <= 1024px) and (orientation: portrait) {
+  .ftr-scene-bird { animation-name: ftr-bird-drift-s; }
+}
+.ftr-scene { overflow: clip; }
+@media (width <= 760px) {
+  .ftr-top { grid-template-columns: 1fr; gap: 2rem; }
+  .ftr-cols { grid-template-columns: 1fr 1fr; gap: 2rem; width: 100%; display: grid; }
+}
+@media (width <= 880px) {
+  .ftr-top { padding: 0px 1.25rem; }
+  .ftr-bottom { padding: 1.6rem 1.25rem 0px; }
+  .ftr-legal { padding: 0px 1.25rem; }
+  .ftr { background: var(--paper); backdrop-filter: none; border-top: 1px solid var(--line); }
+}
+.arrow-circle { background: color-mix(in srgb, var(--ink) 6%, transparent); width: 28px; height: 28px; color: var(--ink); border-radius: 999px; flex-shrink: 0; justify-content: center; align-items: center; transition: background 0.18s, color 0.18s, transform 0.18s; display: inline-flex; }
+a:hover > .arrow-circle, a:hover .arrow-circle { background: var(--ink); color: var(--c1); }
+@media (prefers-reduced-motion: reduce) {
+  .arrow-circle { transition: none; }
+}
+.arrow-circle { position: relative; overflow: hidden; }
+.arrow-circle__sheen { border-radius: inherit; pointer-events: none; background: radial-gradient(130% 130% at 30% 22%, color-mix(in srgb, var(--c4) 40%, transparent), transparent 58%); transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1); position: absolute; inset: 0px; }
+.arrow-circle__track { pointer-events: none; position: absolute; inset: 0px; }
+.arrow-circle__arrow { width: 62%; height: 62%; transition: transform 0.42s cubic-bezier(0.65, 0, 0.35, 1); position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.arrow-circle__arrow--next { transform: translate(-50%, -50%) translate(-150%, 150%); }
+a:hover .arrow-circle__sheen { transform: rotate(90deg); }
+a:hover .arrow-circle__arrow { transform: translate(-50%, -50%) translate(150%, -150%); }
+a:hover .arrow-circle__arrow--next { transform: translate(-50%, -50%); }
+@media (prefers-reduced-motion: reduce) {
+  .arrow-circle__sheen, .arrow-circle__arrow { transition: none; }
+  .arrow-circle__arrow--next { display: none; }
+}
+@media print {
+  html, body { background: var(--c1) !important; }
+}
+.ftr { --ink: var(--c1); --ink-2: var(--c1)e0; --muted: var(--c1)ad; --subtle: var(--c1)85; --line: var(--c1)47; --bg: var(--c12); backdrop-filter: none; color: var(--ink-2); background: var(--c12); border-top: 0px; }
+.ftr .ftr-note, .ftr .ftr-note a, .ftr .ftr-col-label, .ftr .ftr-bottom .sep, .ftr .ftr-legal { color: var(--muted); }
+.ftr .ftr-bottom a { text-decoration-color: color-mix(in srgb, var(--c4) 40%, transparent); }
+.ftr .ftr-logo-rule { background: var(--c1); }
+.ftr .arrow-circle { color: var(--c1); background: var(--c7); }
+.ftr a:hover .arrow-circle { color: var(--c12); background: var(--c1); }
+.ftr .ftr-logo img { filter: brightness(0) invert(); }
+.ftr-scene { isolation: isolate; }
+.ftr-scene::before { content: ""; z-index: -2; background: linear-gradient(var(--c12) 0%, var(--c5) 16%, var(--c10) 38%, var(--c10) 60%, var(--c4) 80%, var(--c2) 100%); position: absolute; inset: 0px; mask: radial-gradient(circle, var(--c12) 1.55px, transparent 2.15px) 0px 0px / 6px 6px; }
+.ftr-scene::after { content: ""; z-index: -1; --star: var(--img-ground, url("https://pengon.dev/footer-scene/star.svg")); mask: var(--star) 3% 6% / 10px no-repeat, var(--star) 14% 36% / 7px no-repeat, var(--star) 22% 9% / 8px no-repeat, var(--star) 31% 24% / 12px no-repeat, var(--star) 38% 7% / 7px no-repeat, var(--star) 45% 19% / 9px no-repeat, var(--star) 55% 6% / 11px no-repeat, var(--star) 62% 29% / 7px no-repeat, var(--star) 68% 13% / 8px no-repeat, var(--star) 88% 9% / 9px no-repeat, var(--star) 93% 37% / 7px no-repeat, var(--star) 97% 17% / 11px no-repeat; background: var(--c6); position: absolute; inset: 0px; }
+@media (prefers-reduced-motion: no-preference) {
+  .ftr-scene::after { animation: 5s ease-in-out 0s infinite alternate none running ftr-stars; }
+}
+.ftr-scene-layer { background-color: var(--fill,transparent); }
+.ftr-scene-ridge { --fill: var(--c10); --c: 143, 189, 234; --d1: .5; --d2: .2; }
+.ftr-scene-peak { --fill: var(--c11); --c: 143, 189, 234; --d1: .42; --d2: .16; }
+.ftr-scene-forest { --fill: var(--c12); --c: 80, 115, 255; --d1: .7; --d2: .3; }
+.ftr-scene-sun { --c: 246, 241, 228; --d1: 1; --d2: .75; mask: var(--img-ground, url("https://pengon.dev/footer-scene/moon.svg") 88% 9% / 2.6% no-repeat); }
+.ftr-scene-bird-wing { background-image: radial-gradient(color-mix(in srgb, var(--c3) 90%, transparent) 1.3px, transparent 1.7px), radial-gradient(color-mix(in srgb, var(--c4) 50%, transparent) 1.3px, transparent 1.7px); }
+@media (width >= 881px) {
+  .ftr-top, .ftr-bottom, .ftr-legal { max-width: none; }
+}
+.ftr-scene-galaxy { pointer-events: none; position: absolute; inset: 0px; }
+.ftr-scene-galaxy::before, .ftr-scene-galaxy::after { content: ""; position: absolute; inset: 0px; mask: linear-gradient(168deg, transparent 18%, color-mix(in srgb, var(--c12) 50%, transparent) 34%, var(--c12) 46%, color-mix(in srgb, var(--c12) 50%, transparent) 58%, transparent 74%); }
+.ftr-scene-galaxy::before { background: radial-gradient(38% 60% at 30% 62%, color-mix(in srgb, var(--c7) 20%, transparent), transparent 70%), radial-gradient(34% 55% at 62% 36%, color-mix(in srgb, var(--c7) 24%, transparent), transparent 70%), radial-gradient(20% 34% at 46% 48%, color-mix(in srgb, var(--c7) 16%, transparent), transparent 70%); }
+.ftr-scene-galaxy::after { background-image: radial-gradient(circle at 7px 11px, var(--c1) 0.7px, transparent 1.2px), radial-gradient(circle at 23px 5px, var(--c1) 0.6px, transparent 1.1px), radial-gradient(circle at 15px 29px, color-mix(in srgb, var(--c3) 90%, transparent) 0.8px, transparent 1.3px), radial-gradient(circle at 41px 19px, var(--c1) 0.6px, transparent 1.1px), radial-gradient(circle at 9px 47px, color-mix(in srgb, var(--c3) 95%, transparent) 1px, transparent 1.6px), radial-gradient(circle at 61px 33px, var(--c1) 1.1px, transparent 1.7px); background-size: 31px 37px, 43px 29px, 53px 47px, 67px 59px, 89px 71px, 127px 97px; }
+.ftr-scene-planet { aspect-ratio: 1 / 1; background: radial-gradient(circle at 35% 30%, var(--c6) 0%, var(--c3) 38%, var(--c2) 70%, var(--c4) 100%); border-radius: 50%; width: clamp(12px, 1.5vw, 26px); position: absolute; top: 22%; left: 21%; }
+.ftr-scene-planet::after { content: ""; border: 1.5px solid color-mix(in srgb, var(--c3) 85%, transparent); border-radius: 50%; position: absolute; inset: 36% -55%; transform: rotate(-18deg); }
+.ftr-scene-planet-b { background: radial-gradient(circle at 35% 30%, var(--c3), var(--c4) 75%); width: clamp(5px, 0.55vw, 9px); top: 13%; left: 64%; }
+.ftr-scene-planet-b::after { content: none; }
+body .ftr { --bg: var(--c10); background: linear-gradient(var(--c10) 0%, var(--c10) 55%, var(--c4) 100%); }
+.ftr a:hover .arrow-circle { color: var(--c10); }
+.ftr-scene::before, .ftr-scene::after { content: none; }
+.ftr-scene > * { display: none; }
+.ftr-scene { background: var(--img-ground, url("https://pengon.dev/sky/footer-sky.webp") center bottom / 100% no-repeat); mask: linear-gradient(transparent 0px, var(--c12) 38%); }
+.ftr-scene::after { content: none; }
+.ftr-scene::before { content: ""; z-index: 0; width: 300%; transform: translate3d(var(--ftr-x,0px), 0, 0); will-change: transform; background: var(--img-ground, url("https://pengon.dev/sky/footer-clouds.webp") 0px 100% / 33.3333% repeat-x); position: absolute; top: 0px; bottom: 0px; left: -100%; mask: none; }
+.ftr-status[data-astro-cid-jo6i4kqk] { align-items: center; gap: 0.45em; display: inline-flex; }
+.ftr-status-dot[data-astro-cid-jo6i4kqk] { background: var(--c4); border-radius: 50%; width: 8px; height: 8px; transition: background 0.3s, box-shadow 0.3s; }
+.ftr-status[data-astro-cid-jo6i4kqk][data-state="ok"] .ftr-status-dot[data-astro-cid-jo6i4kqk] { background: var(--c9); box-shadow: color-mix(in srgb, var(--c7) 55%, transparent) 0px 0px 6px; }
+@keyframes ftr-bird-drift { 
+  0% { transform: translate(0px); }
+  100% { transform: translate(-90px, -14px); }
+}
+@keyframes ftr-bird-flap { 
+  0% { transform: scaleY(1); }
+  100% { transform: scaleY(0.45); }
+}
+@keyframes ftr-bird-drift-s { 
+  0% { transform: translate(0px); }
+  100% { transform: translate(-28px, -5px); }
+}
+@keyframes ftr-stars { 
+  0% { opacity: 1; }
+  100% { opacity: 0.55; }
+}
+</style></head>
+<body class="page-home">
+
+<footer data-fidelity-subject class="ftr" data-astro-cid-jo6i4kqk=""> <div class="ftr-top" data-astro-cid-jo6i4kqk=""> <!-- Brand / contact --><div class="ftr-brand" data-astro-cid-jo6i4kqk="">  <div class="ftr-logo" data-astro-cid-jo6i4kqk=""> <a class="ftr-logo-quad" href="#" target="_blank" rel="noopener" aria-label="Quad Studio, the studio behind {{COMPANY}} (opens in a new tab)" data-astro-cid-jo6i4kqk=""> <span class="fl-wordmark" data-brand="company" style="width:94px;height:30px;color:var(--c1);-webkit-text-stroke:0px var(--c1);opacity:1;font-weight:400;filter:brightness(0) invert(1)">{{COMPANY}}</span> </a> <span class="ftr-logo-rule" aria-hidden="true" data-astro-cid-jo6i4kqk=""></span> <a class="ftr-logo-{{COMPANY}}" href="#top" aria-label="Back to the top of the page" data-astro-cid-jo6i4kqk=""> <span class="fl-wordmark" data-brand="company" style="width:129px;height:30px;color:var(--c1);-webkit-text-stroke:0px var(--c1);opacity:1;font-weight:400;filter:brightness(0) invert(1)">{{COMPANY}}</span> </a> </div> <div class="ftr-note-group" data-astro-cid-jo6i4kqk=""> <p class="ftr-note" data-astro-cid-jo6i4kqk="">
+Stops spam in Squarespace contact forms. Built in Zürich at
+<a href="#" target="_blank" rel="noopener" data-astro-cid-jo6i4kqk="">Quad Studio</a>.
+</p> <p class="ftr-note" data-astro-cid-jo6i4kqk="">
+An independent design &amp; development studio.
+</p> </div>  <ul class="ftr-clocks" aria-label="Local time around the world" data-astro-cid-jo6i4kqk=""> <li class="ftr-clock" data-astro-cid-jo6i4kqk=""> <span class="ftr-clock-time" data-tz="Europe/Zurich" data-astro-cid-jo6i4kqk=""><span class="odo-d"><span class="odo-reel"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span><span class="odo-d"><span class="odo-reel" style="transform: translateY(calc(var(--odo-h) * -7));"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span><span class="odo-colon">:</span><span class="odo-d"><span class="odo-reel" style="transform: translateY(calc(var(--odo-h) * -3));"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span><span class="odo-d"><span class="odo-reel" style="transform: translateY(calc(var(--odo-h) * -7));"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span><span class="odo-colon">:</span><span class="odo-d"><span class="odo-reel" style="transform: translateY(calc(var(--odo-h) * -3));"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span><span class="odo-d"><span class="odo-reel" style="transform: translateY(calc(var(--odo-h) * -2));"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span></span> <span class="ftr-clock-city" data-astro-cid-jo6i4kqk="">Zürich</span> <span class="ftr-clock-cont" data-astro-cid-jo6i4kqk="">Europe</span> </li> <li class="ftr-clock" data-astro-cid-jo6i4kqk=""> <span class="ftr-clock-time" data-tz="America/New_York" data-astro-cid-jo6i4kqk=""><span class="odo-d"><span class="odo-reel"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span><span class="odo-d"><span class="odo-reel" style="transform: translateY(calc(var(--odo-h) * -1));"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span><span class="odo-colon">:</span><span class="odo-d"><span class="odo-reel" style="transform: translateY(calc(var(--odo-h) * -3));"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span><span class="odo-d"><span class="odo-reel" style="transform: translateY(calc(var(--odo-h) * -7));"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span><span class="odo-colon">:</span><span class="odo-d"><span class="odo-reel" style="transform: translateY(calc(var(--odo-h) * -3));"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span><span class="odo-d"><span class="odo-reel" style="transform: translateY(calc(var(--odo-h) * -2));"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span></span> <span class="ftr-clock-city" data-astro-cid-jo6i4kqk="">New York</span> <span class="ftr-clock-cont" data-astro-cid-jo6i4kqk="">N. America</span> </li> <li class="ftr-clock" data-astro-cid-jo6i4kqk=""> <span class="ftr-clock-time" data-tz="Asia/Tokyo" data-astro-cid-jo6i4kqk=""><span class="odo-d"><span class="odo-reel" style="transform: translateY(calc(var(--odo-h) * -1));"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span><span class="odo-d"><span class="odo-reel" style="transform: translateY(calc(var(--odo-h) * -5));"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span><span class="odo-colon">:</span><span class="odo-d"><span class="odo-reel" style="transform: translateY(calc(var(--odo-h) * -3));"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span><span class="odo-d"><span class="odo-reel" style="transform: translateY(calc(var(--odo-h) * -7));"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span><span class="odo-colon">:</span><span class="odo-d"><span class="odo-reel" style="transform: translateY(calc(var(--odo-h) * -3));"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span><span class="odo-d"><span class="odo-reel" style="transform: translateY(calc(var(--odo-h) * -2));"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span></span> <span class="ftr-clock-city" data-astro-cid-jo6i4kqk="">Tokyo</span> <span class="ftr-clock-cont" data-astro-cid-jo6i4kqk="">Asia</span> </li> <li class="ftr-clock" data-astro-cid-jo6i4kqk=""> <span class="ftr-clock-time" data-tz="Australia/Sydney" data-astro-cid-jo6i4kqk=""><span class="odo-d"><span class="odo-reel" style="transform: translateY(calc(var(--odo-h) * -1));"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span><span class="odo-d"><span class="odo-reel" style="transform: translateY(calc(var(--odo-h) * -7));"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span><span class="odo-colon">:</span><span class="odo-d"><span class="odo-reel" style="transform: translateY(calc(var(--odo-h) * -3));"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span><span class="odo-d"><span class="odo-reel" style="transform: translateY(calc(var(--odo-h) * -7));"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span><span class="odo-colon">:</span><span class="odo-d"><span class="odo-reel" style="transform: translateY(calc(var(--odo-h) * -3));"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span><span class="odo-d"><span class="odo-reel" style="transform: translateY(calc(var(--odo-h) * -2));"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span></span> <span class="ftr-clock-city" data-astro-cid-jo6i4kqk="">Sydney</span> <span class="ftr-clock-cont" data-astro-cid-jo6i4kqk="">Oceania</span> </li> </ul> </div> <!-- Link groups --> <nav class="ftr-cols" aria-label="Footer" data-astro-cid-jo6i4kqk=""> <div class="ftr-col" data-astro-cid-jo6i4kqk=""> <span class="ftr-col-label" data-astro-cid-jo6i4kqk="">Product</span> <a href="/blog/" data-astro-cid-jo6i4kqk="">Blog</a> <a href="/roadmap/" data-astro-cid-jo6i4kqk="">What’s next</a> <a href="/help/" data-astro-cid-jo6i4kqk="">Help</a> <a class="ftr-forum-link" href="#" target="_blank" rel="noopener" data-astro-cid-jo6i4kqk=""> <span data-astro-cid-jo6i4kqk="">Squarespace Forum</span> <span class="arrow-circle" aria-hidden="true">  <span class="arrow-circle__sheen"></span>  <span class="arrow-circle__track"> <svg class="arrow-circle__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <line x1="7" y1="17" x2="17" y2="7"></line> <polyline points="7 7 17 7 17 17"></polyline> </svg> <svg class="arrow-circle__arrow arrow-circle__arrow--next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <line x1="7" y1="17" x2="17" y2="7"></line> <polyline points="7 7 17 7 17 17"></polyline> </svg> </span> </span> </a> </div> <div class="ftr-col" data-astro-cid-jo6i4kqk=""> <span class="ftr-col-label" data-astro-cid-jo6i4kqk="">Legal</span> <a href="/privacy/" data-astro-cid-jo6i4kqk="">Privacy</a> <a href="/terms/" data-astro-cid-jo6i4kqk="">Terms</a> <a href="/dpa/" data-astro-cid-jo6i4kqk="">DPA</a> </div> </nav> </div> <div class="ftr-bottom" data-astro-cid-jo6i4kqk=""> <span data-astro-cid-jo6i4kqk="">© 2026 {{COMPANY}}</span> <span class="sep" aria-hidden="true" data-astro-cid-jo6i4kqk=""></span> <span data-astro-cid-jo6i4kqk="">{{COMPANY}}.dev</span> <span class="sep" aria-hidden="true" data-astro-cid-jo6i4kqk=""></span> <a href="mailto:hello@{{DOMAIN}}" data-astro-cid-jo6i4kqk="">hello@{{COMPANY}}.dev</a> <span class="sep" aria-hidden="true" data-astro-cid-jo6i4kqk=""></span> <span data-astro-cid-jo6i4kqk="">Built in Zürich</span> <span class="sep" aria-hidden="true" data-astro-cid-jo6i4kqk=""></span> <span class="ftr-status" id="{{COMPANY}}-status" data-state="ok" role="status" aria-live="polite" data-astro-cid-jo6i4kqk=""> <span class="ftr-status-dot" aria-hidden="true" data-astro-cid-jo6i4kqk=""></span> <span class="ftr-status-text" data-astro-cid-jo6i4kqk="">All systems operational</span> </span> </div> <p class="ftr-legal" data-astro-cid-jo6i4kqk="">
+Squarespace is a trademark of Squarespace, Inc. {{COMPANY}} is not
+    affiliated with, sponsored by, or endorsed by Squarespace.
+</p>  <div class="ftr-scene" aria-hidden="true" data-astro-cid-jo6i4kqk="" style="--ftr-x: 0px;">   <i class="ftr-scene-galaxy" data-astro-cid-jo6i4kqk=""></i> <i class="ftr-scene-planet" data-astro-cid-jo6i4kqk=""></i> <i class="ftr-scene-planet ftr-scene-planet-b" data-astro-cid-jo6i4kqk=""></i> <i class="ftr-scene-layer ftr-scene-sun" data-astro-cid-jo6i4kqk=""></i> <i class="ftr-scene-layer ftr-scene-ridge" data-astro-cid-jo6i4kqk=""></i> <i class="ftr-scene-layer ftr-scene-peak" data-astro-cid-jo6i4kqk=""></i> <i class="ftr-scene-layer ftr-scene-forest" data-astro-cid-jo6i4kqk=""></i>   <i class="ftr-scene-bird ftr-scene-bird-a" data-astro-cid-jo6i4kqk=""><i class="ftr-scene-bird-wing" data-astro-cid-jo6i4kqk=""></i></i> <i class="ftr-scene-bird ftr-scene-bird-b" data-astro-cid-jo6i4kqk=""><i class="ftr-scene-bird-wing" data-astro-cid-jo6i4kqk=""></i></i> </div> </footer>
+
+<script>
+/* Makes the clone self-sufficient: drop it anywhere, call applyBrand(), and it
+   wears that project's name and palette. The placeholders are wrapped at load
+   so they can be rewritten any number of times without reparsing, which is what
+   lets one control panel restyle a whole library at once. */
+(function () {
+  var ROLE = { COMPANY: "company", TAGLINE: "tagline", DOMAIN: "domain" };
+  var re = /\{\{(COMPANY|TAGLINE|DOMAIN)\}\}/g;
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  var hits = [];
+  while (walker.nextNode()) {
+    re.lastIndex = 0;
+    var par = walker.currentNode.parentElement;
+    // An HTML <span> inside an <svg> is in the wrong namespace and draws
+    // nothing, and an element already marked as a brand slot sets its own
+    // text. Both are handled elsewhere.
+    if (!par || par.closest("svg") || par.hasAttribute("data-brand")) continue;
+    if (re.test(walker.currentNode.nodeValue)) hits.push(walker.currentNode);
+  }
+  hits.forEach(function (node) {
+    var s = node.nodeValue, frag = document.createDocumentFragment(), last = 0, m;
+    re.lastIndex = 0;
+    while ((m = re.exec(s))) {
+      if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+      var sp = document.createElement("span");
+      sp.setAttribute("data-brand", ROLE[m[1]]);
+      sp.textContent = "{{" + m[1] + "}}";
+      frag.appendChild(sp);
+      last = re.lastIndex;
+    }
+    if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  });
+  window.applyBrand = function (b) {
+    b = b || {};
+    if (b.tokens) {
+      for (var k in b.tokens) document.documentElement.style.setProperty(k, b.tokens[k]);
+    }
+    var map = { company: b.company, tagline: b.tagline, domain: b.domain };
+    document.querySelectorAll("[data-brand]").forEach(function (el) {
+      var v = map[el.getAttribute("data-brand")];
+      if (v != null && v !== "") el.textContent = v;
+    });
+    if (b.domain) {
+      document.querySelectorAll('a[href*="DOMAIN"]').forEach(function (a) {
+        a.setAttribute("href", a.getAttribute("href").replace(/\{\{DOMAIN\}\}/g, b.domain));
+      });
+    }
+    // Fit each wordmark to the box the reference's own mark occupied. The new
+    // name is rarely the old one's length — "Peekshifts" against "Mitra" — so a
+    // fixed size would either overflow the footer or sit lost inside it. Start
+    // from the height, then shrink until the width fits.
+    // SVG wordmark: the <text> replaced outlined letterforms, so the viewBox
+    // has to follow the new name's measured advance width or the glyphs are
+    // squeezed into the old name's proportions.
+    // A giant display wordmark KEEPS its frame and crops, the way cooldock's
+    // and vansita's do on the live sites. A small logo in a row of links must
+    // not: "Peekshifts" in luffu.com's frame, built for "Luffu", came out as
+    // "Acl". So the small ones grow sideways — height held, never shrunk,
+    // which is the move a real rebrand would make.
+    document.querySelectorAll('svg[data-wordmark="svg"]').forEach(function (svg) {
+      var t = svg.querySelector('[data-brand="company"]');
+      if (!t || !t.getBBox) return;
+      var box = svg.getBoundingClientRect();
+      if (box.height > 90 || box.width > window.innerWidth * 0.45) {
+        // A display mark keeps its frame, so a long name would run off the
+        // edge mid-word. Two things have to be true at once: every letter is
+        // there, and the mark is CENTRED, so what little does hang over
+        // trims the first and the last letter by the same amount — a tail cut
+        // off at the right edge reads as a bug, an even bleed reads as a crop.
+        try {
+          var dvb = (svg.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+          if (dvb.length !== 4) return;
+          var db = t.getBBox();
+          if (!db.width) return;
+          var room = dvb[2] * 1.06;              // a sliver of bleed each side
+          var fs = parseFloat(t.getAttribute("font-size") || "0");
+          if (db.width > room && fs > 0) {
+            t.setAttribute("font-size", String(fs * (room / db.width)));
+            db = t.getBBox();
+          }
+          if (db.width > dvb[2] * 0.98) {
+            t.setAttribute("text-anchor", "middle");
+            t.setAttribute("x", String(dvb[0] + dvb[2] / 2));
+          }
+        } catch (e) { }
+        return;
+      }
+      try {
+        var bb = t.getBBox();
+        if (!bb.width || !bb.height) return;
+        var vb = (svg.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+        if (vb.length !== 4) return;
+        var need = (bb.x + bb.width) + vb[3] * 0.06;
+        if (need <= vb[2]) return;                       // the name already fits
+        svg.setAttribute("viewBox", vb[0] + " " + vb[1] + " " + need + " " + vb[3]);
+        if (box.height > 2) svg.style.width = (box.height * (need / vb[3])) + "px";
+      } catch (e) { /* a detached svg cannot be measured */ }
+    });
+
+    // Mask wordmark: the box behind it — its gradient, its animation — is left
+    // exactly as the reference wrote it. Only the mask is rebuilt, from the new
+    // name set as SVG text, so the effect shows through the new letters.
+    // cooldock.app's word is an HTML <p> in a <foreignObject>, sized in CSS,
+    // so it overflows rather than scaling. Same rule: shrink it until the
+    // whole name is on screen.
+    document.querySelectorAll('svg[data-wordmark="svg-html"]').forEach(function (svg) {
+      var el = svg.querySelector('[data-brand="company"]');
+      if (!el) return;
+      var fo = svg.querySelector("foreignObject");
+      var room = fo ? parseFloat(fo.getAttribute("width") || "0") : 0;
+      if (!room) return;
+      var bleed = room * 1.06;
+      for (var i = 0; i < 12 && el.scrollWidth > bleed + 1; i++) {
+        var fs = parseFloat(getComputedStyle(el).fontSize);
+        if (!fs) break;
+        el.style.fontSize = (fs * Math.max(0.8, bleed / el.scrollWidth)) + "px";
+      }
+      // Centre it so the overhang trims both ends evenly.
+      if (el.scrollWidth > room * 0.98) {
+        el.style.whiteSpace = "nowrap";
+        el.style.width = "max-content";
+        el.style.marginLeft = "50%";
+        el.style.transform = "translateX(-50%)";
+      }
+    });
+
+    document.querySelectorAll('[data-wordmark="mask"]').forEach(function (el) {
+      var name = (b.company || "Company");
+      var box = (el.getAttribute("data-brand-box") || "0x0").split("x").map(Number);
+      var boxH = box[1] || el.getBoundingClientRect().height || 40;
+      var face = getComputedStyle(el).getPropertyValue("--display").trim()
+                 || "Georgia, serif";
+      // Measure the name before writing the mask: the viewBox must be the
+      // name's own bounding box or the letters come out stretched.
+      var ns = "http://www.w3.org/2000/svg";
+      var probe = document.createElementNS(ns, "svg");
+      probe.setAttribute("style",
+        "position:absolute;left:-9999px;top:0;width:10px;height:10px;overflow:visible");
+      var pt = document.createElementNS(ns, "text");
+      pt.setAttribute("font-size", "100");
+      pt.setAttribute("font-family", face);
+      pt.setAttribute("font-weight", "700");
+      pt.textContent = name;
+      probe.appendChild(pt);
+      document.body.appendChild(probe);
+      var bb;
+      try { bb = pt.getBBox(); } catch (e) { bb = null; }
+      document.body.removeChild(probe);
+      if (!bb || !bb.width || !bb.height) return;
+
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' +
+                bb.x + " " + bb.y + " " + bb.width + " " + bb.height +
+                '"><text x="0" y="0" font-size="100" font-family="' +
+                face.replace(/"/g, "'") + '" font-weight="700" fill="#fff">' +
+                name.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</text></svg>";
+      var url = 'url("data:image/svg+xml,' + encodeURIComponent(svg).replace(/'/g, "%27") + '")';
+      el.style.maskImage = url;
+      el.style.webkitMaskImage = url;
+      el.style.maskRepeat = el.style.webkitMaskRepeat = "no-repeat";
+      el.style.maskSize = el.style.webkitMaskSize = "100% 100%";
+      el.style.maskPosition = el.style.webkitMaskPosition = "left center";
+      // Same height as the reference's mark, width as the new name needs.
+      el.style.height = boxH + "px";
+      el.style.width = (boxH * (bb.width / bb.height)) + "px";
+      el.style.aspectRatio = "auto";
+    });
+
+    document.querySelectorAll(".fl-wordmark").forEach(function (el) {
+      var boxH = parseFloat(el.style.height) || el.clientHeight || 40;
+      var boxW = parseFloat(el.style.width) || el.clientWidth || 200;
+      // Fill the HEIGHT the reference's letterforms filled. Do not GUESS the
+      // ratio of font size to ink: assuming caps are 0.72 of the size pushed
+      // every mark to about 140% of its box, because the ink measured here runs
+      // ascender to descender, not cap height. Set a size, measure what it
+      // actually drew, and scale once by the error. Exact in one step, and it
+      // stays exact whatever typeface the project picks.
+      var size = boxH;
+      // Width is bounded by the room actually available, not by the old mark's
+      // width. "Peekshifts" is ten letters where "Arlo" was four; measuring
+      // against Arlo's box shrank it to half height while the space to its
+      // right sat empty. Overflow is visible, so it may use that space.
+      // The room is the page's right edge, not the old mark's box. A giant
+      // wordmark sits in a band with empty space beside it; measuring against
+      // the parent alone left joinarlo's name at 55% of its height with half
+      // the footer blank to its right.
+      var eb = el.getBoundingClientRect();
+      // Stop at the first ancestor that would CUT the name off, and use its
+      // edge. Measuring to the viewport let cooldock's name run 93px past a
+      // footer with overflow hidden, so the fit said 94% while the reader saw
+      // the last letters sliced away.
+      var edge = document.documentElement.clientWidth;
+      for (var a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+        var o = getComputedStyle(a);
+        if (/hidden|clip|scroll|auto/.test(o.overflowX + o.overflow)) {
+          edge = a.getBoundingClientRect().right;
+          break;
+        }
+      }
+      var room = Math.max(boxW, Math.floor(edge - eb.left - 16));
+      el.style.fontSize = size + "px";
+      var rng = document.createRange();
+      rng.selectNodeContents(el);
+      var ink = rng.getBoundingClientRect().height;
+      if (ink > 1) {
+        size = size * (boxH / ink);
+        el.style.fontSize = size + "px";
+      }
+      // Only now, and only if it is too wide for the room, give up some height.
+      for (var i = 0; i < 60 && el.scrollWidth > room && size > 6; i++) {
+        size *= 0.97;
+        el.style.fontSize = size + "px";
+      }
+    });
+    document.documentElement.setAttribute("data-branded", "1");
+  };
+  /* A clone opened on its own still has to look like something, so it brands
+     itself with the defaults rather than showing raw {{COMPANY}} braces. */
+  window.applyBrand({ company: "Acme", tagline: "The one line that says what it does.",
+                      domain: "acme.com" });
+})();
+</script>
+</body></html>

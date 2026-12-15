@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connector map — ground picker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3f0e8; --leaf:#fbfaf7; --ink:#17181a; --ink-2:#5a5953; --ink-3:#8a8780;
+    --rule:#e4dfd4; --seal:#3f5c44;
+    --cast:0 9px 16px -9px rgba(60,46,24,.26), 0 1px 2px -1px rgba(60,46,24,.30);
+    --cast-lift:0 20px 36px -20px rgba(60,46,24,.32), 0 2px 4px -2px rgba(60,46,24,.26);
+    --s75:8px; --s100:12px; --s200:16px; --s300:24px; --s400:32px; --s500:40px; --s700:64px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+       font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.6;
+       letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 var(--s400)}
+  header{padding:var(--s500) 0 var(--s300)}
+  h1{font-size:30px;font-weight:400;letter-spacing:-.024em;margin:0 0 var(--s100)}
+  .lede{color:var(--ink-2);font-size:16px;margin:0;max-width:72ch}
+
+  /* the scrim dial */
+  .dial{position:sticky;top:0;z-index:30;background:rgba(243,240,232,.93);
+        backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);
+        padding:var(--s200) 0;margin-bottom:var(--s400)}
+  .dialrow{display:flex;gap:var(--s400);align-items:center;flex-wrap:wrap}
+  .dialrow label{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+  .dialrow input[type=range]{width:200px;accent-color:var(--seal);vertical-align:middle}
+  .dialrow b{font-weight:500;font-variant-numeric:tabular-nums;font-size:13px;margin-left:6px}
+  .dialrow button{font-family:inherit;font-size:13px;padding:5px 12px;border-radius:999px;
+        border:0;cursor:pointer;background:rgba(23,24,26,.07);color:var(--ink)}
+  .dialrow button:hover{background:rgba(23,24,26,.12)}
+
+  .opt{margin-bottom:var(--s700)}
+  .opthead{display:flex;align-items:baseline;gap:var(--s200);margin-bottom:var(--s200)}
+  .optnum{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+  .optname{font-size:19px;letter-spacing:-.016em}
+  .optmeta{font-size:12.5px;color:var(--ink-3);margin-left:auto;font-variant-numeric:tabular-nums}
+
+  /* --- lifted verbatim from arm5-kuote.html so this is the real thing --- */
+  .groundframe{background:var(--leaf);padding:11px;border-radius:22px;
+               box-shadow:0 26px 46px -28px rgba(60,46,24,.42),0 2px 4px -2px rgba(60,46,24,.22)}
+  .groundwell{position:relative;border-radius:13px;overflow:hidden;background:#b9b3a4}
+  .groundwell > canvas,.groundwell > img.rawground{position:absolute;inset:0;
+               width:100%;height:100%;display:block;object-fit:cover}
+  .map{position:relative;height:330px}
+  .map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .map svg path{fill:none;stroke-width:1.25}
+  .map svg path.live{stroke:var(--seal)}
+  .map svg path.dead{stroke:var(--ink-3);stroke-dasharray:3 5;opacity:.62}
+  .map svg path.wall{stroke-dasharray:1 3;opacity:.5}
+  .node{position:absolute;background:var(--leaf);border-radius:9px;box-shadow:var(--cast);
+        padding:8px 12px;font-size:13px;letter-spacing:-.01em;white-space:nowrap}
+  .node em{font-style:normal;font-size:11px;color:var(--ink-3);display:block;letter-spacing:-.004em}
+  .node.off{background:transparent;box-shadow:none;color:var(--ink-3);border:1px dashed var(--rule)}
+  .node.hub{background:var(--ink);color:var(--paper);font-weight:500;box-shadow:var(--cast-lift)}
+  .node .tick{color:var(--seal);margin-right:5px}
+  .mapscrim{position:absolute;inset:0;pointer-events:none}
+  .mapwell .map{position:relative;z-index:1;width:calc(100% - 76px);margin:22px auto}
+  .mapwell .node{box-shadow:0 14px 24px -14px rgba(34,30,14,.5),0 2px 4px -2px rgba(34,30,14,.32)}
+  .mapwell .node.off{background:rgba(243,240,232,.62);border-color:rgba(90,89,83,.34);color:var(--ink-2)}
+  .mapwell .node.off em{color:var(--ink-2)}
+  .mapwell .map svg path.live{stroke:#2f4a35;stroke-width:1.4}
+  .mapwell .map svg path.dead{stroke:rgba(66,60,44,.75)}
+
+  @media(max-width:960px){
+    .mapwell .map{width:auto;margin:0;padding:var(--s300);height:auto;display:grid;gap:var(--s100)}
+    .map svg{display:none}
+    .node{position:static!important;transform:none!important;white-space:normal}
+    .mapscrim{background:rgba(243,240,232,.9)!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <h1>Connector map — which ground?</h1>
+  <p class="lede">The real panel from arm 5, four times over. Same ICM preset on every one; the only
+  differences are the photograph and how much paper sits on top of it. The dial moves every panel at
+  once, so you can separate “wrong picture” from “too much scrim”.</p>
+</header>
+
+<div class="dial">
+  <div class="wrap dialrow">
+    <span><label for="scrim">Scrim</label><b id="scrimv">—</b></span>
+    <input id="scrim" type="range" min="0" max="100" value="100">
+    <button id="reset">Each at its own setting</button>
+    <span class="optmeta" id="note">Contrast is measured against the weakest “not connected” chip.</span>
+  </div>
+</div>
+
+<main class="wrap" id="opts"></main>
+
+<script type="module">
+import { mountGround, ICM } from "./ground-shader.js";
+
+// [centre, mid, edge] alpha of the paper scrim
+const HEAVY = [.90, .80, .64], LIGHT = [.80, .66, .48];
+
+const OPTIONS = [
+  { file: "ivory-daisies",   name: "Ivory Daisies in a Sage Meadow", scrim: HEAVY, meta: "warmth 50.6 · chip 5.14:1" },
+  { file: "english-meadows", name: "Misty English Meadows",          scrim: HEAVY, meta: "warmth 34.9 · chip 5.11:1" },
+  { file: "italian-lake",    name: "Misty Italian Lake Pasture",     scrim: HEAVY, meta: "warmth 40.6 · chip 5.16:1" },
+  { file: "ivory-daisies",   name: "Ivory Daisies — scrim eased",    scrim: LIGHT, meta: "same photo as 1 · chip 4.72:1" },
+];
+
+const NODES = `
+  <svg class="mapwires" aria-hidden="true"></svg>
+  <div class="node n-ez"   style="left:0;top:14px"><span class="tick">✓</span>EZLynx<em>daily read · creates on click</em></div>
+  <div class="node n-mom"  style="left:0;top:84px"><span class="tick">✓</span>Momentum / NowCerts<em>live read · creates on request</em></div>
+  <div class="node off n-epic" style="left:0;top:158px">Applied Epic<em>not connected</em></div>
+  <div class="node off n-360"  style="left:0;top:214px">AMS360<em>not connected</em></div>
+  <div class="node off n-hawk" style="left:0;top:270px">HawkSoft<em>not connected</em></div>
+  <div class="node hub n-hub" style="left:50%;top:126px;transform:translateX(-50%)">kuote<em style="color:rgba(243,240,232,.65)">surface, not core</em></div>
+  <div class="node n-portals" style="right:0;top:6px"><span class="tick">✓</span>Carrier portals<em>fills screens · never submits</em></div>
+  <div class="node n-acord"   style="right:0;top:76px"><span class="tick">✓</span>~30 ACORD editions<em>blank stays blank</em></div>
+  <div class="node n-mail"    style="right:0;top:146px"><span class="tick">✓</span>Gmail · Outlook / M365<em>drafts only · never sends</em></div>
+  <div class="node n-sp"      style="right:0;top:216px"><span class="tick">✓</span>SharePoint<em>read-only · per-folder</em></div>`;
+
+const scrimCss = ([c, m, e]) =>
+  `radial-gradient(128% 104% at 50% 42%, rgba(243,240,232,${c}) 0%, ` +
+  `rgba(243,240,232,${m}) 52%, rgba(243,240,232,${e}) 100%)`;
+
+const host = document.getElementById("opts");
+const panels = [];
+
+OPTIONS.forEach((o, i) => {
+  const el = document.createElement("section");
+  el.className = "opt";
+  el.innerHTML = `
+    <div class="opthead">
+      <span class="optnum">Option ${i + 1}</span>
+      <span class="optname">${o.name}</span>
+      <span class="optmeta">${o.meta}</span>
+    </div>
+    <div class="groundframe mapframe">
+      <div class="groundwell mapwell">
+        <img class="rawground" alt="" src="grounds/${o.file}.jpg">
+        <canvas></canvas>
+        <div class="mapscrim" style="background:${scrimCss(o.scrim)}"></div>
+        <div class="map">${NODES}</div>
+      </div>
+    </div>`;
+  host.appendChild(el);
+  mountGround(el.querySelector("canvas"), `grounds/${o.file}.jpg`, ICM);
+  panels.push({ el, o });
+});
+
+// The same wire geometry as the page: the three dashed lines stop on one wall.
+function drawMap(map) {
+  const svg = map.querySelector("svg");
+  const b = map.getBoundingClientRect();
+  const hub = map.querySelector(".n-hub").getBoundingClientRect();
+  const hx1 = hub.left - b.left, hx2 = hub.right - b.left, hy = hub.top + hub.height / 2 - b.top;
+  const left = [[".n-ez", 1], [".n-mom", 1], [".n-epic", 0], [".n-360", 0], [".n-hawk", 0]];
+  const right = [".n-portals", ".n-acord", ".n-mail", ".n-sp"];
+  let d = "";
+  const deadX = hx1 - 40, deadYs = [];
+  left.forEach(([sel, live]) => {
+    const r = map.querySelector(sel).getBoundingClientRect();
+    const x = r.right - b.left, y = r.top + r.height / 2 - b.top;
+    const end = live ? hx1 : deadX;
+    const ey = live ? hy : y + (hy - y) * .22;
+    if (!live) deadYs.push(ey);
+    const mx = x + (end - x) / 2;
+    d += `<path class="${live ? "live" : "dead"}" d="M${x} ${y} C${mx} ${y} ${mx} ${ey} ${end} ${ey}"/>`;
+  });
+  if (deadYs.length) {
+    d += `<path class="dead wall" d="M${deadX} ${Math.min(...deadYs) - 16}V${Math.max(...deadYs) + 16}"/>`;
+  }
+  right.forEach((sel) => {
+    const r = map.querySelector(sel).getBoundingClientRect();
+    const x = r.left - b.left, y = r.top + r.height / 2 - b.top;
+    const mx = hx2 + (x - hx2) / 2;
+    d += `<path class="live" d="M${hx2} ${hy} C${mx} ${hy} ${mx} ${y} ${x} ${y}"/>`;
+  });
+  svg.setAttribute("viewBox", `0 0 ${b.width} ${b.height}`);
+  svg.innerHTML = d;
+}
+const redraw = () => document.querySelectorAll(".map").forEach(drawMap);
+redraw();
+addEventListener("resize", redraw);
+
+// The dial: 100 = each panel's own setting, below that interpolates toward clear.
+const slider = document.getElementById("scrim"), out = document.getElementById("scrimv");
+function apply() {
+  const k = +slider.value / 100;
+  panels.forEach(({ el, o }) => {
+    const a = o.scrim.map((v) => +(v * k).toFixed(3));
+    el.querySelector(".mapscrim").style.background = scrimCss(a);
+  });
+  out.textContent = slider.value === "100" ? "own" : Math.round(k * 100) + "%";
+}
+slider.addEventListener("input", apply);
+document.getElementById("reset").addEventListener("click", () => { slider.value = 100; apply(); });
+apply();
+</script>
+</body>
+</html>
