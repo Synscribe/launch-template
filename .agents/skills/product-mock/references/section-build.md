@@ -73,29 +73,45 @@ cited source through `get_inspiration` → `read_inspiration_source`/`bundle`.
 The reference gave the *marquee mechanism*; the bible gave the *look*. Nobody
 could tell it came from a black SaaS site — which is the whole point.
 
-## Motion: take the structure, drop the scroll driver
+## Motion: two kinds of scroll, only one is banned
 
-A reference's **scroll driver is rarely the mechanism you want.** Many strong
-section references (steps, features, galleries) are built on Lenis smooth-scroll +
-pinned/scrubbed ScrollTrigger — exactly what jaz rule 11 forbids. The *structure*
-(the layout, the state-per-step, the indicators) is what transfers; the
-scroll-jack is not. Re-drive the same structure with **click + quiet auto-advance,
-one-shot reveals, hover** — look for a click path the reference already has (most
-step-walkers do) and keep that, cut the rest. Dropping the driver is a rebuild
-decision, not a rejection.
+A "scroll transition" is not one thing. Separate them before you build:
+
+- **Scroll-JACKING (banned, rule 11):** the section pins and a timeline scrubs to
+  scroll position — Lenis smooth-scroll + pinned/scrubbed ScrollTrigger. The
+  scrollbar fights the reader; the page stops advancing. Never rebuild this.
+- **Scroll-LINKED one-shot entry reveal (allowed, and what "scroll transition"
+  should mean here):** the section fades/rises **once** as it enters the viewport,
+  then settles; the page scrolls normally and the content stays still. This is
+  Polar's pattern — IntersectionObserver, a ~−12% root margin, one ~900–1000ms
+  transition, observer disconnects after the first hit, reduced-motion shows it
+  immediately. Stagger the children for life.
+
+So when a reference's mechanism is a scroll-jack, **take the structure and change
+the driver** — either a quiet one-shot entry reveal (preferred for a "scroll
+feel") or click + auto-advance. Look for a click path the reference already has
+(most step-walkers do) and keep that, cut the scrub. Changing the driver is a
+rebuild decision, not a rejection.
 
 ## Worked example 2 — Solder's features / how-it-works
 
-- Searched `steps`/`services` → agent-picked **Ponder** (ponder.ai): a 45/55 split,
-  left numbered step-list that expands, right product scene that changes per step,
-  ring indicators. Strongest structural fit (product-UI-led, mono, technical).
-- `get_inspiration` → mechanism was a **Lenis + pinned ScrollTrigger sticky
-  sequence** (scroll-jack). Its `active-step-navigation` already supported **click**.
-- Rebuilt in Solder tokens: same structure, **driven by click + auto-advance with
-  a filling ring** instead of scroll; three scenes (detect → trace blast radius →
-  fix) crossfade in the product card, reduced-motion shows them static. File:
-  `shire/brand/solder/section-features.html`. The scroll-jack was cut, not kept —
-  that's the motion rule doing its job.
+Two references, and the choice between them IS the motion lesson:
+
+- First pass searched `steps` → **Ponder** (ponder.ai): left step-list + per-step
+  product scene. Great structure, but its driver was a **Lenis + pinned
+  ScrollTrigger scroll-jack**. Rebuilt it click-driven — fine, but a click stepper
+  isn't a "scroll feel."
+- The founder asked for a scroll transition, pointing at **Polar** (polar.sh). Its
+  how-it-works is NOT a scroll-jack: three outlined cards with fine-line SVG
+  diagrams that **fade/rise once on scroll entry** (IntersectionObserver, −12%
+  margin, 1s, diagrams stay still). That's the allowed kind.
+- Final build took **Polar's pattern** in Solder tokens: a two-line heading + three
+  4:5 outlined cards, each a fine-line diagram in Solder's own node/edge language
+  (lineage fork · freshness tracks with a copper break · blast-radius with a copper
+  return-arrow fix), revealed on entry with a per-card stagger; reduced-motion
+  shows them immediately. File: `shire/brand/solder/section-features.html`. Polar's
+  fine-line diagrams happened to BE Solder's schematic language — a sign the
+  register was right.
 
 ## Honest limit
 
