@@ -73,6 +73,30 @@ cited source through `get_inspiration` → `read_inspiration_source`/`bundle`.
 The reference gave the *marquee mechanism*; the bible gave the *look*. Nobody
 could tell it came from a black SaaS site — which is the whole point.
 
+## Motion: take the structure, drop the scroll driver
+
+A reference's **scroll driver is rarely the mechanism you want.** Many strong
+section references (steps, features, galleries) are built on Lenis smooth-scroll +
+pinned/scrubbed ScrollTrigger — exactly what jaz rule 11 forbids. The *structure*
+(the layout, the state-per-step, the indicators) is what transfers; the
+scroll-jack is not. Re-drive the same structure with **click + quiet auto-advance,
+one-shot reveals, hover** — look for a click path the reference already has (most
+step-walkers do) and keep that, cut the rest. Dropping the driver is a rebuild
+decision, not a rejection.
+
+## Worked example 2 — Solder's features / how-it-works
+
+- Searched `steps`/`services` → agent-picked **Ponder** (ponder.ai): a 45/55 split,
+  left numbered step-list that expands, right product scene that changes per step,
+  ring indicators. Strongest structural fit (product-UI-led, mono, technical).
+- `get_inspiration` → mechanism was a **Lenis + pinned ScrollTrigger sticky
+  sequence** (scroll-jack). Its `active-step-navigation` already supported **click**.
+- Rebuilt in Solder tokens: same structure, **driven by click + auto-advance with
+  a filling ring** instead of scroll; three scenes (detect → trace blast radius →
+  fix) crossfade in the product card, reduced-motion shows them static. File:
+  `shire/brand/solder/section-features.html`. The scroll-jack was cut, not kept —
+  that's the motion rule doing its job.
+
 ## Honest limit
 
 A good reference gives structure, never soul. The page's coherence — one token
