@@ -30,7 +30,7 @@ first; only fall through to a fresh Details pull when nothing fits.
 | **Nav** | the **nav library** — `scripts/dissect-nav.sh` + `check-nav-states.js` + `dissections/nav-patterns.nav.md` + `artifacts/nav-library` (ten measured navs). More via vault `navigation`. |
 | **Footer** | **`footer-library.md`** + `scripts/dissect-footer.sh`. |
 | **Features / how-it-works / solution** | the pre-studied **`[[section-motion-catalogue]]`** (21 sections, motion attached) — pick here first; else Details `steps` / `services`. |
-| **Under-fold logos** | Details `logo`; spell.sh carousel/marquee. |
+| **Under-fold logos** | **Interfere** (logo marquee) is studied in `[[section-motion-catalogue]]`, with a full worked example (→ Solder strip) below; more via Details `logo` / spell.sh. |
 | **Social proof** | Details `testimonial`, `stats`. |
 | **CTA band** | Details `cta`. |
 | **Pricing / FAQ / other** | no library yet → Details `section` + the owning category, **studied just-in-time** per "Study the animation" below. |
