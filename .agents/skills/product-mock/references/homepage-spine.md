@@ -2,7 +2,10 @@
 
 The default section order for a harness-built homepage. Use it at **stage 2
 (direction)** to decide what the page is made of, before any skeleton exists,
-and at **stage 6** to check nothing is missing.
+and at **stage 6** to check nothing is missing. This file names WHICH slots
+exist; **`section-build.md` is HOW to build each one** — dissect a measured
+reference per slot and rebuild it in the bible (nav/footer/features have
+pre-built libraries; `section-motion-catalogue.md` carries the motion).
 
 **Status of this file.** The ten-section spine is a **framework**, not a
 measured law: it comes from the Synscribe startup-website playbook, which is

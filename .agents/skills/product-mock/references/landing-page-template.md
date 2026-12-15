@@ -35,7 +35,11 @@ measure it, don't admire it). Its `/uses/*` pages are the worked example.
    can't drift from the build. Worked examples: `shire/brand/peekshifts-bible.css`
    (consumable) + `design-bible.html` (living spec that links it).
 3. **Stage 5 · Build** the pages from the templates below, every value pulled
-   from the bible, and **each section's shape sourced per-section from Details**:
+   from the bible, and **each section's shape sourced per-section from Details**.
+   The full per-section loop — picker rule, section→source map (nav/footer/features
+   have pre-built libraries), the studied **`section-motion-catalogue.md`**, and
+   **match both layout AND motion to source** — lives in **`section-build.md`**;
+   this is the overview, that is the procedure. In brief:
    - For a section's job, `search_inspirations` with the section's PURPOSE + the
      **industry crossover** (restaurants = hospitality × ops-SaaS); searches are
      free, so discover broad. Pick by RELATION (set / sequence / dominant /

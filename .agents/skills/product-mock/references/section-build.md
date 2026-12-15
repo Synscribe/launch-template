@@ -20,17 +20,21 @@ wrong.** State the pick + 1–2 veto alternates (as Details links) so a veto is
 one word. Don't gate every section — that was the slower path the founder
 declined. (A build may override to "founder picks the loud sections" per project.)
 
-## Section → reference source
+## Section → where to source it
 
-| Section | Details category / vault |
+Some section types already have a **pre-built library** in the harness — use it
+first; only fall through to a fresh Details pull when nothing fits.
+
+| Section | Source (library first, then Details) |
 |---|---|
-| Nav | vault `navigation` |
-| Under-fold logos | `logo`; spell.sh carousel/marquee |
-| Features / how-it-works | `steps`, `services` |
-| Social proof | `testimonial`, `stats` |
-| CTA band | `cta` |
-| Generic section shells | vault `section` |
-| Cross-cutting motion | `scroll-animations`, `page-transition`, `section-transition` — **bound to the motion contract (jaz rule 11): no scroll-jacking, one-shot reveals + hover micro-transitions only** |
+| **Nav** | the **nav library** — `scripts/dissect-nav.sh` + `check-nav-states.js` + `dissections/nav-patterns.nav.md` + `artifacts/nav-library` (ten measured navs). More via vault `navigation`. |
+| **Footer** | **`footer-library.md`** + `scripts/dissect-footer.sh`. |
+| **Features / how-it-works / solution** | the pre-studied **`[[section-motion-catalogue]]`** (21 sections, motion attached) — pick here first; else Details `steps` / `services`. |
+| **Under-fold logos** | Details `logo`; spell.sh carousel/marquee. |
+| **Social proof** | Details `testimonial`, `stats`. |
+| **CTA band** | Details `cta`. |
+| **Pricing / FAQ / other** | no library yet → Details `section` + the owning category, **studied just-in-time** per "Study the animation" below. |
+| **Cross-cutting motion** | Details `scroll-animations` / `page-transition` / `section-transition` — subject to the motion contract (two kinds of scroll, below). |
 
 **Code sources:** the details.so **vault** (free + paid) and spell.sh docs carry
 real, copyable build code. Details MCP delivers a reference's verified mechanism +
