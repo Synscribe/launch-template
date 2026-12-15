@@ -56,8 +56,16 @@ with the client's content. Invented "moods" read AI; measured bones don't.
     micro-transitions on buttons/cards/links (where most of the "transitions"
     actually live). The page scrolls normally. **If the motion announces itself,
     it's wrong.**
-
-## Type system (measured)
+12. **Study animated/interactive references LIVE — never from a still.** A
+    screenshot flattens exactly what makes a ground feel alive: a cursor-reveal, a
+    shader, ambient drift. If a reference has motion or interaction (antimetal's
+    halftone reveals *under the cursor* over a gradient; telli's hero is a *video*;
+    kuote's ground is a *canvas*), open it in a real browser and **move the cursor,
+    scroll, and capture several frames** before rebuilding — ideally interact with
+    the live page, not just load it. Rebuilding a live effect from a static image
+    is how you ship the wrong thing and burn the client's time (learned the hard
+    way recreating antimetal's ground from stills — guessed mosaic, dots, grid, all
+    wrong, until I moved the cursor on the real site and saw the halftone reveal).
 - **Faces:** Petrona (serif display) + **Inter** (sans body/UI) is the house
   default; or the ink-matched substitute for the picked reference's own face.
 - **Weight: 300–400 only. NO bold** unless the product is genuinely fun/loud.
