@@ -56,6 +56,25 @@ If a visual needs to know the scroll position, it belongs to `product-mock`. If
 it loops happily in a 400px box regardless of the page, `micro-ui` builds it —
 once `product-mock` has settled what it is made of.
 
+## First action on a new build: activate the gates (NOT optional)
+
+Before stage 0, before you write a single file, run these two commands in order:
+
+```
+scripts/init-client.sh <client-dir> <base-url>    # creates brand/ + gates/ + the section-manifest stub
+scripts/install-gate-hook.sh <client-dir>         # installs the pre-commit hook that RUNS the gates
+```
+
+Until BOTH have run, the harness is a drawer of unused checks: the ledger, the
+per-stage gates and the section-manifest gate all exist but never fire, and the
+build silently reverts to "by eye". This is not hypothetical — **Altair ran 6 days
+with no gates because `gates/` was never created, and Peekshifts shipped a
+founder-rejected home page with all 32 scripts vendored and not one ever run.** The
+gates do not make the lazy route impossible; they make it *cost* something — but only
+once the hook is live. **No stage-5 build work until it is.** This is the one step
+that makes every agent — however non-deterministic — walk the same gated flow instead
+of inventing its own; it is the activation the rest of this file assumes has happened.
+
 ## The spine: seven stages
 
 A full site build walks these in order. A smaller ask (one hero, one panel) enters at the
