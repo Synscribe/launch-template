@@ -486,6 +486,16 @@ run, but they are not what makes a direction good — the reference is.
    that ground at stage 3 — after the pick, so nothing downstream ever sat
    on the placeholder. Never describe an image and hope; never leave the
    generator unnamed; never generate type, UI or faces.
+   - **Interactive grounds (the HARD class) → `references/interactive-grounds.md`.**
+     A generated image ground is a prompt a non-designer can run. An *interactive*
+     ground (cursor-reveal, ambient motion) can't be reduced to a prompt — it is
+     built once with a designer, then banked as a parameterized component (edit
+     `CONFIG`, re-dial with `?tune`). Default to the image ground; reach for a
+     banked interactive component only for technical/data products where it earns
+     the one character deviation. First component: `examples/halftone-ground.html`
+     (neutral paper hiding a colour gradient the halftone reveals under the cursor
+     + in slow ripples). If none fits and there's no designer time, use an image
+     ground — never improvise an effect from scratch.
 
    **The ground must SUPPORT the visuals that sit on it, not merely be pretty.**
    A feature that draws live reads on the room (floor state, detection) needs a
