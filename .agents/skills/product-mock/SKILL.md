@@ -686,6 +686,18 @@ short form, binding on every harness-built site:
 
 ## Stage 5 · Build — craft constants and the anti-AI rules
 
+### Build each section from a measured reference → `references/section-build.md`
+
+Stage 5 is not built from imagination. **Every band of the page is dissected from
+a measured reference and rebuilt in the bible** — the Stage-2 hero discipline,
+applied section by section via Details MCP (and the details.so vault / spell.sh,
+which carry real code). The rule: **structure from the reference, soul from the
+bible** — pull the mechanism/layout, rebuild in the project's own tokens, never
+bake the reference's colour or type, or the page becomes an effects zoo. Default
+picker: **agent picks, founder vetoes** (name the pick + 1–2 alternates). Section →
+category map, the 0-credit search loop, and the worked example (Interfere → Solder
+logo strip) live in `section-build.md`.
+
 ### Before any route: the page plan and the forbid list
 
 **A section's shape is a claim about how its items relate.** A divided stack
