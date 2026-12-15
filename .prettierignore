@@ -5,5 +5,6 @@ artifacts
 pnpm-lock.yaml
 .superpowers/
 
-# Vendored agent skills are shared byte-for-byte across repos — do not reformat.
+# Vendored agent skills (product-mock + micro-ui) are shared byte-for-byte across
+# repos and authored in little-bird — do not reformat any of them.
 .agents/skills/

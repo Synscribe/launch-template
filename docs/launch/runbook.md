@@ -65,10 +65,11 @@ To keep going, tell the agent "continue the launch". It finds the first unchecke
 - [ ] `[you]` Hand the agent the brand guide, or ask it to draft one from the product bible. About 30 to 45 minutes together with the next two tasks.
 - [ ] `[agent]` Make the logo, favicon (the small tab icon) and wordmark (the company name set as a logo) from the brand guide.
 - [ ] `[you]` Hand the agent the shared nav bar and footer reference links. You supply these, so ask the team if you don't have them.
-- [ ] `[agent]` Build the homepage and the landing page structure. Start the navigation bar and footer from those shared reference links, not from scratch. Build component-first: make reusable components, not one-off elements. About 30 to 45 minutes.
+- [ ] `[agent]` Build the homepage and the landing page structure. Start the navigation bar and footer from those shared reference links, and follow `docs/recipes/header.md` for the dropdown menus. `BRAND-05` stays failed until the template's menus are replaced. Build component-first: make reusable components, not one-off elements. About 30 to 45 minutes.
 - [ ] `[agent]` Build one micro UI (a small illustrated product panel) for every feature id in the pasted feature list. Each one must look different from the others. Every one must work on a phone, including its animation. Spacing must be neither too wide nor squished.
 - [ ] `[you]` Set `VISUAL_REVIEW_ENABLED="true"` in `.env` (copy it from `.env.example`) before starting the dev server, or the page stays closed. Then open the `/dev/visuals` page, and review every micro UI. Send back anything that looks alike or breaks on a phone.
 - [ ] `[agent]` Check that the link preview images (the image shown when a page is shared) are present and match the brand.
+- [ ] `[agent]` Replace or remove the template's `/vs` pages. They sell Launch Template, not the client. Follow `docs/recipes/comparisons.md`; `BRAND-04` stays failed until this is done.
 - [ ] `[mole]` Set up Mole: the call to action banner, featured images, the default refiners (Mole's built-in editing rules), and the landing page pillars (the main topics each landing page covers). Run the schema check on the pillars.
 - [ ] `[dashboard]` Create the blog on wisp.blog (Wisp, the blog service). Open billing, put 10 people on the second-tier pricing plan, and enter the coupon `SYNSCRIBE100OFF`.
 - [ ] `[agent]` Connect Wisp to the site. Confirm it works with this check, which should return the posts list.
@@ -82,7 +83,8 @@ To keep going, tell the agent "continue the launch". It finds the first unchecke
 - [ ] `[agent]` Write one landing page data file (JSON) for each target keyword, using the copywriting skill. About 45 minutes to 1 hour.
 - [ ] `[agent]` Draft blog ideas and write the first 3 blogs.
 - [ ] `[agent]` Draft the press release (PR) pieces. Leave their links open. You finalize them at publish time in block 5. About 30 minutes to 1 hour.
-- [ ] `[agent]` Do the technical SEO pass: a client-specific `llms.txt` (a short file that tells AI tools what the site is about), structured data (code that describes the company to search engines), a link preview image for every route, and legal pages rewritten for this client.
+- [ ] `[agent]` Do the technical SEO pass: a client-specific `llms.txt` (a short file that tells AI tools what the site is about), structured data (code that describes the company to search engines), a link preview image for every route, and Terms and Privacy pages matched to what this client's site and product really do.
+- [ ] `[you]` Ask the client to have their own lawyer review the Terms and Privacy pages. The template wording is a starting point and is not legal advice. Record the approval under `LEGAL-01`.
 - [ ] `[agent]` Check again that `robots.txt`, the sitemap and the feed list every new route.
 - [ ] `[agent]` Run the site audit and fix what it finds. About 45 minutes.
 

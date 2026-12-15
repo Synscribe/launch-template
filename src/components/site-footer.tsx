@@ -31,14 +31,10 @@ export function SiteFooter() {
 
           <nav
             aria-label="Footer navigation"
-            className="grid grid-cols-2 gap-8 sm:grid-cols-3 sm:gap-6 lg:gap-10"
+            className="grid grid-cols-2 gap-8 sm:grid-cols-4 sm:gap-6 lg:gap-8"
           >
             {siteConfig.footerNavigation.map((column) => (
-              <section
-                aria-labelledby={`footer-${column.id}`}
-                className="last:col-span-2 sm:last:col-span-1"
-                key={column.id}
-              >
+              <section aria-labelledby={`footer-${column.id}`} key={column.id}>
                 {column.href ? (
                   <Link
                     className="inline-flex min-h-11 items-center py-2 text-base font-bold transition-colors hover:text-signal-strong"
