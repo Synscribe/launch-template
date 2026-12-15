@@ -1,9 +1,10 @@
 # Section motion catalogue — studied, not guessed
 
-The founder's curated pool of features/solution-section references, each **studied
-for its actual animation** (watch-skill for feel + `mechanism.json`/source for exact
-easing), not just its layout. Build a features section by picking from here, then
-match the listed motion exactly (see `[[section-build]]` → "Study the animation").
+Studied section references — **features/solution**, **social-proof**, and **CTA** —
+each studied for its **actual animation** (watch-skill for feel + `mechanism.json`/source
+for exact easing), not just its layout. Build a section by picking from the matching
+table below, then match the listed motion exactly (see `[[section-build]]` → "Study the
+animation"). Grouped by section type: features first, then social-proof, then CTA.
 
 Legend — **scroll kind:** `none` · `entry-reveal` (one-shot on enter, allowed) ·
 `scroll-linked` (state tracks scroll, native, allowed) · `scroll-jack` (pinned +
@@ -58,3 +59,19 @@ scrubbed — allowed only when built well, rule 11 update).
 blur-rise) or family 3 (Calendly/Extrafazant sticky-select); spend family 2 on ONE proof
 card (Nova's live feed) if the product UI earns it; avoid the heavy family-4 scrollytelling
 unless the founder asks and it's built well.
+
+## Social-proof sections
+
+| Reference | Section | Scroll kind | The motion, exactly | Use when |
+|---|---|---|---|---|
+| **Duna** (duna.com) | testimonial / logo-tabs + quote | entry-reveal + self-loop | Heading fade-up opacity0→1, translateY **20px→0**, spring bounce .3 / **0.8s**. Logo tap or **4000ms auto-advance** switches: active logo opacity 1 vs .3, quote card crossfade opacity .001→1, x/y −2…−6px→0, shared spring {bounce:0, 0.8s}. Quote text word-by-word: blur 2px→0, opacity .001→1, y 4→0, **.02s/word**, spring bounce0/0.3s. | A logo wall that doubles as a tabbed single-quote carousel, no loud slider. |
+| **Voiceflow** (voiceflow.com) | stats / KPI trio | entry-reveal (count-up) | Counters 0→target at ≥50% intersection, value = round(target×(1−(1−p)³)) — **cubic ease-out, 2000ms**, once. Ambient: emblem rotates 20s linear; logo morphs 0.75s spline .504 0 .085 1; testimonial row loops −100%/3→−200%/3, **155.2s linear** (81.6s tablet), pause on hover. | A quiet stat row that visibly ticks up as it enters view. |
+| **Aside** (aside.com) | stats / benchmark bars + tabs | entry-reveal + toggle | At 35% intersection, once: rows opacity0→1 + translateY **8px→0 (340ms)**, bars grow width 0→norm **(460ms)**, both **cubic-bezier(.22,1,.36,1)**, stagger **40 + 70×row ms** (last ~780ms). Tab click replays the entrance for the new chart; selection pill springs to active tab, **stiffness520/damping40/mass.8**. | Ranking proof that animates bars in on entry + swaps datasets in place. |
+
+## CTA bands
+
+| Reference | Section | Scroll kind | The motion, exactly | Use when |
+|---|---|---|---|---|
+| **Effortel** (effortel.com) | pre-footer "Book a Meeting" card | none (hover) | Hover-only (≥800px). Hover slides button row translateX **6.25em** (arrow swap −120%→0); heading nudges translateX .25em + letter-spacing .05em — all **0.7s cubic-bezier(.602,−.005,0,.995)**. Card outline 1px→10px, offset .25em→.5em, **0.6s cubic-bezier(.363,.018,.023,1.006)**. Cursor follower scrambles text (damping 14, 2ms/char). | A quiet CTA with one tactile hover payoff, no ambient motion. |
+| **AutoRouter** (autorouter.com) | closing CTA over animated ground | none (self-loop) + entry-reveal | Ambient WebGL, time-driven (not scroll/pointer): 64 strands pinch→spread, spin .035 + sway .09; 44 spark tracks L→R .16–.30/s; pulse bands 10s loop. Halo rest opacity .05+.12·swell → hover .16+.30·swell scale2.2. Content entry via IO: opacity 600ms + blur 700ms **cubic-bezier(.165,.84,.44,1)**; button active scale .98 150ms. Reduced-motion freezes t=4s. | A restrained CTA with a living technical backdrop that never touches scroll. |
+| **Polar** (polar.sh) | final CTA + radial lettering | entry-reveal (self-loop canvas) | Section fades in once on IO (−12%): opacity0→1 **1000ms cubic-bezier(0,0,.2,1)**. Canvas self-loops (not scroll-bound): 14 rings, even/odd rotate ±.06 rad/s, arcs open 60°→150° over ~15.7s cubic ease-in-out. Plain scroll under sticky nav. Reduced-motion = instant. | A CTA that arrives on a soft fade carrying a calm turning monogram. |
