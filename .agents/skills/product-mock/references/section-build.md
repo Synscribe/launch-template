@@ -98,6 +98,11 @@ For **every** section with motion, before building:
    see `[[verify-the-closed-state]]` / `check-components`. A build screenshot is not
    motion fidelity.
 
+The founder's curated features/solution pool is **already studied** in
+`[[section-motion-catalogue]]` — 18 references with their exact easing/duration/stagger
+and a four-family synthesis. Pick a section from there and the motion comes attached;
+only study a NEW reference from scratch.
+
 ## Motion: two kinds of scroll (founder update, Dec 2026)
 
 A "scroll transition" is not one thing. Separate them before you build:
