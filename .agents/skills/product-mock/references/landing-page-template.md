@@ -25,11 +25,33 @@ measure it, don't admire it). Its `/uses/*` pages are the worked example.
 2. **Stage 3 · Design bible.** Derive ONE source of truth from the pick:
    colour tokens · the full type scale with tracking · buttons · the client's
    product-UI component(s) · the image-treatment recipe · motion. Every section
-   after this draws from the bible, so nothing drifts. Worked example:
-   `shire/brand/design-bible.html`.
-3. **Stage 5 · Build** the pages from the templates below, each section's
-   layout + transitions sourced **per section** from Details, every value
-   pulled from the bible.
+   after this draws from the bible, so nothing drifts.
+   **The bible must be a CONSUMABLE stylesheet/token file the build imports
+   (e.g. `bible.css` every page `<link>`s), NOT only a spec page.** If each page
+   redeclares its own `:root`/type inline, weight and size drift — that is the
+   whole failure the bible prevents. A human-readable spec page can accompany it,
+   but the linked token file is what makes the build agentic. Make that spec page
+   **living** — render its specimens FROM the token file (link it), so the guide
+   can't drift from the build. Worked examples: `shire/brand/peekshifts-bible.css`
+   (consumable) + `design-bible.html` (living spec that links it).
+3. **Stage 5 · Build** the pages from the templates below, every value pulled
+   from the bible, and **each section's shape sourced per-section from Details**:
+   - For a section's job, `search_inspirations` with the section's PURPOSE + the
+     **industry crossover** (restaurants = hospitality × ops-SaaS); searches are
+     free, so discover broad. Pick by RELATION (set / sequence / dominant /
+     comparison), `get_inspiration` only the picks, read the evidence, **measure**
+     the grammar, rebuild it on the bible with the client's content.
+   - **Fill product-UI slots with real product state**, not empty placeholders —
+     a small live card of the actual screen (the failure, the live floor, the
+     agent asking) beats a dashed square.
+   - **Record a manifest** (section → grammar → source id) so the build is
+     auditable. Worked example (Peekshifts): Problem→editorial rows (Studio X);
+     Solution+How-it-works→numbered panels (Decimals); Pricing→light/dark two-card
+     (Shotbase); Hero→serif-over-photo (Red Dot).
+   - **Judgment, not mechanics:** a `set`/`comparison` section already in the right
+     grammar (a clean grid of N peers, two columns) can be KEPT — don't rebuild it
+     just to say every section was sourced. Only replace a shape Details clearly
+     beats. Decide; don't churn.
 
 ---
 
@@ -48,9 +70,17 @@ section — especially a numbered `"0X · SECTION NAME"` — is an AI tell; let 
 heading carry it. The only acceptable eyebrow is a meaningful positioning line
 (e.g. kuote's "For independent P&C insurance agencies"), never a section counter.
 
-## Template B · detail page (`/uses/{slug}`, `/features/{slug}`)
+## Template B · Landing page (call it `landing-page`)
 
-Measured from kuote `/uses/*`. **Seven slots, product-UI-led:**
+**One template, two scopes.** A spotlight landing page for a single thing:
+- `/features/{slug}` — the **vertical** cut: deep on one product module (Vision,
+  Agent, Host, POS…).
+- `/uses/{slug}` — the **horizontal** cut: one scenario/segment across modules
+  (full-service dining, hibachi & KBBQ, multi-unit, keep-your-POS…).
+
+Same bones, same grammars — only the framing differs, so the agentic build calls
+one template (`landing-page`) with a per-page JSON. Measured from kuote `/uses/*`.
+**Seven slots, product-UI-led:**
 
 | # | Section | Content | Relation / shape |
 |---|---|---|---|
@@ -61,6 +91,25 @@ Measured from kuote `/uses/*`. **Seven slots, product-UI-led:**
 | 5 | **FAQ** | the real objections from intake | set |
 | 6 | **Closing CTA band** | repeat the value + primary action | single |
 | 7 | **Footer** | links + oversized brand wordmark | — |
+
+### Data contract — fill every slot, 100% accurate, never fabricate
+
+The `landing-page` template is generated from a per-page JSON (one per slot/field).
+The build is agentic, so that JSON is often **partial**. Resolve every missing
+field in this order, and never leave a slot empty or invent one:
+
+1. the **page JSON** (authoritative when present);
+2. the **org info** (the client's brand/product facts — name, metrics, ICP, POS
+   integrations, the boundary/claims);
+3. the **product bible** (the org VFS / brand bible — positioning, voice, allowed
+   claims);
+4. if still unknown → **flag `[DECIDE]`**; do NOT guess a value or write filler.
+
+Design tokens, type and components always come from the **design bible**
+(`bible.css`), never the JSON. Every rendered field must trace to one of these
+sources — that is what "100% accurate" means: complete AND sourced, no
+fabrication. A slot whose content genuinely doesn't exist yet uses the labelled
+square placeholder (below), not an invented screen.
 
 ### Hard rules for the visuals
 
