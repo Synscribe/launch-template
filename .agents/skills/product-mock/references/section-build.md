@@ -57,7 +57,13 @@ cited source through `get_inspiration` → `read_inspiration_source`/`bundle`.
    only — real logos/photos come from the client; labelled placeholders until
    then (never fake a real brand's SVG).
 6. **Measure + log** — contrast AA on every text slot, motion laws, desktop +
-   phone widths; fix misses; log the pick + verdict in the ledger.
+   phone widths; fix misses; log the pick + verdict in the ledger, **and add the
+   section's row to `brand/section-manifest.md`** (slot · source id · scroll-kind ·
+   motion-matched · contrast). This is a hard gate: `check-section-manifest.sh`
+   runs in the pre-commit hook and **fails the commit on any blank cell** — so a
+   section cannot ship without recording the measured source it came from and
+   confirming its motion was matched (not approximated). It's the deterministic
+   backstop that makes every agent walk this loop, not just read it.
 
 ## Worked example — Solder's under-fold logo strip
 

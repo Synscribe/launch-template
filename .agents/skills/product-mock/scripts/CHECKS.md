@@ -471,3 +471,16 @@ restaurant menu and a newspaper — and three pages built in a hurry came out as
 one skeleton repainted. The pick now happens before anything is built, against
 real shipped sites, so output quality is bounded by the reference rather than by
 what an agent invents from a mood.
+
+**check-section-manifest.sh** — the section-build provenance gate. `references/
+section-build.md` says to dissect a measured reference per section and match BOTH
+its layout AND its motion; that was prose an agent could skip. This makes the loop
+leave a trace: `brand/section-manifest.md`, one row per built section (slot · source
+id · scroll-kind · motion-matched · contrast). The gate FAILS on any blank / `TODO`
+/ `?` cell, so a section can't ship without recording where it came from and that its
+motion was matched. Header-only (nothing built yet) passes, so it doesn't block
+stages 0-4. Static + fast → it's in the default `gates/precommit.txt` (init-client.sh)
+and runs in the pre-commit hook. It proves provenance was recorded, not that the DOM
+matches it — `check-page-plan.sh` grades the built shapes and `check-clone-motion.js`
+proves the motion actually runs; this is the third leg. Run:
+`./check-section-manifest.sh <client-dir>`.

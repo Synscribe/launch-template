@@ -47,6 +47,26 @@ for t in intake.md page-plan.md direction.md style-guide.md decision-path.md led
   else echo "  MISSING  $t — no template in the skill"; fi
 done
 
+# section-manifest starts header-only: the gate passes ("nothing recorded yet")
+# through stages 0-4, then every section row the stage-5 build adds must be
+# complete (check-section-manifest.sh). Seeded as a stub, not the filled template,
+# so no client ships the worked example's rows.
+if [ ! -e "$DEST/brand/section-manifest.md" ]; then
+  cat > "$DEST/brand/section-manifest.md" <<'TXT'
+# Section manifest
+
+One row per built section (stage 5), filled by references/section-build.md and
+gated by check-section-manifest.sh — every cell must be filled. Columns + a worked
+example: templates/section-manifest.md.
+
+| slot | source | scroll-kind | motion-matched | contrast |
+|---|---|---|---|---|
+TXT
+  echo "  written  section-manifest.md (header only)"
+else
+  echo "  kept     section-manifest.md (already there)"
+fi
+
 # ---- gates/: the configs, with every client-specific list emptied ------------
 echo
 echo "gates/"
@@ -124,6 +144,7 @@ if [ ! -e "$DEST/gates/precommit.txt" ]; then
 check-tokens.sh gates/tokens.json
 check-scoped-styles.sh gates/scoped-styles.json
 check-single-ground.sh gates/single-ground.json
+check-section-manifest.sh .
 TXT
   echo "  written  precommit.txt"
 else
