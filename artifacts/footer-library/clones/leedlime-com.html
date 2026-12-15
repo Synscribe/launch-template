@@ -26,6 +26,26 @@
   --c8: rgba(22, 20, 18, 0.9);  /* text (passes contrast on the ground) */
 }
 html, body { margin: 0; background: var(--ground);  }
+[data-has-backdrop] { position: relative; }
+.fl-backdrop { pointer-events: none; }
+/* The wrapper holds the geometry measured on the live page; the copied nodes
+   fill it, because their own offsets are relative to a page that no longer
+   exists around them (without this the aurora sat 482px low). Resizing a node
+   moves the pivot of any rotation on it, so each one's transform-origin is
+   carried across in pixels at capture — see clone-footer.js. */
+.fl-backdrop > * {
+  position: absolute !important; inset: 0 !important;
+  width: 100% !important; height: 100% !important; margin: 0 !important;
+  max-width: none !important; max-height: none !important; }
+/* Only the group's own root is pinned. Its children lay themselves out, the
+   way they do on the live page — forcing them all to fill squashed
+   getmitra.com's 741px video into its 423px wrapper. */
+/* The layer has to sit over the footer's own background but under its
+   content. A negative z-index put the aurora BEHIND getmitra's peach ground
+   and it vanished; at the captured z-index it covered the link columns. So
+   lift the content instead and leave the layer at 0. */
+[data-has-backdrop] > *:not(.fl-backdrop) { position: relative; z-index: 1; }
+[data-footer-body] { position: relative; }
 .fl-wordmark { display: inline-flex; align-items: center; white-space: nowrap;
   /* Colour, weight and any emboss come from the mark this replaced, carried
      inline at clone time. Imposing a colour here painted vansita.design's
@@ -357,26 +377,24 @@ Know exactly who to reach out to. Accurate, verified LinkedIn leads, tailored to
       if (!t || !t.getBBox) return;
       var box = svg.getBoundingClientRect();
       if (box.height > 90 || box.width > window.innerWidth * 0.45) {
-        // A display mark keeps its frame, so a long name would run off the
-        // edge mid-word. Two things have to be true at once: every letter is
-        // there, and the mark is CENTRED, so what little does hang over
-        // trims the first and the last letter by the same amount — a tail cut
-        // off at the right edge reads as a bug, an even bleed reads as a crop.
+        // NEVER crop sideways when there is room. The frame grows to hold the
+        // new name, and max-width scales the whole mark down uniformly if the
+        // footer is narrower than that — smaller type, every letter present,
+        // and the mark still centred in the space it has. (The bottom crop,
+        // which is the reference's own, comes from the frame's height and is
+        // untouched by this.)
         try {
           var dvb = (svg.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
           if (dvb.length !== 4) return;
           var db = t.getBBox();
           if (!db.width) return;
-          var room = dvb[2] * 1.06;              // a sliver of bleed each side
-          var fs = parseFloat(t.getAttribute("font-size") || "0");
-          if (db.width > room && fs > 0) {
-            t.setAttribute("font-size", String(fs * (room / db.width)));
-            db = t.getBBox();
+          var inset = Math.max(0, parseFloat(t.getAttribute("x") || dvb[0]) - dvb[0]);
+          var need = (db.x - dvb[0]) + db.width + inset;
+          if (need > dvb[2]) {
+            svg.setAttribute("viewBox", dvb[0] + " " + dvb[1] + " " + need + " " + dvb[3]);
+            if (box.height > 2) svg.style.width = (box.height * (need / dvb[3])) + "px";
           }
-          if (db.width > dvb[2] * 0.98) {
-            t.setAttribute("text-anchor", "middle");
-            t.setAttribute("x", String(dvb[0] + dvb[2] / 2));
-          }
+          svg.style.maxWidth = "100%";
         } catch (e) { }
         return;
       }
@@ -404,18 +422,12 @@ Know exactly who to reach out to. Accurate, verified LinkedIn leads, tailored to
       var fo = svg.querySelector("foreignObject");
       var room = fo ? parseFloat(fo.getAttribute("width") || "0") : 0;
       if (!room) return;
-      var bleed = room * 1.06;
-      for (var i = 0; i < 12 && el.scrollWidth > bleed + 1; i++) {
+      el.style.whiteSpace = "nowrap";
+      el.style.textAlign = "center";
+      for (var i = 0; i < 14 && el.scrollWidth > room; i++) {
         var fs = parseFloat(getComputedStyle(el).fontSize);
         if (!fs) break;
-        el.style.fontSize = (fs * Math.max(0.8, bleed / el.scrollWidth)) + "px";
-      }
-      // Centre it so the overhang trims both ends evenly.
-      if (el.scrollWidth > room * 0.98) {
-        el.style.whiteSpace = "nowrap";
-        el.style.width = "max-content";
-        el.style.marginLeft = "50%";
-        el.style.transform = "translateX(-50%)";
+        el.style.fontSize = (fs * Math.max(0.78, room / el.scrollWidth)) + "px";
       }
     });
 
@@ -454,9 +466,44 @@ Know exactly who to reach out to. Accurate, verified LinkedIn leads, tailored to
       el.style.maskRepeat = el.style.webkitMaskRepeat = "no-repeat";
       el.style.maskSize = el.style.webkitMaskSize = "100% 100%";
       el.style.maskPosition = el.style.webkitMaskPosition = "left center";
-      // Same height as the reference's mark, width as the new name needs.
-      el.style.height = boxH + "px";
-      el.style.width = (boxH * (bb.width / bb.height)) + "px";
+      // Same height as the reference's mark, width as the new name needs —
+      // but never past the edge of the screen. getmitra.com's mark starts at
+      // x=620 inside a 660px parent with overflow visible, so the width the
+      // new name wanted put 328px of "Peekshifts" off the right of a 1440px
+      // window and the clone read "Peeks". Clamp the width to the room there
+      // actually is and take the height down with it, so the letterforms
+      // stay the shape the reference drew.
+      var wantW = boxH * (bb.width / bb.height);
+      var mb = el.getBoundingClientRect();
+      var lim = document.documentElement.clientWidth;
+      for (var a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+        var ov = getComputedStyle(a);
+        if (/hidden|clip|scroll|auto/.test(ov.overflowX + ov.overflow)) {
+          lim = a.getBoundingClientRect().right;
+          break;
+        }
+      }
+      var maskRoom = Math.max(40, Math.floor(lim - mb.left - 16));
+      // Shrinking is the LAST resort. getmitra.com's "Mitra" is cut off by the
+      // footer's bottom edge — that crop is the design — and scaling the mark
+      // down to make a longer name fit sideways throws it away. There are
+      // 600-odd empty pixels to the mark's left, so slide into those first,
+      // which is the move a real rebrand would make, and keep the reference's
+      // size and its bottom crop intact.
+      var shift = 0;
+      if (wantW > maskRoom) {
+        var stage = el.closest("[data-fidelity-subject]") || document.body;
+        var leftFloor = stage.getBoundingClientRect().left + 24;
+        shift = Math.min(wantW - maskRoom, Math.max(0, mb.left - leftFloor));
+        if (shift > 0) {
+          var had = el.style.transform || "";
+          el.style.transform = (had ? had + " " : "") + "translateX(" + (-shift) + "px)";
+          maskRoom += shift;
+        }
+      }
+      var scale = wantW > maskRoom ? maskRoom / wantW : 1;
+      el.style.height = (boxH * scale) + "px";
+      el.style.width = (wantW * scale) + "px";
       el.style.aspectRatio = "auto";
     });
 
@@ -491,7 +538,13 @@ Know exactly who to reach out to. Accurate, verified LinkedIn leads, tailored to
           break;
         }
       }
-      var room = Math.max(boxW, Math.floor(edge - eb.left - 16));
+      // What is actually on screen, NOT the reference's own box. boxW was cut
+      // to the REFERENCE's name: keeping it as a floor sliced baseten's small
+      // mark in half (91px of box, 178px of word) and pushed its giant one
+      // 300px off a 1100px window, because the loop below saw "enough room".
+      var room = Math.max(40, Math.floor(edge - eb.left - 16));
+      el.style.width = "auto";
+      el.style.maxWidth = room + "px";
       el.style.fontSize = size + "px";
       var rng = document.createRange();
       rng.selectNodeContents(el);
@@ -506,8 +559,66 @@ Know exactly who to reach out to. Accurate, verified LinkedIn leads, tailored to
         el.style.fontSize = size + "px";
       }
     });
+    // LAST: sit the new letters where the reference's letters sat.
+    //
+    // Every branch above fits the name INSIDE the mark's box and stops there,
+    // which assumes the new type fills the box the way the old type did. It
+    // does not — descender depth is a property of the typeface. getmitra.com's
+    // "Mitra" is cut flush by the footer's bottom edge and good-fella's word
+    // all but touches it, while ours floated well above both. So measure the
+    // ink that actually got drawn and drop it until its bottom lands on the
+    // box bottom: where the reference clipped, this clips too.
+    document.querySelectorAll("[data-wordmark]").forEach(function (el) {
+      var ink = el.querySelector('[data-brand="company"]');
+      if (!ink || !ink.getBoundingClientRect) return;
+      var box = el.getBoundingClientRect();
+      var ib = ink.getBoundingClientRect();
+      if (!ib.height || box.height < 90) return;   // display marks only
+      var dy = box.bottom - ib.bottom;
+      if (Math.abs(dy) < 1.5) return;
+      if (ink.namespaceURI === "http://www.w3.org/2000/svg") {
+        // SVG user units, not screen pixels: the frame is scaled.
+        var vb = (el.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+        var k = (vb.length === 4 && box.height) ? vb[3] / box.height : 1;
+        ink.setAttribute("transform", "translate(0," + (dy * k) + ")");
+      } else {
+        var had = ink.style.transform || "";
+        ink.style.transform = (had ? had + " " : "") + "translateY(" + dy + "px)";
+      }
+    });
+
+    // A .fl-wordmark span holds its name as plain text, so it has no inner
+    // [data-brand] node for the pass above to measure — joinarlo.com's word
+    // kept a band of empty footer under it. Measure the text itself.
+    document.querySelectorAll(".fl-wordmark").forEach(function (el) {
+      var box = el.getBoundingClientRect();
+      if (box.height < 90) return;
+      var rng = document.createRange();
+      rng.selectNodeContents(el);
+      var ib = rng.getBoundingClientRect();
+      if (!ib.height) return;
+      var dy = box.bottom - ib.bottom;
+      if (Math.abs(dy) < 1.5) return;
+      var had = el.style.transform || "";
+      el.style.transform = (had ? had + " " : "") + "translateY(" + dy + "px)";
+    });
+
     document.documentElement.setAttribute("data-branded", "1");
+    window.__flBrand = b;
   };
+
+  /* Fitting a wordmark means MEASURING it, and the measurement only holds for
+     the font and the window it was taken in. The webfont settles after the
+     first pass and the frame is whatever width the browser is, so a name
+     fitted at load came out overflowing a moment later. */
+  var refit = null;
+  function reflow() {
+    if (!window.__flBrand) return;
+    clearTimeout(refit);
+    refit = setTimeout(function () { window.applyBrand(window.__flBrand); }, 60);
+  }
+  window.addEventListener("resize", reflow);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reflow);
   /* A clone opened on its own still has to look like something, so it brands
      itself with the defaults rather than showing raw {{COMPANY}} braces. */
   window.applyBrand({ company: "Acme", tagline: "The one line that says what it does.",

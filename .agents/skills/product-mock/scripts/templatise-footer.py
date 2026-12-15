@@ -144,46 +144,64 @@ def saturation(rgb):
     return 0 if mx == 0 else (mx - mn) / mx
 
 
-def map_colours(colours, footer_bg):
-    """Assign each measured colour a token by the job it does.
+def to_hex(value):
+    """rgb()/rgba() as the hex a :root default is normally written in.
 
-    Ground is the footer's own surface. Ink is the text colour nearest maximum
-    contrast with it; ink-2 the next most used text colour. A line colour is
-    anything doing border duty. An accent is a saturated colour that is none of
-    the above — the one colour a footer is allowed to shout with.
+    A colour carrying real transparency keeps its original form — flattening it
+    to hex would silently drop the alpha and paint a see-through overlay solid.
     """
-    mapping = {}
+    rgb = parse(value)
+    if not rgb:
+        return None
+    r, g, b, a = rgb
+    if a is not None and a < 0.999:
+        return value.strip()
+    return "#%02x%02x%02x" % (int(round(r)), int(round(g)), int(round(b)))
+
+
+def map_colours(colours, footer_bg):
+    """Give every distinct colour its OWN variable, defaulting to its own value.
+
+    This used to sort colours into six roles — ground, ground-2, ink, ink-2,
+    line, accent — and rewrite every measured colour as one of those. On a
+    footer with six colours that is tidy. On withotter.com, which has
+    fourteen, it was destruction: the dark green card and the mint accent both
+    became --ink-2, the heading colour became --ink, which resolved to white,
+    and the result was white text on a mint card where the reference has white
+    on dark green. The footer was unreadable and the cause was the templating,
+    not the copying.
+
+    One variable per colour keeps the reference's design intact and still gives
+    a brand guide exactly what it needs: a one-to-one list to map across. The
+    role is recorded as a comment beside each so whoever maps them knows what
+    each one does.
+    """
+    mapping, roles = {}, {}
     bg = parse(footer_bg) or (255, 255, 255, 1)
-    if footer_bg and footer_bg.strip() not in ("rgba(0, 0, 0, 0)", "transparent"):
-        mapping[footer_bg.strip()] = "--ground"
 
-    texts = [c for c in colours if c["role"] == "text" and c["value"].strip() not in mapping]
-    texts.sort(key=lambda c: -contrast(parse(c["value"]) or (0, 0, 0, 1), bg))
-    if texts:
-        mapping[texts[0]["value"].strip()] = "--ink"
-    for c in texts[1:]:
-        rgb = parse(c["value"])
-        # An accent is a colour a footer SHOUTS with, so it has to be both
-        # saturated and legible on the ground. rgb(19,30,64) is 0.70 saturated
-        # and invisible on a near-black footer — it was reading as an accent on
-        # saturation alone, which is how a background colour got that token.
-        if (rgb and saturation(rgb) > 0.45 and contrast(rgb, bg) >= 3.0
-                and "--accent" not in mapping.values()):
-            mapping[c["value"].strip()] = "--accent"
-        else:
-            mapping[c["value"].strip()] = "--ink-2"
+    # Every measured colour gets a plain numbered variable. --ground is NOT
+    # handed out here: it names the surface the footer sits on, and when a
+    # footer's own background is transparent the most-used colour is its TEXT —
+    # which is how pengon.dev, a deep blue footer, ended up with a white ground
+    # and white type on it.
+    ordered = []
+    fb = (footer_bg or "").strip()
+    if fb and fb not in ("rgba(0, 0, 0, 0)", "transparent"):
+        ordered.append({"value": fb, "role": "the footer's own surface", "n": 10 ** 6})
+    for c in sorted(colours, key=lambda c: -c.get("n", 0)):
+        if c["value"].strip() not in [o["value"] for o in ordered]:
+            ordered.append(c)
 
-    for c in colours:
-        v = c["value"].strip()
-        if v in mapping:
-            continue
-        if c["role"] == "line":
-            mapping[v] = "--line"
-        elif c["role"] == "bg":
-            mapping[v] = "--ground-2"
-        else:
-            mapping[v] = "--ink-2"
-    return mapping
+    for i, c in enumerate(ordered):
+        value = c["value"].strip()
+        token = f"--c{i + 1}"
+        mapping[value] = token
+        rgb = parse(value)
+        note = c.get("role", "colour")
+        if rgb and contrast(rgb, bg) >= 4.5 and note == "text":
+            note = "text (passes contrast on the ground)"
+        roles[token] = note
+    return mapping, roles
 
 
 def hexify(css, mapping):
@@ -350,25 +368,70 @@ BRAND_SCRIPT = """
     // SVG wordmark: the <text> replaced outlined letterforms, so the viewBox
     // has to follow the new name's measured advance width or the glyphs are
     // squeezed into the old name's proportions.
+    // A giant display wordmark KEEPS its frame and crops, the way cooldock's
+    // and vansita's do on the live sites. A small logo in a row of links must
+    // not: "Peekshifts" in luffu.com's frame, built for "Luffu", came out as
+    // "Acl". So the small ones grow sideways — height held, never shrunk,
+    // which is the move a real rebrand would make.
     document.querySelectorAll('svg[data-wordmark="svg"]').forEach(function (svg) {
       var t = svg.querySelector('[data-brand="company"]');
       if (!t || !t.getBBox) return;
+      var box = svg.getBoundingClientRect();
+      if (box.height > 90 || box.width > window.innerWidth * 0.45) {
+        // NEVER crop sideways when there is room. The frame grows to hold the
+        // new name, and max-width scales the whole mark down uniformly if the
+        // footer is narrower than that — smaller type, every letter present,
+        // and the mark still centred in the space it has. (The bottom crop,
+        // which is the reference's own, comes from the frame's height and is
+        // untouched by this.)
+        try {
+          var dvb = (svg.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+          if (dvb.length !== 4) return;
+          var db = t.getBBox();
+          if (!db.width) return;
+          var inset = Math.max(0, parseFloat(t.getAttribute("x") || dvb[0]) - dvb[0]);
+          var need = (db.x - dvb[0]) + db.width + inset;
+          if (need > dvb[2]) {
+            svg.setAttribute("viewBox", dvb[0] + " " + dvb[1] + " " + need + " " + dvb[3]);
+            if (box.height > 2) svg.style.width = (box.height * (need / dvb[3])) + "px";
+          }
+          svg.style.maxWidth = "100%";
+        } catch (e) { }
+        return;
+      }
       try {
         var bb = t.getBBox();
         if (!bb.width || !bb.height) return;
-        var pad = bb.height * 0.06;
-        svg.setAttribute("viewBox",
-          (bb.x - pad) + " " + (bb.y - pad) + " " +
-          (bb.width + pad * 2) + " " + (bb.height + pad * 2));
-        // Keep the mark's height, let the box take the width the name needs.
-        var h = svg.getBoundingClientRect().height;
-        if (h > 2) svg.style.width = (h * ((bb.width + pad * 2) / (bb.height + pad * 2))) + "px";
+        var vb = (svg.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+        if (vb.length !== 4) return;
+        var need = (bb.x + bb.width) + vb[3] * 0.06;
+        if (need <= vb[2]) return;                       // the name already fits
+        svg.setAttribute("viewBox", vb[0] + " " + vb[1] + " " + need + " " + vb[3]);
+        if (box.height > 2) svg.style.width = (box.height * (need / vb[3])) + "px";
       } catch (e) { /* a detached svg cannot be measured */ }
     });
 
     // Mask wordmark: the box behind it — its gradient, its animation — is left
     // exactly as the reference wrote it. Only the mask is rebuilt, from the new
     // name set as SVG text, so the effect shows through the new letters.
+    // cooldock.app's word is an HTML <p> in a <foreignObject>, sized in CSS,
+    // so it overflows rather than scaling. Same rule: shrink it until the
+    // whole name is on screen.
+    document.querySelectorAll('svg[data-wordmark="svg-html"]').forEach(function (svg) {
+      var el = svg.querySelector('[data-brand="company"]');
+      if (!el) return;
+      var fo = svg.querySelector("foreignObject");
+      var room = fo ? parseFloat(fo.getAttribute("width") || "0") : 0;
+      if (!room) return;
+      el.style.whiteSpace = "nowrap";
+      el.style.textAlign = "center";
+      for (var i = 0; i < 14 && el.scrollWidth > room; i++) {
+        var fs = parseFloat(getComputedStyle(el).fontSize);
+        if (!fs) break;
+        el.style.fontSize = (fs * Math.max(0.78, room / el.scrollWidth)) + "px";
+      }
+    });
+
     document.querySelectorAll('[data-wordmark="mask"]').forEach(function (el) {
       var name = (b.company || "Company");
       var box = (el.getAttribute("data-brand-box") || "0x0").split("x").map(Number);
@@ -404,9 +467,44 @@ BRAND_SCRIPT = """
       el.style.maskRepeat = el.style.webkitMaskRepeat = "no-repeat";
       el.style.maskSize = el.style.webkitMaskSize = "100% 100%";
       el.style.maskPosition = el.style.webkitMaskPosition = "left center";
-      // Same height as the reference's mark, width as the new name needs.
-      el.style.height = boxH + "px";
-      el.style.width = (boxH * (bb.width / bb.height)) + "px";
+      // Same height as the reference's mark, width as the new name needs —
+      // but never past the edge of the screen. getmitra.com's mark starts at
+      // x=620 inside a 660px parent with overflow visible, so the width the
+      // new name wanted put 328px of "Peekshifts" off the right of a 1440px
+      // window and the clone read "Peeks". Clamp the width to the room there
+      // actually is and take the height down with it, so the letterforms
+      // stay the shape the reference drew.
+      var wantW = boxH * (bb.width / bb.height);
+      var mb = el.getBoundingClientRect();
+      var lim = document.documentElement.clientWidth;
+      for (var a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+        var ov = getComputedStyle(a);
+        if (/hidden|clip|scroll|auto/.test(ov.overflowX + ov.overflow)) {
+          lim = a.getBoundingClientRect().right;
+          break;
+        }
+      }
+      var maskRoom = Math.max(40, Math.floor(lim - mb.left - 16));
+      // Shrinking is the LAST resort. getmitra.com's "Mitra" is cut off by the
+      // footer's bottom edge — that crop is the design — and scaling the mark
+      // down to make a longer name fit sideways throws it away. There are
+      // 600-odd empty pixels to the mark's left, so slide into those first,
+      // which is the move a real rebrand would make, and keep the reference's
+      // size and its bottom crop intact.
+      var shift = 0;
+      if (wantW > maskRoom) {
+        var stage = el.closest("[data-fidelity-subject]") || document.body;
+        var leftFloor = stage.getBoundingClientRect().left + 24;
+        shift = Math.min(wantW - maskRoom, Math.max(0, mb.left - leftFloor));
+        if (shift > 0) {
+          var had = el.style.transform || "";
+          el.style.transform = (had ? had + " " : "") + "translateX(" + (-shift) + "px)";
+          maskRoom += shift;
+        }
+      }
+      var scale = wantW > maskRoom ? maskRoom / wantW : 1;
+      el.style.height = (boxH * scale) + "px";
+      el.style.width = (wantW * scale) + "px";
       el.style.aspectRatio = "auto";
     });
 
@@ -441,7 +539,13 @@ BRAND_SCRIPT = """
           break;
         }
       }
-      var room = Math.max(boxW, Math.floor(edge - eb.left - 16));
+      // What is actually on screen, NOT the reference's own box. boxW was cut
+      // to the REFERENCE's name: keeping it as a floor sliced baseten's small
+      // mark in half (91px of box, 178px of word) and pushed its giant one
+      // 300px off a 1100px window, because the loop below saw "enough room".
+      var room = Math.max(40, Math.floor(edge - eb.left - 16));
+      el.style.width = "auto";
+      el.style.maxWidth = room + "px";
       el.style.fontSize = size + "px";
       var rng = document.createRange();
       rng.selectNodeContents(el);
@@ -456,11 +560,69 @@ BRAND_SCRIPT = """
         el.style.fontSize = size + "px";
       }
     });
+    // LAST: sit the new letters where the reference's letters sat.
+    //
+    // Every branch above fits the name INSIDE the mark's box and stops there,
+    // which assumes the new type fills the box the way the old type did. It
+    // does not — descender depth is a property of the typeface. getmitra.com's
+    // "Mitra" is cut flush by the footer's bottom edge and good-fella's word
+    // all but touches it, while ours floated well above both. So measure the
+    // ink that actually got drawn and drop it until its bottom lands on the
+    // box bottom: where the reference clipped, this clips too.
+    document.querySelectorAll("[data-wordmark]").forEach(function (el) {
+      var ink = el.querySelector('[data-brand="company"]');
+      if (!ink || !ink.getBoundingClientRect) return;
+      var box = el.getBoundingClientRect();
+      var ib = ink.getBoundingClientRect();
+      if (!ib.height || box.height < 90) return;   // display marks only
+      var dy = box.bottom - ib.bottom;
+      if (Math.abs(dy) < 1.5) return;
+      if (ink.namespaceURI === "http://www.w3.org/2000/svg") {
+        // SVG user units, not screen pixels: the frame is scaled.
+        var vb = (el.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+        var k = (vb.length === 4 && box.height) ? vb[3] / box.height : 1;
+        ink.setAttribute("transform", "translate(0," + (dy * k) + ")");
+      } else {
+        var had = ink.style.transform || "";
+        ink.style.transform = (had ? had + " " : "") + "translateY(" + dy + "px)";
+      }
+    });
+
+    // A .fl-wordmark span holds its name as plain text, so it has no inner
+    // [data-brand] node for the pass above to measure — joinarlo.com's word
+    // kept a band of empty footer under it. Measure the text itself.
+    document.querySelectorAll(".fl-wordmark").forEach(function (el) {
+      var box = el.getBoundingClientRect();
+      if (box.height < 90) return;
+      var rng = document.createRange();
+      rng.selectNodeContents(el);
+      var ib = rng.getBoundingClientRect();
+      if (!ib.height) return;
+      var dy = box.bottom - ib.bottom;
+      if (Math.abs(dy) < 1.5) return;
+      var had = el.style.transform || "";
+      el.style.transform = (had ? had + " " : "") + "translateY(" + dy + "px)";
+    });
+
     document.documentElement.setAttribute("data-branded", "1");
+    window.__flBrand = b;
   };
+
+  /* Fitting a wordmark means MEASURING it, and the measurement only holds for
+     the font and the window it was taken in. The webfont settles after the
+     first pass and the frame is whatever width the browser is, so a name
+     fitted at load came out overflowing a moment later. */
+  var refit = null;
+  function reflow() {
+    if (!window.__flBrand) return;
+    clearTimeout(refit);
+    refit = setTimeout(function () { window.applyBrand(window.__flBrand); }, 60);
+  }
+  window.addEventListener("resize", reflow);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reflow);
   /* A clone opened on its own still has to look like something, so it brands
      itself with the defaults rather than showing raw {{COMPANY}} braces. */
-  window.applyBrand({ company: "Acme", tagline: "The one line that says what it does.",
+  window.applyBrand({ company: "Acme", tagline: __DEFAULT_TAGLINE__,
                       domain: "acme.com" });
 })();
 </script>
@@ -519,14 +681,16 @@ def slot_embedded_art(css):
         n += 1
         # A custom property gets the slot outline too: we cannot see where it
         # is consumed, and a frame is honest as either a mask or a background.
+        # A mask is a SHAPE, not a picture: replacing it with a grey frame
+        # deleted withotter.com's blobs and left hard rectangles.
         if MASKY.search(prop) or prop.startswith("--"):
-            return f"{prop}{colon}{SLOT_SHAPE}"
+            return f"{prop}{colon}var(--img-ground, {value.strip()})"
         # Keep a gradient if the declaration also has one; it is a colour
         # instruction, not a picture, and its stops are already tokenised.
         grad = re.search(r'(?:linear|radial|conic)-gradient\([^;}]*\)', value)
         if grad:
             return f"{prop}{colon}{grad.group(0)}"
-        return f"{prop}{colon}var(--img-ground, none)"
+        return f"{prop}{colon}var(--img-ground, {value.strip()})"
 
     out, skipped = [], 0
     for chunk in re.split(r'(@font-face\s*\{[^}]*\})', css):
@@ -557,7 +721,51 @@ def main():
 
     d["_rawCss"] = d["css"]
     d["_rawKeyframes"] = list(d.get("keyframes", []))
-    mapping = map_colours(d["colours"], d.get("footerBg", ""))
+    mapping, colour_roles = map_colours(d["colours"], d.get("footerBg", ""))
+
+    # THE DEFAULTS ARE THE REFERENCE'S OWN VALUES.
+    #
+    # The point of the library is "this footer, as my company" — the reference's
+    # design with one thing changed. Defaulting every clone to one house palette
+    # answered a different question: it showed baba's LAYOUT wearing a cream
+    # ground and Georgia, when baba is blue and teal and sets its type in a
+    # grotesk. Fourteen footers all came out looking like each other instead of
+    # like themselves, and the one visible change — the name — was lost among a
+    # dozen invisible ones.
+    #
+    # The values stay tokens, so a brand guide still overrides them one to one.
+    # They just start where the reference had them.
+    ref_tokens = {}
+    # The ground is the footer's own background, or the page's when the footer
+    # is transparent — never whichever colour happens to be most common.
+    for candidate in (d.get("footerBg", ""), d.get("bodyBg", "")):
+        v = (candidate or "").strip()
+        if v and v not in ("rgba(0, 0, 0, 0)", "transparent"):
+            ref_tokens["--ground"] = to_hex(v) or v
+            break
+    for value, token in mapping.items():
+        # First writer wins: map_colours assigns in order of importance, so the
+        # ground's actual ground beats a later colour that shares its token.
+        ref_tokens.setdefault(token, to_hex(value) or value)
+    ref_faces = {}
+    fams = [f for f in d.get("fonts", []) if f and f.strip()]
+    body_font = d.get("bodyFont") or (fams[0] if fams else None)
+    display_font = d.get("displayFont") or body_font
+    # Prefer the reference's own stack, fallbacks and all. Appending our own
+    # generic changed what the clone falls back TO, which is the part that
+    # actually renders whenever the webfont does not load — and it does not
+    # load often, since the faces are usually served from somewhere the clone
+    # cannot reach.
+    body_stack = (d.get("bodyFontStack") or "").strip()
+    display_stack = (d.get("displayFontStack") or "").strip()
+    if body_stack:
+        ref_faces["--sans"] = body_stack
+    elif body_font:
+        ref_faces["--sans"] = f"{body_font}, system-ui, sans-serif"
+    if display_stack:
+        ref_faces["--display"] = display_stack
+    elif display_font:
+        ref_faces["--display"] = f"{display_font}, Georgia, serif"
     css = hexify(css, mapping)
     html = hexify(html, mapping)   # inline style attributes carry colours too
     ground = parse(d.get("footerBg", "")) or (255, 255, 255, 1)
@@ -578,9 +786,23 @@ def main():
     # visible; this catches a name left in an attribute (alt, aria-label, title).
     replaced_name = html.count("{{COMPANY}}")
     if brand:
+        # An ADDRESS is not a name. leedlime.com's mark and its landscape
+        # painting are served from its own host, and renaming inside the url
+        # turned them into https://{{COMPANY}}.com/logo.svg — a request to a
+        # domain that does not exist. The pictures were in the file all along
+        # and neither one could load.
+        urls = []
+
+        def stash(m):
+            urls.append(m.group(0))
+            return f"\x00URL{len(urls) - 1}\x00"
+
+        html = re.sub(r'\s(?:src|srcset|href|xlink:href|poster|data-src|'
+                      r'data-srcset|imagesrcset)\s*=\s*"[^"]*"', stash, html)
         pat = re.compile(re.escape(brand), re.I)
         html, extra = pat.subn("{{COMPANY}}", html)
         replaced_name += extra
+        html = re.sub(r"\x00URL(\d+)\x00", lambda m: urls[int(m.group(1))], html)
 
     # --- images become slots -------------------------------------------------
     # A slot keeps the measured box so the composition is unchanged, and shows
@@ -610,7 +832,20 @@ def main():
                 f'role="img" aria-label="{alt.group(1) if alt else "image"}">'
                 '</span>')
 
-    html, n_img = re.subn(r"<img\b[^>]*>", slot, html)
+    # An <img> KEEPS its picture and is only marked as a slot. Blanking it to
+    # an empty span took leedlime.com's landscape painting, pengon.dev's
+    # halftone clouds and its QUAD STUDIO logo, luffu.com's clover and
+    # withotter.com's otter mark off their footers in one stroke, which is most
+    # of why the clones stopped looking like the references. The brand guide
+    # overrides the source through the slot; until it does, the reference's own
+    # picture is what shows — so these clones load images from the reference's
+    # servers.
+    def keep_image(m):
+        tag = m.group(0)
+        if "data-slot=" in tag:
+            return tag
+        return tag[:-1].rstrip("/") + ' data-slot="image">'
+    html, n_img = re.subn(r"<img\b[^>]*>", keep_image, html)
     # Media elements are pictures too. leedlime.com embedded an <iframe> status
     # badge from betteruptime and cooldock.app a <video> whose sources sat in
     # data- attributes; both shipped live, pulling from someone else's server
@@ -621,15 +856,27 @@ def main():
     n_img += n_media
     # An external url hiding in any attribute — data-video-src, data-bg,
     # poster, content — is the same leak wearing a different name.
-    html = re.sub(r'\s[\w:-]+\s*=\s*"(?:https?:)?//[^"]*"', "", html)
+    # Strip absolute-url attributes, but NOT the ones that paint. Blanking
+    # src/srcset took pengon.dev's halftone clouds and its QUAD STUDIO logo off
+    # the footer and left a plain gradient, and took the "otter" mark off
+    # withotter.com's card. A picture is part of the footer being copied; the
+    # brand-guide swap is a DEFAULT to override, not a deletion up front.
+    PAINTS = ("src", "srcset", "href", "xlink:href", "poster", "data-src",
+              "data-srcset", "imagesrcset")
+    html = re.sub(r'\s([\w:-]+)\s*=\s*"((?:https?:)?//[^"]*)"',
+                  lambda m: m.group(0) if m.group(1).lower() in PAINTS else "",
+                  html)
     # Embedded vector artwork first: it has to be caught BEFORE the CDN sweep
     # below, which only matches http urls and would leave a data: URI untouched.
     css, n_art = slot_embedded_art(css)
 
     # background-image urls point at the reference's CDN; blank them to a token
-    css, n_bg = re.subn(r"background-image\s*:\s*url\(\s*(['\"]?)(?!data:)[^)]*\)",
-                        "background-image: var(--img-ground, none)", css)
-    html = re.sub(r"url\((['\"]?)(https?:)?//[^)]*\1\)", "var(--img-ground, none)", html)
+    # The token comes FIRST and the reference's own picture is its fallback, so
+    # the clone looks like the reference until a brand guide fills --img-ground.
+    css, n_bg = re.subn(r"background-image\s*:\s*(url\(\s*(?:['\"]?)(?!data:)[^)]*\))",
+                        r"background-image: var(--img-ground, \1)", css)
+    html = re.sub(r"(url\((?:['\"]?)(?:https?:)?//[^)]*\))",
+                  r"var(--img-ground, \1)", html)
 
     # --- fonts ----------------------------------------------------------------
     css = re.sub(r"font-family\s*:\s*[^;}]+", "font-family: var(--sans)", css)
@@ -667,7 +914,70 @@ def main():
     # against a 500px footer, which the diff dutifully reported as ~100%
     # different on every site. A number that large is nearly always two
     # pictures of different things.
-    html = re.sub(r"^(\s*<[a-zA-Z][\w-]*)", r"\1 data-fidelity-subject", html, count=1)
+    defs_block = d.get("defs", "") or ""
+    # The picture the footer was designed against, as the ground's default.
+    page_ground = (d.get("pageGround") or "").strip()
+    ground_layer = (
+        f"background-image: var(--img-ground, {page_ground});"
+        " background-size: cover; background-position: center bottom;"
+        if page_ground else "")
+    # The slot's default is the reference's OWN sentence, for the same reason
+    # the colour tokens default to its own colours: a clone should read as the
+    # footer it was taken from until a project fills it in. An invented line put
+    # "The one line that says what it does." where withotter.com states what it
+    # actually offers.
+    default_tagline = json.dumps(d.get("refTagline") or
+                                 "The one line that says what it does.")
+    brand_script = BRAND_SCRIPT.replace("__DEFAULT_TAGLINE__", default_tagline)
+    if not (d.get("backdrop") or []):
+        html = re.sub(r"^(\s*<[a-zA-Z][\w-]*)", r"\1 data-fidelity-subject", html, count=1)
+
+    # The page-level layers that paint across the band — getmitra.com's
+    # aurora, cooldock.app's scene. Each one is the reference's OWN markup,
+    # carried over with the CSS rules that match it, and placed at the offset
+    # it was measured at. Nothing here styles it: rebuilding these from a few
+    # computed values is what made the aurora read as a chopped band.
+    def backdrop_html(items):
+        parts = []
+        for it in items or []:
+            inner = it.get("html") or ""
+            if not inner:
+                continue
+            css = ["position:absolute",
+                   f'left:{it["left"]}px', f'top:{it["top"]}px',
+                   f'width:{it["w"]}px', f'height:{it["h"]}px',
+                   "z-index:0", "pointer-events:none"]
+            parts.append(f'<div class="fl-backdrop" data-slot="ground" '
+                         f'aria-hidden="true" style="{";".join(css)}">{inner}</div>')
+        return "".join(parts)
+
+    items = d.get("backdrop") or []
+    # How far the layers reach ABOVE the footer, in full. Measured on
+    # getmitra.com: the video sits at top -518 with height 741, and the
+    # footer's own background is opaque rgb(255,234,223) and paints over the
+    # 223px of overlap — so what a person sees is the whole 518px strip, cut
+    # crisply at the footer's top edge. Capping that at 240 showed a third of
+    # the picture and lost the sky-to-peach part, which is the band that read
+    # as "chopped".
+    rise = 0
+    for it in items:
+        reach = min(int(it.get("top", 0)), int(it.get("vtop", it.get("top", 0))))
+        if reach < 0:
+            rise = max(rise, -reach)
+    rise = max(0, min(640, rise))
+    if rise:
+        for it in items:
+            it["top"] = int(it.get("top", 0)) + rise
+
+    back = backdrop_html(items)
+    if back:
+        # Behind the footer, not inside it: the footer's own ground does the
+        # cropping, exactly as it does on the live page. The wrapper only
+        # makes room for the strip that rises past the top edge.
+        html = re.sub(r"^(\s*<[a-zA-Z][\w-]*)", r"\1 data-footer-body", html, count=1)
+        html = (f'<div data-fidelity-subject data-has-backdrop '
+                f'style="position:relative;padding-top:{rise}px">' +
+                back.replace("\\", "\\\\") + html + "</div>")
 
     # No scoping. Each clone is its own document in its own iframe, so the
     # reference's selectors run exactly as written — which is the point of
@@ -680,6 +990,21 @@ def main():
         f'{" class=" + chr(34) + c["cls"] + chr(34) if c["cls"] else ""}>'
         for c in chain)
     close_tags = "".join(f'</{c["tag"]}>' for c in reversed(chain))
+
+    # The reference's measured values first, the house palette only where the
+    # reference had nothing to say.
+    HOUSE = {"--ground": "#f2f1e9",
+             "--sans": "system-ui, sans-serif", "--display": "Georgia, serif"}
+    merged = dict(HOUSE)
+    # A footer with a transparent background has no ground of its own — it sits
+    # on the page's. Without this, five of fourteen footers kept the house cream
+    # and went on looking like each other rather than like themselves.
+    merged.update({k: v for k, v in ref_tokens.items() if v})
+    merged.update({k: v for k, v in ref_faces.items() if v})
+    def _line(k, v):
+        note = colour_roles.get(k)
+        return f"  {k}: {v};" + (f"  /* {note} */" if note else "")
+    root_block = "\n".join(_line(k, v) for k, v in merged.items())
 
     out = f"""<!doctype html>
 <!-- cloned from {d.get('_url', 'the reference')} · {d['box']['w']}x{d['box']['h']}
@@ -696,17 +1021,38 @@ def main():
 <meta name="fl-live-url" content="{html_escape(d.get('_url', ''))}">
 <style>
 :root {{
-  --ground: #f2f1e9; --ground-2: #faf9f2; --ink: #2c2623; --ink-2: #6e675c;
-  --line: #dbd9c9; --accent: #8d4a22;
-  --sans: system-ui, sans-serif; --display: Georgia, serif;
+{root_block}
 }}
-html, body {{ margin: 0; background: var(--ground); }}
+html, body {{ margin: 0; background: var(--ground); {ground_layer} }}
+[data-has-backdrop] {{ position: relative; }}
+.fl-backdrop {{ pointer-events: none; }}
+/* The wrapper holds the geometry measured on the live page; the copied nodes
+   fill it, because their own offsets are relative to a page that no longer
+   exists around them (without this the aurora sat 482px low). Resizing a node
+   moves the pivot of any rotation on it, so each one's transform-origin is
+   carried across in pixels at capture — see clone-footer.js. */
+.fl-backdrop > * {{
+  position: absolute !important; inset: 0 !important;
+  width: 100% !important; height: 100% !important; margin: 0 !important;
+  max-width: none !important; max-height: none !important; }}
+/* Only the group's own root is pinned. Its children lay themselves out, the
+   way they do on the live page — forcing them all to fill squashed
+   getmitra.com's 741px video into its 423px wrapper. */
+/* The layer has to sit over the footer's own background but under its
+   content. A negative z-index put the aurora BEHIND getmitra's peach ground
+   and it vanished; at the captured z-index it covered the link columns. So
+   lift the content instead and leave the layer at 0. */
+[data-has-backdrop] > *:not(.fl-backdrop) {{ position: relative; z-index: 1; }}
+[data-footer-body] {{ position: relative; }}
 .fl-wordmark {{ display: inline-flex; align-items: center; white-space: nowrap;
-  font-family: var(--display); color: var(--ink); font-weight: 600;
+  /* Colour, weight and any emboss come from the mark this replaced, carried
+     inline at clone time. Imposing a colour here painted vansita.design's
+     embossed cream wordmark solid black. */
+  font-family: var(--display); color: currentColor; font-weight: 600;
   letter-spacing: -0.02em; line-height: 1; overflow: visible; }}
 .fl-slot {{ display: inline-block; vertical-align: middle;
   width: calc(var(--slot-w, 24) * 1px); height: calc(var(--slot-h, 24) * 1px);
-  background: var(--img-ground, color-mix(in srgb, var(--ink) 12%, transparent));
+  background: var(--img-ground, color-mix(in srgb, currentColor 12%, transparent));
   border-radius: 4px; font-size: 0; color: transparent; }}
 </style>
 <style>
@@ -714,10 +1060,11 @@ html, body {{ margin: 0; background: var(--ground); }}
 {chr(10).join(d.get('keyframes', []))}
 </style></head>
 <body class="{d.get('bodyCls', '')}">{open_tags}
+{defs_block}
 {html}
 {close_tags}</body></html>
 """
-    out = out.replace("</body></html>", BRAND_SCRIPT + "</body></html>")
+    out = out.replace("</body></html>", brand_script + "</body></html>")
     dst.write_text(out)
 
     # The verification twin: same ancestors, same CSS, the reference's own
@@ -749,6 +1096,7 @@ html, body {{ margin: 0; background: var(--ground); }}
 </style></head>
 <body class="{d.get('bodyCls', '')}">
 <div style="height:{d.get('scrollLead', 0)}px" aria-hidden="true"></div>{open_tags}
+{defs_block}
 {raw_markup}
 {close_tags}</body></html>
 """

@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- cloned from https://getfernand.com · 1440x1381
+<!-- cloned from https://getfernand.com · 1440x417
      Everything client-specific is a variable:
        {{COMPANY}} {{DOMAIN}} {{TAGLINE}} {{IMAGE}}
        var(--ground|--ground-2|--ink|--ink-2|--line|--accent|--sans|--display)
@@ -9,33 +9,41 @@
 <!-- Where this footer was taken from on the live page, so a check can measure
      the same region instead of guessing at a <footer> tag that may not exist.
      Half these sites have no footer element; 39-bc.com's is a plain div. -->
-<meta name="fl-live-path" content="#__nuxt > div > div">
+<meta name="fl-live-path" content="#__nuxt > div > footer">
 <meta name="fl-live-url" content="https://getfernand.com">
 <style>
 :root {
-  --ground: #ffffff;
+  --ground: #151618;
   --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
   --display: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
-  --c1: #131e40;  /* text */
-  --c2: rgba(255, 255, 255, 0.5);  /* text (passes contrast on the ground) */
-  --c3: #1a2035;  /* text */
+  --c1: #151618;  /* the footer's own surface */
+  --c2: #131e40;  /* text */
+  --c3: rgba(255, 255, 255, 0.5);  /* text (passes contrast on the ground) */
   --c4: #ffffff;  /* text (passes contrast on the ground) */
-  --c5: #6f7b96;  /* text (passes contrast on the ground) */
-  --c6: #3a4154;  /* text */
-  --c7: rgba(18, 55, 105, 0.12);  /* line */
-  --c8: #000000;  /* text */
-  --c9: #8c8f9a;  /* text (passes contrast on the ground) */
-  --c10: #717583;  /* text (passes contrast on the ground) */
-  --c11: #3d4259;  /* bg */
-  --c12: #474a53;  /* text */
-  --c13: #f0fdf4;  /* bg */
-  --c14: #16a34a;  /* text (passes contrast on the ground) */
-  --c15: #9aa3b8;  /* text (passes contrast on the ground) */
-  --c16: #f0f1f6;  /* bg */
-  --c17: #151618;  /* bg */
-  --c18: rgba(255, 255, 255, 0.3);  /* text */
+  --c5: #000000;  /* text */
+  --c6: rgba(255, 255, 255, 0.3);  /* text */
 }
 html, body { margin: 0; background: var(--ground);  }
+[data-has-backdrop] { position: relative; }
+.fl-backdrop { pointer-events: none; }
+/* The wrapper holds the geometry measured on the live page; the copied nodes
+   fill it, because their own offsets are relative to a page that no longer
+   exists around them (without this the aurora sat 482px low). Resizing a node
+   moves the pivot of any rotation on it, so each one's transform-origin is
+   carried across in pixels at capture — see clone-footer.js. */
+.fl-backdrop > * {
+  position: absolute !important; inset: 0 !important;
+  width: 100% !important; height: 100% !important; margin: 0 !important;
+  max-width: none !important; max-height: none !important; }
+/* Only the group's own root is pinned. Its children lay themselves out, the
+   way they do on the live page — forcing them all to fill squashed
+   getmitra.com's 741px video into its 423px wrapper. */
+/* The layer has to sit over the footer's own background but under its
+   content. A negative z-index put the aurora BEHIND getmitra's peach ground
+   and it vanished; at the captured z-index it covered the link columns. So
+   lift the content instead and leave the layer at 0. */
+[data-has-backdrop] > *:not(.fl-backdrop) { position: relative; z-index: 1; }
+[data-footer-body] { position: relative; }
 .fl-wordmark { display: inline-flex; align-items: center; white-space: nowrap;
   /* Colour, weight and any emboss come from the mark this replaced, carried
      inline at clone time. Imposing a colour here painted vansita.design's
@@ -48,77 +56,49 @@ html, body { margin: 0; background: var(--ground);  }
   border-radius: 4px; font-size: 0; color: transparent; }
 </style>
 <style>
-a, body, div, footer, h2, h4, html, kbd, li, p, pre, section, span, ul { border: 0px; font: inherit; margin: 0px; padding: 0px; vertical-align: baseline; }
+a, body, div, footer, h4, html, li, ul { border: 0px; font: inherit; margin: 0px; padding: 0px; vertical-align: baseline; }
 body { line-height: 1; }
 a { text-decoration-skip-ink: auto; }
-button { outline: 0px; }
 ul { list-style: none; }
-kbd { font-family: var(--sans); font-size: 12px; }
-footer, section { display: block; }
+footer { display: block; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 *, ::after, ::before { box-sizing: border-box; }
 html { line-height: 1.15; tab-size: 4; text-size-adjust: 100%; }
 body { font-family: var(--sans); margin: 0px; }
-kbd, pre { font-family: var(--sans); font-size: 1em; }
-button { font-family: var(--sans); font-size: 100%; line-height: 1.15; margin: 0px; }
-button { text-transform: none; }
-[type="button"], button { appearance: button; }
 ::-webkit-inner-spin-button, ::-webkit-outer-spin-button { height: auto; }
 ::-webkit-search-decoration { appearance: none; }
 ::-webkit-file-upload-button { appearance: button; font: inherit; }
-:root { --white: var(--c4); --grey: var(--c15); --grey-light: var(--c16); --grey-medium: var(--c10); --grey-strong: var(--c11); --black: var(--c1); --blue: var(--c5); --blue-pale: var(--c16); --orange: var(--c2); --red: var(--c18); --red-pale: var(--c16); --green: var(--c14); --green-dark: var(--c14); --border: var(--c16); --border-strong: var(--c16); color-scheme: light; }
+:root { --white: var(--c4); --grey: var(--c3); --grey-light: var(--c4); --grey-medium: var(--c3); --grey-strong: var(--c6); --black: var(--c2); --blue: var(--c3); --blue-pale: var(--c4); --orange: var(--c3); --red: var(--c6); --red-pale: var(--c4); --green: var(--c6); --green-dark: var(--c3); --border: var(--c4); --border-strong: var(--c4); color-scheme: light; }
 .transit, a { transition: 0.75s cubic-bezier(0.19, 1, 0.22, 1); }
-.transit--slow, body, h2, h4 { transition: 1.5s cubic-bezier(0.19, 1, 0.22, 1); }
-.u--subtle { color: var(--c9); }
-.u--block { display: block; }
-.u--center { text-align: center; }
+.transit--slow, body, h4 { transition: 1.5s cubic-bezier(0.19, 1, 0.22, 1); }
+.u--subtle { color: var(--c3); }
 .u--flex { display: flex; }
 .u--flex-sb { justify-content: space-between; }
 .u--fs15 { font-size: 15px; }
 .u--mr60 { margin-right: 60px; }
 .u--mt12 { margin-top: 12px; }
-.u--mt32 { margin-top: 32px; }
-body { background: var(--c2); text-rendering: optimizelegibility; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; color: var(--c1); }
-section { position: relative; }
+body { background: var(--c3); text-rendering: optimizelegibility; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; color: var(--c2); }
 .wrapper { margin: 0px auto; max-width: 1330px; padding: 0px 20px; width: 100%; }
-h2 { color: var(--c3); font-size: 38px; font-weight: 400; line-height: 48px; }
-h2 { font-size: 30px; line-height: 38px; margin-bottom: 24px; text-wrap-style: balance; }
-.subtext { display: inline-block; font-size: 16px; line-height: 26px; max-width: 600px; text-wrap: balance; }
-li, p { text-wrap: pretty; }
-p { color: var(--c10); font-size: 15px; line-height: 22px; }
+li { text-wrap: pretty; }
 .footer__border { border-top: none; padding: 60px 0px 50px; }
-footer[role="contentinfo"] { background: var(--c17); position: relative; }
-footer[role="contentinfo"]::before { background: var(--c17); content: ""; height: 5px; left: 0px; position: absolute; right: 0px; top: -5px; }
-footer[role="contentinfo"] h4 { color: var(--c2); }
-footer[role="contentinfo"] a, footer[role="contentinfo"] ul li a { color: var(--c2); }
-footer[role="contentinfo"] a:hover, footer[role="contentinfo"] ul li a:hover { color: var(--c2); }
-footer[role="contentinfo"] .u--subtle { color: var(--c18); }
-.footer-cta__section { background-color: var(--c2); background-image: var(--img-ground, url("https://getfernand.com/images/footer/fernand-footer-calm.webp")); background-position: center bottom; background-repeat: no-repeat; background-size: 100%; display: block; overflow-x: clip; padding: 80px 24px 40%; }
-.footer-cta__content { align-items: center; display: flex; flex-direction: column; padding: 0px; }
-.footer-cta__content .subtext { max-width: 34em; text-wrap: balance; }
+footer[role="contentinfo"] { background: var(--c1); position: relative; }
+footer[role="contentinfo"]::before { background: var(--c1); content: ""; height: 5px; left: 0px; position: absolute; right: 0px; top: -5px; }
+footer[role="contentinfo"] h4 { color: var(--c3); }
+footer[role="contentinfo"] a, footer[role="contentinfo"] ul li a { color: var(--c3); }
+footer[role="contentinfo"] a:hover, footer[role="contentinfo"] ul li a:hover { color: var(--c3); }
+footer[role="contentinfo"] .u--subtle { color: var(--c6); }
 footer h4 { font-size: 15px; margin-bottom: 12px; }
-footer li a { color: var(--c9); display: block; font-size: 15px; font-weight: 400; margin-bottom: 3px; padding: 5px 0px; text-decoration: none; }
+footer li a { color: var(--c3); display: block; font-size: 15px; font-weight: 400; margin-bottom: 3px; padding: 5px 0px; text-decoration: none; }
 footer li a:hover { color: var(--blue); }
-.hero__ctas { align-items: center; display: flex; flex-wrap: wrap; gap: 12px; }
-.hero__cta--primary { align-items: center; background: var(--c3); border: 1px solid var(--c3); border-radius: 8px; box-sizing: border-box; color: var(--c2); display: inline-flex; font-size: 15px; font-weight: 500; gap: 8px; justify-content: center; line-height: 20px; min-height: 48px; padding: 13px 20px; text-decoration: none; }
-.hero__cta--primary kbd { background: var(--c11); border-radius: 4px; box-shadow: none; color: var(--c2); font-family: var(--sans); font-size: 12px; font-weight: 400; height: auto; line-height: normal; padding: 3px 7px; width: auto; }
-.hero__cta--demo { align-items: center; background: var(--c2); border: 1px solid var(--c7); border-radius: 8px; box-shadow: color-mix(in srgb, var(--c7) 8%, transparent) 0px 2px 4px, color-mix(in srgb, var(--c8) 4%, transparent) 0px 1px 1px; box-sizing: border-box; color: var(--c3); cursor: pointer; display: inline-flex; flex-direction: column; font-size: 15px; font-weight: 500; justify-content: center; line-height: 20px; min-height: 48px; padding: 13px 20px; text-decoration: none; }
 @media screen and (max-width: 640px) {
   .u--subtle { line-height: 24px; }
-  h2 { font-size: 26px; line-height: 33px; }
   .footer__border { flex-direction: column; }
   .footer__border > div { margin-bottom: 24px; }
   .footer__border > .u--flex { flex-direction: column; }
   .footer__border > .u--flex > div { margin-bottom: 24px; margin-right: 0px; }
   .footer__border > .u--flex > div:last-child { margin-bottom: 0px; }
 }
-@media screen and (max-width: 900px) {
-  .footer-cta__section { padding-bottom: 450px; }
-}
-@media screen and (max-width: 640px) {
-  .footer-cta__section { padding-bottom: 280px; }
-}
-:root { --wp--preset--aspect-ratio--square: 1; --wp--preset--aspect-ratio--4-3: 4/3; --wp--preset--aspect-ratio--3-4: 3/4; --wp--preset--aspect-ratio--3-2: 3/2; --wp--preset--aspect-ratio--2-3: 2/3; --wp--preset--aspect-ratio--16-9: 16/9; --wp--preset--aspect-ratio--9-16: 9/16; --wp--preset--color--black: var(--c8); --wp--preset--color--cyan-bluish-gray: var(--c15); --wp--preset--color--white: var(--c4); --wp--preset--color--pale-pink: var(--c15); --wp--preset--color--vivid-red: var(--c18); --wp--preset--color--luminous-vivid-orange: var(--c2); --wp--preset--color--luminous-vivid-amber: var(--c2); --wp--preset--color--light-green-cyan: var(--c15); --wp--preset--color--vivid-green-cyan: var(--c14); --wp--preset--color--pale-cyan-blue: var(--c15); --wp--preset--color--vivid-cyan-blue: var(--c5); --wp--preset--color--vivid-purple: var(--c15); --wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,var(--c5),var(--c15)); --wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,var(--c15),var(--c14)); --wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,var(--c2),var(--c2)); --wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,var(--c2),var(--c18)); --wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,var(--c16),var(--c15)); --wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,var(--c15),var(--c15) 20%,var(--c9) 40%,var(--c2) 60%,var(--c2) 80%,var(--c13)); --wp--preset--gradient--blush-light-purple: linear-gradient(135deg,var(--c16),var(--c15)); --wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,var(--c16),var(--c2) 50%,var(--c18)); --wp--preset--gradient--luminous-dusk: linear-gradient(135deg,var(--c15),var(--c9) 50%,var(--c5)); --wp--preset--gradient--pale-ocean: linear-gradient(135deg,var(--c13),var(--c16) 50%,var(--c5)); --wp--preset--gradient--electric-grass: linear-gradient(135deg,var(--c15),var(--c9)); --wp--preset--gradient--midnight: linear-gradient(135deg,var(--c1),var(--c5)); --wp--preset--font-size--small: 13px; --wp--preset--font-size--medium: 20px; --wp--preset--font-size--large: 36px; --wp--preset--font-size--x-large: 42px; --wp--preset--spacing--20: .44rem; --wp--preset--spacing--30: .67rem; --wp--preset--spacing--40: 1rem; --wp--preset--spacing--50: 1.5rem; --wp--preset--spacing--60: 2.25rem; --wp--preset--spacing--70: 3.38rem; --wp--preset--spacing--80: 5.06rem; --wp--preset--shadow--natural: 6px 6px 9px color-mix(in srgb, var(--c8) 20%, transparent); --wp--preset--shadow--deep: 12px 12px 50px color-mix(in srgb, var(--c8) 40%, transparent); --wp--preset--shadow--sharp: 6px 6px 0px color-mix(in srgb, var(--c8) 20%, transparent); --wp--preset--shadow--outlined: 6px 6px 0px -3px var(--c4),6px 6px var(--c8); --wp--preset--shadow--crisp: 6px 6px 0px var(--c8); }
+:root { --wp--preset--aspect-ratio--square: 1; --wp--preset--aspect-ratio--4-3: 4/3; --wp--preset--aspect-ratio--3-4: 3/4; --wp--preset--aspect-ratio--3-2: 3/2; --wp--preset--aspect-ratio--2-3: 2/3; --wp--preset--aspect-ratio--16-9: 16/9; --wp--preset--aspect-ratio--9-16: 9/16; --wp--preset--color--black: var(--c5); --wp--preset--color--cyan-bluish-gray: var(--c3); --wp--preset--color--white: var(--c4); --wp--preset--color--pale-pink: var(--c3); --wp--preset--color--vivid-red: var(--c6); --wp--preset--color--luminous-vivid-orange: var(--c3); --wp--preset--color--luminous-vivid-amber: var(--c3); --wp--preset--color--light-green-cyan: var(--c3); --wp--preset--color--vivid-green-cyan: var(--c6); --wp--preset--color--pale-cyan-blue: var(--c4); --wp--preset--color--vivid-cyan-blue: var(--c3); --wp--preset--color--vivid-purple: var(--c3); --wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,var(--c3),var(--c3)); --wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,var(--c3),var(--c6)); --wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,var(--c3),var(--c3)); --wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,var(--c3),var(--c6)); --wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,var(--c4),var(--c3)); --wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,var(--c3),var(--c3) 20%,var(--c3) 40%,var(--c3) 60%,var(--c3) 80%,var(--c3)); --wp--preset--gradient--blush-light-purple: linear-gradient(135deg,var(--c4),var(--c3)); --wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,var(--c4),var(--c6) 50%,var(--c2)); --wp--preset--gradient--luminous-dusk: linear-gradient(135deg,var(--c3),var(--c3) 50%,var(--c3)); --wp--preset--gradient--pale-ocean: linear-gradient(135deg,var(--c4),var(--c4) 50%,var(--c3)); --wp--preset--gradient--electric-grass: linear-gradient(135deg,var(--c3),var(--c3)); --wp--preset--gradient--midnight: linear-gradient(135deg,var(--c2),var(--c3)); --wp--preset--font-size--small: 13px; --wp--preset--font-size--medium: 20px; --wp--preset--font-size--large: 36px; --wp--preset--font-size--x-large: 42px; --wp--preset--spacing--20: .44rem; --wp--preset--spacing--30: .67rem; --wp--preset--spacing--40: 1rem; --wp--preset--spacing--50: 1.5rem; --wp--preset--spacing--60: 2.25rem; --wp--preset--spacing--70: 3.38rem; --wp--preset--spacing--80: 5.06rem; --wp--preset--shadow--natural: 6px 6px 9px color-mix(in srgb, var(--c1) 20%, transparent); --wp--preset--shadow--deep: 12px 12px 50px color-mix(in srgb, var(--c1) 40%, transparent); --wp--preset--shadow--sharp: 6px 6px 0px color-mix(in srgb, var(--c1) 20%, transparent); --wp--preset--shadow--outlined: 6px 6px 0px -3px var(--c4),6px 6px var(--c5); --wp--preset--shadow--crisp: 6px 6px 0px var(--c5); }
 :where(.is-layout-flex) { gap: 0.5em; }
 :where(.is-layout-grid) { gap: 0.5em; }
 :where(.wp-block-columns.is-layout-flex) { gap: 2em; }
@@ -128,88 +108,11 @@ footer li a:hover { color: var(--blue); }
 :root :where(.wp-block-image.is-style-rounded img, .wp-block-image .is-style-rounded img) { border-radius: 9999px; }
 ul { box-sizing: border-box; }
 :root :where(.wp-block-list.has-background) { padding: 1.25em 2.375em; }
-.ai-setup[data-v-81601deb] { margin-top: 28px; text-align: center; }
-.ai-setup__anchor[data-v-81601deb] { display: inline-block; position: relative; text-align: left; z-index: 30; }
-.ai-setup__toggle[data-v-81601deb] { align-items: center; background: none; border: none; border-radius: 8px; color: var(--c5); cursor: pointer; display: inline-flex; font-size: 15px; font-weight: 500; gap: 8px; line-height: 1.4; padding: 13px 20px; transition: color 0.15s ease-out, background 0.15s ease-out, transform 0.16s cubic-bezier(0.23, 1, 0.32, 1); white-space: nowrap; }
-.ai-setup__toggle[data-v-81601deb]:hover { background: color-mix(in srgb, var(--c8) 4%, transparent); color: var(--c3); }
-.ai-setup__toggle[data-v-81601deb]:active { transform: scale(0.97); }
-.ai-setup__toggle[data-v-81601deb]:focus-visible { outline: var(--c3) solid 2px; outline-offset: 2px; }
-.ai-setup__chevron[data-v-81601deb] { flex-shrink: 0; transition: transform 0.18s cubic-bezier(0.23, 1, 0.32, 1); }
-.ai-setup__menu[data-v-81601deb] { background: var(--c2); border-radius: 12px; box-shadow: var(--c7) 0px 12px 32px, color-mix(in srgb, var(--c7) 6%, transparent) 0px 2px 6px, color-mix(in srgb, var(--c7) 8%, transparent) 0px 0px 0px 1px; opacity: 0; padding: 4px; pointer-events: none; position: absolute; top: calc(100% + 6px); transform: translateY(-4px) scale(0.98); transform-origin: var(--origin-x) top; transition: opacity 0.15s ease-out, transform 0.16s cubic-bezier(0.23, 1, 0.32, 1), visibility 0.15s linear; visibility: hidden; width: min(340px, -24px + 100vw); }
-.ai-setup__menu[data-v-81601deb]:not(.is-open):not(.is-fixed) { left: 0px; overflow: hidden; right: 0px; width: auto; }
-.ai-setup__preview[data-v-81601deb] { background: transparent; border: 0px; border-radius: 12px 12px 0px 0px; cursor: pointer; display: block; height: 145px; margin: -4px -4px 2px; overflow: hidden auto; padding: 0px; position: relative; scrollbar-color: color-mix(in srgb, var(--c17) 28%, transparent) transparent; scrollbar-width: thin; text-align: left; user-select: none; width: calc(100% + 8px); }
-.ai-setup__preview[data-v-81601deb]::-webkit-scrollbar { width: 10px; }
-.ai-setup__preview[data-v-81601deb]::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--c7) 22%, transparent); border: 2px solid var(--c2); border-radius: 8px; }
-.ai-setup__preview-text[data-v-81601deb] { color: var(--c12); display: block; font-family: var(--sans); font-size: 12px; line-height: 1.55; margin: 0px; padding: 12px 14px 16px; white-space: pre-wrap; word-break: break-word; }
-.ai-setup__preview[data-v-81601deb]::after { background: linear-gradient(transparent, var(--c2) 88%); bottom: 0px; content: ""; display: block; height: 28px; left: 0px; margin-top: -28px; opacity: 0; pointer-events: none; position: sticky; transition: opacity 0.15s ease-out; }
-.ai-setup__preview-badge[data-v-81601deb] { background: var(--c13); border-radius: 6px; box-shadow: color-mix(in srgb, var(--c17) 20%, transparent) 0px 0px 0px 1px; color: var(--c14); font-family: var(--sans); font-size: 11px; font-weight: 500; line-height: 1.2; opacity: 0; padding: 3px 7px; pointer-events: none; position: absolute; right: 12px; top: 8px; transform: translateY(4px); transition: opacity 0.15s ease-out, transform 0.15s cubic-bezier(0.23, 1, 0.32, 1); }
-.ai-setup__kicker[data-v-81601deb] { color: var(--c15); font-size: 12px; font-weight: 500; margin: 0px; padding: 8px 10px 4px; }
-.ai-setup__item[data-v-81601deb] { align-items: center; background: transparent; border: 0px; border-radius: 7px; color: var(--c3); cursor: pointer; display: flex; font-style: inherit; font-variant: inherit; font-stretch: inherit; font-family: var(--sans); font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 13px; font-weight: 500; gap: 8px; line-height: 1.2; padding: 7px 8px; text-align: left; text-decoration: none; transition: background 0.12s ease-out, color 0.15s ease-out; width: 100%; }
-.ai-setup__item[data-v-81601deb]:focus-visible, .ai-setup__item[data-v-81601deb]:hover { background: color-mix(in srgb, var(--c8) 4%, transparent); outline: none; }
-.ai-setup__brand[data-v-81601deb] { color: var(--c6); fill: currentcolor; flex-shrink: 0; height: 14px; width: 14px; }
-.ai-setup__sep[data-v-81601deb] { background: var(--c16); height: 1px; margin: 4px 6px; }
-.ai-setup__swap-icon[data-v-81601deb], .ai-setup__swap-label[data-v-81601deb] { display: inline-grid; }
-.ai-setup__glyph[data-v-81601deb], .ai-setup__swap-default[data-v-81601deb], .ai-setup__swap-success[data-v-81601deb] { grid-area: 1 / 1; transition: opacity 0.15s ease-out, transform 0.15s cubic-bezier(0.23, 1, 0.32, 1), filter 0.15s ease-out; }
-.ai-setup__glyph-check[data-v-81601deb], .ai-setup__swap-success[data-v-81601deb] { filter: blur(2px); opacity: 0; transform: translateY(5px); }
-@media (prefers-reduced-motion: reduce) {
-  .ai-setup__chevron[data-v-81601deb], .ai-setup__glyph[data-v-81601deb], .ai-setup__item[data-v-81601deb], .ai-setup__menu[data-v-81601deb], .ai-setup__swap-default[data-v-81601deb], .ai-setup__swap-success[data-v-81601deb], .ai-setup__toggle[data-v-81601deb] { transition: none; }
-}
-.ai-setup[data-v-81601deb] { margin-top: 28px; text-align: center; }
-.ai-setup__anchor[data-v-81601deb] { display: inline-block; position: relative; text-align: left; z-index: 30; }
-.ai-setup__toggle[data-v-81601deb] { align-items: center; background: none; border: none; border-radius: 8px; color: var(--c5); cursor: pointer; display: inline-flex; font-size: 15px; font-weight: 500; gap: 8px; line-height: 1.4; padding: 13px 20px; transition: color 0.15s ease-out, background 0.15s ease-out, transform 0.16s cubic-bezier(0.23, 1, 0.32, 1); white-space: nowrap; }
-.ai-setup__toggle[data-v-81601deb]:hover { background: color-mix(in srgb, var(--c8) 4%, transparent); color: var(--c3); }
-.ai-setup__toggle[data-v-81601deb]:active { transform: scale(0.97); }
-.ai-setup__toggle[data-v-81601deb]:focus-visible { outline: var(--c3) solid 2px; outline-offset: 2px; }
-.ai-setup__chevron[data-v-81601deb] { flex-shrink: 0; transition: transform 0.18s cubic-bezier(0.23, 1, 0.32, 1); }
-.ai-setup__menu[data-v-81601deb] { background: var(--c2); border-radius: 12px; box-shadow: var(--c7) 0px 12px 32px, color-mix(in srgb, var(--c7) 6%, transparent) 0px 2px 6px, color-mix(in srgb, var(--c7) 8%, transparent) 0px 0px 0px 1px; opacity: 0; padding: 4px; pointer-events: none; position: absolute; top: calc(100% + 6px); transform: translateY(-4px) scale(0.98); transform-origin: var(--origin-x) top; transition: opacity 0.15s ease-out, transform 0.16s cubic-bezier(0.23, 1, 0.32, 1), visibility 0.15s linear; visibility: hidden; width: min(340px, -24px + 100vw); }
-.ai-setup__menu[data-v-81601deb]:not(.is-open):not(.is-fixed) { left: 0px; overflow: hidden; right: 0px; width: auto; }
-.ai-setup__preview[data-v-81601deb] { background: transparent; border: 0px; border-radius: 12px 12px 0px 0px; cursor: pointer; display: block; height: 145px; margin: -4px -4px 2px; overflow: hidden auto; padding: 0px; position: relative; scrollbar-color: color-mix(in srgb, var(--c17) 28%, transparent) transparent; scrollbar-width: thin; text-align: left; user-select: none; width: calc(100% + 8px); }
-.ai-setup__preview[data-v-81601deb]::-webkit-scrollbar { width: 10px; }
-.ai-setup__preview[data-v-81601deb]::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--c7) 22%, transparent); border: 2px solid var(--c2); border-radius: 8px; }
-.ai-setup__preview-text[data-v-81601deb] { color: var(--c12); display: block; font-family: var(--sans); font-size: 12px; line-height: 1.55; margin: 0px; padding: 12px 14px 16px; white-space: pre-wrap; word-break: break-word; }
-.ai-setup__preview[data-v-81601deb]::after { background: linear-gradient(transparent, var(--c2) 88%); bottom: 0px; content: ""; display: block; height: 28px; left: 0px; margin-top: -28px; opacity: 0; pointer-events: none; position: sticky; transition: opacity 0.15s ease-out; }
-.ai-setup__preview-badge[data-v-81601deb] { background: var(--c13); border-radius: 6px; box-shadow: color-mix(in srgb, var(--c17) 20%, transparent) 0px 0px 0px 1px; color: var(--c14); font-family: var(--sans); font-size: 11px; font-weight: 500; line-height: 1.2; opacity: 0; padding: 3px 7px; pointer-events: none; position: absolute; right: 12px; top: 8px; transform: translateY(4px); transition: opacity 0.15s ease-out, transform 0.15s cubic-bezier(0.23, 1, 0.32, 1); }
-.ai-setup__kicker[data-v-81601deb] { color: var(--c15); font-size: 12px; font-weight: 500; margin: 0px; padding: 8px 10px 4px; }
-.ai-setup__item[data-v-81601deb] { align-items: center; background: transparent; border: 0px; border-radius: 7px; color: var(--c3); cursor: pointer; display: flex; font-style: inherit; font-variant: inherit; font-stretch: inherit; font-family: var(--sans); font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 13px; font-weight: 500; gap: 8px; line-height: 1.2; padding: 7px 8px; text-align: left; text-decoration: none; transition: background 0.12s ease-out, color 0.15s ease-out; width: 100%; }
-.ai-setup__item[data-v-81601deb]:focus-visible, .ai-setup__item[data-v-81601deb]:hover { background: color-mix(in srgb, var(--c8) 4%, transparent); outline: none; }
-.ai-setup__brand[data-v-81601deb] { color: var(--c6); fill: currentcolor; flex-shrink: 0; height: 14px; width: 14px; }
-.ai-setup__sep[data-v-81601deb] { background: var(--c16); height: 1px; margin: 4px 6px; }
-.ai-setup__swap-icon[data-v-81601deb], .ai-setup__swap-label[data-v-81601deb] { display: inline-grid; }
-.ai-setup__glyph[data-v-81601deb], .ai-setup__swap-default[data-v-81601deb], .ai-setup__swap-success[data-v-81601deb] { grid-area: 1 / 1; transition: opacity 0.15s ease-out, transform 0.15s cubic-bezier(0.23, 1, 0.32, 1), filter 0.15s ease-out; }
-.ai-setup__glyph-check[data-v-81601deb], .ai-setup__swap-success[data-v-81601deb] { filter: blur(2px); opacity: 0; transform: translateY(5px); }
-@media (prefers-reduced-motion: reduce) {
-  .ai-setup__chevron[data-v-81601deb], .ai-setup__glyph[data-v-81601deb], .ai-setup__item[data-v-81601deb], .ai-setup__menu[data-v-81601deb], .ai-setup__swap-default[data-v-81601deb], .ai-setup__swap-success[data-v-81601deb], .ai-setup__toggle[data-v-81601deb] { transition: none; }
-}
 
 </style></head>
 <body class="home wp-theme-fernand-v2 page-home"><div id="__nuxt"><div>
 
-<div data-fidelity-subject data-fl-band="2"><section class="footer-cta__section"><div class="footer-cta__content u--center"><h2><span class="u--block">Start free. AI agent included.</span><span class="u--subtle">We don't charge per AI resolution.</span></h2><p class="subtext">Most free tools stop at live chat. {{COMPANY}} includes email, a knowledge base, and an AI agent. 100 messages a month.</p><div class="hero__ctas u--mt32" style="justify-content:center;"><a href="#" class="hero__cta--primary">Start for free <kbd>R</kbd></a><a class="hero__cta--demo" data-cal-link="antoineminoux/{{COMPANY}}-demo" data-cal-namespace="{{COMPANY}}-demo" data-cal-config="{&quot;layout&quot;:&quot;month_view&quot;,&quot;theme&quot;:&quot;light&quot;}" role="button" tabindex="0">Book a demo</a></div><!--teleport start--><div class="ai-setup" data-v-81601deb=""><div class="ai-setup__anchor" data-v-81601deb=""><button type="button" class="ai-setup__toggle" aria-expanded="false" aria-haspopup="menu" aria-controls="v-0-10" data-v-81601deb=""><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-v-81601deb=""><path d="M12 3.5l1.6 4.4 4.4 1.6-4.4 1.6L12 15.5l-1.6-4.4L6 9.5l4.4-1.6L12 3.5z" data-v-81601deb=""></path><path d="M18.5 14l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9.9-2.4z" data-v-81601deb=""></path></svg> Install with AI <svg class="ai-setup__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-v-81601deb=""><polyline points="6 9 12 15 18 9" data-v-81601deb=""></polyline></svg></button><div id="v-0-10" class="ai-setup__menu" role="menu" inert="" style="--origin-x:28px;left:0px;" data-v-81601deb=""><div class="ai-setup__preview" data-v-81601deb=""><pre class="ai-setup__preview-text" data-v-81601deb="">I'm setting up {{COMPANY}} (https://get{{COMPANY}}.com), a customer support platform for founders and small teams. Help me get my workspace running end-to-end.
-
-Read the docs first so you know how {{COMPANY}} works:
-- Product &amp; help docs: https://help.get{{COMPANY}}.com
-- API &amp; developer docs: https://developers.get{{COMPANY}}.com
-- OpenAPI spec: https://api.get{{COMPANY}}.com/openapi.json
-
-Start by asking me if I already have a {{COMPANY}} account. If not, guide me to create one at https://app.get{{COMPANY}}.com/create. Once I have an account, ask me to create an API key under Settings → Integrations → API Keys so you can help me configure and automate things directly.
-
-Then ask me about my business, my current support stack, and what I want to migrate or automate. Walk me through:
-1. Connecting my support inbox(es) and any existing tools
-2. Inviting my team
-3. Setting up the automations and AI features that actually matter for my use case
-
-Once the basics are covered, ask if I want to add the {{COMPANY}} support widget to my app, my marketing site, or both. Use the setup guide at https://help.get{{COMPANY}}.com/features/support-widget/setting-up-the-support-widget. When installing:
-- Ask me for my brand's accent color and set it in the widget config
-- Ask me what links I want to surface in the widget (docs, changelog, status page, etc.) and pick the right icon for each one using the icon reference at https://help.get{{COMPANY}}.com/features/support-widget/custom-links-icon-reference
-- Ask if my app has authenticated users — if yes, follow https://help.get{{COMPANY}}.com/features/support-widget/authenticating-users to pre-identify them so conversations are tied to real accounts from the start
-
-Once the widget is set up, ask if I want to surface more context inside customer conversations using {{COMPANY}}'s custom data feature. Read the full guide at https://help.get{{COMPANY}}.com/features/custom-data/getting-started-with-custom-data, the endpoint structure at https://help.get{{COMPANY}}.com/features/custom-data/structuring-your-endpoint, and the display pattern library (including all subpages) at https://help.get{{COMPANY}}.com/features/custom-data/getting-started-with-custom-data#customizing-your-display. Ask me what data I'd want to see when a customer writes in (account status, plan, recent activity, etc.), then check if I already have an existing endpoint or admin API that exposes this data and could be reused directly — only suggest building a new one if nothing suitable exists. Then write the Liquid template using the right display patterns for each piece of data.
-
-Throughout the setup, as you learn about my business — what it does, who my customers are, what support questions are likely — proactively suggest and help create:
-- Smart snippets: pre-written replies for common questions, based on what you know (or can infer from my codebase, product, or docs). Read https://help.get{{COMPANY}}.com/features/smart-snippets/smart-snippets and draft a useful starting set.
-- Automation rules: triage, assignment, tagging, or auto-reply rules that make sense for my use case. Read https://help.get{{COMPANY}}.com/features/automation-rules and suggest rules you'd actually configure for a team like mine. If you have access to my code or product, use it — you can infer a lot about the kinds of requests I'll receive.
-
-Be opinionated. If something in the docs is the right default, just do it — don't ask me to choose between five options.</pre><span class="ai-setup__preview-badge" aria-hidden="true" data-v-81601deb="">Copied</span></div><p class="ai-setup__kicker" data-v-81601deb="">Open prompt in…</p><!--[--><a class="ai-setup__item" role="menuitem" href="#" target="_blank" rel="noopener noreferrer" data-v-81601deb=""><svg class="ai-setup__brand" viewBox="0 0 24 24" aria-hidden="true" data-v-81601deb=""><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23" data-v-81601deb=""></path></svg><span data-v-81601deb="">Cursor</span></a><a class="ai-setup__item" role="menuitem" href="codex://new?prompt=I'm%20setting%20up%20Fernand%20(https%3A%2F%2Fgetfernand.com)%2C%20a%20customer%20support%20platform%20for%20founders%20and%20small%20teams.%20Help%20me%20get%20my%20workspace%20running%20end-to-end.%0A%0ARead%20the%20docs%20first%20so%20you%20know%20how%20Fernand%20works%3A%0A-%20Product%20%26%20help%20docs%3A%20https%3A%2F%2Fhelp.getfernand.com%0A-%20API%20%26%20developer%20docs%3A%20https%3A%2F%2Fdevelopers.getfernand.com%0A-%20OpenAPI%20spec%3A%20https%3A%2F%2Fapi.getfernand.com%2Fopenapi.json%0A%0AStart%20by%20asking%20me%20if%20I%20already%20have%20a%20Fernand%20account.%20If%20not%2C%20guide%20me%20to%20create%20one%20at%20https%3A%2F%2Fapp.getfernand.com%2Fcreate.%20Once%20I%20have%20an%20account%2C%20ask%20me%20to%20create%20an%20API%20key%20under%20Settings%20%E2%86%92%20Integrations%20%E2%86%92%20API%20Keys%20so%20you%20can%20help%20me%20configure%20and%20automate%20things%20directly.%0A%0AThen%20ask%20me%20about%20my%20business%2C%20my%20current%20support%20stack%2C%20and%20what%20I%20want%20to%20migrate%20or%20automate.%20Walk%20me%20through%3A%0A1.%20Connecting%20my%20support%20inbox(es)%20and%20any%20existing%20tools%0A2.%20Inviting%20my%20team%0A3.%20Setting%20up%20the%20automations%20and%20AI%20features%20that%20actually%20matter%20for%20my%20use%20case%0A%0AOnce%20the%20basics%20are%20covered%2C%20ask%20if%20I%20want%20to%20add%20the%20Fernand%20support%20widget%20to%20my%20app%2C%20my%20marketing%20site%2C%20or%20both.%20Use%20the%20setup%20guide%20at%20https%3A%2F%2Fhelp.getfernand.com%2Ffeatures%2Fsupport-widget%2Fsetting-up-the-support-widget.%20When%20installing%3A%0A-%20Ask%20me%20for%20my%20brand's%20accent%20color%20and%20set%20it%20in%20the%20widget%20config%0A-%20Ask%20me%20what%20links%20I%20want%20to%20surface%20in%20the%20widget%20(docs%2C%20changelog%2C%20status%20page%2C%20etc.)%20and%20pick%20the%20right%20icon%20for%20each%20one%20using%20the%20icon%20reference%20at%20https%3A%2F%2Fhelp.getfernand.com%2Ffeatures%2Fsupport-widget%2Fcustom-links-icon-reference%0A-%20Ask%20if%20my%20app%20has%20authenticated%20users%20%E2%80%94%20if%20yes%2C%20follow%20https%3A%2F%2Fhelp.getfernand.com%2Ffeatures%2Fsupport-widget%2Fauthenticating-users%20to%20pre-identify%20them%20so%20conversations%20are%20tied%20to%20real%20accounts%20from%20the%20start%0A%0AOnce%20the%20widget%20is%20set%20up%2C%20ask%20if%20I%20want%20to%20surface%20more%20context%20inside%20customer%20conversations%20using%20Fernand's%20custom%20data%20feature.%20Read%20the%20full%20guide%20at%20https%3A%2F%2Fhelp.getfernand.com%2Ffeatures%2Fcustom-data%2Fgetting-started-with-custom-data%2C%20the%20endpoint%20structure%20at%20https%3A%2F%2Fhelp.getfernand.com%2Ffeatures%2Fcustom-data%2Fstructuring-your-endpoint%2C%20and%20the%20display%20pattern%20library%20(including%20all%20subpages)%20at%20https%3A%2F%2Fhelp.getfernand.com%2Ffeatures%2Fcustom-data%2Fgetting-started-with-custom-data%23customizing-your-display.%20Ask%20me%20what%20data%20I'd%20want%20to%20see%20when%20a%20customer%20writes%20in%20(account%20status%2C%20plan%2C%20recent%20activity%2C%20etc.)%2C%20then%20check%20if%20I%20already%20have%20an%20existing%20endpoint%20or%20admin%20API%20that%20exposes%20this%20data%20and%20could%20be%20reused%20directly%20%E2%80%94%20only%20suggest%20building%20a%20new%20one%20if%20nothing%20suitable%20exists.%20Then%20write%20the%20Liquid%20template%20using%20the%20right%20display%20patterns%20for%20each%20piece%20of%20data.%0A%0AThroughout%20the%20setup%2C%20as%20you%20learn%20about%20my%20business%20%E2%80%94%20what%20it%20does%2C%20who%20my%20customers%20are%2C%20what%20support%20questions%20are%20likely%20%E2%80%94%20proactively%20suggest%20and%20help%20create%3A%0A-%20Smart%20snippets%3A%20pre-written%20replies%20for%20common%20questions%2C%20based%20on%20what%20you%20know%20(or%20can%20infer%20from%20my%20codebase%2C%20product%2C%20or%20docs).%20Read%20https%3A%2F%2Fhelp.getfernand.com%2Ffeatures%2Fsmart-snippets%2Fsmart-snippets%20and%20draft%20a%20useful%20starting%20set.%0A-%20Automation%20rules%3A%20triage%2C%20assignment%2C%20tagging%2C%20or%20auto-reply%20rules%20that%20make%20sense%20for%20my%20use%20case.%20Read%20https%3A%2F%2Fhelp.getfernand.com%2Ffeatures%2Fautomation-rules%20and%20suggest%20rules%20you'd%20actually%20configure%20for%20a%20team%20like%20mine.%20If%20you%20have%20access%20to%20my%20code%20or%20product%2C%20use%20it%20%E2%80%94%20you%20can%20infer%20a%20lot%20about%20the%20kinds%20of%20requests%20I'll%20receive.%0A%0ABe%20opinionated.%20If%20something%20in%20the%20docs%20is%20the%20right%20default%2C%20just%20do%20it%20%E2%80%94%20don't%20ask%20me%20to%20choose%20between%20five%20options." target="_blank" rel="noopener noreferrer" data-v-81601deb=""><svg class="ai-setup__brand" viewBox="0 0 24 24" aria-hidden="true" data-v-81601deb=""><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" data-v-81601deb=""></path></svg><span data-v-81601deb="">Codex</span></a><a class="ai-setup__item" role="menuitem" href="claude://code/new?q=I'm%20setting%20up%20Fernand%20(https%3A%2F%2Fgetfernand.com)%2C%20a%20customer%20support%20platform%20for%20founders%20and%20small%20teams.%20Help%20me%20get%20my%20workspace%20running%20end-to-end.%0A%0ARead%20the%20docs%20first%20so%20you%20know%20how%20Fernand%20works%3A%0A-%20Product%20%26%20help%20docs%3A%20https%3A%2F%2Fhelp.getfernand.com%0A-%20API%20%26%20developer%20docs%3A%20https%3A%2F%2Fdevelopers.getfernand.com%0A-%20OpenAPI%20spec%3A%20https%3A%2F%2Fapi.getfernand.com%2Fopenapi.json%0A%0AStart%20by%20asking%20me%20if%20I%20already%20have%20a%20Fernand%20account.%20If%20not%2C%20guide%20me%20to%20create%20one%20at%20https%3A%2F%2Fapp.getfernand.com%2Fcreate.%20Once%20I%20have%20an%20account%2C%20ask%20me%20to%20create%20an%20API%20key%20under%20Settings%20%E2%86%92%20Integrations%20%E2%86%92%20API%20Keys%20so%20you%20can%20help%20me%20configure%20and%20automate%20things%20directly.%0A%0AThen%20ask%20me%20about%20my%20business%2C%20my%20current%20support%20stack%2C%20and%20what%20I%20want%20to%20migrate%20or%20automate.%20Walk%20me%20through%3A%0A1.%20Connecting%20my%20support%20inbox(es)%20and%20any%20existing%20tools%0A2.%20Inviting%20my%20team%0A3.%20Setting%20up%20the%20automations%20and%20AI%20features%20that%20actually%20matter%20for%20my%20use%20case%0A%0AOnce%20the%20basics%20are%20covered%2C%20ask%20if%20I%20want%20to%20add%20the%20Fernand%20support%20widget%20to%20my%20app%2C%20my%20marketing%20site%2C%20or%20both.%20Use%20the%20setup%20guide%20at%20https%3A%2F%2Fhelp.getfernand.com%2Ffeatures%2Fsupport-widget%2Fsetting-up-the-support-widget.%20When%20installing%3A%0A-%20Ask%20me%20for%20my%20brand's%20accent%20color%20and%20set%20it%20in%20the%20widget%20config%0A-%20Ask%20me%20what%20links%20I%20want%20to%20surface%20in%20the%20widget%20(docs%2C%20changelog%2C%20status%20page%2C%20etc.)%20and%20pick%20the%20right%20icon%20for%20each%20one%20using%20the%20icon%20reference%20at%20https%3A%2F%2Fhelp.getfernand.com%2Ffeatures%2Fsupport-widget%2Fcustom-links-icon-reference%0A-%20Ask%20if%20my%20app%20has%20authenticated%20users%20%E2%80%94%20if%20yes%2C%20follow%20https%3A%2F%2Fhelp.getfernand.com%2Ffeatures%2Fsupport-widget%2Fauthenticating-users%20to%20pre-identify%20them%20so%20conversations%20are%20tied%20to%20real%20accounts%20from%20the%20start%0A%0AOnce%20the%20widget%20is%20set%20up%2C%20ask%20if%20I%20want%20to%20surface%20more%20context%20inside%20customer%20conversations%20using%20Fernand's%20custom%20data%20feature.%20Read%20the%20full%20guide%20at%20https%3A%2F%2Fhelp.getfernand.com%2Ffeatures%2Fcustom-data%2Fgetting-started-with-custom-data%2C%20the%20endpoint%20structure%20at%20https%3A%2F%2Fhelp.getfernand.com%2Ffeatures%2Fcustom-data%2Fstructuring-your-endpoint%2C%20and%20the%20display%20pattern%20library%20(including%20all%20subpages)%20at%20https%3A%2F%2Fhelp.getfernand.com%2Ffeatures%2Fcustom-data%2Fgetting-started-with-custom-data%23customizing-your-display.%20Ask%20me%20what%20data%20I'd%20want%20to%20see%20when%20a%20customer%20writes%20in%20(account%20status%2C%20plan%2C%20recent%20activity%2C%20etc.)%2C%20then%20check%20if%20I%20already%20have%20an%20existing%20endpoint%20or%20admin%20API%20that%20exposes%20this%20data%20and%20could%20be%20reused%20directly%20%E2%80%94%20only%20suggest%20building%20a%20new%20one%20if%20nothing%20suitable%20exists.%20Then%20write%20the%20Liquid%20template%20using%20the%20right%20display%20patterns%20for%20each%20piece%20of%20data.%0A%0AThroughout%20the%20setup%2C%20as%20you%20learn%20about%20my%20business%20%E2%80%94%20what%20it%20does%2C%20who%20my%20customers%20are%2C%20what%20support%20questions%20are%20likely%20%E2%80%94%20proactively%20suggest%20and%20help%20create%3A%0A-%20Smart%20snippets%3A%20pre-written%20replies%20for%20common%20questions%2C%20based%20on%20what%20you%20know%20(or%20can%20infer%20from%20my%20codebase%2C%20product%2C%20or%20docs).%20Read%20https%3A%2F%2Fhelp.getfernand.com%2Ffeatures%2Fsmart-snippets%2Fsmart-snippets%20and%20draft%20a%20useful%20starting%20set.%0A-%20Automation%20rules%3A%20triage%2C%20assignment%2C%20tagging%2C%20or%20auto-reply%20rules%20that%20make%20sense%20for%20my%20use%20case.%20Read%20https%3A%2F%2Fhelp.getfernand.com%2Ffeatures%2Fautomation-rules%20and%20suggest%20rules%20you'd%20actually%20configure%20for%20a%20team%20like%20mine.%20If%20you%20have%20access%20to%20my%20code%20or%20product%2C%20use%20it%20%E2%80%94%20you%20can%20infer%20a%20lot%20about%20the%20kinds%20of%20requests%20I'll%20receive.%0A%0ABe%20opinionated.%20If%20something%20in%20the%20docs%20is%20the%20right%20default%2C%20just%20do%20it%20%E2%80%94%20don't%20ask%20me%20to%20choose%20between%20five%20options." target="_blank" rel="noopener noreferrer" data-v-81601deb=""><svg class="ai-setup__brand" viewBox="0 0 24 24" aria-hidden="true" data-v-81601deb=""><path d="M17.304 3.541h-3.672l6.696 16.918H24Zm-10.608 0L0 20.459h3.744l1.37-3.553h7.005l1.369 3.553h3.744L10.536 3.541Zm-.371 10.223 2.291-5.946 2.292 5.946Z" data-v-81601deb=""></path></svg><span data-v-81601deb="">Claude Code</span></a><!--]--><div class="ai-setup__sep" role="separator" data-v-81601deb=""></div><button type="button" class="ai-setup__item" role="menuitem" data-v-81601deb=""><span class="ai-setup__swap-icon" aria-hidden="true" data-v-81601deb=""><svg class="ai-setup__glyph ai-setup__glyph-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-v-81601deb=""><rect x="9" y="9" width="13" height="13" rx="2" data-v-81601deb=""></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" data-v-81601deb=""></path></svg><svg class="ai-setup__glyph ai-setup__glyph-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-v-81601deb=""><polyline points="20 6 9 17 4 12" data-v-81601deb=""></polyline></svg></span><span class="ai-setup__swap-label" data-v-81601deb=""><span class="ai-setup__swap-default" data-v-81601deb="">Copy prompt</span><span class="ai-setup__swap-success" data-v-81601deb="">Copied</span></span></button></div></div></div><!--teleport end--></div></section><footer role="contentinfo"><div class="wrapper"><div class="u--flex footer__border transit transit--slow u--flex-sb"><div class="u--flex"><div class="u--mr60"><h4>Product</h4><ul><li><a href="/pricing/" class="">Pricing</a></li><li><a href="#" target="_blank" rel="noopener">Documentation</a></li><li><a href="/feature/headless-customer-support/" class="">Headless customer support</a></li><li><a href="/feature/ai-agents/" class="">AI agents</a></li><li><a href="/customer-support-automation/" class="">Customer support automation</a></li><li><a href="#" target="_blank" rel="noopener">API reference</a></li><li><a href="/updates/" class="">Changelog</a></li><li><a href="/blog/" class="">Blog</a></li><li><a href="/about-us/" class="">About</a></li></ul></div><div class="u--mr60"><h4>Integrations</h4><ul><li><a href="/integrations/" class="">All integrations</a></li><!--[--><li><a href="/integrations/stripe/" class="">Stripe</a></li><li><a href="/integrations/linear/" class="">Linear</a></li><li><a href="/integrations/github/" class="">GitHub</a></li><li><a href="/integrations/slack/" class="">Slack</a></li><li><a href="/integrations/paddle/" class="">Paddle</a></li><li><a href="/integrations/polar/" class="">Polar</a></li><li><a href="/integrations/dodo-payments/" class="">Dodo Payments</a></li><li><a href="/integrations/lemon-squeezy/" class="">Lemon Squeezy</a></li><li><a href="/integrations/api/" class="">API</a></li><!--]--></ul></div><div class="u--mr60"><h4>Alternatives</h4><ul><li><a href="/alternative/intercom/" class="">Intercom alternative</a></li><li><a href="/alternative/zendesk/" class="">Zendesk alternative</a></li><li><a href="/alternative/help-scout/" class="">Help Scout alternative</a></li><li><a href="/alternative/crisp/" class="">Crisp alternative</a></li><li><a href="/alternative/front/" class="">Front alternative</a></li><li><a href="/alternative/freshdesk/" class="">Freshdesk alternative</a></li><li><a href="/alternative/tidio/" class="">Tidio alternative</a></li><li><a href="/alternative/plain/" class="">Plain alternative</a></li><li><a href="/alternative/pylon/" class="">Pylon alternative</a></li></ul></div><div><h4>Legal</h4><ul><li><a href="/terms/" class="">Terms of service</a></li><li><a href="/privacy/" class="">Privacy policy</a></li><li><a href="/gdpr-compliance/" class="">GDPR compliance</a></li><li><a href="/imprint/" class="">Imprint</a></li></ul></div></div><div><h4>{{COMPANY}}</h4><ul><li><a href="mailto:hello@{{DOMAIN}}" target="_blank">support@get{{COMPANY}}.com</a></li><li><a href="#" target="_blank">Help center</a></li><li><a href="#" target="_blank">API Docs</a></li><li><a href="#" target="_blank" rel="noopener">Status page</a></li><li><a href="#" target="_blank" rel="noopener">Follow us on 𝕏</a></li></ul><div id="copyright" class="u--subtle u--fs15 u--mt12"> © 2026 {{COMPANY}} </div></div></div></div></footer></div>
+<footer data-fidelity-subject role="contentinfo"><div class="wrapper"><div class="u--flex footer__border transit transit--slow u--flex-sb"><div class="u--flex"><div class="u--mr60"><h4>Product</h4><ul><li><a href="/pricing/" class="">Pricing</a></li><li><a href="#" target="_blank" rel="noopener">Documentation</a></li><li><a href="/feature/headless-customer-support/" class="">Headless customer support</a></li><li><a href="/feature/ai-agents/" class="">AI agents</a></li><li><a href="/customer-support-automation/" class="">Customer support automation</a></li><li><a href="#" target="_blank" rel="noopener">API reference</a></li><li><a href="/updates/" class="">Changelog</a></li><li><a href="/blog/" class="">Blog</a></li><li><a href="/about-us/" class="">About</a></li></ul></div><div class="u--mr60"><h4>Integrations</h4><ul><li><a href="/integrations/" class="">All integrations</a></li><!--[--><li><a href="/integrations/stripe/" class="">Stripe</a></li><li><a href="/integrations/linear/" class="">Linear</a></li><li><a href="/integrations/github/" class="">GitHub</a></li><li><a href="/integrations/slack/" class="">Slack</a></li><li><a href="/integrations/paddle/" class="">Paddle</a></li><li><a href="/integrations/polar/" class="">Polar</a></li><li><a href="/integrations/dodo-payments/" class="">Dodo Payments</a></li><li><a href="/integrations/lemon-squeezy/" class="">Lemon Squeezy</a></li><li><a href="/integrations/api/" class="">API</a></li><!--]--></ul></div><div class="u--mr60"><h4>Alternatives</h4><ul><li><a href="/alternative/intercom/" class="">Intercom alternative</a></li><li><a href="/alternative/zendesk/" class="">Zendesk alternative</a></li><li><a href="/alternative/help-scout/" class="">Help Scout alternative</a></li><li><a href="/alternative/crisp/" class="">Crisp alternative</a></li><li><a href="/alternative/front/" class="">Front alternative</a></li><li><a href="/alternative/freshdesk/" class="">Freshdesk alternative</a></li><li><a href="/alternative/tidio/" class="">Tidio alternative</a></li><li><a href="/alternative/plain/" class="">Plain alternative</a></li><li><a href="/alternative/pylon/" class="">Pylon alternative</a></li></ul></div><div><h4>Legal</h4><ul><li><a href="/terms/" class="">Terms of service</a></li><li><a href="/privacy/" class="">Privacy policy</a></li><li><a href="/gdpr-compliance/" class="">GDPR compliance</a></li><li><a href="/imprint/" class="">Imprint</a></li></ul></div></div><div><h4>{{COMPANY}}</h4><ul><li><a href="mailto:hello@{{DOMAIN}}" target="_blank">support@get{{COMPANY}}.com</a></li><li><a href="#" target="_blank">Help center</a></li><li><a href="#" target="_blank">API Docs</a></li><li><a href="#" target="_blank" rel="noopener">Status page</a></li><li><a href="#" target="_blank" rel="noopener">Follow us on 𝕏</a></li></ul><div id="copyright" class="u--subtle u--fs15 u--mt12"> © 2026 {{COMPANY}} </div></div></div></div></footer>
 </div></div>
 <script>
 /* Makes the clone self-sufficient: drop it anywhere, call applyBrand(), and it
@@ -276,26 +179,24 @@ Be opinionated. If something in the docs is the right default, just do it — do
       if (!t || !t.getBBox) return;
       var box = svg.getBoundingClientRect();
       if (box.height > 90 || box.width > window.innerWidth * 0.45) {
-        // A display mark keeps its frame, so a long name would run off the
-        // edge mid-word. Two things have to be true at once: every letter is
-        // there, and the mark is CENTRED, so what little does hang over
-        // trims the first and the last letter by the same amount — a tail cut
-        // off at the right edge reads as a bug, an even bleed reads as a crop.
+        // NEVER crop sideways when there is room. The frame grows to hold the
+        // new name, and max-width scales the whole mark down uniformly if the
+        // footer is narrower than that — smaller type, every letter present,
+        // and the mark still centred in the space it has. (The bottom crop,
+        // which is the reference's own, comes from the frame's height and is
+        // untouched by this.)
         try {
           var dvb = (svg.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
           if (dvb.length !== 4) return;
           var db = t.getBBox();
           if (!db.width) return;
-          var room = dvb[2] * 1.06;              // a sliver of bleed each side
-          var fs = parseFloat(t.getAttribute("font-size") || "0");
-          if (db.width > room && fs > 0) {
-            t.setAttribute("font-size", String(fs * (room / db.width)));
-            db = t.getBBox();
+          var inset = Math.max(0, parseFloat(t.getAttribute("x") || dvb[0]) - dvb[0]);
+          var need = (db.x - dvb[0]) + db.width + inset;
+          if (need > dvb[2]) {
+            svg.setAttribute("viewBox", dvb[0] + " " + dvb[1] + " " + need + " " + dvb[3]);
+            if (box.height > 2) svg.style.width = (box.height * (need / dvb[3])) + "px";
           }
-          if (db.width > dvb[2] * 0.98) {
-            t.setAttribute("text-anchor", "middle");
-            t.setAttribute("x", String(dvb[0] + dvb[2] / 2));
-          }
+          svg.style.maxWidth = "100%";
         } catch (e) { }
         return;
       }
@@ -323,18 +224,12 @@ Be opinionated. If something in the docs is the right default, just do it — do
       var fo = svg.querySelector("foreignObject");
       var room = fo ? parseFloat(fo.getAttribute("width") || "0") : 0;
       if (!room) return;
-      var bleed = room * 1.06;
-      for (var i = 0; i < 12 && el.scrollWidth > bleed + 1; i++) {
+      el.style.whiteSpace = "nowrap";
+      el.style.textAlign = "center";
+      for (var i = 0; i < 14 && el.scrollWidth > room; i++) {
         var fs = parseFloat(getComputedStyle(el).fontSize);
         if (!fs) break;
-        el.style.fontSize = (fs * Math.max(0.8, bleed / el.scrollWidth)) + "px";
-      }
-      // Centre it so the overhang trims both ends evenly.
-      if (el.scrollWidth > room * 0.98) {
-        el.style.whiteSpace = "nowrap";
-        el.style.width = "max-content";
-        el.style.marginLeft = "50%";
-        el.style.transform = "translateX(-50%)";
+        el.style.fontSize = (fs * Math.max(0.78, room / el.scrollWidth)) + "px";
       }
     });
 
@@ -373,9 +268,44 @@ Be opinionated. If something in the docs is the right default, just do it — do
       el.style.maskRepeat = el.style.webkitMaskRepeat = "no-repeat";
       el.style.maskSize = el.style.webkitMaskSize = "100% 100%";
       el.style.maskPosition = el.style.webkitMaskPosition = "left center";
-      // Same height as the reference's mark, width as the new name needs.
-      el.style.height = boxH + "px";
-      el.style.width = (boxH * (bb.width / bb.height)) + "px";
+      // Same height as the reference's mark, width as the new name needs —
+      // but never past the edge of the screen. getmitra.com's mark starts at
+      // x=620 inside a 660px parent with overflow visible, so the width the
+      // new name wanted put 328px of "Peekshifts" off the right of a 1440px
+      // window and the clone read "Peeks". Clamp the width to the room there
+      // actually is and take the height down with it, so the letterforms
+      // stay the shape the reference drew.
+      var wantW = boxH * (bb.width / bb.height);
+      var mb = el.getBoundingClientRect();
+      var lim = document.documentElement.clientWidth;
+      for (var a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+        var ov = getComputedStyle(a);
+        if (/hidden|clip|scroll|auto/.test(ov.overflowX + ov.overflow)) {
+          lim = a.getBoundingClientRect().right;
+          break;
+        }
+      }
+      var maskRoom = Math.max(40, Math.floor(lim - mb.left - 16));
+      // Shrinking is the LAST resort. getmitra.com's "Mitra" is cut off by the
+      // footer's bottom edge — that crop is the design — and scaling the mark
+      // down to make a longer name fit sideways throws it away. There are
+      // 600-odd empty pixels to the mark's left, so slide into those first,
+      // which is the move a real rebrand would make, and keep the reference's
+      // size and its bottom crop intact.
+      var shift = 0;
+      if (wantW > maskRoom) {
+        var stage = el.closest("[data-fidelity-subject]") || document.body;
+        var leftFloor = stage.getBoundingClientRect().left + 24;
+        shift = Math.min(wantW - maskRoom, Math.max(0, mb.left - leftFloor));
+        if (shift > 0) {
+          var had = el.style.transform || "";
+          el.style.transform = (had ? had + " " : "") + "translateX(" + (-shift) + "px)";
+          maskRoom += shift;
+        }
+      }
+      var scale = wantW > maskRoom ? maskRoom / wantW : 1;
+      el.style.height = (boxH * scale) + "px";
+      el.style.width = (wantW * scale) + "px";
       el.style.aspectRatio = "auto";
     });
 
@@ -410,7 +340,13 @@ Be opinionated. If something in the docs is the right default, just do it — do
           break;
         }
       }
-      var room = Math.max(boxW, Math.floor(edge - eb.left - 16));
+      // What is actually on screen, NOT the reference's own box. boxW was cut
+      // to the REFERENCE's name: keeping it as a floor sliced baseten's small
+      // mark in half (91px of box, 178px of word) and pushed its giant one
+      // 300px off a 1100px window, because the loop below saw "enough room".
+      var room = Math.max(40, Math.floor(edge - eb.left - 16));
+      el.style.width = "auto";
+      el.style.maxWidth = room + "px";
       el.style.fontSize = size + "px";
       var rng = document.createRange();
       rng.selectNodeContents(el);
@@ -425,8 +361,66 @@ Be opinionated. If something in the docs is the right default, just do it — do
         el.style.fontSize = size + "px";
       }
     });
+    // LAST: sit the new letters where the reference's letters sat.
+    //
+    // Every branch above fits the name INSIDE the mark's box and stops there,
+    // which assumes the new type fills the box the way the old type did. It
+    // does not — descender depth is a property of the typeface. getmitra.com's
+    // "Mitra" is cut flush by the footer's bottom edge and good-fella's word
+    // all but touches it, while ours floated well above both. So measure the
+    // ink that actually got drawn and drop it until its bottom lands on the
+    // box bottom: where the reference clipped, this clips too.
+    document.querySelectorAll("[data-wordmark]").forEach(function (el) {
+      var ink = el.querySelector('[data-brand="company"]');
+      if (!ink || !ink.getBoundingClientRect) return;
+      var box = el.getBoundingClientRect();
+      var ib = ink.getBoundingClientRect();
+      if (!ib.height || box.height < 90) return;   // display marks only
+      var dy = box.bottom - ib.bottom;
+      if (Math.abs(dy) < 1.5) return;
+      if (ink.namespaceURI === "http://www.w3.org/2000/svg") {
+        // SVG user units, not screen pixels: the frame is scaled.
+        var vb = (el.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+        var k = (vb.length === 4 && box.height) ? vb[3] / box.height : 1;
+        ink.setAttribute("transform", "translate(0," + (dy * k) + ")");
+      } else {
+        var had = ink.style.transform || "";
+        ink.style.transform = (had ? had + " " : "") + "translateY(" + dy + "px)";
+      }
+    });
+
+    // A .fl-wordmark span holds its name as plain text, so it has no inner
+    // [data-brand] node for the pass above to measure — joinarlo.com's word
+    // kept a band of empty footer under it. Measure the text itself.
+    document.querySelectorAll(".fl-wordmark").forEach(function (el) {
+      var box = el.getBoundingClientRect();
+      if (box.height < 90) return;
+      var rng = document.createRange();
+      rng.selectNodeContents(el);
+      var ib = rng.getBoundingClientRect();
+      if (!ib.height) return;
+      var dy = box.bottom - ib.bottom;
+      if (Math.abs(dy) < 1.5) return;
+      var had = el.style.transform || "";
+      el.style.transform = (had ? had + " " : "") + "translateY(" + dy + "px)";
+    });
+
     document.documentElement.setAttribute("data-branded", "1");
+    window.__flBrand = b;
   };
+
+  /* Fitting a wordmark means MEASURING it, and the measurement only holds for
+     the font and the window it was taken in. The webfont settles after the
+     first pass and the frame is whatever width the browser is, so a name
+     fitted at load came out overflowing a moment later. */
+  var refit = null;
+  function reflow() {
+    if (!window.__flBrand) return;
+    clearTimeout(refit);
+    refit = setTimeout(function () { window.applyBrand(window.__flBrand); }, 60);
+  }
+  window.addEventListener("resize", reflow);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reflow);
   /* A clone opened on its own still has to look like something, so it brands
      itself with the defaults rather than showing raw {{COMPANY}} braces. */
   window.applyBrand({ company: "Acme", tagline: "The one line that says what it does.",

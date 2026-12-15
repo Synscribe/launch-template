@@ -97,8 +97,69 @@ const out = await page.evaluate(({ sel, brand }) => {
     .filter((c) => c.height > 40 && c.height < docH * 0.6 && c.links >= 3
                    && c.width > window.innerWidth * 0.6)
     .sort((a, b) => (a.fromBottom - b.fromBottom) || (b.links - a.links));
-  const foot = cands[0]?.el;
+  let foot = cands[0]?.el;
   if (!foot) return { error: "no footer found" };
+
+  // Climb to the whole bottom BAND, not just the <footer> tag.
+  //
+  // What a person calls the footer is often bigger than the element: on
+  // cooldock.app the scene behind it, on getmitra.com the aurora and the giant
+  // wordmark, on luffu.com the headline and the newsletter all sit OUTSIDE
+  // <footer>, in the section that holds it. Copying the tag alone produced a
+  // plain band with none of what makes the footer recognisable.
+  //
+  // The test is that the ancestor ENDS where the footer ends — the footer is
+  // its last thing — and that it is still a section rather than the page.
+  {
+    const fb0 = foot.getBoundingClientRect();
+    const cap = Math.min(docH * 0.45, window.innerHeight * 2.2);
+    let node = foot.parentElement;
+    while (node && node !== document.body && node !== document.documentElement) {
+      const b = node.getBoundingClientRect();
+      if (Math.abs(b.bottom - fb0.bottom) > 10) break;   // more page below it
+      if (b.height > cap) break;                          // that is the page, not a band
+      if (b.width < fb0.width - 2) break;                 // narrower: a column, not a band
+      foot = node;
+      node = node.parentElement;
+    }
+
+    // The band is usually not an ancestor — on luffu.com, getmitra.com and
+    // cooldock.app the wrapper is exactly the footer's own height. What the
+    // eye reads as part of the footer is the section TOUCHING it from above:
+    // luffu's headline and newsletter is a full-width 501px block with a 0px
+    // gap. So absorb contiguous siblings, and only contiguous ones — the
+    // 167px gap above cooldock's stray header is what keeps that out.
+    const band = [foot];
+    const fw = foot.getBoundingClientRect().width;
+    let prev = foot.previousElementSibling;
+    // ONE sibling only. Sections stack flush against each other, so after
+    // taking getnudge.info's "Let's talk" band the next one up measured as
+    // flush too and its 808px Partners block came with it. A footer has one
+    // sign-off, not a run of them.
+    for (let i = 0; i < 1 && prev; i++) {
+      const b = prev.getBoundingClientRect();
+      const gap = band[0].getBoundingClientRect().top - b.bottom;
+      if (gap > 4 || gap < -4) break;
+      if (b.width < fw - 2 || b.height < 24) break;
+      if (b.height > window.innerHeight * 0.9) break;
+      // A closing band is a sign-off: a line, a field, a button. getnudge.info's
+      // "Partners" section is the same shape as luffu.com's newsletter band and
+      // sat just as tight against the footer, so size alone let a content
+      // section in. Link density is what separates them.
+      if (prev.querySelectorAll("a").length > 4) break;
+      if (prev.querySelectorAll("h1, h2").length > 1) break;
+      band.unshift(prev);
+      prev = prev.previousElementSibling;
+    }
+    if (band.length > 1) {
+      // Wrap them so the clone has one root, without moving anything live.
+      const holder = document.createElement("div");
+      holder.setAttribute("data-fl-band", String(band.length));
+      band[0].parentElement.insertBefore(holder, band[0]);
+      band.forEach((el) => holder.appendChild(el));
+      foot = holder;
+    }
+  }
 
   // Split a selector list on TOP-LEVEL commas: `:is(a, b)` holds its own.
   const splitSel = (text) => {
@@ -131,7 +192,70 @@ const out = await page.evaluate(({ sel, brand }) => {
   // too — matching only the footer's own subtree dropped every wrapper rule.
   const ancestors = [];
   for (let a = foot.parentElement; a; a = a.parentElement) ancestors.push(a);
-  const subtree = [...ancestors, foot, ...foot.querySelectorAll("*")];
+  // Pieces that paint across the band from OUTSIDE the footer — getmitra.com's
+  // aurora, cooldock.app's scene. These get copied exactly like the footer:
+  // the real node and the real rules that match it. Rebuilding them from a few
+  // computed values and inventing a fade to cover the difference is what made
+  // them read wrong; a copy carries whatever the page actually does.
+  const outside = (() => {
+    const fb = foot.getBoundingClientRect();
+    const taken = new Set();
+    const found = [];
+    [...document.querySelectorAll("body *")].forEach((el0) => {
+      let el = el0;
+      if (foot.contains(el) || el.contains(foot)) return;
+      if (el.closest("nav, form, button, dialog, [role=dialog]")) return;
+      // A backdrop is scenery. 39-bc.com's newsletter popup holds an image and
+      // overlapped the band, so it came through as a layer and brought its
+      // buttons and their white/black inline styles with it.
+      if (el.querySelector("button, form, input, dialog, [role=dialog]")) return;
+      if (/fixed|sticky/.test(getComputedStyle(el).position)) return;
+      let p = el.parentElement;
+      while (p) { if (taken.has(p)) return; p = p.parentElement; }
+      const b = el.getBoundingClientRect();
+      if (b.width < 60 || b.height < 40) return;
+      if (Math.min(b.bottom, fb.bottom) - Math.max(b.top, fb.top) < 24) return;
+      const cs = getComputedStyle(el);
+      if (cs.visibility === "hidden" || cs.opacity === "0") return;
+      const paints = /^(IMG|VIDEO|CANVAS|PICTURE)$/.test(el.tagName) ||
+                     (cs.backgroundImage && cs.backgroundImage !== "none") ||
+                     el.querySelector("img, video, canvas");
+      if (!paints) return;
+      // Climb to the whole scenery group. getmitra.com's aurora is a <video>
+      // inside "Footer Vid", which sits inside "Footer Vid Wrapper" — a peach
+      // block that is what blends the picture into the footer. Copying only
+      // the inner container left a black band where that blend should be.
+      let top = el;
+      for (let up = top.parentElement; up && up !== document.body; up = up.parentElement) {
+        if (up.contains(foot)) break;
+        const ub = up.getBoundingClientRect();
+        if (ub.height > b.height * 2 + 200) break;
+        // No overlap test on the GROUP: getmitra.com's "Footer Vid Wrapper"
+        // reaches the footer by exactly 1px, and requiring 10 left the peach
+        // block that blends the aurora into the band behind on the live page.
+        // What has to overlap is the piece inside it, which is already checked.
+        if (up.querySelector("button, form, input, dialog, [role=dialog]")) break;
+        top = up;
+      }
+      el = top;
+      const tb = el.getBoundingClientRect();
+      taken.add(el);
+      found.push({ el,
+        left: Math.round(tb.left - fb.left), top: Math.round(tb.top - fb.top),
+        w: Math.round(tb.width), h: Math.round(tb.height),
+        // How far the group's CONTENT reaches above the band, which is not
+        // the group's own box: getmitra.com's wrapper stops 422px above the
+        // footer while the video inside it reaches 518, so sizing the room
+        // from the box alone clipped 96px off the top of the picture.
+        vtop: Math.round(Math.min(tb.top, ...[...el.querySelectorAll("*")]
+          .map((n) => n.getBoundingClientRect().top)
+          .filter((y) => Number.isFinite(y))) - fb.top) });
+    });
+    return found.sort((a, z) => z.w * z.h - a.w * a.h).slice(0, 3);
+  })();
+  const outsideEls = outside.flatMap((o) => [o.el, ...o.el.querySelectorAll("*")]);
+
+  const subtree = [...ancestors, foot, ...foot.querySelectorAll("*"), ...outsideEls];
 
   // --- the CSS rules that actually apply to this subtree ----------------------
   const kept = [];
@@ -307,6 +431,32 @@ const out = await page.evaluate(({ sel, brand }) => {
     el.setAttribute("data-fl-id", String(flId++));
   });
   const copy = foot.cloneNode(true);
+
+  // Point every relative asset at the reference's own origin. The clone is
+  // served from 127.0.0.1, where leedlime.com's src="/images/lime-field-paint.jpg"
+  // and src="/logo.svg" are both 404s — which is why its landscape painting and
+  // its clover mark were missing while the markup looked correct.
+  [copy, raw].forEach((root) => {
+    root.querySelectorAll("img, source, image, use").forEach((el) => {
+      ["src", "href", "xlink:href", "poster"].forEach((a) => {
+        const v = el.getAttribute(a);
+        if (!v || /^(data:|https?:|\/\/|#)/.test(v)) return;
+        try { el.setAttribute(a, new URL(v, location.href).href); } catch (e) { }
+      });
+      const ss = el.getAttribute("srcset");
+      if (ss) {
+        try {
+          el.setAttribute("srcset", ss.split(",").map((part) => {
+            const bits = part.trim().split(/\s+/);
+            if (!bits[0] || /^(data:|https?:|\/\/)/.test(bits[0])) return part.trim();
+            bits[0] = new URL(bits[0], location.href).href;
+            return bits.join(" ");
+          }).join(", "));
+        } catch (e) { }
+      }
+    });
+  });
+
   const liveById = (el) => {
     const id = el.getAttribute("data-fl-id");
     return id === null ? null : foot.querySelector(`[data-fl-id="${id}"]`);
@@ -392,6 +542,18 @@ const out = await page.evaluate(({ sel, brand }) => {
                     ? el.querySelector("title").textContent : ""].join(" ");
     if (/logo|wordmark|brand/i.test(says)) return true;
     if (brandRe && brandRe.test(says)) return true;
+    // The wrapper often carries the label rather than the drawing itself.
+    // withotter.com's mark is a bare <svg> inside
+    // <div aria-label="home" class="brand_logo cc-footer">, so nothing ON the
+    // svg said "logo" and the name was left as the reference's own.
+    const holder = el.parentElement && el.parentElement.closest(
+      '[class*="logo" i], [class*="brand" i], [class*="wordmark" i], [aria-label]');
+    if (holder) {
+      const label = (holder.getAttribute("aria-label") || "") + " " +
+                    (holder.getAttribute("class") || "");
+      if (/logo|wordmark|brand|^\s*home\s*$|\bhome\b/i.test(label)) return true;
+      if (brandRe && brandRe.test(label)) return true;
+    }
     // A mark sitting in the link home is the logo, whatever it is called.
     const a = el.closest && el.closest("a");
     if (a) {
@@ -405,6 +567,17 @@ const out = await page.evaluate(({ sel, brand }) => {
         const u = new URL(href, location.href);
         if (u.host === location.host && (u.pathname === "/" || u.pathname === "")) return true;
       } catch (e) { /* not a url we can judge */ }
+    }
+    // Nothing labels good-fella.com's giant mark — no alt, no title, no link,
+    // a class of "w-full text-foreground opacity-10". What identifies it is the
+    // shape of the file: an outlined wordmark is one path per letter and
+    // nothing else, so nine paths and no <image>, <text> or gradient across a
+    // footer-wide box is a word, not an illustration.
+    if (el.tagName.toLowerCase() === "svg") {
+      const paths = el.querySelectorAll("path, polygon").length;
+      const other = el.querySelectorAll("image, text, foreignObject, circle, ellipse").length;
+      const footW = foot.getBoundingClientRect().width || 1;
+      if (paths >= 3 && paths <= 24 && other === 0 && b.width > footW * 0.25) return true;
     }
     return false;
   };
@@ -446,9 +619,19 @@ const out = await page.evaluate(({ sel, brand }) => {
                el.getAttribute("title")].filter(Boolean).join(" ").trim();
     return s.length > 2;
   };
+  // The unnamed fallback exists for ONE case: a wordmark drawn as a CSS mask on
+  // a bare div, which is how Framer builds them and which carries no alt text.
+  // Letting it take any unnamed wide picture turned leedlime.com's full-width
+  // landscape painting into the word "Peekshifts" three hundred pixels tall.
+  const maskedArt = (el) => {
+    const cs = getComputedStyle(el);
+    return [cs.maskImage, cs.webkitMaskImage, cs.mask]
+      .some((v) => v && v !== "none" && /url\(/.test(v));
+  };
   const marks = new Set(
     wide.filter((a) => wordmarkish(a.el, a.b)
-                    || (!described(a.el) && a.b.width / a.b.height <= 8))
+                    || (!described(a.el) && maskedArt(a.el)
+                        && a.b.width / a.b.height <= 8))
         .map((a) => a.el));
 
   // Change the LETTERS, keep the TREATMENT.
@@ -471,11 +654,62 @@ const out = await page.evaluate(({ sel, brand }) => {
       .some((v) => v && v !== "none" && /url\(/.test(v));
 
     if (tag === "svg") {
+      // The mark may ALREADY be live <text> inside the svg, and then the
+      // faithful move is to change the letters and touch nothing else: its
+      // fill, filter, font, size and position are the treatment.
+      // vansita.design is this case — a letterpress filter in <defs> (offset,
+      // blur, white flood at .8) referenced from the text's filter= — and
+      // rebuilding the mark from scratch threw the filter away and painted the
+      // word solid black, which is the one colour that footer does not use.
+      const inDefs = (n) => n.closest("defs, clipPath, mask, symbol, marker");
+
+      // cooldock.app's giant word is an HTML <p> inside a <foreignObject>: the
+      // size, the weight and the near-white colour are all CSS on that <p>.
+      // Rebuilding it as SVG <text> threw every one of them away and painted
+      // the word solid black over a pale footer.
+      const fo = el.querySelector("foreignObject");
+      if (fo && (fo.textContent || "").trim()) {
+        const holders = [...fo.querySelectorAll("*")]
+          .filter((n) => [...n.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim()));
+        const holder = holders[holders.length - 1];
+        if (holder) {
+          [...holder.childNodes].forEach((c) => { if (c.nodeType === 3) c.textContent = ""; });
+          holder.textContent = "{{COMPANY}}";
+          holder.setAttribute("data-brand", "company");
+          el.setAttribute("data-wordmark", "svg-html");
+          wordmarks++;
+          return;
+        }
+      }
+      // A <text> in <defs> counts, and is in fact the commonest place for the
+      // letters to live: vansita.design defines the word once and paints it
+      // twice with <use> — a faint pass and a pressed pass — which is what
+      // makes the wordmark look embossed. Swapping the letters at the source
+      // updates both passes; rebuilding the mark loses them.
+      const texts = [...el.querySelectorAll("text")]
+        .filter((n) => (n.textContent || "").trim());
+      const liveText = texts.find((n) => !inDefs(n)) || texts[0];
+      if (liveText) {
+        [...liveText.childNodes].forEach((n) => {
+          if (n.nodeType === 3) n.textContent = "";
+        });
+        // tspans carry their own positions; keep the first, clear the rest.
+        const spans = [...liveText.querySelectorAll("tspan")];
+        spans.slice(1).forEach((s) => s.remove());
+        const holder = spans[0] || liveText;
+        holder.textContent = "{{COMPANY}}";
+        holder.setAttribute("data-brand", "company");
+        el.setAttribute("data-wordmark", "svg-text");
+        wordmarks++;
+        return;
+      }
+
       // Outlined letterforms: swap the paths for <text> IN THE SAME <svg>, and
       // carry the paths' own paint across. A fill of url(#gradient) or a
       // filter= keeps working because those reference defs that are still
       // there — the effect was never in the path data.
-      const donor = el.querySelector("path, polygon, rect, g") || el;
+      const donor = [...el.querySelectorAll("path, polygon, rect, g")]
+        .find((n) => !inDefs(n)) || el;
       const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
       ["fill", "fill-opacity", "filter", "mask", "opacity", "style", "class",
        "clip-path"].forEach((a) => {
@@ -484,18 +718,114 @@ const out = await page.evaluate(({ sel, brand }) => {
       });
       const vb = (el.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
       const vbH = vb.length === 4 ? vb[3] : Math.round(b.height);
-      text.setAttribute("x", "0");
-      text.setAttribute("y", String(vbH * 0.78));
-      text.setAttribute("font-size", String(vbH * 0.96));
+      const vbW = vb.length === 4 ? vb[2] : Math.round(b.width);
+      // The box the REFERENCE's letters filled, measured live. Setting the new
+      // type to this and leaving the frame alone is what makes a long name
+      // crop at the edge the way cooldock.app's and vansita's do, instead of
+      // shrinking to fit and leaving a band of empty footer under it.
+      let glyphBox = null;
+      try {
+        const painted = [...live.querySelectorAll("path, polygon, circle, ellipse, rect, text")]
+          .filter((n) => !inDefs(n));
+        painted.forEach((n) => {
+          const bb = n.getBBox();
+          if (!bb.width || !bb.height) return;
+          glyphBox = glyphBox
+            ? { x: Math.min(glyphBox.x, bb.x), y: Math.min(glyphBox.y, bb.y),
+                r: Math.max(glyphBox.r, bb.x + bb.width),
+                b: Math.max(glyphBox.b, bb.y + bb.height) }
+            : { x: bb.x, y: bb.y, r: bb.x + bb.width, b: bb.y + bb.height };
+        });
+      } catch (e) { glyphBox = null; }
+
+      // Most of these marks are a LOCKUP: an icon, a gap, then the letters —
+      // luffu.com's clover beside its serif name, leedlime's asterisk,
+      // withotter's otter. Clearing the whole svg took the icon with the name
+      // and left a bare word where the live footer has a logo. The two parts
+      // separate at the widest horizontal gap between the painted shapes: an
+      // icon is roughly square and sits on one side, the letters span the rest.
+      let keepLeft = null, textX = 0;
+      const SHAPE_SEL = "path, polygon, circle, ellipse, rect";
+      const shapes = [...el.querySelectorAll(SHAPE_SEL)].filter((n) => !inDefs(n));
+      // Measure on the LIVE svg: `el` belongs to a detached copy, where
+      // getBBox() reports nothing, so the split never fired and every lockup
+      // lost its icon anyway.
+      const liveShapes = [...live.querySelectorAll(SHAPE_SEL)].filter((n) => !inDefs(n));
+      if (shapes.length > 1 && liveShapes.length === shapes.length) {
+        const boxes = [];
+        liveShapes.forEach((n, i) => {
+          try {
+            const bb = n.getBBox();
+            if (bb.width > 0 && bb.height > 0) boxes.push({ n: shapes[i], bb });
+          } catch (e) { }
+        });
+        boxes.sort((a, z) => a.bb.x - z.bb.x);
+        if (boxes.length > 1) {
+          const span = boxes[boxes.length - 1].bb.x + boxes[boxes.length - 1].bb.width
+                     - boxes[0].bb.x;
+          let best = -1, bestGap = 0, reach = boxes[0].bb.x + boxes[0].bb.width;
+          for (let i = 1; i < boxes.length; i++) {
+            const gap = boxes[i].bb.x - reach;
+            if (gap > bestGap) { bestGap = gap; best = i; }
+            reach = Math.max(reach, boxes[i].bb.x + boxes[i].bb.width);
+          }
+          if (best > 0 && bestGap > span * 0.04) {
+            const left = boxes.slice(0, best);
+            const leftW = left[left.length - 1].bb.x + left[left.length - 1].bb.width
+                        - left[0].bb.x;
+            const leftH = Math.max(...left.map((o) => o.bb.height));
+            // An icon: a narrow, roughly square cluster — not half the lockup.
+            if (leftW < span * 0.45 && leftW < leftH * 2.2) {
+              keepLeft = new Set(left.map((o) => o.n));
+              textX = boxes[best].bb.x;
+            }
+          }
+        }
+      }
+
+      const gh = glyphBox ? glyphBox.b - glyphBox.y : 0;
+      if (glyphBox && gh > 0) {
+        text.setAttribute("x", String(keepLeft ? textX : glyphBox.x));
+        text.setAttribute("y", String(glyphBox.b));
+        // cap height is about 0.72 of the em in most faces
+        text.setAttribute("font-size", String(gh / 0.72));
+      } else {
+        text.setAttribute("x", String(textX));
+        text.setAttribute("y", String(vbH * 0.78));
+        text.setAttribute("font-size", String(vbH * 0.96));
+      }
       text.setAttribute("font-family", "var(--display)");
       text.setAttribute("font-weight", "700");
       text.setAttribute("data-brand", "company");
-      text.setAttribute("data-fit", "svg");
+      text.setAttribute("data-fit", keepLeft ? "svg-lockup" : "svg");
       text.textContent = "{{COMPANY}}";
-      while (el.firstChild) el.removeChild(el.firstChild);
+      if (keepLeft) {
+        // Drop only the letterforms; the icon and anything it needs stay.
+        [...el.querySelectorAll("path, polygon, circle, ellipse, rect")]
+          .forEach((n) => { if (!inDefs(n) && !keepLeft.has(n)) n.remove(); });
+      } else {
+        while (el.firstChild) el.removeChild(el.firstChild);
+      }
       el.appendChild(text);
+      // Paint it the colour the letterforms actually were. A donor <g> carries
+      // the clip but no fill, and withotter.com's svg root says fill="none",
+      // which the new text inherited — so the name was present, correctly
+      // placed, and invisible.
+      const painted = [...live.querySelectorAll("path, polygon, circle, ellipse, rect")]
+        .filter((n) => !inDefs(n))
+        .map((n) => getComputedStyle(n).fill)
+        .find((f) => f && f !== "none" && f !== "rgba(0, 0, 0, 0)");
+      if (painted) text.setAttribute("fill", painted);
+
       el.setAttribute("data-wordmark", "svg");
       el.setAttribute("preserveAspectRatio", "xMinYMid meet");
+      // Same reason as the artwork slots: a mark written width="100%" takes its
+      // size from an ancestor the footer does not include.
+      if (b.width > 0 && b.height > 0) {
+        el.style.width = Math.round(b.width) + "px";
+        el.style.height = Math.round(b.height) + "px";
+        el.style.maxWidth = "100%";
+      }
       wordmarks++;
       return;
     }
@@ -517,8 +847,22 @@ const out = await page.evaluate(({ sel, brand }) => {
     const span = document.createElement("span");
     span.className = "fl-wordmark";
     span.setAttribute("data-brand", "company");
+    // Carry the mark's OWN paint. vansita.design's wordmark is embossed cream —
+    // a pale fill plus a text-shadow pressed into the page — and replacing it
+    // with type that took its colour from a token rendered it solid black,
+    // which is the one thing that footer has nowhere on it.
+    const lcs = getComputedStyle(live);
+    const paint = ["color", "text-shadow", "-webkit-text-stroke", "opacity",
+                   "letter-spacing", "font-weight", "font-style", "text-transform",
+                   "mix-blend-mode", "filter"]
+      .map((prop) => {
+        const v = lcs.getPropertyValue(prop);
+        return v && v !== "none" && v !== "normal" ? `${prop}:${v}` : "";
+      })
+      .filter(Boolean).join(";");
     span.setAttribute("style",
-      `width:${Math.round(b.width)}px;height:${Math.round(b.height)}px`);
+      `width:${Math.round(b.width)}px;height:${Math.round(b.height)}px` +
+      (paint ? ";" + paint : ""));
     span.textContent = "{{COMPANY}}";
     el.replaceWith(span);
     wordmarks++;
@@ -588,14 +932,29 @@ const out = await page.evaluate(({ sel, brand }) => {
     // only ever a label — but a site whose own CSS out-specifies .fl-slot makes
     // it visible, which is how a raw {{IMAGE}} ended up rendering in
     // cooldock.app's footer. The aria-label carries the meaning instead.
-    el.replaceWith(slot);
+    // Mark it, do not erase it. An inline <svg> is drawing, and swapping it
+    // for an empty box is what took withotter.com's "otter" mark off its card
+    // — 128px wide, one pixel over the threshold that kept smaller marks. The
+    // slot marker and the measured box stay so a brand guide can replace it;
+    // until then the reference's own artwork is what shows.
+    el.setAttribute("data-slot", "art");
+    el.setAttribute("data-slot-box", `${sw}x${sh}`);
+    // Pin the box it had on the live page. withotter.com's otter is written
+    // width="100%" height="100%" and takes its size from an ancestor that is
+    // not part of the footer, so in the clone it resolved to nothing and the
+    // mark was there but zero pixels tall. max-width keeps it able to shrink.
+    if (sw > 0 && sh > 0) {
+      el.style.width = sw + "px";
+      el.style.height = sh + "px";
+      el.style.maxWidth = "100%";
+    }
     svgSlots++;
   });
 
   // The reference's own sentences are not a mechanism. A heading left intact
   // ships "Healthcare that doesn't get in the way." into the next client's
   // library page, which is the same leak as a hex that travels.
-  let taglines = 0;
+  let taglines = 0, refTagline = "";
   copy.querySelectorAll("h1, h2, h3, h4, [class*='headline' i], [class*='tagline' i]").forEach((el) => {
     const txt = (el.textContent || "").trim();
     // A tagline is a sentence. A column heading is a label, and replacing one
@@ -608,6 +967,7 @@ const out = await page.evaluate(({ sel, brand }) => {
     // its length.
     const holder = el.parentElement;
     if (holder && holder.querySelectorAll("a").length >= 3) return;
+    if (!refTagline) refTagline = (el.textContent || "").trim().slice(0, 240);
     el.textContent = "{{TAGLINE}}";
     taglines++;
   });
@@ -615,6 +975,161 @@ const out = await page.evaluate(({ sel, brand }) => {
   return {
     html: copy.outerHTML,
     htmlRaw: raw.outerHTML,
+    // What is PAINTED behind the footer, when the footer itself is see-through.
+    //
+    // cooldock.app's footer has no background of its own: it sits over the
+    // page's scene, and its giant wordmark is near-white because of what is
+    // behind it. Copy the footer alone and that word is white on pale grey —
+    // the colour is right and you cannot see it. Hit-testing through the
+    // footer finds the picture it was designed against, which becomes the
+    // clone's ground until a brand guide replaces it.
+    pageGround: (() => {
+      const fb = foot.getBoundingClientRect();
+      if (!fb.width || !fb.height) return "";
+      const fcs = getComputedStyle(foot);
+      const opaque = fcs.backgroundColor &&
+        !/rgba\(0, 0, 0, 0\)|transparent/.test(fcs.backgroundColor);
+      if (opaque || (fcs.backgroundImage && fcs.backgroundImage !== "none")) return "";
+      const pts = [[0.2, 0.3], [0.5, 0.6], [0.8, 0.85]];
+      for (const [fx, fy] of pts) {
+        const x = fb.left + fb.width * fx;
+        const y = Math.min(window.innerHeight - 2, Math.max(2, fb.top + fb.height * fy));
+        let stack = [];
+        try { stack = document.elementsFromPoint(x, y); } catch (e) { continue; }
+        for (const el of stack) {
+          if (foot.contains(el) || el === foot) continue;
+          if (el.tagName === "IMG" || el.tagName === "VIDEO") {
+            const src = el.getAttribute("poster") || el.currentSrc || el.src || "";
+            if (src) return `url("${src}")`;
+          }
+          const cs = getComputedStyle(el);
+          if (cs.backgroundImage && cs.backgroundImage !== "none" &&
+              !/^linear-gradient/.test(cs.backgroundImage)) return cs.backgroundImage;
+        }
+      }
+      return "";
+    })(),
+    // Everything the footer points at by id but does not contain.
+    //
+    // withotter.com's two blobs are plain divs wearing
+    // clip-path: url(#footer-shape-left) — the SHAPE is a <clipPath> in a
+    // hidden <svg> at the top of the body, nowhere near the footer. Copying
+    // the footer subtree alone left the reference pointing at an id that no
+    // longer exists, so both blobs rendered as hard rectangles, and the same
+    // would happen to any gradient fill, mask or filter kept in a page-level
+    // defs block.
+    // Each outside layer as its own markup, with its box relative to the
+    // footer. Its CSS came along in the harvest above.
+    backdrop: outside.map((o) => {
+      const c = o.el.cloneNode(true);
+      // Copy the playback STATE, not just the tag. getmitra.com's aurora is a
+      // <video> the page never loads (paused, readyState 0) — what a visitor
+      // sees is its poster still. Letting the clone autoplay showed moving
+      // dunes the live site never displays, and no amount of positioning was
+      // ever going to make that match.
+      // A transform's TRANSLATION is already in the box we measured, so
+      // replaying it moves the layer twice. getmitra.com's aurora carries a
+      // translateY(-370.5px) from one of its own rules and landed 370px high.
+      // The rotation is not: its 180deg flip has to stay.
+      // ONLY the group's own root. Its place on the page is what the wrapper
+      // reproduces, so replaying its translation would move it twice. Inside
+      // the group a translate is layout, not placement — getmitra.com lifts
+      // its 741px video out of a 423px wrapper with one, and zeroing that
+      // dropped the picture 371px.
+      const liveAll = [o.el];
+      const copyAll = [c];
+      liveAll.forEach((el, i) => {
+        const t = copyAll[i];
+        if (!t || !t.style) return;
+        const m = getComputedStyle(el).transform;
+        if (!m || m === "none") return;
+        const nums = m.match(/matrix(3d)?\(([^)]+)\)/);
+        if (!nums) return;
+        const v = nums[2].split(",").map((x) => parseFloat(x));
+        if (nums[1]) { v[12] = 0; v[13] = 0; v[14] = 0; }
+        else { v[4] = 0; v[5] = 0; }
+        t.style.setProperty("transform", `matrix${nums[1] || ""}(${v.join(",")})`, "important");
+        // The pivot in pixels, from the live box. A rotation turns about its
+        // element's centre, so once the copy is resized to the wrapper that
+        // centre moves and the picture slides — which is how a black band got
+        // between getmitra.com's aurora and its footer.
+        const o0 = getComputedStyle(el).transformOrigin;
+        if (o0) t.style.setProperty("transform-origin", o0, "important");
+      });
+
+      const liveV = [o.el, ...o.el.querySelectorAll("video")].filter((n) => n.tagName === "VIDEO");
+      const copyV = [c, ...c.querySelectorAll("video")].filter((n) => n.tagName === "VIDEO");
+      liveV.forEach((v, i) => {
+        const t = copyV[i];
+        if (!t) return;
+        if (v.paused) t.removeAttribute("autoplay");
+        else t.setAttribute("autoplay", "");
+      });
+      [c, ...c.querySelectorAll("*")].forEach((n) => {
+        ["src", "href", "xlink:href", "poster"].forEach((a) => {
+          const v = n.getAttribute && n.getAttribute(a);
+          if (!v || /^(data:|https?:|\/\/|#)/.test(v)) return;
+          try { n.setAttribute(a, new URL(v, location.href).href); } catch (e) { }
+        });
+      });
+      return { html: c.outerHTML, left: o.left, top: o.top, w: o.w, h: o.h, vtop: o.vtop };
+    }),
+
+    defs: (() => {
+      const wanted = new Set();
+      const harvest = (s) => {
+        if (!s) return;
+        const re = /url\((['"]?)#([^)'"]+)\1\)/g;
+        let m;
+        while ((m = re.exec(s))) wanted.add(m[2]);
+      };
+      harvest(raw.outerHTML);
+      // The captured stylesheet is where a clip-path usually lives — withotter
+      // writes it in a class, not as an attribute, so the markup alone names
+      // none of its shapes.
+      harvest(cssBody);
+      // Read computed styles off the LIVE footer. `raw` is a detached clone,
+      // and getComputedStyle on a detached node returns empty strings, so this
+      // loop silently found nothing at all.
+      foot.querySelectorAll("*").forEach((el) => {
+        const cs = getComputedStyle(el);
+        ["clipPath", "maskImage", "webkitMaskImage", "filter", "fill", "stroke",
+         "backgroundImage"].forEach((p) => harvest(cs[p]));
+      });
+
+      const picked = [], seen = new Set();
+      const take = (id, depth) => {
+        if (!id || seen.has(id) || depth > 4) return;
+        seen.add(id);
+        // Look inside the footer FIRST. withotter.com shows the same otter mark
+        // in its header, with the same clipPath id, and getElementById returns
+        // whichever comes first in the document — the header's. The footer's
+        // own definition was then shadowed by a duplicate measured against a
+        // 0x0 svg, which clipped the mark away.
+        let node = null;
+        try { if (foot.querySelector("#" + CSS.escape(id))) return; } catch (e) { }
+        try { node = document.getElementById(id); } catch (e) { return; }
+        // Test against the LIVE footer. `raw` is a detached copy and contains()
+        // is false for every live node, so defs ALREADY inside the footer were
+        // copied out a second time. A duplicate id wins by document order, and
+        // withotter.com's otter mark ended up clipped by a <rect width="100%">
+        // measured against the 0x0 svg this bundle lives in — present, sized,
+        // dark, and painting nothing.
+        if (!node || foot.contains(node)) return;
+        picked.push(node.outerHTML);
+        harvestInto(node.outerHTML, depth);
+      };
+      const harvestInto = (html, depth) => {
+        const re = /url\((['"]?)#([^)'"]+)\1\)|xlink:href="#([^"]+)"|href="#([^"]+)"/g;
+        let m;
+        while ((m = re.exec(html))) take(m[2] || m[3] || m[4], depth + 1);
+      };
+      wanted.forEach((id) => take(id, 0));
+      return picked.length
+        ? `<svg width="0" height="0" style="position:absolute" aria-hidden="true">` +
+          picked.join("") + `</svg>`
+        : "";
+    })(),
     baseHref: location.origin + location.pathname,
     // How far the live page scrolls before the footer. A footer-only document
     // has no scroll distance, so any scroll-linked effect — good-fella's
@@ -629,6 +1144,7 @@ const out = await page.evaluate(({ sel, brand }) => {
     nameHits,
     domainHits,
     taglines,
+    refTagline,
     svgSlots, wordmarks,
     css: cssBody,
     keyframes: usedKf,
@@ -642,6 +1158,47 @@ const out = await page.evaluate(({ sel, brand }) => {
     box: { w: Math.round(foot.getBoundingClientRect().width), h: Math.round(foot.getBoundingClientRect().height) },
     tag: foot.tagName.toLowerCase(),
     cls: foot.getAttribute("class") || "",
+    // The faces the footer ACTUALLY RENDERS IN, read off computed style.
+    //
+    // These were being taken from the page's @font-face list, which is every
+    // face the site ships — baba.com declares Söhne and sets its footer in
+    // Atkinson Hyperlegible Next. The clone asked for Söhne, which was never
+    // loaded, fell back to Georgia, and the logotype came out a serif on a
+    // footer that has no serif anywhere in it.
+    // The WHOLE stack, not just the first name. A webfont often fails to load
+    // in the clone, and then the browser walks the rest of the list — so the
+    // reference's own fallbacks are what decide how the clone actually looks.
+    // Keeping only "Atkinson Hyperlegible Next" and appending Georgia put a
+    // serif logotype on a footer whose every fallback is a sans.
+    bodyFontStack: getComputedStyle(foot).fontFamily || "",
+    bodyFont: (getComputedStyle(foot).fontFamily || "").split(",")[0]
+                .replace(/^\s*['"]?|['"]?\s*$/g, ""),
+    displayFont: (() => {
+      // The display face is whatever the biggest piece of text is set in.
+      let best = null, bestSize = 0;
+      foot.querySelectorAll("*").forEach((el) => {
+        const txt = [...el.childNodes]
+          .filter((n) => n.nodeType === 3 && n.textContent.trim()).length;
+        if (!txt) return;
+        const cs = getComputedStyle(el);
+        const size = parseFloat(cs.fontSize) || 0;
+        if (size > bestSize) { bestSize = size; best = cs.fontFamily; }
+      });
+      return (best || getComputedStyle(foot).fontFamily || "").split(",")[0]
+               .replace(/^\s*['"]?|['"]?\s*$/g, "");
+    })(),
+    displayFontStack: (() => {
+      let best = null, bestSize = 0;
+      foot.querySelectorAll("*").forEach((el) => {
+        const txt = [...el.childNodes]
+          .filter((n) => n.nodeType === 3 && n.textContent.trim()).length;
+        if (!txt) return;
+        const cs = getComputedStyle(el);
+        const size = parseFloat(cs.fontSize) || 0;
+        if (size > bestSize) { bestSize = size; best = cs.fontFamily; }
+      });
+      return best || getComputedStyle(foot).fontFamily || "";
+    })(),
     // A path back to the element this clone was taken FROM, so a check can
     // measure the same region on the live page. Half these sites have no
     // <footer> tag — 39-bc.com's is a plain <div> — so a checker that looks

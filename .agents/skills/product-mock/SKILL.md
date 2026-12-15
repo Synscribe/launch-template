@@ -908,6 +908,23 @@ fan squeezed sideways). "Shorter micro UIs" on mobile means the measured stage f
 (`stage-floor.sh`), not a guess. The patterns that survived the founder's mobile pass
 are in `references/patterns.md`.
 
+### Footers: start from the library, don't redraw one
+
+`artifacts/footer-library/index.html` holds **15 real footers cloned from live
+sites** — each one the reference's own markup and CSS, so its motion is the real
+motion, with the logotype as a variable that keeps its treatment and every colour
+and background picture on a token a brand guide fills 1:1. Type a name in the
+panel and all 15 become that company's footer. Rebuild or add a site with
+`scripts/clone-footer-library.sh` / `clone-footer.sh`.
+
+Read `references/footer-library.md` before touching the capture: it holds the
+six wordmark kinds and their fitting rules, and the capture laws that cost the
+most to find — copy the whole scenery group rather than the node holding the
+picture (a backdrop's blend is what the group does together, and no invented
+mask substitutes for it), zero a translation only on the element you are
+positioning, and size the room above the band from the content's reach, not the
+group's box.
+
 ## Stage 6 · Verify & bank
 
 ### Verify the build — not just the references

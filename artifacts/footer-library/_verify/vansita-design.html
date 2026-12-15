@@ -27,6 +27,10 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, body ::-webkit-scrollbar { dis
 html.footer-shutter-zone { overscroll-behavior-y: none; }
 .page-paper { position: relative; z-index: 1; display: flow-root; background: rgb(255, 255, 255); border-radius: 0px; overflow: clip; }
 .personal-footer { --about-serif: 'PS Times Regular','Times New Roman',serif; --about-sans: Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; box-sizing: border-box; color: rgb(41, 39, 42); }
+.footer-bubbles { position: fixed; z-index: 0; inset: auto 0px 0px; height: min(42svh, 360px); overflow: hidden; pointer-events: none; contain: layout paint; opacity: 0; }
+.footer-bubble { position: absolute; left: 0px; top: 0px; border-radius: 50%; box-sizing: border-box; border: 1px solid rgba(255, 255, 255, 0.533); transform-origin: 50% 0%; background: radial-gradient(at 28% 22%, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.067) 13%, transparent 35%), radial-gradient(circle at 53% 52%, transparent 48%, rgba(214, 183, 255, 0.16) 69%, rgba(249, 206, 171, 0.533) 91%, rgba(183, 239, 255, 0.667) 97%); box-shadow: rgba(255, 255, 255, 0.6) 2px 2px 4px inset, rgba(84, 119, 211, 0.2) -3px -4px 6px inset, rgba(255, 255, 255, 0.6) 0px 0px 1px; will-change: transform, opacity; }
+.footer-bubble::before { content: ""; position: absolute; left: 19%; top: 14%; width: 13%; height: 25%; border-radius: 50%; background: rgb(255, 255, 255); filter: blur(0.4px); rotate: 34deg; opacity: 0.9; }
+.footer-bubble::after { content: ""; position: absolute; right: 19%; top: 15%; width: 6%; height: 12%; border-radius: 50%; background: rgb(255, 255, 255); rotate: -32deg; opacity: 0.65; }
 .personal-footer { --footer-wash-height: calc(min(170px,9.5625vw) + 6px); position: relative; height: clamp(550px, 46vw, 720px); background-color: rgb(249, 238, 216); background-image: linear-gradient(180deg,#fff calc(100% - var(--footer-wash-height)),#fffaf1 calc(100% - var(--footer-wash-height) * .45),#f9eed8 100%); background-size: 100% 100%; background-position: center bottom; background-repeat: no-repeat; touch-action: pan-y; }
 .footer-paper { position: absolute; inset: 0px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 74px 5vw 6px; }
 .footer-contact { text-align: center; }
@@ -98,9 +102,9 @@ body.home-bubble-experience :is(.creative-menu .contact-actions, .footer-contact
 
 </style></head>
 <body class="hero-two-page home-bubble-experience">
-<div style="height:5904px" aria-hidden="true"></div><div class="page-paper">
+<div style="height:5544px" aria-hidden="true"></div><div class="page-paper">
 
-<footer data-fidelity-subject class="personal-footer" id="contact" aria-label="Vansita" data-motion-ready="true" data-footer-state="idle" data-footer-sound-ready="false"><div class="footer-paper">
+<footer data-fidelity-subject class="personal-footer" id="contact" aria-label="Vansita" data-motion-ready="true" data-footer-state="falling" data-footer-sound-ready="false"><div class="footer-paper">
 <div class="footer-contact">
  <h2>Let’s talk.</h2>
  <div class="footer-contact__actions">

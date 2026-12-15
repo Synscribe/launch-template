@@ -214,7 +214,10 @@ def main():
         if cut > 0:
             strip = strip[:cut]
         hexes = set(re.findall(r"#[0-9a-fA-F]{3,8}\b", strip)) | set(re.findall(r"rgba?\([^)]*\)", strip))
-        hexes = {x for x in hexes if x not in ("#", "#fff", "#000") and "var(" not in x}
+        # A fully transparent colour carries no brand — getmitra.com's video
+        # declares background-color: rgba(0, 0, 0, 0), which paints nothing.
+        hexes = {x for x in hexes if x not in ("#", "#fff", "#000") and "var(" not in x
+                 and not re.fullmatch(r"rgba\(\s*[\d.]+\s*,\s*[\d.]+\s*,\s*[\d.]+\s*,\s*0?\.?0+\s*\)", x)}
         if hexes:
             leaks.append((f.stem, len(hexes)))
         items.append(ITEM.format(i=i, slug=f.stem, h=h,
