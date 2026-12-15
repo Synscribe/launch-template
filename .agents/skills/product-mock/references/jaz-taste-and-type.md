@@ -47,6 +47,15 @@ with the client's content. Invented "moods" read AI; measured bones don't.
     the soul, the UI gives the proof it's software. The art is the ONE deviation;
     type, layout and buttons stay plain (the credibility floor). A big, hard,
     full-bleed art image is the mistake — restraint IS the technique.
+11. **Motion matches the restraint — no scroll-jacking.** Measured off the same
+    exemplars: NONE use heavy choreography (no GSAP timelines, no Lenis smooth-
+    scroll, no pinned/scrubbed scroll, no framer orchestration). Motion is three
+    quiet things: (1) the GROUND gently breathes — ambient, barely-there (kuote =
+    canvas, telli = a looping hero video, or a slow photo zoom); (2) soft ONE-SHOT
+    fade/rise reveals as a section enters (not scrubbed, not pinned); (3) hover
+    micro-transitions on buttons/cards/links (where most of the "transitions"
+    actually live). The page scrolls normally. **If the motion announces itself,
+    it's wrong.**
 
 ## Type system (measured)
 - **Faces:** Petrona (serif display) + **Inter** (sans body/UI) is the house
