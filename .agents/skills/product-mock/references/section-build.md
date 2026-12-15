@@ -73,25 +73,35 @@ cited source through `get_inspiration` → `read_inspiration_source`/`bundle`.
 The reference gave the *marquee mechanism*; the bible gave the *look*. Nobody
 could tell it came from a black SaaS site — which is the whole point.
 
-## Motion: two kinds of scroll, only one is banned
+## Motion: two kinds of scroll (founder update, Dec 2026)
 
 A "scroll transition" is not one thing. Separate them before you build:
 
-- **Scroll-JACKING (banned, rule 11):** the section pins and a timeline scrubs to
-  scroll position — Lenis smooth-scroll + pinned/scrubbed ScrollTrigger. The
-  scrollbar fights the reader; the page stops advancing. Never rebuild this.
-- **Scroll-LINKED one-shot entry reveal (allowed, and what "scroll transition"
-  should mean here):** the section fades/rises **once** as it enters the viewport,
-  then settles; the page scrolls normally and the content stays still. This is
-  Polar's pattern — IntersectionObserver, a ~−12% root margin, one ~900–1000ms
-  transition, observer disconnects after the first hit, reduced-motion shows it
-  immediately. Stagger the children for life.
+- **Scroll-LINKED one-shot entry reveal (the safe default):** the section
+  fades/rises **once** as it enters the viewport, then settles; the page scrolls
+  normally, content stays still. Polar's pattern — IntersectionObserver, ~−12%
+  root margin, one ~900–1000ms transition, observer disconnects after the first
+  hit, reduced-motion shows it immediately. Stagger the children. Low-risk, always
+  on-register. Reach for this first.
+- **Scroll-JACKING (allowed when it's built well — NOT the default):** the section
+  pins and a timeline scrubs to scroll position (Lenis + pinned/scrubbed
+  ScrollTrigger). **This updates rule 11's blanket "no scroll-jacking."** The
+  founder's call: it's fine *if executed well* — smooth, never janky or trapping,
+  reduced-motion-safe, working on trackpad, keyboard and mobile, and the page
+  never feels stuck. It's still the loud, high-risk move, so it must EARN its
+  place and clear that execution bar. The bar is the gate, not a ban.
 
-So when a reference's mechanism is a scroll-jack, **take the structure and change
-the driver** — either a quiet one-shot entry reveal (preferred for a "scroll
-feel") or click + auto-advance. Look for a click path the reference already has
-(most step-walkers do) and keep that, cut the scrub. Changing the driver is a
-rebuild decision, not a rejection.
+**Who may reach for the scroll-jack:** a designer in the loop (or the founder
+asking for it) — because "built well" is a judgment only an eye can make. A
+non-designer-driven agent that cannot verify the execution defaults to the
+one-shot reveal; it does not guess a scrubbed timeline and hope. When you do build
+one, verify it live (trackpad feel, keyboard scroll, mobile, reduced-motion) and
+say what you checked — an unchecked scroll-jack is the banned kind by another name.
+
+So when a reference's mechanism is a scroll-jack you don't intend to keep, take
+the structure and change the driver to a one-shot entry reveal or click. Changing
+the driver — or keeping it and building it well — are both valid; shipping a
+half-built scrubber is not.
 
 ## Worked example 2 — Solder's features / how-it-works
 
