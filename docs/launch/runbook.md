@@ -38,12 +38,24 @@ To keep going, tell the agent "continue the launch". It finds the first unchecke
 
 - [ ] `[agent]` Write the client rules into the client's `AGENTS.md` before any page is built. Cover how the brand name is capitalized, the approved set of real figures, the list of claims the site must never make, and the call to action policy (which buttons and offers are allowed). Later work follows these rules, so they come first.
 - [ ] `[agent]` Fill in the site identity (name, domain, contact details) in `src/config/site.ts` and the environment settings in `src/config/env.ts`. Leave a `TODO_CLIENT_*` marker for anything the client has not given us. Never invent a value.
-- [ ] `[you]` Ask the agent to copy the contact form's email routing from a working site.
+- [ ] `[you]` Ask the agent to copy the contact form's email routing **code** from a working site — the adapter and the route, not a set of values.
 
   ```text
   look at this repo https://github.com/Synscribe/vehiloop.git
   help me set up the backend email routing for /contact form to be the same as this repo's
   ```
+
+  The six mail values come from the **shared internal mail account**, set as
+  local and deployment variables. That account is reused across the sites we
+  build and operate; what it must never do is leave internal control — it is
+  not committed, not written into `.env.example`, not pasted into a log or a
+  transcript, and not handed to a client or a repository we do not control.
+  `SEC-02` fails when a tracked file carries one of the values. Rotate the
+  credential if any of that has already happened.
+
+  Separately, the sender domain still has to be this client's: verify it in the
+  shared account before launch, or the form's mail goes out authenticated as
+  another brand and the SPF and DKIM records in the next task prove nothing.
 
 - [ ] `[dashboard]` Add the sender-domain DNS records (SPF and DKIM, which prove the contact form emails really come from this domain) at the domain host. These are separate from the Google Search Console record you add in block 4.
 - [ ] `[dashboard]` Create the Vercel project from the repo, add the production environment variables, and attach the domain. Do this now, not at the end. Open the live preview and check what only shows up on a real address: the site's own address in page metadata, the browser tab icon, the canonical link (the tag that tells search engines which address is the official one), and the preview card that appears when a page link is pasted into Slack.

@@ -17,6 +17,14 @@ MAIL_FROM="Website <website@example.com>"
 CONTACT_TO_EMAIL="reviewed-recipient@example.com"
 ```
 
+The account behind these values is a **shared internal resource**: reusing it
+across sites we build and operate ourselves is expected. Handing it outward is
+not. It must never be committed, written into `.env.example`, pasted into a log
+or transcript, or given to a client or a repository we do not control — and
+`SEC-02` fails the launch audit when a tracked file carries one of the values.
+Once a credential has been exposed that way, rotate it rather than reasoning
+about who saw it.
+
 All six values are required. The form stays visibly unavailable when one is missing, and the production launch audit fails `FORM-01`. There is no believable fallback sender or recipient.
 
 SMTP delivery lives in `src/lib/contact-delivery.ts`. Replace that adapter when a project uses a transactional email API or CRM, while keeping validation and the route contract stable.
@@ -49,7 +57,7 @@ The included rate limit is an in-memory, per-instance baseline. For high traffic
 
 ## Verify
 
-1. Confirm the recipient and sender belong to the current project.
+1. Confirm the recipient and the sender address are correct for this project. The mail account itself is shared across the sites we operate, so it is the address and its verified domain that must be this client's, not the account.
 2. Start from a URL with test UTMs, visit several same-site pages, then submit the form once.
 3. Confirm the success and failure states, stated response time, reply path, delivered field values, first landing/UTMs, external referrer, and the final five clean page paths.
 4. Confirm the received message did not preserve unrelated or sensitive query values.
