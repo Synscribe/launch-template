@@ -1,4 +1,0 @@
-interface:
-  display_name: "Micro UI"
-  short_description: "Create product visuals, motion, social images, and launch assets"
-  default_prompt: "Use $micro-ui to create a brand-matched feature visual or launch asset."
