@@ -37,6 +37,16 @@ with the client's content. Invented "moods" read AI; measured bones don't.
 9. **No section-label eyebrows.** A tracked all-caps kicker that just names a
    section (esp. numbered `"0X · NAME"`) is an AI tell — let the heading carry
    it. Only a meaningful positioning line is ok, never a section counter.
+10. **Aesthetic art is a GROUND, never a loud hero.** When a project takes the
+    non-realistic / art route (exemplars: kuote treated-photo, Littlebird
+    illustration, telli painterly — same technique, different media), the page is
+    clean light paper FIRST, editorial serif headline in empty space up top. The
+    art sits **low (bottom half / edges), soft, pale, low-contrast, and FADES into
+    the page** — no hard rectangle, it dissolves into the paper so text/UI stay
+    legible with no heavy scrim. The **product-UI floats on top of it**: art gives
+    the soul, the UI gives the proof it's software. The art is the ONE deviation;
+    type, layout and buttons stay plain (the credibility floor). A big, hard,
+    full-bleed art image is the mistake — restraint IS the technique.
 
 ## Type system (measured)
 - **Faces:** Petrona (serif display) + **Inter** (sans body/UI) is the house
