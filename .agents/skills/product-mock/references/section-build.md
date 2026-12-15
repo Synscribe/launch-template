@@ -73,6 +73,31 @@ cited source through `get_inspiration` → `read_inspiration_source`/`bundle`.
 The reference gave the *marquee mechanism*; the bible gave the *look*. Nobody
 could tell it came from a black SaaS site — which is the whole point.
 
+## Study the animation, not just the layout (founder, Dec 2026)
+
+The failure mode: rebuild the reference's *layout*, read the motion *description*,
+and **approximate** the animation. The founder's catch — "you need to study the
+animation properly, not just layout." A section that matches the layout but
+approximates the motion feels subtly wrong, and that wrongness is the AI tell.
+
+For **every** section with motion, before building:
+1. **Watch the real motion.** The Details bundle carries a video (`videoUrl`) and
+   ordered frames — study them with the watch-skill for the *feel* (snappy vs calm,
+   discrete snap vs continuous morph, what actually moves). Scroll-capture clips
+   confirm feel but not exact easing.
+2. **Take the exact numbers from `mechanism.json` + the cited source**, which is
+   where the precise easing/duration/stagger live — that is the ground truth. Copy
+   them; don't invent your own timings.
+3. **Match every motion detail, not just the big one.** The small ones are what
+   make it real. Misses from the Solder build, caught on review:
+   - a selected item's background **snapped** instead of easing in (200ms ease-out);
+   - the active product mockup should **gain a shadow** on selection — omitted;
+   - an entrance used a 0.2s delay where the reference used **1s**.
+   None of these show in a layout screenshot; all of them change the feel.
+4. **Verify the motion live** (the state mid-transition, not just the end state) —
+   see `[[verify-the-closed-state]]` / `check-components`. A build screenshot is not
+   motion fidelity.
+
 ## Motion: two kinds of scroll (founder update, Dec 2026)
 
 A "scroll transition" is not one thing. Separate them before you build:
