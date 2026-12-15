@@ -54,7 +54,7 @@ pnpm launch:verify
 pnpm launch:audit --url https://example.com --mode production
 ```
 
-`pnpm launch:verify` runs every checklist item whose status is `auto`; it exits non-zero while any named check fails. The production audit runs those functions alongside live route, metadata, indexability, and sitemap checks. It also fails while any manual P0 item remains `todo`.
+`pnpm launch:verify` runs every checklist item whose status is `auto`; it exits non-zero while any named check fails. Warnings are printed but do not change the exit code. The production audit runs those functions alongside live route, metadata, indexability, and sitemap checks. It also fails while any manual P0 item remains `todo`.
 
 ## Current implementation
 
@@ -62,8 +62,9 @@ pnpm launch:audit --url https://example.com --mode production
 - Phase 1 homepage: implemented from a founder job-to-be-done brief, with one GitHub action, approved launch examples, founder fears, the cost of the usual options, solution answers, a workflow showing real prompts and commands, qualified outcomes, free pricing, FAQ, and close. Unapproved customer-result claims stay omitted; see `docs/recipes/homepage.md`.
 - shadcn/ui: configured with the `base-nova` style; only the Button, Card, and Badge primitives used by current pages are checked in.
 - PostHog: included through `src/instrumentation-client.ts`; add its token to activate it or delete the file and dependency.
-- Privacy and terms: safe noindex scaffolds only. They deliberately block production until replaced and reviewed.
+- Privacy and terms: general startup defaults at `/privacy` and `/terms`, using the site name from `src/config/site.ts`. They are not legal advice; see [Legal pages](#legal-pages).
 - Uses: the grouped `/uses` hub and four JSON-backed detail pages are implemented. Heroes and capability rows share one validated `visualId` contract that resolves project React visuals or owned images through the shared resolver and thin `UseCaseVisual` wrapper; see `docs/recipes/use-cases.md`.
+- Comparisons: the `/vs` hub and three explicit competitor pages (`/vs/shipfast`, `/vs/makerkit` and `/vs/supastarter`) are implemented. They sell this template, so a client site replaces or removes them. One typed list in `src/config/comparisons.ts` feeds the hub, the page switcher, the footer, and the sitemap. Each page has a comparison table with dated sources, then this product's strengths; see `docs/recipes/comparisons.md`.
 - Visual workshop and launch assets: an exact server-only allow value exposes `/dev`, the full `/dev/visuals` inventory, and three template launch frames at `/dev/launch-assets`. `pnpm launch:assets` builds the production app and exports exact reduced-motion PNGs to `artifacts/launch-assets`; see `docs/recipes/launch-assets.md`.
 - Blog: connected directly to Wisp with a configurable lead story, real-tag filters, compact search, numbered pagination, article contents/share links, related posts, RSS, and sitemap entries. Replace the demo publication ID or delete the blog for a client project.
 - Contact: server-rendered page and form markup with bounded API validation, explicit SMTP delivery, minimized first/recent-touch attribution, basic abuse controls, optional Cloudflare Turnstile, and a clean removal path. Delivery stays unavailable until every server-only mail value is configured; Turnstile stays inactive until both of its keys are configured.
@@ -88,13 +89,24 @@ pnpm launch:audit --url https://example.com --mode production
 
 The `.claude/skills/*` entries are symlinks to `.agents/skills/*`. Keep the names aligned and validate both the canonical skill and its symlink after changing one.
 
+## Legal pages
+
+The template includes a [Privacy Policy](src/app/privacy/page.tsx) and [Terms of Service](src/app/terms/page.tsx) so a new startup site has a sensible starting point. Parts are adapted from [GitHub's site policies](https://github.com/github/site-policy), which are released under CC0-1.0.
+
+> [!WARNING]
+> These pages are general examples. They are not legal advice, and using them does not create a lawyer-client relationship. They may be incomplete, out of date, or wrong for your company, product, customers, or country. If you use them, you are responsible for what you publish. Get advice from your own lawyer before launch. To the fullest extent the law allows, the authors and contributors of this template accept no responsibility or liability for any loss or claim that results from using these pages.
+
+The pages leave out the legal entity name, address, email, effective date, and specific governing law instead of showing placeholders. Privacy and legal questions go to `/contact`. Add the real details when you have them.
+
+`pnpm launch:verify` and `pnpm launch:audit` show a `LEGAL RISK` warning while either page still contains the template's wording (`LEGAL-02`). Production also stays blocked until the legal review is recorded (`LEGAL-01`).
+
 ## License
 
 The template code is available under the [MIT License](LICENSE).
 
 ## Configuration
 
-Global identity and navigation live in `src/config/site.ts`; `src/config/env.ts` parses the deployment-specific site URL and Wisp publication ID. Page content does not belong in global config.
+Global identity and footer links live in `src/config/site.ts`, and the header menus in `src/config/navigation.tsx`; `src/config/env.ts` parses the deployment-specific site URL and Wisp publication ID. Page content does not belong in global config.
 
 Set the server-only `WISP_BLOG_ID` to the publication used by `/blog`. Tag up to four Wisp posts `featured` to pin one lead article and three supporting cards. Optional filters are declared in `src/app/blog/blog.config.ts`. See [`docs/recipes/blog.md`](docs/recipes/blog.md) for configuration and complete removal steps.
 

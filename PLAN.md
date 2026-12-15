@@ -47,7 +47,7 @@ A small TypeScript config is still useful for truly global identity such as the 
 5. **One source for each fact.** Site identity, redirect mappings, article content, and checklist requirements each get one canonical location.
 6. **Docs point to code; code does not duplicate the docs.** Every checklist item has a stable ID and a reference path or command.
 7. **Defaults are deletable code, not flags.** PostHog, blog, and use cases ship as ordinary code. Delete their files and links when a project does not need them; do not build a feature-toggle system around the template.
-8. **No fake completion.** Placeholder legal copy, dead CTA destinations, fake testimonials, and unconfigured forms block launch.
+8. **No fake completion.** Unreviewed legal copy, dead CTA destinations, fake testimonials, and unconfigured forms block launch.
 9. **Measure outcomes.** Automation should verify status codes, metadata, links, redirects, indexability, and production behavior—not SEO folklore.
 10. **Make bespoke design easy.** The structure must allow a full design-system replacement and advanced animation without changing routing or SEO foundations.
 
@@ -257,9 +257,9 @@ Current progress: the homepage is built from the founder brief in `docs/recipes/
 
 ### Phase 2 — not-found, privacy, then terms
 
-Treat these as separate pages. Legal pages may begin as clearly marked templates, but production audit must fail until organization identity, jurisdiction, service behavior, subprocessors/cookies, contacts, effective dates, and counsel/client approval are recorded as applicable.
+Treat these as separate pages. Legal pages begin as general startup defaults that name no missing details. The launch checks warn while that wording remains (`LEGAL-02`), and the production audit must fail until organization identity, jurisdiction, service behavior, subprocessors/cookies, contacts, effective dates, and counsel/client approval are recorded as applicable.
 
-Exit: there is no plausible-looking legal placeholder that can accidentally ship.
+Exit: unreviewed legal wording cannot ship without a visible warning and an open P0 item.
 
 ### Phase 3 — contact page and form recipe
 

@@ -94,6 +94,60 @@
       "stage": "predeploy"
     },
     {
+      "id": "BRAND-04",
+      "title": "template comparison pages are replaced or removed",
+      "priority": "P0",
+      "group": "every site",
+      "status": "auto",
+      "details": [
+        "Why it matters: the `/vs` pages that ship with this template sell Launch Template against ShipFast, MakerKit and supastarter. Left in place, a client's website would promote the wrong product to the wrong buyers and show customers the client does not have.",
+        "",
+        "Check:",
+        "",
+        "- Decide whether the client wants comparison pages. If not, remove the whole section using `docs/recipes/comparisons.md`.",
+        "- If they do, replace every template comparison with one about the client's own competitors. Follow the same recipe, and never reuse the template's claims, sources or pictures.",
+        "- Rewrite the shared “What you get” section, the `/vs` title, description and main heading, and the entries in `src/config/comparisons.ts`.",
+        "- Replace the customer logos in `src/config/launched-sites.ts`, or remove them with the sections that show them.",
+        "- Update the comparison links in `public/llms.txt` and check the footer and sitemap.",
+        "- Delete each `TEMPLATE_PLACEHOLDER_COMPARISON` and `TEMPLATE_PLACEHOLDER_CUSTOMERS` marker only after its file holds the client's content.",
+        "",
+        "The production launch audit fails while any of these markers remain."
+      ],
+      "files": [
+        "src/app/vs",
+        "src/config/comparisons.ts",
+        "src/config/launched-sites.ts"
+      ],
+      "check": "no-template-placeholders",
+      "stage": "predeploy"
+    },
+    {
+      "id": "BRAND-05",
+      "title": "header menus and footer links fit the client",
+      "priority": "P0",
+      "group": "every site",
+      "status": "auto",
+      "details": [
+        "Why it matters: the header and footer are on every page. The ones that ship with this template describe Launch Template, so a client's website would introduce the wrong product everywhere.",
+        "",
+        "Check:",
+        "",
+        "- Name the menu items in the client's own words, such as Services or Industries, and keep the header to five items or fewer.",
+        "- Rewrite the sentence in each dropdown, the short description of every page in it, and the icons or photos.",
+        "- Replace the template's features in `src/config/site.ts`. Link to the client's feature pages when they exist.",
+        "- Update the footer columns. Link every landing page from the header or the footer (`LP-01`).",
+        "- Open each menu with a mouse, a tap and the keyboard, on a computer and a phone. Check that no text is cut off.",
+        "- Check that the header button matches the client's main action (`HOME-01`) and that every link works (`ROUTE-01`).",
+        "- Delete each `TEMPLATE_PLACEHOLDER_NAVIGATION` marker only after its file holds the client's content.",
+        "",
+        "The production launch audit fails while any of these markers remain. Follow `docs/recipes/header.md`."
+      ],
+      "recipe": "docs/recipes/header.md",
+      "files": ["src/config/navigation.tsx", "src/config/site.ts"],
+      "check": "no-template-placeholders",
+      "stage": "predeploy"
+    },
+    {
       "id": "HOME-01",
       "title": "the homepage keeps one primary action within reach",
       "priority": "P0",
@@ -406,11 +460,36 @@
       "group": "every site",
       "status": "todo",
       "details": [
-        "Why it matters: generic terms cannot truthfully describe the entity, service, data collection, processors, rights, or jurisdictions.",
+        "Why it matters: the Terms and Privacy pages ship with generic startup wording. It cannot know the company, service, data collection, processors, customers, or countries involved. A privacy policy that does not match what the site does is a legal risk in itself.",
         "",
-        "Check privacy/terms/cookie disclosures as applicable, effective dates, company/contact identity, analytics and form data, subprocessors, retention, user rights, commercial terms, and recorded client/counsel approval. `TODO_CLIENT_LEGAL_REVIEW` blocks production."
+        "Check:",
+        "",
+        "- Compare the privacy page with the real site and product: form fields, analytics, cookies, browser storage, providers, retention, international transfers, and any account or payment data. Remove what does not apply and add what is missing.",
+        "- Confirm the promises the template makes are true, especially “We do not sell your personal information”. Advertising and retargeting tools can count as selling or sharing data.",
+        "- Decide whether visitors must agree to cookies or analytics first, for example in the EU or UK. The template has no cookie consent banner, and PostHog starts on page load once its token is set.",
+        "- Compare the terms with the real offer: subscriptions, renewal, cancellation, refunds, service changes, liability limits, and any signed customer agreement.",
+        "- Add the details the template leaves out on purpose: legal entity name, registered address, privacy contact, effective date, and the specific governing law and courts. Add only real values supplied by the client.",
+        "- Confirm `/contact` works, because both pages send legal and privacy requests there. If the contact page is removed, give people another way to reach the company.",
+        "- Record approval from the client and the client's own lawyer. Mark this item `done` only when that approval exists."
       ],
       "files": ["src/app/privacy/page.tsx", "src/app/terms/page.tsx"],
+      "stage": "predeploy"
+    },
+    {
+      "id": "LEGAL-02",
+      "title": "legal pages no longer use the template wording",
+      "priority": "P0",
+      "group": "every site",
+      "status": "auto",
+      "details": [
+        "**WARNING: do not treat the included Terms and Privacy pages as finished legal documents.** They are generic defaults, they are not legal advice, and no lawyer has reviewed them for this company. The company that publishes them is responsible for them. The template's authors and contributors accept no liability for their use.",
+        "",
+        "`pnpm launch:verify` and `pnpm launch:audit` print a `LEGAL RISK` warning for each page that still contains the template's wording, including pages that were only partly edited. The warning does not block the launch, so a person must read it and act on it. `LEGAL-01` still blocks production until the review is recorded.",
+        "",
+        "If the company's own lawyer has approved the wording as it stands, record that approval under `LEGAL-01` and set this item to `not_applicable` to stop the warning. Do not silence it for any other reason."
+      ],
+      "files": ["src/app/privacy/page.tsx", "src/app/terms/page.tsx"],
+      "check": "legal-template-unchanged",
       "stage": "predeploy"
     },
     {
@@ -539,7 +618,9 @@
       "group": "selected conversion features",
       "status": "todo",
       "details": [
-        "Test production delivery, the actual recipient or CRM, confirmation, failure handling, reply path, and monitoring. A form returning 200 is not enough if nobody receives the lead."
+        "Test production delivery, the actual recipient or CRM, confirmation, failure handling, reply path, and monitoring. A form returning 200 is not enough if nobody receives the lead.",
+        "",
+        "Confirm the email shows this client's name as the sender and as the subject tag. Set `MAIL_SENDER_NAME`, especially when several sites share one mail account."
       ],
       "recipe": "docs/recipes/contact.md",
       "files": [

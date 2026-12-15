@@ -3,23 +3,34 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
+import { getHeaderNavigation } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { defaultOrganizationLogoPath } from "@/lib/seo";
 
+import { DesktopNav } from "./desktop-nav";
 import { MobileNav } from "./mobile-nav";
+import { NavigationPanel } from "./navigation-panel";
 
 const primaryAction = {
   href: "/contact",
   label: "Launch Website",
 } as const;
 
-export function SiteHeader() {
+export async function SiteHeader() {
+  const items = (await getHeaderNavigation()).map(({ href, label, menu }) => ({
+    href,
+    label,
+    panel: menu ? <NavigationPanel menu={menu} /> : undefined,
+  }));
+
   return (
-    <header className="sticky top-0 z-50 border-b border-ink/10 bg-canvas/85 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
+    <header className="sticky top-0 z-50 border-b border-ink/10">
+      {/* The blur sits on its own layer so the phone menu backdrop can cover the page. */}
+      <div className="absolute inset-0 -z-10 bg-canvas/85 backdrop-blur-xl" />
+      <div className="relative mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
         <Link
           href="/"
-          className="group inline-flex items-center gap-2.5 font-semibold tracking-tight"
+          className="group inline-flex items-center gap-2.5 font-semibold whitespace-nowrap tracking-tight"
           aria-label={`${siteConfig.name} home`}
         >
           <Image
@@ -33,22 +44,9 @@ export function SiteHeader() {
           <span>{siteConfig.name}</span>
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden md:block">
-          <ul className="flex items-center gap-7 text-sm text-ink-muted">
-            {siteConfig.navigation.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="transition-colors hover:text-ink"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <DesktopNav items={items} />
 
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <Link
             href={primaryAction.href}
             className={buttonVariants({
@@ -62,10 +60,7 @@ export function SiteHeader() {
           </Link>
         </div>
 
-        <MobileNav
-          navigation={siteConfig.navigation}
-          primaryAction={primaryAction}
-        />
+        <MobileNav items={items} primaryAction={primaryAction} />
       </div>
     </header>
   );

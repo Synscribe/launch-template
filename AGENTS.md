@@ -83,6 +83,7 @@ Start with one primary keyword and the searcher's likely problem, desired result
 ## UI work
 
 - Bespoke page composition is expected.
+- To take a client from brand to launched site, use `.agents/skills/product-mock`: a staged pipeline (intake → reference research → direction pick → measured brand guide → design system → build → instrumented verification). Every colour, face and spacing value is measured from real reference sites and cited, never chosen; the client's `brand/style-guide.md` is binding on every page. Settle sections with `references/homepage-spine.md` before building, and copy the gate configs from `templates/gate-configs/` on day one rather than at the end.
 - For an authorized 1:1 website clone, use `.agents/skills/site-clone`: inventory URLs and visible widgets before implementation, keep `docs/launch/clone-journal.md` current, compare with agent-browser, and stop after the homepage for user approval.
 - Preserve the token boundary in `src/app/globals.css` when importing a client design system.
 - Keep critical copy and links in server-rendered HTML.

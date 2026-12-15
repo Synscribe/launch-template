@@ -111,7 +111,7 @@ async function auditAutomatedChecks(checklist: LaunchChecklist): Promise<void> {
   validateAutomatedChecks(checklist);
 
   for (const result of await runAutomatedChecks(checklist)) {
-    if (result.passed) {
+    if (result.findings.length === 0) {
       record(result.id, "PASS", result.check, "Automated check passed");
       continue;
     }
@@ -119,7 +119,11 @@ async function auditAutomatedChecks(checklist: LaunchChecklist): Promise<void> {
     for (const finding of result.findings) {
       record(
         result.id,
-        mode === "production" ? "FAIL" : "INFO",
+        finding.severity === "warning"
+          ? "WARN"
+          : mode === "production"
+            ? "FAIL"
+            : "INFO",
         finding.subject,
         finding.message,
       );
