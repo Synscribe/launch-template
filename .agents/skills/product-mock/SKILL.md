@@ -345,6 +345,21 @@ run, but they are not what makes a direction good — the reference is.
      licenses a layout decision. The two dissectors write two files precisely
      so this line is checkable.
 
+   **Stage 2 is LINEAR and gated — do these in order, never jump ahead:**
+   (a) `brand/decision-path.md` (this step) →
+   (b) the reference sheet + the three scans (step 1) →
+   (c) **`brand/vocab-map.md`** — the image/non-image **ground** decision AND the
+       named **vocabulary** (technique × mood) per direction, each picked from
+       `references/style-vocabulary.md` (the measured library from the EF board +
+       the 50-design-styles reference) and citing `decision-path.md` →
+   (d) build the 3–5 directions, **one GRAMMAR each**, from the vocab-map →
+   (e) the founder picks.
+   `scripts/stage-gate.sh` refuses to advance past the first step you skipped and
+   reports it as the open step. **Building directions before `vocab-map.md` exists
+   is exactly what produces four palette/font reskins of one skeleton instead of
+   four designs — the gate now stops that.** The vocabulary is the ONE character
+   spend; if a direction is not one of the vocab-map's grammars, it is a reskin.
+
 1. **Assemble the reference sheet — SaaS sites in THIS client's industry,
    derived from the intake and never from taste.** The search axis is
    `industry x SaaS`, and both halves come out of `brand/intake.md`:

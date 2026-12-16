@@ -70,11 +70,23 @@ n_diss="$(ls "$DEST/references/dissections" 2>/dev/null | wc -l | tr -d ' ')"
 if [ "${n_diss:-0}" -gt 0 ]; then S_OK[1]=yes; S_WHY[1]="$n_diss measured record(s) reachable"
 else S_OK[1]=no; S_WHY[1]="no dissections — nothing has been measured to build from"; fi
 
-# 2 — a pick, in the founder's words, with the rejected options kept.
-if written "$B/direction.md" && grep -q 'PICKED' "$B/direction.md" 2>/dev/null \
-   && ! grep -q "founder's words" "$B/direction.md"; then
-  S_OK[2]=yes; S_WHY[2]="direction.md records a pick"
-else S_OK[2]=no; S_WHY[2]="direction.md has no PICKED row — the founder picks from live prototypes, not from prose"; fi
+# 2 — LINEAR: the design decisions come before the paint. decision-path (the
+#     reader's side) → vocab-map (image/non-image + the named vocabulary) →
+#     directions built from it → the founder's pick. Report the FIRST unmet step,
+#     so an agent that jumps straight to directions is sent back to the decision
+#     it skipped — which is how four palette/font reskins got built as "directions".
+n_dir="$(ls "$B/directions"/*.html 2>/dev/null | wc -l | tr -d ' ')"
+if ! written "$B/decision-path.md"; then
+  S_OK[2]=no; S_WHY[2]="step a — brand/decision-path.md still the template: the reader's side (who decides, the device lines) comes BEFORE any vocabulary"
+elif ! written "$B/vocab-map.md" || grep -q '<IMAGE | NON-IMAGE>' "$B/vocab-map.md" 2>/dev/null; then
+  S_OK[2]=no; S_WHY[2]="step b — brand/vocab-map.md not filled: decide image/non-image + name the vocabulary (from style-vocabulary.md) BEFORE building directions, or you get reskins"
+elif [ "${n_dir:-0}" -lt 3 ]; then
+  S_OK[2]=no; S_WHY[2]="step c — only ${n_dir:-0} brand/directions/*.html: build 3-5, one GRAMMAR each from vocab-map (not one skeleton recoloured)"
+elif ! { written "$B/direction.md" && grep -q 'PICKED' "$B/direction.md" 2>/dev/null && ! grep -q "founder's words" "$B/direction.md"; }; then
+  S_OK[2]=no; S_WHY[2]="step d — no PICKED row in direction.md: the founder picks from the live prototypes"
+else
+  S_OK[2]=yes; S_WHY[2]="decision-path → vocab-map → directions → pick, all present"
+fi
 
 # 3 — the guide, with its Source column actually filled.
 if filled "$B/style-guide.md"; then S_OK[3]=yes; S_WHY[3]="style-guide.md written"
