@@ -33,6 +33,31 @@ library, and say which device line (from decision-path) it carries.
 | B | `<e.g. Utilitarian × Tenebrism>` | `<row>` | `<e.g. one lit subject on near-black>` | `<line>` |
 | C | `<e.g. Bento/Modular × Utilitarian>` | `<row>` | `<e.g. compartmented density>` | `<line>` |
 
+### What counts as a vocabulary — technique × mood (worked examples)
+
+A vocabulary names a **visual craft (technique)** and a **register (mood)**, both
+traceable to `style-vocabulary.md`. **"Image / non-image" is the ground decision,
+not a style. A layout (bento, split, grid) is composition, not a style.** If you
+cannot name a technique AND a mood, you have a reskin, not a design — stop and pick
+a real one.
+
+| Site | Technique (the craft) | Mood (the register) | Ground | How the character is spent |
+|---|---|---|---|---|
+| trajectory.ai | full-bleed **painterly illustration** (airbrushed, grain, sparkle) | ethereal pastel / romantic-celestial (Luminism) | image — a generated painting | the whole ground IS the painting; a cartographic motif (a pen charting a course) carries the concept; type sits quiet and light on it |
+| getnudge.info | **etched / engraved illustration** (sepia crosshatch) | warm humanist / Light Academia (Renaissance ref) | image — illustration, restrained | a classical gesture (two hands) as an engraving, sitting LOW and fading up into warm paper (rule 10), clean grotesk in the space above |
+
+Both are the IMAGE route — but "image" says nothing; the **technique × mood** is
+what makes a dreamy *painting* unmistakable from a sepia *engraving*. One is a
+Painting, the other an Engraving; "a bento grid" is neither. Name the craft and the
+register, or it is not a vocabulary.
+
+**Non-image has the same test.** If the ground is `null`, the character still lands
+on a named technique — a built signature with a craft of its own (tenebrism,
+blueprint, data-engraving, a halftone) — AND it must **mean something to the buyer**:
+it shows the product's value legibly (an org as a spans-and-layers tree, not an
+abstract dot-field), ambient-animated by default, not hover-gated. "Non-image +
+plain ground + a layout" is the reskin this file exists to stop.
+
 ## 3. What this forbids
 
 - `<the anti-reference's look, from the competitor scan — so no direction drifts
