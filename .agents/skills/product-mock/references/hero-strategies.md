@@ -7,6 +7,24 @@ genuinely different only when they are different STRATEGIES — not three recolo
 of one skeleton. That skeleton-reskin is the folkfold failure this file exists to
 stop; it is decided at Stage 2 in `vocab-map.md`, **before** any direction is built.
 
+## Worked examples are MECHANISMS, not templates — never clone a single site
+
+The sites named below (plek, trajectory, nudge, butter, a1mobile) are measured to
+learn **how a strategy/technique works** — the mechanism — which you then rebuild in
+the **client's own distinct world** (tokens, type, motif). A direction that
+reproduces one reference's execution is a **clone, not a design**; the output must
+look unmistakably different from any single reference.
+
+**The client's own current or previous site is the ANTI-reference.** Measure it to
+know what NOT to repeat, never to reproduce. For a rebrand this is the single most
+dangerous reference: **folkfold is a rebrand of plek.ai, so plek is folkfold's
+anti-reference — a "cleaned-up plek" is a reskin, not a rebrand.** Take the *insight*
+plek gives (an org is a spans-and-layers tree; show the value meaningfully; lead with
+the human reality) and express it in a design language that is clearly the NEW brand's
+— different palette, different type, a different signature — not a polish of the old
+one. When a worked example here IS the client's own site, it flips from exemplar to
+anti-reference; do not let its praise here become a licence to copy it.
+
 ## The six strategies — pick one per direction, spread the 3–5 across them
 
 | Strategy | What the hero IS | Worked example (measured) | Vocabulary (technique × mood) | Ground / shader |
