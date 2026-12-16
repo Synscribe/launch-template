@@ -345,6 +345,28 @@ run, but they are not what makes a direction good — the reference is.
      licenses a layout decision. The two dissectors write two files precisely
      so this line is checkable.
 
+   **Stage 2 is LINEAR and gated — do these in order, never jump ahead:**
+   (a) `brand/decision-path.md` (this step) →
+   (b) the reference sheet + the three scans (step 1) →
+   (c) **`brand/vocab-map.md`** — per direction: a hero **STRATEGY** (photo-led ·
+       illustration-led · 3D/object-led · product-led · story-led · built-signature,
+       from `references/hero-strategies.md`) × a named **vocabulary** (technique ×
+       mood, from `references/style-vocabulary.md`) × the image/non-image **ground**
+       (+ any shader) × its **motion/storytelling**, each citing `decision-path.md` →
+   (d) build the 3–5 directions, **spread across STRATEGIES** (not one skeleton
+       recoloured), from the vocab-map →
+   (e) the founder picks from cheap proxies (a built shader, a reference tile +
+       labelled slot, or a storyboard — `hero-strategies.md` §pick), and only the
+       winner is generated/built.
+   `scripts/stage-gate.sh` refuses to advance past the first step you skipped and
+   reports it as the open step. **Building directions before `vocab-map.md` exists
+   is exactly what produces four palette/font reskins of one skeleton — the gate now
+   stops that.** `references/hero-strategies.md` is the companion read: the six
+   strategies, the technique×mood naming (plek / trajectory / nudge / butter /
+   a1mobile, measured), shaders, storytelling beats, the per-strategy pick/build
+   cost, the three tests (meaningful to the ICP · realised · alive), and the rule
+   that **Stage 1 must SEE the live hero**, not infer it from CSS.
+
 1. **Assemble the reference sheet — SaaS sites in THIS client's industry,
    derived from the intake and never from taste.** The search axis is
    `industry x SaaS`, and both halves come out of `brand/intake.md`:
