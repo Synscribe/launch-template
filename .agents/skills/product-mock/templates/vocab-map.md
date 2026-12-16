@@ -1,65 +1,57 @@
 # Vocabulary map — <company>
 
 Stage 2, **after `brand/decision-path.md` and before any direction is built.**
-This is the DESIGN decision the directions execute — not paint. Each row cites
-`decision-path.md` (the reader's three device lines) and picks from
-`references/style-vocabulary.md` (the measured technique library — sourced from
-the EF "visual cores" board + the 50-design-styles reference). **A direction that
-is not one of these vocabularies is a reskin, not a design** — which is the exact
-failure this file exists to stop (four palette/font variants of one skeleton).
+This is the DESIGN decision the directions execute — not paint. Read
+`references/hero-strategies.md` first: a direction is a **strategy × technique ×
+mood × ground (+ shader) × motion**, and three variants are genuinely different only
+when they are different STRATEGIES, not one skeleton recoloured.
 
-Gated: `stage-gate.sh` will not let Stage 2 reach the pick until this file is
-filled. The order is linear — decision-path → **this** → directions → pick.
+Gated: `stage-gate.sh` will not let Stage 2 reach the pick until this file is filled.
+Order is linear — decision-path → **this** → directions → pick.
 
 ## 1. The ground — image or non-image (decide FIRST)
 
-- **Decision:** `<IMAGE | NON-IMAGE>` → `ground: <photo | illustration | treated-photo | canvas | null>`
-- **Why, from decision-path:** `<is the image the story — a character spend worth
-  the one deviation — or does the character come from type + structure, making a
-  photo generic stock that wastes it?>`
+- **Decision:** `<IMAGE | NON-IMAGE>` → `ground: <photo | treated-photo | illustration | 3D | canvas | null>`
+- **Why, from decision-path:** `<is the image the story — worth the one character
+  spend — or does the character come from type/structure, making a photo generic
+  stock that wastes it?>`
 - Source: `decision-path.md` §"what the devices must do" + `jaz-taste-and-type.md`
-  rule 10 (art-as-ground). If IMAGE → the prompt is produced per
-  `references/image-prompts.md` at Stage 3; if interactive → `interactive-grounds.md`.
+  rule 10. If IMAGE → prompt per `image-prompts.md` (Stage 3); if a SHADER
+  (halftone/dither/duotone/dot-grid) → it is BUILT live (CSS/canvas), so it can be
+  shown near-real at the pick; if interactive → `interactive-grounds.md`.
 
-## 2. The vocabulary — technique × mood (the ONE character spend)
+## 2. The directions — one STRATEGY each (spread them, don't reskin)
 
-Pick one grammar per direction (3–5 total). Each must be a **different STRUCTURE**,
-not the same layout recoloured. Name it as technique × mood, trace it to the
-library, and say which device line (from decision-path) it carries.
+Pick 3–5, **each a different hero strategy** from `hero-strategies.md`
+(photo-led · illustration-led · 3D/object-led · product/UI-led · story-led ·
+built-signature). Name its vocabulary (technique × mood), its ground/shader, how its
+motion/story works, and which device line (from decision-path) it carries.
 
-| Direction | Vocabulary (technique × mood) | from style-vocabulary.md (tier/row) | the ONE deviation (where character is spent) | which device line it carries |
-|---|---|---|---|---|
-| A | `<e.g. Modular/Luxury Typography × Light Academia>` | `<row>` | `<e.g. typography is the layout>` | `<decision-path device line>` |
-| B | `<e.g. Utilitarian × Tenebrism>` | `<row>` | `<e.g. one lit subject on near-black>` | `<line>` |
-| C | `<e.g. Bento/Modular × Utilitarian>` | `<row>` | `<e.g. compartmented density>` | `<line>` |
+| Dir | Strategy | Vocabulary (technique × mood) | Ground / shader | Motion / storytelling | Device line it carries |
+|---|---|---|---|---|---|
+| A | `<e.g. photo-led>` | `<e.g. cinematic photography × premium-institutional>` | `<image, generated>` | `<static, or beats: reality → map → structure>` | `<line>` |
+| B | `<e.g. built-signature>` | `<e.g. tenebrism × technical>` | `<null, built>` | `<ambient loop + hover>` | `<line>` |
+| C | `<e.g. shader-led>` | `<e.g. halftone-duotone × bold editorial>` | `<image + halftone, built shader>` | `<entry-reveal>` | `<line>` |
 
-### What counts as a vocabulary — technique × mood (worked examples)
+**Every hero must pass the three tests** (`hero-strategies.md`): meaningful to the
+ICP (shows the value, e.g. an org tree not an abstract field), realised (a built
+signature or a reference-backed image slot, never plain-ground+layout), and alive
+(ambient-animated by default, in a theme — not a flat panel, not hover-gated).
 
-A vocabulary names a **visual craft (technique)** and a **register (mood)**, both
-traceable to `style-vocabulary.md`. **"Image / non-image" is the ground decision,
-not a style. A layout (bento, split, grid) is composition, not a style.** If you
-cannot name a technique AND a mood, you have a reskin, not a design — stop and pick
-a real one.
+## 3. At the pick — the proxy, and the winner's build
 
-| Site | Technique (the craft) | Mood (the register) | Ground | How the character is spent |
-|---|---|---|---|---|
-| trajectory.ai | full-bleed **painterly illustration** (airbrushed, grain, sparkle) | ethereal pastel / romantic-celestial (Luminism) | image — a generated painting | the whole ground IS the painting; a cartographic motif (a pen charting a course) carries the concept; type sits quiet and light on it |
-| getnudge.info | **etched / engraved illustration** (sepia crosshatch) | warm humanist / Light Academia (Renaissance ref) | image — illustration, restrained | a classical gesture (two hands) as an engraving, sitting LOW and fading up into warm paper (rule 10), clean grotesk in the space above |
+Per `hero-strategies.md`, each direction is shown at the pick as a cheap proxy; only
+the winner is generated/built. State each here:
 
-Both are the IMAGE route — but "image" says nothing; the **technique × mood** is
-what makes a dreamy *painting* unmistakable from a sepia *engraving*. One is a
-Painting, the other an Engraving; "a bento grid" is neither. Name the craft and the
-register, or it is not a vocabulary.
+| Dir | Pick proxy | Winner build |
+|---|---|---|
+| A | `<reference tile + labelled slot + prompt>` | `<generate image → drop in>` |
+| B | `<live prototype>` | `<polish>` |
+| C | `<shader built over placeholder>` | `<swap in generated image>` |
 
-**Non-image has the same test.** If the ground is `null`, the character still lands
-on a named technique — a built signature with a craft of its own (tenebrism,
-blueprint, data-engraving, a halftone) — AND it must **mean something to the buyer**:
-it shows the product's value legibly (an org as a spans-and-layers tree, not an
-abstract dot-field), ambient-animated by default, not hover-gated. "Non-image +
-plain ground + a layout" is the reskin this file exists to stop.
+## 4. What this forbids
 
-## 3. What this forbids
-
-- `<the anti-reference's look, from the competitor scan — so no direction drifts
-  back into a reskin of it (e.g. "not plek's white-canvas / generic-blue /
-  muted-lever analytics template")>`
+- `<the anti-reference's look, from the competitor scan — so no direction drifts into
+  a reskin of it (e.g. "not plek's generic analytics template")>`
+- "Non-image + plain ground + a layout" — that is the reskin this file stops. If the
+  ground is `null`, the character still lands on a named craft that MEANS something.
