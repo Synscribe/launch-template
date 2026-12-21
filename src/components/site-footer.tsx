@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { PoweredBySynscribe } from "@/components/powered-by-synscribe";
 import { siteConfig } from "@/config/site";
 import { defaultOrganizationLogoPath } from "@/lib/seo";
 
@@ -93,6 +94,12 @@ export function SiteFooter() {
             </ul>
           </nav>
         </div>
+      </div>
+      <div className="border-t border-ink/10 px-5 text-center text-xs text-ink-faint">
+        <PoweredBySynscribe
+          className="inline-flex min-h-11 items-center py-2 transition-colors hover:text-ink"
+          siteUrl={siteConfig.url}
+        />
       </div>
     </footer>
   );
