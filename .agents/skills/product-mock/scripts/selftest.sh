@@ -129,6 +129,19 @@ json.dump(d, open(sys.argv[3], "w"))' "$HERE/selftest/forbids/$list.json" "$url"
       local ft; ft="$(mktemp -t ftext).json"
       printf '{"url":"%s","cellSelector":"[id^=\\"ft-\\"]","idPrefix":"ft-","scopeSelector":".ftscope"}\n' "$url" > "$ft"
       ./check-floating-text.sh "$ft" 2>&1; rm -f "$ft" ;;
+    # The pages differ in one defect each; the book is the same for all of
+    # them. Two cases never reach a page: a book with no numbers in it, and a
+    # config that names a different pulse from the book's — the move that
+    # would let the gate be cleared by editing the config.
+    section-spacing)
+      local ss book extra=""; ss="$(mktemp -t sspace).json"
+      book="$HERE/selftest/spacing/style-guide.md"
+      case "$2" in
+        space-nobook) book="$HERE/../templates/style-guide.md" ;;
+        space-lied)   extra=',"pulse":{"desktop":80,"mobile":64}' ;;
+      esac
+      printf '{"base":"http://127.0.0.1:%s","routes":["/%s.html"],"styleGuide":"%s"%s}\n' "$PORT" "$2" "$book" "$extra" > "$ss"
+      ./check-section-spacing.sh "$ss" 2>&1; rm -f "$ss" ;;
     og-renders)
       local og; og="$(mktemp -t ogr).json"
       printf '{"base":"http://127.0.0.1:%s","routes":[]}\n' "$PORT" > "$og"

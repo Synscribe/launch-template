@@ -10,7 +10,7 @@ description: >
   measured ranges for window chrome and shadows. Use when building a company's site
   from a product bible, a hero visual, a product screenshot that is not a screenshot,
   an app window mock, a feature panel, a landing page hero, or when the user shares
-  reference sites and wants their look applied. Triggers on: build the site, launch
+  reference sites and wants their look applied. Triggers on: design harness, build the site, launch
   site, new company website, hero visual, product mock, app window, product shot for
   the site, landing page hero, make this look like <reference site>, micro UI, make
   the UI sleeker, frosted glass panel, product panel.
@@ -55,6 +55,20 @@ The stacks differ accordingly, and that is the real tell:
 If a visual needs to know the scroll position, it belongs to `product-mock`. If
 it loops happily in a 400px box regardless of the page, `micro-ui` builds it —
 once `product-mock` has settled what it is made of.
+
+## Built libraries: open one before building a part
+
+| You need | Open |
+|---|---|
+| A header or menu | Run `scripts/pick-nav.sh <client-dir>` once: it picks one desktop and one phone navigation at random and writes `brand/nav.md`. Build those from `artifacts/nav-library/index.html`. Do not choose one yourself |
+| The homepage's sections | Run `scripts/pick-sections.sh <client-dir>` once with the facts from the product bible (hero kind, logo shape, figures supplied, step and feature counts): it writes `brand/sections.md`. The choice follows what the client has; chance only breaks ties. Build those specimens from `artifacts/section-library` and no others. One hero handover and one pinned section per homepage. |
+| A footer | `artifacts/footer-library/index.html` — 15 footers cloned from live sites, on brand tokens (`references/footer-library.md`) |
+| A scroll or text animation — drawer, accordion, scroll reveal, stacking cards, scramble text | `artifacts/annnimate-bench/` — 21 GSAP components, each with a result in `verification.json` |
+| A text animation on a framer-motion page — headline reveal, word stagger, scramble, highlight, rolling list | `references/text-animations.md` — the ten from Spell UI (MIT), where each belongs on the page, and the four fixes each needs before it ships |
+| An entrance for a hero or any section, a transition between two sections, or a stat band | `artifacts/section-library/index.html` — four entrances, two section transitions (column wipe, pixel), a count-up stat band, and three How it works layouts (stacked step panels, step panels with a running label, and Folkfold's pinned sideways steps), and four hero-to-next handovers (rising arc, panel grows, mark floods, hero melts), a pinned list with a changing picture (the scrollytelling How it works), a phone with stacking cards, steps along a line, numbered rows that light up, a closing scene with a hanging arc and a floating footer card, rolling figures with a stem chart, and five rows of feature cards whose visuals loop by themselves (one live card among three, a step carousel, cards that play on arrival, picture cards that open in turn, a ruled grid of small diagrams), each naming the measured site its timing comes from or saying it has none. One entrance per page, quieter below the hero; one kind of transition per page |
+| An interactive block — checklist, toast stack, slide to confirm | `artifacts/bencho-clones/` — 22 token-driven React clones, token contract in `CLONES.md` |
+| A feature-visual grammar as a reusable part — ring, held frame, accretion | `artifacts/feature-visual-kit/` — the parts built so far from `references/feature-visual-language.md` |
+| A micro UI composition | `artifacts/micro-ui-library/index.html` and `micro-ui/references/composition-vocabulary.md`; the six Bencho loops run in `artifacts/bencho-bench/` |
 
 ## First action on a new build: activate the gates (NOT optional)
 

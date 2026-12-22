@@ -53,6 +53,33 @@ A route where no text was measured now fails as `noText`, and a config with no
 routes fails outright. Run: `./check-conformance.sh conf.json` with
 `{ "base", "routes", "tokens", "fontFamily", "maxWeight", "emphasisRGB", "tokenScope", "scopeVar", "bannedCopy", "bannedCopyCaseSensitive", "bannedCopyFile", "families", "minContrast", "contrastIgnore" }`.
 
+**check-section-spacing.sh** — route-sweep against the design book's spacing.
+`verify-build.sh` checks rhythm on one page and infers the unit from that same
+page, so a page that is consistently wrong passes and two pages on two rhythms
+both pass. This one reads the pulse and gutter out of `brand/style-guide.md`
+(`Section pulse: <N>px desktop / <N>px mobile. Gutter: <N>px mobile.`) and
+holds every configured route to them at 1440 and at 390:
+
+- **seam** — the ink-to-ink gap between neighbouring sections is the pulse or
+  its double. That is the library's rule ("one unit and its double"), with the
+  unit taken from the book instead of inferred; no other multiple passes.
+- **gutter** — at 390, each section's content sits the book's gutter from both
+  screen edges.
+- **edge** / **width** — at 1440, every section's content starts on one left
+  edge and runs one width, across all routes. The book's template carries no
+  desktop number, so these are checked against each other and the output says
+  so; write `Gutter: <N>px desktop / <N>px mobile.` in the book to bind them.
+- **breach** — no text sits inside the gutter.
+
+A config may repeat `pulse` or `gutter`, but a value that disagrees with the
+book fails before any page loads, so the gate cannot be cleared from the
+config. A book with no numbers fails the same way. `ignoreSelector` exempts
+sections (a logo strip that hugs the hero), and every exempt section is
+printed. A route where the selector matches no section fails, and a sweep that
+measured no seam at all fails. Not covered: header and footer, and spacing
+inside a section. Run: `./check-section-spacing.sh spacing.json` with
+`{ "base", "routes", "styleGuide", "sectionSelector", "ignoreSelector", "settle" }`.
+
 **check-loop-frames.sh** — is every FRAME of a looping visual presentable, or
 only the one somebody screenshotted? A founder reviewing a 26-scene gallery
 caught the same class of defect six times in one night: a ticket pill parked on

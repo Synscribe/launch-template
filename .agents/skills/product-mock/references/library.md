@@ -398,8 +398,13 @@ under automation and contributes nothing.
 | **The scrim follows the panel** | sunday | panel starts at 0ms, scrim at +70ms over 205ms. Dimming first announces the menu before it exists |
 | ~~A menu locks the page behind it~~ | **falsified** | 8 of 10 lock (`html { overflow: hidden }`, inversa adding `body { position: fixed }`) — but **fourmula and cominvi lock nothing at all**, and both read as finished work. Not a law |
 
-Rebuilt from these numbers as a live bench: `artifacts/nav-library/index.html`
-— ten specimens, each annotated with its own measurements and a provenance row.
+These ten were on the bench until 22 Dec 2026, when they were removed: each hides the
+whole menu behind a button, which does not suit a SaaS site that depends on search. The
+laws above still hold. **The bench now holds nine link-first navigations** —
+`artifacts/nav-library/index.html`: four house builds (Kuote, Folkfold, WhailPay, Vesper)
+and five rebuilt from nav.supply, dressed with our usual bar (Features, Use cases, Blog, one call to action), each with its measurements and a provenance row. Do not choose one:
+`scripts/pick-nav.sh <client-dir>` picks one desktop and one phone navigation at random and
+writes `brand/nav.md`. Prose in `dissections/nav-patterns.nav.md`.
 
 ### A phone layout is a different composition, not a scaled one
 Measured on five sites at 390×844 on 2026-12-09 (`dissections/mobile-390-2026-12-09.md`).

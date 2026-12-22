@@ -86,6 +86,7 @@ BLANK = {
     "og-renders.json":       ["routes"],
     "page-plan.json":        ["plan"],
     "scoped-styles.json":    ["allowed_bare"],
+    "section-spacing.json":  ["routes"],
     "single-ground.json":    ["allowed"],
     "tokens.json":           ["tokenSheets", "sources", "ignore"],
     "visual-family.json":    ["allowedRadii"],
@@ -97,6 +98,7 @@ NEEDS = {
     "conformance.json": "routes, the token names, the type families, the banned copy",
     "tokens.json":      "the one token sheet and the source dirs",
     "composition.json": "one candidate per direction, with its masters",
+    "section-spacing.json": "the routes only. The pulse and gutter are read from brand/style-guide.md",
 }
 
 for name in sorted(os.listdir(src)):

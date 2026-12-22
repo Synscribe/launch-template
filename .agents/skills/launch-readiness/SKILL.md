@@ -19,7 +19,7 @@ Requirements and statuses live only in `docs/launch/checklist.json`. Never creat
 1. Read `docs/launch/runbook.md` and find the first unchecked box.
 2. If it sits after a gate line (Check A, B or C) and the latest scorecard for that gate in `docs/launch/readiness/` is missing, has a red row, or has an awaiting-input row on a P0 item (P0 = an item that blocks launch; ambers can pass), stop and run the readiness check for that gate first.
 3. Act on the task by its tag:
-   - `[agent]`: do it.
+   - `[agent]`: do it. The design tasks in block 2 go through the design harness: load the `product-mock` skill and follow its stages instead of building pages directly.
    - `[you]`, `[mole]`, `[dashboard]`: print the task's instructions and any prompt block as written. For dashboard steps, offer to drive the site with agent-browser while the operator watches and logs in.
 4. When the task is finished, tick its box and append one line saying what was done, for example ` Done 2026-12-08: contact form routes to hello@client.com.`
 5. Continue with the next box. Stop when a task needs operator input you don't have, or at a gate.
@@ -49,6 +49,7 @@ Score every checklist item (`items` and `projectItems`) whose `stage` is this st
    - Contact form (FORM-01): submit a test message on the live site with agent-browser, then ask the operator to confirm it arrived.
    - Connector checks verify **both ends**. Repo side, in the terminal: PostHog token and env settings plus the tracking snippet; the IndexNow key generated (`pnpm indexnow:key`) and served by the site at its root; the Google Search Console verification in place. Receiving side: events arriving in PostHog, the key registered in Mole. One end alone is amber, not green.
    - Live sitemap against the site's routes; PR links (PR-02): open each, count the links (4 or fewer), and confirm each one resolves to a page on the live site.
+   - Design book (VIS-03): with the site running, run `.agents/skills/product-mock/scripts/preflight-build.sh . <site URL>` and quote its `VERDICT:` line as the evidence. Any `FAIL` is red. With no `gates/` folder it is red on a client site and awaiting input on the unbranded template; a 1:1 clone built with `site-clone` sets it `not_applicable`.
    - Visuals: with `VISUAL_REVIEW_ENABLED="true"` and the dev server running, open `/dev/visuals` for the operator. Apply `references/design-tells.md` there and on live pages at phone width (VIS-02).
 4. **Blog checks (BLOG-01..03).** Blog posts live in Wisp, not in repo files. Fetch them over the network with the blog id in `WISP_BLOG_ID`; `src/lib/blog.ts` shows the integration. Run them at Check A when drafts exist, otherwise at Check B, and re-check anything published later. If drafts are not reachable through the API, ask the operator for them. Check the post count (3 to 8), scan bodies against `references/leakage-patterns.md`, and check that the summary is intact, its last bullet is a call to action with a link, and the closing has a call to action and a recommendation.
 5. **Language pass (LANG-01).** At A and again at C for newly published content, read homepage, landing page and blog copy against the `concise-product-copy` skill's rules and `references/language-tells.md`. Output flagged excerpts only, each with file or URL and the quoted line. The operator judges only the flagged items.
