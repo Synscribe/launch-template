@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Particle field ground — interactive-grounds component</title>
+<style>
+  /* =========================================================================
+     PARTICLE FIELD GROUND  ·  interactive-grounds component #2
+     Thousands of fine particles that SETTLE INTO A RECOGNISABLE SHAPE — a
+     wordmark or a silhouette — then breathe in place and scatter away from the
+     cursor before springing back. The shape is the point; a formless cloud
+     reads as generic. (Acquire's dust-figures are the reference.)
+
+     TO ADOPT FOR A BRAND, edit only CONFIG below:
+       • SHAPE   — what the dust forms. TEXT (a word / wordmark) is the default
+                   and the usual brand swap; or set IMAGE to a URL of a
+                   high-contrast silhouette (PNG with transparency, or a dark
+                   shape on white) and the dust samples it instead.
+       • COLORS  — the dust colour(s), left→right across the shape. One colour
+                   is flat; two or three give the field depth (warm→cool reads
+                   as "lit"). Keep them bright against BG.
+       • BG      — the ground behind the dust. Dark makes fine dust glow; a
+                   light ground needs darker, denser COLORS to hold.
+       • the numbers — append ?tune to the URL to bring up sliders, dial to the
+                   brand live, then paste the values back here.
+
+     Drop-in: copy <canvas id="pfield">, the #pfield CSS, and the whole <script>.
+     Put them at the top of the page root; everything else is demo scaffolding.
+     Respects prefers-reduced-motion (renders the formed shape, no motion).
+     Pointer-events:none, so it never blocks the page.
+     ========================================================================= */
+  :root { --ink:#f2f1ee; --ink-2:#8d8b86; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#0b0d11; color:var(--ink);
+         font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif; }
+  .page-root { min-height:100vh; position:relative; }
+
+  /* --- the component's one layer --- */
+  #pfield { position:fixed; inset:0; width:100vw; height:100vh; z-index:0; pointer-events:none; }
+
+  /* --- demo scaffolding only (replace with the real page) --- */
+  .wrap { max-width:1100px; margin:0 auto; padding:0 24px; position:relative; z-index:2; }
+  .nav { display:flex; align-items:center; height:72px; font-size:18px; letter-spacing:-.02em; }
+  .hero { padding:88px 0 0; max-width:560px; }
+  .hero h1 { font-size:54px; line-height:1.05; font-weight:300; letter-spacing:-.03em; margin:0 0 20px; }
+  .hero p { font-size:18px; line-height:1.5; color:var(--ink-2); font-weight:300; margin:0; max-width:36ch; }
+  .hint { margin-top:28px; font-family:ui-monospace,monospace; font-size:11px; color:var(--ink-2); opacity:.7; }
+
+  #panel { position:fixed; top:84px; right:16px; z-index:50; width:230px; display:none;
+    background:rgba(18,20,26,.94); border:1px solid #2a2d35; border-radius:12px; padding:14px;
+    box-shadow:0 18px 40px -18px rgba(0,0,0,.6); font-family:ui-monospace,monospace; font-size:11px; color:var(--ink-2); backdrop-filter:blur(4px); }
+  #panel.on { display:block; }
+  #panel h4 { margin:0 0 10px; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink); }
+  #panel label { margin:9px 0 3px; display:flex; justify-content:space-between; } #panel label b { color:#6f9bff; font-weight:500; }
+  #panel input[type=range]{ width:100%; accent-color:#6f9bff; }
+  @media(max-width:880px){ #panel{display:none !important;} }
+</style>
+</head>
+<body>
+<div class="page-root">
+  <canvas id="pfield" aria-hidden="true"></canvas>
+
+  <div class="wrap">
+    <nav class="nav">Brandmark</nav>
+    <section class="hero">
+      <h1>A headline sits in clean space up top.</h1>
+      <p>The dust gathers into the name, breathes in place, and scatters away from your cursor before springing back.</p>
+      <p class="hint">move your cursor · append ?tune to adjust</p>
+    </section>
+  </div>
+</div>
+
+<div id="panel">
+  <h4>particle field</h4>
+  <label>density (gap) <b id="vgap"></b></label><input type="range" id="gap"  min="3"  max="12" step="1">
+  <label>dot size <b id="vdot"></b></label><input type="range" id="dot" min="0.6" max="3" step="0.1">
+  <label>drift <b id="vdrift"></b></label><input type="range" id="drift" min="0" max="6" step="0.2">
+  <label>repel radius <b id="vrep"></b></label><input type="range" id="rep" min="40" max="260" step="10">
+  <label>repel strength <b id="vrps"></b></label><input type="range" id="rps" min="0" max="6" step="0.2">
+  <label>spring (return) <b id="vspr"></b></label><input type="range" id="spr" min="0.004" max="0.06" step="0.002">
+  <label>tone (opacity) <b id="vtone"></b></label><input type="range" id="tone" min="0.2" max="1" step="0.05">
+</div>
+
+<script>
+(function(){
+  /* ===================== CONFIG — the only brand knobs ===================== */
+  var CONFIG = {
+    gap:5, dot:1.5, drift:2.2, rep:150 /*repel radius*/, rps:2.6 /*repel strength*/,
+    spr:0.018 /*return spring*/, tone:0.9 /*opacity*/,
+    // what the dust forms. TEXT is the usual brand swap (a wordmark).
+    SHAPE: { TEXT:'FORM', FONT:'800 1px "Helvetica Neue",Arial,sans-serif', WIDTH:0.62 /*of viewport*/ },
+    // or sample an image silhouette instead of text:  IMAGE:'/logo-silhouette.png'
+    IMAGE:null,
+    // dust colour(s), left→right across the shape. 2–3 give depth.
+    COLORS: [ [0.00,'#8fb3ff'], [0.55,'#cfd8ea'], [1.00,'#e9b98c'] ],
+    BG:'#0b0d11',
+    MAX:7000 /*hard cap on particle count; density auto-thins to fit*/,
+    DAMP:0.86 /*velocity damping*/, DRIFTSPEED:0.0011
+  };
+  /* ======================================================================== */
+
+  var cv=document.getElementById('pfield'); if(!cv) return;
+  var ctx=cv.getContext('2d'); var DPR=Math.min(2,window.devicePixelRatio||1);
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var P={ gap:CONFIG.gap, dot:CONFIG.dot, drift:CONFIG.drift, rep:CONFIG.rep, rps:CONFIG.rps, spr:CONFIG.spr, tone:CONFIG.tone };
+  var W,H, mx=-1e5,my=-1e5, parts=[], started=0;
+
+  /* build the colour ramp once, sampled by normalized x */
+  function lerp(a,b,t){return a+(b-a)*t;}
+  function hex(h){ h=h.replace('#',''); return [parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)]; }
+  function rampAt(u){
+    var g=CONFIG.COLORS; if(g.length===1) return hex(g[0][1]);
+    for(var i=0;i<g.length-1;i++){ if(u<=g[i+1][0]){ var a=hex(g[i][1]),b=hex(g[i+1][1]); var t=(u-g[i][0])/((g[i+1][0]-g[i][0])||1); return [lerp(a[0],b[0],t)|0,lerp(a[1],b[1],t)|0,lerp(a[2],b[2],t)|0]; } }
+    return hex(g[g.length-1][1]);
+  }
+
+  /* raster the shape to an offscreen canvas, then read its pixels as targets */
+  var off=document.createElement('canvas'), octx=off.getContext('2d');
+  function rasterText(targetW){
+    // find a font size whose rendered word is ~targetW wide
+    var px=Math.max(40, targetW/ (CONFIG.SHAPE.TEXT.length*0.6));
+    octx.font=CONFIG.SHAPE.FONT.replace('1px', px+'px');
+    for(var k=0;k<24;k++){ var w=octx.measureText(CONFIG.SHAPE.TEXT).width; if(Math.abs(w-targetW)<targetW*0.04||px<10) break; px*= targetW/(w||1); octx.font=CONFIG.SHAPE.FONT.replace('1px', px+'px'); }
+    var w=Math.ceil(octx.measureText(CONFIG.SHAPE.TEXT).width), h=Math.ceil(px*1.3);
+    off.width=w; off.height=h; octx.clearRect(0,0,w,h);
+    octx.fillStyle='#fff'; octx.textBaseline='middle'; octx.font=CONFIG.SHAPE.FONT.replace('1px', px+'px');
+    octx.fillText(CONFIG.SHAPE.TEXT, 0, h/2);
+    return {w:w,h:h};
+  }
+  function buildFromRaster(dim, ox, oy, done){
+    var img; try{ img=octx.getImageData(0,0,dim.w,dim.h).data; }catch(e){ done&&done(); return; }
+    var step=P.gap, pts=[];
+    function collect(st){ pts.length=0; for(var y=0;y<dim.h;y+=st){ for(var x=0;x<dim.w;x+=st){ if(img[(y*dim.w+x)*4+3]>128) pts.push([x,y]); } } }
+    collect(step); while(pts.length>CONFIG.MAX){ step+=1; collect(step); }
+    parts=[]; for(var i=0;i<pts.length;i++){ var hx=ox+pts[i][0], hy=oy+pts[i][1];
+      var u=dim.w>1?pts[i][0]/dim.w:0.5; var c=rampAt(u);
+      parts.push({ hx:hx, hy:hy, x:Math.random()*W, y:Math.random()*H, vx:0, vy:0,
+        c:c, ph:Math.random()*6.283, dr:0.5+Math.random()*0.5 }); }
+    done&&done();
+  }
+  function buildShape(done){
+    var targetW=W*(CONFIG.SHAPE.WIDTH||0.6);
+    if(CONFIG.IMAGE){
+      var im=new Image(); im.crossOrigin='anonymous';
+      im.onload=function(){ var scale=targetW/im.width, w=Math.round(im.width*scale), h=Math.round(im.height*scale);
+        off.width=w; off.height=h; octx.clearRect(0,0,w,h); octx.drawImage(im,0,0,w,h);
+        buildFromRaster({w:w,h:h}, (W-w)/2, H*0.42-h/2, done); };
+      im.onerror=function(){ var dim=rasterText(targetW); buildFromRaster(dim,(W-dim.w)/2,H*0.42-dim.h/2,done); };
+      im.src=CONFIG.IMAGE;
+    } else {
+      var dim=rasterText(targetW); buildFromRaster(dim,(W-dim.w)/2,H*0.42-dim.h/2,done);
+    }
+  }
+
+  function size(){ W=innerWidth; H=innerHeight; cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR); ctx.setTransform(DPR,0,0,DPR,0,0); }
+  addEventListener('mousemove',function(e){ mx=e.clientX; my=e.clientY; },{passive:true});
+  addEventListener('mouseleave',function(){ mx=-1e5; my=-1e5; });
+
+  function draw(){
+    var t=performance.now();
+    ctx.clearRect(0,0,W,H);
+    var g=P.gap, dot=P.dot, rep=P.rep, rep2=rep*rep, rps=P.rps, spr=P.spr, damp=CONFIG.DAMP, drift=P.drift, ds=CONFIG.DRIFTSPEED, tone=P.tone;
+    for(var i=0;i<parts.length;i++){ var p=parts[i];
+      // home drifts on a slow per-particle sinusoid → the whole figure breathes
+      var hx=p.hx+Math.cos(t*ds+p.ph)*drift*p.dr, hy=p.hy+Math.sin(t*ds*1.3+p.ph)*drift*p.dr;
+      p.vx+=(hx-p.x)*spr; p.vy+=(hy-p.y)*spr;
+      var dx=p.x-mx, dy=p.y-my, d2=dx*dx+dy*dy;
+      if(d2<rep2){ var d=Math.sqrt(d2)||1, f=(1-d/rep)*rps; p.vx+=dx/d*f; p.vy+=dy/d*f; }
+      p.vx*=damp; p.vy*=damp; p.x+=p.vx; p.y+=p.vy;
+      ctx.fillStyle='rgba('+p.c[0]+','+p.c[1]+','+p.c[2]+','+tone+')';
+      ctx.fillRect(p.x-dot/2, p.y-dot/2, dot, dot);
+    }
+    if(!reduce) requestAnimationFrame(draw);
+  }
+  function staticFrame(){ ctx.clearRect(0,0,W,H); for(var i=0;i<parts.length;i++){ var p=parts[i]; ctx.fillStyle='rgba('+p.c[0]+','+p.c[1]+','+p.c[2]+','+P.tone+')'; ctx.fillRect(p.hx-P.dot/2, p.hy-P.dot/2, P.dot, P.dot); } }
+
+  addEventListener('resize',function(){ size(); buildShape(function(){ if(reduce) staticFrame(); }); });
+  size();
+  if(CONFIG.BG) document.body.style.background=CONFIG.BG;
+  buildShape(function(){ if(reduce){ staticFrame(); } else { draw(); } });
+
+  /* tuning panel — only when ?tune is in the URL */
+  if(/[?&]tune\b/.test(location.search)){
+    var panel=document.getElementById('panel'); panel.classList.add('on');
+    function bind(id,key,fmt,rebuild){ var el=document.getElementById(id),out=document.getElementById('v'+id); if(!el)return;
+      el.value=P[key]; out.textContent=fmt(P[key]);
+      el.addEventListener('input',function(){ P[key]=parseFloat(el.value); out.textContent=fmt(P[key]); if(rebuild) buildShape(function(){ if(reduce)staticFrame(); }); if(reduce&&!rebuild)staticFrame(); }); }
+    var n2=function(v){return (+v).toFixed(v<0.1?3:2);}, i0=function(v){return (v|0)+'';};
+    bind('gap','gap',i0,true); bind('dot','dot',n2); bind('drift','drift',n2); bind('rep','rep',i0); bind('rps','rps',n2); bind('spr','spr',n2); bind('tone','tone',n2);
+  }
+})();
+</script>
+</body>
+</html>

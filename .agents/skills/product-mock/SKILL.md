@@ -100,7 +100,7 @@ message.
 |---|---|---|---|
 | 0 | Intake | `brand/intake.md` (`templates/intake.md`) | Drops org info + product bible; answers only the gaps |
 | 1 | Research | `references/dissections/*`, library rows | Optionally sends reference links (each gets dissected, same session) |
-| 2 | Direction | `brand/reference-sheet.html` + one rebuild + `brand/direction.md` (`templates/direction.md`) | **Picks a measured REFERENCE** — a real shipped site, not a candidate we invented; generates images from the prompts we hand over |
+| 2 | Direction | `brand/reference-sheet.html` + 3–5 finished rebuilds + `brand/direction.md` (`templates/direction.md`) | **Picks one of 3–5 FINISHED directions** of their own site, by gut; generates images from the prompts we hand over after the pick |
 | 3 | Brand guide | `brand/style-guide.md` (`templates/style-guide.md`) + `brand/visual-families.md` | Tunes the sliders; approves; values bake; **agrees the 4–6 visual families** |
 | 4 | Design system | token sheet, parent components, `/dev` guide route | — |
 | 5 | Build | the routes, the visual family, the copy | Sends catches; each one routes per the change-routing rule |
@@ -231,13 +231,15 @@ non-empty — unanswered is how template defaults ship.
    file previously read it the other way round: that a reference is "a floor to
    raise, not a thing to copy", and that a candidate reproducing one has capped
    itself at it. That licensed invention, and invention is where the newspaper
-   and the restaurant menu came from. **The picked reference is the standard.**
-   Going beyond it is a separate decision the founder makes after seeing it
-   rebuilt — never one the agent takes while building.
-   **Never pick the reference on the user's behalf.** The MCP's own rule: list
-   every result, explain a `broader` relationship honestly rather than dressing
-   it up, declare no winner, and wait for the user to choose by number or name
-   before spending a credit.
+   and the restaurant menu came from. **Each direction's reference is its
+   standard.** Going beyond it is a separate decision the founder makes after
+   seeing it built — never one the agent takes while building.
+   **The agent chooses which references to measure and build directions from** —
+   the harness is the standing authorization (the MCP's "explicitly asked to
+   choose and continue" case); the founder's pick is on finished pages, not
+   references. The MCP's list-everything-declare-no-winner-and-wait rule governs
+   only the other case: when the user is actively browsing references with you.
+   Report a `broader` relationship honestly either way, never dressed up.
 2. **Read the live site**, don't guess from a screenshot and don't trust a listing page — it
    names typefaces the site doesn't actually render. Use `dev-browser --headless` (always
    `--headless`; a visible window obstructs the user) and read *computed* styles:
@@ -295,7 +297,7 @@ point of the file is that it holds things nobody has to trust me about.
 > spec/analysis table; lead with the look.
 
 **What the page is MADE of is settled here, before any candidate is built:
-`references/homepage-spine.md` holds the ten slots, the CTA-repetition law and
+`references/homepage-spine.md` holds the eleven slots, the CTA-repetition law and
 the omit/merge rules.** The spine says which slots exist; the direction below
 says, in its masters' measured composition grammar, how each slot is composed
 — two clients through the same slots must not come out siblings. (It does NOT
@@ -315,11 +317,15 @@ masters, the crop test, gates before the pick — all constrained the agent's
 invention without replacing it. The composition gate says so in its own source:
 it proves a page is not flat, and cannot prove it is good.
 
-**So the pick moved earlier and the standard moved outward: the founder picks a
-real, shipped, measured site, and the candidate is that site's structure rebuilt
-with this client's content.** Output quality is then bounded by the reference
-rather than by what an agent invents from two adjectives. The gates below still
-run, but they are not what makes a direction good — the reference is.
+**So the standard moved outward: the founder still picks a finished page by gut,
+but each of the 3–5 directions is a rebuild of a DIFFERENT real, shipped,
+measured site.** Output quality is then bounded by the references rather than by
+what an agent invents from two adjectives, and the directions differ by
+structure — one reference's skeleton each — rather than by paint. The three came
+out as one skeleton repainted before because nothing anchored each to its own
+measured structure and the composition gate was not enforced; both are fixed
+below. The gates still run, but they are not what makes a direction good — the
+references are.
 
 0. **The reader's side first — `brand/decision-path.md`, before any
    vocabulary.** Start from `templates/decision-path.md`: who decides, where
@@ -404,31 +410,44 @@ run, but they are not what makes a direction good — the reference is.
    **Never pick on the founder's behalf.** List every result, report a `broader`
    relationship honestly instead of dressing it up, declare no winner, and wait.
 
-2. **The founder picks a reference — not a candidate.**
-   `scripts/build-reference-sheet.sh` renders the sheet: a full-page screenshot
-   per site with its measured grammar beside it — section count, column profile,
-   what carries hierarchy, where the asymmetry sits, how imagery is handled, the
-   rhythm — and a link to the live page. **Real sites cannot go in an iframe**
-   (most send `X-Frame-Options`), so the sheet shows crops; that is also what
-   makes two rows comparable at a glance.
-   One or two picks. Record them in `brand/direction.md` with the founder's own
-   words for why, and record what was rejected — a rejected reference is a
-   decision, not noise, so it does not get re-pitched next week.
+2. **The agent selects 3–5 structurally-distinct references to build from — the
+   founder never picks a reference, they pick a finished page.** A non-designer
+   can judge a finished page by gut; they cannot judge a crop sheet, and asking
+   them to is how the pick stalled. **Start from the measured shelf,
+   `references/page-shapes.md`** — the whole-page shapes already measured here,
+   grouped by what carries them, with the sibling pairs too alike to pick both
+   already flagged, and the shapes that read as AI-built set aside as things to
+   differ from rather than build on — a reference earns its place by taste first,
+   a clean measured skeleton second. Pick across families there first; go to
+   Details only for a shape the shelf lacks (its Gaps section names the known ones).
+   `scripts/build-reference-sheet.sh` still
+   renders the sheet — a full-page screenshot per site with its measured grammar
+   beside it (section count, column profile, what carries hierarchy, where the
+   asymmetry sits, how imagery is handled, the rhythm) — but the sheet is the
+   agent's working material, not a founder decision point. Pick the 3–5 whose
+   SKELETONS are genuinely different from each other (the composition gate below
+   enforces it), spanning step 1's floor-to-ceiling range. Record the chosen
+   references and why in `brand/direction.md`, and record the ones measured and
+   set aside — a set-aside reference is a decision, not noise, so it does not get
+   re-pitched next week.
 
-3. **One candidate, built as a REBUILD of the picked reference.** Not "inspired
-   by": the picked site's skeleton, section order, column behaviour, asymmetry
-   and imagery treatment, carrying this client's content, inks and type from the
-   guide.
-   **Write the mapping down in `brand/direction.md` as a table, one row per
-   slot** — the reference's section, the job it does, what fills it here.
+3. **Each direction is a REBUILD of its own reference.** Not "inspired by": that
+   site's skeleton, section order, column behaviour, asymmetry and imagery
+   treatment, carrying this client's content, inks and type from the guide — one
+   direction per reference, so the 3–5 differ by structure, not paint.
+   **Write the mapping down in `brand/direction.md` as a table per direction, one
+   row per slot** — the reference's section, the job it does, what fills it here.
    **Where the fit breaks, the table says so instead of forcing it.** A reference
    with eleven sections of product screenshots does not map onto a product with
    no screenshots yet; the honest row reads "ref §4 product tour → no equivalent,
    slot carries the live-read card instead", which is a decision the founder can
    see and argue with. Substituting silently is how a rebuild turns back into an
    invention.
-   **One candidate built properly, not three built thin.** The three were never
-   meaningfully different, and building three was the reason each was rushed.
+   **3–5 built properly, each from a distinct skeleton — not three thin reskins.**
+   Thin reskins are exactly what the composition gate below now blocks: it fails
+   if any two directions share their section shapes, so plural is safe in a way it
+   was not when this stage retreated to building one. Build only as many as you
+   can build properly — three real directions beat five rushed ones.
 
 4. **The vocabulary pair is DESCRIPTIVE now, not generative.**
    `references/style-vocabulary.md` still gives words for what the picked
@@ -1232,7 +1251,7 @@ further along than this one or the harness isn't working.
       `check-cover-ratio.sh` where artwork displays, `check-duplicate-links.sh`
       on the chrome
 - [ ] Homepage only: section inventory compared against
-      `references/homepage-spine.md` (the ten slots + the CTA-repetition law)
+      `references/homepage-spine.md` (the eleven slots + the CTA-repetition law)
       and `references/dissections/homepage-structures.md`, every missing or
       merged slot a recorded decision
 - [ ] Retro updated: every founder catch this build got its class-level rule or gate

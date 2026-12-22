@@ -66,6 +66,9 @@ with the client's content. Invented "moods" read AI; measured bones don't.
     is how you ship the wrong thing and burn the client's time (learned the hard
     way recreating antimetal's ground from stills — guessed mosaic, dots, grid, all
     wrong, until I moved the cursor on the real site and saw the halftone reveal).
+- **The allowed font roster is `type-system.md`** — the only typefaces to use
+  (two defaults + a small curated alternate set, each with its weight/tracking
+  rule). Never pick a face outside it.
 - **Faces:** Petrona (serif display) + **Inter** (sans body/UI) is the house
   default; or the ink-matched substitute for the picked reference's own face.
 - **Weight: 300–400 only. NO bold** unless the product is genuinely fun/loud.
@@ -74,6 +77,9 @@ with the client's content. Invented "moods" read AI; measured bones don't.
   reference (`substitute_size = ref_size × ref_xheight / sub_xheight`). Tune the
   substitute's OWN tracking to match visually; don't copy the reference's value.
   Tool: `shire/brand/_type-match.html` (drag the word over a screenshot).
+- **Don't oversize.** Display stays within the kuote curve (~46–62px), weight **300**.
+  A 70px+/weight-400 headline reads AI/bombastic (founder, 22 Dec 2026 — I shipped
+  clamp-to-74px w400; wrong). Smaller + lighter + tighter tracking is the house look.
 - **Tracking tightens with SIZE** (a curve), benchmarked to kuote:
 
   | role | size | tracking | weight |

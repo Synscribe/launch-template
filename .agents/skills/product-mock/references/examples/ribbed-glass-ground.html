@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ribbed glass ground — interactive-grounds component</title>
+<style>
+  /* =========================================================================
+     RIBBED (FLUTED) GLASS GROUND  ·  interactive-grounds component #3
+     A colour gradient seen THROUGH vertical fluted glass: a warm glow drifts
+     slowly behind, and each vertical flute catches a specular highlight and
+     darkens at the seam, so the light reads as refracted through ribbed glass.
+     Cursor nudges the glow (parallax). (kaiko.w is the reference.)
+
+     TO ADOPT FOR A BRAND, edit only CONFIG below:
+       • GRAD    — the base gradient (the cool "glass colour"), brand accents.
+       • GLOW    — the warm light drifting behind the ribs (brand warm accent).
+       • FLUTE   — rib width in px. Narrow = fine reeded glass, wide = chunky.
+       • GLOSS / SEAM — specular highlight strength on each rib, shadow at seams.
+       • the numbers — append ?tune to the URL, dial live, paste back.
+
+     Drop-in: copy <div class="glass">…</div> and the whole <script>; put it at
+     the top of the page root. Respects prefers-reduced-motion (glow holds still).
+     pointer-events:none, so it never blocks the page.
+     ========================================================================= */
+  :root { --ink:#f3f1ec; --ink-2:#d9d3e4; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#243a73; color:var(--ink);
+         font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif; }
+  .page-root { min-height:100vh; position:relative; }
+
+  /* --- the component: base gradient, drifting glow, flute overlay --- */
+  .glass { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+  .glass .base  { position:absolute; inset:0; }
+  .glass .glow  { position:absolute; width:90vmax; height:90vmax; left:50%; top:50%;
+                  transform:translate(-50%,-50%); filter:blur(40px); will-change:transform; }
+  .glass .ribs  { position:absolute; inset:0; }
+  .glass .edge  { position:absolute; inset:0; box-shadow:inset 0 0 140px 20px rgba(10,16,40,.45); }
+
+  /* --- demo scaffolding only (replace with the real page) --- */
+  .wrap { max-width:1100px; margin:0 auto; padding:0 24px; position:relative; z-index:2; }
+  .nav { display:flex; align-items:center; height:72px; font-size:18px; letter-spacing:-.02em; color:#fff; }
+  .hero { padding:120px 0; max-width:720px; }
+  .hero h1 { font-size:72px; line-height:1.02; font-weight:200; letter-spacing:-.03em; margin:0 0 22px; color:#fff; text-shadow:0 1px 30px rgba(10,16,40,.3); }
+  .hero p { font-size:20px; line-height:1.5; color:var(--ink-2); font-weight:300; margin:0; max-width:36ch; }
+  .hint { margin-top:30px; font-family:ui-monospace,monospace; font-size:11px; color:var(--ink-2); opacity:.7; }
+
+  #tuneBtn { position:fixed; top:84px; right:16px; z-index:52; font-family:ui-monospace,monospace; font-size:11px;
+    color:#fff; background:rgba(20,26,48,.8); border:1px solid #38436b; border-radius:8px; padding:6px 11px; cursor:pointer; }
+  #panel { position:fixed; top:120px; right:16px; z-index:50; width:230px; display:none;
+    background:rgba(20,26,48,.92); border:1px solid #38436b; border-radius:12px; padding:14px;
+    box-shadow:0 18px 40px -18px rgba(0,0,0,.5); font-family:ui-monospace,monospace; font-size:11px; color:var(--ink-2); backdrop-filter:blur(4px); }
+  #panel.on { display:block; }
+  #panel h4 { margin:0 0 10px; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:#fff; }
+  #panel label { margin:9px 0 3px; display:flex; justify-content:space-between; } #panel label b { color:#ffd79a; font-weight:500; }
+  #panel input[type=range]{ width:100%; accent-color:#ffd79a; }
+  @media(max-width:880px){ #panel{display:none!important;} .hero h1{font-size:46px;} }
+</style>
+</head>
+<body>
+<div class="page-root">
+  <div class="glass" aria-hidden="true">
+    <div class="base" id="g-base"></div>
+    <div class="glow" id="g-glow"></div>
+    <div class="ribs" id="g-ribs"></div>
+    <div class="edge"></div>
+  </div>
+
+  <div class="wrap">
+    <nav class="nav">Brandmark</nav>
+    <section class="hero">
+      <h1>You deliver the care. We bring the clarity.</h1>
+      <p>A colour gradient seen through fluted glass — the light drifts behind the ribs and bends with your cursor.</p>
+      <p class="hint">move your cursor · append ?tune to adjust</p>
+    </section>
+  </div>
+</div>
+
+<button id="tuneBtn">adjust ▾</button>
+<div id="panel">
+  <h4>ribbed glass</h4>
+  <label>flute width <b id="vflute"></b></label><input type="range" id="flute" min="8" max="60" step="1">
+  <label>gloss <b id="vgloss"></b></label><input type="range" id="gloss" min="0" max="0.8" step="0.02">
+  <label>seam shadow <b id="vseam"></b></label><input type="range" id="seam" min="0" max="0.5" step="0.02">
+  <label>glow size <b id="vgsize"></b></label><input type="range" id="gsize" min="30" max="120" step="2">
+  <label>drift <b id="vdrift"></b></label><input type="range" id="drift" min="0" max="1" step="0.05">
+</div>
+
+<script>
+(function(){
+  /* ===================== CONFIG — the only brand knobs ===================== */
+  var CONFIG = {
+    flute:22 /*rib width px*/, gloss:0.34, seam:0.22, gsize:70 /*glow size, % of vmax*/, drift:0.5,
+    // base gradient — the cool "glass colour". Brand accents, top-left → bottom-right.
+    GRAD: 'linear-gradient(135deg, #2b4a8f 0%, #4f6bb5 42%, #9aa6cf 72%, #efe6d4 100%)',
+    // the warm light drifting behind the ribs
+    GLOW: 'radial-gradient(circle at 50% 50%, rgba(255,231,183,0.95), rgba(255,210,150,0.35) 38%, rgba(255,210,150,0) 68%)',
+    DSPEED:0.00013 /*glow drift speed*/, PARALLAX:60 /*cursor nudge px*/
+  };
+  /* ======================================================================== */
+
+  var root=document.querySelector('.glass'); if(!root) return;
+  var base=document.getElementById('g-base'), glow=document.getElementById('g-glow'), ribs=document.getElementById('g-ribs');
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var P={ flute:CONFIG.flute, gloss:CONFIG.gloss, seam:CONFIG.seam, gsize:CONFIG.gsize, drift:CONFIG.drift };
+  var mx=0.5, my=0.5;
+
+  function paint(){
+    base.style.background=CONFIG.GRAD;
+    glow.style.background=CONFIG.GLOW;
+    glow.style.width=glow.style.height=P.gsize+'vmax';
+    // the flutes: a convex rib — bright specular down the crest, shadow at each seam
+    var w=P.flute;
+    ribs.style.background=
+      'repeating-linear-gradient(90deg,'+
+        'rgba(0,0,0,'+P.seam+') 0px,'+
+        'rgba(0,0,0,0) '+(w*0.12)+'px,'+
+        'rgba(255,255,255,0) '+(w*0.30)+'px,'+
+        'rgba(255,255,255,'+P.gloss+') '+(w*0.5)+'px,'+
+        'rgba(255,255,255,0) '+(w*0.70)+'px,'+
+        'rgba(0,0,0,0) '+(w*0.88)+'px,'+
+        'rgba(0,0,0,'+P.seam+') '+w+'px)';
+  }
+
+  var cx=0.5, cy=0.5;
+  function frame(){
+    var t=performance.now();
+    var dx = reduce?0 : Math.cos(t*CONFIG.DSPEED)*0.22*P.drift;
+    var dy = reduce?0 : Math.sin(t*CONFIG.DSPEED*1.4)*0.16*P.drift;
+    // ease cursor parallax
+    cx += (mx-cx)*0.06; cy += (my-cy)*0.06;
+    var px=(dx + (cx-0.5))*CONFIG.PARALLAX*2;
+    var py=(dy + (cy-0.5))*CONFIG.PARALLAX*2;
+    glow.style.transform='translate(calc(-50% + '+px.toFixed(1)+'px), calc(-50% + '+py.toFixed(1)+'px))';
+    if(!reduce) requestAnimationFrame(frame);
+  }
+  addEventListener('mousemove',function(e){ mx=e.clientX/innerWidth; my=e.clientY/innerHeight; },{passive:true});
+
+  paint(); frame();
+
+  // sliders: the panel opens from the "adjust" button, or when ?tune is in the URL
+  var panel=document.getElementById('panel'), btn=document.getElementById('tuneBtn');
+  function bind(id,key,fmt){ var el=document.getElementById(id),out=document.getElementById('v'+id); if(!el)return; el.value=P[key]; out.textContent=fmt(P[key]);
+    el.addEventListener('input',function(){ P[key]=parseFloat(el.value); out.textContent=fmt(P[key]); paint(); }); }
+  var n2=function(v){return (+v).toFixed(2);}, i0=function(v){return (v|0)+'';};
+  bind('flute','flute',i0); bind('gloss','gloss',n2); bind('seam','seam',n2); bind('gsize','gsize',i0); bind('drift','drift',n2);
+  if(btn) btn.addEventListener('click',function(){ var on=panel.classList.toggle('on'); btn.textContent=on?'adjust ▴':'adjust ▾'; });
+  if(/[?&]tune\b/.test(location.search)){ panel.classList.add('on'); if(btn) btn.textContent='adjust ▴'; }
+})();
+</script>
+</body>
+</html>

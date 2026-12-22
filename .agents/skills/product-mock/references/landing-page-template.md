@@ -61,13 +61,32 @@ measure it, don't admire it). Its `/uses/*` pages are the worked example.
 
 ## Template A · homepage
 
-The ten-section spine in `homepage-spine.md` (Hero · Social-proof · Problem ·
-Agitate · Solution · How-it-works · Benefits · Trust · Pricing · Final-CTA),
-with the banned-device substitutions for slots 02/08/09.
+The eleven-section spine in `homepage-spine.md` (Hero · Social-proof · Problem ·
+Agitate · Solution · How-it-works · Benefits · Use-cases · Trust · Pricing ·
+Final-CTA), with the banned-device substitutions for slots 02/09/10.
 
-**Add a Use-cases set** (measured from the kuote homepage, which the bare spine
-missed): a grid of cards each linking to a `/uses/{slug}` page, placed between
-Benefits (07) and Trust (08). Relation = `set` (peers, no order).
+**Use-cases is slot 08** (measured from the kuote and folkfold homepages, which
+the bare spine first missed): a grid of cards, one per scenario, each linking to
+a `/uses/{slug}` page, placed between Benefits (07) and Trust (09). Relation =
+`set` (peers, no order).
+
+**Hero fills the viewport.** The hero section is `min-height:100vh` (accounting for
+the nav) — no dead whitespace band above the fold. A hero that sits short in the
+middle of a tall empty page reads unfinished (founder, 22 Dec 2026).
+
+**The hero must COMMUNICATE the product, and ANIMATE to do it (founder, 22 Dec
+2026).** A stranger should know what the product does in 5 seconds (spine slot 01).
+A pretty-but-mute hero fails: a halftone of a dish and a plated-food photo both
+looked good and said *nothing* about floor-intelligence. Two rules:
+- The visual's **subject must carry the feature**, not just the industry (a dining
+  *room being watched* communicates; a *dish* only says "food").
+- Prefer a **scripted product scene** that plays the core loop — fernand's model
+  (ticket → action → badge); Peekshifts: a table sits → timer climbs → flagged →
+  "ping Hector?" texts you. Motion that *demonstrates the feature*, not decorative
+  drift. Every direction gets one, styled to its register.
+- **Style the scene in the bible's colours.** The alert/status hues are brand
+  tokens from the design bible, not generic amber/green placeholders (founder,
+  22 Dec 2026).
 
 **No section-label eyebrows.** A tracked all-caps kicker that just *names* a
 section — especially a numbered `"0X · SECTION NAME"` — is an AI tell; let the
@@ -91,10 +110,20 @@ one template (`landing-page`) with a per-page JSON. Measured from kuote `/uses/*
 | 1 | **Hero** | headline + sub + primary CTA, and a **built product-UI** visual (not a photo) | dominant |
 | 2 | **Outcomes** | 3 stat tiles (the client's allowed metrics) | set |
 | 3 | **Problem** | heading + a 3-col **set** of pains (peers, no order signal) | set |
-| 4 | **Solution / How-it-works** | **alternating text + product-UI rows** (left/right/left…), each a capability/step with its own built screen; a **mid-section CTA band** dropped in | sequence |
+| 4 | **Solution / How-it-works** | a **lead-in heading** that frames the section, then a **sequence of named capability/step rows** (kuote runs 5), each a text column (heading + ~2 bullets) beside its **own built product-UI screen**; a **mid-section CTA band** after an early row | sequence |
 | 5 | **FAQ** | the real objections from intake | set |
 | 6 | **Closing CTA band** | repeat the value + primary action | single |
 | 7 | **Footer** | links + oversized brand wordmark | — |
+
+> **Slot 4 is measured from kuote `/uses/*`, not generalized.** In the DOM it is
+> ONE `solution` band: a lead-in heading ("Prepare applications and compare the
+> results") then a fixed **sequence of named rows** — on
+> `/uses/ai-comparative-rater`: prepare accounts → carrier screens →
+> [Book-a-demo band] → unmapped screens → quote review → proposal — each a text
+> column beside its own built product-UI screen. It is **not** a generic
+> "alternating left/right" strip; that phrasing was invented and flattened the
+> real structure (folkfold inherited the flat version). Name the rows and order
+> them from the picked reference's measured skeleton, don't default to alternating.
 
 ### Data contract — fill every slot, 100% accurate, never fabricate
 
