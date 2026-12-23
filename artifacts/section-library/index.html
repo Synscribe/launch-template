@@ -549,31 +549,7 @@ a { color: inherit; }
 [data-h2n="melt"] .ml-lines .hn-slot { left: 50%; bottom: calc(40 * var(--u)); transform: translateX(-50%); background: rgba(244,236,200,.12); }
 
 /* 21 · closing scene — Corridor's footer. Specimen 16's arc, flipped: the page's last section hangs down into a full picture. */
-[data-close] .cl-scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; background: #ebeae5; }
-[data-close] .cl-last { height: calc(1500 * var(--u)); padding: calc(160 * var(--u)) calc(180 * var(--u)) 0; box-sizing: border-box; color: #24241f; }
-.stage .cl-last h3 { margin: 0; font-size: calc(52 * var(--u)); line-height: 1.05; letter-spacing: -0.03em; font-weight: 400; max-width: 16ch; }
-.stage .cl-last p { margin: calc(20 * var(--u)) 0 0; font-size: calc(18 * var(--u)); max-width: 40ch; color: #55554e; }
-[data-close] .cl-end { position: relative; height: calc(1350 * var(--u)); color: #fff; text-align: center; }
 /* the picture fades in from the page colour, so its top edge never shows as a line under the dome */
-[data-close] .cl-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; -webkit-mask-image: linear-gradient(transparent, #000 calc(420 * var(--u))); mask-image: linear-gradient(transparent, #000 calc(420 * var(--u))); }
-[data-close] .cl-fade { position: absolute; left: 0; right: 0; top: calc(-500 * var(--u)); height: calc(1300 * var(--u)); perspective: calc(1400 * var(--u)); perspective-origin: 50% 100%; transform: scaleY(-1); pointer-events: none; }
-[data-close] .cl-box { position: absolute; left: 0; right: 0; bottom: 0; height: calc(800 * var(--u)); transform-origin: 50% 100%; transform: scaleY(1.15); will-change: transform; }
-[data-close] .cl-box i { position: absolute; bottom: 0; left: 50%; border-radius: 50% 50% 0 0 / 100% 100% 0 0; clip-path: polygon(-60% -100%, 160% -100%, 160% 100%, -60% 100%); }
-[data-close] .cl-box i:nth-child(1) { width: 164%; margin-left: -82%; height: 100%; background: var(--g1, #1acddd); opacity: .9; filter: blur(calc(70 * var(--u))); }
-[data-close] .cl-box i:nth-child(2) { width: 152%; margin-left: -76%; height: 90%; background: var(--g2, #7fd8e0); opacity: .6; filter: blur(calc(55 * var(--u))); }
-[data-close] .cl-box i:nth-child(3) { width: 140%; margin-left: -70%; height: calc(80% + 80 * var(--u)); bottom: calc(-80 * var(--u)); background: #ebeae5; filter: blur(calc(28 * var(--u))); clip-path: polygon(-60% -100%, 160% -100%, 160% calc(100% - 80 * var(--u)), -60% calc(100% - 80 * var(--u))); }
-.stage .cl-end h3 { position: absolute; left: 0; right: 0; top: calc(480 * var(--u)); margin: 0; font-size: calc(56 * var(--u)); line-height: 1.1; letter-spacing: -0.02em; font-weight: 400; }
-.stage .cl-end > p { position: absolute; left: 0; right: 0; top: calc(560 * var(--u)); margin: 0; font-size: calc(18 * var(--u)); opacity: .9; }
-.stage .cl-cta { position: absolute; left: 50%; top: calc(612 * var(--u)); transform: translateX(-50%); font-size: calc(15 * var(--u)); padding: calc(10 * var(--u)) calc(20 * var(--u)); border-radius: 99px; background: #17171a; color: #fff; }
-.stage .cl-slot { position: absolute; left: 50%; top: calc(860 * var(--u)); transform: translateX(-50%); font-size: calc(13 * var(--u)); padding: calc(6 * var(--u)) calc(12 * var(--u)); border-radius: calc(6 * var(--u)); background: rgba(0,0,0,.45); }
-[data-close] .cl-card { position: absolute; left: calc(80 * var(--u)); right: calc(80 * var(--u)); bottom: calc(24 * var(--u)); height: calc(171 * var(--u)); border-radius: calc(12 * var(--u)); background: #ebeae5; color: #24241f; box-shadow: 0 calc(4 * var(--u)) calc(4 * var(--u)) rgba(0,0,0,.15); padding: calc(28 * var(--u)) calc(32 * var(--u)); box-sizing: border-box; display: flex; justify-content: space-between; align-items: flex-start; text-align: left; }
-.stage .cl-card b { font-size: calc(20 * var(--u)); font-weight: 600; } .stage .cl-card span { font-size: calc(14 * var(--u)); color: #55554e; }
-[data-close] .cl-card nav { display: flex; gap: calc(28 * var(--u)); align-items: center; }
-.stage .cl-card nav span.go { color: #fff; background: #17171a; padding: calc(8 * var(--u)) calc(16 * var(--u)); border-radius: 99px; }
-[data-close] .cl-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 13px; }
-[data-close] .cl-pick button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: 1px; }
-[data-close] .cl-pick label { cursor: pointer; text-decoration: underline; }
-[data-close] .cl-pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 
 /* 22 · pinned list, changing picture — Ponder. The list stays; each step's picture is pinned for its own stretch of scroll. */
 [data-story] .stage { background: #050506; color: #fafafa; }
@@ -655,6 +631,179 @@ a { color: inherit; }
 [data-hw2="rows"] .rw-ui i { display: block; height: calc(34 * var(--u)); margin-top: calc(8 * var(--u)); border-radius: calc(6 * var(--u)); background: #eeeee8; animation: lp-pop calc(4000ms * var(--speed)) cubic-bezier(.22,1,.36,1) infinite; animation-delay: calc(var(--k) * 220ms * var(--speed)); }
 [data-hw2="rows"].is-off .rw-ui i { animation-play-state: paused !important; }
 
+/* ---- 26-33 · from Bond, Plasma, Corridor, Walton and Sphere ---- */
+/* a picture slot: the stand-in is a flat gradient, and the client's own file replaces it */
+.stage .slot-tag { position: absolute; z-index: 3; font-size: calc(13 * var(--u)); padding: calc(6 * var(--u)) calc(12 * var(--u)); border-radius: calc(6 * var(--u)); background: rgba(0,0,0,.5); color: #fff; white-space: nowrap; }
+.pic-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 12px; font-size: 13px; }
+.pic-pick label { cursor: pointer; text-decoration: underline; }
+.pic-pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.stage .ly-nav { position: absolute; z-index: 4; left: 0; right: 0; top: 0; height: calc(64 * var(--u)); display: flex; align-items: center; gap: calc(30 * var(--u)); padding: 0 calc(60 * var(--u)); box-sizing: border-box; }
+.stage .ly-nav b { font-size: calc(19 * var(--u)); font-weight: 600; margin-right: auto; }
+.stage .ly-nav span { font-size: calc(14 * var(--u)); opacity: .8; }
+.stage .ly-nav .is-btn { opacity: 1; margin-left: auto; padding: calc(7 * var(--u)) calc(16 * var(--u)); border-radius: 99px; background: currentColor; }
+.stage .ly-nav .is-btn i { font-size: inherit; font-style: normal; color: var(--nav-on, #fff); }
+
+/* 26 · glowing horizon seam — Bond. No motion: two strips of layered gradients at the top and foot of the light section. */
+[data-h2n="glow"] .hn-scroll { background: #281e15; color: #ece6dc; --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+[data-h2n="glow"] .gl-dark { height: calc(640 * var(--u)); display: grid; place-content: center; text-align: center; }
+[data-h2n="glow"] .gl-light { height: calc(701 * var(--u)); display: grid; place-content: center; text-align: center; color: #281e15; background-color: #f4f0ea; background-repeat: no-repeat;
+  background-size: 100% calc(360 * var(--u)), 100% calc(360 * var(--u)), 100% calc(360 * var(--u)), 100% calc(360 * var(--u)), 100% calc(340 * var(--u)), 100% calc(340 * var(--u)), 100% calc(340 * var(--u)), 100% calc(340 * var(--u));
+  background-position: 50% 0, 50% 0, 50% 0, 50% 0, 50% 100%, 50% 100%, 50% 100%, 50% 100%;
+  background-image: radial-gradient(190% 130% at 50% 112%, #f4f0ea 0%, #f4f0ea 56%, rgba(244,240,234,.9) 60%, rgba(236,216,198,.62) 64.5%, rgba(220,168,128,.34) 69%, rgba(170,102,62,.12) 74%, rgba(40,30,21,0) 80%), radial-gradient(38% 75% at 0% 82%, rgba(214,128,78,.6), rgba(190,108,62,.25) 45%, rgba(214,128,78,0) 75%), radial-gradient(38% 75% at 100% 82%, rgba(214,128,78,.6), rgba(190,108,62,.25) 45%, rgba(214,128,78,0) 75%), linear-gradient(#281e15, #2d2118 50%, #33241a calc(100% - 2px), #f4f0ea calc(100% - 2px)), radial-gradient(190% 130% at 50% -12%, #f4f0ea 0%, #f4f0ea 56%, rgba(244,240,234,.9) 60%, rgba(236,216,198,.62) 64.5%, rgba(220,168,128,.34) 69%, rgba(170,102,62,.12) 74%, rgba(40,30,21,0) 80%), radial-gradient(38% 75% at 0% 18%, rgba(214,128,78,.5), rgba(190,108,62,.2) 45%, rgba(214,128,78,0) 75%), radial-gradient(38% 75% at 100% 18%, rgba(214,128,78,.5), rgba(190,108,62,.2) 45%, rgba(214,128,78,0) 75%), linear-gradient(#f4f0ea 2px, #33241a 2px, #2d2118 50%, #281e15); }
+.stage .gl-h { margin: 0; font: 400 calc(52 * var(--u))/1.08 var(--serif); letter-spacing: -0.03em; }
+.stage .gl-p { margin: calc(18 * var(--u)) auto 0; font-size: calc(18 * var(--u)); max-width: 38ch; opacity: .7; }
+
+/* 27 · the words lift away and the phone climbs — Plasma. Nothing is pinned. */
+[data-h2n="lift"] .hn-scroll { background: #050606; color: #faf6f0; --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; --nav-on: #251d1d; }
+[data-h2n="lift"] .lf-hero { position: relative; height: calc(900 * var(--u)); overflow: hidden; background: var(--pic, linear-gradient(#8fa7b8 0%, #c9c2b4 38%, #7d8a8c 58%, #2a3438 100%)) center / cover no-repeat; }
+[data-h2n="lift"] .lf-hero::before { content: ""; position: absolute; inset: 0; background: rgba(5,6,6,.32); }
+[data-h2n="lift"] .lf-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(5,6,6,.1) 0%, rgba(0,0,0,0) 62%, #050606 100%); }
+[data-h2n="lift"] .lf-hero .slot-tag { left: calc(40 * var(--u)); top: calc(96 * var(--u)); }
+[data-h2n="lift"] .lf-words { position: absolute; z-index: 2; left: 0; right: 0; top: calc(292 * var(--u)); text-align: center; will-change: transform, opacity; }
+.stage .lf-h { margin: 0; font: 300 calc(80 * var(--u))/1 var(--serif); letter-spacing: calc(-3.2 * var(--u)); }
+.stage .lf-h i { font-size: inherit; }
+.stage .lf-sub { margin: calc(26 * var(--u)) auto 0; width: calc(604 * var(--u)); font-size: calc(18 * var(--u)); line-height: calc(26 * var(--u)); opacity: .8; }
+[data-h2n="lift"] .lf-btns { margin-top: calc(27 * var(--u)); display: flex; justify-content: center; gap: calc(12 * var(--u)); }
+.stage .lf-btns span { width: calc(194 * var(--u)); height: calc(56 * var(--u)); display: grid; place-items: center; border-radius: 99px; font-size: calc(16 * var(--u)); font-weight: 500; background: #faf6f0; color: #251d1d; }
+.stage .lf-btns span + span { background: rgba(255,255,255,.1); color: #faf6f0; }
+[data-h2n="lift"] .lf-logos { position: absolute; z-index: 2; left: 0; right: 0; top: calc(734 * var(--u)); height: calc(166 * var(--u)); display: flex; justify-content: center; align-items: center; gap: calc(90 * var(--u)); will-change: transform, opacity; }
+.stage .lf-logos span { font-size: calc(20 * var(--u)); font-weight: 600; opacity: .7; }
+[data-h2n="lift"] .lf-next { position: relative; height: calc(1100 * var(--u)); }
+.stage .lf-t { position: absolute; left: calc(120 * var(--u)); top: calc(184 * var(--u)); width: calc(472 * var(--u)); margin: 0; font: 300 calc(48 * var(--u))/calc(52 * var(--u)) var(--serif); letter-spacing: calc(-1.44 * var(--u)); will-change: transform, opacity; }
+.stage .lf-note { position: absolute; left: calc(120 * var(--u)); top: calc(312 * var(--u)); width: calc(400 * var(--u)); margin: 0; font-size: calc(16 * var(--u)); line-height: calc(24 * var(--u)); opacity: .8; }
+.stage .lf-cta { position: absolute; left: calc(120 * var(--u)); top: calc(507 * var(--u)); width: calc(169 * var(--u)); height: calc(56 * var(--u)); display: grid; place-items: center; border-radius: 99px; font-size: calc(16 * var(--u)); font-weight: 500; background: #faf6f0; color: #251d1d; }
+.phone { position: absolute; border-radius: calc(72 * var(--u)); background: #0c0c0d; box-shadow: 0 0 0 calc(2 * var(--u)) #55565a, 0 calc(40 * var(--u)) calc(80 * var(--u)) calc(-30 * var(--u)) rgba(0,0,0,.5); will-change: transform; }
+.phone > div { position: absolute; inset: calc(12 * var(--u)); border-radius: calc(60 * var(--u)); overflow: hidden; }
+.phone > div::before { content: ""; position: absolute; z-index: 2; left: 50%; top: calc(14 * var(--u)); width: calc(110 * var(--u)); height: calc(32 * var(--u)); margin-left: calc(-55 * var(--u)); border-radius: 99px; background: #0c0c0d; }
+.phone u { display: block; margin: calc(12 * var(--u)) calc(20 * var(--u)) 0; height: calc(var(--h) * var(--u)); border-radius: calc(16 * var(--u)); background: rgba(128,128,128,.22); }
+.phone u:first-of-type { margin-top: calc(120 * var(--u)); }
+[data-h2n="lift"] .phone { left: calc(671 * var(--u)); top: calc(189 * var(--u)); width: calc(426 * var(--u)); height: calc(898 * var(--u)); }
+[data-h2n="lift"] .phone > div { background: #010101; }
+[data-h2n="lift"] .phone .slot-tag { left: calc(30 * var(--u)); top: calc(70 * var(--u)); }
+
+/* 28 · a conversation that plays over a painted picture — Corridor. The loop is CSS alone, so it runs with JavaScript off. */
+[data-chat] .stage { background: #ebeae5; color: #353224; --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; --t: calc(9.7s * var(--speed)); }
+[data-chat] .ch-text { position: absolute; left: calc(72 * var(--u)); top: calc(120 * var(--u)); width: calc(510 * var(--u)); }
+.stage .ch-h { margin: 0; width: calc(480 * var(--u)); font: 400 calc(42 * var(--u))/calc(44 * var(--u)) var(--serif); letter-spacing: calc(-0.84 * var(--u)); }
+[data-chat] .ch-list { list-style: none; margin: calc(32 * var(--u)) 0 0; padding: 0; }
+.stage .ch-list li { position: relative; margin-bottom: calc(16 * var(--u)); padding: calc(4 * var(--u)) 0 calc(4 * var(--u)) calc(36 * var(--u)); font: 400 calc(20 * var(--u))/calc(30 * var(--u)) var(--serif); }
+.stage .ch-list li::before { content: ""; position: absolute; left: 0; top: calc(9 * var(--u)); width: calc(20 * var(--u)); height: calc(20 * var(--u)); border-radius: 50%; background: #74a756; }
+.stage .ch-quote { margin: calc(36 * var(--u)) 0 0; width: calc(420 * var(--u)); font: 400 calc(18 * var(--u))/calc(28 * var(--u)) var(--serif); color: #525043; }
+.stage .ch-who { margin: calc(32 * var(--u)) 0 0; font-size: calc(17 * var(--u)); line-height: calc(22 * var(--u)); font-weight: 500; }
+.stage .ch-who span { display: block; font-size: calc(15 * var(--u)); line-height: calc(20 * var(--u)); font-weight: 400; color: #9e9d90; }
+[data-chat] .ch-card { position: absolute; left: calc(622 * var(--u)); top: calc(120 * var(--u)); width: calc(746 * var(--u)); height: calc(660 * var(--u)); border-radius: calc(24 * var(--u)); overflow: hidden; background: var(--pic, linear-gradient(#f08a5c 0%, #f4b98a 20%, #f3d9a8 30%, #58a878 31%, #2f8a4e 58%, #1f6a3c 100%)) center / cover no-repeat; }
+[data-chat] .ch-card > .slot-tag { right: calc(20 * var(--u)); bottom: calc(20 * var(--u)); }
+[data-chat] .ch-b { position: absolute; display: flex; gap: calc(12 * var(--u)); box-sizing: border-box; padding: calc(16 * var(--u)) calc(18 * var(--u)) calc(16 * var(--u)) calc(16 * var(--u)); border-radius: calc(36 * var(--u)); background: #fcfaf2; box-shadow: 0 calc(8 * var(--u)) calc(30 * var(--u)) rgba(0,0,0,.12); animation: var(--t) linear infinite both; }
+[data-chat] .ch-b1 { left: calc(239 * var(--u)); top: calc(138 * var(--u)); width: calc(400 * var(--u)); height: calc(150 * var(--u)); animation-name: ch-b1; }
+[data-chat] .ch-b2 { left: calc(108 * var(--u)); top: calc(327 * var(--u)); width: calc(125 * var(--u)); height: calc(66 * var(--u)); align-items: center; animation-name: ch-b2; }
+[data-chat] .ch-b3 { left: calc(107 * var(--u)); top: calc(304 * var(--u)); width: calc(440 * var(--u)); height: calc(220 * var(--u)); animation-name: ch-b3; }
+[data-chat] .ch-av { flex: none; width: calc(40 * var(--u)); height: calc(40 * var(--u)); border-radius: 50%; background: #c9b08c; }
+[data-chat] .ch-av.is-co { background: #1d1c17; }
+[data-chat] .ch-b > div { flex: 1; min-width: 0; }
+.stage .ch-name { display: block; font-size: calc(15 * var(--u)); line-height: calc(18 * var(--u)); font-weight: 500; color: #d97040; }
+.stage .ch-b3 .ch-name { color: #74a756; }
+.stage .ch-msg { margin: calc(8 * var(--u)) 0 0; font: 400 calc(16 * var(--u))/calc(22 * var(--u)) var(--serif); }
+.stage .ch-file { display: inline-flex; align-items: center; gap: calc(8 * var(--u)); box-sizing: border-box; height: calc(40 * var(--u)); margin-top: calc(8 * var(--u)); padding: 0 calc(14 * var(--u)) 0 calc(6 * var(--u)); border: 1px solid #e6e4d8; border-radius: 99px; font-size: calc(14 * var(--u)); font-weight: 500; }
+.stage .ch-file::before { content: ""; width: calc(28 * var(--u)); height: calc(28 * var(--u)); border-radius: 50%; background: #eeece3; }
+[data-chat] .ch-dots { display: flex; gap: calc(6 * var(--u)); }
+[data-chat] .ch-dots i { width: calc(8 * var(--u)); height: calc(8 * var(--u)); border-radius: 50%; background: #353224; animation: ch-dot calc(1.2s * var(--speed)) infinite; }
+[data-chat] .ch-dots i:nth-child(2) { animation-delay: calc(.2s * var(--speed)); }
+[data-chat] .ch-dots i:nth-child(3) { animation-delay: calc(.4s * var(--speed)); }
+[data-chat] .ch-steps { box-sizing: border-box; height: calc(110 * var(--u)); margin-top: calc(8 * var(--u)); padding: calc(14 * var(--u)) calc(16 * var(--u)); border: 1px solid #e6e4d8; border-radius: calc(17 * var(--u)); background: #fcfbf2; }
+[data-chat] .ch-step { display: flex; align-items: center; gap: calc(10 * var(--u)); height: calc(20 * var(--u)); margin-bottom: calc(10 * var(--u)); }
+[data-chat] .ch-step i { position: relative; flex: none; box-sizing: border-box; width: calc(20 * var(--u)); height: calc(20 * var(--u)); border-radius: 50%; border: 1px solid #e6e4d8; }
+[data-chat] .ch-step i::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; background: #74a756 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; animation: var(--t) linear infinite both; }
+.stage .ch-step span { flex: 1; font-size: calc(14 * var(--u)); line-height: calc(18 * var(--u)); animation: var(--t) linear infinite both; }
+.stage .ch-step em { font-style: normal; font-size: calc(12 * var(--u)); line-height: calc(14 * var(--u)); font-weight: 500; color: #9e9d90; animation: var(--t) linear infinite both; }
+[data-chat] .ch-step:nth-child(1) i::after { animation-name: ch-t1; } [data-chat] .ch-step:nth-child(1) span { animation-name: ch-l1; } [data-chat] .ch-step:nth-child(1) em { animation-name: ch-d1; }
+[data-chat] .ch-step:nth-child(2) i::after { animation-name: ch-t2; } [data-chat] .ch-step:nth-child(2) span { animation-name: ch-l2; } [data-chat] .ch-step:nth-child(2) em { animation-name: ch-d2; }
+[data-chat] .ch-step:nth-child(3) i::after { animation-name: ch-t3; } [data-chat] .ch-step:nth-child(3) span { animation-name: ch-l3; } [data-chat] .ch-step:nth-child(3) em { animation-name: ch-d3; }
+@keyframes ch-b1 { 0% { opacity: 0; transform: scale(.9); } 2.06% { opacity: 1; transform: scale(1.005); } 3.09% { opacity: 1; transform: scale(1); } 91.24% { opacity: 1; transform: scale(1); } 94.33%, 100% { opacity: 0; transform: scale(.9); } }
+@keyframes ch-b2 { 0%, 10.31% { opacity: 0; transform: scale(.9); } 12.37% { opacity: 1; transform: scale(1.005); } 13.40% { opacity: 1; transform: scale(1); } 20.10% { opacity: 1; transform: scale(1); } 23.20%, 100% { opacity: 0; transform: scale(.9); } }
+@keyframes ch-b3 { 0%, 21.65% { opacity: 0; transform: scale(.9); } 23.71% { opacity: 1; transform: scale(1.005); } 24.74% { opacity: 1; transform: scale(1); } 91.24% { opacity: 1; transform: scale(1); } 94.33%, 100% { opacity: 0; transform: scale(.9); } }
+@keyframes ch-t1 { 0%, 27.84% { opacity: 0; transform: scale(0); } 29.90% { opacity: 1; transform: scale(1.25); } 30.93%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes ch-l1 { 0%, 27.84% { opacity: .35; } 30.93%, 100% { opacity: 1; } }
+@keyframes ch-d1 { 0%, 29.90% { opacity: 0; } 32.99%, 100% { opacity: 1; } }
+@keyframes ch-t2 { 0%, 32.99% { opacity: 0; transform: scale(0); } 35.05% { opacity: 1; transform: scale(1.25); } 36.08%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes ch-l2 { 0%, 32.99% { opacity: .35; } 36.08%, 100% { opacity: 1; } }
+@keyframes ch-d2 { 0%, 35.05% { opacity: 0; } 38.14%, 100% { opacity: 1; } }
+@keyframes ch-t3 { 0%, 39.18% { opacity: 0; transform: scale(0); } 41.24% { opacity: 1; transform: scale(1.25); } 42.27%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes ch-l3 { 0%, 39.18% { opacity: .35; } 42.27%, 100% { opacity: 1; } }
+@keyframes ch-d3 { 0%, 41.24% { opacity: 0; } 44.33%, 100% { opacity: 1; } }
+@keyframes ch-dot { 0%, 60%, 100% { opacity: .25; } 30% { opacity: .9; } }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-chat] .ch-b, [data-chat] .ch-step i::after, .stage .ch-step span, .stage .ch-step em, [data-chat] .ch-dots i { animation: none; }
+  [data-chat] .ch-b2 { display: none; }
+}
+
+/* 29 · a pinned portrait, a figure drawn on it, and a wipe to the next — Walton Family Foundation */
+[data-h2n="portrait"] .hn-scroll, [data-h2n="portrait"] .hn-pin { background: #fffcf8; color: #12110e; --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+[data-h2n="portrait"] .pt-frame { position: absolute; left: calc(496 * var(--u)); top: calc(110 * var(--u)); width: calc(449 * var(--u)); height: calc(679 * var(--u)); overflow: hidden; background: #d8d2c6; }
+[data-h2n="portrait"] .pt-img { position: absolute; inset: 0; background: var(--pic1, linear-gradient(160deg, #8a5a34 0%, #b07a48 30%, #6a4a30 55%, #3c4048 100%)) center / cover no-repeat; transform: translateY(calc(67.9 * var(--u))) scale(1.2); will-change: transform; }
+[data-h2n="portrait"] .pt-win, [data-h2n="portrait"] .pt-in { position: absolute; inset: 0; will-change: transform; }
+[data-h2n="portrait"] .pt-win { overflow: hidden; transform: translateY(100%); }
+[data-h2n="portrait"] .pt-in { transform: translateY(-100%); }
+[data-h2n="portrait"] .pt-in .pt-img { background: var(--pic2, linear-gradient(170deg, #9cc4e4 0%, #cfe0e8 30%, #7a9a3c 52%, #b83a2c 70%, #3a2c24 100%)) center / cover no-repeat; }
+[data-h2n="portrait"] .pt-chart { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage .pt-chart text { font-size: 12px; font-weight: 500; }
+[data-h2n="portrait"] .pt-frame .slot-tag { left: calc(14 * var(--u)); bottom: calc(14 * var(--u)); }
+[data-h2n="portrait"] .pt-cap { position: absolute; top: calc(386 * var(--u)); width: calc(310 * var(--u)); transition: opacity calc(300ms * var(--speed)); }
+[data-h2n="portrait"] .pt-cap1 { left: calc(101 * var(--u)); } [data-h2n="portrait"] .pt-cap2 { left: calc(1039 * var(--u)); opacity: 0; }
+.stage .pt-cap b { display: block; font-size: calc(47 * var(--u)); line-height: 1; font-weight: 400; letter-spacing: -0.02em; }
+.stage .pt-cap b i { font-size: inherit; font-family: var(--serif); }
+.stage .pt-cap span { display: block; margin-top: calc(11 * var(--u)); font: 400 calc(21.9 * var(--u))/calc(35 * var(--u)) var(--serif); }
+[data-h2n="portrait"] .pt-after { height: calc(520 * var(--u)); display: grid; place-content: center; text-align: center; }
+
+/* 30-33 · hero layouts. These are measured compositions: nothing moves except the scroll in 33. */
+[data-lay="photo"] .stage { background: #281e15; color: #ece2d6; --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; --nav-on: #281e15; }
+[data-lay="photo"] .lp-photo, [data-lay="photo"] .lp-veil { position: absolute; left: 0; right: 0; top: 0; height: calc(1068 * var(--u)); }
+[data-lay="photo"] .lp-photo { background: var(--pic, linear-gradient(#3a2a22 0%, #4a3226 22%, #c26a3a 44%, #8a4c2e 58%, #3a2a20 78%, #281e15 100%)) 50% calc(158 * var(--u)) / cover no-repeat; }
+[data-lay="photo"] .lp-veil { background: linear-gradient(#281e15 0, #281e15 calc(158 * var(--u)), rgba(40,30,21,.45) calc(318 * var(--u)), rgba(40,30,21,0) 42%, rgba(40,30,21,0) 64%, rgba(40,30,21,.55) 84%, #281e15 100%), linear-gradient(rgba(150,75,35,.12), rgba(150,75,35,.12) 80%, rgba(150,75,35,0)); }
+[data-lay="photo"] .lp-photo .slot-tag { left: calc(40 * var(--u)); top: calc(420 * var(--u)); }
+[data-lay="photo"] .lp-pills { position: absolute; left: 0; right: 0; top: calc(116 * var(--u)); display: flex; justify-content: center; gap: calc(10 * var(--u)); }
+.stage .lp-pills span { font-size: calc(12 * var(--u)); line-height: calc(16 * var(--u)); padding: calc(5 * var(--u)) calc(12 * var(--u)); border-radius: 99px; background: #30261d; color: #d9d0c6; }
+.stage .lp-h { position: absolute; left: calc(290 * var(--u)); top: calc(162 * var(--u)); width: calc(860 * var(--u)); margin: 0; text-align: center; font: 400 calc(76 * var(--u))/1 var(--serif); letter-spacing: calc(-2.43 * var(--u)); color: #ecece2; }
+.stage .lp-sub { position: absolute; left: calc(400 * var(--u)); top: calc(330 * var(--u)); width: calc(640 * var(--u)); margin: 0; text-align: center; font-size: calc(20 * var(--u)); line-height: calc(31 * var(--u)); opacity: .75; }
+.stage .lp-btn { position: absolute; left: calc(615 * var(--u)); top: calc(420 * var(--u)); width: calc(211 * var(--u)); height: calc(48 * var(--u)); display: grid; place-items: center; border-radius: 99px; background: #fff; color: #281e15; font-size: calc(15 * var(--u)); font-weight: 500; }
+.stage .lp-fine { position: absolute; left: 0; right: 0; top: calc(480 * var(--u)); margin: 0; text-align: center; font-size: calc(13 * var(--u)); opacity: .5; }
+[data-lay="photo"] .lp-screen { position: absolute; left: calc(250 * var(--u)); top: calc(548 * var(--u)); width: calc(940 * var(--u)); height: calc(560 * var(--u)); box-sizing: border-box; overflow: hidden; border-radius: calc(18 * var(--u)) calc(18 * var(--u)) 0 0; border: 1px solid rgba(0,0,0,.1); background: #fbf9f6; color: #281e15; box-shadow: 0 calc(30 * var(--u)) calc(80 * var(--u)) calc(-30 * var(--u)) rgba(0,0,0,.6); filter: brightness(.93) saturate(.94) sepia(.06); -webkit-mask-image: linear-gradient(#000 52%, transparent 84%); mask-image: linear-gradient(#000 52%, transparent 84%); }
+[data-lay="photo"] .lp-screen .slot-tag { left: calc(220 * var(--u)); top: calc(20 * var(--u)); }
+[data-lay="photo"] .lp-side { position: absolute; left: calc(24 * var(--u)); top: calc(70 * var(--u)); width: calc(150 * var(--u)); }
+[data-lay="photo"] .lp-side i { display: block; height: calc(14 * var(--u)); margin-bottom: calc(23 * var(--u)); border-radius: calc(4 * var(--u)); background: rgba(82,64,47,.22); }
+[data-lay="photo"] .lp-rows { position: absolute; left: calc(220 * var(--u)); top: calc(78 * var(--u)); width: calc(698 * var(--u)); }
+[data-lay="photo"] .lp-rows i { display: block; height: calc(64 * var(--u)); margin-bottom: calc(12 * var(--u)); border-radius: calc(10 * var(--u)); border: 1px solid rgba(82,64,47,.16); }
+
+[data-lay="words"] .stage { background: #fff; color: #0a0b0a; --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+.stage .lw-h { position: absolute; left: 0; right: 0; top: calc(119 * var(--u)); margin: 0; text-align: center; font: 300 calc(72 * var(--u))/1 var(--serif); letter-spacing: calc(-1.3 * var(--u)); }
+.stage .lw-sub { position: absolute; left: calc(480 * var(--u)); top: calc(287 * var(--u)); width: calc(480 * var(--u)); margin: 0; text-align: center; font-size: calc(20 * var(--u)); line-height: calc(26 * var(--u)); }
+.stage .lw-btn { position: absolute; left: 50%; top: calc(372 * var(--u)); transform: translateX(-50%); height: calc(44 * var(--u)); padding: 0 calc(20 * var(--u)); display: grid; place-items: center; border-radius: 99px; background: #0a0b0a; color: #fff; font-size: calc(16 * var(--u)); }
+[data-lay="words"] .lw-logos { position: absolute; left: calc(53 * var(--u)); right: calc(64 * var(--u)); top: calc(863 * var(--u)); display: flex; justify-content: space-between; }
+.stage .lw-logos span { font-size: calc(18 * var(--u)); line-height: calc(32 * var(--u)); font-weight: 600; opacity: .5; }
+
+[data-lay="split"] .stage { background: #fff; color: #000; --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+.stage .ls-tag { position: absolute; left: calc(60 * var(--u)); top: calc(151 * var(--u)); padding-left: calc(40 * var(--u)); font-size: calc(14 * var(--u)); line-height: calc(15 * var(--u)); color: #565656; }
+.stage .ls-tag::before { content: ""; position: absolute; left: 0; top: calc(6 * var(--u)); width: calc(22 * var(--u)); height: calc(3 * var(--u)); border-radius: 9px; background: #000; }
+.stage .ls-h { position: absolute; left: calc(60 * var(--u)); top: calc(198 * var(--u)); width: calc(716 * var(--u)); margin: 0; font: 300 calc(60 * var(--u))/calc(64.8 * var(--u)) var(--serif); letter-spacing: calc(-1.08 * var(--u)); }
+.stage .ls-p { position: absolute; left: calc(923 * var(--u)); top: calc(224 * var(--u)); width: calc(335 * var(--u)); margin: 0; font-size: calc(20 * var(--u)); line-height: calc(26 * var(--u)); opacity: .6; }
+.stage .ls-btn { position: absolute; left: calc(60 * var(--u)); top: calc(360 * var(--u)); height: calc(46 * var(--u)); padding: 0 calc(20 * var(--u)); display: grid; place-items: center; border-radius: 99px; background: #000; color: #fff; font-size: calc(16 * var(--u)); }
+.stage .ls-link { position: absolute; left: calc(239 * var(--u)); top: calc(374 * var(--u)); font-size: calc(16 * var(--u)); line-height: calc(18 * var(--u)); }
+[data-lay="split"] .ls-media { position: absolute; left: calc(60 * var(--u)); right: calc(60 * var(--u)); top: calc(486 * var(--u)); height: calc(700 * var(--u)); background: #f8f5f0; }
+[data-lay="split"] .ls-media .slot-tag { left: calc(24 * var(--u)); top: calc(24 * var(--u)); }
+
+[data-h2n="seam"] .hn-scroll { background: #f2f2f2; color: #251d1d; --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; --nav-on: #251d1d; }
+[data-h2n="seam"] .sm-hero { position: relative; height: calc(900 * var(--u)); color: #faf6f0; background: linear-gradient(#101713 25%, rgba(255,255,255,.09) 100%) #101713; }
+.stage .sm-h { position: absolute; left: 0; right: 0; top: calc(200 * var(--u)); margin: 0; text-align: center; font: 300 calc(64 * var(--u))/1 var(--serif); letter-spacing: calc(-2.05 * var(--u)); }
+.stage .sm-sub { position: absolute; left: calc(455 * var(--u)); top: calc(352 * var(--u)); width: calc(530 * var(--u)); margin: 0; text-align: center; font-size: calc(18 * var(--u)); line-height: calc(26 * var(--u)); opacity: .6; }
+[data-h2n="seam"] .sm-btns { position: absolute; left: 0; right: 0; top: calc(444 * var(--u)); display: flex; justify-content: center; gap: calc(12 * var(--u)); }
+.stage .sm-btns span { height: calc(56 * var(--u)); padding: 0 calc(24 * var(--u)); display: grid; place-items: center; border-radius: 99px; font-size: calc(16 * var(--u)); font-weight: 500; background: #faf6f0; color: #251d1d; }
+.stage .sm-btns span + span { background: rgba(255,255,255,.15); color: #faf6f0; }
+[data-h2n="seam"] .phone { z-index: 2; left: calc(548 * var(--u)); top: calc(568 * var(--u)); width: calc(344 * var(--u)); height: calc(720 * var(--u)); }
+[data-h2n="seam"] .phone > div { background: #f2f2f2; }
+[data-h2n="seam"] .phone .slot-tag { left: calc(30 * var(--u)); top: calc(70 * var(--u)); }
+[data-h2n="seam"] .sm-next { position: relative; height: calc(919 * var(--u)); }
+.stage .sm-t { position: absolute; left: 0; right: 0; top: calc(423 * var(--u)); margin: 0; text-align: center; font: 300 calc(48 * var(--u))/calc(52 * var(--u)) var(--serif); letter-spacing: calc(-1.44 * var(--u)); }
+
 /* ---- provenance ---- */
 .prov { margin-top: 128px; }
 .prov h2 { font-size: 26px; letter-spacing: -0.03em; margin-bottom: 8px; }
@@ -682,7 +831,7 @@ a { color: inherit; }
 
 <header class="masthead">
   <h1>Section bench</h1>
-  <p>Four entrances, two ways for one section to hand over to the next, a stat band, three ways to lay out How it works, and five rows of feature cards. All twenty-five are written for
+  <p>Four entrances, two ways for one section to hand over to the next, a stat band, three ways to lay out How it works, and five rows of feature cards. The closing scene and the footers are on the footer bench. All thirty-two are written for
   this template and built around our usual page: the bar with Features, Use cases, Blog and one button, a headline,
   and the product's own UI. Where a timing could be taken from a site we had already measured, it was, and the
   table at the foot names the site. Where it could not, the specimen says so.</p>
@@ -801,6 +950,93 @@ a { color: inherit; }
   </div>
 </section>
 
+<div class="group" id="layouts">
+  <h2>Hero layouts</h2>
+  <p>Four measured ways to arrange a hero, one for each thing a client may have: a photo and a product screen, nothing
+  but words, words and a product film, or a phone app. Every size and position is read from the live page. They hold
+  still; any entrance above can be played on them. The words are placeholders and each picture is a labelled slot.</p>
+</div>
+
+<!-- 30 -->
+<section class="spec" data-lay="photo">
+  <div class="spec__head"><span class="spec__n">30</span><h2 class="spec__name">Product sinking into a photo</h2>
+    <span class="spec__src">measured on <a href="https://www.bondapp.io/">bondapp.io</a></span></div>
+  <p class="spec__note">A dark page with one photograph behind the hero. The photo is veiled in the page colour at the top, where
+  the words sit, clear in the middle, and veiled again at the foot. The product screen stands on the photo with its
+  top corners rounded and its lower half fading away, so it seems to sink into the picture and the page below. The
+  screen is real markup, tinted a little toward the photo so it does not glare.</p>
+  <ul class="spec__facts"><li>headline <b>76px</b> serif, <b>860px</b> wide, starts <b>162px</b> down</li><li>line <b>20/31px</b>, <b>640px</b> wide, at <b>75%</b></li><li>button <b>211 × 48</b>, white pill</li>
+    <li>screen <b>940 × 560</b>, starts <b>548px</b> down, top corners <b>18px</b></li><li>screen fades from <b>52%</b> to <b>84%</b> of its height</li><li>screen tint: brightness <b>.93</b>, saturation <b>.94</b>, sepia <b>.06</b></li>
+    <li>photo veil: solid for <b>158px</b>, clear from <b>42%</b> to <b>64%</b></li><li>photo area <b>1068px</b> tall</li></ul>
+  <p class="spec__warn">The photo is a flat stand-in. It must be dark and calm where the words sit, with its subject in the
+  middle band. On the source the screen is the live product with tabs that switch; here it is a labelled slot.</p>
+  <div class="pic-pick"><span>The photo is the client's own.</span><label>Try your own picture<input type="file" accept="image/*" data-slot-file=""></label></div>
+  <div class="stage"><div class="lp-photo"><span class="slot-tag">Photo: a flat stand-in</span></div><div class="lp-veil"></div><div class="ly-nav"><b>Logo</b><span>Features</span><span>Use cases</span><span>Blog</span><span class="is-btn"><i>Get started</i></span></div>
+    <div class="lp-pills"><span>A proof point</span><span>A second proof point</span></div>
+    <h3 class="lp-h">The headline in two lines, centred on the photo</h3>
+    <p class="lp-sub">Two lines that say what the product does for the reader, in plain words.</p>
+    <span class="lp-btn">The one action</span><p class="lp-fine">One small line of reassurance under the button.</p>
+    <div class="lp-screen"><span class="slot-tag">Product screen: live markup, not a picture</span><div class="lp-side"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="lp-rows"><i></i><i></i><i></i><i></i><i></i></div></div>
+  </div>
+</section>
+
+<!-- 31 -->
+<section class="spec" data-lay="words">
+  <div class="spec__head"><span class="spec__n">31</span><h2 class="spec__name">Words only</h2>
+    <span class="spec__src">measured on <a href="https://www.getsphere.com/">getsphere.com</a></span></div>
+  <p class="spec__note">A hero with no picture at all. A light serif headline in two centred lines sits high on a white page, with
+  one short paragraph and one small black button under it. Then nothing for most of the screen, and the customer
+  logos along the very bottom edge. The empty space is the design: it says the company is sure enough of the
+  sentence not to decorate it.</p>
+  <ul class="spec__facts"><li>headline <b>72px</b> at weight <b>300</b>, line height <b>1</b>, starts <b>119px</b> down</li><li>paragraph <b>20/26px</b>, <b>480px</b> wide</li>
+    <li>button label <b>16px</b>, <b>24px</b> above it the paragraph</li><li>about <b>440px</b> of empty page</li><li>logos <b>32px</b> tall on the bottom edge, <b>863px</b> down</li></ul>
+  <p class="spec__warn">This only works with a strong sentence and real customer logos; without the logos the page looks
+  unfinished. The button's box is worked out from its label, not read. The logos here are words standing in for marks.</p>
+  <div class="stage"><div class="ly-nav"><b>Logo</b><span>Features</span><span>Use cases</span><span>Blog</span><span class="is-btn"><i>Get started</i></span></div>
+    <h3 class="lw-h">One plain sentence<br>in two lines</h3><p class="lw-sub">One short paragraph: what it is and who it is for.</p><span class="lw-btn">The one action</span>
+    <div class="lw-logos"><span>Logo</span><span>Logo</span><span>Logo</span><span>Logo</span><span>Logo</span><span>Logo</span><span>Logo</span><span>Logo</span></div>
+  </div>
+</section>
+
+<!-- 32 -->
+<section class="spec" data-lay="split">
+  <div class="spec__head"><span class="spec__n">32</span><h2 class="spec__name">Words left, the explanation right</h2>
+    <span class="spec__src">measured on <a href="https://www.getsphere.com/products/input-tax">getsphere.com/products/input-tax</a></span></div>
+  <p class="spec__note">For a feature or use-case page. A small label names the page. The headline sits on the left in two lines,
+  and the paragraph that explains it sits far to the right in a narrow column, its last line level with the
+  headline's last line. The buttons go under the headline. A full-width panel with the product film starts just
+  below. The reader gets the claim and the explanation side by side without a picture competing with either.</p>
+  <ul class="spec__facts"><li>headline <b>60/65px</b> at weight <b>300</b>, <b>716px</b> wide, <b>60px</b> from the edge</li><li>paragraph <b>20/26px</b>, <b>335px</b> wide, starts at <b>923px</b>, at <b>60%</b></li>
+    <li>label <b>14px</b>, <b>47px</b> above the headline</li><li>buttons <b>32px</b> under the headline</li><li>panel <b>1320px</b> wide</li></ul>
+  <p class="spec__warn">The panel's top and height are read from stills, so they are good to about 10px; its film did not
+  load in the test browser and is a labelled slot here. The button boxes are worked out from their labels.</p>
+  <div class="stage"><div class="ly-nav"><b>Logo</b><span>Features</span><span>Use cases</span><span>Blog</span><span class="is-btn"><i>Get started</i></span></div>
+    <span class="ls-tag">Name of this page</span><h3 class="ls-h">The claim, in two short sentences. One per line.</h3>
+    <p class="ls-p">The explanation: what the product does about it, in four short lines that end level with the headline.</p>
+    <span class="ls-btn">The one action</span><span class="ls-link">A second link ›</span>
+    <div class="ls-media"><span class="slot-tag">Product film or screen</span></div>
+  </div>
+</section>
+
+<!-- 33 -->
+<section class="spec" data-h2n="seam">
+  <div class="spec__head"><span class="spec__n">33</span><h2 class="spec__name">Phone across the seam</h2>
+    <span class="spec__src">measured on <a href="https://www.plasma.org/personal">plasma.org/personal</a></span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">For a phone app. The hero is one dark screen with a centred headline, a line and two buttons. The phone
+  starts in the lower part of the hero and hangs down into the light section below, so the join between the two
+  colours runs behind it. Only the top of the phone shows at first, which is enough to say what the product is, and
+  the scroll brings the rest. Nothing is animated: the overlap does the work.</p>
+  <ul class="spec__facts"><li>hero <b>900px</b>, the phone starts <b>562px</b> down</li><li>phone screen <b>320 × 696</b>, corners <b>60px</b></li><li><b>46%</b> of the phone is in the hero, the rest below</li>
+    <li>headline <b>64px</b> at weight <b>300</b>, starts <b>200px</b> down</li><li>line <b>18/26px</b>, <b>530px</b> wide, at <b>60%</b></li><li>buttons <b>56px</b> tall, <b>12px</b> apart</li></ul>
+  <p class="spec__warn">The next section's heading must start below the phone, about 420px down, or the two collide. The phone
+  screen is a labelled slot: on a build it is the app's real first screen in a faithful iPhone frame.</p>
+  <div class="stage"><div class="hn-scroll" tabindex="0" aria-label="A hero with a phone that hangs into the next section, scroll to see it">
+    <div class="sm-hero"><div class="ly-nav"><b>Logo</b><span>Features</span><span>Use cases</span><span>Blog</span><span class="is-btn"><i>Get started</i></span></div><h3 class="sm-h">The headline,<br>in two centred lines</h3><p class="sm-sub">Two lines on what the app does and how soon the reader can start.</p><div class="sm-btns"><span>Get the app</span><span>Second action</span></div><div class="phone"><div><span class="slot-tag">App screen</span><u style="--h:150"></u><u style="--h:56"></u><u style="--h:200"></u><u style="--h:200"></u></div></div></div>
+    <div class="sm-next"><h3 class="sm-t">The first section's heading<br>starts under the phone</h3></div>
+  </div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
 <div class="group" id="transitions">
   <h2>Section transitions</h2>
   <p>How one section hands over to the next. Press Play on each, or scroll inside the stage. All three replace the straight line between two sections with something drawn: columns, a ragged
@@ -916,6 +1152,51 @@ a { color: inherit; }
   </div><span class="hint">Press Play, or scroll inside the stage</span></div>
 </section>
 
+<!-- 26 -->
+<section class="spec" data-h2n="glow">
+  <div class="spec__head"><span class="spec__n">26</span><h2 class="spec__name">Glowing horizon seam</h2>
+    <span class="spec__src">measured on <a href="https://www.bondapp.io/">bondapp.io</a></span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">For a page that goes from a dark section to a light one and back. The light section does not start on a
+  straight line: its colour rises as a very wide, shallow curve, with a warm glow along the rim and a stronger glow at
+  each side. The same shape, turned over, closes the light section at the foot. Nothing moves. It is a still
+  picture made of gradients, and the scroll simply carries it past, so it costs nothing and cannot break.</p>
+  <ul class="spec__facts"><li>top strip <b>360px</b>, foot strip <b>340px</b></li><li>curve: an ellipse <b>190% × 130%</b>, centred <b>12%</b> below the strip</li>
+    <li>light colour solid to <b>56%</b>, glow gone by <b>80%</b></li><li>side glows <b>38% × 75%</b>, at <b>60%</b> and <b>50%</b> strength</li><li>light section padding <b>165px</b></li></ul>
+  <p class="spec__warn">This is the rising arc (specimen 16) without the motion, so do not use both on one page. The glow
+  colour is the brand's warm accent at low strength; take it from the style guide. It needs a dark page with one
+  light section, or the other way round.</p>
+  <div class="stage"><div class="hn-scroll" tabindex="0" aria-label="A dark section, a light section and a dark section, scroll to see the seams">
+    <div class="gl-dark"><h3 class="gl-h">A dark section ends here</h3></div>
+    <div class="gl-light"><div><h3 class="gl-h">The light section</h3><p class="gl-p">Its colour rises in a shallow curve at the top and sinks in the same curve at the foot.</p></div></div>
+    <div class="gl-dark"><h3 class="gl-h">The page is dark again</h3></div>
+  </div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
+<!-- 27 -->
+<section class="spec" data-h2n="lift">
+  <div class="spec__head"><span class="spec__n">27</span><h2 class="spec__name">Words lift away, the phone climbs</h2>
+    <span class="spec__src">measured on <a href="https://www.plasma.org/">plasma.org</a></span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">For a hero that is a full photo or a looping film, on a dark page. Nothing is pinned. As the page scrolls,
+  the headline block drifts up a little faster than the page and fades, and the logo row under it does the same a
+  beat later. The film darkens into the page colour at its foot, so there is no edge. In the section below, the
+  heading fades up as it comes into view and the phone rises a little faster than the page, so it seems to climb out of the dark.</p>
+  <ul class="spec__facts"><li>words: up <b>80px</b> at <b>0.14×</b> the scroll, gone by <b>500px</b></li><li>logos: up <b>56px</b> at <b>0.1×</b>, gone by <b>600px</b></li>
+    <li>next heading: <b>24px</b> up and in, between <b>70</b> and <b>305px</b></li><li>phone: <b>48px</b> extra rise between <b>250</b> and <b>560px</b></li>
+    <li>film veil <b>32%</b>, then a fade to the page colour from <b>62%</b></li><li>headline <b>80px</b>, light weight, second line italic</li></ul>
+  <p class="spec__warn">The film is a flat stand-in: load a picture to see it with the client's art. On the source a second
+  phone showing the card stands behind the first; it is left out here. The fade curves are fitted to readings taken
+  every 100px of scroll, not read from the code.</p>
+  <div class="pic-pick"><span>The hero is the client's own film or photo.</span><label>Try your own picture<input type="file" accept="image/*" data-slot-file=""></label></div>
+  <div class="stage"><div class="hn-scroll" tabindex="0" aria-label="A film hero and the section after it, scroll to change">
+    <div class="lf-hero"><div class="ly-nav"><b>Logo</b><span>Features</span><span>Use cases</span><span>Blog</span><span class="is-btn"><i>Get started</i></span></div><span class="slot-tag">Looping film or full photo: a flat stand-in</span>
+      <div class="lf-words"><h3 class="lf-h">The headline in two lines,<br><i>the second in italic</i></h3><p class="lf-sub">Two short lines that say who it is for and what they get.</p><div class="lf-btns"><span>Get started</span><span>Second action</span></div></div>
+      <div class="lf-logos"><span>Press logo</span><span>Press logo</span><span>Press logo</span><span>Press logo</span></div></div>
+    <div class="lf-next"><h3 class="lf-t">The heading of the first section</h3><p class="lf-note">A row of the client's own figures sits here, then the app store marks and one button.</p><span class="lf-cta">Explore</span><div class="phone"><div><span class="slot-tag">App screen</span><u style="--h:150"></u><u style="--h:56"></u><u style="--h:200"></u><u style="--h:200"></u></div></div></div>
+  </div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
 <div class="group" id="stats">
   <h2>Stat band</h2>
   <p>Figures that arrive once, as the band comes into view: a plain row that counts up, and a heavier block where the digits roll beside a chart.</p>
@@ -969,6 +1250,37 @@ a { color: inherit; }
       <div class="rl-side"><i class="rl-tk" style="left:0; top:0"></i><i class="rl-tk" style="left:0; top:50%"></i><i class="rl-tk" style="left:0; bottom:0"></i><i class="rl-tk" style="right:0; top:0"></i><i class="rl-tk" style="right:0; top:50%"></i><i class="rl-tk" style="right:0; bottom:0"></i><div><p class="rl-fig"><span class="rn"><span class="rn-strip dn" style="--k:0"><i>0</i><i>7</i><i>3</i><i>3</i></span><span class="rn-ghost">3</span></span><span class="rn-x">&nbsp;</span><span class="rn-x">m</span><span class="rn-x">i</span><span class="rn-x">n</span></p><p class="rl-lab">per comparison, against 30 by hand</p></div><div><p class="rl-fig"><span class="rn-x">&gt;</span><span class="rn"><span class="rn-strip dn" style="--k:0"><i>6</i><i>3</i><i>9</i><i>9</i></span><span class="rn-ghost">9</span></span><span class="rn"><span class="rn-strip up" style="--k:1"><i>7</i><i>4</i><i>0</i><i>0</i></span><span class="rn-ghost">0</span></span><span class="rn-x">%</span></p><p class="rl-lab">of email drafts sent without an edit</p></div></div>
     </div>
   </div></div>
+</section>
+
+<!-- 29 -->
+<section class="spec" data-h2n="portrait">
+  <div class="spec__head"><span class="spec__n">29</span><h2 class="spec__name">Pinned portrait with a drawn figure</h2>
+    <span class="spec__src">measured on <a href="https://opportunity.waltonfamilyfoundation.org/">opportunity.waltonfamilyfoundation.org</a></span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">Figures told one at a time, each on a photo of a person. One tall portrait is held in the middle of the
+  screen with the figure beside it in large type. As the page scrolls, a ring is drawn on the photo to the size of
+  the figure, with the number in a small bright pill at its centre. Then the next photo wipes up over the first from
+  the bottom edge, its caption appears on the other side, and its ring is drawn. All the while each photo drifts
+  slowly upward inside the frame. It gives two or three figures the room of a whole screen each.</p>
+  <ul class="spec__facts"><li>portrait <b>449 × 679</b>, centred, pinned <b>2700px</b></li><li>wipe: the middle third, <b>900px</b>, straight line</li>
+    <li>photo drifts <b>272px</b> up and grows <b>1.2 → 1.3</b></li><li>caption <b>47px</b> sans with one italic serif word, lines <b>22px</b></li>
+    <li>captions <b>101px</b> from either edge, <b>310px</b> wide</li><li>caption changes at the middle of the wipe</li></ul>
+  <p class="spec__warn">The photos are flat stand-ins and the figures are samples: this needs real portraits and figures the client
+  supplied, with their source. The source draws its charts on a canvas, so the ring here is rebuilt from stills: its
+  size, its pill and when it draws are close, not measured. On the source the words of each caption also arrive one
+  by one; that timing was not measured and they simply fade here. This is a pinned section, so it takes the place of
+  the pinned How it works: a homepage gets one or the other.</p>
+  <div class="pic-pick"><span>The portraits are the client's own photos.</span><label>Load the first photo<input type="file" accept="image/*" data-slot-file="1"></label><label>Load the second photo<input type="file" accept="image/*" data-slot-file="2"></label></div>
+  <div class="stage"><div class="hn-scroll" tabindex="0" aria-label="Two figures on two portraits, scroll to move through them">
+    <div class="hn-track" style="--pin:2700"><div class="hn-pin">
+      <div class="pt-cap pt-cap1"><b>40% <i>of</i> people</b><span>one line that says what the first figure means.</span></div>
+      <div class="pt-frame"><div class="pt-img"></div><svg class="pt-chart" viewBox="0 0 449 679" data-share="0.4" aria-hidden="true"><circle cx="224.5" cy="339.5" r="168" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1"/><circle class="pt-arc" cx="224.5" cy="339.5" r="168" fill="none" stroke="#fff" stroke-width="2" pathLength="100" stroke-dasharray="0 100"/><circle class="pt-dot" r="8" fill="#fff" cx="224.5" cy="171.5"/><circle class="pt-dot" r="8" fill="#fff" cx="224.5" cy="171.5"/><g class="pt-pill"><rect x="200.5" y="326.5" width="48" height="26" rx="13" fill="#e7e72b"/><text x="224.5" y="344" text-anchor="middle" fill="#12110e">40%</text></g></svg>
+        <div class="pt-win"><div class="pt-in"><div class="pt-img"></div><svg class="pt-chart" viewBox="0 0 449 679" data-share="0.75" aria-hidden="true"><circle cx="224.5" cy="339.5" r="168" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1"/><circle class="pt-arc" cx="224.5" cy="339.5" r="168" fill="none" stroke="#fff" stroke-width="2" pathLength="100" stroke-dasharray="0 100"/><circle class="pt-dot" r="8" fill="#fff" cx="224.5" cy="171.5"/><circle class="pt-dot" r="8" fill="#fff" cx="224.5" cy="171.5"/><g class="pt-pill"><rect x="200.5" y="326.5" width="48" height="26" rx="13" fill="#e7e72b"/><text x="224.5" y="344" text-anchor="middle" fill="#12110e">75%</text></g></svg></div></div>
+        <span class="slot-tag">Portrait photos: flat stand-ins. Sample figures.</span></div>
+      <div class="pt-cap pt-cap2"><b>75% <i>of</i> people</b><span>one line that says what the second figure means.</span></div>
+    </div></div>
+    <div class="pt-after"><h3 class="gl-h">The page carries on</h3></div>
+  </div><span class="hint">Press Play, or scroll inside the stage</span></div>
 </section>
 
 <div class="group" id="how">
@@ -1241,38 +1553,34 @@ a { color: inherit; }
   </div>
 </section>
 
-<div class="group" id="close">
-  <h2>Closing section and footer</h2>
-  <p>The last thing on the page: the final call to action and the footer, treated as one scene.</p>
-</div>
-
-<!-- 21 -->
-<section class="spec" data-close>
-  <div class="spec__head"><span class="spec__n">21</span><h2 class="spec__name">Hanging arc into an illustrated close</h2>
-    <span class="spec__src">measured on <a href="https://corridoradvisors.com/">corridoradvisors.com</a></span>
-    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
-  <p class="spec__note">The page ends on one full picture. The last ordinary section does not stop on a line: it hangs down into
-  the picture as a wide soft dome with a glow of the picture's colours along its rim. It is specimen 16's arc turned
-  upside down and made taller. Over the picture sit the closing headline and the button, and the footer is not a
-  band: it is a small rounded card floating near the bottom of the picture. Use it with 16 as a pair, so the page
-  opens and closes on the same gesture.</p>
-  <ul class="spec__facts"><li>the same arc, <b>flipped</b>, box <b>800px</b> tall</li><li>tips <b>72° → 0°</b> over about <b>990px</b> of scroll, stretches to <b>1.15</b></li>
-    <li>arc starts <b>500px</b> above the closing section</li><li>closing section <b>1350px</b> tall; headline <b>480px</b> down</li>
-    <li>footer card <b>80px</b> in from each side, <b>171px</b> tall, <b>24px</b> off the bottom, corners <b>12px</b></li></ul>
-  <p class="spec__warn">On Corridor the lower <b>820px</b> of the picture is an <b>8-second looping video</b> (clouds drift, birds cross),
-  faded in at its top edge. That is commissioned artwork; the picture here is a flat stand-in, so load a real one
-  with the link above the stage. The glow colours are taken from the top edge of the picture by the same rule as
-  specimen 16; Corridor's own are #1acddd and #7fd8e0. A still illustration works; the video is what makes theirs
-  feel alive, and it is the costly part.</p>
-  <div class="cl-pick"><span>Closing art:</span><button class="spec__btn" type="button" data-art="sky" aria-pressed="true">Sky</button><button class="spec__btn" type="button" data-art="night" aria-pressed="false">Night</button><button class="spec__btn" type="button" data-art="sand" aria-pressed="false">Sand</button><label>Try your own picture<input type="file" accept="image/*" data-art-file></label></div>
-  <div class="stage"><div class="cl-scroll" tabindex="0" aria-label="The last section and the closing scene, scroll to change">
-    <div class="cl-last"><h3>The last ordinary section</h3><p>Its colour is the colour of the dome that hangs into the closing picture.</p></div>
-    <div class="cl-end"><canvas class="cl-art" width="720" height="675" aria-hidden="true"></canvas>
-      <div class="cl-fade"><div class="cl-box"><i></i><i></i><i></i></div></div>
-      <h3>The closing line</h3><p>One sentence, then the button.</p><span class="cl-cta">The main action</span><span class="cl-slot">Full illustration, photo or looping video</span>
-      <div class="cl-card"><div><b>Logo</b><br><span>One line about the company.</span></div><nav><span>Features</span><span>Use cases</span><span>Blog</span><span class="go">The main action</span></nav></div>
+<!-- 28 -->
+<section class="spec" data-chat>
+  <div class="spec__head"><span class="spec__n">28</span><h2 class="spec__name">Conversation over a painted picture</h2>
+    <span class="spec__src">measured on <a href="https://corridoradvisors.com/">corridoradvisors.com</a></span></div>
+  <p class="spec__note">For a service a person asks for in words. On the left: the feature's name, what it covers as a short list,
+  and one customer quote. On the right: a tall card that is one painted picture, and on it a small conversation
+  plays by itself. A question pops in, the company is seen typing, the answer replaces the typing, and three steps
+  tick off one after another. It holds, clears, and starts again. The picture carries the mood and the conversation
+  carries the proof, so the card needs no product screenshot.</p>
+  <ul class="spec__facts"><li>one loop <b>9.7s</b></li><li>question at <b>0s</b>, typing at <b>1.0s</b>, answer at <b>2.1s</b></li><li>ticks at <b>2.7 / 3.2 / 3.8s</b></li>
+    <li>all clear at <b>8.85s</b></li><li>pop: <b>0.9 → 1</b> with a slight overshoot, about <b>300ms</b></li><li>card <b>746 × 660</b>, radius <b>24px</b></li>
+    <li>bubbles radius <b>36px</b>, shadow <b>0 8px 30px</b> at <b>12%</b></li><li>text column <b>510px</b>, gap <b>40px</b></li></ul>
+  <p class="spec__warn">The picture is a flat stand-in; this needs a real illustration in the brand's style, and one per
+  feature if the section repeats. On the source each repeat swaps sides. The words in the bubbles must be the
+  client's own, taken from a real exchange. The pop times are read every 100ms, so each is good to about a tenth of a second.</p>
+  <div class="pic-pick"><span>The card is the client's own illustration.</span><label>Try your own picture<input type="file" accept="image/*" data-slot-file=""></label></div>
+  <div class="stage">
+    <div class="ch-text"><h3 class="ch-h">The feature, named in the customer's words</h3>
+      <ul class="ch-list"><li>The first thing this covers</li><li>The second thing</li><li>The third thing</li><li>The fourth thing</li></ul>
+      <p class="ch-quote">A customer quote goes here: two or three lines, in their words, about this feature.</p>
+      <p class="ch-who">Customer name<span>Role, company</span></p></div>
+    <div class="ch-card"><span class="slot-tag">Painted illustration: a flat stand-in</span>
+      <div class="ch-b ch-b1"><span class="ch-av"></span><div><span class="ch-name">A customer</span><p class="ch-msg">The question they would really ask, in two lines.</p><span class="ch-file">a_file.pdf</span></div></div>
+      <div class="ch-b ch-b2"><span class="ch-av is-co"></span><span class="ch-dots"><i></i><i></i><i></i></span></div>
+      <div class="ch-b ch-b3"><span class="ch-av is-co"></span><div><span class="ch-name">The company</span><p class="ch-msg">The answer, in two lines, saying what was found and done.</p>
+        <div class="ch-steps"><div class="ch-step"><i></i><span>First step done</span><em>Day 1</em></div><div class="ch-step"><i></i><span>Second step done</span><em>Day 2</em></div><div class="ch-step"><i></i><span>The result</span><em>Day 9</em></div></div></div></div>
     </div>
-  </div><span class="hint">Press Play, or scroll inside the stage</span></div>
+  </div>
 </section>
 
 </main>
@@ -1330,14 +1638,21 @@ a { color: inherit; }
       <tr><td>Panel grows, contents</td><td>tiles drift up 22% while the panel holds</td><td><b>Not measured.</b> Ours</td></tr>
       <tr><td>Mark floods</td><td>cluster 161 → 2138px (×13.3) about its centre between 180 and 720px of scroll; cover opacity 0 at 540, .26 at 600, .63 at 660, 1 at 720; hero pinned 720px</td><td>saapro.ae, element boxes read on the live page every 60px of scroll</td></tr>
       <tr><td>Hero melts</td><td>solid layer opacity 0 / .07 / .55 / .95 / 1 at 0 / 200 / 400 / 600 / 800px; gradient band 106 / 161 / 542 / 864 / 900px tall; picture 1656 → 1440 wide (1.15 → 1) by 1000px; headline hidden at 800px</td><td>deltacafes.com/en/sustainability, read on the live page every 200px of scroll. Drawn here with an ease-in-out cubic, an <b>approximation</b> that fits those readings</td></tr>
-      <tr><td>Closing scene, the arc</td><td>the hero arc's box under scaleY(-1), 800px tall, in a 1300px region that starts 500px above the closing section; rotateX 65.5° / 43.3° / 19.4° / 0.2° at 8600 / 8900 / 9200 / 9500px of page scroll (about 990px in all); scaleY 1 → 1.15; glows #1acddd and #7fd8e0</td><td>corridoradvisors.com, inline styles read on the live page every 150px of scroll</td></tr>
-      <tr><td>Closing scene, layout</td><td>section 1350px; headline 480px down; footer card 1280 × 171 at 80px in, 24px off the bottom, radius 12px, shadow 0 4px 4px rgba(0,0,0,.15); the lower 820px is an 8s looping video masked in from 10% to 25%</td><td>corridoradvisors.com, live page at 1440 × 900. The video is <b>not built</b></td></tr>
-      <tr><td>Closing scene, glow from the picture</td><td>hue of the top 10% of the art, and of the next 20% a little lighter</td><td><b>Ours</b>, the rule from specimen 16 turned to the top edge</td></tr>
       <tr><td>Pinned list, layout</td><td>section 6750px; list column 558px at x 100, sticky at top 61px, 839px tall; picture column 682px; each picture sticky, 900px, inside blocks of 1350 / 1800 / 2250 / 1350px; current row 86px, others 45px at opacity .6; titles 17.28px, lines 12.96px; indicators 131px apart, 769px down</td><td>ponder.ai, element boxes and computed styles read on the live page at 1440 × 900, every 500px of scroll</td></tr>
       <tr><td>Pinned list, list change and rings</td><td>300ms; ring fills with the block's progress</td><td><b>Not measured.</b> The source's transition time was not readable; the ring is read from stills</td></tr>
       <tr><td>Phone with stacking cards</td><td>heading x −110% → 0 and cards x 110% → 0 over 0–20%; phone screens and cards rise from 100vh at 30–50% and 50–70%; leaving screen scale 0.9 and fade; cards out to 110% at 80–100%; cubic-bezier(.785,.135,.15,.86); scrub 2</td><td>numa.uprock.pro, the source's animation settings read through Details. The section's length (3000px) is <b>ours</b></td></tr>
       <tr><td>Steps along a line</td><td>scrubbed over 150vh from when the section top is 25% down; steps 0.5 apart; line and plus 0.4; label 0.2; title +0.1 for 0.2; text +0.15 for 0.25 to 60%; y 20 → 0; plus rotates 720°; linear</td><td>trionn.com/services, source read through Details. The animation under each step is <b>ours</b> (founder's change); the black-band exit is <b>not built</b></td></tr>
       <tr><td>Numbered rows</td><td>row opacity 0.16 → 1 over 35% of its pass, hold 35%, back over 30%; heading characters 0.40 → 1 as the heading rises from 92% to 40% of the screen, staggered 0.25; container 1110px; Lottie pictures 2–2.5s, played once</td><td>ruul.io, source read through Details. Looping pictures are <b>ours</b>; the 0.8s scroll smoothing is not reproduced</td></tr>
+      <tr><td>Glowing horizon seam</td><td>light section 701px, padding 165px; eight background layers in two strips, 360px at the top and 340px at the foot: an ellipse 190% × 130% at 50% 112% (foot: 50% −12%) in rgb(244,240,234), solid to 56%, then .9 / .62 / .34 / .12 / 0 at 60 / 64.5 / 69 / 74 / 80%; two side glows 38% × 75% in rgba(214,128,78,.6) (foot .5); a base from rgb(40,30,21) to rgb(51,36,26)</td><td>bondapp.io, computed background of the section at 1440 × 900. No motion on the source</td></tr>
+      <tr><td>Words lift, phone climbs</td><td>headline block y 0 / −14 / −28 / −42 / −56 / −70 / −80 and opacity 1 / .97 / .75 / .43 / .14 / 0 at 0 / 100 / 200 / 300 / 400 / 500 / 600px of scroll; logo row y −10 per 100px to −56, opacity .99 / .86 / .62 / .34 / .11 / 0 from 100 to 600px; next heading opacity 0 / .13 / .60 / .98 / 1 and y 24 / 21 / 9.5 / 0.5 / 0 at 0 to 400px; phone 0 / 11 / 29 / 45 / 48px ahead of the page at 200 / 300 / 400 / 500 / 600px; headline 80/80px −3.2px weight 300; phone screen 402 × 874, radius 60px</td><td>plasma.org, element boxes and computed styles read on the live page every 100px of wheel scroll</td></tr>
+      <tr><td>Conversation over a picture, timing</td><td>loop 9.7s (three loops timed); question 0s, typing +1.0s, answer +2.1s, typing gone +2.25s, ticks +2.7 / +3.2 / +3.8s, all out +8.85s; pop scale .9 → 1.005 → 1 with opacity 0 → 1 in about 300ms; tick 0 → 1.25 → 1; label opacity .35 → 1; day label 0 → 1 about 200ms after its tick</td><td>corridoradvisors.com, opacity and box of every element in the card sampled every 100ms</td></tr>
+      <tr><td>Conversation over a picture, layout</td><td>row 1296 × 660; text column 510px, title 42/44px −0.84px, list 20/30px with 36px indent, quote 18/28px; card 746 × 660 radius 24px; question bubble 400 × 150 at 239,138; typing bubble 125 × 66 at 108,327; answer 440 × 220 at 107,304; radius 36px, fill rgb(252,250,242), shadow 0 8px 30px rgba(0,0,0,.12), padding 16 18 16 16; avatar 40px; name 15/18px weight 500; text 16/22px; steps box 354 × 110 radius 17px, rows 20px tall and 30px apart</td><td>corridoradvisors.com, element boxes and computed styles at 1440 × 900</td></tr>
+      <tr><td>Pinned portrait, frame and wipe</td><td>section 3600px, pinned 2700px; frame 449 × 679 at 496,110; photo scale 1.2 → 1.3 and y 67.9 → −203.8px, straight line from about 450px to 2700px; second photo's window y 679.4 → 0 between 900 and 1800px with the photo counter-moved; captions change between 1300 and 1400px; caption 47px Mona Sans with an italic serif word, lines 21.9/35px, at x 101 and x 1039</td><td>opportunity.waltonfamilyfoundation.org, transforms read on the live page every 100px of scroll</td></tr>
+      <tr><td>Pinned portrait, ring and caption words</td><td>ring radius 168px about the frame's centre, pill at the centre, drawn over 600px of scroll; captions fade in 300ms</td><td><b>Not measured.</b> The source draws on a canvas and reveals the caption word by word; the ring is rebuilt from stills, the timings are ours</td></tr>
+      <tr><td>Product sinking into a photo</td><td>photo area 1068px; veil solid to 158px, .45 at 318px, clear 42% to 64%, .55 at 84%, solid at 100%, plus a 12% rust wash; pills 12/16px at y 116; headline 76/76px −2.43px, 860px wide at y 162; line 20/31px, 640px wide at y 330, 75%; button 211 × 48 at y 420; small line 13px at y 480; screen 940 × 560 at 250,548, radius 18px on top, border 1px black at 10%, shadow 0 30px 80px −30px rgba(0,0,0,.6), mask black to 52% then clear at 84%, filter brightness(.93) saturate(.94) sepia(.06)</td><td>bondapp.io, element boxes and computed styles at 1440 × 900. No entrance or scroll motion found</td></tr>
+      <tr><td>Words only</td><td>headline 72/72px −1.3px weight 300 at y 119; paragraph 20/26px, 480px wide at y 287; button label 16px at y 385; logos 32px tall at y 863; hero section 961px</td><td>getsphere.com, element boxes and computed styles at 1440 × 900. The button's box is worked out from its label</td></tr>
+      <tr><td>Words left, explanation right</td><td>label 14px at 100,151; headline 60/64.8px −1.08px weight 300, 716px wide at 60,198; paragraph 20/26px, 335px wide at 923,224, 60%; button labels 16px at y 374</td><td>getsphere.com/products/input-tax, element boxes and computed styles. The panel (60px margins, from about 486px down) is read from stills</td></tr>
+      <tr><td>Phone across the seam</td><td>hero 900px, rgb(16,23,19) to 9% white at the foot; headline 64/64px −2.05px weight 300 at y 200; line 18/26px, 530px wide at y 352, 60%; buttons 56px tall at y 444, 12px apart; phone screen 320 × 696 at 560,580, radius 60px; next section rgb(242,242,242) from 900px, its heading at 1323px</td><td>plasma.org/personal, element boxes and computed styles. No scroll motion: positions tracked every 100px and nothing moved</td></tr>
       <tr><td>Stat count</td><td>0 → value in 2000ms, 1 − (1 − p)³, at 50% in view, once</td><td>voiceflow.com, KPI trio</td></tr>
       <tr><td>Stat column entrance</td><td>8px, 340ms cubic-bezier(.22,1,.36,1), delay 40 + 70 × n ms; fires at 35% in view on the source</td><td>aside.com, benchmark rows. Fired at 50% here to match the count</td></tr>
       <tr><td>Stat figures and labels</td><td>10 hrs, 3 min, &gt;90%</td><td>trykuote.com, read on 22 Dec 2026</td></tr>
@@ -1894,52 +2209,6 @@ a { color: inherit; }
     spec.querySelector('.ml-h').style.opacity = (1 - c01((y - 760) / 40)).toFixed(3);
   });
 
-  /* 21 — the closing scene: specimen 16's arc flipped, with the glow read from the top edge of the picture */
-  document.querySelectorAll('[data-close]').forEach(function (spec) {
-    var sc = spec.querySelector('.cl-scroll'), box = spec.querySelector('.cl-box'), stage = spec.querySelector('.stage'), end = spec.querySelector('.cl-end');
-    var cv = spec.querySelector('.cl-art'), ctx = cv.getContext('2d', { willReadFrequently: true }), cur = 0, raf = 0, run = 0;
-    var ART = { sky: ['#1a9fd0', '#59bfe0', '#f0c9a0', '#c8643c'], night: ['#1c2450', '#3a3f86', '#7a4f9a', '#2a1f3a'], sand: ['#e0a04a', '#f0c880', '#d9b98a', '#8a5a34'] };
-    function target() { var u = stage.clientWidth / 1440; return Math.max(0, Math.min(1, (sc.scrollTop / u + 928 - (end.offsetTop / u - 500)) / 993)); }
-    function paint() { box.style.transform = 'scaleY(' + (1 + 0.15 * cur).toFixed(4) + ') rotateX(' + (72 * (1 - cur)).toFixed(2) + 'deg)'; }
-    function frame() { var t = target(); cur = reduce || Math.abs(t - cur) < 0.001 ? t : cur + (t - cur) * 0.16; paint(); raf = cur === t ? 0 : requestAnimationFrame(frame); }
-    function kick() { if (!raf) raf = requestAnimationFrame(frame); }
-    sc.addEventListener('scroll', kick, { passive: true }); window.addEventListener('resize', kick); paint();
-    function tint(y0, y1, turn) {                              // hue of a slice of the art, at 50% lightness
-      var d = ctx.getImageData(0, Math.floor(cv.height * y0), cv.width, Math.floor(cv.height * (y1 - y0))).data, r = 0, g = 0, b = 0, n = d.length / 4;
-      for (var i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
-      r /= n * 255; g /= n * 255; b /= n * 255;
-      var mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, dl = mx - mn, h = 0, sat = dl ? dl / (1 - Math.abs(2 * l - 1)) : 0;
-      if (dl) h = mx === r ? ((g - b) / dl) % 6 : mx === g ? (b - r) / dl + 2 : (r - g) / dl + 4;
-      return 'hsl(' + Math.round((h * 60 + 360 + turn) % 360) + ' ' + Math.round(Math.max(0.45, Math.min(0.8, sat)) * 100) + '% ' + (turn ? 68 : 50) + '%)';
-    }
-    function read() { spec.style.setProperty('--g1', tint(0, 0.1, 0)); spec.style.setProperty('--g2', tint(0.1, 0.3, 0.001)); }
-    function flat(name) {
-      var st = ART[name], gr = ctx.createLinearGradient(0, 0, 0, cv.height);
-      gr.addColorStop(0, st[0]); gr.addColorStop(0.45, st[1]); gr.addColorStop(0.72, st[2]); gr.addColorStop(0.8, st[3]); gr.addColorStop(1, st[3]);
-      ctx.fillStyle = gr; ctx.fillRect(0, 0, cv.width, cv.height); read();
-      spec.querySelectorAll('[data-art]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-art') === name)); });
-      spec.querySelector('.cl-slot').hidden = false;
-    }
-    spec.querySelectorAll('[data-art]').forEach(function (b) { b.addEventListener('click', function () { flat(b.getAttribute('data-art')); }); });
-    spec.querySelector('[data-art-file]').addEventListener('change', function (e) {
-      var file = e.target.files[0]; if (!file) return;
-      var img = new Image(), url = URL.createObjectURL(file);
-      img.onload = function () {
-        var k = Math.max(cv.width / img.width, cv.height / img.height), w = img.width * k, h = img.height * k;
-        ctx.drawImage(img, (cv.width - w) / 2, cv.height - h, w, h); URL.revokeObjectURL(url); read();
-        spec.querySelectorAll('[data-art]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
-        spec.querySelector('.cl-slot').hidden = true;
-      };
-      img.src = url;
-    });
-    flat('sky');
-    spec.querySelector('[data-autoplay]').addEventListener('click', function () {
-      var id = ++run, max = sc.scrollHeight - sc.clientHeight, t0 = null, dur = 6000 * rate();
-      sc.scrollTop = 0;
-      requestAnimationFrame(function step(t) { if (id !== run) return; if (t0 === null) t0 = t; var q = Math.min(1, (t - t0) / dur); sc.scrollTop = max * q; if (q < 1) requestAnimationFrame(step); });
-    });
-    sc.addEventListener('wheel', function () { run++; }, { passive: true });
-  });
 
   /* 22 — the list is pinned; each block's own scroll plays its picture and fills its ring */
   document.querySelectorAll('[data-story]').forEach(function (spec) {
@@ -2026,6 +2295,40 @@ a { color: inherit; }
     var h = spec.querySelector('.rw-h'), ht = (h.getBoundingClientRect().top - top) / H, q2 = reduce ? 1 : seg(0.92 - ht, 0, 0.52), cs = h.children;
     for (var i = 0; i < cs.length; i++) cs[i].style.setProperty('--ink', (0.4 + 0.6 * seg(q2 * 1.25 - 0.25 * i / cs.length, 0, 1)).toFixed(2));
   }, 8);
+
+  /* 26-33 — a picture slot takes the client's own file; it stays in this browser */
+  document.querySelectorAll('[data-slot-file]').forEach(function (input) {
+    input.addEventListener('change', function () {
+      var file = input.files[0]; if (!file) return;
+      input.closest('.spec').style.setProperty('--pic' + input.getAttribute('data-slot-file'), 'url("' + URL.createObjectURL(file) + '")');
+    });
+  });
+  handover('glow', function () {});
+  handover('seam', function () {});
+  handover('lift', function (spec, y) {
+    var w = spec.querySelector('.lf-words'), l = spec.querySelector('.lf-logos'), t = spec.querySelector('.lf-t'), k = c01((y - 70) / 235);
+    w.style.transform = 'translateY(' + px(-Math.min(80, 0.14 * y)) + ')'; w.style.opacity = (1 - c01((y - 85) / 400)).toFixed(3);
+    l.style.transform = 'translateY(' + px(-Math.min(56, 0.1 * y)) + ')'; l.style.opacity = (1 - c01((y - 130) / 440)).toFixed(3);
+    t.style.opacity = k.toFixed(3); t.style.transform = 'translateY(' + px(24 * (1 - k)) + ')';
+    spec.querySelector('.phone').style.transform = 'translateY(' + px(-48 * c01((y - 250) / 310)) + ')';
+  });
+  /* 29 — the ring is centred on twelve o'clock and opens both ways to the figure's share of a full turn */
+  function ring(svg, q) {
+    var half = Math.PI * parseFloat(svg.getAttribute('data-share')) * q, dots = svg.querySelectorAll('.pt-dot'), arc = svg.querySelector('.pt-arc');
+    arc.setAttribute('stroke-dasharray', (half / Math.PI * 100).toFixed(2) + ' 100');
+    arc.setAttribute('transform', 'rotate(' + (-90 - half * 180 / Math.PI).toFixed(2) + ' 224.5 339.5)');
+    [-1, 1].forEach(function (d, i) { dots[i].setAttribute('cx', (224.5 + 168 * Math.sin(d * half)).toFixed(1)); dots[i].setAttribute('cy', (339.5 - 168 * Math.cos(d * half)).toFixed(1)); dots[i].setAttribute('opacity', q > 0.02 ? 1 : 0); });
+    svg.querySelector('.pt-pill').setAttribute('opacity', c01(q * 6).toFixed(2));
+  }
+  handover('portrait', function (spec, y) {
+    var k = c01((y - 450) / 2250), w = c01((y - 900) / 900), imgs = spec.querySelectorAll('.pt-img'), charts = spec.querySelectorAll('.pt-chart');
+    imgs[0].style.transform = 'translateY(' + px(67.9 - 271.7 * k) + ') scale(' + (1.2 + 0.1 * k).toFixed(4) + ')';
+    imgs[1].style.transform = 'translateY(' + px(203.8 - 271.7 * k) + ') scale(' + (1.2 + 0.1 * k).toFixed(4) + ')';
+    spec.querySelector('.pt-win').style.transform = 'translateY(' + px(679.4 * (1 - w)) + ')';
+    spec.querySelector('.pt-in').style.transform = 'translateY(' + px(-679.4 * (1 - w)) + ')';
+    spec.querySelector('.pt-cap1').style.opacity = y < 1350 ? 1 : 0; spec.querySelector('.pt-cap2').style.opacity = y < 1350 ? 0 : 1;
+    ring(charts[0], c01((y - 150) / 600)); ring(charts[1], c01((y - 1800) / 600));
+  });
 })();
 </script>
 </body>

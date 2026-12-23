@@ -102,11 +102,19 @@ working specimens on our usual page (Features, Use cases, Blog, one button, prod
 | Hero handover 18 panel grows to take over | Neutomni (neutomni.com), measured live: same file |
 | Hero handover 19 mark floods the screen | Saapro (saapro.ae), measured live: same file |
 | Hero handover 20 hero melts into the next colour | Delta Cafes (deltacafes.com), measured live: same file |
-| Close 21 hanging arc into an illustrated close | Corridor's footer (corridoradvisors.com), measured live: same file |
+| Close: hanging arc into an illustrated close | Moved to the footer bench as its specimen 09 (`references/footer-library.md`). Corridor's footer (corridoradvisors.com), measured live: same file |
 | How it works 22 pinned list with a changing picture | Ponder (ponder.ai), measured live: same file |
 | How it works 23 phone with stacking cards | Numa by Uprock (numa.uprock.pro), read through Details; section length is ours |
 | How it works 24 steps along a line | Trionn (trionn.com/services), read through Details; the animation under each step is the founder's change |
 | How it works 25 numbered rows that light up | Ruul (ruul.io), read through Details; no pinning, the option for pages other than the homepage |
+| Seam 26 glowing horizon seam | Bond (bondapp.io), measured live: `dissections/seven-sites.sections.md`. Still gradients, no motion |
+| Hero handover 27 words lift away, the phone climbs | Plasma (plasma.org), measured live: same file. Nothing pinned |
+| Feature cards 28 conversation over a painted picture | Corridor (corridoradvisors.com), measured live: same file. A 9.7s loop in CSS alone |
+| Stat 29 pinned portrait with a drawn figure | Walton Family Foundation (opportunity.waltonfamilyfoundation.org), measured live: same file. The ring is rebuilt from stills |
+| Hero layout 30 product sinking into a photo | Bond (bondapp.io), measured live: same file |
+| Hero layout 31 words only | Sphere (getsphere.com), measured live: same file |
+| Hero layout 32 words left, the explanation right | Sphere (getsphere.com/products/input-tax), measured live: same file; for feature and use-case pages |
+| Hero layout 33 phone across the seam | Plasma (plasma.org/personal), measured live: same file |
 
 The entrances are shown on a hero but are not hero-only: 01 and 02 were measured on a bento
 grid and a feature-card grid. A page uses one entrance throughout, on load for the hero and

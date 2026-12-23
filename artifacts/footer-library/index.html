@@ -1,239 +1,639 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Footer Library</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footer Bench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..700&display=swap" rel="stylesheet">
 <style>
-  :root { --page:#fff; --pink:#15161a; --pdim:#6b7280; --pline:#e5e7eb; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-    --page:#0e0f12; --pink:#e8e8ea; --pdim:#9aa0a8; --pline:#24262c; } }
-  :root[data-theme="dark"] { --page:#0e0f12; --pink:#e8e8ea; --pdim:#9aa0a8; --pline:#24262c; }
-  * { box-sizing:border-box }
-  body { margin:0; background:var(--page); color:var(--pink);
-          font:15px/1.55 ui-sans-serif,system-ui,sans-serif }
-  header { padding:36px 28px 18px }
-  h1 { margin:0 0 8px; font-size:25px; font-weight:600; letter-spacing:-.01em }
-  .lede { color:var(--pdim); max-width:68ch; margin:0 }
-  .panel { position:sticky; top:0; z-index:40; background:var(--page);
-            border-top:1px solid var(--pline); border-bottom:1px solid var(--pline);
-            padding:16px 28px; display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center }
-  .tok { display:flex; align-items:center; gap:7px; font:12px ui-monospace,monospace }
-  .tok label { color:var(--pdim) }
-  .tok input[type=color] { width:28px; height:26px; padding:0; border:1px solid var(--pline);
-                            border-radius:5px; background:none; cursor:pointer }
-  .tok input[type=text] { font:12px ui-monospace,monospace; padding:5px 8px;
-                           border:1px solid var(--pline); border-radius:5px;
-                           background:var(--page); color:var(--pink); width:118px }
-  .tok input.wide { width:200px }
-  .tok input.xwide { width:265px }
-  .item { border-bottom:1px solid var(--pline) }
-  .meta { display:flex; gap:12px; align-items:baseline; flex-wrap:wrap;
-           padding:16px 28px 10px; font-size:13px }
-  .meta .n { font-family:ui-monospace,monospace; color:var(--pdim) }
-  .meta .name { font-weight:600; font-size:15px }
-  .meta a { color:var(--pdim) }
-  .meta .box { font-family:ui-monospace,monospace; color:var(--pdim) }
-  iframe { display:block; width:100%; border:0; background:transparent }
-</style></head><body>
-<header>
-  <h1>Footer Library</h1>
-  <p class="lede">15 footers cloned from live sites &mdash; their real markup, CSS, hover
-  states and keyframes. The name, the colours and the faces below are the only things
-  on these footers that are not theirs. Change them and every footer follows.</p>
+/* ===================================================================
+   FOOTER BENCH
+   Nine ways to end a page, written for this template. The code is
+   ours; nothing here is copied markup. Every size and position is
+   read from the live site named on the specimen, and the table at the
+   foot lists them. Where a number could not be read it says so.
+
+   The dress is the reference's on purpose, so each footer can be
+   judged as it was designed. A client build takes every colour, face
+   and radius from brand/style-guide.md, and only the arrangement and
+   its measurements from here. Links are the template's own: Features,
+   Use cases, Blog and the legal pages.
+   =================================================================== */
+:root {
+  --ink: #17171a; --ink-2: #55555e; --ink-3: #86868f;
+  --ground: #f1efec; --card: #faf9f7; --line: #ddd9d3; --accent: #2f2b5c;
+  --speed: 1;               /* the inspect slider multiplies every duration */
+  --radius: 14px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+button, input, output { font: inherit; }
+html { background: var(--ground); }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 16px/1.55 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; letter-spacing: -0.011em; }
+h1, h2, h3 { margin: 0; font-weight: 500; letter-spacing: -0.03em; }
+a { color: inherit; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px 120px; }
+.masthead { padding: 96px 0 32px; max-width: 760px; }
+.masthead h1 { font-size: clamp(34px, 5.4vw, 58px); line-height: 1.02; letter-spacing: -0.038em; }
+.masthead p { color: var(--ink-2); font-size: 17px; max-width: 62ch; margin: 22px 0 0; }
+.controls {
+  position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center;
+  padding: 16px 0; margin-bottom: 32px; background: color-mix(in srgb, var(--ground) 88%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); font-size: 13px; color: var(--ink-2);
+}
+.controls label { display: flex; align-items: center; gap: 9px; }
+.controls input[type=range] { width: 136px; accent-color: var(--accent); }
+.controls button, .spec__btn { color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px; cursor: pointer; font-size: 13px; }
+.controls button:hover, .spec__btn:hover { background: #fff; }
+.controls output { font-variant-numeric: tabular-nums; min-width: 3.2em; }
+.group { margin: 96px 0 36px; padding-top: 30px; border-top: 1px solid var(--line); max-width: 760px; }
+.group:first-of-type { margin-top: 24px; }
+.group h2 { font-size: 30px; letter-spacing: -0.032em; }
+.group p { color: var(--ink-2); font-size: 15px; max-width: 66ch; margin: 12px 0 0; }
+.spec { margin: 0 0 64px; }
+.spec__head { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; margin-bottom: 12px; }
+.spec__n { font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.spec__name { font-size: 22px; letter-spacing: -0.026em; }
+.spec__src { font-size: 12.5px; color: var(--ink-3); }
+.spec__facts { margin: 10px 0 14px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; font-size: 11.5px; color: var(--ink-2); }
+.spec__facts li { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; font-variant-numeric: tabular-nums; }
+.spec__facts li b { font-weight: 500; color: var(--ink); }
+.spec__note { font-size: 13px; color: var(--ink-2); max-width: 68ch; margin: 0 0 14px; }
+.spec__warn { font-size: 13px; color: #6b3a10; background: #fdf3e6; border: 1px solid #f0dcc0; border-radius: 10px; padding: 10px 13px; max-width: 72ch; margin: 0 0 14px; }
+
+/* ---- the stage: --u is one design pixel at 1440 wide, so a measured
+   number can be written as the number that was measured ---- */
+.stage {
+  container-type: inline-size; position: relative; width: 100%; aspect-ratio: 1440 / 900; overflow: hidden;
+  border-radius: var(--radius); border: 1px solid var(--line); background: #f7f6f3; color: #17171a;
+  --u: calc(100cqw / 1440); isolation: isolate;
+}
+.stage * { font-size: calc(16 * var(--u)); }
+[data-ns-hint], .hint { position: absolute; z-index: 9; left: 50%; bottom: calc(26 * var(--u)); transform: translateX(-50%); padding: calc(7 * var(--u)) calc(14 * var(--u)); border-radius: 99px; background: rgba(23,23,26,.78); color: #fff; pointer-events: none; white-space: nowrap; }
+.stage .hint { font-size: calc(13 * var(--u)); }
+
+/* ---- the footers. Each stage is as tall as the footer that was measured. ---- */
+.stage h4 { margin: 0; font-weight: 400; }
+.stage [data-fit] { white-space: nowrap; display: inline-block; }
+.stage .slot-tag { position: absolute; z-index: 3; font-size: calc(13 * var(--u)); padding: calc(6 * var(--u)) calc(12 * var(--u)); border-radius: calc(6 * var(--u)); background: rgba(0,0,0,.5); color: #fff; white-space: nowrap; }
+.pic-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 12px; font-size: 13px; }
+.pic-pick label { cursor: pointer; text-decoration: underline; }
+.pic-pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.controls input[type=text] { width: 190px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+
+/* 01 · the name from edge to edge — Baseten */
+[data-f="edge"] .stage { background: #000; color: #fff; --mono: ui-monospace, "SF Mono", Menlo, monospace; }
+[data-f="edge"] .fe-cols { position: absolute; left: calc(36 * var(--u)); top: calc(18 * var(--u)); display: grid; grid-template-columns: repeat(4, calc(333 * var(--u))); column-gap: calc(12 * var(--u)); }
+.stage .fe-cols h4 { height: calc(23 * var(--u)); margin-bottom: calc(15 * var(--u)); padding: 0 calc(6 * var(--u)); display: flex; align-items: center; background: #fff; color: #000; font: 400 calc(12 * var(--u))/1 var(--mono); letter-spacing: calc(0.24 * var(--u)); text-transform: uppercase; }
+.stage .fe-cols span { display: block; margin-bottom: calc(11 * var(--u)); font-size: calc(14 * var(--u)); line-height: calc(19.6 * var(--u)); }
+[data-f="edge"] .fe-badges { position: absolute; left: calc(1078 * var(--u)); top: calc(372 * var(--u)); width: calc(190 * var(--u)); height: calc(40 * var(--u)); border: 1px dashed #575d56; }
+[data-f="edge"] .fe-badges .slot-tag { left: 0; top: calc(6 * var(--u)); background: none; color: #8a8f88; }
+.stage .fe-status { position: absolute; left: calc(36 * var(--u)); top: calc(489 * var(--u)); margin: 0; font-size: calc(16 * var(--u)); line-height: calc(22.4 * var(--u)); letter-spacing: calc(0.16 * var(--u)); color: #19e76e; }
+.stage .fe-status::before { content: ""; display: inline-block; width: calc(6 * var(--u)); height: calc(6 * var(--u)); margin-right: calc(8 * var(--u)); border-radius: 50%; background: currentColor; vertical-align: middle; }
+[data-f="edge"] .fe-social { position: absolute; right: calc(36 * var(--u)); top: calc(492 * var(--u)); display: flex; gap: calc(16 * var(--u)); }
+.stage .fe-social span { font-size: calc(14 * var(--u)); line-height: calc(19.6 * var(--u)); }
+[data-f="edge"] .fe-word { position: absolute; left: calc(36 * var(--u)); right: calc(36 * var(--u)); top: calc(526 * var(--u)); height: calc(335 * var(--u)); box-sizing: border-box; padding: calc(24 * var(--u)) 0; border-top: 1px solid #323432; overflow: hidden; display: flex; align-items: flex-end; }
+.stage .fe-word b { font-size: calc(330 * var(--u)); line-height: 1; font-weight: 600; letter-spacing: -0.045em; }
+.stage .fe-tag { position: absolute; left: calc(36 * var(--u)); right: calc(36 * var(--u)); top: calc(891 * var(--u)); margin: 0; display: flex; justify-content: space-between; color: #575d56; }
+.stage .fe-tag span { font-size: calc(16 * var(--u)); line-height: calc(22.4 * var(--u)); letter-spacing: calc(0.16 * var(--u)); }
+
+/* 02 · the name cut by the page edge, under a scene — Mitra */
+[data-f="cut"] .stage { background: #19181a; color: #19181a; }
+[data-f="cut"] .fc-scene { position: absolute; left: 0; right: 0; top: 0; height: calc(420 * var(--u)); background: var(--pic, linear-gradient(#19181a 0%, #19181a 40%, #3d2b55 60%, #c8705c 80%, #ffeadf 100%)) center / cover no-repeat; }
+[data-f="cut"] .fc-scene .slot-tag { left: calc(40 * var(--u)); top: calc(40 * var(--u)); }
+[data-f="cut"] .fc-foot { position: absolute; left: 0; right: 0; top: calc(420 * var(--u)); height: calc(506 * var(--u)); overflow: hidden; background: #ffeadf; }
+.stage .fc-logo { position: absolute; left: calc(160 * var(--u)); top: calc(38 * var(--u)); font-size: calc(18 * var(--u)); font-weight: 600; }
+[data-f="cut"] .fc-col { position: absolute; top: calc(40 * var(--u)); }
+.stage .fc-col h4 { margin-bottom: calc(8 * var(--u)); font-size: calc(14 * var(--u)); line-height: calc(20 * var(--u)); opacity: .5; }
+.stage .fc-col span { display: block; margin-bottom: calc(12 * var(--u)); font-size: calc(14 * var(--u)); line-height: calc(16 * var(--u)); }
+.stage .fc-copy { position: absolute; left: calc(160 * var(--u)); top: calc(277 * var(--u)); margin: 0; font-size: calc(14 * var(--u)); line-height: calc(20 * var(--u)); opacity: .5; }
+[data-f="cut"] .fc-legal { position: absolute; left: calc(160 * var(--u)); top: calc(310 * var(--u)); display: flex; gap: calc(16 * var(--u)); }
+.stage .fc-legal span { font-size: calc(14 * var(--u)); line-height: calc(16 * var(--u)); }
+[data-f="cut"] .fc-word { position: absolute; left: calc(620 * var(--u)); bottom: 0; width: calc(660 * var(--u)); display: flex; align-items: flex-end; }
+.stage .fc-word b { font-size: calc(250 * var(--u)); line-height: 1; font-weight: 500; letter-spacing: -0.045em; transform: translateY(27%); }
+
+/* 03 · the ghost name — Good Fella */
+[data-f="ghost"] .stage { background: #e9e9e9; color: #eee; --mono: ui-monospace, "SF Mono", Menlo, monospace; --dim: #818081; }
+[data-f="ghost"] .fg-news { position: absolute; left: calc(32 * var(--u)); top: calc(48 * var(--u)); width: calc(332 * var(--u)); }
+.stage .fg-news p { margin: 0; font-size: calc(16 * var(--u)); line-height: calc(24 * var(--u)); font-weight: 500; }
+.stage .fg-news i { display: flex; align-items: center; height: calc(36 * var(--u)); margin-top: calc(8 * var(--u)); padding: 0 calc(12 * var(--u)); background: #333; color: var(--dim); font-style: normal; font-size: calc(14 * var(--u)); }
+.stage .fg-news em { display: grid; place-items: center; height: calc(36 * var(--u)); margin-top: calc(8 * var(--u)); width: calc(288 * var(--u)); background: #eee; color: #141314; font: 500 calc(14 * var(--u))/1 var(--mono); text-transform: uppercase; }
+.stage .fg-news small { display: block; margin-top: calc(12 * var(--u)); font-size: calc(14 * var(--u)); line-height: calc(20 * var(--u)); color: var(--dim); opacity: .6; }
+.stage .fg-news u { display: block; margin-top: calc(4 * var(--u)); text-decoration: none; font: 400 calc(13.7 * var(--u))/calc(20.6 * var(--u)) var(--mono); letter-spacing: calc(-0.27 * var(--u)); text-transform: uppercase; color: var(--dim); }
+.stage .fg-news u::before { content: ""; display: inline-block; width: calc(8 * var(--u)); height: calc(8 * var(--u)); margin-right: calc(8 * var(--u)); background: #fd551d; }
+.stage .fg-news small + u { margin-top: calc(16 * var(--u)); }
+[data-f="ghost"] .fg-nav { position: absolute; left: 0; right: 0; top: calc(48 * var(--u)); text-align: center; }
+.stage .fg-nav span { display: block; margin-bottom: calc(8 * var(--u)); font: 400 calc(15.7 * var(--u))/calc(24 * var(--u)) var(--mono); letter-spacing: calc(-0.31 * var(--u)); text-transform: uppercase; color: var(--dim); }
+[data-f="ghost"] .fg-right { position: absolute; left: calc(1076 * var(--u)); top: calc(48 * var(--u)); width: calc(332 * var(--u)); }
+.stage .fg-right span { display: block; font-size: calc(16 * var(--u)); line-height: calc(24 * var(--u)); text-decoration: underline; }
+.stage .fg-right span:nth-child(3) { margin-top: calc(16 * var(--u)); }
+[data-f="ghost"] .fg-legal { position: absolute; left: 0; right: 0; top: calc(472 * var(--u)); text-align: center; }
+.stage .fg-legal span { display: block; font-size: calc(16 * var(--u)); line-height: calc(24 * var(--u)); color: var(--dim); }
+[data-f="ghost"] .fg-word { position: absolute; left: calc(32 * var(--u)); right: calc(32 * var(--u)); top: calc(649 * var(--u)); height: calc(250 * var(--u)); overflow: hidden; display: flex; align-items: flex-end; opacity: .1; }
+.stage .fg-word b { font-size: calc(290 * var(--u)); line-height: 1; font-weight: 700; letter-spacing: -0.05em; }
+
+/* 04 · the name above an illustrated foot — Nudge */
+[data-f="scene"] .stage { background: #fbfaf5; color: #6f6c5b; }
+[data-f="scene"] .fs-mark { position: absolute; left: calc(184 * var(--u)); top: calc(84 * var(--u)); width: calc(24 * var(--u)); height: calc(24 * var(--u)); border-radius: 50%; background: #2a2823; }
+[data-f="scene"] .fs-col { position: absolute; top: calc(60 * var(--u)); }
+.stage .fs-col h4 { margin-bottom: calc(13 * var(--u)); font-size: calc(12 * var(--u)); line-height: calc(17 * var(--u)); color: #a9a593; }
+.stage .fs-col span { display: block; margin-bottom: calc(12 * var(--u)); font-size: calc(14 * var(--u)); line-height: calc(20 * var(--u)); font-weight: 500; }
+[data-f="scene"] .fs-word { position: absolute; left: calc(184 * var(--u)); top: calc(366 * var(--u)); width: calc(1072 * var(--u)); height: calc(370 * var(--u)); display: flex; align-items: center; color: #2a2823; }
+.stage .fs-word b { font-size: calc(330 * var(--u)); line-height: 1; font-weight: 600; letter-spacing: -0.04em; }
+.stage .fs-legal { position: absolute; left: calc(184 * var(--u)); right: calc(184 * var(--u)); top: calc(800 * var(--u)); margin: 0; display: flex; gap: calc(22 * var(--u)); color: #a9a593; }
+.stage .fs-legal span { font-size: calc(14 * var(--u)); line-height: calc(20 * var(--u)); }
+.stage .fs-legal span:first-child { margin-right: auto; }
+[data-f="scene"] .fs-art { position: absolute; left: 0; right: 0; top: calc(800 * var(--u)); bottom: 0; }
+[data-f="scene"] .fs-art .slot-tag { left: calc(40 * var(--u)); bottom: calc(30 * var(--u)); }
+
+/* 05 · the ruled frame — Arlo */
+[data-f="frame"] .stage { background: #fbfaf6; color: #30715d; --rule: rgba(48,113,93,.3); }
+[data-f="frame"] .ff-frame { position: absolute; left: calc(32 * var(--u)); right: calc(32 * var(--u)); top: calc(20 * var(--u)); bottom: calc(20 * var(--u)); border: 1px solid var(--rule); }
+[data-f="frame"] .ff-frame::before { content: ""; position: absolute; left: 0; right: 0; top: calc(290 * var(--u)); border-top: 1px solid var(--rule); }
+[data-f="frame"] .ff-frame::after { content: ""; position: absolute; left: calc(515 * var(--u)); top: 0; height: calc(290 * var(--u)); border-left: 1px solid var(--rule); }
+[data-f="frame"] .ff-faces { position: absolute; left: calc(66 * var(--u)); top: calc(121 * var(--u)); display: flex; }
+[data-f="frame"] .ff-faces i { width: calc(48 * var(--u)); height: calc(48 * var(--u)); margin-right: calc(-10 * var(--u)); border-radius: 50%; background: #c9d8d0; border: calc(2 * var(--u)) solid #fff; box-sizing: border-box; }
+.stage .ff-h { position: absolute; left: calc(66 * var(--u)); top: calc(191 * var(--u)); width: calc(439 * var(--u)); margin: 0; font-size: calc(48 * var(--u)); line-height: calc(57.6 * var(--u)); letter-spacing: calc(-1.44 * var(--u)); font-weight: 400; }
+.stage .ff-h i { font-size: inherit; color: #00b684; }
+[data-f="frame"] .ff-links { position: absolute; left: calc(581 * var(--u)); top: calc(223 * var(--u)); display: grid; grid-template-columns: repeat(3, calc(242 * var(--u))); column-gap: calc(21 * var(--u)); }
+.stage .ff-links span { display: flex; justify-content: space-between; height: calc(29 * var(--u)); margin-bottom: calc(12 * var(--u)); border-bottom: 1px solid var(--rule); font-size: calc(16 * var(--u)); line-height: 1; letter-spacing: calc(-0.48 * var(--u)); }
+[data-f="frame"] .ff-word { position: absolute; left: calc(66 * var(--u)); top: calc(384 * var(--u)); width: calc(761 * var(--u)); height: calc(304 * var(--u)); display: flex; align-items: flex-end; color: #081e13; }
+.stage .ff-word b { font-size: calc(330 * var(--u)); line-height: 1; font-weight: 700; letter-spacing: -0.05em; }
+[data-f="frame"] .ff-social { position: absolute; left: calc(1297 * var(--u)); top: calc(384 * var(--u)); display: flex; gap: calc(15 * var(--u)); }
+[data-f="frame"] .ff-social i { width: calc(32 * var(--u)); height: calc(32 * var(--u)); border-radius: 50%; border: 1px solid currentColor; box-sizing: border-box; }
+.stage .ff-rights { position: absolute; right: calc(64 * var(--u)); top: calc(650 * var(--u)); margin: 0; text-align: right; font-size: calc(12 * var(--u)); line-height: calc(15.6 * var(--u)); letter-spacing: calc(1.2 * var(--u)); text-transform: uppercase; }
+
+/* 06 · the index — 39BC */
+[data-f="index"] .stage { background: #fff; color: #000; border-top: 1px solid rgba(0,0,0,.2); --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+[data-f="index"] .fi-word { position: absolute; left: calc(40 * var(--u)); top: calc(42 * var(--u)); width: calc(340 * var(--u)); height: calc(118 * var(--u)); display: flex; align-items: flex-start; }
+.stage .fi-word b { font: 300 calc(110 * var(--u))/1 var(--serif); letter-spacing: -0.03em; }
+.stage .fi-motto { position: absolute; left: calc(722 * var(--u)); top: calc(42 * var(--u)); width: calc(170 * var(--u)); margin: 0; font-size: calc(14 * var(--u)); line-height: calc(16.8 * var(--u)); letter-spacing: calc(0.49 * var(--u)); text-transform: uppercase; }
+[data-f="index"] .fi-seal { position: absolute; left: calc(721 * var(--u)); top: calc(99 * var(--u)); width: calc(66 * var(--u)); height: calc(66 * var(--u)); border-radius: 50%; border: 1px dashed #999; }
+[data-f="index"] .fi-seal .slot-tag { left: calc(76 * var(--u)); top: calc(20 * var(--u)); }
+[data-f="index"] .fi-news { position: absolute; left: calc(1063 * var(--u)); right: calc(40 * var(--u)); top: calc(42 * var(--u)); display: flex; justify-content: space-between; padding-bottom: calc(8 * var(--u)); border-bottom: 1px solid #000; }
+.stage .fi-news span { font-size: calc(10 * var(--u)); line-height: 1; letter-spacing: calc(1 * var(--u)); text-transform: uppercase; }
+.stage .fi-news span:first-child { opacity: .4; }
+[data-f="index"] .fi-col { position: absolute; top: calc(363 * var(--u)); width: calc(337 * var(--u)); }
+.stage .fi-col h4 { height: calc(21 * var(--u)); margin-bottom: calc(20 * var(--u)); border-bottom: 1px solid rgba(0,0,0,.2); font-size: calc(10 * var(--u)); line-height: 1; letter-spacing: calc(1 * var(--u)); text-transform: uppercase; opacity: .5; }
+.stage .fi-col span { display: block; margin-bottom: calc(4 * var(--u)); font-size: calc(10 * var(--u)); line-height: 1; letter-spacing: calc(1 * var(--u)); text-transform: uppercase; }
+.stage .fi-rights { position: absolute; left: calc(40 * var(--u)); top: calc(598 * var(--u)); margin: 0; font-size: calc(10 * var(--u)); line-height: 1; letter-spacing: calc(1 * var(--u)); text-transform: uppercase; }
+
+/* 07 · the colour slab — Baba */
+[data-f="slab"] .stage { background: var(--slab, #bc2823); color: #fff; --soft: rgba(255,255,255,.85); }
+[data-f="slab"] .fb-word { position: absolute; left: calc(120 * var(--u)); top: calc(80 * var(--u)); width: calc(167 * var(--u)); height: calc(56 * var(--u)); display: flex; align-items: center; }
+.stage .fb-word b { font-size: calc(52 * var(--u)); line-height: 1; font-weight: 700; letter-spacing: -0.04em; }
+.stage .fb-tag { position: absolute; left: calc(120 * var(--u)); top: calc(167 * var(--u)); margin: 0; font-size: calc(15 * var(--u)); line-height: calc(24.4 * var(--u)); color: var(--soft); }
+[data-f="slab"] .fb-social { position: absolute; left: calc(120 * var(--u)); top: calc(215 * var(--u)); display: flex; gap: calc(12 * var(--u)); }
+[data-f="slab"] .fb-social i { width: calc(32 * var(--u)); height: calc(32 * var(--u)); border-radius: 50%; background: rgba(255,255,255,.12); }
+[data-f="slab"] .fb-col { position: absolute; top: calc(80 * var(--u)); }
+.stage .fb-col h4 { margin-bottom: calc(8 * var(--u)); font-size: calc(13 * var(--u)); line-height: calc(16.25 * var(--u)); font-weight: 500; letter-spacing: calc(0.33 * var(--u)); color: var(--soft); }
+.stage .fb-col span { display: block; font-size: calc(15 * var(--u)); line-height: calc(28.4 * var(--u)); }
+[data-f="slab"] .fb-row { position: absolute; left: calc(120 * var(--u)); right: calc(120 * var(--u)); top: calc(411 * var(--u)); height: calc(85 * var(--u)); box-sizing: border-box; padding: calc(32 * var(--u)) 0; border-top: 1px solid rgba(255,255,255,.2); display: flex; gap: calc(32 * var(--u)); color: var(--soft); }
+.stage .fb-row span { font-size: calc(14 * var(--u)); line-height: calc(20 * var(--u)); }
+.stage .fb-row span:last-child { margin-left: auto; }
+.stage .fb-fine { position: absolute; left: calc(120 * var(--u)); top: calc(496 * var(--u)); width: calc(1024 * var(--u)); margin: 0; font-size: calc(12 * var(--u)); line-height: calc(19.5 * var(--u)); color: var(--soft); }
+
+/* 08 · two cards — Otter */
+[data-f="cards"] .stage { background: #f8f6f5; color: #00373e; }
+[data-f="cards"] .fk-a { position: absolute; left: calc(72 * var(--u)); top: calc(80 * var(--u)); width: calc(392 * var(--u)); height: calc(446 * var(--u)); border-radius: calc(24 * var(--u)); overflow: hidden; background: #00373e; color: #fff; }
+[data-f="cards"] .fk-a::before { content: ""; position: absolute; left: calc(-90 * var(--u)); bottom: calc(-140 * var(--u)); width: calc(320 * var(--u)); height: calc(320 * var(--u)); border-radius: 46% 54% 60% 40%; background: #8c9140; }
+.stage .fk-a h4 { position: absolute; left: calc(40 * var(--u)); top: calc(40 * var(--u)); width: calc(312 * var(--u)); font-size: calc(40 * var(--u)); line-height: calc(44 * var(--u)); font-weight: 600; }
+.stage .fk-a p { position: absolute; left: calc(40 * var(--u)); top: calc(196 * var(--u)); width: calc(312 * var(--u)); margin: 0; font-size: calc(20 * var(--u)); line-height: calc(30 * var(--u)); }
+.stage .fk-a span { position: absolute; left: calc(40 * var(--u)); top: calc(360 * var(--u)); width: calc(131 * var(--u)); height: calc(46 * var(--u)); display: grid; place-items: center; border-radius: 99px; background: #002a30; color: #caffe2; font-size: calc(16 * var(--u)); font-weight: 600; }
+[data-f="cards"] .fk-b { position: absolute; left: calc(504 * var(--u)); top: calc(80 * var(--u)); width: calc(864 * var(--u)); height: calc(446 * var(--u)); border-radius: calc(24 * var(--u)); overflow: hidden; background: #fff; }
+[data-f="cards"] .fk-b::before { content: ""; position: absolute; right: 0; top: 0; width: calc(250 * var(--u)); height: calc(136 * var(--u)); border-radius: 0 0 0 calc(90 * var(--u)); background: #fbcfb1; }
+[data-f="cards"] .fk-word { position: absolute; left: calc(696 * var(--u)); top: calc(40 * var(--u)); width: calc(128 * var(--u)); height: calc(44 * var(--u)); display: flex; align-items: center; justify-content: flex-end; }
+.stage .fk-word b { font-size: calc(40 * var(--u)); line-height: 1; font-weight: 700; letter-spacing: -0.04em; }
+.stage .fk-legal { position: absolute; left: calc(40 * var(--u)); right: calc(40 * var(--u)); top: calc(382 * var(--u)); margin: 0; display: flex; gap: calc(34 * var(--u)); }
+.stage .fk-legal span { font-size: calc(16 * var(--u)); line-height: calc(24 * var(--u)); font-weight: 500; }
+.stage .fk-legal span:last-child { margin-left: auto; }
+
+/* ---- motion. Three footers arrive (03, 04, 05): their stage is one screen, and the page's last
+   section scrolls off it. The other five are still on the source; only their links answer. ---- */
+.stage .fm-scroll { position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.stage .fm-page { position: relative; z-index: 1; height: calc(900 * var(--u)); padding: calc(150 * var(--u)) calc(120 * var(--u)) 0; box-sizing: border-box; background: #f1f0ec; color: #24241f; }
+.stage .fm-page h3 { margin: 0; font-size: calc(52 * var(--u)); line-height: 1.05; letter-spacing: -0.03em; font-weight: 400; max-width: 16ch; }
+.stage .fm-page p { margin: calc(20 * var(--u)) 0 0; font-size: calc(18 * var(--u)); max-width: 40ch; color: #55554e; }
+.stage .fm-foot { position: relative; z-index: 0; overflow: hidden; }
+.stage .hint { transition: opacity .3s; } .stage.is-used .hint { opacity: 0; }
+
+/* 01 02 06 07 08 · what the links do under the pointer */
+.stage .fe-cols span, .stage .fe-social span { cursor: pointer; transition: opacity calc(0.2s * var(--speed, 1)); }
+.stage .fe-cols span:hover, .stage .fe-social span:hover { opacity: .6; }
+.stage .fc-col span, .stage .fc-legal span { cursor: pointer; transition: color calc(0.4s * var(--speed, 1)) cubic-bezier(0.44, 0, 0.56, 1); }
+.stage .fc-col span:hover, .stage .fc-legal span:hover { color: rgba(25,24,26,.5); }
+.stage .fi-col span { cursor: pointer; transition: opacity calc(0.3s * var(--speed, 1)) cubic-bezier(0.4, 0, 0.2, 1); }
+.stage .fi-col span:hover { opacity: .6; }
+.stage .fb-col span { cursor: pointer; transition: color calc(0.15s * var(--speed, 1)) cubic-bezier(0.4, 0, 0.2, 1); }
+.stage .fb-col span:hover { color: rgba(255,255,255,.7); }
+[data-f="slab"] .fb-social i { cursor: pointer; transition: background-color calc(0.15s * var(--speed, 1)) cubic-bezier(0.4, 0, 0.2, 1); }
+[data-f="slab"] .fb-social i:hover { background: rgba(255,255,255,.2); }
+[data-f="slab"] .fb-word { cursor: pointer; transition: opacity calc(0.15s * var(--speed, 1)) cubic-bezier(0.4, 0, 0.2, 1); }
+[data-f="slab"] .fb-word:hover { opacity: .8; }
+.stage .fk-a span { cursor: pointer; transition: color calc(0.3s * var(--speed, 1)) cubic-bezier(0.165, 0.84, 0.44, 1), background-color calc(0.3s * var(--speed, 1)) cubic-bezier(0.165, 0.84, 0.44, 1); }
+.stage .fk-a span:hover { background: #fbd3b6; color: #00373e; }
+
+/* 03 · the footer comes out from under the page; the name's letters rise from the floor */
+[data-f="ghost"] .fm-page { background: #e9e9e9; }
+[data-f="ghost"] .fm-foot { height: calc(900 * var(--u)); background: #141314; will-change: transform; }
+[data-f="ghost"] .fg-in { position: absolute; inset: 0; }
+.stage .fg-news u::before { animation: fg-pulse calc(2s * var(--speed, 1)) ease-in-out infinite; }
+@keyframes fg-pulse { 50% { opacity: .4; } }
+.stage .fg-word b i { display: inline-block; font: inherit; white-space: pre; transform: translateY(110%); }
+[data-f="ghost"] .fm-foot.is-name .fg-word b i { animation: fg-rise calc(1.4s * var(--speed, 1)) cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 0.05s * var(--speed, 1)) forwards; }
+@keyframes fg-rise { to { transform: none; } }
+.stage .fg-nav span { cursor: pointer; }
+.stage .rt { position: relative; display: inline-block; font: inherit; }
+.stage .rt i { font: inherit; white-space: nowrap; }
+.stage .rt i:first-child { visibility: hidden; }
+.stage .rt i:last-child { position: absolute; left: 0; top: 0; }
+
+/* 04 · the name and legal line rise in; four copies of one picture slide at different speeds */
+[data-f="scene"] .fm-page { height: calc(700 * var(--u)); background: #fbfaf5; }
+[data-f="scene"] .fm-foot { height: calc(1200 * var(--u)); border-top: 1px solid #e6e3d3; background: linear-gradient(#fcfdfd 0%, #f1efe4 62%, #e4edf0 100%); }
+[data-f="scene"].is-live .fs-word, [data-f="scene"].is-live .fs-legal { opacity: 0; transform: translateY(calc(20 * var(--u))); transition: opacity calc(0.5s * var(--speed, 1)) ease-out, transform calc(0.5s * var(--speed, 1)) ease-out; }
+[data-f="scene"].is-live .fs-word.is-in, [data-f="scene"].is-live .fs-legal.is-in { opacity: 1; transform: none; }
+.stage .fs-col span, .stage .fs-legal span + span { cursor: pointer; transition: color calc(0.15s * var(--speed, 1)) cubic-bezier(0.4, 0, 0.2, 1); }
+.stage .fs-col span:hover, .stage .fs-legal span + span:hover { color: #26251e; }
+[data-f="scene"] .fs-art i { position: absolute; width: calc(900 * var(--u)); height: calc(379 * var(--u)); will-change: transform; background: var(--pic, radial-gradient(ellipse 50% 100% at 50% 100%, var(--hill) 0 99.4%, transparent 100%)) center bottom / contain no-repeat; }
+[data-f="scene"] .fs-art i:nth-child(1) { left: calc(-300 * var(--u)); top: calc(120 * var(--u)); --hill: #8fb25c; }
+[data-f="scene"] .fs-art i:nth-child(2) { left: calc(300 * var(--u)); top: calc(100 * var(--u)); --hill: #6f9a4a; transform: translateY(calc(-110 * var(--u))); }
+[data-f="scene"] .fs-art i:nth-child(3) { left: calc(1000 * var(--u)); top: calc(80 * var(--u)); --hill: #57863f; transform: translateY(calc(-100 * var(--u))); }
+[data-f="scene"] .fs-art i:nth-child(4) { right: calc(-600 * var(--u)); top: calc(100 * var(--u)); --hill: #7ea552; }
+
+/* 05 · the footer is pinned behind the page, which slides off it; the link arrows roll */
+[data-f="frame"] .fm-page { background: #fbfaf6; }
+[data-f="frame"] .fm-foot { position: sticky; bottom: 0; height: calc(720 * var(--u)); background: #fff; }
+.stage .ff-links span { cursor: pointer; }
+.stage .ff-links span:hover { color: #00b684; }
+.stage .ff-links span i { position: relative; flex: none; width: calc(12 * var(--u)); height: calc(12 * var(--u)); overflow: hidden; font-style: normal; }
+.stage .ff-links span i::before, .stage .ff-links span i::after { content: "↗"; position: absolute; inset: 0; font-size: calc(12 * var(--u)); line-height: 1; transition: transform calc(0.3s * var(--speed, 1)) cubic-bezier(0.215, 0.61, 0.355, 1), opacity calc(0.3s * var(--speed, 1)) cubic-bezier(0.215, 0.61, 0.355, 1); }
+.stage .ff-links span i::after { transform: translateY(calc(10 * var(--u))); opacity: 0; }
+.stage .ff-links span:hover i::before { transform: translateY(calc(-10 * var(--u))); opacity: 0; }
+.stage .ff-links span:hover i::after { transform: none; opacity: 1; }
+[data-f="frame"] .ff-social i { cursor: pointer; transition: transform calc(0.3s * var(--speed, 1)) cubic-bezier(0.215, 0.61, 0.355, 1); }
+[data-f="frame"] .ff-social i:hover { transform: scale(1.05); }
+@media (prefers-reduced-motion: reduce) {
+  .stage .fg-word b i { transform: none; animation: none !important; }
+  .stage .fg-news u::before { animation: none; }
+  [data-f="scene"].is-live .fs-word, [data-f="scene"].is-live .fs-legal { opacity: 1; transform: none; transition: none; }
+}
+
+/* 09 · the closing scene, moved here from the section bench */
+[data-close] .cl-scroll { position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; background: #ebeae5; }
+[data-close] .cl-last { height: calc(1500 * var(--u)); padding: calc(160 * var(--u)) calc(180 * var(--u)) 0; box-sizing: border-box; color: #24241f; }
+.stage .cl-last h3 { margin: 0; font-size: calc(52 * var(--u)); line-height: 1.05; letter-spacing: -0.03em; font-weight: 400; max-width: 16ch; }
+.stage .cl-last p { margin: calc(20 * var(--u)) 0 0; font-size: calc(18 * var(--u)); max-width: 40ch; color: #55554e; }
+[data-close] .cl-end { position: relative; height: calc(1350 * var(--u)); color: #fff; text-align: center; }
+[data-close] .cl-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; -webkit-mask-image: linear-gradient(transparent, #000 calc(420 * var(--u))); mask-image: linear-gradient(transparent, #000 calc(420 * var(--u))); }
+[data-close] .cl-fade { position: absolute; left: 0; right: 0; top: calc(-500 * var(--u)); height: calc(1300 * var(--u)); perspective: calc(1400 * var(--u)); perspective-origin: 50% 100%; transform: scaleY(-1); pointer-events: none; }
+[data-close] .cl-box { position: absolute; left: 0; right: 0; bottom: 0; height: calc(800 * var(--u)); transform-origin: 50% 100%; transform: scaleY(1.15); will-change: transform; }
+[data-close] .cl-box i { position: absolute; bottom: 0; left: 50%; border-radius: 50% 50% 0 0 / 100% 100% 0 0; clip-path: polygon(-60% -100%, 160% -100%, 160% 100%, -60% 100%); }
+[data-close] .cl-box i:nth-child(1) { width: 164%; margin-left: -82%; height: 100%; background: var(--g1, #1acddd); opacity: .9; filter: blur(calc(70 * var(--u))); }
+[data-close] .cl-box i:nth-child(2) { width: 152%; margin-left: -76%; height: 90%; background: var(--g2, #7fd8e0); opacity: .6; filter: blur(calc(55 * var(--u))); }
+[data-close] .cl-box i:nth-child(3) { width: 140%; margin-left: -70%; height: calc(80% + 80 * var(--u)); bottom: calc(-80 * var(--u)); background: #ebeae5; filter: blur(calc(28 * var(--u))); clip-path: polygon(-60% -100%, 160% -100%, 160% calc(100% - 80 * var(--u)), -60% calc(100% - 80 * var(--u))); }
+.stage .cl-end h3 { position: absolute; left: 0; right: 0; top: calc(480 * var(--u)); margin: 0; font-size: calc(56 * var(--u)); line-height: 1.1; letter-spacing: -0.02em; font-weight: 400; }
+.stage .cl-end > p { position: absolute; left: 0; right: 0; top: calc(560 * var(--u)); margin: 0; font-size: calc(18 * var(--u)); opacity: .9; }
+.stage .cl-cta { position: absolute; left: 50%; top: calc(612 * var(--u)); transform: translateX(-50%); font-size: calc(15 * var(--u)); padding: calc(10 * var(--u)) calc(20 * var(--u)); border-radius: 99px; background: #17171a; color: #fff; }
+.stage .cl-slot { position: absolute; left: 50%; top: calc(860 * var(--u)); transform: translateX(-50%); font-size: calc(13 * var(--u)); padding: calc(6 * var(--u)) calc(12 * var(--u)); border-radius: calc(6 * var(--u)); background: rgba(0,0,0,.45); }
+[data-close] .cl-card { position: absolute; left: calc(80 * var(--u)); right: calc(80 * var(--u)); bottom: calc(24 * var(--u)); height: calc(171 * var(--u)); border-radius: calc(12 * var(--u)); background: #ebeae5; color: #24241f; box-shadow: 0 calc(4 * var(--u)) calc(4 * var(--u)) rgba(0,0,0,.15); padding: calc(28 * var(--u)) calc(32 * var(--u)); box-sizing: border-box; display: flex; justify-content: space-between; align-items: flex-start; text-align: left; }
+.stage .cl-card b { font-size: calc(20 * var(--u)); font-weight: 600; } .stage .cl-card span { font-size: calc(14 * var(--u)); color: #55554e; }
+[data-close] .cl-card nav { display: flex; gap: calc(28 * var(--u)); align-items: center; }
+.stage .cl-card nav span.go { color: #fff; background: #17171a; padding: calc(8 * var(--u)) calc(16 * var(--u)); border-radius: 99px; }
+[data-close] .cl-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 13px; }
+[data-close] .cl-pick button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: 1px; }
+[data-close] .cl-pick label { cursor: pointer; text-decoration: underline; }
+[data-close] .cl-pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.prov { margin-top: 96px; } .prov table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.prov td { vertical-align: top; padding: 8px 10px 8px 0; border-top: 1px solid var(--line); color: var(--ink-2); } .prov td:first-child { white-space: nowrap; color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <h1>Footer bench</h1>
+  <p>Nine measured ways to end a page. Eight are footers and one is a closing scene that takes the footer in. Each is
+  rebuilt in our own code from a live site, with this template's links and a company name you can change below. The
+  pictures are labelled slots that take the client's own file. Three of them arrive with motion (03, 04, 05): press
+  Play or scroll inside the stage. On the other five the source footer is still, and only the links answer the pointer.</p>
 </header>
-<div class="panel" id="panel">
-  <span class="tok"><label for="company">company</label>
-    <input type="text" id="company" class="wide" value="Peekshifts"></span>
-  <span class="tok"><label for="tagline">tagline</label>
-    <input type="text" id="tagline" class="xwide" value="Every shift covered, before you ask."></span>
-  <span class="tok"><label>--ground</label><input type="color" data-token="--ground" value="#f2f1e9" title="the footer's own surface"><input type="text" data-token="--ground" value="#f2f1e9"></span>
-  <span class="tok"><label>--ground-2</label><input type="color" data-token="--ground-2" value="#faf9f2" title="a secondary surface inside it"><input type="text" data-token="--ground-2" value="#faf9f2"></span>
-  <span class="tok"><label>--ink</label><input type="color" data-token="--ink" value="#2c2623" title="primary text"><input type="text" data-token="--ink" value="#2c2623"></span>
-  <span class="tok"><label>--ink-2</label><input type="color" data-token="--ink-2" value="#6e675c" title="secondary text, dimmed links"><input type="text" data-token="--ink-2" value="#6e675c"></span>
-  <span class="tok"><label>--line</label><input type="color" data-token="--line" value="#dbd9c9" title="borders and rules"><input type="text" data-token="--line" value="#dbd9c9"></span>
-  <span class="tok"><label>--accent</label><input type="color" data-token="--accent" value="#8d4a22" title="the one colour it may shout with"><input type="text" data-token="--accent" value="#8d4a22"></span>
-  <span class="tok"><label>--sans</label><input type="text" class="wide" data-token="--sans" value="'Switzer', system-ui, sans-serif" title="the working face"></span>
-  <span class="tok"><label>--display</label><input type="text" class="wide" data-token="--display" value="'Newsreader', Georgia, serif" title="the display face"></span>
+
+<div class="controls">
+  <label>Company name <input id="brand" type="text" value="Company" maxlength="24" autocomplete="off"></label>
+  <label>Speed <input id="speed" type="range" min="0.25" max="3" step="0.25" value="1"><output id="speedOut">1×</output></label>
+  <span>The name is resized to fit each footer; it is never cropped except where the footer is designed to cut it.</span>
 </div>
-<section class="item" id="39bc-com">
-  <div class="meta"><span class="n">01</span><span class="name">39bc-com</span>
-    <a href="https://39-bc.com/" target="_blank" rel="noopener">live site &rarr;</a>
-    <span class="box">1440x648</span></div>
-  <iframe data-src="clones/39bc-com.html" title="39bc-com footer" scrolling="no"
-          style="height:648px"></iframe>
+
+<main>
+
+<div class="group">
+  <h2>The name as the picture</h2>
+  <p>Four footers where the company name is the largest thing on the page. They differ in how loud it is: full
+  strength and full width, cut by the page edge, a ghost, or sharing the page with an illustration.</p>
+</div>
+
+<!-- 01 -->
+<section class="spec" data-f="edge">
+  <div class="spec__head"><span class="spec__n">01</span><h2 class="spec__name">The name from edge to edge</h2>
+    <span class="spec__src">measured on <a href="https://www.baseten.co/">baseten.co</a></span></div>
+  <p class="spec__note">The loudest footer and the simplest. The link columns sit at the top under solid label bars. One line gives the system status on the left and the social links on the right. Then the company name fills the whole width, as large as the page allows, with a hairline above it. A tagline and the copyright sit under it in grey. The name is the picture, so no other art is needed.</p>
+  <ul class="spec__facts"><li>footer <b>925px</b></li><li>four columns of <b>333px</b>, <b>12px</b> apart, <b>36px</b> margins</li><li>label bars <b>23px</b>, <b>12px</b> mono capitals</li><li>links <b>14px</b>, <b>30.6px</b> apart</li><li>name box <b>1368 × 335</b>, <b>24px</b> padding, hairline above</li><li>last line <b>16px</b>, <b>12px</b> from the bottom</li></ul>
+  <p class="spec__note"><b>Motion.</b> None on the way in: the source footer is still. Under the pointer a link fades to 60% in 0.2s.</p>
+  <p class="spec__warn">The name is sized to fill the width, so a long name comes out shorter and a short one taller; type a name above to see. It is never cropped. The badge box is a slot for the client's real compliance marks; leave it out if there are none. Use the status line only if it links to a real status page.</p>
+  <div class="stage" style="aspect-ratio: 1440 / 925"><div class="fe-cols"><div class=""><h4>Product</h4><span>Features</span><span>Use cases</span><span>Pricing</span><span>Changelog</span></div><div class=""><h4>Company</h4><span>About</span><span>Blog</span><span>Careers</span><span>Contact</span></div><div class=""><h4>Legal</h4><span>Privacy</span><span>Terms</span></div><div class=""><h4>Connect</h4><span>LinkedIn</span><span>X</span><span>GitHub</span></div></div><div class="fe-badges"><span class="slot-tag">Compliance marks, if real</span></div><p class="fe-status">All systems normal</p><div class="fe-social"><span>GitHub</span><span>LinkedIn</span><span>X</span></div><div class="fe-word"><b data-brand data-fit>Company</b></div><p class="fe-tag"><span>The tagline, one line</span><span>© 2026 <i data-brand style="font: inherit">Company</i></span></p></div>
 </section>
-<section class="item" id="baba-com">
-  <div class="meta"><span class="n">02</span><span class="name">baba-com</span>
-    <a href="https://www.baba.com/" target="_blank" rel="noopener">live site &rarr;</a>
-    <span class="box">1440x611</span></div>
-  <iframe data-src="clones/baba-com.html" title="baba-com footer" scrolling="no"
-          style="height:611px"></iframe>
+
+<!-- 02 -->
+<section class="spec" data-f="cut" data-needs="art">
+  <div class="spec__head"><span class="spec__n">02</span><h2 class="spec__name">The name cut by the page edge, under a scene</h2>
+    <span class="spec__src">measured on <a href="https://www.getmitra.com/">getmitra.com</a></span></div>
+  <p class="spec__note">The page is dark, and it ends on a band of soft colour that dissolves into a pale footer. The logo sits on the left, four short link columns on the right. The copyright and legal links sit lower left, and beside them the company name stands very large and runs off the bottom of the page, so only its upper part shows. It reads as the page being too small for the name.</p>
+  <ul class="spec__facts"><li>scene band about <b>420px</b></li><li>footer <b>506px</b></li><li>columns at <b>620 / 793 / 1018 / 1191px</b>, logo at <b>160px</b></li><li>links <b>14px</b>, <b>28px</b> apart, headings at <b>50%</b></li><li>name <b>660 × 264</b>, starts <b>277px</b> down, <b>35px</b> cut off</li></ul>
+  <p class="spec__note"><b>Motion.</b> None on the way in. Under the pointer a link fades to half strength over 0.4s.</p>
+  <p class="spec__warn">The scene is a flat stand-in. On the source it is a looping film of light, and the footer colour is the colour the film ends on: the art decides the ground, not the other way round. The cut is small on purpose, about an eighth of the letters; cut more and the name stops being readable. Here the cut is kept at that share whatever the name, so a long name sits lower in the footer than the source's five letters do.</p>
+  <div class="pic-pick"><span>The scene is the client's own art.</span><label>Try your own picture<input type="file" accept="image/*" data-slot-file></label></div>
+  <div class="stage" style="aspect-ratio: 1440 / 926"><div class="fc-scene"><span class="slot-tag">Scene: a flat stand-in for a film or illustration</span></div><div class="fc-foot"><span class="fc-logo" data-brand>Company</span><div class="fc-col" style="left: calc(620 * var(--u))"><h4>Product</h4><span>Features</span><span>Use cases</span><span>Pricing</span><span>Changelog</span></div><div class="fc-col" style="left: calc(793 * var(--u))"><h4>Company</h4><span>About</span><span>Blog</span><span>Careers</span><span>Contact</span></div><div class="fc-col" style="left: calc(1018 * var(--u))"><h4>Legal</h4><span>Privacy</span><span>Terms</span></div><div class="fc-col" style="left: calc(1191 * var(--u))"><h4>Connect</h4><span>LinkedIn</span><span>X</span><span>GitHub</span></div><p class="fc-copy">© 2026 <i data-brand style="font: inherit">Company</i>. All rights reserved.</p><div class="fc-legal"><span>Terms of use</span><span>Privacy policy</span></div><div class="fc-word"><b data-brand data-fit data-fit-h>Company</b></div></div></div>
 </section>
-<section class="item" id="baseten-co">
-  <div class="meta"><span class="n">03</span><span class="name">baseten-co</span>
-    <a href="https://www.baseten.co/" target="_blank" rel="noopener">live site &rarr;</a>
-    <span class="box">1440x925</span></div>
-  <iframe data-src="clones/baseten-co.html" title="baseten-co footer" scrolling="no"
-          style="height:925px"></iframe>
+
+<!-- 03 -->
+<section class="spec" data-f="ghost" data-enter>
+  <div class="spec__head"><span class="spec__n">03</span><h2 class="spec__name">The ghost name</h2>
+    <span class="spec__src">measured on <a href="https://www.good-fella.com/">good-fella.com</a></span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">A dark footer where the name is almost not there. The working parts sit along the top: a newsletter form on the left, the page links in the centre in small capitals, contact and legal links on the right. The copyright sits alone in the middle. At the foot, the company name spans the full width at one tenth strength, so it is felt before it is read. It gives the scale of the loud footers without the noise.</p>
+  <ul class="spec__facts"><li>footer <b>900px</b>, <b>48px</b> top padding, <b>32px</b> margins</li><li>name <b>1376 × 250</b>, at <b>10%</b> strength, flush with the bottom</li><li>copyright <b>472px</b> down, centred, <b>16/24px</b></li><li>centre links <b>15.7px</b> mono capitals, <b>32px</b> apart</li><li>side columns <b>332px</b></li></ul>
+  <p class="spec__note"><b>Motion.</b> The footer comes out from under the page. It starts 180px too high, a fifth of its own height, and settles as it fills the screen; its top row fades in over the same scroll. When the name comes into view its letters rise out of the floor one after another, 0.05s apart, each taking 1.4s. The two status squares pulse every 2s. Under the pointer a centre link types itself again, one letter about every 0.12s.</p>
+  <p class="spec__warn">Ten per cent is on a near-black ground; on a light ground the same name needs about 6 to 8 per cent to stay a ghost. The source also has two keyboard shortcuts in the right column (a layout grid and a colour change), which are its own joke and are left out. The form fields are stand-ins; a build uses the template's real form. On the source the letters rise when the footer's top edge first shows, so a slow reader misses them; here they wait until the name is in view.</p>
+  <div class="stage" style="aspect-ratio: 1440 / 900"><div class="fm-scroll" tabindex="0" aria-label="The end of the page and the footer, scroll to change"><div class="fm-page"><h3>The last section of the page</h3><p>It lies over the footer. As it leaves, the footer comes out from under it.</p></div><div class="fm-foot"><div class="fg-in"><div class="fg-news"><p>One line asking for the email.</p><i>Name</i><i>Email</i><em>Subscribe</em><small>Unsubscribe anytime.</small><u>A short status line</u><u>A second one</u></div><div class="fg-nav"><span data-retype>Features</span><span data-retype>Use cases</span><span data-retype>Pricing</span><span data-retype>Blog</span><span data-retype>Contact</span></div><div class="fg-right"><span>hello@company.com</span><span>support@company.com</span><span>Privacy policy</span><span>Legal notice</span></div></div><div class="fg-legal"><span>© 2026</span><span><i data-brand style="font: inherit">Company</i> Ltd.</span><span>The sign-off line.</span></div><div class="fg-word"><b data-brand data-fit data-letters>Company</b></div></div></div><span class="hint">Press Play, or scroll inside the stage</span></div>
 </section>
-<section class="item" id="cooldock-app">
-  <div class="meta"><span class="n">04</span><span class="name">cooldock-app</span>
-    <a href="https://cooldock.app/" target="_blank" rel="noopener">live site &rarr;</a>
-    <span class="box">1440x760</span></div>
-  <iframe data-src="clones/cooldock-app.html" title="cooldock-app footer" scrolling="no"
-          style="height:760px"></iframe>
+
+<!-- 04 -->
+<section class="spec" data-f="scene" data-needs="art" data-enter>
+  <div class="spec__head"><span class="spec__n">04</span><h2 class="spec__name">The name above an illustrated foot</h2>
+    <span class="spec__src">measured on <a href="https://getnudge.info/">getnudge.info</a></span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">A light, tall footer that ends in a picture. Four link columns sit at the top beside the small mark. Under them the company name is set very large in the page's dark ink, with the legal line beneath it. The ground shifts slowly from white toward a sky tint, and an illustration rises from the very bottom of the page: on the source, a row of painted trees. The page ends on a place, not on a list of links.</p>
+  <ul class="spec__facts"><li>links <b>14/20px</b> medium, <b>32px</b> apart</li><li>columns <b>195px</b> wide from <b>403px</b>, mark at <b>184px</b></li><li>name <b>1072 × 370</b>, <b>184px</b> margins</li><li>legal line <b>64px</b> under the name</li><li>art begins about <b>90px</b> under the legal line, <b>379px</b> tall</li></ul>
+  <p class="spec__note"><b>Motion.</b> The name and the legal line each rise 20px and fade in as they come into view. Over the last 410px of the page the four hills slide at different speeds, so the foot gains depth as you arrive. Under the pointer a link darkens in 0.15s.</p>
+  <p class="spec__warn">The art is a flat stand-in; this needs an illustration that belongs to the brand, drawn to sit on the bottom edge with a clear sky above it. The ground colours are read from stills. The four hills are one picture used four times, as on the source; load a picture and all four take it.</p>
+  <div class="pic-pick"><span>The foot is the client's own illustration.</span><label>Try your own picture<input type="file" accept="image/*" data-slot-file></label></div>
+  <div class="stage" style="aspect-ratio: 1440 / 900"><div class="fm-scroll" tabindex="0" aria-label="The end of the page and the footer, scroll to change"><div class="fm-page"><h3>The last section of the page</h3><p>The footer follows it in the ordinary way; the motion is inside the footer.</p></div><div class="fm-foot"><i class="fs-mark"></i><div class="fs-col" style="left: calc(403 * var(--u))"><h4>Product</h4><span>Features</span><span>Use cases</span><span>Pricing</span><span>Changelog</span></div><div class="fs-col" style="left: calc(622 * var(--u))"><h4>Company</h4><span>About</span><span>Blog</span><span>Careers</span><span>Contact</span></div><div class="fs-col" style="left: calc(842 * var(--u))"><h4>Legal</h4><span>Privacy</span><span>Terms</span></div><div class="fs-col" style="left: calc(1061 * var(--u))"><h4>Connect</h4><span>LinkedIn</span><span>X</span><span>GitHub</span></div><div class="fs-word"><b data-brand data-fit>Company</b></div><p class="fs-legal"><span><i data-brand style="font: inherit">Company</i> Ltd.</span><span>Privacy</span><span>Terms</span></p><div class="fs-art"><i></i><i></i><i></i><i></i><span class="slot-tag">Illustration: one picture used four times. Flat stand-ins</span></div></div></div><span class="hint">Press Play, or scroll inside the stage</span></div>
 </section>
-<section class="item" id="decimals-co">
-  <div class="meta"><span class="n">05</span><span class="name">decimals-co</span>
-    <a href="https://www.decimals.co/" target="_blank" rel="noopener">live site &rarr;</a>
-    <span class="box">1440x648</span></div>
-  <iframe data-src="clones/decimals-co.html" title="decimals-co footer" scrolling="no"
-          style="height:648px"></iframe>
+
+<div class="group">
+  <h2>Built from rules, colour or cards</h2>
+  <p>Four footers that get their character from structure. Use these when the name is long, the logo is a mark and
+  not a word, or the page has already been loud enough.</p>
+</div>
+
+<!-- 05 -->
+<section class="spec" data-f="frame" data-enter>
+  <div class="spec__head"><span class="spec__n">05</span><h2 class="spec__name">The ruled frame</h2>
+    <span class="spec__src">measured on <a href="https://www.joinarlo.com/">joinarlo.com</a></span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">The footer as a drawn table. A thin frame holds everything. The top row is split in two: on the left a few faces and the closing line in large type, with its last words in the accent colour; on the right a small grid of links, each on its own rule with a little arrow. The bottom row holds the company name, huge and heavy, with the social marks and the rights line at the right. It suits a brand that is exact and friendly at once.</p>
+  <ul class="spec__facts"><li>closing line <b>48/57.6px</b>, <b>439px</b> wide</li><li>links <b>16px</b> in three columns of <b>242px</b>, rows <b>41px</b> apart</li><li>name <b>761 × 304</b></li><li>faces <b>48px</b>, overlapping <b>10px</b></li><li>rights line <b>12px</b> capitals, spaced <b>1.2px</b></li><li>frame <b>32px</b> from the page edge</li></ul>
+  <p class="spec__note"><b>Motion.</b> The footer does not scroll in. It is pinned behind the page, and the page slides up off it like a curtain, so its bottom edge shows first. Under the pointer a link turns the accent green and its arrow rolls: the old one leaves upward while a new one comes in from below, in 0.3s. The social marks grow by 5%.</p>
+  <p class="spec__warn">The positions of the frame lines are read from stills, good to about 10px; everything else is measured. The faces must be real people, customers or the team, with their consent: without them, drop the row and do not use stock faces. Few links fit this layout, six to nine at most.</p>
+  <div class="stage" style="aspect-ratio: 1440 / 900"><div class="fm-scroll" tabindex="0" aria-label="The end of the page and the footer, scroll to change"><div class="fm-page"><h3>The last section of the page</h3><p>The footer is already behind it, pinned to the bottom of the screen. This section slides off it.</p></div><div class="fm-foot"><div class="ff-frame"></div><div class="ff-faces"><i></i><i></i><i></i></div><h4 class="ff-h">The closing line that <i>ends in the accent.</i></h4><div class="ff-links"><span>Features<i></i></span><span>Blog<i></i></span><span>Terms<i></i></span><span>Use cases<i></i></span><span>About<i></i></span><span>Privacy<i></i></span></div><div class="ff-word"><b data-brand data-fit>Company</b></div><div class="ff-social"><i></i><i></i></div><p class="ff-rights">All rights reserved.<br>© 2026 <i data-brand style="font: inherit">Company</i> Ltd.</p></div></div><span class="hint">Press Play, or scroll inside the stage</span></div>
 </section>
-<section class="item" id="getfernand-com">
-  <div class="meta"><span class="n">06</span><span class="name">getfernand-com</span>
-    <a href="https://getfernand.com" target="_blank" rel="noopener">live site &rarr;</a>
-    <span class="box">1440x417</span></div>
-  <iframe data-src="clones/getfernand-com.html" title="getfernand-com footer" scrolling="no"
-          style="height:417px"></iframe>
+
+<!-- 06 -->
+<section class="spec" data-f="index">
+  <div class="spec__head"><span class="spec__n">06</span><h2 class="spec__name">The index</h2>
+    <span class="spec__src">measured on <a href="https://www.39-bc.com/">39-bc.com</a></span></div>
+  <p class="spec__note">A footer set like the back page of a printed catalogue. The name sits top left in a light serif at display size. Beside it a two-line motto, a small seal, and a newsletter line that is nothing but a rule. Then a wide empty band. Low on the page, four equal columns of very small spaced capitals, each under a hairline, and one line of rights at the bottom. Everything but the name is tiny, and the white space does the work.</p>
+  <ul class="spec__facts"><li>footer <b>648px</b>, <b>40px</b> margins</li><li>name <b>340 × 118</b></li><li>four columns of <b>337px</b>, <b>4px</b> apart</li><li>small type <b>10px</b> capitals, spaced <b>1px</b>, lines <b>14px</b> apart</li><li>about <b>200px</b> of empty band</li><li>motto <b>14/16.8px</b></li></ul>
+  <p class="spec__note"><b>Motion.</b> None on the way in. Under the pointer a link fades to 60% in 0.3s.</p>
+  <p class="spec__warn">Ten-pixel capitals are below our usual floor for links. Keep the look but set them at 11 to 12px on a build, and check the contrast. The seal is a slot for a real brand device; leave it out if the client has none.</p>
+  <div class="stage" style="aspect-ratio: 1440 / 648"><div class="fi-word"><b data-brand data-fit>Company</b></div><p class="fi-motto">A motto<br>in two lines</p><div class="fi-seal"><span class="slot-tag">Seal or device</span></div><div class="fi-news"><span>Email</span><span>Subscribe</span></div><div class="fi-col" style="left: calc(40 * var(--u))"><h4>Product</h4><span>Features</span><span>Use cases</span><span>Pricing</span><span>Changelog</span></div><div class="fi-col" style="left: calc(381 * var(--u))"><h4>Company</h4><span>About</span><span>Blog</span><span>Careers</span><span>Contact</span></div><div class="fi-col" style="left: calc(722 * var(--u))"><h4>Legal</h4><span>Privacy</span><span>Terms</span></div><div class="fi-col" style="left: calc(1063 * var(--u))"><h4>Connect</h4><span>LinkedIn</span><span>X</span><span>GitHub</span></div><p class="fi-rights">All rights reserved <i data-brand style="font: inherit">Company</i></p></div>
 </section>
-<section class="item" id="getmitra-com">
-  <div class="meta"><span class="n">07</span><span class="name">getmitra-com</span>
-    <a href="https://www.getmitra.com/" target="_blank" rel="noopener">live site &rarr;</a>
-    <span class="box">1440x506</span></div>
-  <iframe data-src="clones/getmitra-com.html" title="getmitra-com footer" scrolling="no"
-          style="height:506px"></iframe>
+
+<!-- 07 -->
+<section class="spec" data-f="slab">
+  <div class="spec__head"><span class="spec__n">07</span><h2 class="spec__name">The colour slab</h2>
+    <span class="spec__src">measured on <a href="https://www.baba.com/">baba.com</a></span></div>
+  <p class="spec__note">The whole footer is one block of the brand colour with white type. The logo, a one-line promise and the social marks sit on the left; three link columns sit far to the right, leaving the middle empty. A hairline separates the legal links and the company line, and the small print runs underneath. It is the plain, complete footer: it holds a lot of links and legal text without a giant name or a picture.</p>
+  <ul class="spec__facts"><li>footer <b>611px</b>, <b>120px</b> margins</li><li>logo <b>167 × 56</b></li><li>columns at <b>822 / 1051 / 1221px</b></li><li>links <b>15px</b>, <b>28.4px</b> apart; headings <b>13px</b> medium at <b>85%</b></li><li>legal row <b>411px</b> down, hairline at <b>20%</b>, <b>32px</b> padding</li><li>small print <b>12/19.5px</b>, <b>1024px</b> wide</li></ul>
+  <p class="spec__note"><b>Motion.</b> None on the way in. Under the pointer a link fades to 70% white in 0.15s, a social mark brightens, and the logo dips to 80%.</p>
+  <p class="spec__warn">The colour is the client's primary colour, and white type on it must pass contrast: check it before choosing this. A pale brand colour takes dark type and loses most of the effect. The social marks are stand-ins.</p>
+  <div class="stage" style="aspect-ratio: 1440 / 611"><div class="fb-word"><b data-brand data-fit>Company</b></div><p class="fb-tag">The promise, in one line.</p><div class="fb-social"><i></i><i></i><i></i></div><div class="fb-col" style="left: calc(822 * var(--u))"><h4>Product</h4><span>Features</span><span>Use cases</span><span>Pricing</span><span>Changelog</span></div><div class="fb-col" style="left: calc(1051 * var(--u))"><h4>Company</h4><span>About</span><span>Blog</span><span>Careers</span><span>Contact</span></div><div class="fb-col" style="left: calc(1221 * var(--u))"><h4>Connect</h4><span>LinkedIn</span><span>X</span><span>GitHub</span></div><div class="fb-row"><span>Terms</span><span>Privacy</span><span>Compliance</span><span><i data-brand style="font: inherit">Company</i>, 2026</span></div><p class="fb-fine">The small print the client's lawyers require goes here, in up to four lines. It is set small but stays readable, and it is the last thing on the page.</p></div>
 </section>
-<section class="item" id="getnudge-info">
-  <div class="meta"><span class="n">08</span><span class="name">getnudge-info</span>
-    <a href="https://getnudge.info/" target="_blank" rel="noopener">live site &rarr;</a>
-    <span class="box">1440x1707</span></div>
-  <iframe data-src="clones/getnudge-info.html" title="getnudge-info footer" scrolling="no"
-          style="height:1707px"></iframe>
+
+<!-- 08 -->
+<section class="spec" data-f="cards">
+  <div class="spec__head"><span class="spec__n">08</span><h2 class="spec__name">Two cards</h2>
+    <span class="spec__src">measured on <a href="https://www.withotter.com/">withotter.com</a></span></div>
+  <p class="spec__note">The footer is two rounded cards on the page ground. The narrow one on the left is dark and repeats the offer: a short heading, two lines and the button, with one soft shape from the brand behind them. The wide one on the right is white and nearly empty: the logo in the top corner on a patch of colour, and the legal links along its bottom edge. For a small site with few pages, it closes the page without pretending there is a sitemap.</p>
+  <ul class="spec__facts"><li>footer <b>574px</b>, <b>80px</b> above the cards</li><li>left card <b>392 × 446</b>, right card <b>864 × 446</b>, <b>40px</b> apart</li><li>corners <b>24px</b>, padding <b>40px</b></li><li>heading <b>40/44px</b> semibold, lines <b>20/30px</b></li><li>button <b>131 × 46</b></li><li>legal <b>16/24px</b> medium</li></ul>
+  <p class="spec__note"><b>Motion.</b> None on the way in. Under the pointer the button swaps to a pale ground with dark text in 0.3s.</p>
+  <p class="spec__warn">The two soft shapes are the brand's own shapes on the source; here they are plain stand-ins, so draw the client's. The left card's edges are worked out from its text and the gap, not read directly. If the site has more than five or six pages, the white card should carry link columns.</p>
+  <div class="stage" style="aspect-ratio: 1440 / 574"><div class="fk-a"><h4>The offer, said once more</h4><p>Two lines on what the reader gets if they start now.</p><span>Get started</span></div><div class="fk-b"><div class="fk-word"><b data-brand data-fit>Company</b></div><p class="fk-legal"><span>Terms of use</span><span>Privacy policy</span><span>© 2026 <i data-brand style="font: inherit">Company</i> Ltd.</span></p></div></div>
 </section>
-<section class="item" id="good-fella-com">
-  <div class="meta"><span class="n">09</span><span class="name">good-fella-com</span>
-    <a href="https://good-fella.com/" target="_blank" rel="noopener">live site &rarr;</a>
-    <span class="box">1440x1000</span></div>
-  <iframe data-src="clones/good-fella-com.html" title="good-fella-com footer" scrolling="no"
-          style="height:1000px"></iframe>
+
+<div class="group">
+  <h2>The closing scene</h2>
+  <p>The last call to action and the footer treated as one scene. It pairs with the rising arc on the section bench.</p>
+</div>
+
+<!-- 09 -->
+<section class="spec" data-close data-needs="art">
+  <div class="spec__head"><span class="spec__n">09</span><h2 class="spec__name">Hanging arc into an illustrated close</h2>
+    <span class="spec__src">measured on <a href="https://corridoradvisors.com/">corridoradvisors.com</a></span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">The page ends on one full picture. The last ordinary section does not stop on a line: it hangs down into
+  the picture as a wide soft dome with a glow of the picture's colours along its rim. It is specimen 16's arc turned
+  upside down and made taller. Over the picture sit the closing headline and the button, and the footer is not a
+  band: it is a small rounded card floating near the bottom of the picture. Use it with 16 as a pair, so the page
+  opens and closes on the same gesture.</p>
+  <ul class="spec__facts"><li>the same arc, <b>flipped</b>, box <b>800px</b> tall</li><li>tips <b>72° → 0°</b> over about <b>990px</b> of scroll, stretches to <b>1.15</b></li>
+    <li>arc starts <b>500px</b> above the closing section</li><li>closing section <b>1350px</b> tall; headline <b>480px</b> down</li>
+    <li>footer card <b>80px</b> in from each side, <b>171px</b> tall, <b>24px</b> off the bottom, corners <b>12px</b></li></ul>
+  <p class="spec__warn">On Corridor the lower <b>820px</b> of the picture is an <b>8-second looping video</b> (clouds drift, birds cross),
+  faded in at its top edge. That is commissioned artwork; the picture here is a flat stand-in, so load a real one
+  with the link above the stage. The glow colours are taken from the top edge of the picture by the same rule as
+  specimen 16; Corridor's own are #1acddd and #7fd8e0. A still illustration works; the video is what makes theirs
+  feel alive, and it is the costly part.</p>
+  <div class="cl-pick"><span>Closing art:</span><button class="spec__btn" type="button" data-art="sky" aria-pressed="true">Sky</button><button class="spec__btn" type="button" data-art="night" aria-pressed="false">Night</button><button class="spec__btn" type="button" data-art="sand" aria-pressed="false">Sand</button><label>Try your own picture<input type="file" accept="image/*" data-art-file></label></div>
+  <div class="stage"><div class="cl-scroll" tabindex="0" aria-label="The last section and the closing scene, scroll to change">
+    <div class="cl-last"><h3>The last ordinary section</h3><p>Its colour is the colour of the dome that hangs into the closing picture.</p></div>
+    <div class="cl-end"><canvas class="cl-art" width="720" height="675" aria-hidden="true"></canvas>
+      <div class="cl-fade"><div class="cl-box"><i></i><i></i><i></i></div></div>
+      <h3>The closing line</h3><p>One sentence, then the button.</p><span class="cl-cta">The main action</span><span class="cl-slot">Full illustration, photo or looping video</span>
+      <div class="cl-card"><div><b>Logo</b><br><span>One line about the company.</span></div><nav><span>Features</span><span>Use cases</span><span>Blog</span><span class="go">The main action</span></nav></div>
+    </div>
+  </div><span class="hint">Press Play, or scroll inside the stage</span></div>
 </section>
-<section class="item" id="joinarlo-com">
-  <div class="meta"><span class="n">10</span><span class="name">joinarlo-com</span>
-    <a href="https://www.joinarlo.com/" target="_blank" rel="noopener">live site &rarr;</a>
-    <span class="box">1376x701</span></div>
-  <iframe data-src="clones/joinarlo-com.html" title="joinarlo-com footer" scrolling="no"
-          style="height:701px"></iframe>
+
+</main>
+
+<section class="prov">
+  <h2>Where each number comes from</h2>
+  <table><tbody>
+      <tr><td>01 Name edge to edge</td><td>footer 925px, black; label bars 333 × 23 at x 36 / 381 / 726 / 1071, y 18, Geist Mono 12px capitals; links 14/19.6px from y 56, 30.6px apart; status 16/22.4px rgb(25,231,110) at y 489; name image 1368 × 335 at 36,526 with a 1px rgb(50,52,50) top border and 24px padding; last line 16px rgb(87,93,86) at y 891</td><td>baseten.co, element boxes and computed styles at 1440 × 900</td></tr>
+      <tr><td>02 Name cut by the page edge</td><td>footer 506px, rgb(255,234,223) under a rgb(25,24,26) page; logo x 160; columns x 620 / 793 / 1018 / 1191, headings 14/19.6px at 50%, links 28px apart; copyright at y 277, legal links at y 310; name mask 660 × 264 at 620,277, so 35px falls below the footer</td><td>getmitra.com, same method. The scene above is a film; its height here (420px) is read from stills</td></tr>
+      <tr><td>03 Ghost name</td><td>footer 900px, rgb(20,19,20), 48px top padding; name SVG 1376 × 250 at 32,649, opacity .1; copyright block 16/24px rgb(129,128,129) centred from y 472; centre links Geist Mono 15.7px capitals 32px apart; side columns 332px at x 32 and x 1076</td><td>good-fella.com, same method. Field heights are read from stills</td></tr>
+      <tr><td>04 Name above an illustrated foot</td><td>links Inter 14/20px weight 500 rgb(111,108,91), 32px apart, columns 195px at x 403 / 622 / 842 / 1061; name SVG 1072 × 370 at x 184; legal line 14px rgb(169,165,147), 64px under the name; four tree images 900 × 379, overlapping, their tops 90 to 160px under the legal line</td><td>getnudge.info, same method. Ground colours are read from stills</td></tr>
+      <tr><td>05 Ruled frame</td><td>faces 48px at x 66, overlapping 10px; closing line 48/57.6px −1.44px, 439px wide, 70px under the faces' top; links 16px in columns of 242px at x 581 / 844 / 1108, rows 41px apart; name SVG 761 × 304 at x 66, 161px under the first link row; social marks 32px at x 1297 and x 1344; rights 12/15.6px capitals spaced 1.2px</td><td>joinarlo.com, same method. <b>Frame line positions are read from stills</b></td></tr>
+      <tr><td>06 Index</td><td>footer 648px, 1px top rule at 20% black, 40px padding; name image 340 × 118 at 40,42; motto 14/16.8px capitals at 722,42; seal 66px at 721,99; four columns of 337px at x 40 / 381 / 722 / 1063, headings at y 363 (21px box), links 10/10px capitals spaced 1px from y 404, 14px apart; rights at y 598</td><td>39-bc.com, same method</td></tr>
+      <tr><td>07 Colour slab</td><td>footer 611px, rgb(188,40,35); logo 167 × 56 at 120,80; promise 15/24.4px at y 167, 85% white; columns x 822 / 1051 / 1221, headings 13/16.25px weight 500 spaced .325px, links 15px, 28.4px apart from y 104; legal row at y 411, 85px, 1px top border at 20% white, 32px padding; small print 12/19.5px, 1024px wide, from y 496</td><td>baba.com, same method. Social marks' position is read from stills</td></tr>
+      <tr><td>08 Two cards</td><td>footer 574px, rgb(248,246,245); right card 864 × 446 at 504,80, white, radius 24px, padding 40px; logo 128 × 44 at 1200,120; legal 16/24px weight 500 at y 462; left card text at x 112: heading 40/44px weight 600, lines 20/30px, button 131 × 46; left card rgb(0,55,62)</td><td>withotter.com, same method. <b>The left card's box (392 × 446 at 72,80) is worked out</b> from its text inset and the gap</td></tr>
+      <tr><td>01 02 06 07 08, link hover</td><td>01 opacity 1 → .6, 0.2s. 02 colour to 50%, 0.4s cubic-bezier(0.44, 0, 0.56, 1). 06 opacity 1 → .6, 0.3s cubic-bezier(0.4, 0, 0.2, 1). 07 colour to 70% white, social ground 12% → 20% white, logo to 80%, all 0.15s cubic-bezier(0.4, 0, 0.2, 1). 08 button ground to rgb(251,211,182) and text to rgb(0,55,62), 0.3s cubic-bezier(0.165, 0.84, 0.44, 1)</td><td>computed styles before and after a real pointer hover on each live footer. A frame-by-frame recorder found <b>no entrance motion</b> on these five</td></tr>
+      <tr><td>03 motion</td><td>footer translateY −180px → 0 and top row opacity 0 → 1, both linear over the 900px of scroll in which the footer enters (−167.9 / .07 at 60px, −95.9 / .47 at 420px, −11.9 / .93 at 840px); nine letters, translateY(110%) → 0, 1.4s cubic-bezier(0.16, 1, 0.3, 1), delays 0 to 0.4s in steps of 0.05s, in a clipped box; status squares 8px, opacity 1 → .4 → 1, 2s ease-in-out, endless; link text cleared then retyped, one letter about every 115ms, repeating after about 0.5s</td><td>good-fella.com, inline styles every 60px of scroll, the SVG's own keyframes, and a frame log of the hover. <b>Ours:</b> the letters wait for the name to be in view. <b>Seen, not measured, not built:</b> the sign-off lines rising out of a mask, the subscribe button's arrow box widening</td></tr>
+      <tr><td>04 motion</td><td>logo and legal row translateY 20px → 0 with opacity 0 → 1; four copies of one 900 × 379 picture at x −300 / 300 / 1000 / 1140, tops 120 / 100 / 80 / 100; over the last 410px of scroll the second moves −110 → −29.9px, the third −100 → +37.9px, the first and fourth 0 → +21.9px starting about 130px later; link colour rgb(111,108,91) → rgb(38,37,30), 0.15s cubic-bezier(0.4, 0, 0.2, 1)</td><td>getnudge.info, inline styles every 60px of scroll and a frame log. <b>The rise is about 0.5s, read from the frame log; its easing is not measured</b></td></tr>
+      <tr><td>05 motion</td><td>footer wrapper position sticky, bottom 0, z-index 0, under a main with z-index 1: the footer's top stays at 167px while the page's bottom edge travels up the screen; link colour rgb(48,113,93) → rgb(0,182,132), instant; arrow 8px box, old arrow translateY 0 → −10px and opacity 1 → 0, new arrow +10px → 0 and 0 → 1, 0.3s cubic-bezier(0.215, 0.61, 0.355, 1); social marks scale 1.05, same curve</td><td>joinarlo.com, computed styles, positions every 150px of scroll and a frame log of the hover</td></tr>
+      <tr><td>Closing scene, the arc</td><td>the hero arc's box under scaleY(-1), 800px tall, in a 1300px region that starts 500px above the closing section; rotateX 65.5° / 43.3° / 19.4° / 0.2° at 8600 / 8900 / 9200 / 9500px of page scroll (about 990px in all); scaleY 1 → 1.15; glows #1acddd and #7fd8e0</td><td>corridoradvisors.com, inline styles read on the live page every 150px of scroll</td></tr>
+      <tr><td>Closing scene, layout</td><td>section 1350px; headline 480px down; footer card 1280 × 171 at 80px in, 24px off the bottom, radius 12px, shadow 0 4px 4px rgba(0,0,0,.15); the lower 820px is an 8s looping video masked in from 10% to 25%</td><td>corridoradvisors.com, live page at 1440 × 900. The video is <b>not built</b></td></tr>
+      <tr><td>Closing scene, glow from the picture</td><td>hue of the top 10% of the art, and of the next 20% a little lighter</td><td><b>Ours</b>, the rule from specimen 16 turned to the top edge</td></tr>
+  </tbody></table>
 </section>
-<section class="item" id="leedlime-com">
-  <div class="meta"><span class="n">11</span><span class="name">leedlime-com</span>
-    <a href="https://leedlime.com/" target="_blank" rel="noopener">live site &rarr;</a>
-    <span class="box">1238x860</span></div>
-  <iframe data-src="clones/leedlime-com.html" title="leedlime-com footer" scrolling="no"
-          style="height:860px"></iframe>
-</section>
-<section class="item" id="luffu-com">
-  <div class="meta"><span class="n">12</span><span class="name">luffu-com</span>
-    <a href="https://luffu.com/" target="_blank" rel="noopener">live site &rarr;</a>
-    <span class="box">1440x793</span></div>
-  <iframe data-src="clones/luffu-com.html" title="luffu-com footer" scrolling="no"
-          style="height:793px"></iframe>
-</section>
-<section class="item" id="pengon-dev">
-  <div class="meta"><span class="n">13</span><span class="name">pengon-dev</span>
-    <a href="https://pengon.dev/" target="_blank" rel="noopener">live site &rarr;</a>
-    <span class="box">1440x755</span></div>
-  <iframe data-src="clones/pengon-dev.html" title="pengon-dev footer" scrolling="no"
-          style="height:755px"></iframe>
-</section>
-<section class="item" id="vansita-design">
-  <div class="meta"><span class="n">14</span><span class="name">vansita-design</span>
-    <a href="https://vansita.design/" target="_blank" rel="noopener">live site &rarr;</a>
-    <span class="box">1440x662</span></div>
-  <iframe data-src="clones/vansita-design.html" title="vansita-design footer" scrolling="no"
-          style="height:662px"></iframe>
-</section>
-<section class="item" id="withotter-com">
-  <div class="meta"><span class="n">15</span><span class="name">withotter-com</span>
-    <a href="https://withotter.com/" target="_blank" rel="noopener">live site &rarr;</a>
-    <span class="box">1440x574</span></div>
-  <iframe data-src="clones/withotter-com.html" title="withotter-com footer" scrolling="no"
-          style="height:574px"></iframe>
-</section>
+
+</div>
 <script>
-  const TOKENS = ["--ground", "--ground-2", "--ink", "--ink-2", "--line", "--accent", "--sans", "--display"];
-  const frames = [...document.querySelectorAll("iframe")];
+(function () {
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function rate() { return parseFloat(root.style.getPropertyValue('--speed')) || 1; }
+  var speed = document.getElementById('speed'), out = document.getElementById('speedOut');
+  speed.addEventListener('input', function () { root.style.setProperty('--speed', (1 / speed.value).toFixed(3)); out.textContent = speed.value + '×'; });
 
-  // Load each clone at a fresh address. The filename never changes, so a
-  // browser keeps serving the copy it cached the first time — which is why a
-  // rebuilt clone looked identical for a whole session while every check,
-  // which added its own ?v=, read the new file. The page must bust its own
-  // cache or the person is looking at history.
-  const stamp = Date.now();
-  frames.forEach((f) => {
-    const src = f.getAttribute("data-src");
-    if (src) f.setAttribute("src", src + "?v=" + stamp);
-  });
-
-  const readTokens = () => {
-    const t = {};
-    TOKENS.forEach((name) => {
-      const el = document.querySelector('[data-token="' + name + '"][type="text"]')
-              || document.querySelector('[data-token="' + name + '"]');
-      if (el) t[name] = el.value;
+  /* the name fills its box by width; if that would make it taller than the box, the height wins. Never cropped by this. */
+  function fit() {
+    document.querySelectorAll('[data-fit]').forEach(function (el) {
+      var box = el.parentElement, cs = getComputedStyle(box);
+      var w = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), h = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      el.style.fontSize = '100px';
+      var r = el.getBoundingClientRect(); if (!r.width) return;
+      el.style.fontSize = (100 * Math.min(w / r.width, el.hasAttribute('data-fit-h') ? 99 : h / r.height)).toFixed(2) + 'px';
     });
-    return t;
-  };
+  }
 
-  const brand = () => {
-    const company = document.getElementById("company").value || "Company";
-    // The domain follows the name. A footer still showing someone else's
-    // address would be the loudest leak on the page.
-    const domain = company.toLowerCase().replace(/[^a-z0-9]+/g, "-")
-                          .replace(/^-|-$/g, "") + ".com";
-    return { company: company, domain: domain,
-             tagline: document.getElementById("tagline").value || "",
-             tokens: readTokens() };
-  };
+  function c01(x) { return Math.max(0, Math.min(1, x)); }
+  /* 03 — the name is split so each letter can rise by itself; done again whenever the name changes */
+  function letters() {
+    document.querySelectorAll('[data-letters]').forEach(function (el) {
+      var t = el.textContent; el.textContent = '';
+      Array.from(t).forEach(function (ch, i) { var l = document.createElement('i'); l.textContent = ch; l.style.setProperty('--i', i); el.appendChild(l); });
+    });
+  }
+  letters();
+  var brand = document.getElementById('brand');
+  brand.addEventListener('input', function () {
+    var name = brand.value.trim() || 'Company';
+    document.querySelectorAll('[data-brand]').forEach(function (el) { el.textContent = name; });
+    letters(); fit();
+  });
+  window.addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  fit();
 
-  const apply = (frame) => {
-    try {
-      const w = frame.contentWindow;
-      if (w && typeof w.applyBrand === "function") w.applyBrand(brand());
-    } catch (e) { /* still loading; its own load handler will brand it */ }
-  };
-
-  const fit = (frame) => {
-    try {
-      const d = frame.contentDocument;
-      if (!d || !d.body) return;
-      // Measure the document rather than bake a height in: a footer's height
-      // moves with the name length and the viewport, and a stale number clips it.
-      const h = Math.max(d.body.scrollHeight, d.documentElement.scrollHeight);
-      if (h > 40) frame.style.height = h + "px";
-    } catch (e) { /* same-origin here, so this should not happen */ }
-  };
-
-  const refresh = () => frames.forEach((f) => { apply(f); setTimeout(() => fit(f), 60); });
-
-  frames.forEach((f) => {
-    f.addEventListener("load", () => { apply(f); fit(f); setTimeout(() => fit(f), 400); });
-    try {
-      if (f.contentDocument && f.contentDocument.readyState === "complete") { apply(f); fit(f); }
-    } catch (e) { /* not ready yet */ }
+  document.querySelectorAll('[data-slot-file]').forEach(function (input) {
+    input.addEventListener('change', function () {
+      var file = input.files[0]; if (!file) return;
+      input.closest('.spec').style.setProperty('--pic', 'url("' + URL.createObjectURL(file) + '")');   // stays in this browser
+    });
   });
 
-  document.getElementById("panel").addEventListener("input", (e) => {
-    const el = e.target;
-    const name = el.dataset ? el.dataset.token : null;
-    if (name) {
-      // Keep the swatch and the hex field in step, whichever one was touched.
-      document.querySelectorAll('[data-token="' + name + '"]').forEach((twin) => {
-        if (twin !== el && twin.value !== el.value) twin.value = el.value;
-      });
+  /* 03 — a link types itself again while the pointer is on it */
+  document.querySelectorAll('[data-retype]').forEach(function (el) {
+    var text = el.textContent, timer = 0;
+    el.innerHTML = '<i class="rt"><i></i><i></i></i>';
+    var ghost = el.firstChild.firstChild, live = el.firstChild.lastChild; ghost.textContent = live.textContent = text;
+    function stop() { clearTimeout(timer); timer = 0; live.textContent = text; }
+    function type(n) { live.textContent = text.slice(0, n); timer = setTimeout(function () { type(n < text.length ? n + 1 : 0); }, (n < text.length ? 115 : 500) * rate()); }
+    el.addEventListener('mouseenter', function () { if (!reduce && !timer) type(0); });
+    el.addEventListener('mouseleave', stop);
+  });
+
+  /* 03 04 05 — footers that arrive. The stage is one screen; the scroll inside it drives the motion. */
+  document.querySelectorAll('[data-enter]').forEach(function (spec) {
+    var kind = spec.getAttribute('data-f'), stage = spec.querySelector('.stage'), sc = spec.querySelector('.fm-scroll'), foot = spec.querySelector('.fm-foot');
+    var inner = spec.querySelector('.fg-in'), hills = spec.querySelectorAll('.fs-art i'), rise = spec.querySelectorAll('.fs-word, .fs-legal');
+    var cur = 0, raf = 0, run = 0;
+    spec.classList.add('is-live');
+    function ty(v) { return 'translateY(calc(' + v.toFixed(2) + ' * var(--u)))'; }
+    function paint() {
+      var k = stage.clientWidth / 1440, top = foot.offsetTop / k, max = (sc.scrollHeight - sc.clientHeight) / k, S = reduce ? max : cur;
+      if (kind === 'ghost') {
+        var p = c01((S + 900 - top) / 900);
+        foot.style.transform = ty(-180 * (1 - p)); inner.style.opacity = p.toFixed(3);
+        foot.classList.toggle('is-name', S + 900 > top + 649 + 80);
+      }
+      if (kind === 'scene') {
+        var d = Math.max(0, Math.min(410, S - (max - 410)));
+        hills[0].style.transform = hills[3].style.transform = ty(Math.max(0, 0.078 * (d - 129)));
+        hills[1].style.transform = ty(-110 + 0.195 * d); hills[2].style.transform = ty(-100 + 0.336 * d);
+        rise.forEach(function (el) { el.classList.toggle('is-in', S + 900 > top + el.offsetTop / k + 60); });
+      }
     }
-    refresh();
+    function frame() { var t = sc.scrollTop / (stage.clientWidth / 1440); cur = Math.abs(t - cur) < 0.5 ? t : cur + (t - cur) * 0.16; paint(); raf = cur === t ? 0 : requestAnimationFrame(frame); }
+    function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+    sc.addEventListener('scroll', function () { if (sc.scrollTop > 4) stage.classList.add('is-used'); kick(); }, { passive: true });
+    window.addEventListener('resize', kick); paint();
+    function play() {
+      var id = ++run, max = sc.scrollHeight - sc.clientHeight, t0 = null, dur = 3600 * rate();
+      if (reduce) { sc.scrollTop = max; return; }
+      sc.scrollTop = 0;
+      requestAnimationFrame(function step(t) { if (id !== run) return; if (t0 === null) t0 = t; var q = Math.min(1, (t - t0) / dur); sc.scrollTop = max * q; if (q < 1) requestAnimationFrame(step); });
+    }
+    spec.querySelector('[data-autoplay]').addEventListener('click', play);
+    ['wheel', 'touchstart', 'pointerdown'].forEach(function (e) { sc.addEventListener(e, function () { run++; }, { passive: true }); });
+    if ('IntersectionObserver' in window) {                    // plays once by itself the first time it is on screen
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); play(); } }, { threshold: 0.6 });
+      io.observe(stage);
+    }
   });
-  window.addEventListener("resize", () => frames.forEach(fit));
-  refresh();
+
+  /* 21 — the closing scene: specimen 16's arc flipped, with the glow read from the top edge of the picture */
+  document.querySelectorAll('[data-close]').forEach(function (spec) {
+    var sc = spec.querySelector('.cl-scroll'), box = spec.querySelector('.cl-box'), stage = spec.querySelector('.stage'), end = spec.querySelector('.cl-end');
+    var cv = spec.querySelector('.cl-art'), ctx = cv.getContext('2d', { willReadFrequently: true }), cur = 0, raf = 0, run = 0;
+    var ART = { sky: ['#1a9fd0', '#59bfe0', '#f0c9a0', '#c8643c'], night: ['#1c2450', '#3a3f86', '#7a4f9a', '#2a1f3a'], sand: ['#e0a04a', '#f0c880', '#d9b98a', '#8a5a34'] };
+    function target() { var u = stage.clientWidth / 1440; return Math.max(0, Math.min(1, (sc.scrollTop / u + 928 - (end.offsetTop / u - 500)) / 993)); }
+    function paint() { box.style.transform = 'scaleY(' + (1 + 0.15 * cur).toFixed(4) + ') rotateX(' + (72 * (1 - cur)).toFixed(2) + 'deg)'; }
+    function frame() { var t = target(); cur = reduce || Math.abs(t - cur) < 0.001 ? t : cur + (t - cur) * 0.16; paint(); raf = cur === t ? 0 : requestAnimationFrame(frame); }
+    function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+    sc.addEventListener('scroll', kick, { passive: true }); window.addEventListener('resize', kick); paint();
+    function tint(y0, y1, turn) {                              // hue of a slice of the art, at 50% lightness
+      var d = ctx.getImageData(0, Math.floor(cv.height * y0), cv.width, Math.floor(cv.height * (y1 - y0))).data, r = 0, g = 0, b = 0, n = d.length / 4;
+      for (var i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+      r /= n * 255; g /= n * 255; b /= n * 255;
+      var mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, dl = mx - mn, h = 0, sat = dl ? dl / (1 - Math.abs(2 * l - 1)) : 0;
+      if (dl) h = mx === r ? ((g - b) / dl) % 6 : mx === g ? (b - r) / dl + 2 : (r - g) / dl + 4;
+      return 'hsl(' + Math.round((h * 60 + 360 + turn) % 360) + ' ' + Math.round(Math.max(0.45, Math.min(0.8, sat)) * 100) + '% ' + (turn ? 68 : 50) + '%)';
+    }
+    function read() { spec.style.setProperty('--g1', tint(0, 0.1, 0)); spec.style.setProperty('--g2', tint(0.1, 0.3, 0.001)); }
+    function flat(name) {
+      var st = ART[name], gr = ctx.createLinearGradient(0, 0, 0, cv.height);
+      gr.addColorStop(0, st[0]); gr.addColorStop(0.45, st[1]); gr.addColorStop(0.72, st[2]); gr.addColorStop(0.8, st[3]); gr.addColorStop(1, st[3]);
+      ctx.fillStyle = gr; ctx.fillRect(0, 0, cv.width, cv.height); read();
+      spec.querySelectorAll('[data-art]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-art') === name)); });
+      spec.querySelector('.cl-slot').hidden = false;
+    }
+    spec.querySelectorAll('[data-art]').forEach(function (b) { b.addEventListener('click', function () { flat(b.getAttribute('data-art')); }); });
+    spec.querySelector('[data-art-file]').addEventListener('change', function (e) {
+      var file = e.target.files[0]; if (!file) return;
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function () {
+        var k = Math.max(cv.width / img.width, cv.height / img.height), w = img.width * k, h = img.height * k;
+        ctx.drawImage(img, (cv.width - w) / 2, cv.height - h, w, h); URL.revokeObjectURL(url); read();
+        spec.querySelectorAll('[data-art]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+        spec.querySelector('.cl-slot').hidden = true;
+      };
+      img.src = url;
+    });
+    flat('sky');
+    spec.querySelector('[data-autoplay]').addEventListener('click', function () {
+      var id = ++run, max = sc.scrollHeight - sc.clientHeight, t0 = null, dur = 6000 * rate();
+      sc.scrollTop = 0;
+      requestAnimationFrame(function step(t) { if (id !== run) return; if (t0 === null) t0 = t; var q = Math.min(1, (t - t0) / dur); sc.scrollTop = max * q; if (q < 1) requestAnimationFrame(step); });
+    });
+    sc.addEventListener('wheel', function () { run++; }, { passive: true });
+  });
+})();
 </script>
-</body></html>
+</body>
+</html>
