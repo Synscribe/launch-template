@@ -69,6 +69,13 @@ if g and max(g) < 24:
     soft.append(f"ground is near-pure-black ({ground}) — the default dark AI reaches for; check it's a decision, not a reflex")
 if carry == "type" and mshare < 0.12:
     soft.append(f"type carries the page with almost no imagery (media {mshare:.0%}) — legitimate for an authority play, but it is also the AI default; confirm it's intentional and the type is genuinely well set")
+# metronomic rhythm: no section dominates. A real page has a towering hero or a
+# full-bleed break; an even stack of same-height sections reads as generated.
+hs = sorted(s.get("h", 0) for s in secs if s.get("h"))
+if len(hs) >= 4:
+    med = hs[len(hs)//2]
+    if med and max(hs) < med * 1.6:
+        soft.append(f"metronomic rhythm — tallest section is only {max(hs)/med:.1f}× the median; nothing dominates. A designed page has a towering hero or a full-bleed break, not an even stack")
 
 print(f"\nAI-tell scan — {url}")
 print(f"  measured: {nsec} sections, {distinct} distinct, dominant {dom:.0%}, columns {min(cols)}-{max(cols)}, "

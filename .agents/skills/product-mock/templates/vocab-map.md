@@ -13,10 +13,18 @@ filled. The order is linear — decision-path → **this** → directions → pi
 
 ## 1. The ground — image or non-image (decide FIRST)
 
-- **Decision:** `<IMAGE | NON-IMAGE>` → `ground: <photo | illustration | treated-photo | canvas | null>`
+- **Decision:** `<IMAGE | NON-IMAGE>` → `ground: <photo | illustration | treated-photo | canvas/interactive>`
+- **There is NO null ground. Ever.** (founder, 23 Dec) "Non-image" means **no
+  photo** — it does NOT mean no visual. A non-image direction still has a real,
+  built ground: an **illustration**, a **treated-photo**, or a **canvas/interactive
+  shader** (`interactive-grounds.md`). A plain typographic page on flat paper is
+  the blandest possible output and reads as AI — that is the exact mistake that
+  made the Accend directions generic (ground was collapsed to null, media 0%,
+  nothing real to look at). If you catch yourself choosing "no visual", you have
+  not finished the decision — pick the built ground.
 - **Why, from decision-path:** `<is the image the story — a character spend worth
   the one deviation — or does the character come from type + structure, making a
-  photo generic stock that wastes it?>`
+  photo generic stock that wastes it? Either way the ground is BUILT, never empty.>`
 - Source: `decision-path.md` §"what the devices must do" + `jaz-taste-and-type.md`
   rule 10 (art-as-ground). If IMAGE → the prompt is produced per
   `references/image-prompts.md` at Stage 3; if interactive → `interactive-grounds.md`.
@@ -51,15 +59,43 @@ what makes a dreamy *painting* unmistakable from a sepia *engraving*. One is a
 Painting, the other an Engraving; "a bento grid" is neither. Name the craft and the
 register, or it is not a vocabulary.
 
-**Non-image has the same test.** If the ground is `null`, the character still lands
-on a named technique — a built signature with a craft of its own (tenebrism,
-blueprint, data-engraving, a halftone) — AND it must **mean something to the buyer**:
-it shows the product's value legibly (an org as a spans-and-layers tree, not an
-abstract dot-field), ambient-animated by default, not hover-gated. "Non-image +
-plain ground + a layout" is the reskin this file exists to stop.
+**Non-image has the same test.** A non-image ground is still a **built ground**
+(illustration, treated-photo, or canvas/shader) — never empty. The character lands
+on a named technique with a craft of its own (tenebrism, blueprint, data-engraving,
+a halftone, a shader field) — AND it must **mean something to the buyer**: it shows
+the product's value legibly (an org as a spans-and-layers tree, or a document
+resolving into a clean source-linked spread — not an abstract dot-field),
+ambient-animated by default, not hover-gated. "Non-image + plain flat ground + a
+layout" is exactly the reskin this file exists to stop, and it has no null escape:
+there is always a built ground.
+
+## 2b. The per-direction LOOK spec — type, palette, ground (so directions build from a spec, not defaults)
+
+**This moved into Stage 2 (founder, 23 Dec):** the directions can't be "finished"
+if their type and palette only get decided in Stage 3 — that vacuum is what makes
+an agent reach for Fraunces / Space Grotesk / a flat ground (the Accend miss).
+Fill this before building each direction; Stage 3 **inherits and formalizes** these
+from the pick, it does not re-invent them.
+
+| Direction | Typeface (serif + sans, from `type-system.md` ONLY) | Weights (300–400, no bold) | Tracking (tightens with size — `jaz-taste-and-type.md` curve) | Ground colour + ink + ONE accent | Ground treatment (built — illustration / treated-photo / canvas-shader, never flat) | Hero signature object |
+|---|---|---|---|---|---|---|
+| A | `<e.g. Petrona + Inter>` | `<300/400>` | `<display −0.04em … body −0.019em>` | `<ground / ink / accent, provisional>` | `<the built ground>` | `<the one real thing the hero shows>` |
+| B | `<a DIFFERENT roster pairing — you may vary serif/sans across the 3>` | | | | | |
+| C | `<a DIFFERENT roster pairing>` | | | | | |
+
+Gated at build: `check-fonts.sh <url>` fails any direction using a face off the
+roster, a weight over 400, or a display size with no tightened tracking.
+`check-ai-tells.sh <url>` + the eye catch a flat ground and the cliché kit.
 
 ## 3. What this forbids
 
 - `<the anti-reference's look, from the competitor scan — so no direction drifts
   back into a reskin of it (e.g. "not plek's white-canvas / generic-blue /
   muted-lever analytics template")>`
+- **The AI starter-pack kit — forbidden on every direction** (these read as
+  generated even when the gates pass; it is the Accend miss): mono-uppercase
+  eyebrows over every heading; a left-headline + a little fake "product card"
+  hero; the generic 3-up stat/benefit row; a bento of rounded cards on grey; a
+  metronomic stack of same-height sections. A real direction has a **dominant
+  hero or a full-bleed break**, a **built ground**, and a signature that is the
+  **real product surface**, not a toy table.

@@ -41,7 +41,7 @@ echo
 
 # ---- brand/: the written decisions, from the templates -----------------------
 echo "brand/"
-for t in intake.md page-plan.md direction.md style-guide.md decision-path.md vocab-map.md ledger.md; do
+for t in intake.md research.md page-plan.md direction.md style-guide.md decision-path.md vocab-map.md design-system.md ledger.md; do
   if [ -e "$DEST/brand/$t" ]; then echo "  kept     $t (already there)"
   elif [ -e "$TPL/$t" ]; then cp "$TPL/$t" "$DEST/brand/$t"; echo "  written  $t"
   else echo "  MISSING  $t — no template in the skill"; fi

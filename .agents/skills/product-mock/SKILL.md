@@ -519,7 +519,11 @@ references are.
    before the founder sees anything.
    **Gates run before the founder sees a candidate, never after:**
    `verify-build.sh` + `scripts/detect.sh` + `check-composition.sh` +
-   `scripts/check-ai-tells.sh <url>` on every candidate. Showing an ungated
+   `scripts/check-fonts.sh <url>` + `scripts/check-ai-tells.sh <url>` on every
+   candidate. **Each direction is built from its `vocab-map.md` §2b look spec**
+   (roster face + weights + tracking + a built ground), so `check-fonts` passes —
+   building a direction with an ad-libbed face (Fraunces, Space Grotesk) or stock
+   weights is the Accend miss and this gate fails it. Showing an ungated
    candidate is how four rounds got rejected on the Altair dry run — and how all
    three Peekshifts candidates shipped one skeleton restyled. `check-ai-tells.sh`
    is the "does it look AI-made" scan (the measured tells scored against the
@@ -587,7 +591,16 @@ references are.
 
 
 
-## Stage 3 · Brand guide — measured, cited, tuned, baked
+## Stage 3 · Brand guide — INHERIT the pick, then formalize and tune (never invent)
+
+**Stage 3 does not invent the look.** The type (face + weights + tracking),
+palette (ground + ink + accent) and ground treatment were decided in Stage 2's
+`vocab-map.md` §2b and are already in the picked direction. Stage 3 **inherits
+those values** into `style-guide.md`, then formalizes the rest and tunes against
+the real page. If you find yourself choosing a face or a ground colour here, the
+Stage-2 spec was skipped — go back; inventing paint at Stage 3 is what left the
+directions built on defaults.
+
 
 3. **Write the style guide, then cite every number.** The numbers go into
    `brand/style-guide.md` first (start from `templates/style-guide.md` — every
