@@ -92,10 +92,18 @@ fi
 if filled "$B/style-guide.md"; then S_OK[3]=yes; S_WHY[3]="style-guide.md written"
 else S_OK[3]=no; S_WHY[3]="style-guide.md missing or still the template — values bake here, before any page"; fi
 
-# 4 — one token home.
-if [ -s "$DEST/system/tokens.css" ] || ls "$DEST"/**/tokens.css >/dev/null 2>&1; then
-  S_OK[4]=yes; S_WHY[4]="tokens.css present"
-else S_OK[4]=no; S_WHY[4]="no tokens.css — a page-scoped :root breeds mirrored hexes"; fi
+# 4 — the token home AND the component-system doc. Existence only: whether the
+#     system is actually BUILT (every component on /dev, boxes checked) is
+#     check-design-system.sh's verdict, not this one's.
+tok=no
+if [ -s "$DEST/system/tokens.css" ] || ls "$DEST"/**/tokens.css >/dev/null 2>&1; then tok=yes; fi
+if [ "$tok" = yes ] && written "$B/design-system.md"; then
+  S_OK[4]=yes; S_WHY[4]="tokens.css + design-system.md present (run check-design-system.sh for completeness — it, not this, is the verdict)"
+elif [ "$tok" != yes ]; then
+  S_OK[4]=no; S_WHY[4]="no tokens.css — a page-scoped :root breeds mirrored hexes"
+else
+  S_OK[4]=no; S_WHY[4]="brand/design-system.md missing or still the template — the component inventory + states are agreed here, before any page"
+fi
 
 # 5 — the page plan BEFORE the routes, and gates/ to check them with.
 pp_rows=0

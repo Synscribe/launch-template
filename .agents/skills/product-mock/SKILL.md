@@ -723,8 +723,14 @@ dependency. Build order is: category scan → style guide → pages.
 ## Stage 4 · The shared design system (from the second surface on)
 
 The style guide holds the client's values; the **design system** holds the components that
-consume them. Full doctrine with the kuote evidence: `references/design-system.md`. The
-short form, binding on every harness-built site:
+consume them. **Fill `brand/design-system.md` from `templates/design-system.md`** — the
+component inventory, the states each must define, the 3-tier token taxonomy, the patterns
+and the accessibility floor, with a `/dev` specimen per component. It is the field spec the
+build composes from; `scripts/check-design-system.sh <client-dir>` gates its completeness
+and **Stage 5 may not start until that passes** (the brand guide was fully templatised and
+the design system was prose — which is how a build invented four buttons and three card
+grammars route by route). Full doctrine with the kuote evidence: `references/design-system.md`.
+The short form, binding on every harness-built site:
 
 - **Any UI request starts at the client's design guide and shared components.** Compose
   from what exists; extend a shared component for a recurring need; update the guide page
@@ -779,6 +785,12 @@ shape before deciding what the items ARE to each other and the page spends
 itself making claims that are not true of its own content — most visibly when
 the shape contradicts the copy, as "Five pieces. Start with one." did by
 rendering 01–05 in order.
+
+**Before the first route, the design system must be built.** Run
+`scripts/check-design-system.sh <client-dir>`; a FAIL blocks the build — every
+component in `brand/design-system.md`'s inventory needs its `/dev` specimen and
+`tokens.css` every foundation category, because a build that invents components
+route by route is how one site shipped four buttons and three card grammars.
 
 So, per route, before building: write `brand/page-plan.md` from
 `templates/page-plan.md`. The argument first — proof may never appear before
