@@ -22,6 +22,10 @@ const page = await browser.getPage("composition");
 await page.setViewportSize({ width: 1440, height: 1000 });
 await page.goto(url, { waitUntil: "load", timeout: 60000 });
 await page.waitForTimeout(3000);
+// Wait for web fonts to actually load — otherwise the measured `face` is a
+// fallback and the face/type checks misfire non-deterministically (a direction
+// read as Petrona one run and Fraunces the next).
+try { await page.evaluate(() => (document.fonts && document.fonts.ready) || null); } catch (e) {}
 
 // Scroll the whole page first: lazy content and reveal-on-scroll sections
 // measure as empty otherwise, which reads as a simpler skeleton than the page

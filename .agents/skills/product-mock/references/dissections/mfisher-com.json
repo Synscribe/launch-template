@@ -1,0 +1,150 @@
+{
+ "url": "https://mfisher.com/",
+ "ground": "rgb(248, 244, 238)",
+ "h1": {
+  "fontFamily": "Plantin, serif",
+  "fontSize": "51px",
+  "fontWeight": "400",
+  "lineHeight": "normal",
+  "letterSpacing": "normal",
+  "color": "rgb(243, 239, 228)"
+ },
+ "h1text": "",
+ "h2": {
+  "fontFamily": "Plantin, serif",
+  "fontSize": "120px",
+  "fontWeight": "400",
+  "lineHeight": "120px",
+  "letterSpacing": "normal",
+  "color": "rgb(35, 21, 3)"
+ },
+ "families": [
+  [
+   "Plantin",
+   500
+  ]
+ ],
+ "weights": [
+  [
+   "400",
+   497
+  ],
+  [
+   "300",
+   3
+  ]
+ ],
+ "colors": [
+  [
+   "rgb(243, 239, 228)",
+   232
+  ],
+  [
+   "rgb(35, 21, 3)",
+   196
+  ],
+  [
+   "rgb(0, 0, 0)",
+   51
+  ],
+  [
+   "rgb(248, 244, 238)",
+   21
+  ]
+ ],
+ "sizes": [
+  [
+   "13.5px",
+   421
+  ],
+  [
+   "10px",
+   51
+  ],
+  [
+   "10.5px",
+   9
+  ],
+  [
+   "20px",
+   6
+  ],
+  [
+   "120px",
+   6
+  ],
+  [
+   "51px",
+   3
+  ],
+  [
+   "25.5px",
+   3
+  ],
+  [
+   "30px",
+   1
+  ]
+ ],
+ "keyframes": [],
+ "fontfaces": [
+  "Plantin w300",
+  "Plantin w400"
+ ],
+ "animations": [],
+ "transitions": [
+  [
+   "opacity | 0.3s | ease-out",
+   37
+  ],
+  [
+   "transform | 0.7s | cubic-bezier(0, 0, 0, 1)",
+   14
+  ],
+  [
+   "opacity | 1s | cubic-bezier(0.35, 0.17, 0.25, 1)",
+   5
+  ],
+  [
+   "border-bottom | 0.7s | cubic-bezier(0, 0, 0, 1)",
+   4
+  ],
+  [
+   "opacity | 0.7s | cubic-bezier(0, 0, 0, 1)",
+   3
+  ],
+  [
+   "opacity | 0.3s | ease",
+   2
+  ],
+  [
+   "opacity, visibility | 0.7s, 0.7s | cubic-bezier(0, 0, 0, 1), cubic-bezier(0, 0, 0, 1)",
+   1
+  ],
+  [
+   "color | 0.3s | ease-out",
+   1
+  ],
+  [
+   "opacity | 0.3s | cubic-bezier(0, 0, 0, 1)",
+   1
+  ],
+  [
+   "all | 0.7s | cubic-bezier(0.35, 0.17, 0.25, 1)",
+   1
+  ]
+ ],
+ "looping": [],
+ "willChange": 7,
+ "sticky": 0,
+ "sections": [
+  "0px/0px",
+  "0px/0px",
+  "0px/0px"
+ ],
+ "surfaces": [],
+ "docHeight": 7087,
+ "probed": 23,
+ "revealed": [],
+ "revealedCount": 0
+}

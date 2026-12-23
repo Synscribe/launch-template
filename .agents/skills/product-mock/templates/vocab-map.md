@@ -92,9 +92,18 @@ from the pick, it does not re-invent them.
 | B | `<a DIFFERENT roster pairing — you may vary serif/sans across the 3>` | | | | | |
 | C | `<a DIFFERENT roster pairing>` | | | | | |
 
+**The three rows MUST differ by material, not just by mood label** (founder, 23
+Dec — otherwise isolated builders each reach for the same default and you get one
+page three times): across A/B/C the **typeface must differ**, the **ground medium
+must differ** (e.g. one illustration, one treated-photo, one shader/canvas — never
+three of the same, never three flat), and the **hero signature must differ**. If
+two rows share face + ground medium, that is one direction twice — redo the row.
+
 Gated at build: `check-fonts.sh <url>` fails any direction using a face off the
 roster, a weight over 400, or a display size with no tightened tracking.
-`check-ai-tells.sh <url>` + the eye catch a flat ground and the cliché kit.
+`check-composition.sh` fails the SET if the directions don't differ (shared face,
+shared ground colour, or all-flat grounds). `check-ai-tells.sh <url>` + the eye
+catch a flat ground and the cliché kit.
 
 ## 3. What this forbids
 

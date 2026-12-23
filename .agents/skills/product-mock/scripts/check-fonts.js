@@ -8,6 +8,8 @@ const url = (await readFile("fonts-target.txt")).trim();
 const page = await browser.getPage("fonts");
 await page.goto(url, { waitUntil: "load", timeout: 60000 });
 await page.waitForTimeout(1500);
+// fonts must be loaded or every computed family reads as a fallback
+try { await page.evaluate(() => (document.fonts && document.fonts.ready) || null); } catch (e) {}
 
 const out = await page.evaluate(() => {
   // The roster (type-system.md). Match on the FIRST declared family, lowercased.

@@ -1,0 +1,148 @@
+{
+  "url": "https://mfisher.com/",
+  "pageWidth": 1440,
+  "height": 7187,
+  "ground": "rgb(248, 244, 238)",
+  "h1": "",
+  "face": "Plantin",
+  "sections": [
+    {
+      "i": 0,
+      "y": 326,
+      "h": 1000,
+      "colsMax": 3,
+      "colsMedian": 3,
+      "align": "R",
+      "com": 0.597,
+      "measure": null,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 2,
+      "heads": 0,
+      "display": 14,
+      "density": 26,
+      "look": {
+        "mShare": 1,
+        "ground": "image",
+        "bleed": "full",
+        "ui": 1,
+        "uiOver": true
+      },
+      "sig": "c3Rm2"
+    },
+    {
+      "i": 1,
+      "y": 1401,
+      "h": 1738,
+      "colsMax": 3,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.513,
+      "measure": null,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 10,
+      "heads": 1,
+      "display": 120,
+      "density": 5,
+      "look": {
+        "mShare": 1,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c2Cm3+"
+    },
+    {
+      "i": 2,
+      "y": 3303,
+      "h": 3373,
+      "colsMax": 2,
+      "colsMedian": 2,
+      "align": "R",
+      "com": 0.629,
+      "measure": null,
+      "rep": 3,
+      "repAxis": "v",
+      "media": 4,
+      "heads": 1,
+      "display": 120,
+      "density": 25,
+      "look": {
+        "mShare": 1,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c2Rr3vm3+"
+    },
+    {
+      "i": 3,
+      "y": 6736,
+      "h": 451,
+      "colsMax": 6,
+      "colsMedian": 4,
+      "align": "C",
+      "com": 0.492,
+      "measure": 43,
+      "rep": 3,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 0,
+      "display": 14,
+      "density": 135,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c4Cr3v"
+    }
+  ],
+  "droppedShort": 1,
+  "signatures": [
+    [
+      "c3Rm2",
+      1
+    ],
+    [
+      "c2Cm3+",
+      1
+    ],
+    [
+      "c2Rr3vm3+",
+      1
+    ],
+    [
+      "c4Cr3v",
+      1
+    ]
+  ],
+  "distinctSkeletons": 4,
+  "dominantShare": 0.25,
+  "sigSequence": "c3Rm2 c2Cm3+ c2Rr3vm3+ c4Cr3v",
+  "columnProfile": "3224",
+  "look": {
+    "carryGuess": "product-ui",
+    "why": "1 UI element(s), 1 section(s) with UI sitting over media — the product's own interface carries it",
+    "mediaShare": 0.75,
+    "mediaKinds": {
+      "vector": 2,
+      "raster": 16
+    },
+    "imageGroundSections": 1,
+    "fullBleedSections": 1,
+    "containedSections": 0,
+    "uiTotal": 1,
+    "uiOverlaySections": 1,
+    "displayMax": 120,
+    "dominantMedia": [
+      "https://www.datocms-assets.com/146860/1761523608-interior_0001_16x9.jpg?w=768&fm=webp&q=80"
+    ],
+    "note": "carryGuess is a signal-derived guess; photo-vs-illustration is not machine-decidable — judge dominantMedia by eye."
+  }
+}

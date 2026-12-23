@@ -214,10 +214,26 @@ if len(cands) > 1:
             fails.append(f"{len(who)} candidates open with the identical headline "
                          f"\"{text[:60]}…\" — the pick page reads as one page recoloured. "
                          f"A different document says it differently")
-    faces = {d.get("face") for d in cands.values() if d.get("face")}
-    if len(faces) == 1 and len(cands) > 2:
-        warns.append(f"every candidate sets its headline in {list(faces)[0]} — "
-                     f"check this is a decision, not a default")
+    # The directions must DIFFER by material, not just mood (vocab-map §2b). With
+    # 3+ candidates, isolated builders that each reach for the same default face
+    # produce one page three times — so distinct faces is a FAIL, not a warn.
+    named_faces = [d.get("face") for d in cands.values() if d.get("face")]
+    if len(cands) >= 3 and len(set(named_faces)) < len(named_faces):
+        from collections import Counter
+        dupe = [f for f, n in Counter(named_faces).items() if n > 1]
+        fails.append(f"directions share a typeface ({', '.join(dupe)}) — the three must "
+                     f"differ by face (vocab-map §2b); same face is one direction twice")
+    # All-flat grounds: no direction carries a built ground (no-null rule). The
+    # look rollup says whether each has an image ground; canvas/shader shows as a
+    # media kind. Flat = no image ground AND almost no media.
+    def is_flat(d):
+        L = d.get("look") or {}
+        kinds = L.get("mediaKinds") or {}
+        return L.get("imageGroundSections", 0) == 0 and not kinds.get("canvas") and (L.get("mediaShare", 0) < 0.08)
+    if len(cands) >= 3 and all(is_flat(d) for d in cands.values()):
+        fails.append("every direction stands on a flat ground — none carries a built ground "
+                     "(illustration / treated-photo / shader). No-null rule: the ground is always built, "
+                     "and the three must differ by ground medium (vocab-map §2b)")
 
 # --- 3. how the candidates differ (report, do not fail on shared shapes) --
 # The homepage is a FIXED ~10-section template, built by plucking sections from
