@@ -68,7 +68,7 @@ scripts/install-gate-hook.sh <client-dir>         # installs the pre-commit hook
 Until BOTH have run, the harness is a drawer of unused checks: the ledger, the
 per-stage gates and the section-manifest gate all exist but never fire, and the
 build silently reverts to "by eye". This is not hypothetical — **Altair ran 6 days
-with no gates because `gates/` was never created, and Peekshifts shipped a
+with no gates because `gates/` was never created, and an earlier project shipped a
 founder-rejected home page with all 32 scripts vendored and not one ever run.** The
 gates do not make the lazy route impossible; they make it *cost* something — but only
 once the hook is live. **No stage-5 build work until it is.** This is the one step
@@ -89,7 +89,7 @@ stage *owes* is baked into the gate, not into the ledger — a stage closes only
 files are on disk, so "closed" cannot be reached by deleting a requirement. Nothing past
 the open stage may be closed.
 
-Without it the seven stages are prose, and prose cannot block: on the Peekshifts build
+Without it the seven stages are prose, and prose cannot block: on the earlier project build
 stage 3 owed the style guide **and** the rendered brand book, only the guide existed, the
 stage was marked closed, and the work walked on to stage 5. The founder caught it from
 memory three stages later. A step that cannot be failed is a step that gets skipped the
@@ -144,7 +144,7 @@ A comment from the founder gets logged in the ledger before it is acted on, with
 decide.** The branches are not symmetric. Tweak is the branch where work continues, so it
 is the one that gets chosen by default — "they want it more image-led" reads like an
 instruction you can act on. Mistaking a tweak for a rejection costs one pointless
-question; mistaking a rejection for a tweak cost the Peekshifts founder their pick.
+question; mistaking a rejection for a tweak cost the earlier project founder their pick.
 
 ---
 
@@ -167,14 +167,14 @@ hand-copying is how micro-ui became four different skills with one name.
 `stage-gate.sh <client-dir>` answers "where is this tree, and what may start
 next" at any point, and `stage-gate.sh <client-dir> <n>` refuses stage *n*
 whose inputs do not exist. The order was prose until 14 Dec 2026, which is how
-Peekshifts shipped routes before a page plan existed and Altair showed four
+An earlier project shipped routes before a page plan existed and Altair showed four
 rounds of candidates with no composition masters behind them.
 
 It creates `brand/` from the templates and `gates/` from the worked configs,
 with every client-specific list emptied so the gates fail until they are
 filled. That failing state is correct and it is the point: a harness nobody
 installs is a toolbox. Altair ran none of its gates for six days because
-`gates/` did not exist, and Peekshifts reached a finished, founder-rejected
+`gates/` did not exist, and an earlier project reached a finished, founder-rejected
 home page with all 32 scripts vendored in the repo and not one gate ever
 pointed at the page — tuned by eye instead, commit by commit. A checklist item
 that creates a folder is a script.
@@ -219,7 +219,7 @@ non-empty — unanswered is how template defaults ship.
    `mcp__details__get_inspiration` first. (The MCP may not be installed on
    every machine — that rule is still to be written.)
    **The catalog's tags describe the business in the picture, not the product
-   being sold to it.** Searching Peekshifts' own industry returned restaurants,
+   being sold to it.** Searching an earlier project's own industry returned restaurants,
    hotels and travel brands — the buyer, not the product — and before that,
    "camera video intelligence" returned film-production studios. Both searches
    came back marked `relationship: "broader"` on every result, which is the
@@ -323,8 +323,8 @@ two or three whole pages from them, and have the founder pick one of those. Two
 words are not enough to design a page from, so the gap got filled by
 association: a product that watches a dining room was given a restaurant menu
 and a newspaper. And three whole pages built in a hurry come out as one skeleton
-repainted, which is what all three Peekshifts candidates were. The founder's
-verdict across Altair, Peekshifts and shire was "im still not v happy with our
+repainted, which is what all three an earlier project candidates were. The founder's
+verdict across Altair, an earlier project and shire was "im still not v happy with our
 direction part it has been very bad", and the fixes before this one — composition
 masters, the crop test, gates before the pick — all constrained the agent's
 invention without replacing it. The composition gate says so in its own source:
@@ -345,7 +345,7 @@ references are.
    they are, what they must decide and in what order, what stalls them, and
    the constraints named AS constraints. **This stage used to open by asking
    what document the page pretends to be, and that is the wrong first
-   question.** Peekshifts got a newspaper and a restaurant menu for a product
+   question.** an earlier project got a newspaper and a restaurant menu for a product
    that watches a dining room, because "what document is this?" was answered
    before "what does the reader need?" was asked. The agent that built them
    traced the chain itself: *"I went from show one night specifically, a
@@ -385,7 +385,7 @@ references are.
    `industry x SaaS`, and both halves come out of `brand/intake.md`:
    - **Industry** means the industry the client's product is SOLD INTO, and the
      references are the SaaS products sold into it — vertical peers, the sites
-     this buyer has already been shown by other vendors. Peekshifts sells to
+     this buyer has already been shown by other vendors. An earlier project sells to
      restaurants, so the references are restaurant-operations software, **not
      restaurants**. Searching the customer's own industry returns the customer:
      "hospitality" gave hotels and dining rooms, every result marked
@@ -413,7 +413,7 @@ references are.
    **Measure every site on the sheet with BOTH dissectors** —
    `scripts/dissect-site.sh` for the paint, `scripts/dissect-composition.sh` for
    the skeleton — and bank the `.comp.json` beside the `.json`. Running only the
-   first is what produced the Peekshifts failure: the library's note on
+   first is what produced the earlier project failure: the library's note on
    carbonenewyork.com read *cream, 83% serif, two weights, four colours*, all
    paint, so the candidate inherited cream and a serif and nothing else.
    Measured properly, that site swings between one, four and eight columns and
@@ -495,7 +495,7 @@ references are.
    material and the devices — ground, face, rules, how imagery sits, how
    claims and steps read. It never changes the page type.** A candidate that
    turns into a newspaper, a menu, a catalogue or a report has substituted a
-   costume for a product site; that is what happened on Peekshifts, and it
+   costume for a product site; that is what happened on an earlier project, and it
    came from this skill previously defining the pair as "the production
    process the page pretends to be made by".
    A candidate must still **EMBODY** its pair rather than wear it as a
@@ -530,7 +530,7 @@ references are.
    building a direction with an ad-libbed face (Fraunces, Space Grotesk) or stock
    weights is the Accend miss and this gate fails it. Showing an ungated
    candidate is how four rounds got rejected on the Altair dry run — and how all
-   three Peekshifts candidates shipped one skeleton restyled. `check-ai-tells.sh`
+   three an earlier project candidates shipped one skeleton restyled. `check-ai-tells.sh`
    is the "does it look AI-made" scan (the measured tells scored against the
    avoid shelf); a hard FLAG is a lead to falsify against the page, and the blind
    read + founder still judge beauty, which no scan measures. The full gate/eval
@@ -538,7 +538,7 @@ references are.
    **Run the detector through `scripts/detect.sh`, never by hand.** It writes
    every finding to `brand/.detect-record.txt`, and `check-falsifications.sh`
    grades that record rather than the terminal — so trimming the output buys
-   nothing. Every Peekshifts detector call ended `| grep -v crea…`, deleting
+   nothing. Every an earlier project detector call ended `| grep -v crea…`, deleting
    the cream finding the founder had rejected four times.
    **A finding is fixed, or falsified with an artifact.** The falsification
    names the finding verbatim, says why it is wrong, and cites a file that
@@ -555,7 +555,7 @@ references are.
    blocks: the right aspect ratio, in position, labelled with what will fill
    them. The images get generated after the pick (step 6 below) and dropped
    into those slots. **Never choose a direction because it needs no
-   photography.** Two of three Peekshifts candidates were picked partly on
+   photography.** Two of three an earlier project candidates were picked partly on
    that basis, which turned a supply problem into a design decision and
    narrowed the set before the founder ever saw it.
 
@@ -592,7 +592,7 @@ references are.
    reads as nonsense. So the prompt describes the *scene the feature needs* (e.g.
    a busy service, tables in varied states), the build ASKS the user to generate
    it, and if the delivered image does not support the reads it is regenerated —
-   never faked, never forced. (Peekshifts Floor Intelligence, 2026-12-14.)
+   never faked, never forced. (an earlier project Floor Intelligence, 2026-12-14.)
 
 
 
@@ -667,7 +667,7 @@ having them does.
 **A family is an object, not a mood.** The useful way to name one is the thing
 the visual physically is — the surface the feature actually lives on. That makes
 the family testable: two scenes in different families cannot be mistaken for
-each other at a glance, because they are not the same kind of thing. Peekshifts
+each other at a glance, because they are not the same kind of thing. An earlier project
 settled on five, and this is the shape to copy (the words are its own):
 
 | Family | The object | What may go in it |
@@ -848,7 +848,7 @@ is not the same as having measured it.
 
 And turn the style guide's Forbids section from prose into
 `gates/forbids.json`, checked by `scripts/check-forbids.sh`. Every founder
-rejection becomes an entry the day it is said: the Peekshifts hairline had to
+rejection becomes an entry the day it is said: the earlier project hairline had to
 be reported three times because the first two corrections lived in a chat log.
 The skill ships three kinds of check — `absent`, `geometry`, `declared` — and
 not one rule.
@@ -1290,7 +1290,7 @@ further along than this one or the harness isn't working.
 - [ ] `scripts/preflight-build.sh <client-dir> <url>` passes — the one command
       that runs every configured gate and refuses the page on any failure.
       This replaces walking the list below by hand, which is how both Altair
-      and Peekshifts reached a rejected page with every script vendored and
+      and an earlier project reached a rejected page with every script vendored and
       not one gate ever run. `gates/` comes from `scripts/init-client.sh` at
       stage 0, not from prose at the end; its configs arrive with every
       client-specific list emptied, so they fail until filled, and a gate that

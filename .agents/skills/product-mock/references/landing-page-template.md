@@ -32,7 +32,7 @@ measure it, don't admire it). Its `/uses/*` pages are the worked example.
    whole failure the bible prevents. A human-readable spec page can accompany it,
    but the linked token file is what makes the build agentic. Make that spec page
    **living** — render its specimens FROM the token file (link it), so the guide
-   can't drift from the build. Worked examples: `shire/brand/peekshifts-bible.css`
+   can't drift from the build. Worked examples: `shire/brand/an earlier project-bible.css`
    (consumable) + `design-bible.html` (living spec that links it).
 3. **Stage 5 · Build** the pages from the templates below, every value pulled
    from the bible, and **each section's shape sourced per-section from Details**.
@@ -49,7 +49,7 @@ measure it, don't admire it). Its `/uses/*` pages are the worked example.
      a small live card of the actual screen (the failure, the live floor, the
      agent asking) beats a dashed square.
    - **Record a manifest** (section → grammar → source id) so the build is
-     auditable. Worked example (Peekshifts): Problem→editorial rows (Studio X);
+     auditable. Worked example (an earlier project): Problem→editorial rows (Studio X);
      Solution+How-it-works→numbered panels (Decimals); Pricing→light/dark two-card
      (Shotbase); Hero→serif-over-photo (Red Dot).
    - **Judgment, not mechanics:** a `set`/`comparison` section already in the right
@@ -81,7 +81,7 @@ looked good and said *nothing* about floor-intelligence. Two rules:
 - The visual's **subject must carry the feature**, not just the industry (a dining
   *room being watched* communicates; a *dish* only says "food").
 - Prefer a **scripted product scene** that plays the core loop — fernand's model
-  (ticket → action → badge); Peekshifts: a table sits → timer climbs → flagged →
+  (ticket → action → badge); an earlier project: a table sits → timer climbs → flagged →
   "ping Hector?" texts you. Motion that *demonstrates the feature*, not decorative
   drift. Every direction gets one, styled to its register.
 - **Style the scene in the bible's colours.** The alert/status hues are brand
@@ -153,7 +153,7 @@ square placeholder (below), not an invented screen.
 - **Un-built micro-UI → a labelled SQUARE placeholder** (dashed border,
   `"<thing> · micro UI — to be built"`), never a faked screen and never a photo
   substituted in. The placeholder keeps the layout correct around it. Worked
-  example: `shire/brand/peekshifts-uses.html`.
+  example: `shire/brand/an earlier project-uses.html`.
 - **Every photo is treated** (scrim/gradient/grain/lower-contrast) so text
   clears AA — see `jaz-taste-and-type.md`.
 - **CTA law:** repeat the primary CTA mid-page (after the walkthrough earns it)

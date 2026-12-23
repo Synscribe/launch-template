@@ -68,7 +68,7 @@ an abstract code-craft reads cold and wrong on them. Data / dev / infra / abstra
 products can carry a code-craft. Wellness / consumer lean photo or illustration.
 B2B-SaaS-that-serves-a-physical-world (like a restaurant ops tool) inherits the
 physical side's pull toward real imagery. Get this wrong and the craft work is
-wasted. (Worked miss, 22 Dec 2026: built Peekshifts — a *restaurant* brand — as an
+wasted. (Worked miss, 22 Dec 2026: built an earlier project — a *restaurant* brand — as an
 abstract dot-matrix; the right lead is a real dining-room photo with the vision
 overlay on it. The idea was fine, the medium was wrong.)
 
@@ -77,7 +77,7 @@ overlay on it. The idea was fine, the medium was wrong.)
   photo, and the product UI goes **as an overlay on that photo** (markers on the
   real tables, not a floating dashboard). For this class the hero is often a
   **pinned photo the UI builds onto as you scroll** — the scrollytelling *is* the
-  hero (see `retros/peekshifts-run-dec22.md`, `hero-transitions.md`).
+  hero (see `retros/an earlier project-run-dec22.md`, `hero-transitions.md`).
 - **No real subject worth showing** (abstract software, data, infra, fintech, dev
   tools) → illustration or a code-craft that *constructs* the meaning.
 - **Kill test, both ways:** if a real photo would be a generic stock hero that
@@ -151,7 +151,7 @@ A hero/section image shouldn't be a generic stock shot — **treat it with the
 product's actual features, or pair it with built micro-UI, sourced from the bible.**
 Two moves:
 - **Overlay** the real feature on a photo — e.g. a single restrained marker on the
-  dining photo: "Table 7 · seated 12m · nothing rung in" (Peekshifts' silent-table
+  dining photo: "Table 7 · seated 12m · nothing rung in" (an earlier project's silent-table
   feature). One marker, in-palette, AA-legible — Vision visibly reading the floor,
   not decoration.
 - **Micro-UI** — a built card of the real product state (the `micro-ui` skill)
@@ -166,7 +166,7 @@ over as a brand-aligned prompt (`image-prompts.md` / `[[images-ask-user-brand-pr
 Do NOT fake illustration with code: a code-drawn floor plan / scene reads **AI** when
 the geometry is clean (dot grids, perfect circles) and **amateur** when hand-drawn
 (wobble filters) — neither is polished. Worked miss: three code attempts at a
-Peekshifts "illustration" hero (halftone dish → illegible; clean floor plan → AI;
+An earlier project "illustration" hero (halftone dish → illegible; clean floor plan → AI;
 sketch-filtered plan → yucky). Code crafts that DO work are the banked procedural
 grounds (particle field, halftone-as-ground) — not hand-drawn pictures.
 

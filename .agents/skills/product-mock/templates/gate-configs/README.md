@@ -40,7 +40,7 @@ instrument that does not run.**
    tell a vocabulary from a palette. Each candidate names the masters it
    claims to be built from; the gate measures all of them and fails when a
    candidate is one section shape restyled, is flatter than its own master,
-   or shares its section shapes with a sibling. Three Peekshifts candidates
+   or shares its section shapes with a sibling. Three an earlier project candidates
    passed every other gate while shipping one skeleton in three palettes.
    A master that measures as a single trivial shape did not render — the gate
    says so and compares nothing, rather than excusing the candidate.

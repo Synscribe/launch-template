@@ -3,7 +3,7 @@
 #
 # WHY THIS EXISTS
 # Every client's style guide ends with a "Forbids" section, and it is prose, so
-# nothing reads it. On Peekshifts the founder said the full-width hairline made
+# nothing reads it. On an earlier project the founder said the full-width hairline made
 # the brand look cheap; the build removed one instance and not the class, and
 # the founder had to report the same thing three times. The same week a
 # prototype introduced a fourth visual device family that the guide's own
@@ -39,7 +39,7 @@
 #   visibleOnly          absent: by default a match counts whether it paints or
 #                        not — a retired class left in the markup is the rule
 #                        waiting to come back the next time someone styles it,
-#                        which is how the Peekshifts hairline returned twice.
+#                        which is how the earlier project hairline returned twice.
 #                        Set true when the selector is genuinely about paint.
 #   attribute, allowed   declared
 #   requireAny           declared: false allows the selector to match nothing

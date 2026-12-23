@@ -96,7 +96,7 @@ with the client's content. Invented "moods" read AI; measured bones don't.
   generalise.** Lifting the picked direction's type into the shared bible is where
   it silently loosens: copy the tracking, the size clamp, the line-height AND the
   font-loading verbatim, then **re-measure the bible's computed px + em against the
-  pick** before trusting it. (Peekshifts: the hero drifted −0.055 vs the locked
+  pick** before trusting it. (an earlier project: the hero drifted −0.055 vs the locked
   −0.061 and capped smaller the moment it went into the bible.)
   - **opsz gotcha:** load the variable font the SAME way the pick does. Requesting
     an `opsz` (optical-size) axis the pick didn't use makes the browser auto-resize

@@ -71,7 +71,7 @@ for lab in labels:
     if not found:
         fails.append(f"scan '{lab}': {comp} not found in any dissections dir — measure it with dissect-composition.sh")
     elif not os.path.isfile(os.path.join(found, slug + ".json")):
-        fails.append(f"scan '{lab}': {comp} has no paint twin {slug}.json — run dissect-site.sh too (paint-only is the Peekshifts failure)")
+        fails.append(f"scan '{lab}': {comp} has no paint twin {slug}.json — run dissect-site.sh too (paint-only is the earlier project failure)")
 
 if "<terms>" in text or "Search terms used:" not in text:
     fails.append("the search-terms line is unfilled — record what you searched (SaaS + structural part, not the customer industry)")

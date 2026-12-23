@@ -220,7 +220,7 @@ reveal-on-scroll sections measure as empty and read as a simpler skeleton
 than the page has. Run: `./dissect-composition.sh <url> <slug> [--no-bank]`,
 banks `references/dissections/<slug>.comp.json`. Bank one for every
 composition master — a master whose skeleton was never measured cannot be
-built from, which is the whole Peekshifts failure.
+built from, which is the whole an earlier project failure.
 
 **check-composition.sh** — the stage 2 gate, run BEFORE the founder sees a
 candidate. Fails three ways: (1) one section shape covering over half the
@@ -283,7 +283,7 @@ Template: `templates/page-plan.md`.
 
 **check-forbids.sh** — does the page break anything this project already decided
 never ships? Every style guide ends with a Forbids section, and it is prose, so
-nothing reads it. On Peekshifts the founder said the full-width hairline made the
+nothing reads it. On an earlier project the founder said the full-width hairline made the
 brand look cheap; the build removed one instance and not the class, and the same
 complaint had to be made three times. The same week a prototype introduced a
 fourth visual device family that the guide's own surface-family law forbids, and
@@ -310,7 +310,7 @@ empty list, and a page with almost nothing on it. Run:
 **init-client.sh** + **preflight-build.sh** — the two scripts that make the
 other thirty do anything. "Gate configs copied into the client tree as `gates/`
 on day one" sat in the stage-6 checklist as prose for weeks. Altair ran none of
-its gates for six days because the folder did not exist. Peekshifts went the
+its gates for six days because the folder did not exist. An earlier project went the
 whole way to a finished, founder-rejected home page with all 32 scripts
 vendored in its repo, no `gates/` directory, and not one gate ever run against
 the page — built by eye in parallel with a harness nobody pointed at it, the
@@ -362,7 +362,7 @@ instrument whose value is having none.
 
 **stage-gate.sh** — the seven stages have been ordered since the skill was
 written ("no page before the guide, no guide before a measured direction") and
-the ordering lived entirely in prose, so it got skipped: Peekshifts shipped
+the ordering lived entirely in prose, so it got skipped: an earlier project shipped
 routes before a page plan existed, and Altair showed four rounds of candidates
 before any had composition masters ("basic and amateur", four times). Both were
 one move — starting a stage whose input had never been produced. Prose cannot
@@ -409,7 +409,7 @@ circularity as a rhythm check reading its unit off the page it grades. Run:
 **detect.sh** + **check-falsifications.sh** — the detector, written down. The
 first runs impeccable and records every finding to
 `brand/.detect-record.txt`; the second grades that record, so filtering the
-terminal buys nothing (every Peekshifts detector call ended `| grep -v crea…`).
+terminal buys nothing (every an earlier project detector call ended `| grep -v crea…`).
 A finding must be fixed, or falsified with the finding verbatim, a reason, and
 an **artifact on disk** — a crop, a measured number. It refuses a record over
 an hour old, and fails on more than three open findings at once. Run:
@@ -435,7 +435,7 @@ red check stops the work instead of printing. Runs the ledger plus anything in
 `gates/precommit.txt` (static gates only — the browser gates take minutes and
 belong to stage 6). Run: `./install-gate-hook.sh <client-repo>`.
 
-## Run isolation (added 2026-12-10, Peekshifts)
+## Run isolation (added 2026-12-10, an earlier project)
 
 `verify-build.sh` runs back-to-back can smear state through `~/.dev-browser/tmp`
 — observed as one page reporting another page's exact gap signature, and as
@@ -454,7 +454,7 @@ shows crops, which is also what makes two rows comparable at a glance.
 It is a gate as much as a renderer, and it refuses a sheet that is not
 deliberately composed: no rows at all, a row with no stated reason, a row whose
 role is not `peer | ceiling | anti`, a sheet of one role, a `ruledOut` entry
-naming no constraint, and — the Peekshifts failure exactly — **a row with the
+naming no constraint, and — the earlier project failure exactly — **a row with the
 paint measured and no skeleton**. Paint alone licenses ground, face and weights;
 only a `.comp.json` licenses a layout decision.
 

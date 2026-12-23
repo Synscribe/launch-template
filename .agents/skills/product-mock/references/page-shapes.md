@@ -97,7 +97,7 @@ Two measured shapes sit here, not on the shelf above. They have clean skeletons,
 but the founder reads both as AI-generated (21 Dec 2026) — and a reference you
 build from has to clear the taste bar first (`jaz-taste-and-type.md`). The
 harness already keeps **anti-references** for exactly this (Square is
-Peekshifts', Taiga is Altair's); these are the general-purpose pair.
+An earlier project's, Taiga is Altair's); these are the general-purpose pair.
 
 | Shape | Sites | Why it's out | File |
 |---|---|---|---|

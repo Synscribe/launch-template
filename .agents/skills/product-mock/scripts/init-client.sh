@@ -4,7 +4,7 @@
 # WHY THIS EXISTS
 # "Gate configs copied into the client tree as gates/ on day one" has been in
 # the stage-6 checklist for weeks, as prose. Altair ran none of its gates for
-# six days because the folder did not exist. Peekshifts went all the way to a
+# six days because the folder did not exist. An earlier project went all the way to a
 # finished, founder-rejected home page with all 32 scripts vendored in the repo,
 # no gates/ directory, and nothing that ran one: the site was built by eye in
 # parallel with a harness nobody pointed at it. The last commits on that build

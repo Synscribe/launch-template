@@ -3,7 +3,7 @@
 #
 # WHY THIS EXISTS
 # The seven stages were prose in a markdown file, and prose cannot block. On
-# the Peekshifts build stage 3 owed two artifacts — the style guide and the
+# the earlier project build stage 3 owed two artifacts — the style guide and the
 # RENDERED brand book — and only one existed. The pipeline went on to stage 5
 # anyway, because nothing anywhere recorded that stage 3 was still open. The
 # founder caught it from memory three stages later ("i thought you had to build

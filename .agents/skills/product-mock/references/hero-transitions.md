@@ -17,7 +17,7 @@ Inside: the real photo (fixed), a left copy column that swaps text per step, UI
 elements that fade/scale in **onto the real scene** per step, a step indicator.
 Drive the step from scroll progress (`(-rect.top)/(height-vh)` → step index).
 
-**Peekshifts build (works):** step 0 the plain room; step 1 green markers appear on
+**an earlier project build (works):** step 0 the plain room; step 1 green markers appear on
 the real tables; step 2 one table flags coral; step 3 the text-message card slides
 in over the scene; step 4 it resolves + "logged." Reduced-motion: render the final
 state. Measure the scrim so the left copy clears AA.
@@ -40,8 +40,8 @@ each is a measurable mechanism — build a small seam bench and measure timings:
 | **Clip-path wipe** | next section wipes across (inset reveal) | Walton portrait wipe |
 | **Pinned handoff** | hero holds; next section slides up *over* it with depth | layered, premium |
 | **Ground inversion / cross-dissolve** | light hero dissolves into a dark section as one continuous grade | Bond dark→cream |
-| **Image→UI morph** | the hero photo recedes/zooms as the product UI rises to carry the next section | **Peekshifts** — the honest seam (no reason for an orb) |
+| **Image→UI morph** | the hero photo recedes/zooms as the product UI rises to carry the next section | **an earlier project** — the honest seam (no reason for an orb) |
 
-**Rule:** pick the seam from the content, not for novelty. An orb on Peekshifts
+**Rule:** pick the seam from the content, not for novelty. An orb on an earlier project
 would be decoration; the room receding into the first feature (image→UI morph) is
 the true handoff.

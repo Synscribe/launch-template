@@ -11,7 +11,7 @@ Industry the client sells INTO: <industry>. Page type we build: SaaS, always.
 
 ## The three scans — each a site measured with BOTH dissectors
 
-A paint-only record is the Peekshifts failure (inherited a cream and a serif and
+A paint-only record is the earlier project failure (inherited a cream and a serif and
 no structure). Each row names a site AND its skeleton file; the paint file
 (`<slug>.json`) must sit beside the skeleton (`<slug>.comp.json`).
 

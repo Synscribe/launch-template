@@ -164,7 +164,7 @@ headline across directions).
    into the carry guess. The human-named placements still describe the shelf:
    *(a)* UI on an **illustrated** ground (Corridor), *(b)* UI/device as the **hero
    object** (Bond, Plasma Personal), *(c)* UI on **plain paper / bento** (Sphere),
-   *(d)* no UI — **photography or type** carries (Plasma, Walton). Peekshifts is a
+   *(d)* no UI — **photography or type** carries (Plasma, Walton). An earlier project is a
    fifth: *(e)* UI **overlaid on a real photo of the watched space** (`uiOver`).
 3. **Seam bench** — hero→next-section transitions have no shelf. Start it with
    Corridor's **orb-expand**, plus zoom-through, clip-wipe, pinned-handoff,

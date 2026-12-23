@@ -69,7 +69,7 @@ column is binding; the content column is a default.
 | 09 Trust | Remove purchasing objections | The boundary, stated plainly: what it will never do without a yes, what it never touches, what gets written down. A named limit does the work a certification badge would. |
 | 10 Pricing | Make conversion easy | What each tier *includes*, the shape of the conversation, and what to bring to it. Never a price, never a saving, never a comparison. |
 
-Peekshifts is the worked case: no customer may be named, no third party may be
+An earlier project is the worked case: no customer may be named, no third party may be
 named as an integration, no figure may ship as a figure, and no price may
 appear anywhere (`brand/intake.md`). Three slots, every default device gone,
 and all three still owed. Dropping them is how a page arrives with five

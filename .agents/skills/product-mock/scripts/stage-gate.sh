@@ -4,7 +4,7 @@
 # WHY THIS EXISTS
 # The seven stages have been ordered since the skill was written — "no page
 # before the guide, no guide before a measured direction" — and the ordering
-# lived entirely in prose. So it got skipped. Peekshifts shipped routes before
+# lived entirely in prose. So it got skipped. An earlier project shipped routes before
 # a page plan existed at all; Altair showed four rounds of candidates before
 # any of them had composition masters, and the founder's verdict was "basic and
 # amateur" each time. Both were the same move: starting a stage whose input had

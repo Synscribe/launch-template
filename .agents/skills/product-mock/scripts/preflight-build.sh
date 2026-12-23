@@ -3,7 +3,7 @@
 #
 # WHY THIS EXISTS
 # preflight-candidates.sh does this for stage 2 and nothing did it for stage 5.
-# The result: Peekshifts reached a finished, rejected home page with all 32
+# The result: an earlier project reached a finished, rejected home page with all 32
 # scripts vendored in its repo, no gates/ directory, and not one gate ever run
 # against the page — while the build was tuned by eye, commit by commit
 # ("containment pass — clean cards, tighter rows"). Altair's four rejected

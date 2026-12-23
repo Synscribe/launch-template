@@ -1,7 +1,7 @@
 # noma.dk — measured 2026-12-09
 
 Headless 1440×900, computed styles. Raw: `noma-dk.json`. Second **ICP native
-voice** reference for the Peekshifts build — the other end of restaurant
+voice** reference for the earlier project build — the other end of restaurant
 self-presentation from Carbone (Nordic, not supper club).
 
 | Thing | Measured |

@@ -190,7 +190,7 @@ if len(cands) > 1:
         print(f"  closest pair              {closest[2]:.0f} between {closest[0]} and {closest[1]} "
               f"(needs {cfg.get('minGroundGap', 14)})")
         # The WIDEST pair alone is the wrong question: one dark outlier lets
-        # three identical creams through. Measured on the Peekshifts run, two
+        # three identical creams through. Measured on the earlier project run, two
         # candidates sat one value apart in one channel and the spread check
         # still passed. Both ends get asked.
         if closest[2] < cfg.get("minGroundGap", 14):

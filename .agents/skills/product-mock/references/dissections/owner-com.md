@@ -1,7 +1,7 @@
 # owner.com — measured 2026-12-09
 
 Headless 1440×900, computed styles. Raw: `owner-com.json`. Scanned as the
-**industry credibility floor** for restaurant software (Peekshifts build).
+**industry credibility floor** for restaurant software (an earlier project build).
 
 Restaurant marketing/ordering platform. The best-built page in the
 restaurant-software scan and the one to clear.

@@ -235,7 +235,7 @@ Palettes from real sites in the brand's own world, measured from their images:
 - **Tech / software (esp. illustration-led)** = folkfold's blue (`#2b37d6`) or
   gradients.
 
-The trap this fixes: Peekshifts is restaurant *software*, and I twice reached for a
+The trap this fixes: an earlier project is restaurant *software*, and I twice reached for a
 tech palette (dot-matrix, then deep blue). It sells to restaurants, so it reads
 **hospitality** — earthy + real food/room photography. **Match the register to the
 brand's world, not to the fact that it's software.**

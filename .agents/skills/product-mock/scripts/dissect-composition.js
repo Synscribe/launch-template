@@ -11,7 +11,7 @@
 // Why this exists: every other instrument in the harness measures colour,
 // type, radius, shadow and motion. Stage 2 asks for each candidate's
 // "composition grammar" and nothing could produce one, so it arrived as
-// impression. Three Peekshifts candidates named three different vocabulary
+// impression. Three an earlier project candidates named three different vocabulary
 // pairs and shipped one skeleton restyled three ways; each passed every gate.
 // Composition was the last un-measured input, so it was where the inventing
 // went.

@@ -87,7 +87,7 @@ read it. Two things that are NOT illustration and keep getting built instead:
   works. That is an infographic, not art. (The Accend "threads from chaos to a
   ledger" idea was this trap.)
 - **The literal noun** — a document tool → a drawing of documents; a restaurant →
-  a drawing of a dining room. On-the-nose, the Peekshifts trap. (The Accend
+  a drawing of a dining room. On-the-nose, the earlier project trap. (The Accend
   "engraving of a stack of tax forms" was this trap — and a copy of getnudge's
   style on top of it.)
 

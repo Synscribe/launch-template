@@ -1,5 +1,5 @@
 // Measure one site's footer. Seven questions, each chosen because a shipped
-// footer silently accepted a browser default on it (Peekshifts, 14 Dec 2026:
+// footer silently accepted a browser default on it (an earlier project, 14 Dec 2026:
 // a 216px wordmark larger than any heading on the page, link columns of
 // 178/82/47px sized by their longest link, a column holding one link, a 0px
 // gap between links, and no change of ground).

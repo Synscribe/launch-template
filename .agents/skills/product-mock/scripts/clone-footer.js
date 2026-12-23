@@ -622,7 +622,7 @@ const out = await page.evaluate(({ sel, brand }) => {
   // The unnamed fallback exists for ONE case: a wordmark drawn as a CSS mask on
   // a bare div, which is how Framer builds them and which carries no alt text.
   // Letting it take any unnamed wide picture turned leedlime.com's full-width
-  // landscape painting into the word "Peekshifts" three hundred pixels tall.
+  // landscape painting into the word "an earlier project" three hundred pixels tall.
   const maskedArt = (el) => {
     const cs = getComputedStyle(el);
     return [cs.maskImage, cs.webkitMaskImage, cs.mask]

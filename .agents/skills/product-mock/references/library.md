@@ -116,7 +116,7 @@ workings in [`dissections/`](dissections/README.md) — add a site with
 `scripts/dissect-site.sh <url> <slug>` before citing it.
 
 **Sample: 21 sites, all measured, raw JSON in [`dissections/`](dissections/README.md).**
-The six added on 2026-12-09 are the Peekshifts restaurant-software scan — owner,
+The six added on 2026-12-09 are the earlier project restaurant-software scan — owner,
 7shifts, squareup/restaurants, verkada, leica-camera and the client's own
 shireintelligence.com — plus carbonenewyork and noma, measured the same day as
 the buyer's own world.
@@ -256,7 +256,7 @@ the device needs a visible edge.
 
 ---
 
-## Added 2026-12-10 — the Peekshifts luxury-hospitality references
+## Added 2026-12-10 — the earlier project luxury-hospitality references
 
 Three founder-sent references (reddottours-com.md, ledeliziedeltartufo-com.md,
 casamomo-boutique.md) agreed with each other on a register, measured:
@@ -267,7 +267,7 @@ casamomo-boutique.md) agreed with each other on a register, measured:
 | One weight carries the whole site; bold barely exists | 3 of 3 | reddottours w400 ×767 (700 ×1); tartufo w400 ×725; casamomo w400 ×1238 (only weight) |
 | Page ink is warm, never black | 3 of 3 | rgb(92,84,72) ×468; deep green rgb(23,33,23) ×173; cream-on-green-black #fff0ca/#0e1201 |
 | Type on photographs is warm-tinted, not pure white | 2 of 3 (pools.capital uses pure white — the counterexample is recorded) | casamomo cream rgb(255,240,202) ×479; tartufo blush rgb(236,209,198) ×269 |
-| Surfaces are box-free: text sits on hairline rules or directly on photographs | 3 of 3 | zero bordered cards on any of the three (the Peekshifts thread box was a build invention and was removed for it) |
+| Surfaces are box-free: text sits on hairline rules or directly on photographs | 3 of 3 | zero bordered cards on any of the three (the earlier project thread box was a build invention and was removed for it) |
 
 Instrument lesson from the same build: back-to-back `verify-build.sh` runs can
 smear state through `~/.dev-browser/tmp` (one page reports another's gap
