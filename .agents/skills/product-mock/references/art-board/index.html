@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Art Direction Shelf</title>
+<style>
+:root{--bg:#f4f1ea;--surface:#fffdf8;--ink:#1c1a15;--ink2:#6b6456;--line:#e2dccf;--accent:#8a6d3b}
+:root:not([data-theme="light"]){@media (prefers-color-scheme:dark){:root{--bg:#161411;--surface:#201d18;--ink:#f1ece2;--ink2:#a49b88;--line:#2f2b24;--accent:#c9a86a}}}
+:root[data-theme="dark"]{--bg:#161411;--surface:#201d18;--ink:#f1ece2;--ink2:#a49b88;--line:#2f2b24;--accent:#c9a86a}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1160px;margin:0 auto;padding:40px 16px 90px}
+h1{font-size:clamp(26px,4vw,38px);margin:0 0 6px;letter-spacing:-.02em}
+.sub{color:var(--ink2);font-size:16px;max-width:62ch;margin:0 0 10px}
+.note{color:var(--ink2);font-size:13px;max-width:72ch;margin:0 0 26px;border-left:2px solid var(--accent);padding-left:12px}
+h2{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:40px 0 3px}
+.lead{color:var(--ink2);font-size:14px;margin:0 0 16px;max-width:66ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tile img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--line)}
+.cap{padding:9px 12px}
+.cap .t{font-weight:600;font-size:13.5px}
+.cap .r{color:var(--ink2);font-size:12px;margin-top:2px}
+.own{display:inline-block;font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);border-radius:4px;padding:1px 5px;margin-top:6px}
+</style></head>
+<body>
+<div class="wrap">
+  <h1>Art direction shelf</h1>
+  <p class="sub">Real examples, grouped — the shelf is pictures, not style names. Two headline families: <b>illustration</b> (painted art as the ground) and <b>dot-matrix</b> (an image rebuilt from a grid of marks), plus soft treatments, motion, and atmospheric wash.</p>
+  <p class="note">Built from Jaz's reference board + two measured sites (trajectory, corridor) + two harness builds (folkfold, kuote). Fine-art movements (woodcut, cyanotype, engraving) were cut — this is the current vocabulary product sites actually use.</p>
+
+  <h2>Illustration — painted art as the ground</h2>
+  <p class="lead">A real painting/illustration carrying the feeling; the UI sits on it. Landscapes, classical paintings, painterly skies — never a diagram, never the product's own objects.</p>
+  <div class="grid">
+    <div class="tile"><img src="img/250.png" alt=""><div class="cap"><div class="t">Painterly village</div><div class="r">warm illustrated scene behind the UI</div></div></div>
+    <div class="tile"><img src="img/251.png" alt=""><div class="cap"><div class="t">Painterly canyon</div><div class="r">soft painted landscape hero</div></div></div>
+    <div class="tile"><img src="img/252.png" alt=""><div class="cap"><div class="t">Painterly city</div><div class="r">painted skyline + foliage, tinted</div></div></div>
+    <div class="tile"><img src="img/255.png" alt=""><div class="cap"><div class="t">Painterly meadow</div><div class="r">painted sky + field under the UI</div></div></div>
+    <div class="tile"><img src="img/254.png" alt=""><div class="cap"><div class="t">Classical painting</div><div class="r">a real oil painting as the ground</div></div></div>
+    <div class="tile"><img src="img/253.png" alt=""><div class="cap"><div class="t">Painterly sky behind UI</div><div class="r">atmosphere + a product card floating on it</div></div></div>
+    <div class="tile"><img src="img/trajectory.png" alt=""><div class="cap"><div class="t">Dreamy painted sky</div><div class="r">+ one soft motif (trajectory)</div></div></div>
+    <div class="tile"><img src="img/corridor.png" alt=""><div class="cap"><div class="t">Lifestyle landscape</div><div class="r">calm scene for a stressful product (corridor)</div></div></div>
+  </div>
+
+  <h2>Dot-matrix — an image from a grid of marks</h2>
+  <p class="lead">A photo/subject rebuilt out of dots, pixels, dither, circles or lines. Engineered, crafted, modern.</p>
+  <div class="grid">
+    <div class="tile"><img src="img/241.png" alt=""><div class="cap"><div class="t">Dither on photo</div><div class="r">dithered subject over clouds</div></div></div>
+    <div class="tile"><img src="img/242.png" alt=""><div class="cap"><div class="t">Dot-circle (concentric)</div><div class="r">globe built from small rings</div></div></div>
+    <div class="tile"><img src="img/243.png" alt=""><div class="cap"><div class="t">Dither field</div><div class="r">blue/white dithered scene</div></div></div>
+    <div class="tile"><img src="img/244.png" alt=""><div class="cap"><div class="t">Point-cloud</div><div class="r">subject from fine scattered points</div></div></div>
+    <div class="tile"><img src="img/245.png" alt=""><div class="cap"><div class="t">Line-scan dither</div><div class="r">image from horizontal scan lines</div></div></div>
+    <div class="tile"><img src="img/246.png" alt=""><div class="cap"><div class="t">Pixel-mosaic (colour)</div><div class="r">bold pixel blocks, full colour</div></div></div>
+    <div class="tile"><img src="img/247.png" alt=""><div class="cap"><div class="t">Pixel-edge dissolve</div><div class="r">photo dissolving into pixels at the edge</div></div></div>
+    <div class="tile"><img src="img/248.png" alt=""><div class="cap"><div class="t">Line-ribbing fade</div><div class="r">vertical lines fading a tinted ground</div></div></div>
+    <div class="tile"><img src="img/folkfold.png" alt=""><div class="cap"><div class="t">Blue dither field</div><div class="r">image as a dot/dither ground<span class="own">harness · folkfold</span></div></div></div>
+    <div class="tile"><img src="img/236.png" alt=""><div class="cap"><div class="t">Stipple dots</div><div class="r">subject as white dots over a photo</div></div></div>
+    <div class="tile"><img src="img/238.png" alt=""><div class="cap"><div class="t">Pixel / mosaic</div><div class="r">pixel-sort on paper texture</div></div></div>
+    <div class="tile"><img src="img/237.png" alt=""><div class="cap"><div class="t">ASCII / text-as-image</div><div class="r">picture built from characters</div></div></div>
+    <div class="tile"><img src="img/fm-halftone-engine.png" alt=""><div class="cap"><div class="t">Halftone (live dots)</div><div class="r">image as a live halftone dot field<span class="own">framer mkt</span></div></div></div>
+    <div class="tile"><img src="img/fm-misprint.png" alt=""><div class="cap"><div class="t">Misprint / CMYK dither</div><div class="r">shifting-ink dither, characterful<span class="own">framer mkt</span></div></div></div>
+  </div>
+
+  <h2>Built / generative backgrounds — code, animated (Magic UI)</h2>
+  <p class="lead">No image file — drawn and animated in code. The folkfold family. Source: magicui.design + <code>interactive-grounds.md</code>. (Skip <b>retro-grid</b> — overused. Subtle static patterns also available: animated-grid, dot-pattern, grid-pattern, hexagon, striped.)</p>
+  <div class="grid">
+    <div class="tile"><img src="img/mg-flickering-grid.png" alt=""><div class="cap"><div class="t">Flickering grid</div><div class="r">cells blinking on a grid (folkfold's family)</div></div></div>
+    <div class="tile"><img src="img/mg-dither.png" alt=""><div class="cap"><div class="t">Dither</div><div class="r">animated Bayer-dithered dots, your colours</div></div></div>
+    <div class="tile"><img src="img/mg-glyph-matrix.png" alt=""><div class="cap"><div class="t">Glyph matrix</div><div class="r">image/text from a grid of glyphs</div></div></div>
+    <div class="tile"><img src="img/mg-pixel-image.png" alt=""><div class="cap"><div class="t">Pixel image</div><div class="r">a real image resolved into pixels</div></div></div>
+    <div class="tile"><img src="img/mg-floating-3d-particles.png" alt=""><div class="cap"><div class="t">Floating particles</div><div class="r">drifting 3D point field</div></div></div>
+    <div class="tile"><img src="img/mg-warp-background.png" alt=""><div class="cap"><div class="t">Warp</div><div class="r">perspective grid warping</div></div></div>
+    <div class="tile"><img src="img/mg-ripple.png" alt=""><div class="cap"><div class="t">Ripple</div><div class="r">concentric expanding rings</div></div></div>
+    <div class="tile"><img src="img/mg-meteors.png" alt=""><div class="cap"><div class="t">Meteors</div><div class="r">streaks falling across</div></div></div>
+    <div class="tile"><img src="img/mg-light-rays.png" alt=""><div class="cap"><div class="t">Light rays</div><div class="r">soft ambient glow from above</div></div></div>
+    <div class="tile"><img src="img/mg-backlight.png" alt=""><div class="cap"><div class="t">Backlight</div><div class="r">soft glow behind content</div></div></div>
+  </div>
+
+  <h2>Shader &amp; distortion — code (Framer University)</h2>
+  <p class="lead">Shader-driven treatments that warp, trail or reconstruct an image/subject. Source: framer.university/resources.</p>
+  <div class="grid">
+    <div class="tile"><img src="img/fu-ascii-shader.png" alt=""><div class="cap"><div class="t">ASCII shader</div><div class="r">animated ASCII built from an image, in code</div></div></div>
+    <div class="tile"><img src="img/fu-liquid-distortion.png" alt=""><div class="cap"><div class="t">Liquid distortion</div><div class="r">image warps like liquid on hover/scroll</div></div></div>
+    <div class="tile"><img src="img/fu-shader-lines.png" alt=""><div class="cap"><div class="t">Shader lines</div><div class="r">flowing animated line field</div></div></div>
+    <div class="tile"><img src="img/fu-pixel-art-reveal.png" alt=""><div class="cap"><div class="t">Pixel-art reveal</div><div class="r">image resolves in from pixels</div></div></div>
+    <div class="tile"><img src="img/fu-pixel-wiggle.png" alt=""><div class="cap"><div class="t">Pixel wiggle</div><div class="r">wobbling pixel field</div></div></div>
+    <div class="tile"><img src="img/fu-pixel-trail.png" alt=""><div class="cap"><div class="t">Pixel trail</div><div class="r">pixels trail the cursor</div></div></div>
+    <div class="tile"><img src="img/fm-calm-water.png" alt=""><div class="cap"><div class="t">Water shader (calm)</div><div class="r">subtle caustics, premium/dark<span class="own">framer mkt</span></div></div></div>
+  </div>
+
+  <h2>Riso / screenprint</h2>
+  <p class="lead">Limited-palette print — one or two inks, grain, slight registration offset. Crafted, warm, made-by-people.</p>
+  <div class="grid">
+    <div class="tile"><img src="img/257.png" alt=""><div class="cap"><div class="t">Risograph (single ink)</div><div class="r">one-colour print with grain + offset</div></div></div>
+  </div>
+
+  <h2>Motion</h2>
+  <p class="lead">Directional or radial blur — flow, speed, movement.</p>
+  <div class="grid">
+    <div class="tile"><img src="img/256.png" alt=""><div class="cap"><div class="t">Motion-blur abstract</div><div class="r">smeared colour field</div></div></div>
+    <div class="tile"><img src="img/234.png" alt=""><div class="cap"><div class="t">Motion blur</div><div class="r">directional smear + grain</div></div></div>
+    <div class="tile"><img src="img/235.png" alt=""><div class="cap"><div class="t">Motion / spin</div><div class="r">radial blur</div></div></div>
+    <div class="tile"><img src="img/kuote-site.png" alt="" style="object-position:center 32%"><div class="cap"><div class="t">Motion-blurred scenic</div><div class="r">treated landscape ground<span class="own">harness · kuote</span></div></div></div>
+  </div>
+
+  <h2>Grain / soft</h2>
+  <p class="lead">Airbrushed, diffused, film grain — dreamy and calm.</p>
+  <div class="grid">
+    <div class="tile"><img src="img/231.png" alt=""><div class="cap"><div class="t">Grain-diffusion</div><div class="r">airbrush + heavy grain (the "twenty" look)</div></div></div>
+    <div class="tile"><img src="img/232.png" alt=""><div class="cap"><div class="t">Grain-diffusion II</div><div class="r">blown-out, desaturated</div></div></div>
+    <div class="tile"><img src="img/233.png" alt=""><div class="cap"><div class="t">Washed nature</div><div class="r">watercolour + grain + soft light</div></div></div>
+  </div>
+
+  <h2>Atmospheric wash</h2>
+  <p class="lead">No subject — pure painterly mood behind the UI.</p>
+  <div class="grid">
+    <div class="tile"><img src="img/240.png" alt=""><div class="cap"><div class="t">Atmospheric wash</div><div class="r">painterly cloud/gradient, no subject</div></div></div>
+  </div>
+
+  <h1 style="margin-top:64px">Hero directions</h1>
+  <p class="sub">Full heroes from the measured reference list — how a ground choice lands as a whole hero. Bucketed by what carries it.</p>
+
+  <h2>1 · Built in code — no image file (shader / generative)</h2>
+  <div class="grid">
+    <div class="tile"><img src="img/178.png" alt=""><div class="cap"><div class="t">Lonser</div><div class="r">generative/built ground</div></div></div>
+    <div class="tile"><img src="img/179.png" alt=""><div class="cap"><div class="t">Shopify Ventures</div><div class="r">built, no image file</div></div></div>
+    <div class="tile"><img src="img/186.png" alt=""><div class="cap"><div class="t">Reboot</div><div class="r">code-drawn ground</div></div></div>
+    <div class="tile"><img src="img/187.png" alt=""><div class="cap"><div class="t">Opero</div><div class="r">swirl line-art, generative</div></div></div>
+  </div>
+
+  <h2>2 · A made illustration, placed as a picture</h2>
+  <div class="grid">
+    <div class="tile"><img src="img/182.png" alt=""><div class="cap"><div class="t">Duna</div><div class="r">illustration as the hero image</div></div></div>
+    <div class="tile"><img src="img/188.png" alt=""><div class="cap"><div class="t">Valley</div><div class="r">made illustration ground</div></div></div>
+  </div>
+
+  <h2>3 · A treatment over a real photo</h2>
+  <div class="grid">
+    <div class="tile"><img src="img/181.png" alt=""><div class="cap"><div class="t">PamPam</div><div class="r">treated photo</div></div></div>
+    <div class="tile"><img src="img/183.png" alt=""><div class="cap"><div class="t">Crucible</div><div class="r">treated photo</div></div></div>
+    <div class="tile"><img src="img/180.png" alt=""><div class="cap"><div class="t">NNCODE</div><div class="r">treated photo</div></div></div>
+    <div class="tile"><img src="img/191.png" alt=""><div class="cap"><div class="t">Soulera</div><div class="r">treated photo</div></div></div>
+    <div class="tile"><img src="img/190.png" alt=""><div class="cap"><div class="t">runcycle</div><div class="r">cross-hatch treated landscape</div></div></div>
+  </div>
+
+  <h2>4 · Product &amp; feature sections — fine as-is</h2>
+  <div class="grid">
+    <div class="tile"><img src="img/177.png" alt=""><div class="cap"><div class="t">Handhold</div><div class="r">product UI on a painterly wash</div></div></div>
+    <div class="tile"><img src="img/184.png" alt=""><div class="cap"><div class="t">ElevenCreative</div><div class="r">product/feature section</div></div></div>
+    <div class="tile"><img src="img/185.png" alt=""><div class="cap"><div class="t">Sales teams</div><div class="r">product/feature section</div></div></div>
+    <div class="tile"><img src="img/189.png" alt=""><div class="cap"><div class="t">opencal</div><div class="r">product/feature section</div></div></div>
+  </div>
+
+  <h2>Measured full-page heroes (page-shapes shelf)</h2>
+  <p class="lead">The whole-page references the harness already measures.</p>
+  <div class="grid">
+    <div class="tile"><img src="img/hero-carbonenewyork-com.png" alt=""><div class="cap"><div class="t">carbonenewyork</div><div class="r">editorial, photo-forward</div></div></div>
+    <div class="tile"><img src="img/hero-pools-capital.png" alt=""><div class="cap"><div class="t">pools-capital</div><div class="r">photography + big serif</div></div></div>
+    <div class="tile"><img src="img/hero-titan-com.png" alt=""><div class="cap"><div class="t">titan</div><div class="r">long choreographed scroll</div></div></div>
+    <div class="tile"><img src="img/hero-telli-com.png" alt=""><div class="cap"><div class="t">telli</div><div class="r">product screens + serif display</div></div></div>
+    <div class="tile"><img src="img/hero-kuote-com.png" alt=""><div class="cap"><div class="t">kuote</div><div class="r">product window + motion-blur scenic<span class="own">harness</span></div></div></div>
+    <div class="tile"><img src="img/hero-owner-com.png" alt=""><div class="cap"><div class="t">owner</div><div class="r">screens wall to wall</div></div></div>
+    <div class="tile"><img src="img/hero-squareup-restaurants.png" alt=""><div class="cap"><div class="t">squareup</div><div class="r">big screen bands</div></div></div>
+    <div class="tile"><img src="img/hero-7shifts-com.png" alt=""><div class="cap"><div class="t">7shifts</div><div class="r">fewer heavier bands, handwriting accent</div></div></div>
+  </div>
+</div>
+</body></html>
