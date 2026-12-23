@@ -362,9 +362,10 @@ references are.
    (e) the founder picks.
    `scripts/stage-gate.sh` refuses to advance past the first step you skipped and
    reports it as the open step. **Building directions before `vocab-map.md` exists
-   is exactly what produces four palette/font reskins of one skeleton instead of
-   four designs — the gate now stops that.** The vocabulary is the ONE character
-   spend; if a direction is not one of the vocab-map's grammars, it is a reskin.
+   is exactly what produces four palette/font reskins — one LOOK in four palettes
+   instead of four designs — the gate now stops that.** The skeleton is shared on
+   purpose (the fixed spine); the vocabulary is the ONE character spend, so if a
+   direction is not one of the vocab-map's distinct looks, it is a reskin.
 
 1. **Assemble the reference sheet — SaaS sites in THIS client's industry,
    derived from the intake and never from taste.** The search axis is
@@ -410,44 +411,54 @@ references are.
    **Never pick on the founder's behalf.** List every result, report a `broader`
    relationship honestly instead of dressing it up, declare no winner, and wait.
 
-2. **The agent selects 3–5 structurally-distinct references to build from — the
-   founder never picks a reference, they pick a finished page.** A non-designer
-   can judge a finished page by gut; they cannot judge a crop sheet, and asking
-   them to is how the pick stalled. **Start from the measured shelf,
+2. **The agent selects 3–5 references with genuinely different LOOKS to build
+   from — the founder never picks a reference, they pick a finished page.** A
+   non-designer can judge a finished page by gut; they cannot judge a crop sheet,
+   and asking them to is how the pick stalled. **Start from the measured shelf,
    `references/page-shapes.md`** — the whole-page shapes already measured here,
-   grouped by what carries them, with the sibling pairs too alike to pick both
-   already flagged, and the shapes that read as AI-built set aside as things to
-   differ from rather than build on — a reference earns its place by taste first,
-   a clean measured skeleton second. Pick across families there first; go to
-   Details only for a shape the shelf lacks (its Gaps section names the known ones).
-   `scripts/build-reference-sheet.sh` still
-   renders the sheet — a full-page screenshot per site with its measured grammar
-   beside it (section count, column profile, what carries hierarchy, where the
-   asymmetry sits, how imagery is handled, the rhythm) — but the sheet is the
-   agent's working material, not a founder decision point. Pick the 3–5 whose
-   SKELETONS are genuinely different from each other (the composition gate below
-   enforces it), spanning step 1's floor-to-ceiling range. Record the chosen
+   **grouped by what CARRIES them** (illustration / photo / product-UI / type),
+   with the sibling pairs too alike to pick both already flagged, and the shapes
+   that read as AI-built set aside as things to differ from rather than build on —
+   a reference earns its place by taste first, a clean measured skeleton second.
+   **Pick across carry-families** so the directions differ by LOOK; go to Details
+   only for a look the shelf lacks (its Gaps section names the known ones).
+   `scripts/build-reference-sheet.sh` still renders the sheet — a full-page
+   screenshot per site with its measured grammar beside it (section count, column
+   profile, what carries hierarchy, where the asymmetry sits, how imagery is
+   handled, the rhythm) — but the sheet is the agent's working material, not a
+   founder decision point. **The directions all sit on the same spine, so what
+   must differ is the look** — not the skeleton. The composition gate below no
+   longer enforces skeleton difference; it prints each direction's carry-family
+   so you can confirm the looks are actually different. Record the chosen
    references and why in `brand/direction.md`, and record the ones measured and
    set aside — a set-aside reference is a decision, not noise, so it does not get
    re-pitched next week.
 
-3. **Each direction is a REBUILD of its own reference.** Not "inspired by": that
-   site's skeleton, section order, column behaviour, asymmetry and imagery
-   treatment, carrying this client's content, inks and type from the guide — one
-   direction per reference, so the 3–5 differ by structure, not paint.
+3. **Each direction is the FIXED SPINE, filled from the section bench, under ONE
+   look.** The skeleton is not rebuilt per direction — it is `homepage-spine.md`'s
+   ten slots, the SAME for every direction. For each slot you **pluck a section
+   from the section bench** (`artifacts/section-library` — measured specimens with
+   a layout and a scroll motion baked in, picked the way the nav and footer are
+   picked from `nav-library` / `footer-library`; the bench is being built out, so
+   until a slot's specimen exists, build it and bank it there). What makes the 3–5
+   different is the **look drawn from each direction's reference** — its
+   carry-family (illustration / photo / product-UI / type), ground, inks, type and
+   vocabulary — run through every slot. **So the directions differ by look and
+   paint, and share structure by design.**
    **Write the mapping down in `brand/direction.md` as a table per direction, one
-   row per slot** — the reference's section, the job it does, what fills it here.
-   **Where the fit breaks, the table says so instead of forcing it.** A reference
-   with eleven sections of product screenshots does not map onto a product with
-   no screenshots yet; the honest row reads "ref §4 product tour → no equivalent,
-   slot carries the live-read card instead", which is a decision the founder can
-   see and argue with. Substituting silently is how a rebuild turns back into an
-   invention.
-   **3–5 built properly, each from a distinct skeleton — not three thin reskins.**
-   Thin reskins are exactly what the composition gate below now blocks: it fails
-   if any two directions share their section shapes, so plural is safe in a way it
-   was not when this stage retreated to building one. Build only as many as you
-   can build properly — three real directions beat five rushed ones.
+   row per spine slot** — the slot and its job, the bench section chosen for it,
+   and how this direction's look fills it. **Where the bench lacks a fit, the table
+   says so instead of forcing it.** A slot whose usual device is a wall of product
+   screenshots does not fit a product with no screenshots yet; the honest row reads
+   "how-it-works → no screenshot specimen fits, slot carries the live-read card
+   instead", a decision the founder can see and argue with. Substituting silently
+   is how a fill turns back into an invention.
+   **3–5 built properly, each a distinct look — not three thin reskins.** A thin
+   reskin is same look AND same paint; the composition gate no longer fails two
+   directions for sharing section shapes (that is the intended build), but it
+   still fails shared PAINT — one ground colour or one headline across two
+   directions. Build only as many as you can build properly — three real
+   directions beat five rushed ones.
 
 4. **The vocabulary pair is DESCRIPTIVE now, not generative.**
    `references/style-vocabulary.md` still gives words for what the picked
@@ -490,11 +501,14 @@ references are.
    banked, run the test without one rather than borrowing our own work back.
    **The crop test is now an instrument, because as prose it did not run.**
    `scripts/check-composition.sh gates/composition.json` measures each
-   candidate's skeleton and fails three ways: one section shape covering
-   over half the page, a candidate flatter than the master it claims to be
-   built from, and two candidates sharing their section shapes. Run it
-   before the founder sees anything. It is the only gate that can tell a
-   vocabulary from a palette, because it ignores paint entirely.
+   candidate's skeleton and fails these ways: one section shape covering
+   over half a single page, a candidate flatter than the master it claims to be
+   built from, and two candidates sharing PAINT (one ground colour or one
+   headline across directions). It no longer fails two candidates for sharing
+   section SHAPES — the fixed template + section bench mean shared structure is
+   the intended build; it reports that overlap and prints what each direction
+   leans on (carry-family) so you can confirm they differ by look. Run it
+   before the founder sees anything.
    **Gates run before the founder sees a candidate, never after:**
    `verify-build.sh` + `scripts/detect.sh` + `check-composition.sh` on
    every candidate. Showing an ungated candidate is how four rounds got

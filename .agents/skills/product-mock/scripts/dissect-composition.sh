@@ -48,6 +48,31 @@ print(f"skeletons        {d['distinctSkeletons']} distinct across {len(d['sectio
 print(f"dominant share   {d['dominantShare']:.0%}  ({d['signatures'][0][0]} x{d['signatures'][0][1]})" if d['signatures'] else "")
 print("signatures       " + "  ".join(f"{k} x{v}" for k, v in d['signatures']))
 print(f"\nsequence         {d['sigSequence']}")
+
+# Per-section look: the paint the signature is blind to.
+if d['sections']:
+    print()
+    print(f"{'#':>2}  {'mShare':>6} {'ground':>6} {'bleed':>9} {'ui':>3} {'over':>5}")
+    for s in d['sections']:
+        lk = s.get('look') or {}
+        print(f"{s['i']:>2}  {lk.get('mShare', 0):>6.0%} {lk.get('ground', '-'):>6} "
+              f"{lk.get('bleed', '-'):>9} {lk.get('ui', 0):>3} {str(lk.get('uiOver', False)):>5}")
+
+# Page-level look: which family carries the page.
+L = d.get('look')
+if L:
+    print()
+    print("look")
+    print(f"  carry (guess)   {L['carryGuess']}  —  {L['why']}")
+    print(f"  media share     {L['mediaShare']:.0%} of a section   kinds {L['mediaKinds']}")
+    print(f"  grounds         {L['imageGroundSections']} image ({L['fullBleedSections']} full-bleed), "
+          f"{L['containedSections']} contained")
+    print(f"  micro-UI        {L['uiTotal']} element(s), {L['uiOverlaySections']} section(s) with UI over media")
+    print(f"  display max     {L['displayMax']}px")
+    if L.get('dominantMedia'):
+        print("  dominant media  (judge photo vs illustration by eye — the script will not guess)")
+        for u in L['dominantMedia']:
+            print(f"    - {u}")
 PYEOF
 echo
 echo "Raw: $DEST"

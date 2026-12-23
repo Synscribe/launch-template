@@ -132,11 +132,26 @@ What separates them is the **look**, measured on these axes:
 - **micro-UI placement** — on-illustration / as-object / on-paper-bento / overlay-on-real-photo / none
 - **motion** — what animates on scroll, and the hero→section seam
 
-The current dissector measures geometry (columns, alignment, mass, repetition,
-section count, ground *colour*, font) — necessary for one-off shapes, but blind to
-every axis above. So the work is to make those axes machine-readable (tag them in
-the dissector) and have variety be judged on **look across a shared spine**, not
-on section skeletons.
+The dissector measures geometry (columns, alignment, mass, repetition, section
+count, ground *colour*, font) and **now also the look axes** (23 Dec): per
+section it records media footprint + kind, image vs flat ground, full-bleed vs
+contained, micro-UI count and whether UI sits over media; page-level it rolls up
+a **carry-family guess** (type / photo-or-illustration / product-UI / mixed) with
+its evidence and the dominant image URLs. Two honest limits remain: (a) **photo
+vs illustration is not machine-decidable** — the tool prints the dominant image
+URLs and leaves that call to an eye; (b) the look roll-up is only as good as the
+**section detection under it**, which collapses on Framer/Webflow sites with no
+semantic `<section>` landmarks (Corridor measured as one slab) — there, trust the
+page-level `mediaKinds` + `dominantMedia` + the eye, not the per-section ground.
+
+**Settled (23 Dec):** the homepage is a fixed ~10-section template built by
+plucking sections from the bench, so directions SHARE structure by design. The
+composition gate no longer fails two directions for sharing section shapes — it
+reports the overlap and prints each one's carry-family as **information**, so you
+can confirm they differ by look and paint. The look read is a reading aid, not a
+blocker. What the gate still fails: a single page too repetitive within itself, a
+candidate flatter than its reference, and shared PAINT (one ground colour or one
+headline across directions).
 
 ## What this changes in the harness (to-do, same session)
 
@@ -144,11 +159,13 @@ on section skeletons.
    add the distinct ones as **shelf rows in `page-shapes.md`**. Two carry-families
    the shelf is thin on get filled: **illustration-carries** (Corridor) and
    **type-carries / imageless** (Sphere, Walton).
-2. **Micro-UI placement is its own axis** — record it alongside carry-family:
+2. **Micro-UI placement is its own axis** — DONE (23 Dec): the dissector now
+   emits `ui` count + `uiOver` (UI sitting over media) per section and rolls them
+   into the carry guess. The human-named placements still describe the shelf:
    *(a)* UI on an **illustrated** ground (Corridor), *(b)* UI/device as the **hero
    object** (Bond, Plasma Personal), *(c)* UI on **plain paper / bento** (Sphere),
    *(d)* no UI — **photography or type** carries (Plasma, Walton). Peekshifts is a
-   fifth: *(e)* UI **overlaid on a real photo of the watched space**.
+   fifth: *(e)* UI **overlaid on a real photo of the watched space** (`uiOver`).
 3. **Seam bench** — hero→next-section transitions have no shelf. Start it with
    Corridor's **orb-expand**, plus zoom-through, clip-wipe, pinned-handoff,
    ground-inversion, image→UI morph. Measure each.

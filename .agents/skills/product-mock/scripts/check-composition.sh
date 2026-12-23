@@ -3,9 +3,16 @@
 #   ./check-composition.sh gates/composition.json
 #
 # Three questions, all answered with measurements:
-#   1. Is this candidate one skeleton restyled?  (flat page)
+#   1. Is this candidate one skeleton restyled?  (flat page — a single page too
+#      repetitive within itself)
 #   2. Is it compositionally the thing it claims to be built from?  (master)
-#   3. Could its crops be mistaken for a sibling's?  (mistakable)
+#   3. How do the candidates differ? — the homepage is a FIXED ~10-section
+#      template built by plucking sections from the bench, so two directions
+#      SHARING structure is expected, not a fault. This question no longer
+#      fails on shared section shapes; it REPORTS the overlap and prints what
+#      each direction leans on (carry-family) so you can confirm they differ by
+#      LOOK and paint. What still fails here is shared PAINT — two directions on
+#      the same ground colour or the same headline.
 #
 # Exits non-zero on FAIL. Measures each URL with dissect-composition.js, so
 # there is exactly one copy of the measurement logic in the harness.
@@ -96,17 +103,18 @@ def profile(d):
         "dom": d["dominantShare"], "distinct": d["distinctSkeletons"],
         "measMin": min(meas) if meas else None, "measMax": max(meas) if meas else None,
         "fams": fams, "display": max((x["display"] for x in s), default=0),
+        "carry": (d.get("look") or {}).get("carryGuess", "?"),
     }
 
 fails, warns = [], []
 print("\n== candidates ==")
-print(f"{'name':<28} {'secs':>4} {'cols':>7} {'align':>7} {'dom':>5} {'skel':>5} {'measure':>9} {'disp':>5}")
+print(f"{'name':<28} {'secs':>4} {'cols':>7} {'align':>7} {'dom':>5} {'skel':>5} {'measure':>9} {'disp':>5} {'carry':>11}")
 P = {}
 for n, d in cands.items():
     p = P[n] = profile(d)
     print(f"{n:<28} {p['sections']:>4} {str(p['colMin'])+'-'+str(p['colMax']):>7} "
           f"{''.join(sorted(p['aligns'])):>7} {p['dom']:>5.0%} {p['distinct']:>5} "
-          f"{(str(p['measMin'])+'-'+str(p['measMax']) if p['measMin'] else '-'):>9} {p['display']:>5}")
+          f"{(str(p['measMin'])+'-'+str(p['measMax']) if p['measMin'] else '-'):>9} {p['display']:>5} {p['carry']:>11}")
 
 # --- 1. one skeleton restyled -------------------------------------------
 for n, p in P.items():
@@ -211,17 +219,22 @@ if len(cands) > 1:
         warns.append(f"every candidate sets its headline in {list(faces)[0]} — "
                      f"check this is a decision, not a default")
 
-# --- 3. mistakable siblings ---------------------------------------------
+# --- 3. how the candidates differ (report, do not fail on shared shapes) --
+# The homepage is a FIXED ~10-section template, built by plucking sections from
+# the bench, so two directions sharing section shapes is the INTENDED build, not
+# "one skeleton in two palettes". This block used to FAIL on that overlap; it no
+# longer does (founder, 23 Dec: shared layout in different paint is fine). It
+# now reports the overlap and, more usefully, prints what each direction LEANS
+# ON — the axis that actually separates directions under a shared spine. Shared
+# PAINT (ground colour, headline) is still failed, above, in "the set".
 if len(P) > 1:
-    print("\n== siblings ==")
+    print("\n== how the candidates differ (shared structure is expected) ==")
     for a, b in itertools.combinations(P, 2):
         fa, fb = P[a]["fams"], P[b]["fams"]
         ov = len(fa & fb) / max(1, min(len(fa), len(fb)))
-        verdict = "FAIL" if ov > cfg.get("maxSiblingOverlap", 0.5) else "ok"
-        print(f"  {verdict:<4} {a}  vs  {b}   {ov:.0%} shared shapes   {sorted(fa & fb) or '—'}")
-        if verdict == "FAIL":
-            fails.append(f"{a} and {b} share {ov:.0%} of their section shapes {sorted(fa & fb)} — "
-                         f"crops of the two are mistakable; they are one skeleton in two palettes")
+        ca, cb = P[a]["carry"], P[b]["carry"]
+        look = f"carry {ca} vs {cb}" + ("  — same, so check they differ by paint" if ca == cb and ca != "?" else "")
+        print(f"  {a}  vs  {b}   {ov:.0%} shared shapes (fine)   {look}")
 
 print()
 for w in warns: print(f"warn  {w}")
