@@ -26,7 +26,8 @@ const SECRET_KEYS = new Set(["MAIL_USER", "MAIL_PASS"]);
 // keeps the app in a subdirectory. Run against shire, whose site lives in
 // site/, a root-only lookup found no values to hunt for and still reported
 // clean — the strongest half of this check silently doing nothing.
-const LOCAL_ENV_FILE = /^\.env(?:\.[a-z]+)?\.local$/;
+// A plain .env counts too: it is where a launch keeps its values.
+const LOCAL_ENV_FILE = /^\.env(?:(?:\.[a-z]+)?\.local)?$/;
 const SKIP_DIRECTORIES = new Set([
   "node_modules",
   ".git",
@@ -200,7 +201,7 @@ export const checkInternalMailCredential: AutomatedCheck = async (
       subject: "mail configuration",
       message:
         "This project has contact delivery code but no mail values in the " +
-        "environment or in any .env*.local under the tree, so the scan for the " +
+        "environment or in any .env or .env*.local under the tree, so the scan for the " +
         "live credential in tracked files did not run. Only credential shapes " +
         "were checked.",
     });

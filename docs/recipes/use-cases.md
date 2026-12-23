@@ -6,13 +6,13 @@ Use cases are ordinary, deletable content and routes. Each detail page comes fro
 
 Every JSON-backed detail page uses the same route composition, in this order:
 
-1. **Hero:** one H1, one summary, one primary action, and one `UseCaseVisual` selected by `hero.visualId`.
+1. **Hero:** one H1, one summary, one primary action that uses the `cta` label and destination, and one `UseCaseVisual` selected by `hero.visualId`.
 2. **Problem:** a short introduction and three problems the work should prevent.
-3. **Solution:** three to five capability rows. Each row has a category, title, short explanation, highlights, and one visual selected by `visualId`.
+3. **Solution:** three to five capability rows. Each row has a category, title, short explanation, highlights, and one visual selected by `visualId`. The section ends with the `cta` description and button, so a reader who is convinced here does not have to scroll to the end.
 4. **Method:** a short ordered sequence explaining how the work proceeds.
 5. **Outcomes:** concrete deliverables or states the client should have before launch.
 6. **FAQ:** native, server-rendered disclosures for real buying or delivery questions.
-7. **CTA:** one final action. Its optional `href` overrides the default `/contact` destination.
+7. **CTA:** one final action. All three buttons share it. Its optional `href` overrides the default `/contact` destination.
 
 The structure lives in `src/app/uses/[slug]/page.tsx`; it is not configurable per JSON file. If a client needs a materially different page type, build an explicit route or intentionally change the shared composition. Do not add section flags or turn the JSON into a page builder.
 
