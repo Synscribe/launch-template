@@ -508,23 +508,13 @@ async function auditExplicitMarkdownRoutes(enabled: boolean): Promise<void> {
   }
 
   const missingPath = `/__launch-audit-explicit-missing-${Date.now().toString(36)}`;
-  const [
-    alias,
-    aliasWithHtmlAccept,
-    negotiated,
-    nestedAlias,
-    nestedNegotiated,
-    missingAlias,
-  ] = await Promise.all([
-    fetchPage(`${baseUrl}/uses.md`),
-    fetchPage(`${baseUrl}/uses.md`, { Accept: "text/html" }),
-    fetchPage(`${baseUrl}/uses`, { Accept: "text/markdown" }),
-    fetchPage(`${baseUrl}/uses/website-migrations.md`),
-    fetchPage(`${baseUrl}/uses/website-migrations`, {
-      Accept: "text/markdown",
-    }),
-    fetchPage(`${baseUrl}${missingPath}.md`),
-  ]);
+  const [alias, aliasWithHtmlAccept, negotiated, missingAlias] =
+    await Promise.all([
+      fetchPage(`${baseUrl}/uses.md`),
+      fetchPage(`${baseUrl}/uses.md`, { Accept: "text/html" }),
+      fetchPage(`${baseUrl}/uses`, { Accept: "text/markdown" }),
+      fetchPage(`${baseUrl}${missingPath}.md`),
+    ]);
 
   const aliasPassed =
     alias.status === 200 &&
@@ -569,18 +559,33 @@ async function auditExplicitMarkdownRoutes(enabled: boolean): Promise<void> {
       : `Expected /uses.md to remain Markdown; received HTTP ${aliasWithHtmlAccept.status}, ${aliasWithHtmlAccept.contentType || "no content type"}`,
   );
 
-  const nestedPassed =
-    nestedAlias.status === 200 &&
-    /^text\/markdown(?:;|$)/i.test(nestedAlias.contentType) &&
-    nestedAlias.html === nestedNegotiated.html;
-  record(
-    "LLM-02",
-    nestedPassed ? "PASS" : "FAIL",
-    "/uses/website-migrations.md",
-    nestedPassed
-      ? "Nested alias matches its negotiated Markdown representation"
-      : `Expected a nested Markdown alias identical to its negotiated page; received HTTP ${nestedAlias.status}, ${nestedAlias.contentType || "no content type"}`,
-  );
+  // Taken from the hub, so the check follows the pages a site really has.
+  const nestedPath = /\]\((\/uses\/[a-z0-9-]+)[\s)]/.exec(negotiated.html)?.[1];
+  if (nestedPath) {
+    const [nestedAlias, nestedNegotiated] = await Promise.all([
+      fetchPage(`${baseUrl}${nestedPath}.md`),
+      fetchPage(`${baseUrl}${nestedPath}`, { Accept: "text/markdown" }),
+    ]);
+    const nestedPassed =
+      nestedAlias.status === 200 &&
+      /^text\/markdown(?:;|$)/i.test(nestedAlias.contentType) &&
+      nestedAlias.html === nestedNegotiated.html;
+    record(
+      "LLM-02",
+      nestedPassed ? "PASS" : "FAIL",
+      `${nestedPath}.md`,
+      nestedPassed
+        ? "Nested alias matches its negotiated Markdown representation"
+        : `Expected a nested Markdown alias identical to its negotiated page; received HTTP ${nestedAlias.status}, ${nestedAlias.contentType || "no content type"}`,
+    );
+  } else {
+    record(
+      "LLM-02",
+      "FAIL",
+      "nested Markdown route",
+      "The Markdown at /uses links to no /uses/<slug> page, so no nested route was checked",
+    );
+  }
 
   const missingPassed =
     missingAlias.status === 404 &&
