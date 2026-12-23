@@ -52,7 +52,7 @@ The included success state promises a reply within 1–3 working days. Keep that
 - the first-visit time;
 - up to five recent same-site paths with all query strings and fragments removed.
 
-The default context expires after 90 days. The API checks origin, length, allowed campaign fields, and expiry again before sending it. It does not accept arbitrary off-site journey URLs. Form values and attribution are included in the delivery email; After success, `src/lib/lead-analytics.ts` also identifies the visitor in PostHog with their email, name, company and website, then sends `contact_form_submitted`. This lets the team tag a lead and check its visit. The message is never sent to PostHog.
+The default context expires after 90 days. The API checks origin, length, allowed campaign fields, and expiry again before sending it. It does not accept arbitrary off-site journey URLs. Form values and attribution are included in the delivery email. After success, `src/lib/lead-analytics.ts` also identifies the visitor in PostHog with their email, name, company and website, then sends `contact_form_submitted`. This lets the team tag a lead and check its visit. The message is never sent to PostHog.
 
 Before production, the approved privacy policy must name the actual fields, browser storage, recipient/provider, purpose, access, retention, and deletion process. Change or remove attribution if the client cannot justify it.
 
