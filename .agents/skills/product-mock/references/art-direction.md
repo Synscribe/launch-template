@@ -32,6 +32,33 @@ fine-art-historical instead of the current vocabulary product sites use.)
    **out-of-category scan** (that scan is where the character comes from). Then
    brief it (`image-prompts.md`) or build it (`interactive-grounds.md`).
 
+## The routes — register rules OUT, it does NOT assign
+
+A direction takes one route. The routes are **source × treatment**, plus two
+composition routes:
+
+- **photo (raw)** · **treated photo** · **illustration (raw)** · **treated
+  illustration** · **built / generative** (code/shader) — and at the composition
+  level, **product-UI-carried** and **type-carried**.
+
+**The register and constraints only rule routes OUT — they never assign one.**
+Within what's left it is broad, flexible creative freedom: a technical / dev /
+fintech brand can absolutely be an illustration or a treated illustration (Accend,
+a credit tool, took an illustration). Do NOT map a register to a route.
+
+What the register/constraints eliminate:
+- **Raw photo** — only for a product that acts on a real physical place (a kitchen,
+  a floor, a venue). No real place to show → don't go raw photo.
+- **Product-UI-only** — honest for SaaS, but only when you can build REAL
+  informational visuals from the product's data (the way the reference heroes show
+  a spread / dashboard). A cartoon stand-in for the product does not count.
+- **Antiquarian** (engraving / sepia / woodcut) for a modern brand; and the
+  **generic defaults** (aurora mesh, plain gradient, retro-grid) for anyone.
+
+Then `check-composition`'s **differ-by-material** rule makes the three directions
+take different routes/mediums. So: register narrows the field, the differ rule
+spreads the three, and the specific pick is the agent's judgment — never a lookup.
+
 ## The families (index to the board)
 
 **Grounds — the art behind/around the UI**

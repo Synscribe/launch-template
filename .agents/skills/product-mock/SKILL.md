@@ -535,6 +535,11 @@ references are.
    avoid shelf); a hard FLAG is a lead to falsify against the page, and the blind
    read + founder still judge beauty, which no scan measures. The full gate/eval
    map per stage is `references/stage-checks.md`.
+   **Always present the 3–5 directions as ONE pick page: `brand/pick.html`** (from
+   `templates/direction-picker.html`), each direction shown **beside the reference
+   it's built from**, served on a local port — give the founder that single URL.
+   Never hand over bare per-direction links; the side-by-side-with-reference pick
+   page is how the founder sees and chooses (founder, 23 Dec).
    **Run the detector through `scripts/detect.sh`, never by hand.** It writes
    every finding to `brand/.detect-record.txt`, and `check-falsifications.sh`
    grades that record rather than the terminal — so trimming the output buys
