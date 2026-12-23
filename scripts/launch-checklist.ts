@@ -277,7 +277,9 @@ function isResolved(status: ChecklistStatus): boolean {
 }
 
 function relativeRecipeLink(recipe: string): string {
-  const relative = path.relative(path.dirname(CHECKLIST_MARKDOWN_PATH), recipe);
+  const relative = path
+    .relative(path.dirname(CHECKLIST_MARKDOWN_PATH), recipe)
+    .replaceAll(path.sep, "/");
   return relative.startsWith(".") ? relative : `./${relative}`;
 }
 
