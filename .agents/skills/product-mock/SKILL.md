@@ -458,6 +458,14 @@ references are.
    carry-family (illustration / photo / product-UI / type), ground, inks, type and
    vocabulary — run through every slot. **So the directions differ by look and
    paint, and share structure by design.**
+   **BUT vary the HERO layout across the directions — pluck a DIFFERENT hero
+   specimen from the bench for each** (centred, split, asymmetric, full-bleed), not
+   the default "centred text, product below" three times. The full spine stays
+   shared, but the hero (and a signature section or two) is where composition
+   should differ, so the three aren't one layout in three paints — build the hero
+   straight from the bench at Stage 2, don't hand-draw a generic one. (Observed 23
+   Dec: all three directions came out centred-text-product-below because the heroes
+   were drawn freehand; the bench is the fix.)
    **Write the mapping down in `brand/direction.md` as a table per direction, one
    row per spine slot** — the slot and its job, the bench section chosen for it,
    and how this direction's look fills it. **Where the bench lacks a fit, the table
@@ -1305,6 +1313,14 @@ further along than this one or the harness isn't working.
       gate's output is read for its scanned-subject count: a PASS over zero
       subjects is a broken path, not a clean page.
 - [ ] `scripts/check-conformance.sh` passes on every route, `<head>` included
+- [ ] `scripts/check-consistency.sh gates/consistency.json` passes — one side
+      gutter across ALL pages, and ONE shared nav + footer (from `nav-library` /
+      `footer-library`) on every page. Centre-aligned sections are fine (folkfold
+      mixes them); this checks the gutter and the shared furniture, not alignment.
+- [ ] Nav and footer are picked from the bench (`nav-library` / `footer-library`),
+      not hand-drawn, and are the same shared components site-wide
+- [ ] Every page's values trace to `brand/style-guide.md` + `system/tokens.css`
+      (the brand book + design system) — no off-guide colour/face/spacing
 - [ ] `scripts/check-tokens.sh` and `scripts/check-scoped-styles.sh` pass on the sources
 - [ ] If the page carries a visual family: `audit-visual-family.sh`,
       `check-single-ground.sh`, `stage-floor.sh`, `check-lead-visuals.sh` and

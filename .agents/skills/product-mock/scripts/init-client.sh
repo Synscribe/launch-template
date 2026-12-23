@@ -80,6 +80,7 @@ BLANK = {
     "blind-read.json":       ["visuals"],
     "composition.json":      ["candidates"],
     "conformance.json":      ["routes", "tokens", "families", "bannedCopy"],
+    "consistency.json":      ["routes"],
     "cover-ratio.json":      [],
     "duplicate-links.json":  ["allow"],
     "forbids.json":          ["forbids"],
@@ -97,6 +98,7 @@ NEEDS = {
     "conformance.json": "routes, the token names, the type families, the banned copy",
     "tokens.json":      "the one token sheet and the source dirs",
     "composition.json": "one candidate per direction, with its masters",
+    "consistency.json": "the client's routes (every page in the template)",
 }
 
 for name in sorted(os.listdir(src)):
