@@ -64,11 +64,14 @@ if written "$B/intake.md"; then
   else S_OK[0]=no; S_WHY[0]="intake.md has no answered Gaps — say 'none' if the dump covered everything, but say it"; fi
 else S_OK[0]=no; S_WHY[0]="brand/intake.md is missing or still the untouched template"; fi
 
-# 1 — at least one measured record. A link is not a mood board.
-n_diss="$(ls "$DEST/references/dissections" 2>/dev/null | wc -l | tr -d ' ')"
-[ "$n_diss" = 0 ] && n_diss="$(ls "$(dirname "$0")/../references/dissections" 2>/dev/null | wc -l | tr -d ' ')"
-if [ "${n_diss:-0}" -gt 0 ]; then S_OK[1]=yes; S_WHY[1]="$n_diss measured record(s) reachable"
-else S_OK[1]=no; S_WHY[1]="no dissections — nothing has been measured to build from"; fi
+# 1 — the three scans RECORDED for this client. Counting any reachable
+#     dissection passed off the bundled library on day one; research.md is this
+#     client's own work. check-research.sh is the completeness verdict.
+if written "$B/research.md"; then
+  S_OK[1]=yes; S_WHY[1]="research.md present (run check-research.sh for the three measured scans — it, not this, is the verdict)"
+else
+  S_OK[1]=no; S_WHY[1]="brand/research.md missing or still the template — record the three measured scans (floor/competitor/out-of-category) before picking directions"
+fi
 
 # 2 — LINEAR: the design decisions come before the paint. decision-path (the
 #     reader's side) → vocab-map (image/non-image + the named vocabulary) →

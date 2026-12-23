@@ -283,6 +283,14 @@ across sites, promote it to the "Measured laws" table in
 **Never add a site to the library from a screenshot or from memory.** The
 point of the file is that it holds things nobody has to trust me about.
 
+**Record the three scans in `brand/research.md`** (from `templates/research.md`),
+each naming its measured site and dissection file. `scripts/check-research.sh
+<client-dir>` is the Stage-1 eval: it refuses unless all three scans are recorded
+and each site was measured with BOTH dissectors (paint + skeleton). It exists
+because `stage-gate`'s floor ("a dissection is reachable") passes off the bundled
+library before this client has measured anything — the three scans are this
+client's own work.
+
 ## Stage 2 · Direction — the founder picks from 3–5 FINISHED directions of their own site
 
 > **Updated model (read `references/landing-page-template.md`).** The founder no
@@ -582,7 +590,9 @@ references are.
    table in it carries a Source column on purpose). Then, in the prototype, put a "where these numbers came
    from" table at the bottom, one row per decision, naming the site it came from. If a
    row has no source, the user is entitled to ask why, and usually the answer is that
-   you made it up. How this client's colour, ground and type values are *derived* —
+   you made it up. `scripts/check-style-guide.sh <client-dir>` is the Stage-3 eval:
+   it refuses if any value row carries no Source, or a required section or the
+   contrast floor is missing. How this client's colour, ground and type values are *derived* —
    `references/palette-derivation.md`. For what consensus says beautiful systems share —
    `references/design-principles.md` (13 sourced rules).
 4. **Render the brand book.** `brand/style-guide.md` is the binding text; the
