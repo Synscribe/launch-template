@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stats bench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..700&family=Petrona:wght@300..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bench.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="benchnav" aria-label="Benches"><a href="index.html">All benches</a><a href="hero.html">Hero</a><a href="seams.html">Seams</a><a href="stats.html" aria-current="page">Stats</a><a href="how.html">How it works</a><a href="features.html">Features</a></nav>
+<header class="masthead">
+  <h1>Stats bench</h1>
+  <p>Three ways to show figures. All of them are written for this template and built around our usual page: the bar with Features, Use cases, Blog and one button, a headline, and the product's own UI. Where a timing could be taken from a site we had measured, it was, and the table at the foot names the site. Where it could not, the specimen says so.</p>
+</header>
+
+<div class="controls">
+  <label>Speed <input id="speed" type="range" min="0.25" max="3" step="0.25" value="1"><output id="speedOut">1×</output></label>
+  <button id="replayAll" type="button">Replay all</button>
+  <span>Entrances play once when they scroll into view.</span>
+</div>
+
+<main>
+
+<div class="group" id="stats">
+  <h2>Stat band</h2>
+  <p>Figures that arrive once, as the band comes into view: a plain row that counts up, and a heavier block where the digits roll beside a chart.</p>
+</div>
+
+<!-- 07 -->
+<section class="spec" id="s07" data-stat>
+  <div class="spec__head"><span class="spec__n">07</span><h2 class="spec__name">Count-up stat band</h2>
+    <span class="spec__src">count measured on voiceflow.com, entrance on aside.com</span>
+    <button class="spec__btn" type="button" data-replay>Replay</button></div>
+  <p class="spec__note">Each column rises 8px into place, left to right, and its figure counts from zero to the real number
+  over two seconds, fast at first and slowing into the final value. It runs once, when half the band is in view. The
+  figures sit in fixed-width boxes, so nothing around them shifts while they count. The three figures shown are
+  Kuote's own, from trykuote.com.</p>
+  <ul class="spec__facts"><li>count <b>2000ms</b>, cubic ease-out</li><li>starts at <b>50%</b> in view, <b>once</b></li>
+    <li>columns rise <b>8px</b> in <b>340ms</b></li><li><b>cubic-bezier(.22,1,.36,1)</b></li><li>column delay <b>40 + 70 × n ms</b></li></ul>
+  <p class="spec__warn">Never put a figure in this band that the client has not supplied. A counting animation makes a
+  number look measured, so an invented one does more harm here than anywhere else on the page.</p>
+  <div class="stage">
+    <div class="st-band">
+      <p class="st-kicker">What changes for an agency</p>
+      <div class="st-row">
+        <div class="st" style="--i:0"><b><span data-count="10">10</span> hrs</b><p>saved per user, every week</p></div>
+        <div class="st" style="--i:1"><b><span data-count="3">3</span> min</b><p>per comparison, against 30 by hand</p></div>
+        <div class="st" style="--i:2"><b>&gt;<span data-count="90">90</span>%</b><p>of email drafts sent without an edit</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="spec" id="s17" data-roll>
+  <div class="spec__head"><span class="spec__n">17</span><h2 class="spec__name">Rolling figures with a stem chart</h2>
+    <span class="spec__src">measured on <a href="https://www.getsphere.com/about-us">getsphere.com</a></span>
+    <button class="spec__btn" type="button" data-replay>Replay</button></div>
+  <p class="spec__note">One large figure with a chart beside two smaller ones, marked off by short ticks in place of boxes. Each
+  digit sits in its own slot and rolls in like a counter wheel, one digit down from above and the next up from
+  below; the unit after it grows from nothing. Under the main figure fifteen thin stems rise in a row, left to
+  right, then a green light runs along them and stays on the last and tallest. It is a heavier piece than the
+  count-up band: use it once, for the one figure the page is built on.</p>
+  <ul class="spec__facts"><li>each digit rolls <b>4 slots</b> in <b>1000ms</b>, the next <b>100ms</b> later</li><li>digits alternate <b>down / up</b></li>
+    <li>unit scales <b>0 → 1</b> in about <b>400ms</b></li><li><b>15</b> stems, about <b>300ms</b> each, <b>60ms</b> apart</li>
+    <li>light: <b>500ms</b> a stem, from <b>450ms</b>, <b>60ms</b> apart</li><li>figures <b>92px</b> and <b>68px</b>, weight <b>300</b></li></ul>
+  <p class="spec__warn">The three figures are Kuote's own, as in specimen 07; never roll a figure the client has not supplied.
+  The stems copy the source's shape and are not data: on a real page draw them from real numbers or leave the chart
+  out. The roll's curve is the source's, matched by eye to an ease-in-out, and the serif is a stand-in for theirs.</p>
+  <div class="stage"><div class="rl-wrap">
+    <h3 class="rl-h">The claim these three figures back up</h3>
+    <div class="rl-row">
+      <div class="rl-main"><i class="rl-tk" style="left:0; top:0"></i><i class="rl-tk" style="left:0; bottom:0"></i><div><p class="rl-fig"><span class="rn"><span class="rn-strip dn" style="--k:0"><i>8</i><i>5</i><i>1</i><i>1</i></span><span class="rn-ghost">1</span></span><span class="rn"><span class="rn-strip up" style="--k:1"><i>7</i><i>4</i><i>0</i><i>0</i></span><span class="rn-ghost">0</span></span><span class="rn-x">&nbsp;</span><span class="rn-x">h</span><span class="rn-x">r</span><span class="rn-x">s</span></p><p class="rl-lab">saved per user, every week</p></div><div class="rl-chart" aria-hidden="true"><div class="rl-bar" style="--k:0; --h:10"><b></b><u></u></div><div class="rl-bar" style="--k:1; --h:10"><b></b><u></u></div><div class="rl-bar" style="--k:2; --h:25"><b></b><u></u></div><div class="rl-bar" style="--k:3; --h:66"><b></b><u></u></div><div class="rl-bar" style="--k:4; --h:66"><b></b><u></u></div><div class="rl-bar" style="--k:5; --h:66"><b></b><u></u></div><div class="rl-bar" style="--k:6; --h:105"><b></b><u></u></div><div class="rl-bar" style="--k:7; --h:66"><b></b><u></u></div><div class="rl-bar" style="--k:8; --h:135"><b></b><u></u></div><div class="rl-bar" style="--k:9; --h:135"><b></b><u></u></div><div class="rl-bar" style="--k:10; --h:133"><b></b><u></u></div><div class="rl-bar" style="--k:11; --h:176"><b></b><u></u></div><div class="rl-bar" style="--k:12; --h:176"><b></b><u></u></div><div class="rl-bar" style="--k:13; --h:222"><b></b><u></u></div><div class="rl-bar" style="--k:14; --h:338"><b></b><u></u></div></div></div>
+      <div class="rl-side"><i class="rl-tk" style="left:0; top:0"></i><i class="rl-tk" style="left:0; top:50%"></i><i class="rl-tk" style="left:0; bottom:0"></i><i class="rl-tk" style="right:0; top:0"></i><i class="rl-tk" style="right:0; top:50%"></i><i class="rl-tk" style="right:0; bottom:0"></i><div><p class="rl-fig"><span class="rn"><span class="rn-strip dn" style="--k:0"><i>0</i><i>7</i><i>3</i><i>3</i></span><span class="rn-ghost">3</span></span><span class="rn-x">&nbsp;</span><span class="rn-x">m</span><span class="rn-x">i</span><span class="rn-x">n</span></p><p class="rl-lab">per comparison, against 30 by hand</p></div><div><p class="rl-fig"><span class="rn-x">&gt;</span><span class="rn"><span class="rn-strip dn" style="--k:0"><i>6</i><i>3</i><i>9</i><i>9</i></span><span class="rn-ghost">9</span></span><span class="rn"><span class="rn-strip up" style="--k:1"><i>7</i><i>4</i><i>0</i><i>0</i></span><span class="rn-ghost">0</span></span><span class="rn-x">%</span></p><p class="rl-lab">of email drafts sent without an edit</p></div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 29 -->
+<section class="spec" id="s29" data-h2n="portrait">
+  <div class="spec__head"><span class="spec__n">29</span><h2 class="spec__name">Pinned portrait with a drawn figure</h2>
+    <span class="spec__src">measured on <a href="https://opportunity.waltonfamilyfoundation.org/">opportunity.waltonfamilyfoundation.org</a></span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">Figures told one at a time, each on a photo of a person. One tall portrait is held in the middle of the
+  screen with the figure beside it in large type. As the page scrolls, a ring is drawn on the photo to the size of
+  the figure, with the number in a small bright pill at its centre. Then the next photo wipes up over the first from
+  the bottom edge, its caption appears on the other side, and its ring is drawn. All the while each photo drifts
+  slowly upward inside the frame. It gives two or three figures the room of a whole screen each.</p>
+  <ul class="spec__facts"><li>portrait <b>449 × 679</b>, centred, pinned <b>2700px</b></li><li>wipe: the middle third, <b>900px</b>, straight line</li>
+    <li>photo drifts <b>272px</b> up and grows <b>1.2 → 1.3</b></li><li>caption <b>47px</b> sans with one italic serif word, lines <b>22px</b></li>
+    <li>captions <b>101px</b> from either edge, <b>310px</b> wide</li><li>caption changes at the middle of the wipe</li></ul>
+  <p class="spec__warn">The photos are flat stand-ins and the figures are samples: this needs real portraits and figures the client
+  supplied, with their source. The source draws its charts on a canvas, so the ring here is rebuilt from stills: its
+  size, its pill and when it draws are close, not measured. On the source the words of each caption also arrive one
+  by one; that timing was not measured and they simply fade here. This is a pinned section, so it takes the place of
+  the pinned How it works: a homepage gets one or the other.</p>
+  <div class="pic-pick"><span>The portraits are the client's own photos.</span><label>Load the first photo<input type="file" accept="image/*" data-slot-file="1"></label><label>Load the second photo<input type="file" accept="image/*" data-slot-file="2"></label></div>
+  <div class="stage"><div class="hn-scroll" tabindex="0" aria-label="Two figures on two portraits, scroll to move through them">
+    <div class="hn-track" style="--pin:2700"><div class="hn-pin">
+      <div class="pt-cap pt-cap1"><b>40% <i>of</i> people</b><span>one line that says what the first figure means.</span></div>
+      <div class="pt-frame"><div class="pt-img"></div><svg class="pt-chart" viewBox="0 0 449 679" data-share="0.4" aria-hidden="true"><circle cx="224.5" cy="339.5" r="168" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1"/><circle class="pt-arc" cx="224.5" cy="339.5" r="168" fill="none" stroke="#fff" stroke-width="2" pathLength="100" stroke-dasharray="0 100"/><circle class="pt-dot" r="8" fill="#fff" cx="224.5" cy="171.5"/><circle class="pt-dot" r="8" fill="#fff" cx="224.5" cy="171.5"/><g class="pt-pill"><rect x="200.5" y="326.5" width="48" height="26" rx="13" fill="#e7e72b"/><text x="224.5" y="344" text-anchor="middle" fill="#12110e">40%</text></g></svg>
+        <div class="pt-win"><div class="pt-in"><div class="pt-img"></div><svg class="pt-chart" viewBox="0 0 449 679" data-share="0.75" aria-hidden="true"><circle cx="224.5" cy="339.5" r="168" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1"/><circle class="pt-arc" cx="224.5" cy="339.5" r="168" fill="none" stroke="#fff" stroke-width="2" pathLength="100" stroke-dasharray="0 100"/><circle class="pt-dot" r="8" fill="#fff" cx="224.5" cy="171.5"/><circle class="pt-dot" r="8" fill="#fff" cx="224.5" cy="171.5"/><g class="pt-pill"><rect x="200.5" y="326.5" width="48" height="26" rx="13" fill="#e7e72b"/><text x="224.5" y="344" text-anchor="middle" fill="#12110e">75%</text></g></svg></div></div>
+        <span class="slot-tag">Portrait photos: flat stand-ins. Sample figures.</span></div>
+      <div class="pt-cap pt-cap2"><b>75% <i>of</i> people</b><span>one line that says what the second figure means.</span></div>
+    </div></div>
+    <div class="pt-after"><h3 class="gl-h">The page carries on</h3></div>
+  </div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
+</main>
+
+<section class="prov">
+  <h2>Where these numbers came from</h2>
+  <p>One row per decision. The source sites are written up in
+  <code>product-mock/references/section-motion-catalogue.md</code> and <code>references/dissections/</code>. Anything marked <b>not measured</b> was set on this bench.</p>
+  <table>
+    <thead><tr><th>Number</th><th>Value</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>Rolling figures, the digits</td><td>strip of 4 digits moves 4 slots in 1000ms; 100ms between digits; alternate strips come from above and from below; unit scales 0 → 1</td><td>getsphere.com/about-us, animation timings read from the live page. The unit's 400ms is from samples, about ±50ms</td></tr>
+      <tr><td>Rolling figures, the curve</td><td>cubic-bezier(.65,0,.35,1)</td><td><b>Approximation.</b> The source uses a sampled linear() curve; this bezier was matched to seven samples of it</td></tr>
+      <tr><td>Rolling figures, the stems</td><td>15 stems of 10 to 338px with 8 × 22px caps; rise about 300ms each, about 60ms apart; light 500ms ease-in-out per stem from 450ms, 60ms apart, staying on the last; #414441 and #99ff4b</td><td>getsphere.com/about-us. Light timings are exact; the rise was sampled, about ±40ms</td></tr>
+      <tr><td>Pinned portrait, frame and wipe</td><td>section 3600px, pinned 2700px; frame 449 × 679 at 496,110; photo scale 1.2 → 1.3 and y 67.9 → −203.8px, straight line from about 450px to 2700px; second photo's window y 679.4 → 0 between 900 and 1800px with the photo counter-moved; captions change between 1300 and 1400px; caption 47px Mona Sans with an italic serif word, lines 21.9/35px, at x 101 and x 1039</td><td>opportunity.waltonfamilyfoundation.org, transforms read on the live page every 100px of scroll</td></tr>
+      <tr><td>Pinned portrait, ring and caption words</td><td>ring radius 168px about the frame's centre, pill at the centre, drawn over 600px of scroll; captions fade in 300ms</td><td><b>Not measured.</b> The source draws on a canvas and reveals the caption word by word; the ring is rebuilt from stills, the timings are ours</td></tr>
+      <tr><td>Stat count</td><td>0 → value in 2000ms, 1 − (1 − p)³, at 50% in view, once</td><td>voiceflow.com, KPI trio</td></tr>
+      <tr><td>Stat column entrance</td><td>8px, 340ms cubic-bezier(.22,1,.36,1), delay 40 + 70 × n ms; fires at 35% in view on the source</td><td>aside.com, benchmark rows. Fired at 50% here to match the count</td></tr>
+      <tr><td>Stat figures and labels</td><td>10 hrs, 3 min, &gt;90%</td><td>trykuote.com, read on 22 Dec 2026</td></tr>
+      <tr><td>Play button</td><td>2.2s a hand-over</td><td>Bench control only. On a real page the scroll is the clock</td></tr>
+      <tr><td>Page copy, colours, type, the striped product slot</td><td>—</td><td>Bench chrome. A client build takes all of it from its design book</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</div>
+<script src="bench.js"></script>
+</body>
+</html>

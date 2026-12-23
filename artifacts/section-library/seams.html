@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seam bench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..700&family=Petrona:wght@300..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bench.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="benchnav" aria-label="Benches"><a href="index.html">All benches</a><a href="hero.html">Hero</a><a href="seams.html" aria-current="page">Seams</a><a href="stats.html">Stats</a><a href="how.html">How it works</a><a href="features.html">Features</a></nav>
+<header class="masthead">
+  <h1>Seam bench</h1>
+  <p>Three ways to join two sections further down the page. A seam is not a section: it is what replaces the straight line where the page changes subject. Each is shown between two plain sections so the join can be judged by itself. All of them are written for this template and built around our usual page: the bar with Features, Use cases, Blog and one button, a headline, and the product's own UI. Where a timing could be taken from a site we had measured, it was, and the table at the foot names the site. Where it could not, the specimen says so.</p>
+</header>
+
+<div class="controls">
+  <label>Speed <input id="speed" type="range" min="0.25" max="3" step="0.25" value="1"><output id="speedOut">1×</output></label>
+  <button id="replayAll" type="button">Replay all</button>
+  <span>Entrances play once when they scroll into view.</span>
+</div>
+
+<main>
+
+<div class="group" id="seams">
+  <h2>Seams between sections</h2>
+  <p>Press Play on each, or scroll inside the stage. Use one kind per page, at the places where the page changes subject, and not at every join. The handovers out of the hero are on the hero bench.</p>
+</div>
+
+<!-- 05 -->
+<section class="spec" id="s05" data-tr="columns">
+  <div class="spec__head"><span class="spec__n">05</span><h2 class="spec__name">Column wipe</h2>
+    <span class="spec__src">our build, no measured source</span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">The next section is already in place and is uncovered through five columns that rise from the bottom, the left one first. It reads as a deliberate scene change, which suits a homepage that tells a story as it scrolls. Use it at the big changes of subject, not between every pair of sections.</p>
+  <ul class="spec__facts"><li><b>5</b> columns</li><li>each starts <b>10%</b> after the one before</li><li>incoming <b>does not move</b></li></ul>
+  <p class="spec__warn">Nothing here was measured: the column count and the stagger were chosen for the bench. Treat it as a starting point to be timed on the real page, not as a house value.</p>
+  <div class="stage"><div class="tr-scroll" tabindex="0" aria-label="Three sections, scroll to change"><div class="tr-doc"><div class="tr-pin">
+    <div class="tr-sec" style="--n:0"><small>Section one</small><h3>The problem, stated plainly</h3><p>The section the reader is on.</p></div>
+    <div class="tr-sec" style="--n:1"><small>Section two</small><h3>What the product does about it</h3><p>The section that takes over.</p></div>
+    <div class="tr-sec" style="--n:2"><small>Section three</small><h3>How it works</h3><p>And the one after that.</p></div>
+  </div></div></div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
+<!-- 06 -->
+<section class="spec" id="s06" data-tr="pixel">
+  <div class="spec__head"><span class="spec__n">06</span><h2 class="spec__name">Pixel transition</h2>
+    <span class="spec__src">our build, no measured source</span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">The page scrolls as normal. Only the seam between two sections changes: in place of a straight edge, the
+  next section arrives behind a ragged band of square blocks in its own colour. The blocks fill in from the seam
+  upward as the section rises, so the row touching it is solid and the rows above it stay broken. It is a small
+  effect in a small place, which is why it can be used at every seam on a page without wearing out.</p>
+  <ul class="spec__facts"><li><b>20</b> blocks across, <b>72px</b> square</li><li>band <b>4 rows</b> deep, above the seam</li>
+    <li>fills <b>from the seam upward</b> as the section rises</li><li>blocks take the <b>incoming section's colour</b></li>
+    <li>sections scroll <b>normally</b>, nothing is pinned</li></ul>
+  <p class="spec__warn">The look follows the free Pixelated Transition on details.so, whose preview states 20 blocks across as
+  its default. The code is ours, and the depth of the band and the rate it fills were set by eye, not measured. Use
+  fewer blocks across on a phone (about 10) so they stay a readable size.</p>
+  <div class="stage"><div class="tr-scroll" tabindex="0" aria-label="Three sections, scroll to change"><div class="tr-doc"><div class="tr-pin">
+    <div class="tr-sec" style="--n:0"><small>Section one</small><h3>The problem, stated plainly</h3><p>The section the reader is on.</p></div>
+    <div class="tr-sec" style="--n:1"><small>Section two</small><h3>What the product does about it</h3><p>The section that takes over.</p></div>
+    <div class="tr-sec" style="--n:2"><small>Section three</small><h3>How it works</h3><p>And the one after that.</p></div>
+  </div></div></div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
+<!-- 26 -->
+<section class="spec" id="s26" data-h2n="glow">
+  <div class="spec__head"><span class="spec__n">26</span><h2 class="spec__name">Glowing horizon seam</h2>
+    <span class="spec__src">measured on <a href="https://www.bondapp.io/">bondapp.io</a></span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">For a page that goes from a dark section to a light one and back. The light section does not start on a
+  straight line: its colour rises as a very wide, shallow curve, with a warm glow along the rim and a stronger glow at
+  each side. The same shape, turned over, closes the light section at the foot. Nothing moves. It is a still
+  picture made of gradients, and the scroll simply carries it past, so it costs nothing and cannot break.</p>
+  <ul class="spec__facts"><li>top strip <b>360px</b>, foot strip <b>340px</b></li><li>curve: an ellipse <b>190% × 130%</b>, centred <b>12%</b> below the strip</li>
+    <li>light colour solid to <b>56%</b>, glow gone by <b>80%</b></li><li>side glows <b>38% × 75%</b>, at <b>60%</b> and <b>50%</b> strength</li><li>light section padding <b>165px</b></li></ul>
+  <p class="spec__warn">This is the rising arc (specimen 16) without the motion, so do not use both on one page. The glow
+  colour is the brand's warm accent at low strength; take it from the style guide. It needs a dark page with one
+  light section, or the other way round.</p>
+  <div class="stage"><div class="hn-scroll" tabindex="0" aria-label="A dark section, a light section and a dark section, scroll to see the seams">
+    <div class="gl-dark"><h3 class="gl-h">A dark section ends here</h3></div>
+    <div class="gl-light"><div><h3 class="gl-h">The light section</h3><p class="gl-p">Its colour rises in a shallow curve at the top and sinks in the same curve at the foot.</p></div></div>
+    <div class="gl-dark"><h3 class="gl-h">The page is dark again</h3></div>
+  </div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
+</main>
+
+<section class="prov">
+  <h2>Where these numbers came from</h2>
+  <p>One row per decision. The source sites are written up in
+  <code>product-mock/references/section-motion-catalogue.md</code> and <code>references/dissections/</code>. Anything marked <b>not measured</b> was set on this bench.</p>
+  <table>
+    <thead><tr><th>Number</th><th>Value</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>Column wipe</td><td>5 columns, 10% apart, cubic ease-out</td><td><b>Not measured.</b> Our build</td></tr>
+      <tr><td>Pixel transition</td><td>20 blocks across (72px), band 4 rows deep, fills from the seam upward</td><td>Look follows the free Pixelated Transition preview on details.so (20 across is its stated default). Code ours; depth and fill rate <b>not measured</b></td></tr>
+      <tr><td>Glowing horizon seam</td><td>light section 701px, padding 165px; eight background layers in two strips, 360px at the top and 340px at the foot: an ellipse 190% × 130% at 50% 112% (foot: 50% −12%) in rgb(244,240,234), solid to 56%, then .9 / .62 / .34 / .12 / 0 at 60 / 64.5 / 69 / 74 / 80%; two side glows 38% × 75% in rgba(214,128,78,.6) (foot .5); a base from rgb(40,30,21) to rgb(51,36,26)</td><td>bondapp.io, computed background of the section at 1440 × 900. No motion on the source</td></tr>
+      <tr><td>Play button</td><td>2.2s a hand-over</td><td>Bench control only. On a real page the scroll is the clock</td></tr>
+      <tr><td>Page copy, colours, type, the striped product slot</td><td>—</td><td>Bench chrome. A client build takes all of it from its design book</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</div>
+<script src="bench.js"></script>
+</body>
+</html>

@@ -78,7 +78,11 @@ unless the founder asks and it's built well.
 
 ## Built from this catalogue — the section bench
 
-`artifacts/section-library/index.html` (port 3064) turns these measurements into
+`artifacts/section-library/` (port 3064) is split by part of the page since 23 Dec 2026:
+`hero.html` (entrances 01-04, layouts 30-33, leaving the hero 16 18 19 20 27), `seams.html`
+(05 06 26), `stats.html` (07 17 29), `how.html` (08 09 10 22-25), `features.html` (11-15 28).
+`index.html` is the hub. All five share `bench.css` and `bench.js`. Numbers did not change.
+Together they turn these measurements into
 working specimens on our usual page (Features, Use cases, Blog, one button, product UI):
 
 | Specimen | Timing from |

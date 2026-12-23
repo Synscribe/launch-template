@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works bench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..700&family=Petrona:wght@300..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bench.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="benchnav" aria-label="Benches"><a href="index.html">All benches</a><a href="hero.html">Hero</a><a href="seams.html">Seams</a><a href="stats.html">Stats</a><a href="how.html" aria-current="page">How it works</a><a href="features.html">Features</a></nav>
+<header class="masthead">
+  <h1>How it works bench</h1>
+  <p>Seven ways to walk a reader through the steps. All of them are written for this template and built around our usual page: the bar with Features, Use cases, Blog and one button, a headline, and the product's own UI. Where a timing could be taken from a site we had measured, it was, and the table at the foot names the site. Where it could not, the specimen says so.</p>
+</header>
+
+<div class="controls">
+  <label>Speed <input id="speed" type="range" min="0.25" max="3" step="0.25" value="1"><output id="speedOut">1×</output></label>
+  <button id="replayAll" type="button">Replay all</button>
+  <span>Entrances play once when they scroll into view.</span>
+</div>
+
+<main>
+
+<div class="group" id="how">
+  <h2>How it works</h2>
+  <p>Three ways to walk a reader through the steps, each with the product's UI doing something beside the words. In 08
+  and 09 the panels on the right are stand-ins: a client build puts its own micro UIs in those slots. 10 is a house
+  build and shows Folkfold's real ones. Scroll inside each stage.</p>
+</div>
+
+<!-- 08 -->
+<section class="spec" id="s08" data-how="stack">
+  <div class="spec__head"><span class="spec__n">08</span><h2 class="spec__name">Stacked step panels</h2>
+    <span class="spec__src">mechanism from <a href="https://www.details.so/inspo/godaylight-1bf62d">godaylight.com</a>, via Details</span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">One step fills the screen at a time. It holds while its product panel plays, driven by the scroll:
+  rows arrive, lines draw, a chart fills in and its figure counts. Then the next step slides up over it, and the step
+  being left shrinks to nine-tenths and fades out behind. Each step is 2.2 screens of scroll, which is what gives the
+  panel time to play before it is covered. This is the storytelling one: it suits a homepage where How it works is
+  the centre of the page.</p>
+  <ul class="spec__facts"><li>each step <b>2.2 screens</b> of scroll, sticky</li><li>leaving step: scale <b>1 → 0.9</b>, opacity <b>1 → 0</b></li>
+    <li>starts at <b>60%</b> of the step, lasts <b>80%</b> of one, <b>sine-in</b></li><li>panel plays across <b>1.4 screens</b>, linear</li>
+    <li>chart: marker at <b>45%</b>, second line at <b>55%</b> to <b>30%</b> opacity</li><li>phone: leaving step shrinks to <b>0.7</b></li></ul>
+  <p class="spec__warn">The three panel animations here are ours: the source uses a phone reveal and a Rive drawing that
+  cannot be reused. Only the chart follows the source's timings. The figure it counts to is a sample, not a claim.</p>
+  <div class="stage"><div class="hw-scroll" tabindex="0" aria-label="Three steps, scroll to move through them"><ul class="hw-list">
+    <li class="hw-item"><div class="hw-card"><div class="hw-face">
+      <div><p class="hw-step">Step 1</p><h3 class="hw-h">Add your data</h3><p class="hw-p">One sentence on what the reader hands over, and how little effort it takes.</p></div>
+      <div class="hv" data-vis="rows"><p class="hv__t"><span>records.csv</span><span data-rows>0 rows</span></p><div class="hv__row" style="--k:0">Record one<span>ready</span></div><div class="hv__row" style="--k:1">Record two<span>ready</span></div><div class="hv__row" style="--k:2">Record three<span>ready</span></div><div class="hv__row" style="--k:3">Record four<span>ready</span></div><div class="hv__row" style="--k:4">Record five<span>ready</span></div></div>
+    </div></div></li>
+    <li class="hw-item"><div class="hw-card"><div class="hw-face">
+      <div><p class="hw-step">Step 2</p><h3 class="hw-h">It does the work</h3><p class="hw-p">One sentence on what the product does with it, in the reader's words.</p></div>
+      <div class="hv" data-vis="map"><p class="hv__t"><span>matching</span><span>sample</span></p><div class="hv-map">
+        <div><b>Record one</b><b>Record two</b><b>Record three</b><b>Record four</b></div>
+        <svg viewBox="0 0 120 190" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 24 C60 24 60 119 120 119"/><path pathLength="1" d="M0 71 C60 71 60 24 120 24"/><path pathLength="1" d="M0 119 C60 119 60 166 120 166"/><path pathLength="1" d="M0 166 C60 166 60 71 120 71"/></svg>
+        <div><b>Group A</b><b>Group B</b><b>Group C</b><b>Group D</b></div></div></div>
+    </div></div></li>
+    <li class="hw-item"><div class="hw-card"><div class="hw-face">
+      <div><p class="hw-step">Step 3</p><h3 class="hw-h">You see the result</h3><p class="hw-p">One sentence on what the reader ends up holding, and what it lets them do.</p></div>
+      <div class="hv" data-vis="chart"><p class="hv__t"><span>result</span><span>sample data</span></p><div class="hv-num"><span data-num>0.0</span><small>units</small></div>
+        <svg class="hv-chart" viewBox="0 0 700 260" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="hwclip"><rect data-clip x="0" y="0" width="0" height="260"/></clipPath></defs>
+          <line data-mark x1="350" y1="10" x2="350" y2="250" stroke="#c9c4bb" stroke-width="1" opacity="0" vector-effect="non-scaling-stroke"/>
+          <path data-second d="M0 150 C90 190 130 215 190 180 S290 160 350 140 S470 60 540 55 S640 110 700 130" fill="none" stroke="#17171a" stroke-width="2" opacity="0" vector-effect="non-scaling-stroke"/>
+          <g clip-path="url(#hwclip)"><path d="M0 150 C90 190 130 215 190 180 S290 160 350 140 S470 95 540 70 S640 40 700 30" fill="none" stroke="#17171a" stroke-width="2" vector-effect="non-scaling-stroke"/></g></svg></div>
+    </div></div></li>
+  </ul></div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
+<!-- 09 -->
+<section class="spec" id="s09" data-how="label">
+  <div class="spec__head"><span class="spec__n">09</span><h2 class="spec__name">Step panels with a running label</h2>
+    <span class="spec__src">mechanism from <a href="https://www.details.so/inspo/decimals-d10992">decimals.co</a>, via Details</span></div>
+  <p class="spec__note">The page scrolls as normal: nothing is pinned. Each step is its own panel with a large number, a
+  short title and a product panel that runs off the right edge of the screen. A label in the left margin stays put
+  and changes to name the step you are on. Each panel's scene starts by itself when the panel reaches the middle of
+  the screen and then loops, so a reader who stops there sees it again without doing anything. Pause stops it.
+  Calmer than 08, and the better choice when there are more than three steps.</p>
+  <ul class="spec__facts"><li>panel enters <b>12px</b>, <b>500ms</b> <b>cubic-bezier(.22,1,.36,1)</b>, once</li><li>scene starts in the middle <b>30%</b> of the screen</li>
+    <li>pieces rise <b>8px</b> out of a <b>2px</b> blur in <b>500ms</b></li><li>cards <b>140ms</b> apart, first at <b>100ms</b></li>
+    <li>cursor <b>1.9s</b> after <b>600ms</b>; row lifts at <b>1.95s</b></li><li>label swaps in <b>150ms</b>, <b>96px</b> below the top</li>
+    <li>panels <b>64px</b> apart</li></ul>
+  <p class="spec__warn">On the source each scene plays once and offers Replay. Here it loops, three seconds after it ends,
+  because our rule is that a product visual loops by default; that rest is ours, not measured. The source's smooth
+  scrolling (Lenis) is left out: this page scrolls natively.</p>
+  <div class="stage"><div class="hw-scroll" tabindex="0" aria-label="Three steps, scroll to move through them"><div class="sp-wrap">
+    <div class="sp-side" aria-hidden="true"><span>Your data</span><span>Shortlist</span><span>Review</span></div>
+    <div class="sp-panels">
+      <article class="sp-panel"><div><p class="sp-n">01</p><h3 class="sp-h">Add your data</h3><p class="sp-p">One sentence on what the reader hands over.</p><button class="sp-ctl" type="button" data-pause>Pause</button></div>
+        <div class="sp-mock"><div class="sc-grid"><div class="sc-card sc-in" style="--at:100ms"><b>Record one</b><span>two details about it</span></div><div class="sc-card sc-in" style="--at:240ms"><b>Record two</b><span>two details about it</span></div><div class="sc-card sc-in" style="--at:380ms"><b>Record three</b><span>two details about it</span></div><div class="sc-card sc-in" style="--at:520ms"><b>Record four</b><span>two details about it</span></div><div class="sc-card sc-in" style="--at:660ms"><b>Record five</b><span>two details about it</span></div><div class="sc-card sc-in" style="--at:800ms"><b>Record six</b><span>two details about it</span></div></div></div></article>
+      <article class="sp-panel"><div><p class="sp-n">02</p><h3 class="sp-h">Get a shortlist</h3><p class="sp-p">One sentence on what the product does with it.</p><button class="sp-ctl" type="button" data-pause>Pause</button></div>
+        <div class="sp-mock"><span class="sc-cursor"></span><div class="sc-tr"><i></i>Record one<span>ready</span><span>a detail</span></div><div class="sc-tr pick"><i></i>Record two<span>ready</span><span>a detail</span></div><div class="sc-tr"><i></i>Record three<span>ready</span><span>a detail</span></div><div class="sc-tr"><i></i>Record four<span>ready</span><span>a detail</span></div></div></article>
+      <article class="sp-panel"><div><p class="sp-n">03</p><h3 class="sp-h">Review and approve</h3><p class="sp-p">One sentence on what the reader decides.</p><button class="sp-ctl" type="button" data-pause>Pause</button></div>
+        <div class="sp-mock"><div class="sc-rev sc-in" style="--at:150ms; --fill:1350ms"><b>Record one</b><em>Approve</em><p class="sc-in" style="--at:650ms">A note on why this one was picked.</p></div>
+          <div class="sc-rev sc-in" style="--at:450ms; --fill:2000ms"><b>Record two</b><em>Approve</em><p class="sc-in" style="--at:950ms">A note on why this one was picked.</p></div></div></article>
+    </div>
+  </div></div><span class="hint">Scroll inside the stage</span></div>
+</section>
+
+<!-- 10 -->
+<section class="spec" id="s10" data-how="side">
+  <div class="spec__head"><span class="spec__n">10</span><h2 class="spec__name">Pinned sideways steps</h2>
+    <span class="spec__src">house build, shipped on <a href="https://folkfold.com/#how-it-works">folkfold.com</a></span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">Our own, recorded from the Folkfold repo. The section stays pinned for 2.4 screens of scroll while the
+  steps travel sideways, one screen each, at the speed of the scroll. Three dashes at the top right fill as you go.
+  When a step reaches the centre its product panel plays once: rows drop in and the figure counts up. Scroll away
+  and back and it plays again. The copy, colours and figures here are Folkfold's.</p>
+  <ul class="spec__facts"><li>section <b>3.4 screens</b> tall, one pinned</li><li>track moves <b>2 screens</b> sideways, linear with scroll</li>
+    <li>step plays within <b>10%</b> of its centre, re-arms past <b>22%</b></li><li>rows <b>7px</b> rise, <b>420ms</b>, <b>160ms</b> apart from <b>180ms</b></li>
+    <li>figure counts <b>1100ms</b>, cubic ease-out</li><li>dashes <b>34×3</b>, <b>350ms</b></li><li>under <b>720px</b>: unpinned, steps stack</li></ul>
+  <p class="spec__warn">Not reproduced: the blue line-raster panorama that pans behind the steps on the live site at a slower
+  rate than the track, and the pale scrim over it. It is drawn from a photograph by a shader, so it belongs to
+  Folkfold's brand, not to the mechanism.</p>
+  <div class="stage"><div class="hw-scroll" tabindex="0" aria-label="Three steps, scroll to move sideways through them"><div class="hs-pin"><div class="hs-sticky">
+    <div class="hs-head"><h3>How the census becomes a plan</h3><div class="hs-prog"><i></i><i></i><i></i></div></div>
+    <div class="hs-track"><div class="hs-step"><div class="hs-col"><small>Step 01</small><h4>Upload your employee census</h4><p>Job titles, reporting lines, locations and pay.</p></div><div class="hs-mock"><div class="hs-bar"><span>census.xlsx</span><b data-status>● parsed · 1,284 rows</b></div><div class="hs-lv">Dana Ruiz <b>VP Ops · London</b></div><div class="hs-lv">Sam Cole <b>Analyst · New York</b></div><div class="hs-lv">Priya Nair <b>Manager · Dublin</b></div><div class="hs-lv">Leo Marsh <b>Director · Boston</b></div><div class="hs-lv">Mia Chen <b>Analyst · Austin</b></div><div class="hs-foot"><span>raw upload</span><span class="n" data-n>1,284</span></div></div></div><div class="hs-step"><div class="hs-col"><small>Step 02</small><h4>Folkfold maps census roles to a task model</h4><p>Each person to one of 50,000 jobs and 250,000 tasks.</p></div><div class="hs-mock"><div class="hs-bar"><span>mapping engine</span><b data-status>● 250,000 tasks</b></div><div class="hs-lv">Analyst <b class="map">→ Financial Analyst · 48 tasks</b></div><div class="hs-lv">VP Ops <b class="map">→ Operations Lead · 71 tasks</b></div><div class="hs-lv">Manager <b class="map">→ Team Manager · 63 tasks</b></div><div class="hs-lv">Director <b class="map">→ Function Head · 88 tasks</b></div><div class="hs-lv">Analyst <b class="map">→ Data Analyst · 52 tasks</b></div><div class="hs-foot"><span>role → job → tasks</span><span class="n" data-n>50,000</span></div></div></div><div class="hs-step"><div class="hs-col"><small>Step 03</small><h4>Size every lever, reconcile, compare</h4><p>Compare scenarios against the same workforce baseline. Example shown.</p></div><div class="hs-mock"><div class="hs-bar"><span>folkfold — reconciled</span><b data-status>● reconciled · 41s</b></div><div class="hs-lv">Spans &amp; layers <b>+ $0.84M</b></div><div class="hs-lv">Senior layer <b>+ $0.31M</b></div><div class="hs-lv">Footprint <b>+ $0.44M</b></div><div class="hs-lv">Compensation <b>+ $0.63M</b></div><div class="hs-lv">Duplicated functions <b>+ $0.29M</b></div><div class="hs-lv">AI exposure <b>+ $0.19M</b></div><div class="hs-foot"><span>117 → 102 · no double count</span><span class="n" data-n>$2.7M</span></div></div></div></div>
+  </div></div></div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
+<!-- 22 -->
+<section class="spec" id="s22" data-story>
+  <div class="spec__head"><span class="spec__n">22</span><h2 class="spec__name">Pinned list with a changing picture</h2>
+    <span class="spec__src">measured on <a href="https://ponder.ai/">ponder.ai</a></span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">The plain scrollytelling section. On the left, the whole list of steps stays on screen from start to
+  finish; only the current step is bright and shows its two lines. On the right, each step has its own picture, held
+  in place for its own stretch of scroll while the scroll plays it through, then the next picture takes over. A row of
+  numbered rings under the list fills as each step goes by. The reader always sees where they are in the story,
+  which specimens 08 and 10 do not give them.</p>
+  <ul class="spec__facts"><li>list column <b>558px</b>, pinned <b>61px</b> from the top</li><li>picture column <b>682px</b>, each picture pinned full height</li>
+    <li>steps last <b>1.5 / 2 / 2.5 / 1.5</b> screens: longer where there is more to show</li><li>step changes when its block reaches the <b>top</b></li>
+    <li>current row <b>86px</b>, others <b>45px</b> at <b>60%</b></li><li>titles <b>17px</b>, lines <b>13px</b></li></ul>
+  <p class="spec__warn">The pictures are stand-ins: on a client build each is a micro UI whose animation the scroll plays through.
+  The time the list takes to change (300ms here) was not readable from the source. The ring filling with the step's
+  progress is read from stills, not from the code. Give each step only as much scroll as its picture needs; four
+  equal steps feel slow. This is the one pinned section a homepage should have.</p>
+  <div class="stage"><div class="sy-scroll" tabindex="0" aria-label="Four steps, scroll to move through them"><div class="sy-sec">
+    <div class="sy-left"><ol class="sy-list"><li class="is-on"><b>First step, named plainly</b><span>Two short lines on what the reader does here and what they give the product.</span></li><li><b>Second step, the product works</b><span>Two short lines on what the product does with it, in the reader's words.</span></li><li><b>Third step, the reader steers</b><span>Two short lines on how the reader changes the result.</span></li><li><b>Fourth step, the result leaves</b><span>Two short lines on where the finished thing goes.</span></li></ol><div class="sy-dots"><div class="is-on"><i>1</i>Start</div><div><i>2</i>Work</div><div><i>3</i>Steer</div><div><i>4</i>Finish</div></div></div>
+    <div class="sy-right"><div class="sy-block" style="--h:1350"><div class="sy-vis"><div class="sy-ui"><small>Step 1 product visual, drawn by the scroll</small><u></u><u></u><u></u><em></em></div></div></div><div class="sy-block" style="--h:1800"><div class="sy-vis"><div class="sy-ui"><small>Step 2 product visual, drawn by the scroll</small><u></u><u></u><u></u><u></u><u></u><em></em></div></div></div><div class="sy-block" style="--h:2250"><div class="sy-vis"><div class="sy-ui"><small>Step 3 product visual, drawn by the scroll</small><u></u><u></u><u></u><u></u><u></u><u></u><em></em></div></div></div><div class="sy-block" style="--h:1350"><div class="sy-vis"><div class="sy-ui"><small>Step 4 product visual, drawn by the scroll</small><u></u><u></u><u></u><em></em></div></div></div></div>
+  </div></div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
+<!-- 23 -->
+<section class="spec" id="s23" data-hw2="phone">
+  <div class="spec__head"><span class="spec__n">23</span><h2 class="spec__name">Phone with stacking cards</h2>
+    <span class="spec__src">mechanism from <a href="https://www.details.so/inspo/uprock-257b65">numa.uprock.pro</a>, via Details</span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">For a product that lives on a phone. The section is held while one phone sits in the middle and a tall card stands on the right. As the page scrolls, the next screen rises inside the phone while the old one shrinks back and fades, and the next card rises over the last and leaves only its title showing. By the end the right side is a stack of titles with the newest card open. The heading comes in from the left and the cards from the right at the start; the cards leave to the right at the end.</p>
+  <ul class="spec__facts"><li>heading and cards slide in over the first <b>20%</b></li><li>screens and cards change at <b>30–50%</b> and <b>50–70%</b></li><li>old screen to <b>0.9</b> size and fades</li><li>cards leave over the last <b>20%</b></li><li>curve <b>cubic-bezier(.785, .135, .15, .86)</b></li><li>each card leaves a <b>80px</b> title strip</li></ul>
+  <p class="spec__warn">The source's timings are shares of the section's scroll; how long the section is was not in what Details gave, so the 3000px here is ours. The phone is drawn as an iPhone frame and its screens are stand-ins for real screenshots. Under 992px the source drops all of this for a sideways row of phones and cards. Do not use it for a product that is not a phone app: a browser window in place of the phone is a different section (see 22).</p>
+  <div class="stage"><div class="h2-scroll" tabindex="0" aria-label="Scroll to move through the steps"><div class="h2-track" style="--pin:3000"><div class="h2-pin"><h3 class="ph2-h">Managed in one place</h3><div class="ph2-phone"><div class="ph2-view"><div class="ph2-screen" style="--c:#17171a"><div class="ph2-top"><b>Screen one</b><span>One line of status</span></div><u style="--h:170"></u><u style="--h:110"></u></div><div class="ph2-screen" style="--c:#3d5a80"><div class="ph2-top"><b>Screen two</b><span>One line of status</span></div><u style="--h:52"></u><u style="--h:52"></u><u style="--h:130"></u><u style="--h:90"></u></div><div class="ph2-screen" style="--c:#17171a"><div class="ph2-top"><b>Screen three</b><span>One line of status</span></div><u style="--h:190"></u><u style="--h:44"></u><u style="--h:44"></u><u style="--h:44"></u></div></div><i class="ph2-island"></i></div><div class="ph2-cards"><div class="ph2-card" style="--t:0; --bg:#17171a; --fg:#fff"><b>First feature</b><p>Three lines that say what this screen does for the reader, in their words.</p></div><div class="ph2-card" style="--t:80; --bg:#fff; --fg:#17171a"><b>Second feature</b><p>Three lines that say what this screen does for the reader, in their words.</p></div><div class="ph2-card" style="--t:160; --bg:#17171a; --fg:#fff"><b>Third feature</b><p>Three lines that say what this screen does for the reader, in their words.</p></div></div></div></div></div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
+<!-- 24 -->
+<section class="spec" id="s24" data-hw2="line">
+  <div class="spec__head"><span class="spec__n">24</span><h2 class="spec__name">Steps along a line</h2>
+    <span class="spec__src">mechanism from <a href="https://www.details.so/inspo/trionn-3c815b">trionn.com</a>, via Details</span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">Three steps in a row under a large heading, joined by one thin line with a plus mark at each joint. The section is held while the scroll draws it: for each step the label, title and text rise in turn, its length of line draws from the left, and the plus at its far end spins as it travels. Under each step sits that step's own small product animation, which fades in with the step and then loops. Calm and editorial; good when the steps are a method, not screens.</p>
+  <ul class="spec__facts"><li>drawn over <b>1.5 screens</b> of scroll, straight line</li><li>steps start <b>0.5</b> apart; each line and plus takes <b>0.4</b></li><li>label <b>0.2</b>, title at <b>+0.1</b>, text at <b>+0.15</b> for <b>0.25</b></li><li>text rises <b>20px</b>, body ends at <b>60%</b></li><li>plus spins <b>720°</b></li><li>columns <b>345px</b>, starting at column <b>3</b> of 12</li></ul>
+  <p class="spec__warn">The small animation under each step is your change, not the source's: Trionn shows text only. The three loops are stand-ins for the client's micro UIs. After the steps the source holds the section again while five black bands rise to bring in the footer; that is a transition, not part of this, and is not built. Timings are in units of the scroll, not seconds.</p>
+  <div class="stage"><div class="h2-scroll" tabindex="0" aria-label="Scroll to move through the steps"><div class="h2-track" style="--pin:1350"><div class="h2-pin"><span class="ln-eyebrow">Our process</span><h3 class="ln-h">How it works</h3><p class="ln-sub">One line on the method, in two short rows.</p><div class="ln-step" style="--i:0"><small>Step 1</small><h4>Understand</h4><p>Three short lines on what happens in this step and why it comes at this point.</p><span class="ln-rule"></span><span class="ln-plus" style="left:0; opacity:var(--on, 0)"></span><span class="ln-plus end"></span><div class="ln-demo"><div class="ln-bars"><i style="--k:0; --h:40%"></i><i style="--k:1; --h:70%"></i><i style="--k:2; --h:55%"></i><i style="--k:3; --h:95%"></i><i style="--k:4; --h:75%"></i></div></div></div><div class="ln-step" style="--i:1"><small>Step 2</small><h4>Build</h4><p>Three short lines on what happens in this step and why it comes at this point.</p><span class="ln-rule"></span><span class="ln-plus" style="left:0; opacity:var(--on, 0)"></span><span class="ln-plus end"></span><div class="ln-demo"><div class="ln-rows"><i style="--k:0; --w:90%"></i><i style="--k:1; --w:60%"></i><i style="--k:2; --w:78%"></i><i style="--k:3; --w:45%"></i></div></div></div><div class="ln-step" style="--i:2"><small>Step 3</small><h4>Refine</h4><p>Three short lines on what happens in this step and why it comes at this point.</p><span class="ln-rule"></span><span class="ln-plus" style="left:0; opacity:var(--on, 0)"></span><span class="ln-plus end"></span><div class="ln-demo"><div class="ln-cells"><i style="--k:0"></i><i style="--k:7"></i><i style="--k:14"></i><i style="--k:6"></i><i style="--k:13"></i><i style="--k:5"></i><i style="--k:12"></i><i style="--k:4"></i><i style="--k:11"></i><i style="--k:3"></i><i style="--k:10"></i><i style="--k:2"></i><i style="--k:9"></i><i style="--k:1"></i><i style="--k:8"></i></div></div></div></div></div></div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
+<!-- 25 -->
+<section class="spec" id="s25" data-hw2="rows">
+  <div class="spec__head"><span class="spec__n">25</span><h2 class="spec__name">Numbered rows that light up</h2>
+    <span class="spec__src">mechanism from <a href="https://www.details.so/inspo/ruul-5ea726">ruul.io</a>, via Details</span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">Nothing is pinned. Three numbered rows scroll past in the ordinary way, each with its copy on the left and a product picture on a gridded panel on the right. The row in the middle of the screen is at full strength; rows arriving and leaving are faint, so the eye is led down the page one row at a time. The section heading darkens letter by letter as it comes up the screen. The plainest of the How it works layouts, and the right one for pages other than the homepage.</p>
+  <ul class="spec__facts"><li>row from <b>16%</b> to full over the first <b>35%</b> of its pass, holds <b>35%</b>, fades over the last <b>30%</b></li><li>heading letters darken <b>40% → 100%</b> as it rises from <b>92%</b> to <b>40%</b> of the screen</li><li>content <b>1110px</b> wide; copy is half, less <b>30px</b></li><li>pictures play once on the source (<b>2–2.5s</b>); they loop here</li></ul>
+  <p class="spec__warn">You rated this one ok-ish, and it is the least distinctive of the set: it is here as the no-pinning option. The source's pictures are Lottie files that play once when they reach the middle of the screen; here they loop, by our rule, and are stand-ins. The source follows the scroll with 0.8s of smoothing, which is not reproduced.</p>
+  <div class="stage"><div class="h2-scroll" tabindex="0" aria-label="Scroll to move through the steps"><div class="rw-in"><p class="rw-prev">The section before ends here. Scroll on.</p><h3 class="rw-h"><span>A</span><span> </span><span>h</span><span>e</span><span>a</span><span>d</span><span>i</span><span>n</span><span>g</span><span> </span><span>t</span><span>h</span><span>a</span><span>t</span><span> </span><span>s</span><span>a</span><span>y</span><span>s</span><span> </span><span>t</span><span>h</span><span>e</span><span> </span><span>w</span><span>h</span><span>o</span><span>l</span><span>e</span><span> </span><span>j</span><span>o</span><span>b</span><span> </span><span>i</span><span>n</span><span> </span><span>o</span><span>n</span><span>e</span><span> </span><span>s</span><span>e</span><span>n</span><span>t</span><span>e</span><span>n</span><span>c</span><span>e</span><span>,</span><span> </span><span>o</span><span>n</span><span> </span><span>t</span><span>w</span><span>o</span><span> </span><span>l</span><span>i</span><span>n</span><span>e</span><span>s</span><span>.</span></h3><div class="rw-row"><div class="rw-copy"><h4><span>01</span>First step</h4><p>Two lines on what the reader does or gets in this step.</p><span class="rw-btn">The main action</span><ul class="rw-pts"><li>One fact that removes a worry.</li><li>A second fact, as short as the first.</li></ul></div><div class="rw-vis"><div class="rw-ui"><small>Step 1 product visual</small><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i></div></div></div><div class="rw-row"><div class="rw-copy"><h4><span>02</span>Second step</h4><p>Two lines on what the reader does or gets in this step.</p><span class="rw-btn">The main action</span><ul class="rw-pts"><li>One fact that removes a worry.</li><li>A second fact, as short as the first.</li></ul></div><div class="rw-vis"><div class="rw-ui"><small>Step 2 product visual</small><i style="--k:0"></i><i style="--k:1"></i></div></div></div><div class="rw-row"><div class="rw-copy"><h4><span>03</span>Third step</h4><p>Two lines on what the reader does or gets in this step.</p><span class="rw-btn">The main action</span><ul class="rw-pts"><li>One fact that removes a worry.</li><li>A second fact, as short as the first.</li></ul></div><div class="rw-vis"><div class="rw-ui"><small>Step 3 product visual</small><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i></div></div></div></div></div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
+</main>
+
+<section class="prov">
+  <h2>Where these numbers came from</h2>
+  <p>One row per decision. The source sites are written up in
+  <code>product-mock/references/section-motion-catalogue.md</code> and <code>references/dissections/</code>. Anything marked <b>not measured</b> was set on this bench.</p>
+  <table>
+    <thead><tr><th>Number</th><th>Value</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>Stacked steps, hold and hand-over</td><td>sticky items 2.2 screens tall; leaving card scale 1 → 0.9 and opacity 1 → 0, from 60% of the step for 80% of one, sine-in; 0.7 on phones</td><td>godaylight.com, source read through Details (captured 12 Sep 2026)</td></tr>
+      <tr><td>Stacked steps, panel progress</td><td>starts a quarter-screen before the step pins, runs 1.4 screens, linear</td><td>godaylight.com: its chart and drawing start at "top 25%" and run 1.4 viewport heights</td></tr>
+      <tr><td>Stacked steps, chart</td><td>line revealed left to right; marker fades in from 45% over 25%; second line to 30% opacity from 55% over 35%</td><td>godaylight.com. The value counted to (12.4) is a sample</td></tr>
+      <tr><td>Stacked steps, rows and matching lines</td><td>—</td><td><b>Not measured.</b> Ours, standing in for the source's phone reveal and Rive drawing</td></tr>
+      <tr><td>Running label, panel entrance</td><td>opacity 0 and 12px → rest, 500ms cubic-bezier(.22,1,.36,1), when the top reaches 96% of the screen, once</td><td>decimals.co, source read through Details</td></tr>
+      <tr><td>Running label, scene start and reveals</td><td>middle 30% of the screen; 8px and blur 2px → sharp in 500ms; cards at 100ms + 140ms each</td><td>decimals.co</td></tr>
+      <tr><td>Running label, cursor and review</td><td>cursor 1.9s after 600ms; row marked at 1.56s, lifts 500ms from 1.95s; cards 150 / 450ms, notes 650 / 950ms, buttons fill at 1.35 / 2s over 500ms</td><td>decimals.co</td></tr>
+      <tr><td>Running label, the label</td><td>changes when a panel crosses a line 96px below the top; 150ms, 4px</td><td>decimals.co</td></tr>
+      <tr><td>Running label, loop</td><td>replays 3s after the scene ends</td><td><b>Not measured.</b> The source plays once; looping is our rule for product visuals</td></tr>
+      <tr><td>Pinned sideways steps</td><td>pin 340vh, one screen sticky; track −progress × (track width − screen); play within 0.1 of a step, re-arm past 0.22; rows 180ms + 160ms each, 7px, 420ms; counts 1100ms cubic ease-out</td><td>Folkfold repo, <code>_home/concept-content.ts</code> and <code>concept.css</code>, read 22 Dec 2026; checked against folkfold.com</td></tr>
+      <tr><td>Pinned sideways steps, copy and figures</td><td>—</td><td>folkfold.com. The panorama behind the steps is <b>not reproduced</b></td></tr>
+      <tr><td>Play on specimen 10</td><td>1.9s rest, 1.5s move</td><td>Bench control only</td></tr>
+      <tr><td>Pinned list, layout</td><td>section 6750px; list column 558px at x 100, sticky at top 61px, 839px tall; picture column 682px; each picture sticky, 900px, inside blocks of 1350 / 1800 / 2250 / 1350px; current row 86px, others 45px at opacity .6; titles 17.28px, lines 12.96px; indicators 131px apart, 769px down</td><td>ponder.ai, element boxes and computed styles read on the live page at 1440 × 900, every 500px of scroll</td></tr>
+      <tr><td>Pinned list, list change and rings</td><td>300ms; ring fills with the block's progress</td><td><b>Not measured.</b> The source's transition time was not readable; the ring is read from stills</td></tr>
+      <tr><td>Phone with stacking cards</td><td>heading x −110% → 0 and cards x 110% → 0 over 0–20%; phone screens and cards rise from 100vh at 30–50% and 50–70%; leaving screen scale 0.9 and fade; cards out to 110% at 80–100%; cubic-bezier(.785,.135,.15,.86); scrub 2</td><td>numa.uprock.pro, the source's animation settings read through Details. The section's length (3000px) is <b>ours</b></td></tr>
+      <tr><td>Steps along a line</td><td>scrubbed over 150vh from when the section top is 25% down; steps 0.5 apart; line and plus 0.4; label 0.2; title +0.1 for 0.2; text +0.15 for 0.25 to 60%; y 20 → 0; plus rotates 720°; linear</td><td>trionn.com/services, source read through Details. The animation under each step is <b>ours</b> (founder's change); the black-band exit is <b>not built</b></td></tr>
+      <tr><td>Numbered rows</td><td>row opacity 0.16 → 1 over 35% of its pass, hold 35%, back over 30%; heading characters 0.40 → 1 as the heading rises from 92% to 40% of the screen, staggered 0.25; container 1110px; Lottie pictures 2–2.5s, played once</td><td>ruul.io, source read through Details. Looping pictures are <b>ours</b>; the 0.8s scroll smoothing is not reproduced</td></tr>
+      <tr><td>Play button</td><td>2.2s a hand-over</td><td>Bench control only. On a real page the scroll is the clock</td></tr>
+      <tr><td>Page copy, colours, type, the striped product slot</td><td>—</td><td>Bench chrome. A client build takes all of it from its design book</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</div>
+<script src="bench.js"></script>
+</body>
+</html>

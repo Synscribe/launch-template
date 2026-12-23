@@ -40,7 +40,8 @@ while [ $# -gt 0 ]; do
   esac
 done
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-BENCH="$HERE/../../../../artifacts/section-library/index.html"
+# One page per part of the page: hero, seams, stats, how, features. index.html is the hub.
+BENCH="$HERE/../../../../artifacts/section-library"
 FBENCH="$HERE/../../../../artifacts/footer-library/index.html"
 OUT="$CLIENT/brand/sections.md"
 
@@ -59,13 +60,13 @@ L_PHOTO="Product sinking into a photo"; L_WORDS="Words only"; L_SPLIT="Words lef
 ALL=("$E_BLUR" "$E_LINE" "$E_LETTER" "$E_GROW" "$T_COL" "$T_PIX" "$H_ARC" "$H_PANEL" "$H_MARK" "$H_MELT" "$S_COUNT" "$S_ROLL" "$W_STACK" "$W_LABEL" "$W_SIDE" "$W_LIST" "$W_PHOTO" "$W_PHONE" "$W_LINE" "$W_ROWS" "$F_ALIVE" "$F_CAROUSEL" "$F_PLAY" "$F_GRID" "$L_PHOTO" "$L_WORDS" "$L_SPLIT")
 
 [ -d "$CLIENT/brand" ] || { echo "FAIL  $CLIENT/brand does not exist — run init-client.sh first" >&2; exit 1; }
-[ -f "$BENCH" ] || { echo "FAIL  section bench not found at $BENCH" >&2; exit 1; }
+[ -f "$BENCH/hero.html" ] || { echo "FAIL  section benches not found at $BENCH" >&2; exit 1; }
 [ -f "$FBENCH" ] || { echo "FAIL  footer bench not found at $FBENCH" >&2; exit 1; }
 for name in "${FOOTERS[@]}"; do
   grep -qF "spec__name\">$name<" "$FBENCH" || { echo "FAIL  the footer bench has no specimen named \"$name\" — update the names in $0" >&2; exit 1; }
 done
 for name in "${ALL[@]}"; do
-  grep -qF "spec__name\">$name<" "$BENCH" || { echo "FAIL  the bench has no specimen named \"$name\" — update the names in $0" >&2; exit 1; }
+  grep -qF "spec__name\">$name<" "$BENCH"/hero.html "$BENCH"/seams.html "$BENCH"/stats.html "$BENCH"/how.html "$BENCH"/features.html || { echo "FAIL  no section bench has a specimen named \"$name\" — update the names in $0" >&2; exit 1; }
 done
 case "$HERO" in ""|photo|illustration|product|words|plain) ;; *) echo "FAIL  --hero must be photo, illustration, product, words or plain" >&2; exit 1 ;; esac
 case "$LOGO" in ""|solid|detailed) ;; *) echo "FAIL  --logo must be solid or detailed" >&2; exit 1 ;; esac
@@ -144,7 +145,7 @@ fi
 {
   echo "# Homepage sections"
   echo
-  echo "Picked from the section bench (\`artifacts/section-library/index.html\`) and the footer bench (\`artifacts/footer-library/index.html\`) on $(date +%Y-%m-%d)."
+  echo "Picked from the section benches (\`artifacts/section-library/\`: hero, seams, stats, how, features) and the footer bench (\`artifacts/footer-library/index.html\`) on $(date +%Y-%m-%d)."
   echo "What the client has decided each line; chance only chose between specimens that fit equally."
   echo "Take the mechanism and timings from the bench; take every colour, face and radius from \`brand/style-guide.md\`."
   echo "Every picture or logo slot on a specimen is replaced with the client's real file."
