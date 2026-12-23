@@ -52,7 +52,7 @@ The included success state promises a reply within 1–3 working days. Keep that
 - the first-visit time;
 - up to five recent same-site paths with all query strings and fragments removed.
 
-The default context expires after 90 days. The API checks origin, length, allowed campaign fields, and expiry again before sending it. It does not accept arbitrary off-site journey URLs. Form values and attribution are included in the delivery email; only a property-free `contact_form_submitted` conversion event is sent to PostHog after success.
+The default context expires after 90 days. The API checks origin, length, allowed campaign fields, and expiry again before sending it. It does not accept arbitrary off-site journey URLs. Form values and attribution are included in the delivery email; After success, `src/lib/lead-analytics.ts` also identifies the visitor in PostHog with their email, name, company and website, then sends `contact_form_submitted`. This lets the team tag a lead and check its visit. The message is never sent to PostHog.
 
 Before production, the approved privacy policy must name the actual fields, browser storage, recipient/provider, purpose, access, retention, and deletion process. Change or remove attribution if the client cannot justify it.
 
@@ -73,7 +73,7 @@ The included rate limit is an in-memory, per-instance baseline. For high traffic
 2. Start from a URL with test UTMs, visit several same-site pages, then submit the form once.
 3. Confirm the success and failure states, stated response time, reply path, delivered field values, first landing/UTMs, external referrer, and the final five clean page paths.
 4. Confirm the received message did not preserve unrelated or sensitive query values.
-5. If PostHog is configured, confirm `contact_form_submitted` arrives without names, emails, message text, URLs, or campaign values.
+5. If PostHog is configured, confirm `contact_form_submitted` arrives on a person with the right email, name, company and website, and that the message text is nowhere in PostHog.
 6. Check keyboard behavior, visible focus, labels, field errors, mobile layout, and the form without a delivery configuration.
 7. If Turnstile is configured, complete `docs/recipes/turnstile.md` verification in preview and production.
 8. Run `pnpm check`, `pnpm build`, and the launch audit. Repeat the audit and an end-to-end delivery test against production, then update `FORM-01` through `FORM-04`.
