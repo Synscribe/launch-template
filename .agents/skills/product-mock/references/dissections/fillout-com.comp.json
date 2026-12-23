@@ -1,0 +1,233 @@
+{
+  "url": "https://www.fillout.com/",
+  "pageWidth": 1440,
+  "height": 6187,
+  "ground": "rgba(0, 0, 0, 0)",
+  "h1": "Forms that do it all",
+  "face": "inter",
+  "sections": [
+    {
+      "i": 0,
+      "y": 0,
+      "h": 1272,
+      "colsMax": 8,
+      "colsMedian": 1,
+      "align": "L",
+      "com": 0.367,
+      "measure": null,
+      "rep": 6,
+      "repAxis": "h",
+      "media": 2,
+      "heads": 1,
+      "display": 68,
+      "density": 46,
+      "look": {
+        "mShare": 1,
+        "ground": "image",
+        "bleed": "full",
+        "ui": 26,
+        "uiOver": true
+      },
+      "sig": "c1Lr6+hm2"
+    },
+    {
+      "i": 2,
+      "y": 1459,
+      "h": 295,
+      "colsMax": 3,
+      "colsMedian": 3,
+      "align": "L",
+      "com": 0.329,
+      "measure": null,
+      "rep": 5,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 0,
+      "display": 32,
+      "density": 66,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c3Lr5h"
+    },
+    {
+      "i": 3,
+      "y": 1754,
+      "h": 1164,
+      "colsMax": 3,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.467,
+      "measure": 69,
+      "rep": 3,
+      "repAxis": "h",
+      "media": 4,
+      "heads": 1,
+      "display": 40,
+      "density": 72,
+      "look": {
+        "mShare": 0.2,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 12,
+        "uiOver": true
+      },
+      "sig": "c2Cr3hm3+"
+    },
+    {
+      "i": 4,
+      "y": 2918,
+      "h": 831,
+      "colsMax": 2,
+      "colsMedian": 1,
+      "align": "L",
+      "com": 0.276,
+      "measure": 17,
+      "rep": 3,
+      "repAxis": "v",
+      "media": 2,
+      "heads": 1,
+      "display": 40,
+      "density": 69,
+      "look": {
+        "mShare": 0.29,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 7,
+        "uiOver": true
+      },
+      "sig": "c1Lr3vm2"
+    },
+    {
+      "i": 5,
+      "y": 3749,
+      "h": 659,
+      "colsMax": 16,
+      "colsMedian": 16,
+      "align": "R",
+      "com": 0.654,
+      "measure": 17,
+      "rep": 8,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 1,
+      "display": 40,
+      "density": 141,
+      "look": {
+        "mShare": 0.11,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 129,
+        "uiOver": false
+      },
+      "sig": "c16Rr6+h"
+    },
+    {
+      "i": 6,
+      "y": 4408,
+      "h": 839,
+      "colsMax": 4,
+      "colsMedian": 3,
+      "align": "C",
+      "com": 0.492,
+      "measure": 20,
+      "rep": 4,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 1,
+      "display": 40,
+      "density": 85,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 7,
+        "uiOver": false
+      },
+      "sig": "c3Cr4v"
+    },
+    {
+      "i": 7,
+      "y": 5407,
+      "h": 780,
+      "colsMax": 6,
+      "colsMedian": 4,
+      "align": "C",
+      "com": 0.571,
+      "measure": null,
+      "rep": 10,
+      "repAxis": "v",
+      "media": 3,
+      "heads": 1,
+      "display": 40,
+      "density": 76,
+      "look": {
+        "mShare": 0.18,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 8,
+        "uiOver": true
+      },
+      "sig": "c4Cr6+vm3+"
+    }
+  ],
+  "droppedShort": 0,
+  "signatures": [
+    [
+      "c1Lr6+hm2",
+      1
+    ],
+    [
+      "c3Lr5h",
+      1
+    ],
+    [
+      "c2Cr3hm3+",
+      1
+    ],
+    [
+      "c1Lr3vm2",
+      1
+    ],
+    [
+      "c16Rr6+h",
+      1
+    ],
+    [
+      "c3Cr4v",
+      1
+    ],
+    [
+      "c4Cr6+vm3+",
+      1
+    ]
+  ],
+  "distinctSkeletons": 7,
+  "dominantShare": 0.14,
+  "sigSequence": "c1Lr6+hm2 c3Lr5h c2Cr3hm3+ c1Lr3vm2 c16Rr6+h c3Cr4v c4Cr6+vm3+",
+  "columnProfile": "13211634",
+  "look": {
+    "carryGuess": "product-ui",
+    "why": "189 UI element(s), 4 section(s) with UI sitting over media — the product's own interface carries it",
+    "mediaShare": 0.25,
+    "mediaKinds": {
+      "raster": 19
+    },
+    "imageGroundSections": 1,
+    "fullBleedSections": 1,
+    "containedSections": 0,
+    "uiTotal": 189,
+    "uiOverlaySections": 4,
+    "displayMax": 68,
+    "dominantMedia": [
+      "https://www.fillout.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fhero.0c57f950.png&w=1920&q=75",
+      "https://www.fillout.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FSchedulingImg.2aa48320.png&w=828&q=75",
+      "https://www.fillout.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FlastingImpressionBg.34fcc67e.png&w=1920&q=75"
+    ],
+    "note": "carryGuess is a signal-derived guess; photo-vs-illustration is not machine-decidable — judge dominantMedia by eye."
+  }
+}

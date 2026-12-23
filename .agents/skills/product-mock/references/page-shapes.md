@@ -58,8 +58,18 @@ the images are *screens*, not photos. The default for most B2B SaaS.
 | **kuote-com** | insurance-SaaS, product window + how-it-works rail + feature grid, 19 media, columns swing 1→6 | warm paper `#f3f0e8` | `c3Ch c2Ch c3Ch c3Ch c2Cv c1L- c2Cv c2Cv c1Lv c2L- c2Ch` | `kuote-com.comp.json` |
 | **telli-com** | voice-AI, screens + an interactive call moment, 30 media, serif display (Tiempos) over the UI | warm off-white | `c1C- c1Rv c2L- c3Ch c2L- c2Rh c1Lh c3Ch c1C- c3Cv` | `telli-com.comp.json` |
 | **7shifts-com** | restaurant team-ops, fewer heavier bands (6 sections), a handwriting accent face; the only scan site that reveals on scroll | warm | `c1Lv c4Ch c2Ch c1Rv c1Cv c5Cv` | `7shifts-com.comp.json` |
+| **trigger-dev** | dark dev-tool craft ceiling — 17 sections, 15 distinct shapes, hero is a video not a screenshot, screens arrive as clips through a long varied page (media only 26%); the dark long-page exemplar the warm rows above lack | near-black `rgb(18,19,23)` | `c1Cm1 c3Cr4h c1C c1Cm1 c6Rr6+hm3+ c1Cr3vm3+ c3Cr3hm3+ c3Cr6+v c3Lr6+v c2Lr5v c1Lr6+hm2 c1Cr3hm3+ c3Cr3v c2Cr4h c3C c4Rr6+v c4Rr6+v` | `trigger-dev.comp.json` |
+| **replicate-com** | model-catalogue rhythm — only 5 sections but huge repeat grids (16- and 12-up model cards), big 128px display; few-sections/massive-repetition is a shape the long pages above don't have | white | `c1Lr5hm3+ c16Rr6+hm3+ c12Rr6+hm3+ c2Lr3hm3+ c2Cr6+vm1` | `replicate-com.comp.json` |
+| **moderntreasury-com** | restrained fintech — screens used sparingly over an svg grid (media only 17%), 9 sections / 8 distinct, columns to 6; a *quiet* product-UI texture, not screens wall-to-wall | white over a grid svg | `c1Rm1 c1Rr6+h c2Cr4vm3+ c3Cr3h c2Cr4h c3Cr3h c6Rr3hm3+ c1Cr6+v c2Cr4v` | `moderntreasury-com.comp.json` |
 
 Siblings inside this family: **kuote ~ squareup share 67%** — pick one, not both.
+Also banked from the refero pass (23 Dec), not promoted to keep the family lean —
+reach for them if a build needs the exact texture: `parallel-ai` (17 sec, collage
+art + very high section variety), `dope-security` (premium dark, 146px display, 6
+bold sections), `fly-io` (10 sec, diagram-led). `fillout-com` measured form-control
+heavy (ui 189) — a forms product. Degenerate measurements (Framer/Webflow, no
+semantic sections, look unreliable): `tapbots-com`, `wearecollins-com`,
+`apify-com`, `klim-co-nz`.
 
 ### B · Photography carries it
 A real photograph, often full-bleed or behind oversized serif, does the work a
@@ -169,6 +179,14 @@ add it here — don't force-fit a shape above:
 - A **docs / changelog** shape (dense left rail + long body).
 - A genuine **e-commerce / catalogue** grid (many equal product tiles).
 - A **consumer** page carried by screenshots + review cards (app-store register).
+- **Type-carries / imageless** (a page where type does the talking, almost no
+  imagery). Still a gap, and the refero pass (23 Dec) explains why it's hard to
+  fill *on-type*: the clean type-carries exemplars out there are type foundries
+  (Klim, Pangram), editorial (Kinfolk, The New Yorker) and brand studios — none
+  of them a SaaS product site. Among real SaaS, type-carries is rare because the
+  product wants to show its screens. So this stays a deliberate gap: if a client
+  genuinely warrants it, measure a foundry/editorial page for the *look* only and
+  carry it onto the SaaS spine — don't expect a SaaS exemplar to exist.
 
 ---
 
@@ -179,3 +197,15 @@ Add a site here the same session you measure its skeleton — run
 above in the family it belongs to, with its signatures and file. The shelf is
 only as good as it is current, and a shape cited but not on disk is the exact
 "measured not invented" failure the harness exists to prevent.
+
+**23 Dec — refero pass.** Measured 12 on-type SaaS sites surfaced from
+refero.design/styles (`klim`, `pangrampangram`, `wearecollins`, `tapbots`,
+`trigger-dev`, `replicate-com`, `fillout-com`, `parallel-ai`, `apify-com`,
+`moderntreasury-com`, `fly-io`, `dope-security` — all banked as `.comp.json`).
+Promoted three to family A (trigger-dev, replicate-com, moderntreasury-com); the
+rest noted under A as banked-not-promoted. Finding: nearly every on-type SaaS
+site reads as **product-UI carries** — the carry-family where the shelf is
+already deep — which is why only family A grew. The thin families (photography,
+type-carries, long-scroll) were NOT filled, because SaaS sites rarely do them;
+their exemplars are off-type (foundries, editorial, agencies). Don't keep mining
+SaaS galleries for those looks — measure an off-type page for the look only.

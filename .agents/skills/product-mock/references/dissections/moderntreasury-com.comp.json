@@ -1,0 +1,286 @@
+{
+  "url": "https://www.moderntreasury.com/",
+  "pageWidth": 1440,
+  "height": 6145,
+  "ground": "rgba(0, 0, 0, 0)",
+  "h1": "Build Products That Move Money",
+  "face": "mt-neue-display",
+  "sections": [
+    {
+      "i": 0,
+      "y": 65,
+      "h": 779,
+      "colsMax": 2,
+      "colsMedian": 1,
+      "align": "R",
+      "com": 0.715,
+      "measure": 46,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 1,
+      "heads": 1,
+      "display": 71,
+      "density": 70,
+      "look": {
+        "mShare": 1,
+        "ground": "image",
+        "bleed": "full",
+        "ui": 1,
+        "uiOver": true
+      },
+      "sig": "c1Rm1"
+    },
+    {
+      "i": 1,
+      "y": 844,
+      "h": 287,
+      "colsMax": 1,
+      "colsMedian": 1,
+      "align": "R",
+      "com": 0.839,
+      "measure": 46,
+      "rep": 11,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 0,
+      "display": 14,
+      "density": 118,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 1,
+        "uiOver": false
+      },
+      "sig": "c1Rr6+h"
+    },
+    {
+      "i": 2,
+      "y": 1131,
+      "h": 1397,
+      "colsMax": 2,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.479,
+      "measure": 58,
+      "rep": 4,
+      "repAxis": "v",
+      "media": 4,
+      "heads": 5,
+      "display": 47,
+      "density": 44,
+      "look": {
+        "mShare": 0.37,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c2Cr4vm3+"
+    },
+    {
+      "i": 3,
+      "y": 2527,
+      "h": 265,
+      "colsMax": 3,
+      "colsMedian": 3,
+      "align": "C",
+      "com": 0.515,
+      "measure": null,
+      "rep": 3,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 0,
+      "display": 47,
+      "density": 29,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c3Cr3h"
+    },
+    {
+      "i": 4,
+      "y": 2792,
+      "h": 913,
+      "colsMax": 4,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.436,
+      "measure": 63,
+      "rep": 4,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 1,
+      "display": 47,
+      "density": 102,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 6,
+        "uiOver": false
+      },
+      "sig": "c2Cr4h"
+    },
+    {
+      "i": 5,
+      "y": 3705,
+      "h": 442,
+      "colsMax": 3,
+      "colsMedian": 3,
+      "align": "C",
+      "com": 0.498,
+      "measure": 35,
+      "rep": 3,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 4,
+      "display": 47,
+      "density": 85,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c3Cr3h"
+    },
+    {
+      "i": 6,
+      "y": 4147,
+      "h": 416,
+      "colsMax": 6,
+      "colsMedian": 6,
+      "align": "R",
+      "com": 1.526,
+      "measure": 94,
+      "rep": 3,
+      "repAxis": "h",
+      "media": 3,
+      "heads": 0,
+      "display": 16,
+      "density": 216,
+      "look": {
+        "mShare": 0.11,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c6Rr3hm3+"
+    },
+    {
+      "i": 7,
+      "y": 4563,
+      "h": 960,
+      "colsMax": 2,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.487,
+      "measure": 102,
+      "rep": 6,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 1,
+      "display": 47,
+      "density": 29,
+      "look": {
+        "mShare": 0.07,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 8,
+        "uiOver": true
+      },
+      "sig": "c1Cr6+v"
+    },
+    {
+      "i": 8,
+      "y": 5523,
+      "h": 623,
+      "colsMax": 6,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.42,
+      "measure": null,
+      "rep": 4,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 0,
+      "display": 16,
+      "density": 88,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 3,
+        "uiOver": false
+      },
+      "sig": "c2Cr4v"
+    }
+  ],
+  "droppedShort": 1,
+  "signatures": [
+    [
+      "c3Cr3h",
+      2
+    ],
+    [
+      "c1Rm1",
+      1
+    ],
+    [
+      "c1Rr6+h",
+      1
+    ],
+    [
+      "c2Cr4vm3+",
+      1
+    ],
+    [
+      "c2Cr4h",
+      1
+    ],
+    [
+      "c6Rr3hm3+",
+      1
+    ],
+    [
+      "c1Cr6+v",
+      1
+    ],
+    [
+      "c2Cr4v",
+      1
+    ]
+  ],
+  "distinctSkeletons": 8,
+  "dominantShare": 0.22,
+  "sigSequence": "c1Rm1 c1Rr6+h c2Cr4vm3+ c3Cr3h c2Cr4h c3Cr3h c6Rr3hm3+ c1Cr6+v c2Cr4v",
+  "columnProfile": "112323612",
+  "look": {
+    "carryGuess": "product-ui",
+    "why": "19 UI element(s), 2 section(s) with UI sitting over media — the product's own interface carries it",
+    "mediaShare": 0.17,
+    "mediaKinds": {
+      "video": 1,
+      "raster": 10
+    },
+    "imageGroundSections": 1,
+    "fullBleedSections": 1,
+    "containedSections": 0,
+    "uiTotal": 19,
+    "uiOverlaySections": 2,
+    "displayMax": 71,
+    "dominantMedia": [
+      "https://www.moderntreasury.com/assets/bg-grid.svg",
+      "https://www.moderntreasury.com/assets/homepage-hero-desktop.webm",
+      "https://www.moderntreasury.com/_next/image?url=%2Fassets%2Fhome%2Fbento-pay-ins-payouts.png&w=750&q=75&dpl=dpl_99odKPyLKnKmCwMRANLgx9JfWj1e"
+    ],
+    "note": "carryGuess is a signal-derived guess; photo-vs-illustration is not machine-decidable — judge dominantMedia by eye."
+  }
+}
