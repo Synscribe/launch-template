@@ -33,6 +33,7 @@ const sections: readonly LegalSection[] = [
       "Device and log information, such as your IP address, browser type, device type, pages requested, and the date and time of each request.",
       "Usage information, such as the pages you view, the links you select and how you move through our website and services.",
       "Referral information, such as the website or campaign that brought you to us, the first page you visited and the most recent pages you viewed. This is saved in your browser and sent to us only if you submit our contact form.",
+      "Your visit, linked to your contact details. If you submit our contact form, our analytics provider links your name, email address, company and website to your visits, so we can see how you found us and follow up. Your message is not included.",
     ],
   },
   {
