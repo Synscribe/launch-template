@@ -95,6 +95,15 @@ Derive the art for THIS brand's feeling; don't copy a reference's style, and
 don't draw the product. Sourced or generated, it must read as art, not a schematic
 and not a stock photo.
 
+**WHICH art specifically → `references/art-direction.md`.** It carries the method
+(feeling → register → an outward subject → a style) and a **shelf of real art
+styles to pick from** — the font-roster equivalent, so you choose a style instead
+of defaulting to the one you've seen most. The style is anchored to the Stage-1
+**out-of-category scan** (that scan's job is where the character comes from). A
+treated-photo ground is held to the same test: the SUBJECT must not be the
+product's noun and the register must fit the brand — a duotone on a stock photo of
+documents is still the noun (Accend C).
+
 **Non-image has the same test.** A non-image ground is still a **built ground**
 (illustration, treated-photo, or canvas/shader) — never empty. The character lands
 on a named technique with a craft of its own (tenebrism, blueprint, data-engraving,

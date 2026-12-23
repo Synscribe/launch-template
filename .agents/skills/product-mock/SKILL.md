@@ -204,7 +204,12 @@ non-empty — unanswered is how template defaults ship.
    the direct competitor (as the **anti-reference** only), and something from
    outside the category entirely (where the character comes from). Browse
    `refero.design/styles/search` for the third. Scanning only the same category
-   is how every client in a sector ends up looking alike. The curated galleries in
+   is how every client in a sector ends up looking alike.
+   **The out-of-category scan feeds the ART direction, not just the layout.** When
+   a direction's ground is an illustration or a treated image, its style is derived
+   from this scan (+ `references/art-direction.md`) — art that carries the brand's
+   feeling, looked outward from a world unrelated to the product. Measure this
+   scan for its *art* (technique, register, subject), not only its sections. The curated galleries in
    `references/build-sources.md` (details.so, footer.design, nav.supply, refero) are
    where to look when a specific part — a nav, a footer, a pattern — needs peers.
 1b. **Use the details.so MCP, and search SaaS — never the client's customer
