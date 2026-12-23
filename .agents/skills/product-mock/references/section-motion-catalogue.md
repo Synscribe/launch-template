@@ -82,6 +82,52 @@ unless the founder asks and it's built well.
 `hero.html` (entrances 01-04, layouts 30-33, leaving the hero 16 18 19 20 27), `seams.html`
 (05 06 26), `stats.html` (07 17 29), `how.html` (08 09 10 22-25), `features.html` (11-15 28).
 `index.html` is the hub. All five share `bench.css` and `bench.js`. Numbers did not change.
+Twenty-four more were added the same day from nine sites Jaz sent (34 to 57), and a sixth page,
+`surfaces.html`, for grounds that move and answer the pointer. Each site has its own note in
+`dissections/` (`savvia-studio`, `ethiack-com`, `microsoft-ai`, `hazel-ai`, `orchid-video`,
+`duna-com`, `a1mobile-com`, `soma-health-co`, `resurf-so`).
+
+| # | Specimen | Page | Source |
+|---|---|---|---|
+| 34 | Wave edge | seams | savvia.studio |
+| 35 | A sentence that lights up as it is read | hero, entrances | savvia.studio |
+| 36 | A checklist that ticks itself | features | savvia.studio |
+| 37 | A product screen that assembles in depth | features | soma-health.co |
+| 38 | A desktop screen that becomes a phone | how | soma-health.co |
+| 39 | The film grows to the full width | hero, leaving | soma-health.co |
+| 40 | A still picture kept alive | hero, layouts | a1mobile.com |
+| 41 | A phone demo with tabs on one clock | features | a1mobile.com |
+| 42 | One headline line that changes | hero, entrances | resurf.so |
+| 43 | Soft-focus light field with passing highlights | surfaces | Orchid film (stills only) |
+| 44 | Dappled light with a pointer trail | surfaces | microsoft.ai |
+| 45 | Mosaic screen with a pointer spot | surfaces | ethiack.com |
+| 46 | Liquid colour ground with a bloom reveal | surfaces | hazel.ai |
+| 47 | A pointer spotlight on the big name | surfaces | hazel.ai |
+| 48 | Cards fly in around a heading | features | microsoft.ai |
+| 49 | A list that steps by itself, with a bar and a changing picture | features | hazel.ai, duna.com |
+| 50 | A testimonial that arrives word by word | features | duna.com |
+| 51 | A stat bento: a ball, a drum and a ticking count | stats | ethiack.com, hazel.ai |
+| 52 | Pinned statements that scramble into each other | how | ethiack.com |
+| 53 | Tiles gather and flip into one mark | how | microsoft.ai |
+| 54 | A heading lit from the middle out | hero, entrances | hazel.ai |
+| 55 | Stacking quote cards | features | microsoft.ai |
+| 56 | The hero pulls in to a card | hero, leaving | microsoft.ai |
+| 57 | A heading ringed by placed pills on a painted band | features | duna.com |
+
+Three cautions that hold for this batch:
+- The default headless browser (`dev-browser --headless`) has no WebGL, so a shader read from
+  code alone gets built wrong: 44 was first built with patches 6.5× too small because one
+  constant was misread. **Look at every shader running before building it.** Start a second
+  headless Chrome with graphics on and connect to it:
+  `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --remote-debugging-port=9333 --user-data-dir=<scratch dir> --use-angle=metal --enable-gpu --ignore-gpu-blocklist`
+  then `dev-browser --connect http://localhost:9333 run script.js`. 44 and 45 were corrected
+  this way on 23 Dec; 46 was compared and kept (its colours are ours). They are still 2D-canvas
+  rebuilds, softer than the source shaders.
+- Several sites looked more animated than they are. Hazel's card icons, Duna's lists and
+  paintings, a1mobile's hero and Resurf's device group are still pictures; the life is in
+  entrances, an auto-stepper, or small overlays. The notes say which.
+- 34 to 57 are not in `pick-sections.sh` yet. Until they are, they are picked by hand.
+
 Together they turn these measurements into
 working specimens on our usual page (Features, Use cases, Blog, one button, product UI):
 

@@ -664,4 +664,438 @@
     spec.querySelector('.pt-cap1').style.opacity = y < 1350 ? 1 : 0; spec.querySelector('.pt-cap2').style.opacity = y < 1350 ? 0 : 1;
     ring(charts[0], c01((y - 150) / 600)); ring(charts[1], c01((y - 1800) / 600));
   });
+  /* 34 — the wave edge: a hump in the next section's colour that rises in the middle, then spreads flat */
+  handover('wave', function (spec, y) {
+    var k = spec.querySelector('.stage').clientWidth / 1440;
+    spec.querySelectorAll('.wv-edge').forEach(function (edge) {
+      var top = edge.parentElement.offsetTop / k - y, v = reduce ? 1 : c01((900 - top) / (900 * 0.72));
+      var n = 1 - Math.pow(1 - v, 2.2), w = 12 + 310 * Math.pow(v, 4), r = Math.asinh(50 / Math.max(0.6 * w, 1)), pts = [];
+      for (var e = 0; e <= 120; e++) {
+        var t = e / 60 - 1, x = 50 + Math.sinh(r * t) / Math.sinh(r) * 50, s = (x - 50) / w;
+        pts.push(x.toFixed(2) + '% ' + (100 - 100 * n / Math.pow(1 + s * s, 1.5)).toFixed(2) + '%');
+      }
+      edge.style.clipPath = 'polygon(' + pts.join(',') + ',100% 100%,0% 100%)';
+    });
+  });
+
+  /* 35 — the sentence that lights up: one unit of scroll per character, with a soft edge ten characters wide */
+  document.querySelectorAll('[data-h2n="lit"] .lt-box p').forEach(function (p) {
+    var words = p.textContent.trim().split(/\s+/); p.setAttribute('aria-label', p.textContent.trim()); p.textContent = '';
+    words.forEach(function (w, wi) {
+      var wd = document.createElement('span'); wd.className = 'wd'; wd.setAttribute('aria-hidden', 'true');
+      (wi < words.length - 1 ? w + ' ' : w).split('').forEach(function (c) { var s = document.createElement('span'); s.className = 'ch'; s.textContent = c; wd.appendChild(s); });
+      if (wi < words.length - 1) wd.lastChild.style.whiteSpace = 'pre';
+      p.appendChild(wd); p.appendChild(document.createTextNode('​'));
+    });
+  });
+  handover('lit', function (spec, y) {
+    var k = spec.querySelector('.stage').clientWidth / 1440, ps = spec.querySelectorAll('.lt-box p');
+    var sets = [], total = 0;
+    ps.forEach(function (p) { var ch = p.querySelectorAll('.ch'); sets.push(ch); total += 40 + ch.length + 10; });
+    var y0 = ps[0].offsetTop / k - 720, last = ps[ps.length - 1], y1 = (last.offsetTop + last.offsetHeight) / k - 720;   // offsetTop is from the scroller
+    var d = reduce ? total : c01((y - y0) / (y1 - y0)) * total;
+    ps.forEach(function (p, i) {
+      var f = c01(d / 40); p.style.opacity = (f * f * f * (f * (f * 6 - 15) + 10)).toFixed(3);
+      for (var c = 0; c < sets[i].length; c++) sets[i][c].style.opacity = (0.2 + 0.8 * c01((d - 40 - c) / 10)).toFixed(3);
+      d -= 40 + sets[i].length + 10;
+    });
+  });
+
+  /* 36 — a drawn cursor ticks the rows that differ between one option and the next */
+  document.querySelectorAll('[data-cards="tick"]').forEach(function (spec) {
+    var stage = spec.querySelector('.stage'), opts = spec.querySelectorAll('.tk-opts b'), rows = spec.querySelectorAll('.tk-rows span'), cur = spec.querySelector('.tk-cur');
+    var SETS = [[0, 1, 2, 3, 4, 5, 6, 7, 9, 10], [0, 1, 2, 8, 9, 10], [0, 8, 10]], gen = 0, at = [0, 0], shown = false;
+    rows.forEach(function (r) { r.insertAdjacentHTML('afterbegin', '<i><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M5.6 10.4l3 3 5.8-6.4"/></svg></i>'); });
+    function set(o, now) { opts.forEach(function (b, i) { b.classList.toggle('is-on', i === o); }); if (now) rows.forEach(function (r, i) { r.classList.toggle('is-on', SETS[o].indexOf(i) > -1); }); }
+    function wait(ms, id, fn) { setTimeout(function () { if (id === gen) fn(); }, ms * rate()); }
+    function run(o, id) {
+      set(o, false);
+      var todo = []; rows.forEach(function (r, i) { if (r.classList.contains('is-on') !== (SETS[o].indexOf(i) > -1)) todo.push(r); });
+      (function next() {
+        if (id !== gen) return;
+        var r = todo.shift(); if (!r) { wait(1700, id, function () { run((o + 1) % SETS.length, id); }); return; }
+        var a = r.querySelector('i').getBoundingClientRect(), s = stage.getBoundingClientRect(), x = a.left - s.left + a.width * 0.45, yy = a.top - s.top + a.height * 0.45;
+        var ms = Math.min(320, 140 + Math.hypot(x - at[0], yy - at[1]) / (s.width / 1440) * 0.28); at = [x, yy];
+        cur.style.transitionDuration = ms * rate() + 'ms'; cur.style.transform = 'translate(' + x.toFixed(1) + 'px,' + yy.toFixed(1) + 'px)';
+        wait(ms, id, function () { cur.classList.add('is-down'); wait(115, id, function () { r.classList.toggle('is-on'); wait(115, id, function () { cur.classList.remove('is-down'); wait(120, id, next); }); }); });
+      })();
+    }
+    set(0, true);
+    if (reduce) return;
+    new IntersectionObserver(function (es) { gen++; if (es[0].isIntersecting) { var id = gen; wait(shown ? 300 : 900, id, function () { run(1, id); }); shown = true; } }, { threshold: 0.35 }).observe(stage);
+  });
+  /* 37 — every piece flies in from its own place in depth, on one progress number for the section */
+  handover('assemble', function (spec, y) {
+    var k = spec.querySelector('.stage').clientWidth / 1440, view = spec.querySelector('.as-view');
+    var top = (view.offsetTop + view.offsetParent.offsetTop) / k - y, p = reduce ? 1 : c01((876 - top) / 843);
+    spec.querySelectorAll('[data-a]').forEach(function (el) {
+      var a = el.getAttribute('data-a').split(',').map(Number), t = c01((p - a[0]) / (a[1] - a[0])), q = 1 - t * t * t * (t * (6 * t - 15) + 10);
+      el.style.transform = 'translate3d(' + px(q * a[2]) + ',' + px(q * a[3]) + ',' + px(q * a[4]) + ') rotateX(' + (q * a[5]).toFixed(2) + 'deg) rotateY(' + (q * a[6]).toFixed(2) + 'deg) rotateZ(' + (q * a[7]).toFixed(2) + 'deg)' + (a[8] ? ' scale(' + (1 + 0.08 * t * t * t * Math.sin(Math.PI * t)).toFixed(4) + ')' : '');
+    });
+  });
+
+  /* 38 — the desktop frame is cut down to a phone by a clip, and the two screens cross-fade inside it */
+  handover('morph', function (spec, y) {
+    var k = spec.querySelector('.stage').clientWidth / 1440, track = spec.querySelector('.mp-track'), frame = spec.querySelector('.mp-frame');
+    var p = reduce ? 1 : c01((y - track.offsetTop / k + 50) / 1090), m = p * p * (3 - 2 * p), side = (1040 - 257) / 2 * m, cut = (620 - 558) * m;
+    frame.style.clipPath = 'inset(0 ' + px(side) + ' ' + px(cut) + ' ' + px(side) + ' round ' + px(41 * m) + ')';
+    var desk = spec.querySelector('.mp-desk'), ph = spec.querySelector('.mp-phone'), x = c01((m - 0.42) / 0.2);
+    desk.style.transform = 'scale(' + (1 - 0.22 * m).toFixed(4) + ')'; desk.style.opacity = (1 - x).toFixed(3);
+    ph.style.transform = 'translateY(' + px(-31 * m) + ') scale(' + (0.92 + 0.08 * m).toFixed(4) + ')'; ph.style.opacity = x.toFixed(3);
+    ph.firstElementChild.firstElementChild.style.transform = 'translateY(' + px(28 * (1 - c01((p - 0.5) / 0.4))) + ')';
+  });
+
+  /* 39 — the film scales up from its top edge; the picture inside scales down by the same share, so it does not zoom */
+  handover('filmgrow', function (spec, y) {
+    var p = reduce ? 1 : c01(y / 720), e = 1 - Math.pow(1 - p, 3), film = spec.querySelector('.fgw-film');
+    film.style.transform = 'scale(' + (1 + 0.25 * e).toFixed(4) + ')'; film.style.borderRadius = px(8 * (1 - e) / (1 + 0.25 * e));
+    film.firstElementChild.style.transform = 'scale(' + (1.13 - 0.13 * e).toFixed(4) + ')';
+  });
+
+  /* 40 — ten birds, each with its own path, pace and wing beat; started part-way so the sky is never empty */
+  document.querySelectorAll('[data-lay="alive"]').forEach(function (spec) {
+    var frame = spec.querySelector('.al-frame'), seed = 7;
+    function rnd(a, b) { seed = (seed * 16807) % 2147483647; return a + (b - a) * (seed / 2147483647); }
+    for (var i = 0; i < 10; i++) {
+      var b = document.createElement('div'); b.className = 'al-bird'; b.setAttribute('aria-hidden', 'true');
+      b.style.cssText = '--w:' + rnd(19, 44).toFixed(0) + ';--d:' + rnd(16, 29).toFixed(1) + ';--dl:' + (-rnd(2, 20)).toFixed(1) + ';--x:' + rnd(1008, 1267).toFixed(0) + ';--y:' + (-rnd(378, 720)).toFixed(0) + ';--b:' + rnd(2.8, 5).toFixed(2) + ';--k:' + rnd(6, 10).toFixed(1) + ';--f:' + rnd(0.4, 0.66).toFixed(2) + ';left:calc(' + rnd(-60, 420).toFixed(0) + ' * var(--u));top:' + rnd(70, 96).toFixed(0) + '%';
+      b.innerHTML = '<i><svg viewBox="0 0 40 20"><path d="M20 10Q11 2 2 8"/><path d="M20 10Q29 2 38 8"/></svg></i>';
+      frame.appendChild(b);
+    }
+    new IntersectionObserver(function (es) { spec.classList.toggle('is-off', !es[0].isIntersecting); }, { threshold: 0.05 }).observe(frame);
+  });
+
+  /* 41 — five short conversations on one clock; the tab rail slides to keep the live one in the middle */
+  document.querySelectorAll('[data-cards="phonetabs"]').forEach(function (spec) {
+    var tabs = spec.querySelectorAll('.ph-rail span'), rail = spec.querySelector('.ph-rail div'), scenes = spec.querySelectorAll('.ph-scene'), n = 0, timer = 0;
+    function show(i) {
+      n = i;
+      tabs.forEach(function (t, k) { t.classList.toggle('is-on', k === i); });
+      scenes.forEach(function (s, k) { s.classList.remove('is-on'); if (k === i) { void s.offsetWidth; s.classList.add('is-on'); } });
+      rail.style.transform = 'translateX(' + (-(tabs[i].offsetLeft + tabs[i].offsetWidth / 2)).toFixed(1) + 'px)';
+    }
+    function tick() { timer = setTimeout(function () { show((n + 1) % tabs.length); tick(); }, 4200 * rate()); }
+    show(0); window.addEventListener('resize', function () { show(n); });
+    if (reduce) return;
+    new IntersectionObserver(function (es) { clearTimeout(timer); spec.classList.toggle('is-off', !es[0].isIntersecting); if (es[0].isIntersecting) { show(n); tick(); } }, { threshold: 0.3 }).observe(spec.querySelector('.stage'));
+  });
+
+  /* 42 — one line of the headline is replaced in place: the old one leaves upward into a blur, the new one comes up out of one */
+  document.querySelectorAll('[data-swapline]').forEach(function (spec) {
+    var line = spec.querySelector('.sw-line'), words = line.getAttribute('data-lines').split('|'), n = 0, timer = 0;
+    function step() {
+      timer = setTimeout(function () {
+        line.classList.add('is-out');
+        timer = setTimeout(function () {
+          n = (n + 1) % words.length; line.textContent = words[n];
+          line.classList.remove('is-out'); line.classList.add('is-pre'); void line.offsetWidth; line.classList.remove('is-pre');
+          step();
+        }, 400 * rate());
+      }, 2200 * rate());
+    }
+    if (reduce) return;
+    new IntersectionObserver(function (es) { clearTimeout(timer); line.classList.remove('is-out'); if (es[0].isIntersecting) step(); }, { threshold: 0.4 }).observe(spec.querySelector('.stage'));
+  });
+  /* ---- surfaces: small noise kit and one loop that runs only while the stage is on screen ---- */
+  function h2(x, y) { var n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return n - Math.floor(n); }
+  function vn(x, y) { var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf), a = h2(xi, yi), b = h2(xi + 1, yi), c = h2(xi, yi + 1), d = h2(xi + 1, yi + 1); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; }
+  function fbm(x, y) { return vn(x, y) * 0.5 + vn(x * 2.03 + 5.2, y * 2.03 + 1.3) * 0.3 + vn(x * 4.1 + 9.1, y * 4.1 + 7.7) * 0.2; }
+  function sm(a, b, x) { var t = c01((x - a) / (b - a)); return t * t * (3 - 2 * t); }
+  function surface(kind, W, H, draw) {
+    document.querySelectorAll('[data-surf="' + kind + '"]').forEach(function (spec) {
+      var stage = spec.querySelector('.stage'), cv = spec.querySelector('canvas'), ctx = cv && cv.getContext('2d'), on = false, raf = 0, t0 = 0, st = {};
+      var ptr = { x: 0.5, y: 0.5, t: -1e9 };
+      if (cv) { cv.width = W; cv.height = H; }
+      stage.addEventListener('pointermove', function (e) { var r = stage.getBoundingClientRect(); ptr.x = (e.clientX - r.left) / r.width; ptr.y = (e.clientY - r.top) / r.height; ptr.t = performance.now(); });
+      stage.addEventListener('pointerleave', function () { ptr.t = -1e9; });
+      function frame(now) { raf = 0; draw(ctx, (now - t0) / 1000 / rate(), ptr, st, now, spec); if (on) raf = requestAnimationFrame(frame); }
+      if (reduce) { draw(ctx, 8, ptr, st, 0, spec); return; }
+      new IntersectionObserver(function (es) { on = es[0].isIntersecting; spec.classList.toggle('is-off', !on); if (on && !raf) { t0 = performance.now(); st = {}; raf = requestAnimationFrame(frame); } }, { threshold: 0.05 }).observe(stage);
+    });
+  }
+
+  /* 43 — nothing to draw: the field is CSS. The loop only exists so it pauses off screen. */
+  surface('orbs', 0, 0, function () {});
+
+  /* 44 — dappled light: a few very large soft patches (about 1.3 cells to the stage height, each three heights long),
+     lying in a space turned 33° and stretched 4×, under a slow canopy that also lights the ground between them */
+  function fr(n) { return n - Math.floor(n); }
+  function gd(ix, iy, fx, fy) { return (fr(Math.sin(ix * 127.1 + iy * 311.7) * 43758.5453) * 2 - 1) * fx + (fr(Math.sin(ix * 269.5 + iy * 183.3) * 43758.5453) * 2 - 1) * fy; }
+  function gn(x, y) { var ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy), a = gd(ix, iy, fx, fy), b = gd(ix + 1, iy, fx - 1, fy), c = gd(ix, iy + 1, fx, fy - 1), d = gd(ix + 1, iy + 1, fx - 1, fy - 1); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; }
+  function gfbm(x, y) { var s = 0, am = 0.5; for (var o = 0; o < 3; o++) { s += am * gn(x, y); x = x * 2.03 + 17.1; y = y * 2.03 + 17.1; am *= 0.5; } return s; }
+  function patches(sx, sy, T, seed) {
+    var ix = Math.floor(sx), iy = Math.floor(sy), fx = sx - ix, fy = sy - iy, val = 0, rip = 0.066 * gn(sx * 3.2 + seed + T * 0.15, sy * 3.2 + seed - T * 0.1);
+    for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) {
+      var cx = ix + dx + seed, cy = iy + dy + seed, th = h2(cx + 41.3, cy + 41.3), gate = sm(th - 0.08, th + 0.08, 0.75); if (gate <= 0) continue;
+      var ox = dx + h2(cx, cy) - fx, oy = dy + fr(Math.sin(cx * 269.5 + cy * 183.3) * 43758.5453) - fy; if (ox * ox + oy * oy > 1.35) continue;
+      var ro = 6.283 * h2(cx + 3.3, cy + 3.3), co = Math.cos(ro), si = Math.sin(ro), px2 = (co * ox + si * oy) / (1 + 0.45 * h2(cx + 5.9, cy + 5.9)), py2 = co * oy - si * ox;
+      var an = Math.atan2(py2, px2), ph = 6.283 * h2(cx + 7.1, cy + 7.1);
+      var lobe = 0.55 * Math.sin(2 * an + ph + T * 0.35) + 0.3 * Math.sin(3 * an + ph * 2.3 - T * 0.27) + 0.15 * Math.sin(5 * an + ph * 3.7 + T * 0.2);
+      var rad = (0.22 + 0.2 * h2(cx + 19.7, cy + 19.7)) * (1 + 0.3 * lobe), s = (1 - sm(0, rad * 1.35, Math.sqrt(px2 * px2 + py2 * py2) + rip)) * gate;
+      val = Math.max(val, s) + val * s * 0.25;
+    }
+    return val;
+  }
+  /* 44 runs as a shader where WebGL exists: crisp bands, and a speckle that flickers only where light meets shadow.
+     The 2D drawing further down is the fallback, and is what a browser without WebGL shows. */
+  var DAPPLE_FS = [
+    'precision highp float;',
+    'uniform vec2 R; uniform float T; uniform float K; uniform vec3 P[12];',
+    'float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+    'vec2 hh(vec2 p) { return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 43758.5453); }',
+    'float gn(vec2 p) { vec2 i = floor(p), f = fract(p), u = f * f * (3.0 - 2.0 * f);',
+    '  float a = dot(hh(i) * 2.0 - 1.0, f), b = dot(hh(i + vec2(1.0, 0.0)) * 2.0 - 1.0, f - vec2(1.0, 0.0));',
+    '  float c = dot(hh(i + vec2(0.0, 1.0)) * 2.0 - 1.0, f - vec2(0.0, 1.0)), d = dot(hh(i + 1.0) * 2.0 - 1.0, f - 1.0);',
+    '  return mix(mix(a, b, u.x), mix(c, d, u.x), u.y); }',
+    'float fbm(vec2 p) { float s = 0.0, a = 0.5; for (int o = 0; o < 3; o++) { s += a * gn(p); p = p * 2.03 + 17.1; a *= 0.5; } return s; }',
+    'float patches(vec2 s, float t, float seed) {',
+    '  vec2 i = floor(s), f = fract(s); float val = 0.0, rip = 0.066 * gn(s * 3.2 + seed + vec2(t * 0.15, -t * 0.1));',
+    '  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {',
+    '    vec2 c = vec2(float(x), float(y)), id = i + c + seed, o = c + hh(id) - f;',
+    '    float th = h(id + 41.3), ro = 6.283 * h(id + 3.3), co = cos(ro), si = sin(ro);',
+    '    vec2 q = vec2((co * o.x + si * o.y) / (1.0 + 0.45 * h(id + 5.9)), co * o.y - si * o.x);',
+    '    float an = atan(q.y, q.x), ph = 6.283 * h(id + 7.1);',
+    '    float lobe = 0.55 * sin(2.0 * an + ph + t * 0.35) + 0.3 * sin(3.0 * an + ph * 2.3 - t * 0.27) + 0.15 * sin(5.0 * an + ph * 3.7 + t * 0.2);',
+    '    float rad = mix(0.22, 0.42, h(id + 19.7)) * (1.0 + 0.3 * lobe);',
+    '    float sp = (1.0 - smoothstep(0.0, rad * 1.35, length(q) + rip)) * smoothstep(th - 0.08, th + 0.08, 0.75);',
+    '    val = max(val, sp) + val * sp * 0.25; }',
+    '  return val; }',
+    'void main() {',
+    '  vec2 uv = gl_FragCoord.xy / R; float as = R.x / R.y, co = cos(-0.576), si = sin(-0.576); vec2 p = vec2(uv.x * as, uv.y);',
+    '  vec2 s = vec2((co * p.x + si * p.y) / 4.0, co * p.y - si * p.x);',
+    '  vec2 cp = s * 1.6 + vec2(T * 0.03, -T * 0.02) + vec2(6.39, 19.4);',
+    '  float mask = 0.124 + 0.6 * smoothstep(0.2595, 0.4795, fbm(cp) + 0.6 * fbm(cp * 0.5 + 3.1) + 0.3), hov = 0.0;',
+    '  for (int n = 0; n < 12; n++) { vec2 e = p - vec2(P[n].x * as, P[n].y), r = vec2((co * e.x + si * e.y) / 2.5, co * e.y - si * e.x);',
+    '    float rr = 0.16 * (1.0 + 0.4 * float(n) / 12.0); hov += exp(-dot(r, r) / (rr * rr)) * P[n].z; }',
+    '  mask = min(1.2, mask + (1.0 - exp(-hov * 1.6)) * 0.2);',
+    '  float fq = 8.5 / 6.5, big = patches(s * fq + vec2(14.697, 44.62), T, 0.0), lit = patches(s * fq * 1.9 + vec2(3.7, 1.3), T * 1.2, 11.0) * 0.5;',
+    '  float L = clamp(((1.0 - (1.0 - big) * (1.0 - lit * 0.85)) * mask + mask * 0.6) * 1.14, 0.0, 1.0) * K;',
+    '  vec2 tx = gl_FragCoord.xy / 1.5; float edge = pow(4.0 * L * (1.0 - L), 2.5);',
+    '  L = clamp(L + 0.0736 * edge * (h(floor(tx) + fract(T * 3.1) * 91.0) - 0.5 + 0.35 * gn(tx * 0.33 + vec2(T * 1.3, -T * 0.9))), 0.0, 1.0);',
+    '  vec3 col = mix(vec3(0.451, 0.545, 0.612), vec3(0.847, 0.682, 0.486), smoothstep(0.04, 0.3926, L));',
+    '  col = mix(col, vec3(0.894, 0.816, 0.576), smoothstep(0.35, 0.78, L));',
+    '  gl_FragColor = vec4(col * (1.0 - 0.035 * length(uv - 0.5)), 1.0); }'
+  ].join('\n');
+  function dappleGL(spec) {
+    if (spec._gl !== undefined) return spec._gl;
+    spec._gl = null;
+    var cv = spec.querySelector('.sf-gl'), gl = cv && cv.getContext('webgl', { alpha: false, antialias: false, depth: false, powerPreference: 'low-power' });
+    if (!gl) return null;
+    var pr = gl.createProgram(), ok = true;
+    [[gl.VERTEX_SHADER, 'attribute vec2 a; void main() { gl_Position = vec4(a, 0.0, 1.0); }'], [gl.FRAGMENT_SHADER, DAPPLE_FS]].forEach(function (d) {
+      var sh = gl.createShader(d[0]); gl.shaderSource(sh, d[1]); gl.compileShader(sh); if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) ok = false; gl.attachShader(pr, sh);
+    });
+    gl.linkProgram(pr); if (!ok || !gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+    gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    spec.classList.add('is-gl');
+    return (spec._gl = { gl: gl, cv: cv, R: gl.getUniformLocation(pr, 'R'), T: gl.getUniformLocation(pr, 'T'), K: gl.getUniformLocation(pr, 'K'), P: gl.getUniformLocation(pr, 'P'), buf: new Float32Array(36) });
+  }
+  surface('dapple', 144, 90, function (ctx, t, ptr, st, now, spec) {
+    var W = 144, H = 90, AS = 1.6, img = st.img || (st.img = ctx.createImageData(W, H)), d = img.data, T = t * 0.8, co = Math.cos(-0.576), si = Math.sin(-0.576), F = 8.5 / 6.5;
+    var tr = st.tr || (st.tr = Array.apply(null, Array(12)).map(function () { return [0.5, 0.45, 0]; })), dt = Math.max(0, Math.min(0.05, t - (st.t === undefined ? t : st.t))); st.t = t;
+    var near = now - ptr.t < 4000; st.pr = (st.pr || 0) + ((near ? 1 : 0) - (st.pr || 0)) * (1 - Math.exp(-dt * 2.5));
+    var wx = 0.5 + 0.2 * Math.sin(T * 0.13) + 0.07 * Math.sin(T * 0.31), wy = 0.5 + 0.16 * Math.cos(T * 0.11), gx = wx + (ptr.x - wx) * st.pr, gy = wy + (1 - ptr.y - wy) * st.pr;
+    var k = 1 - Math.exp(-dt * 8), k2 = 1 - Math.exp(-dt * 22), hx = tr[0][0], hy = tr[0][1];
+    tr[0][0] += (gx - hx) * k; tr[0][1] += (gy - hy) * k;
+    for (var i = 1; i < 12; i++) { tr[i][0] += (tr[i - 1][0] - tr[i][0]) * k2; tr[i][1] += (tr[i - 1][1] - tr[i][1]) * k2; }
+    var sp = Math.hypot(tr[0][0] - hx, tr[0][1] - hy) / Math.max(dt, 0.001), en = st.en || 0; st.en = en += (Math.min(sp * 0.9, 1.4) - en) * (1 - Math.exp(-dt * (sp > en ? 6 : 1.2)));
+    for (i = 0; i < 12; i++) { var q = 1 - i / 12; tr[i][2] = ((0.25 + 0.4 * st.pr) * (i ? 0.55 : 1.4) + en * 0.45) * q * q / 3; }
+    var fade = c01(t / 0.7), g = dappleGL(spec);
+    if (g) {
+      var sc = Math.min(Math.min(window.devicePixelRatio || 1, 2) * 0.75, Math.sqrt(4.5e6 / (g.cv.clientWidth * g.cv.clientHeight || 1))), gw = Math.max(1, Math.round(g.cv.clientWidth * sc)), gh = Math.max(1, Math.round(g.cv.clientHeight * sc));
+      if (g.cv.width !== gw || g.cv.height !== gh) { g.cv.width = gw; g.cv.height = gh; }
+      for (i = 0; i < 12; i++) { g.buf[i * 3] = tr[i][0]; g.buf[i * 3 + 1] = tr[i][1]; g.buf[i * 3 + 2] = tr[i][2]; }
+      g.gl.viewport(0, 0, gw, gh); g.gl.uniform2f(g.R, gw, gh); g.gl.uniform1f(g.T, T); g.gl.uniform1f(g.K, fade); g.gl.uniform3fv(g.P, g.buf); g.gl.drawArrays(g.gl.TRIANGLES, 0, 6);
+      return;
+    }
+    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+      var px1 = (x + 0.5) / W * AS, py1 = 1 - (y + 0.5) / H, sx = (co * px1 + si * py1) / 4, sy = co * py1 - si * px1;
+      var cpx = sx * 1.6 + T * 0.03 + 6.39, cpy = sy * 1.6 - T * 0.02 + 19.4, can = gfbm(cpx, cpy) + 0.6 * gfbm(cpx * 0.5 + 3.1, cpy * 0.5 + 3.1);
+      var mask = 0.124 + 0.6 * sm(0.2595, 0.4795, can + 0.3), hov = 0;
+      for (var p = 0; p < 12; p++) { var ex = px1 - tr[p][0] * AS, ey = py1 - tr[p][1], rx = (co * ex + si * ey) / 2.5, ry = co * ey - si * ex, rr = 0.16 * (1 + 0.4 * p / 12); hov += Math.exp(-(rx * rx + ry * ry) / (rr * rr)) * tr[p][2]; }
+      mask = Math.min(1.2, mask + (1 - Math.exp(-hov * 1.6)) * 0.2);
+      var big = patches(sx * F + 14.697, sy * F + 44.62, T, 0), lit = patches(sx * F * 1.9 + 3.7, sy * F * 1.9 + 1.3, T * 1.2, 11) * 0.5;
+      var L = c01(((1 - (1 - big) * (1 - lit * 0.85)) * mask + mask * 0.6) * 1.14) * fade;
+      var a = sm(0.04, 0.3926, L), b = sm(0.35, 0.78, L), o = (y * W + x) * 4, vg = 1 - 0.035 * Math.hypot((x + 0.5) / W - 0.5, (y + 0.5) / H - 0.5);
+      d[o] = ((115 + 101 * a) * (1 - b) + 228 * b) * vg; d[o + 1] = ((139 + 35 * a) * (1 - b) + 208 * b) * vg; d[o + 2] = ((156 - 32 * a) * (1 - b) + 147 * b) * vg; d[o + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+  });
+
+  /* 45 — mosaic: a mostly dark ground cut to big cells; a faint cloud, a few lone lit cells, and a bright spot under the pointer */
+  surface('mosaic', 1160, 720, function (ctx, t, ptr, st, now) {
+    var rows = 18, cols = 29, s = 40, A = [6, 18, 23], B = [81, 219, 119], TH = [0.1, 0.25, 0.45, 0.65, 0.85], ST = [0, 0.1, 0.2, 0.38, 0.62, 0.875, 1];
+    var wx = t * 0.11 + Math.sin(t * 0.07) * 0.8, wy = Math.cos(t * 0.05) * 0.9 - t * 0.04, idle = now - ptr.t > 3000;
+    var gx = idle ? 0.58 + 0.22 * Math.sin(t * 0.21) + 0.08 * Math.sin(t * 0.53) : ptr.x, gy = idle ? 0.5 + 0.2 * Math.cos(t * 0.17) : ptr.y;
+    st.x = st.x === undefined ? gx : st.x + (gx - st.x) * 0.12; st.y = st.y === undefined ? gy : st.y + (gy - st.y) * 0.12;
+    ctx.fillStyle = 'rgb(6,18,23)'; ctx.fillRect(0, 0, 1160, 720);
+    for (var r = 0; r < rows; r++) {
+      var yy = (r + 0.5) / rows, shift = 0.004 * 1160 * (0.05 * Math.sin(50 * yy + 3 * t) + 0.5 * Math.sin(8 * yy + 1.5 * t));
+      for (var c = 0; c < cols; c++) {
+        var u = (c + 0.5) / rows, v = (fbm(u * 1.8 + wx, yy * 1.8 + wy) - 0.47) * 1.5;
+        if (h2(c * 3.1 + Math.floor(t * 0.5 + h2(c, r) * 7), r * 5.7) > 0.975) v += 0.55;
+        var dx = u - st.x * cols / rows, dy = yy - st.y; v += 0.95 * (1 - c01((Math.sqrt(dx * dx + dy * dy) - 0.06) / 0.2));
+        var lv = 0; for (var i = 0; i < 5; i++) if (v > TH[i]) lv++;
+        if (!lv) continue;
+        var q = ST[lv + (lv === 5 ? 1 : 0)], pale = lv === 5 ? 0.65 : 0;
+        ctx.fillStyle = 'rgb(' + Math.round((A[0] + (B[0] - A[0]) * q) * (1 - pale) + 214 * pale) + ',' + Math.round((A[1] + (B[1] - A[1]) * q) * (1 - pale) + 236 * pale) + ',' + Math.round((A[2] + (B[2] - A[2]) * q) * (1 - pale) + 222 * pale) + ')';
+        ctx.fillRect(c * s + shift, r * s, s, s);
+      }
+    }
+  });
+
+  /* 46 — liquid ground: a still colour field, bent by noise of noise, that blooms in from the top-left corner */
+  function tex(u, v, out) {
+    var P = [[0.18, 0.8, 229, 138, 60], [0.5, 0.42, 240, 214, 176], [0.92, 0.08, 30, 38, 58], [0.85, 0.75, 61, 78, 110], [0.1, 0.1, 86, 96, 120]], r = 0, g = 0, b = 0, w = 0;
+    for (var i = 0; i < 5; i++) { var dx = u - P[i][0], dy = v - P[i][1], k = 1 / Math.pow(dx * dx + dy * dy + 0.012, 1.6); r += P[i][2] * k; g += P[i][3] * k; b += P[i][4] * k; w += k; }
+    out[0] = r / w; out[1] = g / w; out[2] = b / w;
+  }
+  surface('liquid', 162, 83, function (ctx, t, ptr, st) {
+    var W = 162, H = 83, img = st.img || (st.img = ctx.createImageData(W, H)), d = img.data, c = [0, 0, 0];
+    var k = 1 - Math.pow(1 - c01(t / 2.5), 3), z = 0.5 + 0.5 * (1 - Math.pow(1 - c01(t / 3), 3)), ph = t * 0.2 * 0.5;
+    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+      var u = x / W, v = y / H, f = 0.4 * (u + v) / 2 + 0.6 * Math.sqrt(u * u + v * v) / 1.414 + (vn(u * 2.4, v * 2.4) - 0.5) * 0.04, vis = 1 - sm(k * 1.2 - 0.17, k * 1.2, f);
+      var w1 = vn(u * 2 + ph, v * 2 - ph * 0.6), wa = vn(u * 2.2 + w1 * 2.4, v * 2.2 + ph) - 0.5, wb = vn(u * 2.2 - ph, v * 2.2 + w1 * 2.4 + 4) - 0.5;
+      var an = 6.283 * (vn(u * 1.3, v * 1.3) + ph * 0.52), e = c01(Math.min(u, 1 - u, v, 1 - v) / 0.22);
+      var dx = (wa * 0.5 - 0.05 * Math.cos(an)) * e, dy = (wb * 0.5 - 0.035 * Math.sin(an)) * e; dx /= 1 + 1.2 * Math.abs(dx); dy /= 1 + 1.2 * Math.abs(dy);
+      tex((u + dx) * z, (v + dy) * z, c);
+      var o = (y * W + x) * 4; d[o] = 242 + (c[0] - 242) * vis; d[o + 1] = 240 + (c[1] - 240) * vis; d[o + 2] = 235 + (c[2] - 235) * vis; d[o + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+  });
+
+  /* 47 — a spot of the lit name follows the pointer half a second behind; left alone, it walks the word by itself */
+  surface('spot', 0, 0, function (ctx, t, ptr, st, now, spec) {
+    var idle = now - ptr.t > 2500, gx = idle ? 0.5 + 0.42 * Math.sin(t * 0.5) : ptr.x, gy = idle ? 0.6 : ptr.y, w = spec.querySelector('.sp-word'), s = spec.querySelector('.stage');
+    st.x = (st.x === undefined ? 0.2 : st.x) + (gx - (st.x === undefined ? 0.2 : st.x)) * 0.09; st.y = (st.y === undefined ? 0.6 : st.y) + (gy - (st.y === undefined ? 0.6 : st.y)) * 0.09;
+    var a = s.getBoundingClientRect(), b = w.getBoundingClientRect();
+    w.style.setProperty('--mx', (a.left + st.x * a.width - b.left).toFixed(1) + 'px'); w.style.setProperty('--my', (a.top + st.y * a.height - b.top).toFixed(1) + 'px');
+  });
+  /* 48 — six cards wait off screen, turned and blurred, and fly to a grid on a bowed path; the heading gives way */
+  handover('flyin', function (spec, y) {
+    var h = spec.querySelector('.fy-h'), a = reduce ? 1 : c01(y / 860), ORDER = [1, 4, 0, 2, 3, 5];
+    h.style.opacity = (1 - a).toFixed(3); h.style.filter = 'blur(' + px(6 * a) + ')'; h.style.transform = 'scale(' + (1 - 0.18 * a).toFixed(4) + ')';
+    spec.querySelectorAll('.fy-card').forEach(function (c, i) {
+      var f = c.getAttribute('data-from').split(',').map(Number), p = reduce ? 1 : c01((y - 300) / 1500 * 1.3 - 0.06 * ORDER.indexOf(i)), e = 1 - Math.pow(1 - p, 4), q = 1 - e, bow = 0.16 * Math.sin(Math.PI * e);
+      c.style.transform = 'translate3d(' + px(q * f[0] - bow * f[1]) + ',' + px(q * f[1] + bow * f[0]) + ',' + px(-160 * q) + ') rotateX(' + (14 * q).toFixed(2) + 'deg) rotateY(' + (16 * q).toFixed(2) + 'deg) rotateZ(' + (9 * q).toFixed(2) + 'deg) scale(' + (1 - 0.1 * q).toFixed(4) + ')';
+      c.style.opacity = (1 - 0.7 * q).toFixed(3); c.style.filter = q > 0.01 ? 'blur(' + px(3 * q) + ')' : 'none';
+    });
+  });
+
+  /* 49 — the list steps by itself when the bar is full; the row, its text and its picture each change on their own time */
+  document.querySelectorAll('[data-cards="stepper"]').forEach(function (spec) {
+    var rows = spec.querySelectorAll('.sp-row'), pics = spec.querySelectorAll('.sp-pics div'), n = -1, timer = 0, live = false;
+    function show(i) {
+      if (i === n) return; n = i;
+      rows.forEach(function (r, k) { r.classList.toggle('is-on', k === i); });
+      pics.forEach(function (p, k) { if (k === i) { p.classList.add('is-pre'); void p.offsetWidth; p.classList.remove('is-pre'); p.classList.add('is-on'); } else p.classList.remove('is-on'); });
+      clearTimeout(timer); if (live) timer = setTimeout(function () { show((n + 1) % rows.length); }, 7000 * rate());
+    }
+    rows.forEach(function (r, k) { r.addEventListener('click', function () { show(k); }); });
+    show(0);
+    if (reduce) return;
+    new IntersectionObserver(function (es) { live = es[0].isIntersecting; spec.classList.toggle('is-off', !live); clearTimeout(timer); if (live) { var k = n; n = -1; show(k); } }, { threshold: 0.3 }).observe(spec.querySelector('.stage'));
+  });
+
+  /* 50 — every four seconds the quote is cut and the next one arrives a word at a time */
+  document.querySelectorAll('[data-cards="quote"]').forEach(function (spec) {
+    var Q = JSON.parse(spec.querySelector('script').textContent), logos = spec.querySelectorAll('.qt-logos span'), bq = spec.querySelector('blockquote'), cite = spec.querySelector('cite'), face = spec.querySelector('.qt-face'), n = 0, timer = 0;
+    function show(i) {
+      n = i; logos.forEach(function (l, k) { l.classList.toggle('is-on', k === i); });
+      bq.innerHTML = Q[i][0].split(' ').map(function (w, k) { return '<span style="--i:' + k + '">' + w + '</span>'; }).join(' ');
+      cite.textContent = Q[i][1]; face.style.setProperty('--t', Q[i][2]); face.style.animation = 'none'; void face.offsetWidth; face.style.animation = '';
+    }
+    show(0);
+    if (reduce) return;
+    new IntersectionObserver(function (es) { clearInterval(timer); if (es[0].isIntersecting) timer = setInterval(function () { show((n + 1) % Q.length); }, 4000 * rate()); }, { threshold: 0.3 }).observe(spec.querySelector('.stage'));
+  });
+
+  /* 51 — ball: leans 8% / 5% toward the pointer and springs back; drum: twelve figures on a wheel that rolls once; count: 12 ticks from 80% */
+  document.querySelectorAll('[data-statb]').forEach(function (spec) {
+    var stage = spec.querySelector('.stage'), card = spec.querySelector('.sb-a'), ball = spec.querySelector('.sb-ball'), figs = spec.querySelectorAll('.sb-drum b'), cnt = spec.querySelector('.sb-c b');
+    var tx = 0, ty = 0, cx = 0, cy = 0, vx = 0, vy = 0, inside = false, on = false, raf = 0, t0 = 0, SC = [1, 0.93, 0.8, 0.63], target = +cnt.getAttribute('data-to');
+    card.addEventListener('pointermove', function (e) { var r = card.getBoundingClientRect(); tx = (e.clientX - r.left - r.width / 2) * 0.08; ty = (e.clientY - r.top - r.height / 2) * 0.05; inside = true; });
+    card.addEventListener('pointerleave', function () { inside = false; });
+    function drum(pos) {
+      figs.forEach(function (b, i) { var d = i - pos, a = Math.abs(d), s = a >= 3 ? 0.63 : SC[Math.floor(a)] + (SC[Math.floor(a) + 1] - SC[Math.floor(a)]) * (a - Math.floor(a));
+        b.style.transform = 'translateY(' + px(d * 112) + ') rotateX(' + (-12 * d).toFixed(2) + 'deg) scale(' + s.toFixed(3) + ')'; b.style.opacity = Math.max(0, 1 - a * 0.42).toFixed(3); });
+    }
+    function frame(now) {
+      raf = 0; var t = (now - t0) / 1000 / rate(), k = stage.clientWidth / 1440;
+      if (!inside) { tx = Math.sin(t * 0.7) * 9 * k; ty = Math.cos(t * 0.5) * 6 * k; }
+      if (inside) { cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12; vx = vy = 0; } else { vx += (tx - cx) * 0.035; vy += (ty - cy) * 0.035; vx *= 0.9; vy *= 0.9; cx += vx; cy += vy; }
+      ball.style.transform = 'translate(' + cx.toFixed(2) + 'px,' + cy.toFixed(2) + 'px)';
+      var p = c01((t - 0.3) / 2.4); drum((figs.length - 1) * (1 - Math.pow(1 - p, 4)));
+      cnt.textContent = Math.round(target * (0.8 + 0.2 * Math.floor(c01(t / 1.5) * 12) / 12)) + cnt.getAttribute('data-unit');
+      if (on) raf = requestAnimationFrame(frame);
+    }
+    drum(figs.length - 1); cnt.textContent = target + cnt.getAttribute('data-unit');
+    if (reduce) return;
+    new IntersectionObserver(function (es) { on = es[0].isIntersecting; if (on && !raf) { t0 = performance.now(); raf = requestAnimationFrame(frame); } }, { threshold: 0.4 }).observe(stage);
+  });
+
+  /* 52 — on each change the letters become random characters five times, faster each round, and the frame resizes to the new words */
+  document.querySelectorAll('[data-h2n="scramble"]').forEach(function (spec) {
+    var LINES = spec.querySelector('.sc-text').getAttribute('data-lines').split('|'), text = spec.querySelector('.sc-text'), frame = spec.querySelector('.sc-frame'), count = spec.querySelector('.sc-count'), marks = frame.querySelectorAll('i');
+    var state = -1, gen = 0, turn = 0, GL = 'ABCDEFGHKLMNPRSTUVXYZ0123456789#%&/<>';
+    function size() { var k = spec.querySelector('.stage').clientWidth / 1440, r = text.getBoundingClientRect(); frame.style.width = (r.width + 230 * k).toFixed(1) + 'px'; frame.style.height = (r.height + 150 * k).toFixed(1) + 'px'; }
+    function set(i) {
+      if (i === state) return; state = i; var id = ++gen, to = LINES[i].replace(/\//g, '\n'), round = 0, gap = 40;
+      count.textContent = '0' + (i + 1) + ' / 0' + LINES.length;
+      frame.style.setProperty('--k', i === 1 ? '#de2d3b' : '#5eff88'); turn += 180; marks[0].style.transform = marks[2].style.transform = 'rotate(' + turn + 'deg)';
+      if (reduce) { text.textContent = to; size(); return; }
+      (function step() {
+        if (id !== gen) return;
+        if (round === 5) { text.textContent = to; size(); return; }
+        text.textContent = to.split('').map(function (c) { return c === '\n' || c === ' ' ? c : Math.random() < 0.2 ? ' ' : GL[Math.floor(Math.random() * GL.length)]; }).join('');
+        if (!round) size(); round++; gap /= 0.9; setTimeout(step, gap * rate());
+      })();
+    }
+    spec.__set = function (y) { set(Math.min(LINES.length - 1, Math.floor(y / 600))); };
+    window.addEventListener('resize', size);
+  });
+  handover('scramble', function (spec, y) { if (spec.__set) spec.__set(y); });
+
+  /* 53 — eight tiles rise, slide to the middle, and the pile turns over to show one mark */
+  handover('gather', function (spec, y) {
+    var p = reduce ? 1 : c01(y / 765), tiles = spec.querySelectorAll('.ga-pile i'), pile = spec.querySelector('.ga-pile'), mark = spec.querySelector('.ga-mark');
+    var g = sm(0.18, 0.66, p), turn = 180 * c01((p - 0.45) / 0.35);
+    tiles.forEach(function (t, i) {
+      var a = c01((p - 0.04 * i) / 0.1), x = (i - 3.5) * 139 * (1 - g);
+      t.style.transform = 'translate3d(' + px(x) + ',' + px(22 * (1 - a)) + ',' + px(-i * 2) + ')'; t.style.opacity = turn > 90 ? 0 : a.toFixed(3);
+    });
+    pile.style.transform = 'rotateY(' + turn.toFixed(2) + 'deg)';
+    mark.style.transform = 'rotateY(' + (turn - 180).toFixed(2) + 'deg)'; mark.style.opacity = turn > 90 ? 1 : 0;
+  });
+
+  /* 54 — letters light from the middle of each line outward: first to full strength in the accent, then to the text colour */
+  document.querySelectorAll('[data-midlit]').forEach(function (spec) {
+    spec.querySelectorAll('.ml-line').forEach(function (line, li) {
+      var t = line.textContent, mid = (t.length - 1) / 2; line.setAttribute('aria-label', t); line.textContent = '';
+      t.split('').forEach(function (c, i) { var s = document.createElement('span'); s.className = 'ch'; s.setAttribute('aria-hidden', 'true'); s.textContent = c; s.style.setProperty('--d', (li * 0.1 + Math.abs(i - mid) * 0.04).toFixed(3)); line.appendChild(s); });
+    });
+    function play() { spec.classList.remove('is-in'); void spec.offsetWidth; spec.classList.add('is-in'); }
+    spec.querySelector('[data-autoplay]').addEventListener('click', play);
+    new IntersectionObserver(function (es) { if (es[0].isIntersecting) play(); else spec.classList.remove('is-in'); }, { threshold: 0.5 }).observe(spec.querySelector('.stage'));
+  });
+
+  /* 55 — each card that arrives pushes the ones under it back by 5.5% */
+  handover('stackq', function (spec) {
+    var cards = spec.querySelectorAll('.sq-card'), sc = spec.querySelector('.hn-scroll').getBoundingClientRect(), k = spec.querySelector('.stage').clientWidth / 1440;
+    var tops = [].map.call(cards, function (c) { c.style.transform = 'none'; return (c.getBoundingClientRect().top - sc.top) / k; });
+    cards.forEach(function (c, i) {
+      var cover = 0;
+      for (var j = i + 1; j < cards.length; j++) cover += c01(1 - (tops[j] - parseFloat(cards[j].style.getPropertyValue('--top'))) / 459);
+      c.style.transform = 'scale(' + Math.max(0.8, 1 - 0.055 * (reduce ? cards.length - 1 - i : cover)).toFixed(4) + ')';
+    });
+  });
+
+  /* 56 — the full-bleed hero pulls in from three sides and rounds its corners, by measured steps */
+  handover('inset', function (spec, y) {
+    var X = [0, 100, 250, 400, 600], V = [0, 7, 30, 49, 51], v = 51, i;
+    for (i = 1; i < X.length; i++) if (y <= X[i]) { v = V[i - 1] + (V[i] - V[i - 1]) * (y - X[i - 1]) / (X[i] - X[i - 1]); break; }
+    if (reduce) v = 51;
+    spec.querySelector('.in-hero').style.clipPath = 'inset(0 ' + px(v) + ' ' + px(64 * v / 51) + ' ' + px(v) + ' round ' + px(11.8 * v / 51) + ')';
+  });
 })();

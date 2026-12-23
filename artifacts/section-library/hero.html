@@ -7,14 +7,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..700&family=Petrona:wght@300..500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="bench.css">
+<link rel="stylesheet" href="bench.css?v=3">
 </head>
 <body>
 <div class="wrap">
-<nav class="benchnav" aria-label="Benches"><a href="index.html">All benches</a><a href="hero.html" aria-current="page">Hero</a><a href="seams.html">Seams</a><a href="stats.html">Stats</a><a href="how.html">How it works</a><a href="features.html">Features</a></nav>
+<nav class="benchnav" aria-label="Benches"><a href="index.html">All benches</a><a href="hero.html" aria-current="page">Hero</a><a href="seams.html">Seams</a><a href="stats.html">Stats</a><a href="how.html">How it works</a><a href="features.html">Features</a><a href="surfaces.html">Surfaces</a></nav>
 <header class="masthead">
   <h1>Hero bench</h1>
-  <p>Thirteen specimens for the top of the page: four ways for it to arrive, four measured layouts, and five ways for the hero to hand over to the first section. Pick one from each group. All of them are written for this template and built around our usual page: the bar with Features, Use cases, Blog and one button, a headline, and the product's own UI. Where a timing could be taken from a site we had measured, it was, and the table at the foot names the site. Where it could not, the specimen says so.</p>
+  <p>For the top of the page: ways for it to arrive, measured layouts, and ways for the hero to hand over to the first section. Pick one from each group. All of them are written for this template and built around our usual page: the bar with Features, Use cases, Blog and one button, a headline, and the product's own UI. Where a timing could be taken from a site we had measured, it was, and the table at the foot names the site. Where it could not, the specimen says so.</p>
 </header>
 
 <div class="controls">
@@ -106,6 +106,16 @@
   </div>
 </section>
 
+<!-- 42 -->
+<section class="spec" id="s42" data-swapline>
+  <div class="spec__head"><span class="spec__n">42</span><h2 class="spec__name">One headline line that changes</h2>
+    <span class="spec__src">measured on <a href="https://resurf.so/">resurf.so</a></span></div>
+  <p class="spec__note">For a product with several uses and one promise. The first line of the headline stays. The second line, set in grey, is replaced every couple of seconds by another phrase: the old one drifts up 10px into a blur and is gone, and the new one comes up 10px out of a blur. The reader gets four reasons in the space of one headline, and the fixed line keeps it from reading as a slideshow.</p>
+  <ul class="spec__facts"><li>out <b>0.4s</b>, up <b>10px</b>, blur <b>10px</b></li><li>in <b>0.6s</b>, from <b>10px</b> below, blur <b>10px → 0</b></li><li><b>4</b> phrases</li></ul>
+  <p class="spec__warn">The time each phrase is held (2.2s here) was not measured. Keep every phrase about the same length, or the centred headline jumps sideways as it changes. The changing line is decoration for a reader with motion on: the first phrase must make sense by itself, because that is what a reader with reduced motion gets. The same site's card grid uses blur-rise (specimen 01) with a delay of 100ms + 50ms per column + 80ms per row.</p>
+  <div class="stage"><h3 class="sw-h"><span>The promise, in one line</span><span class="sw-line" data-lines="for the first kind of work.|for a second use.|for the third thing people do.|and for one more.">for the first kind of work.</span></h3><p class="sw-p">One sentence under the headline.</p></div>
+</section>
+
 <!-- 04 -->
 <section class="spec" id="s04" data-hero="grow">
   <div class="spec__head"><span class="spec__n">04</span><h2 class="spec__name">The product grows as you scroll</h2>
@@ -128,6 +138,28 @@
     </div></div></div>
     <span class="hint">Scroll inside the stage</span>
   </div>
+</section>
+
+<!-- 35 -->
+<section class="spec" id="s35" data-h2n="lit">
+  <div class="spec__head"><span class="spec__n">35</span><h2 class="spec__name">A sentence that lights up as it is read</h2>
+    <span class="spec__src">measured on <a href="https://savvia.studio/en/">savvia.studio</a></span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">For the statement that follows the hero: two or three short paragraphs in a narrow column. The text is there from the start at one fifth strength, and it darkens character by character as the reader scrolls, with a soft edge about ten characters wide. Each paragraph fades in just before its turn. The scroll is the reading speed, so nothing runs ahead of the reader. It needs no picture.</p>
+  <ul class="spec__facts"><li>rest <b>20%</b>, lit <b>100%</b></li><li>one unit of scroll per character, edge <b>10</b> characters wide</li><li><b>40</b> units to fade a paragraph in, <b>10</b> to rest after it</li><li>starts when the first line is <b>80%</b> down the screen</li><li>type <b>28px</b> serif, column <b>14em</b></li></ul>
+  <p class="spec__warn">Keep it short: at this size about 250 characters fill one screen of scroll, and a reader will not scroll three screens to finish a sentence. It is for one statement per page, not for body copy. At 20% the unread text is below contrast on purpose, so the same words must not be the only place a fact appears.</p>
+  <div class="stage"><div class="hn-scroll" tabindex="0" aria-label="A statement that lights up as you scroll"><div class="lt-pad"><h3>The hero has just ended</h3></div><div class="lt-box"><p>The statement goes here. It is the one thing the page wants believed.</p><p>A second short paragraph gives the reason, in plain words, and stops.</p><p>The last line names what happens next.</p></div><div class="lt-pad"></div></div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
+<!-- 54 -->
+<section class="spec" id="s54" data-midlit>
+  <div class="spec__head"><span class="spec__n">54</span><h2 class="spec__name">A heading lit from the middle out</h2>
+    <span class="spec__src">measured on <a href="https://hazel.ai/">hazel.ai</a></span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">For a centred section heading. The heading is there at once, but faint and in the accent colour. Then it lights: each letter goes to full strength in the accent and, a moment later, settles to the text colour. The letters do not go left to right. They start at the middle of each line and spread to both ends, the second line a tenth of a second behind the first, so the heading seems to open. On a left-aligned heading the same thing runs from the left.</p>
+  <ul class="spec__facts"><li>rest <b>20%</b> in the accent colour</li><li>to full strength in <b>0.2s</b>, then to the text colour in <b>0.4s</b>, <b>0.2s</b> later</li><li>delay <b>0.1s</b> per line + <b>0.04s</b> per letter from the middle</li><li>fires once, as the heading enters</li></ul>
+  <p class="spec__warn">On a build it fires once per heading; here it replays each time the stage comes back into view, and Play runs it again. The accent must be the brand's. Long headings take long to finish from the middle (a 40-letter line needs 0.8s before the ends light), so keep to short lines.</p>
+  <div class="stage"><h3 class="ml-h"><span class="ml-line">A section heading that opens</span><span class="ml-line">from its middle</span></h3></div>
 </section>
 
 <div class="group" id="layouts">
@@ -215,6 +247,17 @@
     <div class="sm-hero"><div class="ly-nav"><b>Logo</b><span>Features</span><span>Use cases</span><span>Blog</span><span class="is-btn"><i>Get started</i></span></div><h3 class="sm-h">The headline,<br>in two centred lines</h3><p class="sm-sub">Two lines on what the app does and how soon the reader can start.</p><div class="sm-btns"><span>Get the app</span><span>Second action</span></div><div class="phone"><div><span class="slot-tag">App screen</span><u style="--h:150"></u><u style="--h:56"></u><u style="--h:200"></u><u style="--h:200"></u></div></div></div>
     <div class="sm-next"><h3 class="sm-t">The first section's heading<br>starts under the phone</h3></div>
   </div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
+<!-- 40 -->
+<section class="spec" id="s40" data-lay="alive">
+  <div class="spec__head"><span class="spec__n">40</span><h2 class="spec__name">A still picture kept alive</h2>
+    <span class="spec__src">measured on <a href="https://www.a1mobile.com/">a1mobile.com</a></span></div>
+  <p class="spec__note">For a client with one good picture and no film. The hero is a single photograph or painting in a large rounded frame, with the headline on it. Nothing in the picture is cut into layers and it does not move with the scroll. It is kept alive by three small things laid over it: a few birds that drift across and away, each on its own path and wing beat; a fine grain over the whole frame; and one small line above the headline that changes every two seconds. It costs one picture.</p>
+  <ul class="spec__facts"><li>frame <b>1384 × 810</b>, <b>28px</b> margins, corners <b>48px</b></li><li><b>10</b> birds, <b>19–44px</b> wide, crossing in <b>16–29s</b></li><li>wings <b>9° ↔ −24°</b> every <b>0.4–0.66s</b></li><li>bob <b>6–10px</b> every <b>2.8–5s</b></li><li>word wheel: <b>2.2s</b> hold, <b>0.39s</b> step</li><li>grain: <b>0.5px</b> dots</li></ul>
+  <p class="spec__warn">The sky and cloud are a flat stand-in: load the client's picture with the link above the stage. Birds suit a sky; for another picture choose another small thing that belongs in it (leaves, snow, sparks, boats) and keep the same rule: small, few, slow, never looping in step. The bird shape here is ours. The picture must leave calm space on the left for the words.</p>
+  <div class="pic-pick"><span>The picture is the client's own.</span><label>Try your own picture<input type="file" accept="image/*" data-slot-file=""></label></div>
+  <div class="stage"><div class="al-frame"><div class="al-pic"></div><header class="pg-bar"><span class="pg-logo">Meridian</span><a href="#">Features</a><a href="#">Use cases</a><a href="#">Blog</a><a class="pg-cta" href="#">Get started</a></header><div class="al-copy"><div class="al-wheel"><div><span>One thing it does</span><span>A second thing</span><span>A third thing</span><span>A fourth thing</span><span>A fifth thing</span><span>A sixth thing</span><span>One thing it does</span></div></div><h3>The headline sits on the picture.</h3><p>One line. One more short one.</p><em>The main action</em></div><div class="al-grain"></div><span class="slot-tag">Photo or painting: a flat stand-in</span></div></div>
 </section>
 
 <div class="group" id="leaving">
@@ -317,6 +360,29 @@
   </div><span class="hint">Press Play, or scroll inside the stage</span></div>
 </section>
 
+<!-- 39 -->
+<section class="spec" id="s39" data-h2n="filmgrow">
+  <div class="spec__head"><span class="spec__n">39</span><h2 class="spec__name">The film grows to the full width</h2>
+    <span class="spec__src">measured on <a href="https://www.soma-health.co/">soma-health.co</a></span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">For a hero that is words first with a film or photo under them. The film starts as a wide card with small corners, peeking over the bottom of the first screen. As the reader scrolls it grows from its top edge until it fills the page from side to side and its corners are square. The picture inside is scaled down by the same share while the card scales up, so the picture itself barely changes size: the frame opens, the picture does not zoom at you.</p>
+  <ul class="spec__facts"><li>film <b>1152 × 698</b>, corners <b>8px → 0</b></li><li>card scale <b>1 → 1.25</b> from the top centre</li><li>picture inside <b>1.13 → 1</b></li><li>over about <b>720px</b> of scroll</li></ul>
+  <p class="spec__warn">The source eases the growth out; the exact curve was not measured, and the one here is a cubic ease-out. Specimen 04 grows a product screen in a similar way; use this one when the thing under the hero is a film or photo and should end as a full-bleed band, and 04 when it is product UI that should stay a card.</p>
+  <div class="pic-pick"><span>The film is the client's own.</span><label>Try your own picture<input type="file" accept="image/*" data-slot-file=""></label></div>
+  <div class="stage"><div class="hn-scroll" tabindex="0" aria-label="A hero whose film grows to the full width as you scroll"><div class="fgw-hero"><h3>The headline, a short one</h3><p>One line under it, then the film.</p><div class="fgw-film"><div></div><span class="hn-slot">Film or photo: a flat stand-in</span></div></div><div class="hn-next"><h3>The first section</h3><p>The film has become a full-width band above it.</p></div></div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
+<!-- 56 -->
+<section class="spec" id="s56" data-h2n="inset">
+  <div class="spec__head"><span class="spec__n">56</span><h2 class="spec__name">The hero pulls in to a card</h2>
+    <span class="spec__src">measured on <a href="https://microsoft.ai/">microsoft.ai</a></span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">For a hero that is one full-bleed colour field or picture. For the first few hundred pixels of scroll the hero does not leave: it stays put and pulls in from its edges, its corners rounding, until it is a large card on the page ground. Only then does the next section come up over it. The move is small, about 50px a side, and it changes the hero from "the page" into "an object on the page" just as the reader starts to move.</p>
+  <ul class="spec__facts"><li>inset <b>0 → 7 → 30 → 49 → 51px</b> at <b>0 / 100 / 250 / 400 / 600px</b></li><li>height <b>900 → 836px</b></li><li>corners <b>0 → 11.8px</b></li></ul>
+  <p class="spec__warn">Only the left inset and the height were measured; the right side is assumed to match the left. It pairs naturally with a moving ground such as the dappled light on the surface bench. It is the quiet opposite of specimen 39, where a card grows to full width: do not use both.</p>
+  <div class="stage"><div class="hn-scroll" tabindex="0" aria-label="A hero that pulls in to a card as you scroll"><div class="in-track"><div class="in-hero"><h3>The hero fills the screen.</h3><span class="hn-slot" style="right: calc(60 * var(--u)); top: calc(90 * var(--u))">Colour field or picture: a flat stand-in</span></div></div><div class="hn-next"><h3>The first section</h3><p>It comes up after the hero has become a card.</p></div></div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
 </main>
 
 <section class="prov">
@@ -346,6 +412,12 @@
       <tr><td>Words only</td><td>headline 72/72px −1.3px weight 300 at y 119; paragraph 20/26px, 480px wide at y 287; button label 16px at y 385; logos 32px tall at y 863; hero section 961px</td><td>getsphere.com, element boxes and computed styles at 1440 × 900. The button's box is worked out from its label</td></tr>
       <tr><td>Words left, explanation right</td><td>label 14px at 100,151; headline 60/64.8px −1.08px weight 300, 716px wide at 60,198; paragraph 20/26px, 335px wide at 923,224, 60%; button labels 16px at y 374</td><td>getsphere.com/products/input-tax, element boxes and computed styles. The panel (60px margins, from about 486px down) is read from stills</td></tr>
       <tr><td>Phone across the seam</td><td>hero 900px, rgb(16,23,19) to 9% white at the foot; headline 64/64px −2.05px weight 300 at y 200; line 18/26px, 530px wide at y 352, 60%; buttons 56px tall at y 444, 12px apart; phone screen 320 × 696 at 560,580, radius 60px; next section rgb(242,242,242) from 900px, its heading at 1323px</td><td>plasma.org/personal, element boxes and computed styles. No scroll motion: positions tracked every 100px and nothing moved</td></tr>
+      <tr><td>Sentence that lights up</td><td>characters at opacity .2 → 1; a paragraph's budget is 40 + characters + 10 units; progress is linear from the first paragraph's top at 80% of the screen height to the last one's bottom at 80%; the first 40 units fade the paragraph in by 6t⁵ − 15t⁴ + 10t³; character i is .2 + .8 × clamp((d − i) / 10); 28px serif in a 14em column</td><td>savvia.studio, the page's own script, so the formula is exact</td></tr>
+      <tr><td>Film grows to full width</td><td>card 1152 × 698, radius 8px → 0, scale 1 → 1.25 from the top centre over about 720px of scroll; the video inside counter-scales 1.13 → 1</td><td>soma-health.co, inline styles against scroll. <b>The ease-out curve is not measured</b></td></tr>
+      <tr><td>Still picture kept alive</td><td>frame 1384 × 810, 28px margins, radius 48px, ground rgb(1,107,167), one 2592 × 810 picture pinned right; grain of 0.5px grey dots; ten birds 19–44px wide: drift translate(0,0) scale(.95) → translate(1008..1267px, −378..−720px) scale(.68), linear, 16–29s, opacity 0 → .9 at 8%, held to 88%, 0 at 100%, delays −2 to −20s; bob ∓6–10px, 2.8–5s ease-in-out; wings 9° ↔ −24°, 0.4–0.66s ease-in-out; word wheel six 24px lines, 13s loop, 2.2s hold, 0.39s step, cubic-bezier(.4, 0, .2, 1)</td><td>a1mobile.com, CSS keyframes read from the page. The bird drawing and the cloud are <b>ours</b>. The breathing wordmark (scale 1 ↔ 1.06 in 8s) is not built</td></tr>
+      <tr><td>Headline line that changes</td><td>four phrases; out 400ms, translateY −10px with blur; in 600ms from 10px below with blur 10px → 0; grid entrance on the same site: opacity 0, blur 10px, translateY 10px → clear in 600ms, delay 100ms + 50ms per column + 80ms per row</td><td>resurf.so, keyframes read from the page. <b>The hold time and both easings are not measured</b></td></tr>
+      <tr><td>Heading lit from the middle</td><td>letters start at opacity .2 in the highlight colour; opacity 1 in 0.2s (power1.inOut); text colour in 0.4s (power3.out) 0.2s later; per-letter delay = line × 0.1 + distance × 0.04, distance from the middle of the line when centred and from the left when left-aligned</td><td>hazel.ai, GSAP timeline read from the page</td></tr>
+      <tr><td>Hero pulls in to a card</td><td>left inset 0 / 7 / 30 / 49 / 51px at 0 / 100 / 250 / 400 / 600px of scroll; height 900 → 836px; radius 0 → 11.8px</td><td>microsoft.ai, inline styles against scroll. <b>The right inset is assumed equal to the left</b></td></tr>
       <tr><td>Play button</td><td>2.2s a hand-over</td><td>Bench control only. On a real page the scroll is the clock</td></tr>
       <tr><td>Page copy, colours, type, the striped product slot</td><td>—</td><td>Bench chrome. A client build takes all of it from its design book</td></tr>
     </tbody>
@@ -353,6 +425,6 @@
 </section>
 
 </div>
-<script src="bench.js"></script>
+<script src="bench.js?v=3"></script>
 </body>
 </html>

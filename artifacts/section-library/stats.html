@@ -7,14 +7,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..700&family=Petrona:wght@300..500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="bench.css">
+<link rel="stylesheet" href="bench.css?v=3">
 </head>
 <body>
 <div class="wrap">
-<nav class="benchnav" aria-label="Benches"><a href="index.html">All benches</a><a href="hero.html">Hero</a><a href="seams.html">Seams</a><a href="stats.html" aria-current="page">Stats</a><a href="how.html">How it works</a><a href="features.html">Features</a></nav>
+<nav class="benchnav" aria-label="Benches"><a href="index.html">All benches</a><a href="hero.html">Hero</a><a href="seams.html">Seams</a><a href="stats.html" aria-current="page">Stats</a><a href="how.html">How it works</a><a href="features.html">Features</a><a href="surfaces.html">Surfaces</a></nav>
 <header class="masthead">
   <h1>Stats bench</h1>
-  <p>Three ways to show figures. All of them are written for this template and built around our usual page: the bar with Features, Use cases, Blog and one button, a headline, and the product's own UI. Where a timing could be taken from a site we had measured, it was, and the table at the foot names the site. Where it could not, the specimen says so.</p>
+  <p>Ways to show figures. All of them are written for this template and built around our usual page: the bar with Features, Use cases, Blog and one button, a headline, and the product's own UI. Where a timing could be taken from a site we had measured, it was, and the table at the foot names the site. Where it could not, the specimen says so.</p>
 </header>
 
 <div class="controls">
@@ -111,6 +111,17 @@
   </div><span class="hint">Press Play, or scroll inside the stage</span></div>
 </section>
 
+
+<!-- 51 -->
+<section class="spec" id="s51" data-statb>
+  <div class="spec__head"><span class="spec__n">51</span><h2 class="spec__name">A stat bento: a ball, a drum and a ticking count</h2>
+    <span class="spec__src">measured on <a href="https://ethiack.com/">ethiack.com</a> and <a href="https://hazel.ai/">hazel.ai</a></span></div>
+  <p class="spec__note">Three figure cards, each with one small mechanism. In the first, a large ball carrying the figure leans a little toward the pointer and springs back when it leaves. In the second, the figure is one of twelve on a drum: the others sit above and below it, tilted away and shrinking, and the drum rolls once to the final figure when the card comes into view. In the third, the figure counts up from four fifths of its value in twelve visible ticks, like a meter, not a smooth blur.</p>
+  <ul class="spec__facts"><li>cards <b>453 × 327</b>, corners <b>26.3px</b>, <b>23px</b> apart</li><li>ball <b>229px</b>, leans <b>8%</b> / <b>5%</b> of the pointer offset</li><li>drum: <b>12</b> figures, neighbours tilted <b>12°</b> each, sizes <b>93 / 80 / 63%</b></li><li>count: from <b>80%</b> in <b>12</b> ticks over <b>1.5s</b></li></ul>
+  <p class="spec__warn">The drum's roll time (2.4s here) was not measured, and the ball's slow drift when no pointer is near is ours, so the card is not dead on a touch screen. The figures are samples. The source sets its figures in a dot-matrix face; a build uses the brand's display face. Do not use all three mechanisms in one row on a build: pick one and let the other figures sit still.</p>
+  <div class="stage"><div class="sb-card sb-a"><small>A figure that leans</small><div class="sb-ball"><b>4×</b></div></div><div class="sb-card sb-b"><small>A figure on a drum</small><div class="sb-drum"><b>88%</b><b>89%</b><b>90%</b><b>91%</b><b>92%</b><b>93%</b><b>94%</b><b>95%</b><b>96%</b><b>97%</b><b>98%</b><b>99%</b></div></div><div class="sb-card sb-c"><small>A figure that ticks up</small><b data-to="1500" data-unit="+">1500+</b></div></div>
+</section>
+
 </main>
 
 <section class="prov">
@@ -128,6 +139,7 @@
       <tr><td>Stat count</td><td>0 → value in 2000ms, 1 − (1 − p)³, at 50% in view, once</td><td>voiceflow.com, KPI trio</td></tr>
       <tr><td>Stat column entrance</td><td>8px, 340ms cubic-bezier(.22,1,.36,1), delay 40 + 70 × n ms; fires at 35% in view on the source</td><td>aside.com, benchmark rows. Fired at 50% here to match the count</td></tr>
       <tr><td>Stat figures and labels</td><td>10 hrs, 3 min, &gt;90%</td><td>trykuote.com, read on 22 Dec 2026</td></tr>
+      <tr><td>Stat bento</td><td>cards 453 × 327, radius 26.3px, gaps 23px; ball 229px with a 20px-blur twin, follows the pointer by 8% of its x offset and 5% of y with a 0.5s power3 ease, springs back in 1.5s elastic; drum of 12 figures in a 156px face, neighbours tilted 12° each and scaled .93 / .80 / .63, rolls once at "top 90%"; count from 80% of the value in 12 steps over 1.5s</td><td>ethiack.com (ball, drum) and hazel.ai (count). <b>The drum's roll time and the ball's idle drift are ours</b></td></tr>
       <tr><td>Play button</td><td>2.2s a hand-over</td><td>Bench control only. On a real page the scroll is the clock</td></tr>
       <tr><td>Page copy, colours, type, the striped product slot</td><td>—</td><td>Bench chrome. A client build takes all of it from its design book</td></tr>
     </tbody>
@@ -135,6 +147,6 @@
 </section>
 
 </div>
-<script src="bench.js"></script>
+<script src="bench.js?v=3"></script>
 </body>
 </html>

@@ -7,14 +7,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..700&family=Petrona:wght@300..500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="bench.css">
+<link rel="stylesheet" href="bench.css?v=3">
 </head>
 <body>
 <div class="wrap">
-<nav class="benchnav" aria-label="Benches"><a href="index.html">All benches</a><a href="hero.html">Hero</a><a href="seams.html" aria-current="page">Seams</a><a href="stats.html">Stats</a><a href="how.html">How it works</a><a href="features.html">Features</a></nav>
+<nav class="benchnav" aria-label="Benches"><a href="index.html">All benches</a><a href="hero.html">Hero</a><a href="seams.html" aria-current="page">Seams</a><a href="stats.html">Stats</a><a href="how.html">How it works</a><a href="features.html">Features</a><a href="surfaces.html">Surfaces</a></nav>
 <header class="masthead">
   <h1>Seam bench</h1>
-  <p>Three ways to join two sections further down the page. A seam is not a section: it is what replaces the straight line where the page changes subject. Each is shown between two plain sections so the join can be judged by itself. All of them are written for this template and built around our usual page: the bar with Features, Use cases, Blog and one button, a headline, and the product's own UI. Where a timing could be taken from a site we had measured, it was, and the table at the foot names the site. Where it could not, the specimen says so.</p>
+  <p>Ways to join two sections further down the page. A seam is not a section: it is what replaces the straight line where the page changes subject. Each is shown between plain sections so the join can be judged by itself. All of them are written for this template and built around our usual page: the bar with Features, Use cases, Blog and one button, a headline, and the product's own UI. Where a timing could be taken from a site we had measured, it was, and the table at the foot names the site. Where it could not, the specimen says so.</p>
 </header>
 
 <div class="controls">
@@ -88,6 +88,18 @@
   </div><span class="hint">Press Play, or scroll inside the stage</span></div>
 </section>
 
+
+<!-- 34 -->
+<section class="spec" id="s34" data-h2n="wave">
+  <div class="spec__head"><span class="spec__n">34</span><h2 class="spec__name">Wave edge</h2>
+    <span class="spec__src">measured on <a href="https://savvia.studio/en/">savvia.studio</a></span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">The next section does not start on a line. Its colour comes up from the bottom of the screen as a narrow hump in the middle, which grows and then spreads sideways until it lies flat and has become the section. It is driven by the scroll alone, so it stops when the reader stops. It works between any two sections of different colours, light or dark, and can be used at more than one join.</p>
+  <ul class="spec__facts"><li>strip <b>24%</b> of the screen height, between <b>90</b> and <b>240px</b></li><li>runs from the section touching the bottom edge until its top is <b>28%</b> down the screen</li><li>hump height <b>1 − (1 − v)<sup>2.2</sup></b></li><li>hump width <b>12% + 310% × v⁴</b> of the page</li><li><b>121</b> points in one clip-path</li></ul>
+  <p class="spec__warn">On the source the content of the section above is also drawn again inside the hump in the new colours, so text seems to change colour as the wave passes it. That part is not built here. The strip covers the last 216px of the section above, so keep that section's content clear of its bottom edge.</p>
+  <div class="stage"><div class="hn-scroll" tabindex="0" aria-label="Four sections joined by wave edges, scroll to change"><div class="wv-sec wv-a"><h3>A section that ends in a picture</h3><span class="hn-slot">Photo or film: a flat stand-in</span></div><div class="wv-sec wv-b"><i class="wv-edge"></i><h3>The next section rises as a wave</h3><p>A hump in its own colour comes up in the middle, then spreads until it is flat.</p></div><div class="wv-sec wv-c"><i class="wv-edge"></i><h3>The same edge, another colour</h3><p>It can be used at more than one join on a page.</p></div><div class="wv-sec wv-d"><i class="wv-edge"></i><h3>And into a dark section</h3></div></div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
 </main>
 
 <section class="prov">
@@ -100,6 +112,7 @@
       <tr><td>Column wipe</td><td>5 columns, 10% apart, cubic ease-out</td><td><b>Not measured.</b> Our build</td></tr>
       <tr><td>Pixel transition</td><td>20 blocks across (72px), band 4 rows deep, fills from the seam upward</td><td>Look follows the free Pixelated Transition preview on details.so (20 across is its stated default). Code ours; depth and fill rate <b>not measured</b></td></tr>
       <tr><td>Glowing horizon seam</td><td>light section 701px, padding 165px; eight background layers in two strips, 360px at the top and 340px at the foot: an ellipse 190% × 130% at 50% 112% (foot: 50% −12%) in rgb(244,240,234), solid to 56%, then .9 / .62 / .34 / .12 / 0 at 60 / 64.5 / 69 / 74 / 80%; two side glows 38% × 75% in rgba(214,128,78,.6) (foot .5); a base from rgb(40,30,21) to rgb(51,36,26)</td><td>bondapp.io, computed background of the section at 1440 × 900. No motion on the source</td></tr>
+      <tr><td>Wave edge</td><td>strip height clamp(90px, 24lvh, 240px) in the next section's colour; v = clamp((vh − sectionTop) / (0.72 × vh)); height n = 1 − (1 − v)^2.2; width w = 12 + 310 × v⁴; 121 points, x spaced by sinh so they crowd the peak, y = 100 − 100 × n / (1 + s²)^1.5 with s = (x − 50) / w</td><td>savvia.studio, the page's own script, so the formula is exact. The recoloured copy of the content inside the hump is <b>not built</b></td></tr>
       <tr><td>Play button</td><td>2.2s a hand-over</td><td>Bench control only. On a real page the scroll is the clock</td></tr>
       <tr><td>Page copy, colours, type, the striped product slot</td><td>—</td><td>Bench chrome. A client build takes all of it from its design book</td></tr>
     </tbody>
@@ -107,6 +120,6 @@
 </section>
 
 </div>
-<script src="bench.js"></script>
+<script src="bench.js?v=3"></script>
 </body>
 </html>
