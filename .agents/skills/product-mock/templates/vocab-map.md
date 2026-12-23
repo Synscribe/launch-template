@@ -68,6 +68,33 @@ what makes a dreamy *painting* unmistakable from a sepia *engraving*. One is a
 Painting, the other an Engraving; "a bento grid" is neither. Name the craft and the
 register, or it is not a vocabulary.
 
+### An illustration is ART — it carries the FEELING, never the mechanism (founder, 23 Dec)
+
+The illustration references prove what the connection to the product is, and what
+it is NOT. **trajectory.ai** — a dreamy pastel sky with a pen charting a course
+(aspiration). **getnudge.info** — two hands reaching, Creation-of-Adam style
+(human care). **corridoradvisors.com** — a calm dusk meadow for a *stressful*
+insurance product (relief: "we handle it"). Each connects to the product by
+**mood** and at most **one soft symbolic nod** — none diagrams how the product
+works, none draws the product's objects.
+
+So an illustration ground is **a genuine piece of art with a point of view and a
+register that fits the brand**, chosen to make the buyer *feel* what the product
+gives them (calm, order, trust, confidence out of a mess). You feel it; you don't
+read it. Two things that are NOT illustration and keep getting built instead:
+
+- **The mechanism diagram** — threads / nodes / arrows showing how the product
+  works. That is an infographic, not art. (The Accend "threads from chaos to a
+  ledger" idea was this trap.)
+- **The literal noun** — a document tool → a drawing of documents; a restaurant →
+  a drawing of a dining room. On-the-nose, the Peekshifts trap. (The Accend
+  "engraving of a stack of tax forms" was this trap — and a copy of getnudge's
+  style on top of it.)
+
+Derive the art for THIS brand's feeling; don't copy a reference's style, and
+don't draw the product. Sourced or generated, it must read as art, not a schematic
+and not a stock photo.
+
 **Non-image has the same test.** A non-image ground is still a **built ground**
 (illustration, treated-photo, or canvas/shader) — never empty. The character lands
 on a named technique with a craft of its own (tenebrism, blueprint, data-engraving,
