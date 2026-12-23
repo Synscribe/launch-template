@@ -25,5 +25,5 @@
     "**/*.ts",
     "**/*.tsx"
   ],
-  "exclude": ["node_modules", ".agents/**", ".claude/**"]
+  "exclude": ["node_modules", ".agents/**", ".claude/**", "artifacts/**"]
 }
