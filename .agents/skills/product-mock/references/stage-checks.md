@@ -40,10 +40,15 @@ partly visual. It has three layers, strongest first:
    the **founder** (final taste, on a finished page). Logged, so even the taste
    call leaves a trail. The agent's own eye is the weakest input, on purpose.
 
-**Status:** layers 1 and 3 exist (the scripts + blind read + founder). Layer 2 —
-a single consolidated, scored tell-list run by a fresh reviewer — is the piece
-still to build; until it does, run the measured scripts + the blind read and
-read the avoid-shelf by hand.
+**Status:** all three layers exist. Layer 2 is `scripts/check-ai-tells.sh <url>`
+— it reuses the one measurement engine (`dissect-composition.js`) and scores a
+page's tells against the two measured piles, printing each flag with its measured
+value and the avoid-shelf anchor. Validated by falsification: aipentestagent.com
+(avoid shelf) hard-fails on the dark + type-only + ~8% media signature;
+supabase.com (good) passes clean. A hard FLAG is a lead to confirm against the
+page, not a verdict — beauty and distinctiveness are still the blind read's and
+the founder's call. Run it alongside `verify-build` (contrast/faux-bold) and the
+blind read.
 
 ## The honest weak spots (where a gate passes but the work may not be good)
 

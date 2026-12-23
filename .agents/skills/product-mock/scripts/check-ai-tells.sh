@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+# The "does it look AI-made?" eval (layer 2) — a scored tell-list, run on a
+# built page or a candidate direction, anchored to MEASURED examples, not taste.
+#
+#   ./check-ai-tells.sh http://127.0.0.1:3061/page.html   # or any URL
+#
+# WHY: "looks AI" was scattered prose. This turns the generated tells into
+# numbers scored against two measured piles — the sites on page-shapes.md's
+# "Reads as AI-built" shelf (aipentestagent / aihardwareengineer: near-black,
+# type-only, one accent, almost no imagery, few flat sections) versus the good
+# sites the composition gate is calibrated on (stripe/linear/supabase: 9-11
+# sections, 8-9 distinct shapes, columns swinging 1-5, 18-30% dominant). The
+# difference between those piles, in numbers, IS the definition of AI-looking.
+#
+# WHAT IT IS AND IS NOT
+# It scores the MEASURABLE tells (layer 1) off one dissection. It does NOT judge
+# beauty or distinctiveness — a page can clear every line here and still be a
+# costume (the composition gate says the same). So a FLAG is a lead to falsify,
+# not a verdict: confirm each against the page before acting, and pair this with
+# verify-build (contrast/faux-bold) and the blind read (does a reader get it).
+# Reuses dissect-composition.js — one measurement engine in the harness.
+set -uo pipefail
+URL="${1:?usage: check-ai-tells.sh <url>}"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+mkdir -p ~/.dev-browser/tmp
+printf '%s' "$URL" > ~/.dev-browser/tmp/composition-target.txt
+if ! dev-browser --headless --timeout 180 run "$HERE/dissect-composition.js" > /dev/null 2>&1; then
+  echo "FAIL  could not measure $URL (unreachable / did not render)"; echo "VERDICT: FAIL"; exit 1
+fi
+
+python3 -I - ~/.dev-browser/tmp/composition-out.json "$URL" <<'PYEOF'
+import json, re, sys
+d = json.load(open(sys.argv[1])); url = sys.argv[2]
+secs = d.get("sections", [])
+L = d.get("look", {})
+cols = [s["colsMedian"] for s in secs] or [1]
+nsec = len(secs)
+distinct = d.get("distinctSkeletons", 0)
+dom = d.get("dominantShare", 0)
+colrange = max(cols) - min(cols)
+ground = d.get("ground", "") or ""
+carry = L.get("carryGuess", "?")
+mshare = L.get("mediaShare", 0)
+
+def rgb(s):
+    m = re.findall(r"[\d.]+", s)
+    return [float(x) for x in m[:3]] if len(m) >= 3 else None
+g = rgb(ground)
+
+hard, soft = [], []
+# --- HARD tells: measured, and the avoid-shelf has them / good sites don't ---
+if nsec < 8:
+    hard.append(f"only {nsec} sections — good product sites run 9-11 (stripe/linear/supabase); the avoid shelf is short and flat")
+if distinct < 6:
+    hard.append(f"only {distinct} distinct section shapes — good sites run 8-9; the page repeats itself")
+if dom > 0.35:
+    hard.append(f"one section shape covers {dom:.0%} of the page (>35%) — restyled, not composed")
+if colrange < 2:
+    hard.append(f"columns never swing (range {min(cols)}-{max(cols)}) — good sites swing 1-5; the vocabulary never reached the layout")
+# the signature avoid-shelf look: dark + type-only + no imagery
+if g and max(g) < 32 and carry == "type" and mshare <= 0.10:
+    hard.append(f"dark + type-only + almost no imagery (ground {ground}, carry {carry}, media {mshare:.0%}) — "
+                f"the exact 'Dark, type-only AI-SaaS' signature on the avoid shelf (aipentestagent / aihardwareengineer)")
+
+# --- SOFT tells: worth a look, not an automatic fail ---
+if g and max(g) > 245 and min(g) > 245:
+    soft.append(f"ground is pure/near white ({ground}) — a treated ground almost never is; check it's a decision")
+if g and max(g) < 24:
+    soft.append(f"ground is near-pure-black ({ground}) — the default dark AI reaches for; check it's a decision, not a reflex")
+if carry == "type" and mshare < 0.12:
+    soft.append(f"type carries the page with almost no imagery (media {mshare:.0%}) — legitimate for an authority play, but it is also the AI default; confirm it's intentional and the type is genuinely well set")
+
+print(f"\nAI-tell scan — {url}")
+print(f"  measured: {nsec} sections, {distinct} distinct, dominant {dom:.0%}, columns {min(cols)}-{max(cols)}, "
+      f"carry {carry}, media {mshare:.0%}, ground {ground}")
+print()
+if not hard and not soft:
+    print("  no measured AI tells. (Still run verify-build for contrast/faux-bold and the blind read for comprehension — a clean scan here is not 'good'.)")
+for f in hard:
+    print(f"  FLAG  {f}")
+for s in soft:
+    print(f"  look  {s}")
+print()
+print("  Each FLAG is a lead to FALSIFY against the page, not a verdict. Beauty and")
+print("  distinctiveness are not measured here — the blind read and the founder judge those.")
+print(f"\nVERDICT: {'FAIL' if hard else 'PASS'} — {len(hard)} hard tell(s), {len(soft)} to look at")
+sys.exit(1 if hard else 0)
+PYEOF

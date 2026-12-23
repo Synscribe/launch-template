@@ -518,10 +518,14 @@ references are.
    leans on (carry-family) so you can confirm they differ by look. Run it
    before the founder sees anything.
    **Gates run before the founder sees a candidate, never after:**
-   `verify-build.sh` + `scripts/detect.sh` + `check-composition.sh` on
-   every candidate. Showing an ungated candidate is how four rounds got
-   rejected on the Altair dry run — and how all three Peekshifts candidates
-   shipped one skeleton restyled.
+   `verify-build.sh` + `scripts/detect.sh` + `check-composition.sh` +
+   `scripts/check-ai-tells.sh <url>` on every candidate. Showing an ungated
+   candidate is how four rounds got rejected on the Altair dry run — and how all
+   three Peekshifts candidates shipped one skeleton restyled. `check-ai-tells.sh`
+   is the "does it look AI-made" scan (the measured tells scored against the
+   avoid shelf); a hard FLAG is a lead to falsify against the page, and the blind
+   read + founder still judge beauty, which no scan measures. The full gate/eval
+   map per stage is `references/stage-checks.md`.
    **Run the detector through `scripts/detect.sh`, never by hand.** It writes
    every finding to `brand/.detect-record.txt`, and `check-falsifications.sh`
    grades that record rather than the terminal — so trimming the output buys
@@ -1025,7 +1029,10 @@ group's box.
 
 `dissect-site.sh` measures somebody else's site so you can learn from it.
 `verify-build.sh` measures **yours**, so you can tell whether you applied what
-you learned. **Run it before you show the page to anyone.**
+you learned. **Run it before you show the page to anyone**, and run
+`scripts/check-ai-tells.sh <url>` on the built page too — the "does it look
+AI-made" scan (measured tells scored against the avoid shelf; a hard FLAG is a
+lead to falsify, not a verdict). Then the blind read for comprehension.
 
 ```bash
 scripts/verify-build.sh http://127.0.0.1:3061/your-page.html
