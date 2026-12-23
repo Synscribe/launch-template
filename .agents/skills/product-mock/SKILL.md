@@ -548,6 +548,22 @@ references are.
    it's built from**, served on a local port — give the founder that single URL.
    Never hand over bare per-direction links; the side-by-side-with-reference pick
    page is how the founder sees and chooses (founder, 23 Dec).
+   **The pick page carries a hero-composition toggle** (image below / image right /
+   no image) — so the founder also chooses the HERO layout, not just the look.
+   Build each direction's hero to honour it: an iframe reads `?hero=below|right|none`,
+   an inline render responds to `.hero-below|right|none`. (folkfold = image-right,
+   kuote = product window, "no image" = text/ground carries it.)
+   **Who picks what:** the founder picks the **direction (look) + the hero
+   composition** — the big, composition-defining calls. The agent picks **every
+   other section** from the bench; the founder never picks ten section layouts (that
+   is the crop-sheet stall — founders judge a finished page). For each section the
+   agent **narrows the bench to ~2–3** by the slot's **job** (bench tagged by job),
+   the **page-plan relation word** (sequence → steps/scrollytelling, comparison →
+   columns, set → grid, dominant → featured), the **direction's register** (motion
+   intensity + the ground it sits on), and **coherence** (one page, not ten
+   grammars) — then picks one and **names 1–2 alternates** (`agent picks, founder
+   vetoes`). This only stays non-random if the **bench specimens are tagged (job +
+   relation + register)**; an untagged pile is where a random-feeling pick creeps in.
    **Run the detector through `scripts/detect.sh`, never by hand.** It writes
    every finding to `brand/.detect-record.txt`, and `check-falsifications.sh`
    grades that record rather than the terminal — so trimming the output buys

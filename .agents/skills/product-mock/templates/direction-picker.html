@@ -110,6 +110,11 @@
       <button id="w-desktop" aria-pressed="true">Desktop</button>
       <button id="w-phone" aria-pressed="false">Phone</button>
     </div>
+    <div class="widths" role="group" aria-label="Hero composition">
+      <button id="h-below" aria-pressed="true">Image below</button>
+      <button id="h-right" aria-pressed="false">Image right</button>
+      <button id="h-none" aria-pressed="false">No image</button>
+    </div>
   </header>
   <p class="note">The three candidates below are the real designs, scaled to fit — click one
     to pick it, say why in its box (the rejections get recorded too), then copy the result
@@ -314,6 +319,27 @@ function setWidth(w) {
 $("w-desktop").addEventListener("click", () => setWidth(1200));
 $("w-phone").addEventListener("click", () => setWidth(390));
 
+// Hero-composition toggle: the ONE section the founder chooses here. Each
+// direction's hero must honour the mode — an iframe reads ?hero=below|right|none,
+// an inline render gets a class hero-below|right|none. Build the directions so the
+// hero relayouts between: product image below the text, to the right of it, or no
+// product image at all (text/ground carries it — folkfold = image-right, kuote =
+// product window). If a direction has no switchable hero, this toggle does nothing
+// for it, which is the signal that its hero was hand-drawn, not built to vary.
+function setHero(mode) {
+  document.querySelectorAll(".stage > iframe").forEach((f) => {
+    const base = f.src.split("?")[0].split("#")[0];
+    f.src = base + "?hero=" + mode;
+  });
+  document.querySelectorAll(".stage > .inner").forEach((n) => {
+    n.classList.remove("hero-below", "hero-right", "hero-none");
+    n.classList.add("hero-" + mode);
+  });
+  for (const m of ["below", "right", "none"]) $("h-" + m).setAttribute("aria-pressed", String(m === mode));
+  try { localStorage.setItem("dp:hero", mode); } catch {}
+}
+["below", "right", "none"].forEach((m) => $("h-" + m).addEventListener("click", () => setHero(m)));
+
 function render() {
   const picked = Number(store.get("pick") || -1);
   CONFIG.candidates.forEach((d, i) => {
@@ -343,4 +369,5 @@ $("copyBtn").addEventListener("click", () => {
 });
 render();
 setWidth(1200);
+setHero((()=>{ try { return localStorage.getItem("dp:hero") || "below"; } catch { return "below"; } })());
 </script>
