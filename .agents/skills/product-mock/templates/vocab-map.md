@@ -22,6 +22,15 @@ filled. The order is linear — decision-path → **this** → directions → pi
   made the Accend directions generic (ground was collapsed to null, media 0%,
   nothing real to look at). If you catch yourself choosing "no visual", you have
   not finished the decision — pick the built ground.
+- **No asset supplied? SOURCE one online first — don't default to plain.** If the
+  founder hasn't supplied art/illustration/photography, find a real stylised image
+  to build on *before* you build the direction: found art, an illustration, a
+  stylised or treated photo (e.g. an Unsplash shot run through a wash/grain/
+  duotone). A real sourced-and-treated image beats a flat field every time.
+  **Never fabricate a product screenshot or pass stock off as the client's own** —
+  a sourced ground is a treated *backdrop*, labelled as a stand-in until the
+  founder supplies the real asset (`images-ask-user-brand-prompt`), swapped into
+  the same `--ground` slot later.
 - **Why, from decision-path:** `<is the image the story — a character spend worth
   the one deviation — or does the character come from type + structure, making a
   photo generic stock that wastes it? Either way the ground is BUILT, never empty.>`
