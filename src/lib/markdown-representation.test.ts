@@ -128,7 +128,7 @@ describe("Markdown representations", () => {
   });
 
   it("maps canonical paths to optional nested Markdown overrides", () => {
-    const root = "/tmp/example-markdown-root";
+    const root = path.resolve("/tmp/example-markdown-root");
 
     expect(markdownOverridePath("/", root)).toBe(path.join(root, "index.md"));
     expect(markdownOverridePath("/uses/example/", root)).toBe(
