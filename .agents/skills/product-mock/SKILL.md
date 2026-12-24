@@ -1280,19 +1280,6 @@ The check cannot prove the reader was blind; nothing in a script can. The
 answers file names its reader, this rule says who may be one, and the builder
 writing its own answers is a gate run in bad faith, like any other.
 
-**Instrument discipline, learned the expensive way:**
-- **Gate the class, not the instance.** Every instrument exists because the
-  founder caught one case — but a check written at the case's level only
-  protects that case (the hub's corner got fixed while the homepage carried
-  the same inversion for weeks). When a catch lands, write the rule one
-  level up: not "the hub card radius is 20", but "any nested rendered
-  corner sits inside its parent's". The founder's catches are samples of a
-  class; the class is what gets a gate. And know the limit: no gate covers
-  a failure class nobody has imagined — that cover comes from the
-  class-level instruments (verify-build, check-components) and from the
-  design system making each bug exist in ONE place instead of three.
-- Every instrument ends in a per-subject ok/FAIL line and one final verdict,
-  and its wrapper exits non-zero on FAIL. A table nobody gates on is
 ### The section read — do two sections say the same thing?
 
 Run it on every finished page at stage 6, the same way as the blind read.
@@ -1308,6 +1295,19 @@ compare your own wording, and you cannot see a repeat in a page you planned.
 run rebuilt a repeated section three times before its founder asked what the
 difference was. A repeated call to action is not a repeat.
 
+**Instrument discipline, learned the expensive way:**
+- **Gate the class, not the instance.** Every instrument exists because the
+  founder caught one case — but a check written at the case's level only
+  protects that case (the hub's corner got fixed while the homepage carried
+  the same inversion for weeks). When a catch lands, write the rule one
+  level up: not "the hub card radius is 20", but "any nested rendered
+  corner sits inside its parent's". The founder's catches are samples of a
+  class; the class is what gets a gate. And know the limit: no gate covers
+  a failure class nobody has imagined — that cover comes from the
+  class-level instruments (verify-build, check-components) and from the
+  design system making each bug exist in ONE place instead of three.
+- Every instrument ends in a per-subject ok/FAIL line and one final verdict,
+  and its wrapper exits non-zero on FAIL. A table nobody gates on is
   decoration — a transparent root shipped while the audit was PRINTING
   rootA=0, because no line failed.
 - A probe that clicks must settle the page first (step-scroll so every
@@ -1413,6 +1413,9 @@ further along than this one or the harness isn't working.
       colliding, ghosting, or still assembling through most of its loop
 - [ ] If the set is more than five scenes: a blind read passed, by a reader who
       was not this build, with the key written before the shots
+- [ ] Every page: a section read passed (`read-sections.sh` +
+      `check-section-read.sh`), by a reader who was not this build — no two
+      sections tell it the same thing
 - [ ] Site-wide: `check-og-renders.sh` on every route with a share card,
       `check-cover-ratio.sh` where artwork displays, `check-duplicate-links.sh`
       on the chrome
@@ -1426,9 +1429,6 @@ further along than this one or the harness isn't working.
 
 **Nor can any check see a menu that is SHUT, or one that no longer opens.**
 `scripts/check-nav-states.sh <url> [width]` clicks every `[data-nav]` specimen and
-- [ ] Every page: a section read passed (`read-sections.sh` +
-      `check-section-read.sh`), by a reader who was not this build — no two
-      sections tell it the same thing
 pixel-diffs its closed stage against the same stage with the panel `display:none`'d.
 Read the result by its **bounding box, not its percentage**: a box the size of the
 collapsed pill is intended chrome, a box the size of the stage is a stacking bug.
