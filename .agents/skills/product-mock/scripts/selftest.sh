@@ -73,6 +73,12 @@ run_gate() {  # $1 gate  $2 fixture
     # test asks them separately rather than trusting one line.
     rhythm)      ./verify-build.sh "$url" 2>&1 | grep "Section rhythm quantised" ;;
     measurable)  ./verify-build.sh "$url" 2>&1 | grep "Section rhythm measurable" ;;
+    # One tell out of check-ai-tells, asked by itself: a bare fixture trips the
+    # other tells (too few sections, one shape), so the verdict line says nothing
+    # about this one.
+    zebra)
+      local zl; zl="$(./check-ai-tells.sh "$url" 2>&1 | grep "flips between two colours" || true)"
+      if [ -n "$zl" ]; then echo "  FAIL  $zl"; else echo "PASS  no four sections alternate between two colours"; fi ;;
     # Text on a picture (an <img>, a CSS background) used to pass unread as
     # "no readable ground". Read from a screenshot now; these two prove it.
     pictures)    ./verify-build.sh "$url" 2>&1 | grep "Text over pictures" ;;

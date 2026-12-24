@@ -62,6 +62,28 @@ if g and max(g) < 32 and carry == "type" and mshare <= 0.10:
     hard.append(f"dark + type-only + almost no imagery (ground {ground}, carry {carry}, media {mshare:.0%}) — "
                 f"the exact 'Dark, type-only AI-SaaS' signature on the avoid shelf (aipentestagent / aihardwareengineer)")
 
+# Zebra page: the section colour flips A, B, A, B. Measured 24 Dec 2026 on eight
+# good sites (stripe, supabase, cal.com, 1password, kuote, folkfold, littlebird,
+# linear): none has four sections in a row that alternate. They keep ONE paper and
+# spend a second colour where the subject changes (stripe AAAAABACC, littlebird
+# ABAAAACDAEF, kuote and folkfold one colour throughout). A build that alternated
+# two papers on every section was called "not cohesive" by its founder.
+def chan(c):
+    m = re.findall(r"[\d.]+", c or "")
+    return [float(x) for x in m[:3]] if c and c.startswith("rgb") and len(m) >= 3 else None
+def same(a, b):
+    ca, cb = chan(a), chan(b)
+    if ca and cb: return max(abs(x - y) for x, y in zip(ca, cb)) <= 8
+    return a == b
+fills = [(s.get("look") or {}).get("fill") for s in secs]
+if all(fills):
+    for i in range(len(fills) - 3):
+        w = fills[i:i + 4]
+        if not same(w[0], w[1]) and same(w[0], w[2]) and same(w[1], w[3]):
+            hard.append(f"section colour flips between two colours four sections running (sections {i}-{i+3}: {w[0]} / {w[1]}) — "
+                        f"none of eight measured sites alternates; keep one paper and spend a second colour only where the subject changes")
+            break
+
 # --- SOFT tells: worth a look, not an automatic fail ---
 if g and max(g) > 245 and min(g) > 245:
     soft.append(f"ground is pure/near white ({ground}) — a treated ground almost never is; check it's a decision")

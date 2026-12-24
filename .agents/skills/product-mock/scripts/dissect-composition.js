@@ -257,9 +257,24 @@ const out = await page.evaluate(() => {
       : big.w >= PAGE_W * 0.9 && big.area >= secArea * 0.5 ? "full"
       : big.radius >= 8 ? "contained" : "inline";
     const ground = big && big.w >= s.w * 0.7 && big.area >= secArea * 0.55 ? "image" : "flat";
+    // The section's flat colour field: its own background, or a child that
+    // covers it, or the nearest ancestor's. Recorded so a page that flips
+    // between two papers on every section can be seen across sections
+    // (check-ai-tells reads the sequence); one section alone says nothing.
+    const solid = (e) => { const c = getComputedStyle(e).backgroundColor;
+                           return c && c !== "transparent" && !/,\s*0\)$/.test(c) ? c : null; };
+    let fill = solid(s.el);
+    if (!fill) {
+      const cover = [...s.el.querySelectorAll("*")].slice(0, 40).find((e) => {
+        const r = e.getBoundingClientRect();
+        return r.width >= s.w * 0.95 && r.height >= s.h * 0.9 && solid(e);
+      });
+      if (cover) fill = solid(cover);
+    }
+    for (let q = s.el.parentElement; !fill && q; q = q.parentElement) fill = solid(q);
     const look = {
       mShare: +Math.min(1, mArea / secArea).toFixed(2),
-      ground, bleed, ui: secUi.length, uiOver,
+      ground, bleed, ui: secUi.length, uiOver, fill: fill || "none",
     };
 
     out.sections.push({
