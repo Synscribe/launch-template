@@ -123,7 +123,7 @@
     },
     {
       "id": "BRAND-05",
-      "title": "header menus and footer links fit the client",
+      "title": "header menus and footer content fit the client",
       "priority": "P0",
       "group": "every site",
       "status": "auto",
@@ -136,6 +136,7 @@
         "- Rewrite the sentence in each dropdown, the short description of every page in it, and the icons or photos.",
         "- Replace the template's features in `src/config/site.ts`. Link to the client's feature pages when they exist.",
         "- Update the footer columns. Link every landing page from the header or the footer (`LP-01`).",
+        "- Write the paragraph beside the footer logo. It comes from the site description in `src/config/site.ts`, it appears on every page, and search engines read it there, so say what the company does and who it is for in plain words. Do not leave it as the tagline or as template wording.",
         "- Open each menu with a mouse, a tap and the keyboard, on a computer and a phone. Check that no text is cut off.",
         "- Check that the header button matches the client's main action (`HOME-01`) and that every link works (`ROUTE-01`).",
         "- Delete each `TEMPLATE_PLACEHOLDER_NAVIGATION` marker only after its file holds the client's content.",
@@ -1140,6 +1141,25 @@
       ],
       "stage": "predeploy",
       "owner": "judgment"
+    },
+    {
+      "id": "VIS-03",
+      "title": "every page follows the design book and its spacing",
+      "priority": "P0",
+      "group": "every site",
+      "status": "todo",
+      "details": [
+        "Why it matters: pages that drift from the approved design book (different gaps between sections, different side margins, off-brand colors or type) make the site look assembled from parts. The eye misses a 16 pixel drift; the design checks measure it.",
+        "",
+        "Check:",
+        "",
+        "- The site has a design book at `brand/style-guide.md` and design check settings in `gates/`, both made by the design harness (the `product-mock` skill).",
+        "- `.agents/skills/product-mock/scripts/preflight-build.sh . <site URL>` ends in `VERDICT: PASS`.",
+        "- That run includes the section spacing check (`section-spacing.json`): on every page, at desktop and phone width, the gaps between sections and the side margins match the design book.",
+        "- No check was deleted or loosened to get the pass."
+      ],
+      "stage": "predeploy",
+      "owner": "agent"
     },
     {
       "id": "LANG-01",

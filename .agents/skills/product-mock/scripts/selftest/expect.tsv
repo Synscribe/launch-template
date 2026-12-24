@@ -26,6 +26,7 @@
 # nothing certifies whatever it did not look at.
 empty	composition	fail	sections
 empty	measurable	fail	Nothing was measured
+empty	section-spacing	fail	matched no section
 #
 # --- composition ----------------------------------------------------------
 flat	composition	fail	one section shape covers
@@ -182,3 +183,14 @@ template-only	stage-gate	fail	still the untouched template
 no-intake	stage-gate	fail	missing or still the untouched template
 no-pick	stage-gate	fail	no PICKED row
 no-plan	stage-gate	fail	page plan has no rows
+#
+# --- section spacing -------------------------------------------------------
+# The numbers are the design book's, so two rows prove the book cannot be
+# skipped (`space-nobook`) or overruled from the config (`space-lied`).
+space-clean	section-spacing	pass	section edges on the design book
+space-offpulse	section-spacing	fail	is 120px — the book's pulse is 96
+space-offpulse	section-spacing	fail	is 72px — the book's pulse is 64
+space-gutter	section-spacing	fail	the book says 20
+space-gutter	section-spacing	fail	the other sections start at 152
+space-nobook	section-spacing	fail	has no section pulse
+space-lied	section-spacing	fail	disagrees with the design book

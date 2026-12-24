@@ -1,6 +1,6 @@
 # Gate configs — wire these on day one, not at the end
 
-Fifteen of the site-level instruments in `scripts/` take a JSON config. Copy
+Sixteen of the site-level instruments in `scripts/` take a JSON config. Copy
 **Don't copy this folder by hand — `scripts/init-client.sh <client-dir>
 <base-url>` does it**, and does the one thing a manual copy gets wrong: it
 empties every client-specific list on the way in (forbid entries, the page
@@ -50,6 +50,9 @@ instrument that does not run.**
    palette table, `maxWeight` from the weights the font actually loads,
    `bannedCopy` from intake's never-claim list (this is the slot that
    catches template residue and un-permissioned third-party names).
+   `section-spacing.json` needs the same routes and nothing else: its pulse
+   and gutter are read from `brand/style-guide.md`, so there is no number in
+   the config to tune.
 3. `duplicate-links.json`, `og-renders.json`, `cover-ratio.json` — once the
    chrome and share cards exist.
 4. `visual-family.json`, `floating-text.json`, `stage-floor.json`,

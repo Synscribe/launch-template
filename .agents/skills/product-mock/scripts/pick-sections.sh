@@ -1,0 +1,168 @@
+#!/usr/bin/env bash
+# Pick this client's homepage sections from the section bench.
+#
+#   ./pick-sections.sh <client-dir> [--hero photo|illustration|product|words|plain]
+#                                   [--logo solid|detailed] [--figures N]
+#                                   [--steps N] [--step-art photos|screens|phone|none]
+#                                   [--features N] [--again]
+#
+# WHY THIS EXISTS
+# The section bench is a library. Left to choose from it, an agent takes what it
+# built last, so two builds of one client differ and every client gets the same
+# three specimens. This script makes the choice once and writes it down.
+#
+# Unlike the navigation, most of this pick is NOT random. What the client has
+# decides it: a full picture in the hero, figures they supplied, how many steps
+# and features there are. Chance only breaks a tie between specimens that fit
+# equally. The facts come from the product bible at intake and are passed as
+# flags. A fact that is not passed is never guessed: the line is written
+# "NOT DECIDED" with the rule to apply, as pick-nav.sh does for the fold shape.
+#
+# The pick is written to <client-dir>/brand/sections.md and is made ONCE.
+# --again is for when the founder rejects it.
+#
+# Page rules the picks obey (founder, 22 Dec 2026): the homepage is the page
+# that scrolls like a story; it gets one hero handover and one pinned section,
+# never two; other pages get entrances and looping cards only.
+set -euo pipefail
+CLIENT="${1:?usage: pick-sections.sh <client-dir> [flags] — see the head of this file}"; shift
+HERO=""; LOGO=""; FIGURES=""; STEPS=""; STEPART=""; FEATURES=""; AGAIN=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --hero) HERO="$2"; shift 2 ;;
+    --logo) LOGO="$2"; shift 2 ;;
+    --figures) FIGURES="$2"; shift 2 ;;
+    --steps) STEPS="$2"; shift 2 ;;
+    --step-art) STEPART="$2"; shift 2 ;;
+    --features) FEATURES="$2"; shift 2 ;;
+    --again) AGAIN="--again"; shift ;;
+    *) echo "FAIL  unknown flag $1" >&2; exit 1 ;;
+  esac
+done
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# One page per part of the page: hero, seams, stats, how, features. index.html is the hub.
+BENCH="$HERE/../../../../artifacts/section-library"
+FBENCH="$HERE/../../../../artifacts/footer-library/index.html"
+OUT="$CLIENT/brand/sections.md"
+
+# Names are the specimen titles on the bench. The check below fails the run if
+# the bench no longer has one, so the rules cannot drift from the page.
+E_BLUR="Blur-rise"; E_LINE="Line-rise, then the product lifts"; E_LETTER="Letter slide-up, the rest still"; E_GROW="The product grows as you scroll"
+T_COL="Column wipe"; T_PIX="Pixel transition"
+H_ARC="Rising arc"; H_PANEL="Panel grows to take over"; H_MARK="Mark floods the screen"; H_MELT="Hero melts into the next colour"
+S_COUNT="Count-up stat band"; S_ROLL="Rolling figures with a stem chart"
+W_STACK="Stacked step panels"; W_PHONE="Phone with stacking cards"; W_LINE="Steps along a line"; W_ROWS="Numbered rows that light up"; W_LABEL="Step panels with a running label"; W_SIDE="Pinned sideways steps"; W_LIST="Pinned list with a changing picture"; W_PHOTO="Picture cards that open in turn"
+F_ALIVE="Three steps, one of them alive"; F_CAROUSEL="Step carousel"; F_PLAY="Cards that play on arrival"; F_GRID="Ruled grid of small diagrams"
+C_ARC="Hanging arc into an illustrated close"
+FT_EDGE="The name from edge to edge"; FT_CUT="The name cut by the page edge, under a scene"; FT_GHOST="The ghost name"; FT_SCENE="The name above an illustrated foot"; FT_FRAME="The ruled frame"; FT_INDEX="The index"; FT_SLAB="The colour slab"; FT_CARDS="Two cards"
+FOOTERS=("$C_ARC" "$FT_EDGE" "$FT_CUT" "$FT_GHOST" "$FT_SCENE" "$FT_FRAME" "$FT_INDEX" "$FT_SLAB" "$FT_CARDS")
+L_PHOTO="Product sinking into a photo"; L_WORDS="Words only"; L_SPLIT="Words left, the explanation right"
+ALL=("$E_BLUR" "$E_LINE" "$E_LETTER" "$E_GROW" "$T_COL" "$T_PIX" "$H_ARC" "$H_PANEL" "$H_MARK" "$H_MELT" "$S_COUNT" "$S_ROLL" "$W_STACK" "$W_LABEL" "$W_SIDE" "$W_LIST" "$W_PHOTO" "$W_PHONE" "$W_LINE" "$W_ROWS" "$F_ALIVE" "$F_CAROUSEL" "$F_PLAY" "$F_GRID" "$L_PHOTO" "$L_WORDS" "$L_SPLIT")
+
+[ -d "$CLIENT/brand" ] || { echo "FAIL  $CLIENT/brand does not exist — run init-client.sh first" >&2; exit 1; }
+[ -f "$BENCH/hero.html" ] || { echo "FAIL  section benches not found at $BENCH" >&2; exit 1; }
+[ -f "$FBENCH" ] || { echo "FAIL  footer bench not found at $FBENCH" >&2; exit 1; }
+for name in "${FOOTERS[@]}"; do
+  grep -qF "spec__name\">$name<" "$FBENCH" || { echo "FAIL  the footer bench has no specimen named \"$name\" — update the names in $0" >&2; exit 1; }
+done
+for name in "${ALL[@]}"; do
+  grep -qF "spec__name\">$name<" "$BENCH"/hero.html "$BENCH"/seams.html "$BENCH"/stats.html "$BENCH"/how.html "$BENCH"/features.html || { echo "FAIL  no section bench has a specimen named \"$name\" — update the names in $0" >&2; exit 1; }
+done
+case "$HERO" in ""|photo|illustration|product|words|plain) ;; *) echo "FAIL  --hero must be photo, illustration, product, words or plain" >&2; exit 1 ;; esac
+case "$LOGO" in ""|solid|detailed) ;; *) echo "FAIL  --logo must be solid or detailed" >&2; exit 1 ;; esac
+case "$STEPART" in ""|photos|screens|phone|none) ;; *) echo "FAIL  --step-art must be photos, screens, phone or none" >&2; exit 1 ;; esac
+for n in "$FIGURES" "$STEPS" "$FEATURES"; do
+  case "$n" in ""|*[!0-9]*) [ -z "$n" ] || { echo "FAIL  --figures, --steps and --features take a whole number" >&2; exit 1; } ;; esac
+done
+
+if [ -f "$OUT" ] && [ "$AGAIN" != "--again" ]; then
+  echo "Already picked (pass --again only if the founder rejected it):"; echo; cat "$OUT"; exit 0
+fi
+
+# /dev/urandom, not $RANDOM: see pick-nav.sh.
+roll() { echo $(( $(od -An -N2 -tu2 /dev/urandom | tr -d ' ') % $1 )); }
+one_of() { local n=$#; local i; i=$(roll "$n"); shift "$i"; echo "$1"; }
+
+# Hero entrance. The product-grows entrance needs a real product shot to grow.
+if [ "$HERO" = "product" ]; then entrance="$(one_of "$E_BLUR" "$E_LINE" "$E_LETTER" "$E_GROW")"
+else entrance="$(one_of "$E_BLUR" "$E_LINE" "$E_LETTER")"; fi
+
+# Hero layout: only two hero kinds have a measured layout on the bench.
+case "$HERO" in
+  photo) layout="$L_PHOTO (use it when the product screen stands on the photo; a photo with no screen has no measured layout yet)" ;;
+  words|plain) layout="$L_WORDS" ;;
+  "") layout="NOT DECIDED. Pass --hero. A photo with the product screen takes \"$L_PHOTO\"; a hero with no picture takes \"$L_WORDS\"" ;;
+  *) layout="none measured for this hero kind; follow the entrance specimen's own layout" ;;
+esac
+
+# Hero handover: what the hero is made of decides the pool.
+case "$HERO" in
+  photo|illustration) handover="$(one_of "$H_ARC" "$H_MELT")"; why="the hero is one full picture" ;;
+  product)
+    # A product that already grows on scroll must not grow again as a panel.
+    if [ "$entrance" = "$E_GROW" ]; then handover="$T_PIX"; why="the hero is a product shot that already grows on scroll"
+    else handover="$(one_of "$H_PANEL" "$T_PIX")"; why="the hero is a product shot"; fi ;;
+  words|plain)
+    if [ "$LOGO" = "solid" ]; then handover="$(one_of "$H_PANEL" "$T_PIX" "$H_MARK")"; why="the hero has no picture and the logo is a solid shape"
+    else handover="$(one_of "$H_PANEL" "$T_PIX")"; why="the hero has no picture"; fi ;;
+  *) handover="NOT DECIDED"; why="pass --hero. A full photo or illustration takes \"$H_ARC\" or \"$H_MELT\"; a product shot or a words-only hero takes \"$H_PANEL\" or \"$T_PIX\"; \"$H_MARK\" only when the logo is a solid shape" ;;
+esac
+
+# Seams further down: one kind per page, so a pixel handover fixes the kind.
+if [ "$handover" = "$T_PIX" ]; then seams="$T_PIX"; else seams="$(one_of "$T_COL" "$T_PIX" "none")"; fi
+
+# Stats: only figures the client supplied. One figure that carries the page rolls; a row counts.
+if [ -z "$FIGURES" ]; then stats="NOT DECIDED. Pass --figures with the number of figures the client supplied. None means no stat section; one takes \"$S_ROLL\"; two or more take \"$S_COUNT\""
+elif [ "$FIGURES" -eq 0 ]; then stats="none (the client supplied no figures, and none may be invented)"
+elif [ "$FIGURES" -eq 1 ]; then stats="$S_ROLL"
+else stats="$S_COUNT"; fi
+
+# How it works: the one pinned section on the page.
+if [ -z "$STEPS" ] || [ -z "$STEPART" ]; then how="NOT DECIDED. Pass --steps and --step-art. A phone app takes \"$W_PHONE\"; steps with no picture of their own take \"$W_LINE\"; three steps with photos take \"$W_PHOTO\"; steps shown as product screens take \"$W_LIST\", \"$W_STACK\" or \"$W_LABEL\" for three, and \"$W_LIST\" or \"$W_SIDE\" for four or more"
+elif [ "$STEPART" = "photos" ] && [ "$STEPS" -le 3 ]; then how="$W_PHOTO"
+elif [ "$STEPART" = "phone" ]; then how="$W_PHONE"
+elif [ "$STEPART" = "none" ]; then how="$W_LINE"
+elif [ "$STEPS" -ge 4 ]; then how="$(one_of "$W_LIST" "$W_SIDE")"
+else how="$(one_of "$W_LIST" "$W_STACK" "$W_LABEL")"; fi
+
+# Features: the count decides.
+if [ -z "$FEATURES" ]; then feats="NOT DECIDED. Pass --features. Three take \"$F_ALIVE\" or \"$F_PLAY\"; four or five take \"$F_CAROUSEL\"; six or more take \"$F_GRID\""
+elif [ "$FEATURES" -le 3 ]; then feats="$(one_of "$F_ALIVE" "$F_PLAY")"
+elif [ "$FEATURES" -le 5 ]; then feats="$F_CAROUSEL"
+else feats="$F_GRID"; fi
+
+# Footer, from the footer bench. The hanging arc is the rising arc's pair. Two more need the
+# client's own artwork, so they are only in the pool when the hero already proves there is some.
+if [ "$handover" = "$H_ARC" ]; then close="$C_ARC (the pair of the hero's arc; it needs its own full picture)"
+else
+  case "$HERO" in
+    photo|illustration) close="$(one_of "$FT_EDGE" "$FT_GHOST" "$FT_FRAME" "$FT_INDEX" "$FT_SLAB" "$FT_CARDS" "$FT_CUT" "$FT_SCENE")" ;;
+    "") close="NOT DECIDED. Pass --hero. \"$FT_CUT\" and \"$FT_SCENE\" need the client's own artwork; the other six footers do not" ;;
+    *) close="$(one_of "$FT_EDGE" "$FT_GHOST" "$FT_FRAME" "$FT_INDEX" "$FT_SLAB" "$FT_CARDS")" ;;
+  esac
+fi
+
+{
+  echo "# Homepage sections"
+  echo
+  echo "Picked from the section benches (\`artifacts/section-library/\`: hero, seams, stats, how, features) and the footer bench (\`artifacts/footer-library/index.html\`) on $(date +%Y-%m-%d)."
+  echo "What the client has decided each line; chance only chose between specimens that fit equally."
+  echo "Take the mechanism and timings from the bench; take every colour, face and radius from \`brand/style-guide.md\`."
+  echo "Every picture or logo slot on a specimen is replaced with the client's real file."
+  echo
+  echo "- Hero layout: $layout"
+  echo "- Hero entrance: $entrance"
+  echo "- Hero to first section: $handover ($why)"
+  echo "- Seams further down: $seams"
+  echo "- Stats: $stats"
+  echo "- How it works: $how"
+  echo "- Features: $feats"
+  echo "- Footer: $close"
+  echo
+  echo "Limits: this page has one hero handover and one pinned section (How it works). Do not pin anything else."
+  echo "Other pages (features, use cases, pricing) use the entrances and the looping feature cards only: no handover, no pinning. If one of them needs a How it works, it takes \"$W_ROWS\". A features or use-case page takes the hero layout \"$L_SPLIT\"."
+  echo
+  echo "Given: hero=${HERO:-not given}, logo=${LOGO:-not given}, figures=${FIGURES:-not given}, steps=${STEPS:-not given}, step art=${STEPART:-not given}, features=${FEATURES:-not given}."
+} > "$OUT"
+
+echo "Picked:"; echo; cat "$OUT"

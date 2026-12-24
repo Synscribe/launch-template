@@ -10,7 +10,7 @@ description: >
   measured ranges for window chrome and shadows. Use when building a company's site
   from a product bible, a hero visual, a product screenshot that is not a screenshot,
   an app window mock, a feature panel, a landing page hero, or when the user shares
-  reference sites and wants their look applied. Triggers on: build the site, launch
+  reference sites and wants their look applied. Triggers on: design harness, build the site, launch
   site, new company website, hero visual, product mock, app window, product shot for
   the site, landing page hero, make this look like <reference site>, micro UI, make
   the UI sleeker, frosted glass panel, product panel.
@@ -55,6 +55,26 @@ The stacks differ accordingly, and that is the real tell:
 If a visual needs to know the scroll position, it belongs to `product-mock`. If
 it loops happily in a 400px box regardless of the page, `micro-ui` builds it —
 once `product-mock` has settled what it is made of.
+
+## Built libraries: open one before building a part
+
+| You need | Open |
+|---|---|
+| A header or menu | Run `scripts/pick-nav.sh <client-dir>` once: it picks one desktop and one phone navigation at random and writes `brand/nav.md`. Build those from `artifacts/nav-library/index.html`. Do not choose one yourself |
+| The homepage's sections | Run `scripts/pick-sections.sh <client-dir>` once with the facts from the product bible (hero kind, logo shape, figures supplied, step and feature counts): it writes `brand/sections.md`. The choice follows what the client has; chance only breaks ties. Build those specimens from `artifacts/section-library` and no others. One hero handover and one pinned section per homepage. |
+| A footer or closing scene | `artifacts/footer-library/index.html` — nine measured footers in our own markup, with the company name as a live field (`references/footer-library.md`). `pick-sections.sh` picks one. |
+| A scroll or text animation — drawer, accordion, scroll reveal, stacking cards, scramble text | `artifacts/annnimate-bench/` — 21 GSAP components, each with a result in `verification.json` |
+| A text animation on a framer-motion page — headline reveal, word stagger, scramble, highlight, rolling list | `references/text-animations.md` — the ten from Spell UI (MIT), where each belongs on the page, and the four fixes each needs before it ships |
+| An effect you saw on motion.dev/examples, or a Motion recipe for text, scroll, tickers, numbers, page transitions | `references/motion-examples.md` — what the 559 examples cover, which are free and which are Motion+ (paid: measure the demo and build our own, never clone the source), and which bench specimen already does the same job |
+| The mid-page or closing CTA banner | `references/cta.md` — the house banner measured on trykuote.com and folkfold.com (rounded, one headline, one line, one button, whole banner is the link), the three measured ways to make it move (bench `artifacts/section-library/cta.html`, 58–60, each in a mid-page and a closing size), and what was looked at and not taken |
+| An interaction you saw on framer.university or the Framer Marketplace, or a small CTA extra (proof line under the button, pointer arrow, pick-a-time) | `references/framer-university.md` — 624 Framer University resources and the Marketplace's animated components; all Framer-only, so nothing installs: open the demo, measure it and build our own |
+| A CTA button motion, an animated border, an integrations picture, or anything from magicui.design | `references/magic-ui.md` — the 80 Magic UI components (MIT): the seven buttons with a verdict each, what the bench already covers, what is new, and the ones to avoid because they read as AI-made |
+| An entrance for a hero or any section, a transition between two sections, or a stat band | `artifacts/section-library/` — one bench per part of the page (`hero.html`, `seams.html`, `stats.html`, `how.html`, `features.html`; `index.html` lists every specimen). Handovers out of the hero are on the hero bench, joins further down on the seams bench — four entrances, two section transitions (column wipe, pixel), a count-up stat band, and three How it works layouts (stacked step panels, step panels with a running label, and Folkfold's pinned sideways steps), and four hero-to-next handovers (rising arc, panel grows, mark floods, hero melts), a pinned list with a changing picture (the scrollytelling How it works), a phone with stacking cards, steps along a line, numbered rows that light up, a closing scene with a hanging arc and a floating footer card, rolling figures with a stem chart, and five rows of feature cards whose visuals loop by themselves (one live card among three, a step carousel, cards that play on arrival, picture cards that open in turn, a ruled grid of small diagrams), each naming the measured site its timing comes from or saying it has none. One entrance per page, quieter below the hero; one kind of transition per page |
+| A ground that moves or answers the pointer (soft light, dappled light, mosaic, liquid colour, a spotlight on the name) | `artifacts/section-library/surfaces.html`, specimens 43 to 47. 44 is a WebGL shader with a 2D fallback; 45 and 46 are 2D canvas; 44 and 45 were compared with their sources running (see the catalogue for how to see a shader headless). One per page, under the hero or the closing block. |
+| A hero layout (photo with a product screen, words only, words beside an explanation, a phone app) | `artifacts/section-library/hero.html`, group "Hero layouts", specimens 30 to 33: every size and position measured on a live page. They hold still; play any entrance on them. `pick-sections.sh` names the one that fits the hero the client has. |
+| An interactive block — checklist, toast stack, slide to confirm | `artifacts/bencho-clones/` — 22 token-driven React clones, token contract in `CLONES.md` |
+| A feature-visual grammar as a reusable part — ring, held frame, accretion | `artifacts/feature-visual-kit/` — the parts built so far from `references/feature-visual-language.md` |
+| A micro UI composition | `artifacts/micro-ui-library/index.html` and `micro-ui/references/composition-vocabulary.md`; the six Bencho loops run in `artifacts/bencho-bench/` |
 
 ## First action on a new build: activate the gates (NOT optional)
 
@@ -372,13 +392,20 @@ references are.
        `references/style-vocabulary.md` (the measured library from the EF board +
        the 50-design-styles reference) and citing `decision-path.md` →
    (d) build the 3–5 directions, **one GRAMMAR each**, from the vocab-map →
-   (e) the founder picks.
+   (e) the founder picks — shown as cheap proxies (a built shader, a reference tile
+       + labelled slot, or a storyboard), and only the winner is generated/built.
    `scripts/stage-gate.sh` refuses to advance past the first step you skipped and
    reports it as the open step. **Building directions before `vocab-map.md` exists
    is exactly what produces four palette/font reskins — one LOOK in four palettes
    instead of four designs — the gate now stops that.** The skeleton is shared on
    purpose (the fixed spine); the vocabulary is the ONE character spend, so if a
    direction is not one of the vocab-map's distinct looks, it is a reskin.
+   `references/hero-strategies.md` is a companion read for the hero specifically:
+   six hero strategies, shaders, storytelling beats, the per-strategy pick/build
+   cost, the three tests (meaningful to the ICP · realised · alive), and the rule
+   that **Stage 1 must SEE the live hero**, not infer it from CSS. (Its six
+   strategies overlap `references/art-direction.md`'s route taxonomy — the two
+   haven't been reconciled into one vocabulary yet.)
 
 1. **Assemble the reference sheet — SaaS sites in THIS client's industry,
    derived from the intake and never from taste.** The search axis is
@@ -1066,22 +1093,16 @@ fan squeezed sideways). "Shorter micro UIs" on mobile means the measured stage f
 (`stage-floor.sh`), not a guess. The patterns that survived the founder's mobile pass
 are in `references/patterns.md`.
 
-### Footers: start from the library, don't redraw one
+### Footers: start from the bench, don't redraw one
 
-`artifacts/footer-library/index.html` holds **15 real footers cloned from live
-sites** — each one the reference's own markup and CSS, so its motion is the real
-motion, with the logotype as a variable that keeps its treatment and every colour
-and background picture on a token a brand guide fills 1:1. Type a name in the
-panel and all 15 become that company's footer. Rebuild or add a site with
-`scripts/clone-footer-library.sh` / `clone-footer.sh`.
-
-Read `references/footer-library.md` before touching the capture: it holds the
-six wordmark kinds and their fitting rules, and the capture laws that cost the
-most to find — copy the whole scenery group rather than the node holding the
-picture (a backdrop's blend is what the group does together, and no invented
-mask substitutes for it), zero a translation only on the element you are
-positioning, and size the room above the band from the content's reach, not the
-group's box.
+`artifacts/footer-library/index.html` holds **nine measured footers**, each
+rebuilt in our own markup from sizes read on a live site, with the template's
+links and the company name as a field that is resized to fit. `pick-sections.sh`
+writes the one to use into `brand/sections.md`. Take the arrangement and its
+measurements from the bench and every colour, face and radius from
+`brand/style-guide.md`. Read `references/footer-library.md` for which footer
+suits which client and the four rules they share. To add one, measure the live
+footer with `scripts/dissect-footer.sh` first; do not build from a screenshot.
 
 ## Stage 6 · Verify & bank
 

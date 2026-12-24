@@ -43,6 +43,7 @@ trap 'rm -rf "$LOG"' EXIT
 # config basename -> script, and whether the selftest proves it
 declare -a MAP=(
   "conformance.json:check-conformance.sh:proven"
+  "section-spacing.json:check-section-spacing.sh:proven"
   "tokens.json:check-tokens.sh:proven"
   "scoped-styles.json:check-scoped-styles.sh:proven"
   "single-ground.json:check-single-ground.sh:proven"
