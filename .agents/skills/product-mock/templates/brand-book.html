@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><!--SLOT--> Company — Brand Book</title>
+<title><!--SLOT: Company --> Guide</title>
 <link rel="stylesheet" href="tokens.css">
 <!--SLOT: this client's font <link> -->
 <style>
@@ -78,9 +78,10 @@ footer.bk{margin-top:100px;border-top:1px solid var(--rule);padding-top:22px;fon
 <body>
 <div class="wrap">
   <header class="bk">
-    <span class="cap"><!--SLOT--> Company — brand book · agent-facing</span>
-    <h1><!--SLOT: the pick in the founder's own words, as a title --></h1>
-    <p class="sub"><!--SLOT: direction pair name-->. Binding values: <code>brand/style-guide.md</code>; tokens: <code>system/tokens.css</code> (rendered live below, so this page cannot drift). Round record and forbids: <code>brand/direction.md</code>. Build nothing that contradicts those three files.</p>
+    <span class="cap"><!--SLOT: direction pair name, e.g. "Painting × Light Academia" --></span>
+    <h1><!--SLOT: Company --> Guide</h1>
+    <p class="sub"><!--SLOT: one line naming the direction and what it is (not the founder's raw pick words). --></p>
+    <p class="src" style="margin-top:14px;max-width:70ch">For agents building new pages: values are bound by <code>brand/style-guide.md</code>, the CSS by <code>system/tokens.css</code> (the swatches below read it live), decisions and forbids by <code>brand/direction.md</code>. Build nothing that contradicts those three.</p>
   </header>
 
   <h2>Ground &amp; palette</h2>
