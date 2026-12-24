@@ -65,6 +65,15 @@ with the client's content. Invented "moods" read AI; measured bones don't.
     the live page, not just load it. Rebuilding a live effect from a static image
     is how you ship the wrong thing and burn the client's time (learned the hard
     way recreating antimetal's ground from stills — guessed mosaic, dots, grid, all
+    **Correction, 24 Dec 2026 (seen live, on an earlier dry run).** "No pinned scroll" is not
+    true of the exemplars as they stand today. trykuote.com holds its meadow and
+    the product cards on it for several screens of how-it-works while the step
+    text changes; folkfold.com holds its dithered ground beside steps 01 to 04.
+    Each page holds ONE scene, and that held scene is most of what makes the page
+    feel like one piece. So the rule is: **one held scene per homepage (the
+    how-it-works), plus at most one hero handover, and nothing else pinned** —
+    the same limit `pick-sections.sh` writes. Reading this rule as "nothing may be held" produced a page of
+    unrelated sections that each scroll past once.
     wrong, until I moved the cursor on the real site and saw the halftone reveal).
 - **The allowed font roster is `type-system.md`** — the only typefaces to use
   (two defaults + a small curated alternate set, each with its weight/tracking

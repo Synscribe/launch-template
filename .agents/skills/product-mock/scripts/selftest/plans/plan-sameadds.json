@@ -1,0 +1,32 @@
+{
+  "plan": [
+    {
+      "label": "A set",
+      "items": 3,
+      "relation": "set",
+      "shape": "shape",
+      "why": "because the content says so",
+      "source": "example-set.md",
+      "adds": "what the a set tells the reader"
+    },
+    {
+      "label": "A sequence",
+      "items": 3,
+      "relation": "sequence",
+      "shape": "shape",
+      "why": "because the content says so",
+      "source": "example-seq.md",
+      "adds": "What the A Set tells the reader."
+    },
+    {
+      "label": "A comparison",
+      "items": 2,
+      "relation": "comparison",
+      "shape": "shape",
+      "why": "because the content says so",
+      "itemSelector": ".cols > div",
+      "source": "example-cmp.md",
+      "adds": "what the a comparison tells the reader"
+    }
+  ]
+}

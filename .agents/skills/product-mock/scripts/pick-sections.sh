@@ -40,6 +40,18 @@ while [ $# -gt 0 ]; do
   esac
 done
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# The hero kind is decided by the founder's pick, not by the product bible. On an
+# earlier dry run this script was run at stage 2, before the pick, with --hero product.
+# The founder then picked a painting-led direction, the pick was never re-run, and
+# the page lost every artwork footer and both picture handovers ("Rising arc",
+# "Hero melts") without anyone choosing that. So: no pick, no picker.
+if ! grep -q 'PICKED' "$CLIENT/brand/direction.md" 2>/dev/null; then
+  echo "FAIL  no PICKED row in $CLIENT/brand/direction.md. The hero kind (--hero) comes from the" >&2
+  echo "      picked direction's ground, so the sections cannot be picked before the founder picks." >&2
+  echo "      At stage 2 take each direction's hero from the bench by hand; run this after the pick." >&2
+  exit 1
+fi
+[ -n "$HERO" ] || { echo "FAIL  pass --hero. Read it off the picked direction in brand/vocab-map.md §2b: a painting or drawn ground is illustration, a photograph is photo, the product screen alone is product, no picture is words." >&2; exit 1; }
 # One page per part of the page: hero, seams, stats, how, features. index.html is the hub.
 BENCH="$HERE/../../../../artifacts/section-library"
 FBENCH="$HERE/../../../../artifacts/footer-library/index.html"
@@ -57,7 +69,10 @@ C_ARC="Hanging arc into an illustrated close"
 FT_EDGE="The name from edge to edge"; FT_CUT="The name cut by the page edge, under a scene"; FT_GHOST="The ghost name"; FT_SCENE="The name above an illustrated foot"; FT_FRAME="The ruled frame"; FT_INDEX="The index"; FT_SLAB="The colour slab"; FT_CARDS="Two cards"
 FOOTERS=("$C_ARC" "$FT_EDGE" "$FT_CUT" "$FT_GHOST" "$FT_SCENE" "$FT_FRAME" "$FT_INDEX" "$FT_SLAB" "$FT_CARDS")
 L_PHOTO="Product sinking into a photo"; L_WORDS="Words only"; L_SPLIT="Words left, the explanation right"
-ALL=("$E_BLUR" "$E_LINE" "$E_LETTER" "$E_GROW" "$T_COL" "$T_PIX" "$H_ARC" "$H_PANEL" "$H_MARK" "$H_MELT" "$S_COUNT" "$S_ROLL" "$W_STACK" "$W_LABEL" "$W_SIDE" "$W_LIST" "$W_PHOTO" "$W_PHONE" "$W_LINE" "$W_ROWS" "$F_ALIVE" "$F_CAROUSEL" "$F_PLAY" "$F_GRID" "$L_PHOTO" "$L_WORDS" "$L_SPLIT")
+# The solution is a heading, never a section with its own picture (eight live sites, 24 Dec 2026:
+# homepage-spine.md, 05 + 06). These two are the bench's words-only reveals.
+M_MID="A heading lit from the middle out"; M_READ="A sentence that lights up as it is read"
+ALL=("$E_BLUR" "$E_LINE" "$E_LETTER" "$E_GROW" "$T_COL" "$T_PIX" "$H_ARC" "$H_PANEL" "$H_MARK" "$H_MELT" "$S_COUNT" "$S_ROLL" "$W_STACK" "$W_LABEL" "$W_SIDE" "$W_LIST" "$W_PHOTO" "$W_PHONE" "$W_LINE" "$W_ROWS" "$F_ALIVE" "$F_CAROUSEL" "$F_PLAY" "$F_GRID" "$L_PHOTO" "$L_WORDS" "$L_SPLIT" "$M_MID" "$M_READ")
 
 [ -d "$CLIENT/brand" ] || { echo "FAIL  $CLIENT/brand does not exist — run init-client.sh first" >&2; exit 1; }
 [ -f "$BENCH/hero.html" ] || { echo "FAIL  section benches not found at $BENCH" >&2; exit 1; }
@@ -155,6 +170,7 @@ fi
   echo "- Hero to first section: $handover ($why)"
   echo "- Seams further down: $seams"
   echo "- Stats: $stats"
+  echo "- Solution: the heading of How it works, with \"$M_MID\" (words only: one heading and at most one sentence, no picture; the product is first shown in How it works). Only if the solution needs two or three short paragraphs, take \"$M_READ\" in its place"
   echo "- How it works: $how"
   echo "- Features: $feats"
   echo "- Footer: $close"

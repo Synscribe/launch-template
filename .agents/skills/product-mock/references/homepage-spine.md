@@ -24,8 +24,8 @@ measurements tell you what good fills them with.
 | 02 | Social proof | Customer logos, investor backing, user numbers, testimonials | Establish credibility |
 | 03 | Problem | Customer pain points and existing frustrations | Make visitors recognise their problem |
 | 04 | Agitate | Cost of inaction, inefficiency, risk, lost opportunity | Create urgency |
-| 05 | Solution | Product explanation and unique value proposition | Connect pain to solution |
-| 06 | How it works | Screenshots, demos, step-by-step workflow | Make the solution tangible |
+| 05 | Solution | **A heading and at most one sentence. No picture.** It is the heading of slot 06, or a short words-only band above it | Connect pain to solution |
+| 06 | How it works | Screenshots, demos, step-by-step workflow. **The product is first shown here** | Make the solution tangible |
 | 07 | Benefits / Features | Core capabilities and customer outcomes | Demonstrate value |
 | 08 | Use cases / Who it's for | Audience segments or scenarios, each shown concretely | Let each visitor find their own situation |
 | 09 | Trust | Certifications, case studies, security, integrations | Remove purchasing objections |
@@ -119,6 +119,44 @@ measured 3 Dec 2026) and `library.md`:
 - **03 + 04 Problem / Agitate** — may merge into one block. PAS is a
   copywriting frame, not a required pair of sections; the playbook says not to
   force it. Merging is a decision to record, not a slot to skip silently.
+- **05 + 06 Solution / How it works** — **decided (founder, 24 Dec 2026): the
+  solution is just a header, and how it works shows the product.** Build the
+  solution as the heading of how it works: one heading, at most one sentence
+  beside it, no product picture, no card. Its motion is a text reveal from the
+  section bench: "A heading lit from the middle out" (hero 54), or "A sentence
+  that lights up as it is read" (hero 35) when it needs two or three short
+  paragraphs. Its layout can be "Words left, the explanation right" (hero 32).
+  `pick-sections.sh` prints this line. The evidence follows.
+  Merge the two unless each can name
+  something the other does not say (`adds` in the page plan). In most products
+  the solution claim IS the middle step of the walkthrough, so two sections
+  repeat each other. The measured form is ONE band: the claim as a lead-in
+  heading, then the steps as its proof (kuote; see `landing-page-template.md`
+  slot 4). An earlier dry run, 24 Dec 2026, built both and the founder could not tell them
+  apart.
+  Looked at live on 24 Dec 2026: kuote, littlebird and telli each run ONE
+  section here. folkfold runs two, and they differ in kind: the solution is a
+  short centred statement with three large figures and no product picture
+  (about 580px); the product picture appears only in how it works. So if the
+  two stay separate, the solution is words and figures only. A second product
+  picture there is what made that run's pair read as one section twice.
+  (fernand.com did not load headless that day and was not checked.)
+  Same day, three larger sites, none with a separate solution section:
+  **cal.com** puts problem, solution and steps in ONE section — a before/after
+  heading ("Finding a time took a week of emails. Now it's one link."), three
+  step tabs on the left, one picture on the right that changes with the tab,
+  one customer figure under the tabs. **1password.com** and **stripe.com**
+  have no how-it-works at all: a claim heading, then a grid of product tiles.
+  **supabase.com**, the playbook's own Solution example, has no solution
+  section: the solution is the hero itself (headline left, one sentence right),
+  then seven product tiles, a one-line statement, logos, and only then the
+  product shown in three tabs over a real dashboard recording.
+  Count across eight sites: seven run one section, one (folkfold) runs two.
+  The playbook this spine came from says the same, and the spine dropped it:
+  its Solution example is a paragraph of copy and a headline (Supabase), with
+  no product visual; the product is first shown in How it works ("Show the
+  product doing the thing you promised in your hero"). It also says the ten
+  sections are "a starting point, not a rigid rule".
 - **06 How it works** — fernand's feature sections each stage ONE scripted
   product scene that plays a story (ticket arrives → action → badge lands).
   That is a level above a static mock or a looping micro-UI, and it is the
@@ -208,7 +246,10 @@ sites bear out: a developer tool may demo before it explains the problem; an
 enterprise product may need trust earlier and heavier; a consumer app may run
 on screenshots and reviews.
 
-Two standing rules:
+Three standing rules:
+- **A slot is a job, not a section.** The spine lists what the page must do for
+  the reader. Two jobs done by one section is normal. Two sections doing one
+  job is a repeat, and `check-page-plan.sh` fails it through the `adds` field.
 - **Every omitted or merged section is a recorded decision** in
   `brand/direction.md`, with its reason — never a slot nobody noticed.
 - **The vocabulary pair still has veto power over the skeleton** (SKILL.md

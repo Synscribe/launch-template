@@ -160,6 +160,10 @@ plan-nosource	page-plan	fail	names no measured reference
 plan-badsource	page-plan	fail	is not a file
 plan-nonesource	page-plan	fail	no `sourceWhy`
 plan-nonewhy	page-plan	pass	matches what its items are
+# `adds` is what stops two sections making one point (an earlier dry run, 24 Dec 2026:
+# "solution" and step 2 of "how it works" said the same thing and every gate passed).
+plan-noadds	page-plan	fail	no `adds` recorded
+plan-sameadds	page-plan	fail	say the same thing
 # --- forbids: the project's own list, checked instead of remembered ------
 # Three KINDS of check ship here. Not one rule does.
 forb-clean	forbids	pass	nothing on this page breaks

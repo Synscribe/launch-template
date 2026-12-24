@@ -5,7 +5,8 @@
       "items": 3,
       "relation": "set",
       "shape": "shape",
-      "why": "because the content says so"
+      "why": "because the content says so",
+      "adds": "what the a set tells the reader"
     },
     {
       "label": "A sequence",
@@ -13,7 +14,8 @@
       "relation": "sequence",
       "shape": "shape",
       "why": "because the content says so",
-      "source": "example-seq.md"
+      "source": "example-seq.md",
+      "adds": "what the a sequence tells the reader"
     },
     {
       "label": "A comparison",
@@ -22,7 +24,8 @@
       "shape": "shape",
       "why": "because the content says so",
       "itemSelector": ".cols > div",
-      "source": "example-cmp.md"
+      "source": "example-cmp.md",
+      "adds": "what the a comparison tells the reader"
     }
   ]
 }

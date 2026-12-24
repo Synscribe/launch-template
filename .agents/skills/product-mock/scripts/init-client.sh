@@ -59,8 +59,8 @@ One row per built section (stage 5), filled by references/section-build.md and
 gated by check-section-manifest.sh — every cell must be filled. Columns + a worked
 example: templates/section-manifest.md.
 
-| slot | source | scroll-kind | motion-matched | contrast |
-|---|---|---|---|---|
+| slot | source | scroll-kind | motion-matched | contrast | compared |
+|---|---|---|---|---|---|
 TXT
   echo "  written  section-manifest.md (header only)"
 else

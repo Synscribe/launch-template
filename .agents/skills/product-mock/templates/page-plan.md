@@ -44,10 +44,23 @@ this, and it reads as being sold something before knowing what it is.
 One row per section, **in render order**. Every row needs a `why`; a shape
 nobody justified is a shape nobody chose.
 
-| # | Section | Items | Relation | Shape | Why that shape | Measured from |
-|---|---|---|---|---|---|---|
-| 0 | | | | | | |
-| 1 | | | | | | |
+| # | Section | Adds | Items | Relation | Shape | Why that shape | Measured from |
+|---|---|---|---|---|---|---|---|
+| 0 | | | | | | | |
+| 1 | | | | | | | |
+
+**Adds** is the one thing this section tells the reader that no earlier section
+did, in one plain line. Write it before the shape. If the line for a section
+reads like the line for another, they are one section: merge them and record
+the merge. The gate fails a row with no `adds` and two rows with the same one.
+It compares wording only, so read the column top to bottom yourself as well.
+
+This column exists because of one page (an earlier dry run, 24 Dec 2026). The homepage spine
+lists "solution" and "how it works" as two slots. The build filled both. The
+solution section said *read by AI, checked by a person, linked to its source*.
+Step 2 of how it works said the same. The founder asked "what's the difference
+between the two sections" after three rebuilds of the first one, and there was
+none. A slot in the spine is a job the page must do, not a section it must have.
 
 **Measured from** is the dissection record the shape came from, and the gate
 checks the file is really there. Citing a record that does not exist counts as

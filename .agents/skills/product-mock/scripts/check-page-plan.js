@@ -198,6 +198,7 @@ if (!PLAN.length) {
     if (!s) return bad("planned but nothing renders here");
     if (!RELATIONS.includes(p.relation)) return bad(`relation "${p.relation}" is not one of ${RELATIONS.join(", ")}`);
     if (!String(p.why || "").trim()) bad("no reason recorded for the shape — a shape nobody justified is a shape nobody chose");
+    if (!String(p.adds || "").trim()) bad("no `adds` recorded — a section that cannot name the one thing it tells the reader that no earlier section did is a repeat; merge it into its neighbour");
     if (p.items !== undefined && p.items !== s.items)
       bad(`plan says ${p.items} items, ${s.items} render — the plan is stale or the section is not what it claims`);
     if (p.relation === "sequence" && !s.order)
@@ -210,6 +211,22 @@ if (!PLAN.length) {
       bad(`declared one dominant item with support, but ${s.items} item(s) render — there is nothing for it to dominate`);
     if (p.relation === "comparison" && s.sig.startsWith("c1"))
       bad("declared a comparison and renders in one column — nothing sits beside anything to compare with");
+  });
+
+  // Two sections may not tell the reader the same thing. An earlier dry run, 24 Dec 2026:
+  // a "solution" section and step 2 of "how it works" both said "read by AI,
+  // checked by a person", three rebuilds in a row, and every gate passed. Only
+  // the wording is compared here; whether two differently worded rows are the
+  // same point is the fresh reader's call, not this gate's.
+  const STOP = new Set("a an the and or of to in on for with by is are it its this that as at from into".split(" "));
+  const key = (t) => [...new Set(String(t || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/)
+    .filter((w) => w && !STOP.has(w)))].sort().join(" ");
+  const byAdds = {};
+  PLAN.forEach((p, i) => { const k = key(p.adds); if (k) (byAdds[k] = byAdds[k] || []).push(`${i} ${p.label || ""}`.trim()); });
+  Object.values(byAdds).filter((r) => r.length > 1).forEach((r) => {
+    const msg = `${r.map((x) => `"${x}"`).join(" and ")} say the same thing to the reader — one section per point; merge them`;
+    fails.push(msg);
+    console.log(`  FAIL  ${msg}`);
   });
 
   // Two sections that are DIFFERENT things to the reader must not render as the

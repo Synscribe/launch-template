@@ -895,7 +895,9 @@ route by route is how one site shipped four buttons and three card grammars.
 
 So, per route, before building: write `brand/page-plan.md` from
 `templates/page-plan.md`. The argument first — proof may never appear before
-the claim it proves — then one row per section giving its items, its relation
+the claim it proves — then one row per section giving what it **adds** (the one
+thing it tells the reader that no earlier section did; two rows with the same
+answer are one section, so merge them), its items, its relation
 (`set` · `sequence` · `comparison` · `dominant` · `single`), its shape and why
 that shape. `scripts/check-page-plan.sh` grades the built page against it; run
 it with no plan to scaffold one off a page that already exists.
