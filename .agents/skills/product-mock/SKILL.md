@@ -576,7 +576,7 @@ references are.
    candidate. **Each direction is built from its `vocab-map.md` §2b look spec**
    (roster face + weights + tracking + a built ground), so `check-fonts` passes —
    building a direction with an ad-libbed face (Fraunces, Space Grotesk) or stock
-   weights is the Accend miss and this gate fails it. Showing an ungated
+   weights is an earlier dry run's miss and this gate fails it. Showing an ungated
    candidate is how four rounds got rejected on the Altair dry run — and how all
    three an earlier project candidates shipped one skeleton restyled. `check-ai-tells.sh`
    is the "does it look AI-made" scan (the measured tells scored against the

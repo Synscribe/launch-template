@@ -43,8 +43,8 @@ composition routes:
 
 **The register and constraints only rule routes OUT — they never assign one.**
 Within what's left it is broad, flexible creative freedom: a technical / dev /
-fintech brand can absolutely be an illustration or a treated illustration (Accend,
-a credit tool, took an illustration). Do NOT map a register to a route.
+fintech brand can absolutely be an illustration or a treated illustration (an
+earlier dry run — a credit tool — took an illustration). Do NOT map a register to a route.
 
 What the register/constraints eliminate:
 - **Raw photo** — only for a product that acts on a real physical place (a kitchen,

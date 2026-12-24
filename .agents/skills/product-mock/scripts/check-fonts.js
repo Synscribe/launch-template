@@ -1,7 +1,7 @@
 // Fails a page that uses a typeface outside the roster, a weight over the law,
 // or a display size with no tightened tracking. The roster + laws are
 // type-system.md + jaz-taste-and-type.md: approved faces only, weight 300-400
-// (no bold), tracking tightens with size. Built because the Accend directions
+// (no bold), tracking tightens with size. Built because an earlier dry run's directions
 // shipped Fraunces / Space Grotesk / IBM Plex Mono at stock weights with no
 // tracking — the exact ad-libbing type-system.md forbids — and nothing caught it.
 const url = (await readFile("fonts-target.txt")).trim();

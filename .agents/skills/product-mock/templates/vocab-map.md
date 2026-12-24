@@ -19,7 +19,7 @@ filled. The order is linear — decision-path → **this** → directions → pi
   built ground: an **illustration**, a **treated-photo**, or a **canvas/interactive
   shader** (`interactive-grounds.md`). A plain typographic page on flat paper is
   the blandest possible output and reads as AI — that is the exact mistake that
-  made the Accend directions generic (ground was collapsed to null, media 0%,
+  made an earlier dry run's directions generic (ground was collapsed to null, media 0%,
   nothing real to look at). If you catch yourself choosing "no visual", you have
   not finished the decision — pick the built ground.
 - **No asset supplied? SOURCE one online first — don't default to plain.** If the
@@ -84,10 +84,10 @@ gives them (calm, order, trust, confidence out of a mess). You feel it; you don'
 read it. Two things that are NOT illustration and keep getting built instead:
 
 - **The mechanism diagram** — threads / nodes / arrows showing how the product
-  works. That is an infographic, not art. (The Accend "threads from chaos to a
+  works. That is an infographic, not art. (An earlier dry run's "threads from chaos to a
   ledger" idea was this trap.)
 - **The literal noun** — a document tool → a drawing of documents; a restaurant →
-  a drawing of a dining room. On-the-nose, the earlier project trap. (The Accend
+  a drawing of a dining room. On-the-nose, the earlier project trap. (Another dry run's
   "engraving of a stack of tax forms" was this trap — and a copy of getnudge's
   style on top of it.)
 
@@ -102,7 +102,7 @@ of defaulting to the one you've seen most. The style is anchored to the Stage-1
 **out-of-category scan** (that scan's job is where the character comes from). A
 treated-photo ground is held to the same test: the SUBJECT must not be the
 product's noun and the register must fit the brand — a duotone on a stock photo of
-documents is still the noun (Accend C).
+documents is still the noun (an earlier dry run, direction C).
 
 **Non-image has the same test.** A non-image ground is still a **built ground**
 (illustration, treated-photo, or canvas/shader) — never empty. The character lands
@@ -118,7 +118,7 @@ there is always a built ground.
 
 **This moved into Stage 2 (founder, 23 Dec):** the directions can't be "finished"
 if their type and palette only get decided in Stage 3 — that vacuum is what makes
-an agent reach for Fraunces / Space Grotesk / a flat ground (the Accend miss).
+an agent reach for Fraunces / Space Grotesk / a flat ground (an earlier dry run's miss).
 Fill this before building each direction; Stage 3 **inherits and formalizes** these
 from the pick, it does not re-invent them.
 
@@ -147,7 +147,7 @@ catch a flat ground and the cliché kit.
   back into a reskin of it (e.g. "not plek's white-canvas / generic-blue /
   muted-lever analytics template")>`
 - **The AI starter-pack kit — forbidden on every direction** (these read as
-  generated even when the gates pass; it is the Accend miss): mono-uppercase
+  generated even when the gates pass; it is an earlier dry run's miss): mono-uppercase
   eyebrows over every heading; a left-headline + a little fake "product card"
   hero; the generic 3-up stat/benefit row; a bento of rounded cards on grey; a
   metronomic stack of same-height sections. A real direction has a **dominant
