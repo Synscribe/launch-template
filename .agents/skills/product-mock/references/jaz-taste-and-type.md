@@ -37,16 +37,25 @@ with the client's content. Invented "moods" read AI; measured bones don't.
 9. **No section-label eyebrows.** A tracked all-caps kicker that just names a
    section (esp. numbered `"0X · NAME"`) is an AI tell — let the heading carry
    it. Only a meaningful positioning line is ok, never a section counter.
-10. **Aesthetic art is a GROUND, never a loud hero.** When a project takes the
-    non-realistic / art route (exemplars: kuote treated-photo, Littlebird
-    illustration, telli painterly — same technique, different media), the page is
-    clean light paper FIRST, editorial serif headline in empty space up top. The
-    art sits **low (bottom half / edges), soft, pale, low-contrast, and FADES into
-    the page** — no hard rectangle, it dissolves into the paper so text/UI stay
-    legible with no heavy scrim. The **product-UI floats on top of it**: art gives
-    the soul, the UI gives the proof it's software. The art is the ONE deviation;
-    type, layout and buttons stay plain (the credibility floor). A big, hard,
-    full-bleed art image is the mistake — restraint IS the technique.
+10. **Aesthetic art is a GROUND, never a loud hero.** On the non-realistic / art
+    route, art carries the soul and the UI/type gives the proof it's software; art
+    is the ONE deviation, type/layout/buttons stay plain (the credibility floor).
+    Pick ONE of two ground routes per direction — both keep a calm zone for the
+    text, both stay a ground the UI sits on, neither is empty spectacle:
+    - **Recessive wash** (kuote treated-photo, telli painterly). Clean light paper
+      first, editorial serif headline in empty space up top. The art sits low
+      (bottom half / edges), soft, pale, low-contrast, and FADES into the page — no
+      hard rectangle — so text/UI stay legible with no heavy scrim. Product-UI
+      floats on top.
+    - **Full-bleed varied painterly** (littlebird, duna, corridor, adaline). Rich
+      painted scenes that fill the frame, a DIFFERENT scene per section — one
+      hand/palette, theme-and-variation, never one image repeated — alternating
+      with clean paper/product sections. The scene stays full-strength; what stays
+      calm is the text's own zone within it (see `image-prompts.md`), light scrim
+      at most.
+    Restraint is route 1's technique; variation-on-one-hand is route 2's. (The old
+    rule called full-bleed art "the mistake" — that was route 1 mistaken for the
+    only route. Jaz, 24 Dec 2026, from the reference survey.)
 11. **Motion matches the restraint — no scroll-jacking.** Measured off the same
     exemplars: NONE use heavy choreography (no GSAP timelines, no Lenis smooth-
     scroll, no pinned/scrubbed scroll, no framer orchestration). Motion is three
