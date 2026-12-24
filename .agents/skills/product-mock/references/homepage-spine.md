@@ -174,6 +174,13 @@ measured 3 Dec 2026) and `library.md`:
   An abundance wall belongs here or at 08 when breadth is the claim
   (fernand's stack integration section at 1000px tall; littlebird's
   integration grid + "100+ more"). Breadth is SHOWN, not said in a line.
+- **03 Problem, 07 Benefits, 08 Use cases and 09 Trust are one section type** —
+  a heading and a set of blocks each with a small visual, picked from one pool
+  (`features.html`). **What tells them apart is the micro-UI and images inside,
+  not the layout**; what each must show is in `references/section-visuals.md`.
+  `pick-sections.sh` fills the logo (`--logos`), quote (`--quotes`) and
+  integration (`--integrations`) counts, and names the FAQ specimen from
+  `faq.html`.
 - **08 Use cases / Who it's for** — two measured homepages carry it and the
   bare playbook missed both (22 Dec 2026): **kuote** runs a grid of cards each
   linking to a `/uses/{slug}` page; **folkfold** closes on audience cards, one
