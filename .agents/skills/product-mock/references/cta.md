@@ -36,7 +36,7 @@ The rules that follow from it:
 |---|---|---|---|---|
 | 58 | The button is the bottom edge | The banner's bottom edge is a full-width dark bar. On hover it slides one square to the right and the arrow swaps ends | Any client. The plainest and the strongest ask | effortel.com, measured live |
 | 59 | A wheel of tools steps round beside the copy | Tool logos step round the product's mark every 2.2s; a line under the button names the one just connected | The client has real integrations to show, four or more | antimetal.com, from a recording (section since removed) |
-| 60 | Product cards crowd in from both edges | Small product cards line both edges, turned and cropped, and drift as the page scrolls | The client has real product UI pieces to show | inkgames.com/inkpay, from a recording (page since removed) |
+| 60 | Pieces of the product crowd in from both edges | A chain of pieces drifts in along an oval and turns slowly; **what rides it is a slot** — UI pieces, pages, logos or photos — filled with whatever the product really makes | The client has real pieces to show (UI, pages, logos or photos) | inkgames.com/inkpay, from a recording (page since removed) |
 
 | 62 | The page lifts off the closing scene | The last section is a rounded card that rides up to uncover the ask, the footer links and a giant sideways line | Closing only. It is the footer as well, so skip the footer bench | a screen recording sent by Jaz (no source link) |
 
