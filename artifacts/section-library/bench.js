@@ -1298,6 +1298,18 @@
     if (reduce) return;
     new IntersectionObserver(function (es) { on = es[0].isIntersecting; clearTimeout(timer); if (on) timer = setTimeout(step, 2500 * rate()); }, { threshold: 0.5 }).observe(stage);
   });
+  /* ---- FAQ 69: one answer open at a time (opening one closes the other; clicking the open one closes it) ---- */
+  document.querySelectorAll('[data-faq="one"] .fq-i button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var item = b.closest('.fq-i'), was = item.classList.contains('is-open');
+      item.parentElement.querySelectorAll('.fq-i').forEach(function (o) { o.classList.remove('is-open'); o.querySelector('button').setAttribute('aria-expanded', 'false'); });
+      if (!was) { item.classList.add('is-open'); b.setAttribute('aria-expanded', 'true'); }
+    });
+  });
+  /* ---- FAQ 71-74: any number open ---- */
+  document.querySelectorAll('.fx-i button').forEach(function (b) {
+    b.addEventListener('click', function () { b.setAttribute('aria-expanded', b.closest('.fx-i').classList.toggle('is-open')); });
+  });
   document.querySelectorAll('[data-p-set]').forEach(function (b) {
     b.addEventListener('click', function () {
       var spec = b.closest('.spec');
