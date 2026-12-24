@@ -42,7 +42,7 @@
   document.querySelectorAll('[data-count]').forEach(function (el) { el.style.minWidth = el.getAttribute('data-count').length + 'ch'; });
 
   /* entrances: arm, then play once when the stage is in view */
-  var players = [].slice.call(document.querySelectorAll('[data-hero="blur"], [data-hero="lines"], [data-hero="chars"], [data-stat], [data-logos="line"], [data-logos="rule"]'));
+  var players = [].slice.call(document.querySelectorAll('[data-hero="blur"], [data-hero="lines"], [data-hero="chars"], [data-stat], [data-logos="line"], [data-logos="rule"], [data-cards="trust"]'));
   function play(spec) {
     spec.removeAttribute('data-play');
     void spec.offsetWidth;                       // let the armed state paint before it is released

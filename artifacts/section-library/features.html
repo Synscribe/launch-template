@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..700&family=Petrona:wght@300..500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="bench.css?v=18">
+<link rel="stylesheet" href="bench.css?v=23">
 </head>
 <body>
 <div class="wrap">
@@ -31,9 +31,9 @@
   for all of them: a visual runs by itself while it is on screen. Nothing waits for a hover. Hover and small
   interactions are extra, for the reader who does reach for the page. The visuals are stand-ins for a client's own
   micro UIs.</p>
-  <p><b>One pool, three sections.</b> The problem, features and use cases sections all pick from this page (problem only
-  from the ones tagged "also: problem"). Features and use cases may share a type. The problem section must take a different
-  specimen from both, so the pain never looks like the product.</p>
+  <p><b>One pool, four sections.</b> The problem, features, use cases and trust sections all pick from this page: problem
+  from the ones tagged "also: problem", trust from the ones tagged "also: trust". Features and use cases may share a type.
+  The problem section must take a different specimen from the others, so the pain never looks like the product.</p>
 </div>
 
 <!-- 11 -->
@@ -134,7 +134,7 @@
 <!-- 15 -->
 <section class="spec" id="s15" data-cards="grid" data-register="inherits" data-flow="continues">
   <div class="spec__head"><span class="spec__n">15</span><h2 class="spec__name">Ruled grid of small diagrams</h2>
-    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">continues</span><span class="spec__tag" data-k="job">also: problem</span>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">continues</span><span class="spec__tag" data-k="job">also: problem</span><span class="spec__tag" data-k="job">also: trust</span>
     <span class="spec__src">layout from <a href="https://www.details.so/inspo/robotostudio-jyrzhk">robotostudio.com</a>, via Details</span></div>
   <p class="spec__note">Six features in a three-by-two grid drawn with hairlines, between two rails that run the height of the
   page. Each cell has a small square diagram with corner ticks, a title and a short paragraph. Nothing enters and
@@ -298,6 +298,27 @@
   <div class="stage"><div class="hn-scroll" tabindex="0" aria-label="Photos and quotes rising past a pinned heading, scroll to change"><div class="qs-track"><div class="qs-pin"><h3 class="qs-h">Our work,<br>their words</h3><div class="qs-it qs-pic" style="--k:0"><span class="hn-slot">Client photo 1</span></div><div class="qs-it qs-quote qs-q1" style="--k:1"><p>“A real sentence from a real customer goes here.”</p><small>Named customer<br>their role</small></div><div class="qs-it qs-pic" style="--k:2"><span class="hn-slot">Client photo 2</span></div><div class="qs-it qs-quote qs-q2" style="--k:3"><p>“One line, in their words, about the result.”</p><small>Named customer<br>their role</small></div><div class="qs-it qs-pic" style="--k:4"><span class="hn-slot">Client photo 3</span></div><div class="qs-it qs-quote qs-q3" style="--k:5"><p>“Short enough to read as it passes.”</p><small>Named customer<br>their role</small></div></div></div></div><span class="hint">Press Play, or scroll inside the stage</span></div>
 </section>
 
+<!-- 75 -->
+<section class="spec" id="s75" data-cards="trust" data-register="inherits" data-flow="proves">
+  <div class="spec__head"><span class="spec__n">75</span><h2 class="spec__name">A ruled grid of marks</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">proves</span><span class="spec__tag" data-k="job">also: trust</span>
+    <span class="spec__src">measured on hebbia.com/investing, via Details</span>
+    <button class="spec__btn" type="button" data-replay>Replay</button></div>
+  <p class="spec__note">For the trust section. A centred serif heading, then six cells in three columns divided by faint rules.
+  Each cell is one mark with one short label under it and nothing else: a standard the client holds, a law it meets, how
+  the data is kept. One plain sentence sits under the grid. Nothing answers the pointer.</p>
+  <ul class="spec__facts"><li>grid <b>1305px</b> wide, cells <b>435 × 235</b></li><li>marks <b>108px</b>, <b>31px</b> from the cell top</li><li>labels <b>16px</b>, centred, <b>31px</b> under the mark</li>
+    <li>heading <b>45 / 50px</b> serif, <b>47px</b> above the grid</li><li>one sentence <b>30px</b> under the grid</li><li>arrive: up <b>16px</b> from a <b>6px</b> blur, <b>800ms</b>, <b>70ms</b> apart</li></ul>
+  <p class="spec__warn">The source does not move at all; the arrival is ours, borrowed from specimen 15. The source's marks
+  are dark metal renders; here each is a slot. Show only standards the client really holds: a mark for a certificate that is
+  "in progress" is a false claim. The dark ground is the source's; a client build takes its own colours.</p>
+  <div class="stage"><div class="tg">
+    <h3 class="tg-h">Built for the teams<br>with the strictest rules</h3>
+    <div class="tg-grid"><div class="tg-c" style="--i:0"><span class="tg-m">Mark</span><p>A standard the client holds</p></div><div class="tg-c" style="--i:1"><span class="tg-m">Mark</span><p>A second standard</p></div><div class="tg-c" style="--i:2"><span class="tg-m">Mark</span><p>A third standard</p></div><div class="tg-c" style="--i:3"><span class="tg-m">Mark</span><p>A privacy law it meets</p></div><div class="tg-c" style="--i:4"><span class="tg-m">Mark</span><p>How the data is encrypted</p></div><div class="tg-c" style="--i:5"><span class="tg-m">Mark</span><p>A regional law it meets</p></div></div>
+    <p class="tg-note">One plain sentence on how the data is protected.</p>
+  </div></div>
+</section>
+
 </main>
 
 <section class="prov">
@@ -333,11 +354,12 @@
       <tr><td>Page copy, colours, type, the striped product slot</td><td>—</td><td>Bench chrome. A client build takes all of it from its design book</td></tr>
           <tr><td>Quote stream</td><td>items 317 × 396; scale 1 at mid screen falling to about .55 at the top and bottom edges; photos centred 100px left of the middle and quotes 100px right; about 400px between items; heading about 80px</td><td>Screen recording sent by Jaz on 23 Dec 2026 (600 × 374; no source link), nine frames read at full size and scaled by 2.4</td></tr>
       <tr><td>Quote stream, scroll rate and the shape of the size curve</td><td>one for one with the scroll; 1 − .45 × d<sup>1.5</sup>, d being the distance from mid screen</td><td><b>Not measured</b> (rate) and <b>fitted by eye</b> to four sizes (curve)</td></tr>
+      <tr><td>Ruled grid of marks</td><td>section #0e0b0b; heading 45.4/50 serif centred in 800px; grid x68, 1305 wide, three columns of 435, rows 235, rules #1f1f1f; marks 108px at 31px from the top; labels 16/17.6 centred; note 16px, 30px under the grid; no hover, no motion</td><td>hebbia.com/investing, computed styles read live. The arrival motion is <b>not measured</b>, ours</td></tr>
     </tbody>
   </table>
 </section>
 
 </div>
-<script src="bench.js?v=13"></script>
+<script src="bench.js?v=16"></script>
 </body>
 </html>

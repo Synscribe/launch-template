@@ -1512,3 +1512,18 @@ a { color: inherit; }
 .stage .fx-photo .is-open .fx-in p { transform: none; }
 @media (prefers-reduced-motion: reduce) { .fx-a, .fx-dots, .fx-dots i, .fx-dots b, .fx-plus, .fx-plus i, .fx-rule, .fx-sq, .stage .fx-in p { transition: none !important; } }
 .stage .fx-q { font: inherit; letter-spacing: inherit; color: inherit; }
+
+/* 75 · a ruled grid of marks, for trust — hebbia.com (arrival ours) */
+[data-cards="trust"] .stage { background: #0e0b0b; color: #f4f1eb; aspect-ratio: 1440 / 900; }
+.tg { position: absolute; inset: 0; padding-top: calc(118 * var(--u)); text-align: center; }
+.stage .tg-h { margin: 0; font: 400 calc(45.4 * var(--u)) / 1.1 Petrona, Georgia, serif; letter-spacing: .01em; }
+.tg-grid { margin: calc(47 * var(--u)) auto 0; width: calc(1305 * var(--u)); display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #1f1f1f; border-left: 1px solid #1f1f1f; }
+.tg-c { height: calc(235 * var(--u)); border-right: 1px solid #1f1f1f; border-bottom: 1px solid #1f1f1f; display: flex; flex-direction: column; align-items: center; padding-top: calc(31 * var(--u)); }
+.stage .tg-m { width: calc(108 * var(--u)); height: calc(108 * var(--u)); border-radius: 50%; display: grid; place-items: center; font-size: calc(11 * var(--u)); color: #8a8680; background: repeating-linear-gradient(135deg, #1b1818 0 calc(8 * var(--u)), #242020 calc(8 * var(--u)) calc(16 * var(--u))); }
+.stage .tg-c p { margin: calc(31 * var(--u)) 0 0; font-size: calc(16 * var(--u)); line-height: 1.1; letter-spacing: -0.025em; }
+.stage .tg-note { margin: calc(30 * var(--u)) 0 0; font-size: calc(16 * var(--u)); line-height: 1; }
+.tg-c > *, .tg-h, .tg-note { transition: opacity calc(800ms * var(--speed)) cubic-bezier(.22,1,.36,1), transform calc(800ms * var(--speed)) cubic-bezier(.22,1,.36,1), filter calc(800ms * var(--speed)) cubic-bezier(.22,1,.36,1); }
+.tg-c > * { transition-delay: calc((150ms + var(--i) * 70ms) * var(--speed)); }
+[data-armed]:not([data-play]) .tg-c > * { opacity: 0; transform: translateY(calc(16 * var(--u))); filter: blur(calc(6 * var(--u))); transition: none; }
+[data-armed]:not([data-play]) .tg-h, [data-armed]:not([data-play]) .tg-note { opacity: 0; transition: none; }
+@media (prefers-reduced-motion: reduce) { .tg-c > *, .tg-h, .tg-note { transition: none; } }
