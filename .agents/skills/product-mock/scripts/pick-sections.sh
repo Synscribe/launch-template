@@ -79,15 +79,15 @@ M_MID="A heading lit from the middle out"; M_READ="A sentence that lights up as 
 # Logos, the problem section and the FAQ (benches added 24 Dec 2026).
 G_LINE="One quiet line of logos"; G_RULE="Logos under a rule, beside a heading"; G_SWAP="A few logos that change in place"; G_ROW="The endless row"
 P_CARDS="Picture cards that open in turn"; P_LIST="A list that steps by itself, with a bar and a changing picture"
-Q_ONE="One answer open at a time"; Q_PLUS="A plus that becomes a minus"; Q_DOTS="Five dots that fold into a line"; Q_ROWS="Grey rows with a plus that turns"; Q_SPLIT="Heading left, ruled questions right"; Q_PHOTO="Big questions beside a photo"
+Q_ONE="One answer open at a time"; Q_PLUS="A plus that becomes a minus"; Q_DOTS="Five dots that fold into a line"; Q_ROWS="Grey rows with a plus that turns"; Q_SPLIT="Heading left, ruled questions right"; Q_PHOTO="Big questions beside a photo"; Q_TINT="Tinted panels, one open"
 # Wired 24 Dec 2026 so every finished specimen can be reached.
 L_STILL="A still picture kept alive"; H_CARD="The hero pulls in to a card"
 T_WAVE="Wave edge"; T_LIGHT="A soft wave of light between two colours"
 S_BENTO="A stat bento: a ball, a drum and a ticking count"
 U_MARKS="A ruled grid of marks"; R_WORDS="A testimonial that arrives word by word"; R_STACK="Stacking quote cards"
 A_EDGE="The button is the bottom edge"; A_WHEEL="A wheel of tools steps round beside the copy"; A_CROWD="Pieces of the product crowd in from both edges"
-FIT=("One headline line that changes" "Phone across the seam" "Words lift away, the phone climbs" "The film grows to the full width" "Glowing horizon seam" "Pinned portrait with a drawn figure" "A desktop screen that becomes a phone" "Pinned statements that scramble into each other" "Tiles gather and flip into one mark" "Conversation over a painted picture" "A checklist that ticks itself" "A product screen that assembles in depth" "A phone demo with tabs on one clock" "Cards fly in around a heading" "A heading ringed by placed pills on a painted band" "Quotes stream past a pinned heading" "Soft-focus light field with passing highlights" "Dappled light with a pointer trail" "Mosaic screen with a pointer spot" "Liquid colour ground with a bloom reveal" "A pointer spotlight on the big name" "A curtain of light falls behind the headline" "The page lifts off the closing scene")
-EXTRA=("$U_MARKS" "$L_STILL" "$H_CARD" "$T_WAVE" "$T_LIGHT" "$S_BENTO" "$R_WORDS" "$R_STACK" "$A_EDGE" "$A_WHEEL" "$A_CROWD" "${FIT[@]}" "$G_LINE" "$G_RULE" "$G_SWAP" "$G_ROW" "$P_CARDS" "$P_LIST" "$Q_ONE" "$Q_PLUS" "$Q_DOTS" "$Q_ROWS" "$Q_SPLIT" "$Q_PHOTO")
+FIT=("One headline line that changes" "Phone across the seam" "Words lift away, the phone climbs" "The film grows to the full width" "Glowing horizon seam" "Pinned portrait with a drawn figure" "A desktop screen that becomes a phone" "Pinned statements that scramble into each other" "Tiles gather and flip into one mark" "Conversation over a painted picture" "A checklist that ticks itself" "A product screen that assembles in depth" "A phone demo with tabs on one clock" "Cards fly in around a heading" "A heading ringed by placed pills on a painted band" "Quotes stream past a pinned heading" "Soft-focus light field with passing highlights" "Dappled light with a pointer trail" "Mosaic screen with a pointer spot" "Liquid colour ground with a bloom reveal" "A pointer spotlight on the big name" "A curtain of light falls behind the headline" "The page lifts off the closing scene" "Categories that open their questions" "Dense full-width questions")
+EXTRA=("$U_MARKS" "$L_STILL" "$H_CARD" "$T_WAVE" "$T_LIGHT" "$S_BENTO" "$R_WORDS" "$R_STACK" "$A_EDGE" "$A_WHEEL" "$A_CROWD" "${FIT[@]}" "$G_LINE" "$G_RULE" "$G_SWAP" "$G_ROW" "$P_CARDS" "$P_LIST" "$Q_ONE" "$Q_PLUS" "$Q_DOTS" "$Q_ROWS" "$Q_SPLIT" "$Q_PHOTO" "$Q_TINT")
 ALL=("$E_BLUR" "$E_LINE" "$E_LETTER" "$E_GROW" "$T_COL" "$T_PIX" "$H_ARC" "$H_PANEL" "$H_MARK" "$H_MELT" "$S_COUNT" "$S_ROLL" "$W_STACK" "$W_LABEL" "$W_SIDE" "$W_LIST" "$W_PHOTO" "$W_PHONE" "$W_LINE" "$W_ROWS" "$F_ALIVE" "$F_CAROUSEL" "$F_PLAY" "$F_GRID" "$L_PHOTO" "$L_WORDS" "$L_SPLIT" "$M_MID" "$M_READ")
 
 [ -d "$CLIENT/brand" ] || { echo "FAIL  $CLIENT/brand does not exist — run init-client.sh first" >&2; exit 1; }
@@ -194,7 +194,7 @@ else quotes="$(one_of "$R_WORDS" "$R_STACK")"; fi
 if [ -n "$INTEG" ] && [ "$INTEG" -ge 6 ]; then cta="$(one_of "$A_EDGE" "$A_CROWD" "$A_WHEEL")"; else cta="$(one_of "$A_EDGE" "$A_CROWD")"; fi
 
 # FAQ. "$Q_PHOTO" is left out of the draw because it needs a client photo.
-faq="$(one_of "$Q_ONE" "$Q_PLUS" "$Q_DOTS" "$Q_ROWS" "$Q_SPLIT")"
+faq="$(one_of "$Q_ONE" "$Q_PLUS" "$Q_DOTS" "$Q_ROWS" "$Q_SPLIT" "$Q_TINT")"
 
 # Footer, from the footer bench. The hanging arc is the rising arc's pair. Two more need the
 # client's own artwork, so they are only in the pool when the hero already proves there is some.

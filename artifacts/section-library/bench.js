@@ -42,7 +42,7 @@
   document.querySelectorAll('[data-count]').forEach(function (el) { el.style.minWidth = el.getAttribute('data-count').length + 'ch'; });
 
   /* entrances: arm, then play once when the stage is in view */
-  var players = [].slice.call(document.querySelectorAll('[data-hero="blur"], [data-hero="lines"], [data-hero="chars"], [data-stat], [data-logos="line"], [data-logos="rule"], [data-cards="trust"]'));
+  var players = [].slice.call(document.querySelectorAll('[data-hero="blur"], [data-hero="lines"], [data-hero="chars"], [data-stat], [data-logos="line"], [data-logos="rule"], [data-cards="trust"], [data-faq="dense"]'));
   function play(spec) {
     spec.removeAttribute('data-play');
     void spec.offsetWidth;                       // let the armed state paint before it is released
@@ -1308,7 +1308,20 @@
   });
   /* ---- FAQ 71-74: any number open ---- */
   document.querySelectorAll('.fx-i button').forEach(function (b) {
-    b.addEventListener('click', function () { b.setAttribute('aria-expanded', b.closest('.fx-i').classList.toggle('is-open')); });
+    b.addEventListener('click', function () {
+      var item = b.closest('.fx-i'), open = !item.classList.contains('is-open');
+      // 76: opening one panel closes the open one, as on the source
+      if (open && b.closest('[data-faq="tint"]')) item.parentElement.querySelectorAll('.fx-i.is-open').forEach(function (o) { o.classList.remove('is-open'); o.querySelector('button').setAttribute('aria-expanded', 'false'); });
+      item.classList.toggle('is-open', open); b.setAttribute('aria-expanded', open);
+    });
+  });
+  /* ---- FAQ 77: one category open at a time ---- */
+  document.querySelectorAll('.fc-b').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var cat = b.parentElement, open = !cat.classList.contains('is-open');
+      cat.parentElement.querySelectorAll('.fc-c').forEach(function (o) { o.classList.remove('is-open'); o.querySelector('.fc-b').setAttribute('aria-expanded', 'false'); });
+      cat.classList.toggle('is-open', open); b.setAttribute('aria-expanded', open);
+    });
   });
   document.querySelectorAll('[data-p-set]').forEach(function (b) {
     b.addEventListener('click', function () {
