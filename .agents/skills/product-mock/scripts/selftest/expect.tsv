@@ -159,6 +159,16 @@ extra	blind-read	fail	the reading is void
 empty	blind-read	fail	grading nothing is not a pass
 nokey	blind-read	fail	no accept words
 thin	blind-read	fail	one word is a key that fits anything
+# --- the section read: do two sections tell a fresh reader the same thing? --
+# check-page-plan compares the builder's wording; this asks someone who does
+# not know what each section is for.
+clean	section-read	pass	no two sections that repeat
+repeat	section-read	fail	tell the reader the same thing
+nopair	section-read	fail	never answered whether any two sections repeat
+unnamed	section-read	fail	never said who read these
+silent	section-read	fail	said nothing about this section
+nothing	section-read	fail	NOTHING NEW
+ghost	section-read	fail	names a section that was not shot
 shared	blind-read	fail	identifies neither
 # --- the page plan: does a section's shape match what its items are? ------
 # The gate ships no shapes. It reads the plan and checks what rendered.

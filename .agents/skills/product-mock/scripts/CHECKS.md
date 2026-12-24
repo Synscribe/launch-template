@@ -101,6 +101,16 @@ report PASS. Matching no visual fails. Run:
 `./check-loop-frames.sh loop.json` with
 `{ "url", "cellSelector", "stageSelector", "idPrefix", "loopMs", "samples", "minVisibleFraction", "minFullFraction", "ignoreSelector", "allowOverlap" }`.
 
+**read-sections.sh** + **check-section-read.sh** — do two sections of the page
+tell a fresh reader the same thing? `read-sections.sh` shoots each section by
+itself, one screen at most, and writes a brief holding the image paths and
+nothing else. The reader writes one sentence per section, then `pair a b` for
+every two that repeat each other, or `pair none`. The grader fails a named
+pair, a section the reader said nothing about or said adds nothing new, a
+missing `pair` line (silence is not "no repeats"), and an unnamed reader. It
+cannot prove the reader was fresh. Run: `./read-sections.sh <url> out/` then
+`./check-section-read.sh out/ answers.tsv`.
+
 **blind-read.sh** + **check-blind-read.sh** — can somebody who has never seen
 the feature list say what each scene shows? A build reported "I spot-read the
 KDS, loyalty, and fraud receipts myself — each one answers 'what am I looking

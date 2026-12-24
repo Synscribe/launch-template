@@ -166,6 +166,8 @@ json.dump(d, open(sys.argv[3], "w"))' "$HERE/selftest/forbids/$list.json" "$url"
       ./stage-gate.sh "$HERE/selftest/stagegate/$2" 5 2>&1 ;;
     # A grader, not a browser gate: each case is a key and an answers file, so
     # it proves the grading without needing a reader.
+    section-read)
+      ./check-section-read.sh "$HERE/selftest/sectionread/$2" "$HERE/selftest/sectionread/$2/answers.tsv" 2>&1 ;;
     blind-read)
       ./check-blind-read.sh "$HERE/selftest/blindread/$2" "$HERE/selftest/blindread/$2/answers.tsv" 2>&1 ;;
     # Both take the same one-URL config shape.

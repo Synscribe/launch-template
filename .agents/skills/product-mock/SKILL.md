@@ -1276,6 +1276,21 @@ writing its own answers is a gate run in bad faith, like any other.
   design system making each bug exist in ONE place instead of three.
 - Every instrument ends in a per-subject ok/FAIL line and one final verdict,
   and its wrapper exits non-zero on FAIL. A table nobody gates on is
+### The section read — do two sections say the same thing?
+
+Run it on every finished page at stage 6, the same way as the blind read.
+`check-page-plan.sh` makes you write what each section adds, but it can only
+compare your own wording, and you cannot see a repeat in a page you planned.
+1. `./read-sections.sh <url> out/` shoots each section by itself.
+2. Dispatch a fresh-context agent with `out/questions.txt` and the images only.
+   It says what each section tells it, then names any two that tell it the same
+   thing.
+3. `./check-section-read.sh out/ answers.tsv` grades it. A named pair fails.
+
+**On a named pair, merge the sections.** Do not restyle the weaker one: a dry
+run rebuilt a repeated section three times before its founder asked what the
+difference was. A repeated call to action is not a repeat.
+
   decoration — a transparent root shipped while the audit was PRINTING
   rootA=0, because no line failed.
 - A probe that clicks must settle the page first (step-scroll so every
@@ -1394,6 +1409,9 @@ further along than this one or the harness isn't working.
 
 **Nor can any check see a menu that is SHUT, or one that no longer opens.**
 `scripts/check-nav-states.sh <url> [width]` clicks every `[data-nav]` specimen and
+- [ ] Every page: a section read passed (`read-sections.sh` +
+      `check-section-read.sh`), by a reader who was not this build — no two
+      sections tell it the same thing
 pixel-diffs its closed stage against the same stage with the panel `display:none`'d.
 Read the result by its **bounding box, not its percentage**: a box the size of the
 collapsed pill is intended chrome, a box the size of the stage is a stacking bug.
