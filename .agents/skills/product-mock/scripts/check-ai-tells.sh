@@ -91,6 +91,17 @@ if g and max(g) < 24:
     soft.append(f"ground is near-pure-black ({ground}) — the default dark AI reaches for; check it's a decision, not a reflex")
 if carry == "type" and mshare < 0.12:
     soft.append(f"type carries the page with almost no imagery (media {mshare:.0%}) — legitimate for an authority play, but it is also the AI default; confirm it's intentional and the type is genuinely well set")
+# The ground stopped at the hero: the product sits on a picture once, then every
+# later product card is on a flat panel. Measured 24 Dec 2026 on the picture-led
+# sites: kuote puts its product on the picture in 3 sections, folkfold in 3,
+# littlebird in 4. None does it once. Not every card is on the picture on those
+# sites either (kuote 3 of 5 product sections), so this is a look, not a fail,
+# and the reading is a heuristic (a "card" is a shadowed, rounded box).
+over = [i for i, s in enumerate(secs) if (s.get("look") or {}).get("uiOver")]
+flat = [i for i, s in enumerate(secs) if (s.get("look") or {}).get("ui", 0) >= 3 and not (s.get("look") or {}).get("uiOver")]
+if len(over) == 1 and len(flat) >= 2:
+    soft.append(f"the product stands on a picture in one section only (section {over[0]}) and on a flat panel in {len(flat)} others "
+                f"(sections {', '.join(map(str, flat))}) — the ground stopped there; kuote, folkfold and littlebird carry it into 3-4 sections")
 # metronomic rhythm: no section dominates. A real page has a towering hero or a
 # full-bleed break; an even stack of same-height sections reads as generated.
 hs = sorted(s.get("h", 0) for s in secs if s.get("h"))

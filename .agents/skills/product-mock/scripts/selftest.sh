@@ -79,6 +79,9 @@ run_gate() {  # $1 gate  $2 fixture
     zebra)
       local zl; zl="$(./check-ai-tells.sh "$url" 2>&1 | grep "flips between two colours" || true)"
       if [ -n "$zl" ]; then echo "  FAIL  $zl"; else echo "PASS  no four sections alternate between two colours"; fi ;;
+    ground-carry)
+      local gl; gl="$(./check-ai-tells.sh "$url" 2>&1 | grep "the ground stopped there" || true)"
+      if [ -n "$gl" ]; then echo "  FAIL  $gl"; else echo "PASS  the product stands on the picture in more than one section"; fi ;;
     # Text on a picture (an <img>, a CSS background) used to pass unread as
     # "no readable ground". Read from a screenshot now; these two prove it.
     pictures)    ./verify-build.sh "$url" 2>&1 | grep "Text over pictures" ;;
