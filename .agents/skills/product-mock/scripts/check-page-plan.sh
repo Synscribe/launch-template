@@ -54,6 +54,18 @@
 #                                  is required, so "built without a reference"
 #                                  is a stated decision rather than a blank.
 #                        sourceWhy required only when source is "none"
+#                        job       optional. what the section is for: problem,
+#                                  features, use-cases, trust, faq, quotes,
+#                                  stats, logos, how, cta … The map rules key
+#                                  off it.
+#                        specimen  optional. the bench specimen this section was
+#                                  built from. Only features and use-cases may
+#                                  share one; any other reuse fails.
+#                        holder    optional. none|ground|frame|thumb|banner|edge
+#                                  — how the section carries a picture.
+#                        seam      how a `ground` leaves at its foot:
+#                                  fade|wash|seams-N. A ground with no seam is a
+#                                  hard cut, and fails.
 #   dissectionsDir     where bare filenames in `source` are looked up
 #                      [<skill>/references/dissections]
 #   width/height       viewport                       [1440x1000]
@@ -76,6 +88,9 @@
 #   - a comparison rendering in one column
 #   - two sections of DIFFERENT relation rendering the same skeleton
 #   - a row naming no `source`, or naming a record that is not on disk
+#   - a bench specimen reused by two sections that are not both features/use-cases
+#   - more than three picture grounds, two grounds in a row, a ground behind
+#     faq/quotes/stats/logos, or a ground that leaves by a hard cut (no seam)
 #
 # That last rule is why this gate exists at all in its current form. "Use the
 # footer library for reference" produced a footer whose every number was a

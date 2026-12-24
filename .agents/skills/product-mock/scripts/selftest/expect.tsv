@@ -189,6 +189,11 @@ plan-nonewhy	page-plan	pass	matches what its items are
 # "solution" and step 2 of "how it works" said the same thing and every gate passed).
 plan-noadds	page-plan	fail	no `adds` recorded
 plan-sameadds	page-plan	fail	say the same thing
+plan-mapclean	page-plan	pass	matches what its items are
+plan-specdup	page-plan	fail	only features and use-cases may share
+plan-groundadj	page-plan	fail	back to back
+plan-groundcut	page-plan	fail	hard cut
+plan-groundjob	page-plan	fail	on a picture ground
 # --- forbids: the project's own list, checked instead of remembered ------
 # Three KINDS of check ship here. Not one rule does.
 forb-clean	forbids	pass	nothing on this page breaks

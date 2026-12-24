@@ -245,6 +245,51 @@ if (!PLAN.length) {
     }
   });
 
+  // ── The section → specimen map ────────────────────────────────────────────
+  // A row may name its job, the bench specimen it used, how it holds a picture
+  // (holder) and how that picture leaves (seam). With the map written down,
+  // each of Jaz's bench rules is a one-line comparison instead of a bespoke
+  // check. A row that omits these fields skips the map rules, so older plans
+  // stay valid; a picture-led page fills them and the rules bite.
+  const HOLDERS = ["none", "ground", "frame", "thumb", "banner", "edge"];
+  const SEAM_OK = (v) => /^(fade|wash|seams?[-\s]?\d+)$/i.test(String(v || "").trim());
+  const GROUND_FORBIDDEN = ["faq", "quotes", "stats", "logos"];
+  const SHARE_POOL = ["features", "use-cases"];
+  const jobOf = (p) => String(p.job || "").toLowerCase().trim().replace(/[\s_]+/g, "-");
+  const holderOf = (p) => String(p.holder || "").toLowerCase().trim();
+  const specOf = (p) => { const s = p.specimen; return (s === undefined || s === null || s === "") ? null : String(s).trim(); };
+  const fail = (m) => { fails.push(m); console.log(`  FAIL  ${m}`); };
+
+  // holder vocabulary
+  PLAN.forEach((p, i) => {
+    if (p.holder !== undefined && !HOLDERS.includes(holderOf(p)))
+      fail(`${i} ${p.label || ""} — holder "${p.holder}" is not one of ${HOLDERS.join(" | ")}`);
+  });
+
+  // a bench specimen used by two sections, unless both are features/use-cases.
+  // This is also what keeps the problem off the features' specimen.
+  const bySpec = {};
+  PLAN.forEach((p, i) => { const s = specOf(p); if (s) (bySpec[s] = bySpec[s] || []).push({ i, job: jobOf(p), label: p.label || "" }); });
+  Object.entries(bySpec).forEach(([s, rows]) => {
+    if (rows.length < 2 || rows.every((r) => SHARE_POOL.includes(r.job))) return;
+    fail(`bench specimen ${s} is used by ${rows.map((r) => `"${r.i} ${r.label}"`).join(" and ")} — only features and use-cases may share a specimen`);
+  });
+
+  // picture grounds: at most three, never two in a row, never behind
+  // faq/quotes/stats/logos, and never a hard cut (a ground declares its seam).
+  const grounds = PLAN.map((p, i) => ({ i, p })).filter((x) => holderOf(x.p) === "ground");
+  if (grounds.length > 3)
+    fail(`${grounds.length} picture grounds on the page — three is the measured ceiling; more and they read as one image repeated`);
+  for (let i = 1; i < PLAN.length; i++)
+    if (holderOf(PLAN[i]) === "ground" && holderOf(PLAN[i - 1]) === "ground")
+      fail(`sections ${i - 1} and ${i} are both picture grounds back to back — a clean section belongs between them`);
+  grounds.forEach(({ i, p }) => {
+    if (GROUND_FORBIDDEN.includes(jobOf(p)))
+      fail(`${i} ${p.label || ""} is a "${jobOf(p)}" section on a picture ground — ${GROUND_FORBIDDEN.join("/")} read on a plain ground, not a picture`);
+    if (!SEAM_OK(p.seam))
+      fail(`${i} ${p.label || ""} is a picture ground with no seam — a ground must leave by fade, wash or a seams specimen, never a hard cut`);
+  });
+
   // Resolved by the driver against the dissection records on disk. A shape with
   // no measured reference behind it is the "use the footer library" failure:
   // the source was named in prose, nothing made anyone measure it, and the part

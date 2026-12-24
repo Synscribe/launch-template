@@ -1,0 +1,42 @@
+{
+  "plan": [
+    {
+      "label": "A set",
+      "items": 3,
+      "relation": "set",
+      "shape": "shape",
+      "why": "because the content says so",
+      "source": "example-set.md",
+      "adds": "what the a set tells the reader",
+      "job": "features",
+      "specimen": 15,
+      "holder": "ground",
+      "seam": "fade"
+    },
+    {
+      "label": "A sequence",
+      "items": 3,
+      "relation": "sequence",
+      "shape": "shape",
+      "why": "because the content says so",
+      "source": "example-seq.md",
+      "adds": "what the a sequence tells the reader",
+      "job": "how",
+      "specimen": 22,
+      "holder": "none"
+    },
+    {
+      "label": "A comparison",
+      "items": 2,
+      "relation": "comparison",
+      "shape": "shape",
+      "why": "because the content says so",
+      "itemSelector": ".cols > div",
+      "source": "example-cmp.md",
+      "adds": "what the a comparison tells the reader",
+      "job": "use-cases",
+      "specimen": 15,
+      "holder": "frame"
+    }
+  ]
+}

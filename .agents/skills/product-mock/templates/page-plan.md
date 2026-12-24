@@ -126,6 +126,37 @@ with `scripts/dissect-composition.sh`, and bank it in
 `references/dissections/`. The catalogue grows per project; the skill stays
 empty of shapes.
 
+## The picture map — specimen, holder, seam
+
+A second table, keyed by the same `#`, records what each section is built from
+and how it carries a picture. Its JSON-twin fields are `job`, `specimen`,
+`holder`, `seam`. `scripts/check-page-plan.sh` reads them and runs Jaz's bench
+rules as plain comparisons.
+
+| # | Job | Specimen | Holder | Seam |
+|---|---|---|---|---|
+| 0 | | | | |
+| 1 | | | | |
+
+- **job** — what the section is for: `problem`, `features`, `use-cases`, `trust`,
+  `faq`, `quotes`, `stats`, `logos`, `how`, `cta`, … The rules key off this.
+- **specimen** — the bench specimen the section was built from (its number).
+- **holder** — how the section holds a picture: `none | ground | frame | thumb |
+  banner | edge`. `ground` is a full-bleed picture behind the whole section.
+- **seam** — how a ground leaves at its bottom edge: `fade`, `wash`, or a seams
+  specimen (`seams-72`). Never a hard cut.
+
+The rules the gate runs over this map:
+- A specimen may not be reused by two sections — **only features and use-cases
+  may share one**, so the problem never lands on the features' specimen.
+- At most **three** picture grounds on a page; never **two grounds in a row**;
+  never a ground behind **faq / quotes / stats / logos**; every ground names a
+  **seam**.
+
+Leave the fields off a section that uses no picture and the map rules pass it
+by. `pick-sections.sh` fills them; the gate catches a hand-built page that
+skipped the picker.
+
 ## Open
 
 Anything this plan could not settle, so the build does not quietly settle it.
