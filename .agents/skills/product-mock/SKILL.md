@@ -145,7 +145,7 @@ non-designer drives the build (no eye in the loop to catch slop):
   labelled square placeholder for any micro-UI not built yet. Benchmark:
   trykuote.com.
 
-### Every comment is a tweak or a rejection, and that is the founder's call
+### Every comment is a tweak, a rejection, or a pick, and that is the founder's call
 
 A comment from the founder gets logged in the ledger before it is acted on, with its kind.
 
@@ -159,6 +159,10 @@ A comment from the founder gets logged in the ledger before it is acted on, with
   stage 2 that means candidates on the pick page and the founder clicking one. Never
   resolve a rejection by building the options and merging the best parts: that is picking
   their design for them, which is the one thing the pick exists to prevent.
+- **A pick** records the founder choosing one of the options the harness put in
+  front of them — a direction at stage 2, a layout, a nav. It is a settled
+  decision that carries forward like a tweak, and it is what a rejection's re-run
+  ends in. Log it with kind `pick` in the ledger, never as a tweak.
 
 **Classify out loud, and when a comment reads as a rejection, stop and ask rather than
 decide.** The branches are not symmetric. Tweak is the branch where work continues, so it

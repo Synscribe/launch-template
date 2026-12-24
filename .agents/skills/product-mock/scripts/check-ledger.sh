@@ -155,8 +155,8 @@ for l in rows:
         continue
     if not landed:
         fails.append(f"comment {num} has no landing — nothing records what was done with \"{said[:60]}\"")
-    if kind.lower() not in ("tweak", "rejection"):
-        fails.append(f"comment {num} is unclassified (kind '{kind}') — tweak carries forward, rejection reopens a stage")
+    if kind.lower() not in ("tweak", "rejection", "pick"):
+        fails.append(f"comment {num} is unclassified (kind '{kind}') — tweak carries forward, rejection reopens a stage, pick records the founder choosing an option (a direction, a layout)")
 
 for n in notes:
     print(f"  note  {n}")
