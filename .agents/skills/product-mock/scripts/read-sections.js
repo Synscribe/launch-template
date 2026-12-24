@@ -25,6 +25,19 @@ const n = await page.evaluate((a) => {
   return top.length;
 }, { SEL, minH: CFG.minSectionHeight || 160 });
 
+// A fixed or sticky header sits over the top of whatever is scrolled under it.
+// The first real run of this (24 Dec 2026) had the reader report "part of the
+// heading is hidden behind the nav bar". The reader is judging sections, so the
+// chrome is taken out of the shots.
+await page.evaluate(() => {
+  for (const e of document.querySelectorAll("body *")) {
+    const cs = getComputedStyle(e);
+    if (cs.position !== "fixed" && cs.position !== "sticky") continue;
+    if (e.closest("[data-rs]")) continue;
+    e.style.setProperty("visibility", "hidden", "important");
+  }
+});
+
 const rows = [];
 for (let i = 0; i < n; i++) {
   await page.evaluate((i) => document.querySelector(`[data-rs="${i}"]`).scrollIntoView({ block: "start" }), i);
