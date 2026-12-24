@@ -170,6 +170,22 @@ json.dump(d, open(sys.argv[3], "w"))' "$HERE/selftest/forbids/$list.json" "$url"
       ./check-section-read.sh "$HERE/selftest/sectionread/$2" "$HERE/selftest/sectionread/$2/answers.tsv" 2>&1 ;;
     blind-read)
       ./check-blind-read.sh "$HERE/selftest/blindread/$2" "$HERE/selftest/blindread/$2/answers.tsv" 2>&1 ;;
+    # The picker writes brand/sections.md from its flags; a case is a flag set
+    # and the deciding line it must produce. Run on a throwaway copy of a PICKED
+    # fixture client so the committed one stays clean.
+    picker)
+      local pc; pc="$(mktemp -d -t picker)"
+      cp -R "$HERE/selftest/picker-client/." "$pc/"
+      local pf
+      case "$2" in
+        picker-logos0)  pf=(--hero words --logos 0) ;;
+        picker-nologos) pf=(--hero words) ;;
+        picker-quotes0) pf=(--hero words --quotes 0) ;;
+        picker-nohero)  pf=(--logos 2) ;;
+        *)              pf=(--hero words) ;;
+      esac
+      ./pick-sections.sh "$pc" "${pf[@]}" 2>&1; cat "$pc/brand/sections.md" 2>/dev/null
+      rm -rf "$pc" ;;
     # Both take the same one-URL config shape.
     duplicate-links|cover-ratio)
       local cfg2; cfg2="$(mktemp -t gate).json"

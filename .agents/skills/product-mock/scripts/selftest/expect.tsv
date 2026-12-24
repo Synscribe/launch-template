@@ -194,6 +194,10 @@ plan-specdup	page-plan	fail	only features and use-cases may share
 plan-groundadj	page-plan	fail	back to back
 plan-groundcut	page-plan	fail	hard cut
 plan-groundjob	page-plan	fail	on a picture ground
+picker-logos0	picker	pass	no logos to show
+picker-nologos	picker	pass	NOT DECIDED. Pass --logos
+picker-quotes0	picker	pass	no quotes to publish
+picker-nohero	picker	fail	pass --hero
 # --- forbids: the project's own list, checked instead of remembered ------
 # Three KINDS of check ship here. Not one rule does.
 forb-clean	forbids	pass	nothing on this page breaks
