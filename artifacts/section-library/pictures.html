@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pictures bench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..700&family=Petrona:wght@300..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bench.css?v=28">
+</head>
+<body>
+<div class="wrap">
+<nav class="benchnav" aria-label="Benches"><a href="index.html">All benches</a><a href="hero.html">Hero</a><a href="seams.html">Seams</a><a href="stats.html">Stats</a><a href="how.html">How it works</a><a href="features.html">Features</a><a href="surfaces.html">Surfaces</a><a href="cta.html">CTA</a><a href="faq.html">FAQ</a><a href="pictures.html" aria-current="page">Pictures</a></nav>
+<header class="masthead">
+  <h1>Pictures bench</h1>
+  <p>For picture-led sites. Not sections: the five ways a picture is held on a page, how a full picture leaves into the next section, and how many a page can carry. Measured on folkfold.com, trykuote.com, twenty.com and littlebird.ai. Every striped area is a slot for the client's own picture. Use the Desktop and Phone buttons on each one.</p>
+</header>
+
+<div class="controls">
+  <label>Speed <input id="speed" type="range" min="0.25" max="3" step="0.25" value="1"><output id="speedOut">1×</output></label>
+  <button id="replayAll" type="button">Replay all</button>
+  <span>Pictures do not move on any of the four sites outside a pinned scene, so these stand still.</span>
+</div>
+
+<main>
+
+<div class="group" id="holders">
+  <h2>The five holders</h2>
+  <p>Every picture on a picture-led page is held in one of these five ways. A page picks frame or thumb as its way of showing
+  the product on a picture and keeps to it.</p>
+</div>
+
+<!-- 79 -->
+<section class="spec" id="s79" data-pic="ground" data-register="inherits" data-flow="any">
+  <div class="spec__head"><span class="spec__n">79</span><h2 class="spec__name">Ground: the picture is the section</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">any</span>
+    <span class="spec__src">measured on folkfold.com, trykuote.com, littlebird.ai</span><span class="ct-sizes" role="group" aria-label="Screen"><button class="spec__btn" type="button" data-view-set="desk" aria-pressed="true">Desktop</button><button class="spec__btn" type="button" data-view-set="phone" aria-pressed="false">Phone</button></span></div>
+  <p class="spec__note">The picture fills the section from edge to edge and the words sit on it. It is the largest holder and the rarest: use it for the sections that carry a feeling, which are the hero, the how-it-works scene, trust and the closing ask. The words never sit on a busy part: the picture is washed back to the page colour on the text side, and it fades out at its top and bottom so it has no straight edge.</p>
+  <ul class="spec__facts"><li>band <b>1440 × 603</b> (folkfold), up to <b>853</b> tall (littlebird)</li><li>fades over <b>22%</b> at top and bottom, about <b>133px</b></li><li>wash on the text side from <b>2%</b> to <b>44%</b> of the width</li><li>phone: full width <b>behind</b> the words, or a <b>390 × 320</b> band <b>under</b> them</li><li>at most <b>three</b> on a page, never two in a row</li></ul>
+  <p class="spec__warn">On a phone a picture that stood beside the text goes behind it or under it; it never shrinks to a small side picture. A pinned ground is unpinned and becomes one long ground. The heading and button here are stand-ins.</p>
+  <div class="stage" data-view="desk"><div class="pc pc-ground"><div class="pc-slot pc-g">Client picture</div><div class="pc-txt"><h3>A heading that sits on the quiet side</h3><p>One sentence, set where the picture has been washed back to the page colour.</p><span class="pc-btn">Book a demo</span></div></div></div>
+</section>
+
+<!-- 80 -->
+<section class="spec" id="s80" data-pic="frame" data-register="inherits" data-flow="any">
+  <div class="spec__head"><span class="spec__n">80</span><h2 class="spec__name">Frame: a box in the column, product on it</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">any</span>
+    <span class="spec__src">measured on trykuote.com, littlebird.ai</span><span class="ct-sizes" role="group" aria-label="Screen"><button class="spec__btn" type="button" data-view-set="desk" aria-pressed="true">Desktop</button><button class="spec__btn" type="button" data-view-set="phone" aria-pressed="false">Phone</button></span></div>
+  <p class="spec__note">A rounded box inside the text column. The picture is a mat, and the product's panels float on it. This is how a picture-led site shows the product: wherever the product has to be read, such as features and use cases, the picture drops back to a frame. The box is never wider than the text column.</p>
+  <ul class="spec__facts"><li>kuote <b>994 × 296</b>, radius <b>13</b>, in a <b>1016</b> column</li><li>littlebird <b>616 × 449</b> and <b>732 × 760</b>, radius <b>34</b></li><li>phone: turns portrait, <b>328 × 502</b>, panels restack</li><li>phone gutter <b>31px</b> (page gutter 20)</li><li>the picture is cropped by the box, never squashed</li></ul>
+  <p class="spec__warn">One radius family per site: kuote uses 13 for frames and 26 for banners and cards. The white panels are stand-ins for the client's micro UI. On the phone kuote drops one frame's logo grid entirely, so not everything inside has to survive.</p>
+  <div class="stage" data-view="desk"><div class="pc pc-frame"><h3 class="pc-h">A section heading above the frame</h3><div class="pc-slot pc-f">Client picture<div class="pc-ui"><i></i><i></i><i></i></div></div></div></div>
+</section>
+
+<!-- 81 -->
+<section class="spec" id="s81" data-pic="banner" data-register="inherits" data-flow="any">
+  <div class="spec__head"><span class="spec__n">81</span><h2 class="spec__name">Banner: a short strip with one line and one button</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">any</span>
+    <span class="spec__src">measured on trykuote.com, folkfold.com</span><span class="ct-sizes" role="group" aria-label="Screen"><button class="spec__btn" type="button" data-view-set="desk" aria-pressed="true">Desktop</button><button class="spec__btn" type="button" data-view-set="phone" aria-pressed="false">Phone</button></span></div>
+  <p class="spec__note">A short rounded strip of the picture with one line and one button on it. It is the house closing ask, and it can repeat down the page between sections. The whole strip is the link. Only the button answers the pointer.</p>
+  <ul class="spec__facts"><li>kuote <b>1016 × 199</b>, radius <b>26</b>, three on the page</li><li>folkfold <b>1238 × 300</b>, radius <b>24</b>, two on the page</li><li>phone: taller, <b>350 × 285</b>, the button moves <b>under</b> the text</li><li>phone radius steps down to <b>18</b></li></ul>
+  <p class="spec__warn">This is the still version. The CTA bench has the versions with something happening inside (58, 59, 60). The line and button are stand-ins.</p>
+  <div class="stage" data-view="desk"><div class="pc pc-banner"><div class="pc-slot pc-b"><div class="pc-wash"></div><p class="pc-line">One line that repeats the promise.</p><span class="pc-btn">Book a demo</span></div></div></div>
+</section>
+
+<!-- 82 -->
+<section class="spec" id="s82" data-pic="thumb" data-register="inherits" data-flow="any">
+  <div class="spec__head"><span class="spec__n">82</span><h2 class="spec__name">Thumb: a small picture at the top of each card</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">any</span>
+    <span class="spec__src">measured on trykuote.com, folkfold.com, twenty.com</span><span class="ct-sizes" role="group" aria-label="Screen"><button class="spec__btn" type="button" data-view-set="desk" aria-pressed="true">Desktop</button><button class="spec__btn" type="button" data-view-set="phone" aria-pressed="false">Phone</button></span></div>
+  <p class="spec__note">A grid of cards, each with a small crop of the picture at the top and a tiny piece of product UI on it. It is how a feature grid or a use-case grid stays part of a picture-led page without a big picture behind it. The picture does not react to the pointer; the tiny UI on it does.</p>
+  <ul class="spec__facts"><li>kuote <b>280 × 280</b>, radius <b>26</b>, six cards</li><li>folkfold <b>347 × 260</b>, radius <b>14</b>, at <b>50%</b> strength</li><li>three or four across</li><li>phone: one column, thumbs keep their size (<b>302 × 302</b>)</li></ul>
+  <p class="spec__warn">Thumbs keeping their size is where most of a phone page's extra height comes from: kuote grows from 12,048px to 14,505px. Three cards are shown; the sources have four or six.</p>
+  <div class="stage" data-view="desk"><div class="pc pc-thumb"><h3 class="pc-h">What it does</h3><div class="pc-cards"><div class="pc-card"><div class="pc-slot pc-t">Picture<span class="pc-chip"></span></div><b>A feature name</b><p>One sentence on what it does.</p></div><div class="pc-card"><div class="pc-slot pc-t">Picture<span class="pc-chip"></span></div><b>A feature name</b><p>One sentence on what it does.</p></div><div class="pc-card"><div class="pc-slot pc-t">Picture<span class="pc-chip"></span></div><b>A feature name</b><p>One sentence on what it does.</p></div></div></div></div>
+</section>
+
+<!-- 83 -->
+<section class="spec" id="s83" data-pic="edge" data-register="inherits" data-flow="any">
+  <div class="spec__head"><span class="spec__n">83</span><h2 class="spec__name">Edge: the picture rises under the footer</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">any</span>
+    <span class="spec__src">measured on littlebird.ai, trykuote.com, folkfold.com</span><span class="ct-sizes" role="group" aria-label="Screen"><button class="spec__btn" type="button" data-view-set="desk" aria-pressed="true">Desktop</button><button class="spec__btn" type="button" data-view-set="phone" aria-pressed="false">Phone</button></span></div>
+  <p class="spec__note">The page ends on the picture. It comes up out of the page colour under the footer links, usually with the company name set very large on it. All four sites close this way, so a page that opened on the picture also ends on it.</p>
+  <ul class="spec__facts"><li>littlebird <b>1440 × 460</b>, name <b>1176 × 247</b></li><li>fades in over the first <b>42%</b> (193px); folkfold <b>49%</b>, kuote <b>52%</b></li><li>phone: kept, shorter, <b>390 × 180</b>, name <b>342 × 72</b></li></ul>
+  <p class="spec__warn">The footer bench has nine built footers, two of which need the client's artwork; this only shows how the picture is held. The name here is a stand-in.</p>
+  <div class="stage" data-view="desk"><div class="pc pc-edge"><div class="pc-links"><span>Product</span><span>Uses</span><span>Blog</span><span>Contact</span></div><div class="pc-slot pc-e">Client picture<b class="pc-name">company</b></div></div></div>
+</section>
+
+<div class="group" id="seams">
+  <h2>Leaving a picture, and how many</h2>
+  <p>What to decide for the whole page before any section is built.</p>
+</div>
+
+<!-- 84 -->
+<section class="spec" id="s84" data-pic="leave" data-register="inherits" data-flow="any">
+  <div class="spec__head"><span class="spec__n">84</span><h2 class="spec__name">How a ground leaves</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">any</span>
+    <span class="spec__src">measured on folkfold.com, trykuote.com, littlebird.ai, twenty.com</span><span class="ct-sizes" role="group" aria-label="How it leaves"><button class="spec__btn" type="button" data-seam-set="fade" aria-pressed="true">Fade</button><button class="spec__btn" type="button" data-seam-set="wash" aria-pressed="false">Sideways wash</button><button class="spec__btn" type="button" data-seam-set="wave" aria-pressed="false">Wave</button><button class="spec__btn" type="button" data-seam-set="cut" aria-pressed="false">Hard cut (avoid)</button></span></div>
+  <p class="spec__note">A full picture must not end on a straight line. Three ways out. Fade: the last fifth of the picture dissolves into the page colour. Sideways wash: the page colour comes in from the text side, so the picture stops being a rectangle. Wave: the next section's colour rises as a curve. The fourth button shows the hard cut, which we do not use.</p>
+  <ul class="spec__facts"><li>fade: <b>16 to 22%</b> of the height at each end, <b>130 to 150px</b></li><li>footer edges fade over about <b>half</b> their height</li><li>wash: from <b>2%</b> to <b>44%</b> of the width</li><li>wave: seams specimens <b>34</b> and <b>61</b>; also 05, 06 and 26</li></ul>
+  <p class="spec__warn">None of the four sites uses a wave; it is here because Jaz welcomes it. The wave is drawn still on this page, and its motion is on the seams bench. The hard cut is on littlebird and twenty, only with a dark picture. House rule: a dark ground takes a seam specimen or fades into its own darkest colour.</p>
+  <div class="stage" data-view="desk" data-seam="fade"><div class="pc pc-leave"><div class="pc-slot pc-l">Client picture<svg class="pc-wave" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 140 L0 96 C 240 96 420 18 720 18 C 1020 18 1200 96 1440 96 L1440 140 Z"/></svg></div><div class="pc-next"><h3>The next section, on the plain page colour</h3><p>A reading section: a list, an FAQ, a row of logos.</p></div></div></div>
+</section>
+
+<!-- 85 -->
+<section class="spec" id="s85" data-pic="budget" data-register="inherits" data-flow="any">
+  <div class="spec__head"><span class="spec__n">85</span><h2 class="spec__name">A page's picture budget</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">any</span>
+    <span class="spec__src">counted on folkfold.com, trykuote.com, twenty.com, littlebird.ai</span></div>
+  <p class="spec__note">One page, top to bottom, with the holder each section takes. Dark rows are grounds, tinted rows hold a contained picture, plain rows have none. The pattern is picture, plain, picture: the page opens on the picture and closes on it, and the reading sections in between stay on the page colour.</p>
+  <ul class="spec__facts"><li>grounds per page: kuote <b>1</b> of 11, twenty <b>1</b> of 9, littlebird <b>3</b> of 11, folkfold <b>4</b> of 12</li><li>limit: <b>three</b> grounds, never two in a row</li><li>never behind FAQ, quotes, stats, logos or short lists</li><li>one page colour under everything; one treatment for every picture</li><li>no parallax and no arrival fade on any of the four</li></ul>
+  <p class="spec__warn">This is one valid plan, not the only one. The limit of three is ours, set from these counts; folkfold reaches four only because its bands are very faint. A page plan should name one holder per section using these six words, and for each ground how it leaves.</p>
+  <div class="stage" data-view="desk"><div class="pc pc-budget"><div class="pc-map"><div class="pc-row is-g"><span>Hero</span><em>ground</em></div><div class="pc-row"><span>Logos</span><em>none</em></div><div class="pc-row"><span>Problem</span><em>none</em></div><div class="pc-row is-g"><span>How it works</span><em>ground</em></div><div class="pc-row is-p"><span>Features</span><em>thumb</em></div><div class="pc-row is-p"><span>Use cases</span><em>frame</em></div><div class="pc-row"><span>Customer quotes</span><em>none</em></div><div class="pc-row is-g"><span>Trust</span><em>ground</em></div><div class="pc-row"><span>FAQ</span><em>none</em></div><div class="pc-row is-p"><span>Closing ask</span><em>banner</em></div><div class="pc-row is-p"><span>Footer</span><em>edge</em></div></div><ul class="pc-key"><li><i class="k-g"></i>ground</li><li><i class="k-p"></i>frame, thumb, banner, edge</li><li><i></i>none</li></ul></div></div>
+</section>
+
+</main>
+
+<section class="prov">
+  <h2>Where these numbers came from</h2>
+  <p>One row per decision. The full study is <code>product-mock/references/dissections/image-placement-four-sites-2026-12-24.md</code>.</p>
+  <table>
+    <thead><tr><th>Number</th><th>Value</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>Holder sizes, desktop and phone</td><td>as listed on each specimen</td><td>Each picture's box read live at 1440 and at 390 × 844 on the four sites, 24 Dec 2026</td></tr>
+      <tr><td>Fades and washes</td><td>22% and 16% at each end; footer 42 to 52% from the top; wash 2% to 44%</td><td>Read from the CSS mask or overlay on each full-width picture and checked on stills</td></tr>
+      <tr><td>No motion</td><td>0.00px per px against the section; opacity constant</td><td>Each picture tracked every 100px of scroll on all four sites</td></tr>
+      <tr><td>Limit of three grounds; wave as a way out; no hard cut</td><td>—</td><td><b>Not measured.</b> House rules (Jaz, 24 Dec 2026)</td></tr>
+      <tr><td>Stage heights, stand-in text, panels and the page map's section list</td><td>—</td><td><b>Not measured.</b> Bench chrome</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</div>
+<script src="bench.js?v=18"></script>
+</body>
+</html>

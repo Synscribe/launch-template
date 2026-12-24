@@ -233,6 +233,7 @@ fi
   echo "- Closing banner: $cta (the house rounded Book-a-demo banner; the whole banner is the link)"
   echo "- Footer: $close"
   echo
+  echo "Pictures (picture-led sites): give every section one holder from \`artifacts/section-library/pictures.html\`: none, ground, frame, thumb, banner or edge. At most three grounds, never two in a row; none behind the FAQ, quotes, stats, logos or short lists. Each ground leaves by a fade, a sideways wash or a seams specimen, never a hard cut."
   echo "Limits: this page has one hero handover and one pinned section (How it works). Do not pin anything else."
   echo "Other pages (features, use cases, pricing) use the entrances and the looping feature cards only: no handover, no pinning. If one of them needs a How it works, it takes \"$W_ROWS\". A features or use-case page takes the hero layout \"$L_SPLIT\"."
   echo

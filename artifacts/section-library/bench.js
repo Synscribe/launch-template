@@ -1323,6 +1323,16 @@
       cat.classList.toggle('is-open', open); b.setAttribute('aria-expanded', open);
     });
   });
+  /* ---- Pictures: desktop / phone view, and how a ground leaves ---- */
+  ['view', 'seam'].forEach(function (k) {
+    document.querySelectorAll('[data-' + k + '-set]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var spec = b.closest('.spec');
+        spec.querySelector('.stage').setAttribute('data-' + k, b.getAttribute('data-' + k + '-set'));
+        spec.querySelectorAll('[data-' + k + '-set]').forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
+      });
+    });
+  });
   document.querySelectorAll('[data-p-set]').forEach(function (b) {
     b.addEventListener('click', function () {
       var spec = b.closest('.spec');
