@@ -7,11 +7,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..700&family=Petrona:wght@300..500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="bench.css?v=3">
+<link rel="stylesheet" href="bench.css?v=6">
 </head>
 <body>
 <div class="wrap">
-<nav class="benchnav" aria-label="Benches"><a href="index.html">All benches</a><a href="hero.html">Hero</a><a href="seams.html" aria-current="page">Seams</a><a href="stats.html">Stats</a><a href="how.html">How it works</a><a href="features.html">Features</a><a href="surfaces.html">Surfaces</a></nav>
+<nav class="benchnav" aria-label="Benches"><a href="index.html">All benches</a><a href="hero.html">Hero</a><a href="seams.html" aria-current="page">Seams</a><a href="stats.html">Stats</a><a href="how.html">How it works</a><a href="features.html">Features</a><a href="surfaces.html">Surfaces</a><a href="cta.html">CTA</a></nav>
 <header class="masthead">
   <h1>Seam bench</h1>
   <p>Ways to join two sections further down the page. A seam is not a section: it is what replaces the straight line where the page changes subject. Each is shown between plain sections so the join can be judged by itself. All of them are written for this template and built around our usual page: the bar with Features, Use cases, Blog and one button, a headline, and the product's own UI. Where a timing could be taken from a site we had measured, it was, and the table at the foot names the site. Where it could not, the specimen says so.</p>
@@ -100,6 +100,21 @@
   <div class="stage"><div class="hn-scroll" tabindex="0" aria-label="Four sections joined by wave edges, scroll to change"><div class="wv-sec wv-a"><h3>A section that ends in a picture</h3><span class="hn-slot">Photo or film: a flat stand-in</span></div><div class="wv-sec wv-b"><i class="wv-edge"></i><h3>The next section rises as a wave</h3><p>A hump in its own colour comes up in the middle, then spreads until it is flat.</p></div><div class="wv-sec wv-c"><i class="wv-edge"></i><h3>The same edge, another colour</h3><p>It can be used at more than one join on a page.</p></div><div class="wv-sec wv-d"><i class="wv-edge"></i><h3>And into a dark section</h3></div></div><span class="hint">Press Play, or scroll inside the stage</span></div>
 </section>
 
+<!-- 61 -->
+<section class="spec" id="s61" data-h2n="aurora">
+  <div class="spec__head"><span class="spec__n">61</span><h2 class="spec__name">A soft wave of light between two colours</h2>
+    <span class="spec__src">from a screen recording sent by Jaz, 23 Dec 2026</span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">The join between two sections is not a line. It is a wide, blurred band of coloured light with a wavy edge.
+  It comes up from the bottom of the screen about three times faster than the page scrolls, so it sweeps the whole screen
+  in a short scroll and leaves the next section's colour behind it. The wave keeps shifting while it travels and flattens as
+  it reaches the top. The same band, turned over, takes the page back to the first colour.</p>
+  <ul class="spec__facts"><li>band about <b>264px</b> deep</li><li>wave about <b>216px</b> from crest to trough, flattening to about <b>50px</b></li><li>travels about <b>3.2×</b> the scroll</li>
+    <li>dark <b>#0a0806</b>, light <b>#fbfbfc</b></li><li>violet through <b>rgb(103,70,219)</b> at the middle of the band</li></ul>
+  <p class="spec__warn">Measured from a 600px screen recording, not from a page. The band's depth, its twelve colours, the wave height and the 3.2× rate were read off the frames. The wave's exact shape and how fast it shifts are by eye. Use one accent colour from the brand for the light; the violet is the recording's.</p>
+  <div class="stage"><div class="hn-scroll" tabindex="0" aria-label="Three sections joined by a wave of light, scroll to change"><div class="au-sec au-dark"><h3>A dark section</h3><p>Scroll, and the next one arrives as light.</p></div><div class="au-sec au-light"><h3>This could be your next section</h3><p>The band has passed. The page reads as normal.</p></div><div class="au-sec au-dark"><h3>And the one after it</h3></div></div><canvas class="au-cv" aria-hidden="true"></canvas><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
 </main>
 
 <section class="prov">
@@ -115,11 +130,14 @@
       <tr><td>Wave edge</td><td>strip height clamp(90px, 24lvh, 240px) in the next section's colour; v = clamp((vh − sectionTop) / (0.72 × vh)); height n = 1 − (1 − v)^2.2; width w = 12 + 310 × v⁴; 121 points, x spaced by sinh so they crowd the peak, y = 100 − 100 × n / (1 + s²)^1.5 with s = (x − 50) / w</td><td>savvia.studio, the page's own script, so the formula is exact. The recoloured copy of the content inside the hump is <b>not built</b></td></tr>
       <tr><td>Play button</td><td>2.2s a hand-over</td><td>Bench control only. On a real page the scroll is the clock</td></tr>
       <tr><td>Page copy, colours, type, the striped product slot</td><td>—</td><td>Bench chrome. A client build takes all of it from its design book</td></tr>
+          <tr><td>Wave of light, band and colours</td><td>band 264px deep; twelve colours from #0a0806 through rgb(43,22,101), rgb(103,70,219), rgb(164,139,253) to #fbfbfc; wave about 216px crest to trough</td><td>Screen recording sent by Jaz on 23 Dec 2026 (600 × 374, 25 frames a second; no source link). Colours sampled down one column of one frame, sizes scaled by 2.4 to a 1440 page</td></tr>
+      <tr><td>Wave of light, travel</td><td>the band moves about 3.2px for each 1px scrolled; the wave flattens to about 50px near the top</td><td>Same recording: the band's edge and the heading were tracked across ten frames. About ±15%</td></tr>
+      <tr><td>Wave of light, the wave's shape and drift</td><td>two sine waves and a tilt, drifting slowly</td><td><b>By eye.</b> The recording shows the shape changing but not its rule</td></tr>
     </tbody>
   </table>
 </section>
 
 </div>
-<script src="bench.js?v=3"></script>
+<script src="bench.js?v=6"></script>
 </body>
 </html>

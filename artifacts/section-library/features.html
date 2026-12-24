@@ -7,11 +7,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..700&family=Petrona:wght@300..500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="bench.css?v=3">
+<link rel="stylesheet" href="bench.css?v=6">
 </head>
 <body>
 <div class="wrap">
-<nav class="benchnav" aria-label="Benches"><a href="index.html">All benches</a><a href="hero.html">Hero</a><a href="seams.html">Seams</a><a href="stats.html">Stats</a><a href="how.html">How it works</a><a href="features.html" aria-current="page">Features</a><a href="surfaces.html">Surfaces</a></nav>
+<nav class="benchnav" aria-label="Benches"><a href="index.html">All benches</a><a href="hero.html">Hero</a><a href="seams.html">Seams</a><a href="stats.html">Stats</a><a href="how.html">How it works</a><a href="features.html" aria-current="page">Features</a><a href="surfaces.html">Surfaces</a><a href="cta.html">CTA</a></nav>
 <header class="masthead">
   <h1>Features bench</h1>
   <p>Rows of feature cards and the blocks that sit among them: product demos, lists that step, testimonials. All of them are written for this template and built around our usual page: the bar with Features, Use cases, Blog and one button, a headline, and the product's own UI. Where a timing could be taken from a site we had measured, it was, and the table at the foot names the site. Where it could not, the specimen says so.</p>
@@ -265,6 +265,21 @@
   <div class="stage"><span class="bd-tag">A small label</span><h3 class="bd-h">One heading that sums the eight</h3><p class="bd-p">A line under it, then one button.</p><span class="bd-pill" style="left: calc(144 * var(--u)); top: calc(130 * var(--u))">A first task</span><span class="bd-pill" style="left: calc(264 * var(--u)); top: calc(196 * var(--u))">A second task</span><span class="bd-pill" style="left: calc(96 * var(--u)); top: calc(540 * var(--u))">A third task</span><span class="bd-pill" style="left: calc(240 * var(--u)); top: calc(610 * var(--u))">A fourth</span><span class="bd-pill" style="left: calc(1131 * var(--u)); top: calc(130 * var(--u))">A fifth task</span><span class="bd-pill" style="left: calc(1030 * var(--u)); top: calc(196 * var(--u))">A sixth task</span><span class="bd-pill" style="left: calc(1238 * var(--u)); top: calc(540 * var(--u))">A seventh</span><span class="bd-pill" style="left: calc(1044 * var(--u)); top: calc(610 * var(--u))">An eighth task</span><span class="slot-tag">Painting or photo: a flat stand-in</span></div>
 </section>
 
+<!-- 63 -->
+<section class="spec" id="s63" data-h2n="stream">
+  <div class="spec__head"><span class="spec__n">63</span><h2 class="spec__name">Quotes stream past a pinned heading</h2>
+    <span class="spec__src">from a screen recording sent by Jaz, 23 Dec 2026</span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">The heading stays in the middle of the screen. A photo of a customer's work rises from below on the left
+  of centre, then that customer's quote rises on the right, then the next pair. Each one is small as it enters, full size as
+  it crosses the middle, where it passes over the heading, and small again as it leaves at the top. Each quote card takes
+  its colour from the photo before it.</p>
+  <ul class="spec__facts"><li>items <b>317 × 396</b> at full size</li><li>about <b>55%</b> size at the screen's edges</li><li>photos <b>100px</b> left of centre, quotes <b>100px</b> right</li>
+    <li>about <b>400px</b> between one item and the next</li><li>heading about <b>80px</b>, two lines, centred</li></ul>
+  <p class="spec__warn">Measured from a 600px screen recording, not from a page. Sizes and positions were read off nine frames; how far a scroll moves the items is not known, so here they move with the scroll one for one. Use it only with the client's real photos and real, named quotes. The striped panels are slots, never stock pictures.</p>
+  <div class="stage"><div class="hn-scroll" tabindex="0" aria-label="Photos and quotes rising past a pinned heading, scroll to change"><div class="qs-track"><div class="qs-pin"><h3 class="qs-h">Our work,<br>their words</h3><div class="qs-it qs-pic" style="--k:0"><span class="hn-slot">Client photo 1</span></div><div class="qs-it qs-quote qs-q1" style="--k:1"><p>“A real sentence from a real customer goes here.”</p><small>Named customer<br>their role</small></div><div class="qs-it qs-pic" style="--k:2"><span class="hn-slot">Client photo 2</span></div><div class="qs-it qs-quote qs-q2" style="--k:3"><p>“One line, in their words, about the result.”</p><small>Named customer<br>their role</small></div><div class="qs-it qs-pic" style="--k:4"><span class="hn-slot">Client photo 3</span></div><div class="qs-it qs-quote qs-q3" style="--k:5"><p>“Short enough to read as it passes.”</p><small>Named customer<br>their role</small></div></div></div></div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
 </main>
 
 <section class="prov">
@@ -298,11 +313,13 @@
       <tr><td>Pills on a painted band</td><td>band 1440 × 740; eight pills, 90% white, 30px tall, 13px text, at left (144,130) (264,196) (96,540) (240,610) and right (1131,130) (1030,196) (1238,540) (1044,610); frosted label 10% white with blur(10px); still on the source</td><td>duna.com, element boxes and computed styles</td></tr>
       <tr><td>Play button</td><td>2.2s a hand-over</td><td>Bench control only. On a real page the scroll is the clock</td></tr>
       <tr><td>Page copy, colours, type, the striped product slot</td><td>—</td><td>Bench chrome. A client build takes all of it from its design book</td></tr>
+          <tr><td>Quote stream</td><td>items 317 × 396; scale 1 at mid screen falling to about .55 at the top and bottom edges; photos centred 100px left of the middle and quotes 100px right; about 400px between items; heading about 80px</td><td>Screen recording sent by Jaz on 23 Dec 2026 (600 × 374; no source link), nine frames read at full size and scaled by 2.4</td></tr>
+      <tr><td>Quote stream, scroll rate and the shape of the size curve</td><td>one for one with the scroll; 1 − .45 × d<sup>1.5</sup>, d being the distance from mid screen</td><td><b>Not measured</b> (rate) and <b>fitted by eye</b> to four sizes (curve)</td></tr>
     </tbody>
   </table>
 </section>
 
 </div>
-<script src="bench.js?v=3"></script>
+<script src="bench.js?v=6"></script>
 </body>
 </html>

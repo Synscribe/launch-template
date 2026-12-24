@@ -1098,4 +1098,158 @@
     if (reduce) v = 51;
     spec.querySelector('.in-hero').style.clipPath = 'inset(0 ' + px(v) + ' ' + px(64 * v / 51) + ' ' + px(v) + ' round ' + px(11.8 * v / 51) + ')';
   });
+
+  /* ---- CTA bench (58-60) ---- */
+  /* each stage shows one of two sizes: the mid-page banner or the closing one */
+  document.querySelectorAll('[data-cta]').forEach(function (spec) {
+    var stage = spec.querySelector('.stage'), bs = [].slice.call(spec.querySelectorAll('[data-size-set]'));
+    bs.forEach(function (b) { b.addEventListener('click', function () {
+      stage.setAttribute('data-size', b.getAttribute('data-size-set'));
+      bs.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+    }); });
+  });
+
+  /* 59 — the wheel. Slot 0 is the front, straight right of the mark. Negative slots wind up and away, positive ones wait below. */
+  var CW_UP = [[0, 213, 1, 1], [47, 238, .8, .95], [76, 293, .67, .9], [100, 354, .58, .6], [119, 399, .48, .45], [137, 442, .42, .25], [152, 480, .38, 0]];
+  var CW_DN = [[0, 213, 1, 1], [47, 238, .8, .6], [76, 293, .67, .3], [100, 354, .58, .08], [119, 399, .48, 0], [137, 442, .42, 0]];
+  document.querySelectorAll('[data-cta="wheel"]').forEach(function (spec) {
+    var stage = spec.querySelector('.stage'), wheel = spec.querySelector('.cw-wheel'), hub = spec.querySelector('.cw-hub'), cap = spec.querySelector('.cw-cap');
+    var discs = [].slice.call(wheel.querySelectorAll('.cw-disc')), n = discs.length, front = 0, timer = 0, on = false;
+    function place(first) {
+      var s = parseFloat(getComputedStyle(spec.querySelector('.cw')).getPropertyValue('--s')) || .5;
+      discs.forEach(function (d, i) {
+        var k = ((i - front) % n + n) % n; if (k > 5) k -= n;            // slots -6 … 5
+        var up = k <= 0, row = (up ? CW_UP : CW_DN)[Math.abs(k)], a = (up ? -1 : 1) * row[0] * Math.PI / 180, was = d.__k;
+        d.classList.toggle('is-wrap', first || (was !== undefined && Math.abs(was - k) > 1));
+        d.style.transform = 'translate(' + px(Math.cos(a) * row[1] * s) + ',' + px(Math.sin(a) * row[1] * s) + ') scale(' + row[2] + ')';
+        d.style.opacity = row[3]; d.__k = k;
+      });
+    }
+    function step() {
+      front = (front + 1) % n; place(false);
+      var d = discs[front];
+      hub.classList.add('is-lit'); setTimeout(function () { hub.classList.remove('is-lit'); }, 350 * rate());
+      cap.classList.add('is-out');
+      setTimeout(function () {
+        cap.querySelector('span').textContent = 'Connected ' + d.getAttribute('data-tool');
+        cap.querySelector('i').style.backgroundColor = d.style.getPropertyValue('--hue');
+        cap.classList.remove('is-out'); cap.classList.add('is-in'); void cap.offsetWidth; cap.classList.remove('is-in');
+      }, 300 * rate());
+      timer = setTimeout(step, 2200 * rate());
+    }
+    place(true);
+    spec.querySelectorAll('[data-size-set]').forEach(function (b) { b.addEventListener('click', function () { requestAnimationFrame(function () { place(true); }); }); });
+    if (reduce) return;
+    new IntersectionObserver(function (es) {
+      on = es[0].isIntersecting; clearTimeout(timer);
+      if (on) timer = setTimeout(step, 2200 * rate());
+    }, { threshold: 0.3 }).observe(stage);
+  });
+
+  /* 60 — the crowd. Each side is the visible edge of a wheel of cards centred outside the panel: a card at angle a sits at
+     RX·cos a, RY·sin a from the centre (the path is taller than it is wide) and is turned by a, so the one passing the middle is level. Scroll turns both wheels. */
+  document.querySelectorAll('[data-cta="crowd"]').forEach(function (spec) {
+    var stage = spec.querySelector('.stage'), panel = spec.querySelector('.cc'), cards = [].slice.call(spec.querySelectorAll('.cc-card')), raf = 0, on = false, t0 = performance.now();
+    function frame(now) {
+      raf = 0;
+      var r = stage.getBoundingClientRect(), vh = window.innerHeight, d = (vh / 2 - r.top - r.height / 2) / (r.width / 1440);   // design pixels scrolled past the middle of the window
+      var cs = getComputedStyle(panel), k = parseFloat(cs.getPropertyValue('--k')) || 1, W = parseFloat(cs.getPropertyValue('--w')), H = parseFloat(cs.getPropertyValue('--h'));
+      var RX = 248 * k, RY = 330 * k, turn = d * 1.17 / RY * 180 / Math.PI + (reduce ? 0 : (now - t0) / 1000 / rate() * 2);
+      cards.forEach(function (c) {
+        var i = +c.style.getPropertyValue('--i'), right = c.getAttribute('data-side') === 'r';
+        var a = ((i * 30 + turn + (right ? 15 : 0)) % 360 + 540) % 360 - 180, rad = a * Math.PI / 180;      // -180 … 180, 0 is level
+        if (Math.abs(a) > 100) { c.style.opacity = 0; return; }
+        var x = -73 * k + RX * Math.cos(rad), y = H / 2 + RY * Math.sin(rad);
+        if (right) x = W - x;
+        c.style.opacity = 1;
+        c.style.transform = 'translate(' + px(x - 112.5 * k) + ',' + px(y - 71.5 * k) + ') rotate(' + (right ? -a : a).toFixed(2) + 'deg)';
+      });
+      if (on && !reduce) raf = requestAnimationFrame(frame);
+    }
+    frame(performance.now());
+    spec.querySelectorAll('[data-size-set]').forEach(function (b) { b.addEventListener('click', function () { requestAnimationFrame(frame); }); });
+    if (reduce) return;
+    new IntersectionObserver(function (es) { on = es[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(frame); }, { threshold: 0.02 }).observe(stage);
+  });
+
+  /* ---- GIF set (61-64) ---- */
+  /* 61 — the wave of light. For each join: the band's top edge rides 3.2× the scroll; under it the band's colours, then the next section's colour down to that section's real top. */
+  var AU_DL = [[10,8,6],[19,12,30],[29,16,59],[43,22,101],[60,30,148],[80,48,185],[103,70,219],[132,101,239],[164,139,253],[192,174,254],[217,204,253],[251,251,252]];
+  handover('aurora', function (spec, y) { spec.__y = y; if (spec.__draw) spec.__draw(performance.now()); });
+  document.querySelectorAll('[data-h2n="aurora"]').forEach(function (spec) {
+    var stage = spec.querySelector('.stage'), cv = spec.querySelector('.au-cv'), ctx = cv.getContext('2d'), W = 240, H = 150, on = false, raf = 0, k = 900 / H;
+    cv.width = W; cv.height = H;
+    function draw(now) {
+      var y = spec.__y || 0, t = reduce ? 0 : now / 1000 / rate();
+      ctx.clearRect(0, 0, W, H);
+      [900, 1800].forEach(function (S, n) {
+        var top = S - y; if (top >= 900) return;                       // the next section has not reached the screen
+        var q = 900 - top, edge = 900 - 3.2 * q, amp = 216 - 166 * Math.pow(c01(3.2 * q / 1100), 2), ramp = n % 2 ? AU_DL.slice().reverse() : AU_DL, last = ramp[ramp.length - 1];
+        for (var x = 0; x < W; x += 2) {
+          var u = x / W, f = 0.32 * Math.sin(6.283 * (0.9 * u - 0.07 * t) + 0.6 + n) + 0.2 * Math.sin(6.283 * (1.9 * u + 0.05 * t) + 2.1) + 0.5 * (u - 0.5);
+          var y0 = (edge + amp * f) / k, y1 = y0 + 264 / k, end = Math.min(H, top / k + 1);
+          if (end > y1 - 1) { ctx.fillStyle = 'rgb(' + last.join(',') + ')'; ctx.fillRect(x, Math.max(0, Math.floor(y1) - 1), 2, end - Math.max(0, Math.floor(y1) - 1)); }
+          if (y1 > 0 && y0 < H) {
+            var g = ctx.createLinearGradient(0, y0, 0, y1);
+            ramp.forEach(function (c, i) { g.addColorStop(i / (ramp.length - 1), 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (i ? 1 : 0) + ')'); });
+            ctx.fillStyle = g; ctx.fillRect(x, Math.max(0, y0), 2, Math.min(y1, end) - Math.max(0, y0));
+          }
+        }
+      });
+    }
+    spec.__draw = draw; draw(0);
+    if (reduce) return;
+    function loop(now) { raf = 0; draw(now); if (on) raf = requestAnimationFrame(loop); }
+    new IntersectionObserver(function (es) { on = es[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(loop); }, { threshold: 0.05 }).observe(stage);
+  });
+
+  /* 62 — the lift-off: the scene under the card rises at 0.68 of the scroll, the card shrinks to 97% as it goes */
+  handover('liftoff', function (spec, y) {
+    var F = 700, p = c01(y / F);
+    spec.querySelector('.lo-foot').style.transform = reduce ? '' : 'translateY(' + px(-(1 - 0.68) * (F - y)) + ')';
+    spec.querySelector('.lo-card').style.transform = reduce ? '' : 'scale(' + (1 - 0.03 * p).toFixed(4) + ')';
+  });
+  document.querySelectorAll('[data-h2n="liftoff"]').forEach(function (spec) {
+    var stage = spec.querySelector('.stage'), run = spec.querySelector('.lo-run'), on = false, raf = 0;
+    if (reduce) return;
+    function loop(now) {
+      raf = 0;
+      var unit = run.scrollWidth / 6 / (stage.clientWidth / 1440);            // one "words + picture" in design pixels
+      run.style.transform = 'translateX(' + px(-((now / 1000 / rate() * 60) % unit)) + ')';
+      if (on) raf = requestAnimationFrame(loop);
+    }
+    new IntersectionObserver(function (es) { on = es[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(loop); }, { threshold: 0.05 }).observe(stage);
+  });
+
+  /* 63 — the stream: an item's place on screen follows the scroll; its size follows its distance from the middle */
+  handover('stream', function (spec, y) {
+    spec.querySelectorAll('.qs-it').forEach(function (it) {
+      var i = +it.style.getPropertyValue('--k'), cy = 1150 - (y - i * 400), d = Math.min(1.25, Math.abs(cy - 450) / 450);
+      var s = reduce ? 1 : Math.max(0.3, 1 - 0.45 * Math.pow(d, 1.5));
+      it.style.transform = 'translate(' + px(i % 2 ? 100 : -100) + ',' + px(cy - 198) + ') scale(' + s.toFixed(4) + ')';
+      it.style.visibility = cy < -260 || cy > 1160 ? 'hidden' : '';
+    });
+  });
+
+  /* 64 — the curtain: one thin line every 5 design pixels, each as long as the fold it belongs to */
+  surface('curtain', 576, 320, function (ctx, t, ptr, st, now, spec) {
+    var copy = spec.querySelector('.cu-copy'), W = 576, H = 320, x, u, fold, len, g;
+    if (spec.__replay) { spec.__replay = 0; st.off = t; st.go = 0; }
+    t -= st.off || 0;
+    if (!st.go) { st.go = 1; copy.classList.add('is-armed'); void copy.offsetWidth; copy.classList.remove('is-armed'); }
+    var fall = reduce ? 1 : 1 - Math.pow(1 - c01((t - 0.75) / 0.95), 3);
+    ctx.clearRect(0, 0, W, H);
+    if (fall <= 0) return;
+    for (x = 0; x < W; x += 2) {
+      u = x / W;
+      fold = c01((fbm(u * 4.5 + 3.1, t * 0.04) - 0.36) * 3.4) * (1 - 0.9 * Math.exp(-Math.pow((u - 0.53) / 0.075, 2)));   // broad folds, with a gap behind the words
+      len = H * 0.92 * fold * (0.9 + 0.1 * h2(x, 7)) * fall; if (len < 2) continue;
+      g = ctx.createLinearGradient(0, 0, 0, len);
+      g.addColorStop(0, 'rgba(146,58,88,' + (0.3 + 0.65 * fold).toFixed(2) + ')'); g.addColorStop(0.6, 'rgba(146,58,88,' + (0.2 + 0.45 * fold).toFixed(2) + ')'); g.addColorStop(1, 'rgba(146,58,88,0)');
+      ctx.fillStyle = g; ctx.fillRect(x, 0, 1, len);
+    }
+  });
+  document.querySelectorAll('[data-curtain-replay]').forEach(function (b) {
+    b.addEventListener('click', function () { b.closest('.spec').__replay = 1; });
+  });
 })();

@@ -7,11 +7,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..700&family=Petrona:wght@300..500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="bench.css?v=4">
+<link rel="stylesheet" href="bench.css?v=6">
 </head>
 <body>
 <div class="wrap">
-<nav class="benchnav" aria-label="Benches"><a href="index.html">All benches</a><a href="hero.html">Hero</a><a href="seams.html">Seams</a><a href="stats.html">Stats</a><a href="how.html">How it works</a><a href="features.html">Features</a><a href="surfaces.html" aria-current="page">Surfaces</a></nav>
+<nav class="benchnav" aria-label="Benches"><a href="index.html">All benches</a><a href="hero.html">Hero</a><a href="seams.html">Seams</a><a href="stats.html">Stats</a><a href="how.html">How it works</a><a href="features.html">Features</a><a href="surfaces.html" aria-current="page">Surfaces</a><a href="cta.html">CTA</a></nav>
 <header class="masthead">
   <h1>Surface bench</h1>
   <p>Grounds that are alive: light, grain, mosaic and flow, and how they answer the pointer. A surface is not a section. It is what a hero, a closing block or a card stands on. They are drawn here on a small 2D canvas or in plain CSS so they run everywhere; each note says what a build would move to a shader.</p>
@@ -85,6 +85,21 @@
   <div class="stage"><p class="sp-note">The end of the page</p><div class="sp-word"><b>Meridian</b><b aria-hidden="true">Meridian</b></div></div>
 </section>
 
+<!-- 64 -->
+<section class="spec" id="s64" data-surf="curtain">
+  <div class="spec__head"><span class="spec__n">64</span><h2 class="spec__name">A curtain of light falls behind the headline</h2>
+    <span class="spec__src">from a screen recording sent by Jaz, 23 Dec 2026</span>
+    <button class="spec__btn" type="button" data-curtain-replay>Replay</button></div>
+  <p class="spec__note">A dark hero. The headline arrives out of a blur, a word at a time, then the line under it and the buttons.
+  Three quarters of a second in, hundreds of thin lines of colour start to fall from the top edge. They hang at uneven
+  lengths, like the folds of a curtain, long at the sides and short behind the words, and each line fades out toward its
+  tip. Once down, the folds sway slowly.</p>
+  <ul class="spec__facts"><li>lines about <b>5px</b> apart</li><li>fall starts at <b>0.75s</b>, down by about <b>1.7s</b></li><li>headline clear by <b>0.8s</b></li>
+    <li>ground <b>#1b1016</b>, lines <b>rgb(146,58,88)</b></li><li>longest folds reach about <b>85%</b> of the height</li></ul>
+  <p class="spec__warn">Measured from a 600px screen recording, not from a page. The timings and colours were read off the frames. The fold shapes are our own noise, set by eye to hang long at the sides and short behind the words, and the sway is ours. This is a mood piece: use it only where the brand's feeling calls for a curtain, a veil or rain, and take the colour from the brand.</p>
+  <div class="stage"><canvas class="cu-cv" aria-hidden="true"></canvas><div class="cu-copy"><h3 class="cu-h"><span style="--i:0">Evenings</span> <span style="--i:1">worth</span><br><span style="--i:2">dressing</span> <span style="--i:3">up</span> <span style="--i:4">for</span></h3><p class="cu-p" style="--i:5">One line that says what it is and who it is for.</p><div class="cu-btns" style="--i:6"><span>Primary action</span><span>Second action</span></div></div></div>
+</section>
+
 </main>
 
 <section class="prov">
@@ -101,11 +116,13 @@
       <tr><td>Pointer spotlight on the name</td><td>gradient copy #DF9A65 → #DBA878 → #EBBE93 fades in over 0.35s, masked by a radial spot 50vw wide that follows the pointer with a 0.5s power3 lag</td><td>hazel.ai. <b>Ours:</b> the idle walk after 2.5s, and the ease standing in for the lag curve</td></tr>
       <tr><td>Play button</td><td>2.2s a hand-over</td><td>Bench control only. On a real page the scroll is the clock</td></tr>
       <tr><td>Page copy, colours, type, the striped product slot</td><td>—</td><td>Bench chrome. A client build takes all of it from its design book</td></tr>
+          <tr><td>Curtain of light</td><td>lines about 5px apart; ground #1b1016, lines rgb(146,58,88); headline resolves from a blur by 0.8s; the fall starts at 0.75s and is down by about 1.7s; the longest folds reach about 85% of the height</td><td>Screen recording sent by Jaz on 23 Dec 2026 (600 × 374, 25 frames a second; no source link)</td></tr>
+      <tr><td>Curtain, fold shapes and sway</td><td>three-octave noise, long at the sides, short in the middle; drifts slowly</td><td><b>By eye.</b> Ours</td></tr>
     </tbody>
   </table>
 </section>
 
 </div>
-<script src="bench.js?v=4"></script>
+<script src="bench.js?v=6"></script>
 </body>
 </html>
