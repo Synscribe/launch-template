@@ -392,8 +392,9 @@ references are.
        `references/style-vocabulary.md` (the measured library from the EF board +
        the 50-design-styles reference) and citing `decision-path.md` →
    (d) build the 3–5 directions, **one GRAMMAR each**, from the vocab-map →
-   (e) the founder picks — shown as cheap proxies (a built shader, a reference tile
-       + labelled slot, or a storyboard), and only the winner is generated/built.
+   (e) the founder picks — each direction built as a taller vertical slice (hero +
+       2–3 sections with the motion in, micro-UI placeheld; step 3), and only the
+       winner's full 11-section page is built out (Stage 5).
    `scripts/stage-gate.sh` refuses to advance past the first step you skipped and
    reports it as the open step. **Building directions before `vocab-map.md` exists
    is exactly what produces four palette/font reskins — one LOOK in four palettes
@@ -502,10 +503,22 @@ references are.
    specimen from the bench for each** (centred, split, asymmetric, full-bleed), not
    the default "centred text, product below" three times. The full spine stays
    shared, but the hero (and a signature section or two) is where composition
-   should differ, so the three aren't one layout in three paints — build the hero
+   should differ, so the three aren't one layout in three paints — build it
    straight from the bench at Stage 2, don't hand-draw a generic one. (Observed 23
    Dec: all three directions came out centred-text-product-below because the heroes
    were drawn freehand; the bench is the fix.)
+   **Build each direction as a TALLER VERTICAL SLICE, not a lone hero.** A hero can
+   look distinctive while the page reverts to the AI kit two screens down (the 3-up
+   stat row, the bento of cards) — the sections most likely to revert are exactly
+   the ones a founder picking off a hero can't see. So build the **hero + 2–3
+   sections below it, stacked as they'd appear, one of them an AI-prone slot**
+   (stats / how-it-works / features), with the **scroll + stat motion actually
+   running** — a still can't show whether a page reads alive or generated, and that
+   is half the pick. Micro-UI stays a labelled placeholder (step 5). The rest of the
+   spine is only MAPPED in `direction.md`'s table, not built; the full 11-section
+   page is built once, for the winner, at Stage 5. The extra sections are cheap —
+   the costly thing per direction is the built ground, paid whether you show one
+   section or four.
    **Write the mapping down in `brand/direction.md` as a table per direction, one
    row per spine slot** — the slot and its job, the bench section chosen for it,
    and how this direction's look fills it. **Where the bench lacks a fit, the table
