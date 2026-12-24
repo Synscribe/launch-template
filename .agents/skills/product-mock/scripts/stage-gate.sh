@@ -50,7 +50,7 @@ written() {
   [ -f "$TPL/$base" ] || return 0            # no template to compare: trust it
   ! cmp -s "$1" "$TPL/$base"
 }
-filled() { written "$1" && ! grep -qE '<(url or path|file|founder' "$1"; }
+filled() { written "$1" && ! grep -qE '<(url or path|file|founder)' "$1"; }
 
 declare -a S_NAME=( "0 intake" "1 research" "2 direction" "3 brand guide" \
                     "4 design system" "5 build" "6 verify & bank" )
