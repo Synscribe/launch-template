@@ -73,6 +73,9 @@ run_gate() {  # $1 gate  $2 fixture
     # test asks them separately rather than trusting one line.
     rhythm)      ./verify-build.sh "$url" 2>&1 | grep "Section rhythm quantised" ;;
     measurable)  ./verify-build.sh "$url" 2>&1 | grep "Section rhythm measurable" ;;
+    # Text on a picture (an <img>, a CSS background) used to pass unread as
+    # "no readable ground". Read from a screenshot now; these two prove it.
+    pictures)    ./verify-build.sh "$url" 2>&1 | grep "Text over pictures" ;;
     # The ledger gate reads a directory, not a URL: its fixtures are whole
     # miniature client trees under selftest/ledgers/.
     ledger)      ./check-ledger.sh "$HERE/selftest/ledgers/$2" 2>&1 ;;
