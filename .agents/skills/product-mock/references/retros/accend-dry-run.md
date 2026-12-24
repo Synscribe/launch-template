@@ -71,10 +71,19 @@ A. **"Unmeasurable" must never be PASS → WARN/needs-human.** Image grounds rep
    "no readable ground (fine)"; CSS background-image contrast is skipped; bone-on-
    bone cards passed `verify-build`. The gate rubber-stamps exactly the grounds
    that are the whole point. *(highest leverage — fixes three at once)*
-B. **Measure the real rendered state — scrolled, reduced-motion, no-JS.** Every
-   section below the hero was `opacity:0` until a scroll script fired and still
-   scored 10/10. The gate must trigger reveals and FAIL content invisible without
-   JS.
+B. **Measure the real rendered state — scrolled, reduced-motion, no-JS.**
+   *Resolved to the tool's limit (24 Dec).* `verify-build` §6 loads the page,
+   emulates `prefers-reduced-motion: reduce`, and **fails any text left at
+   `opacity:0`/hidden at rest** — a careful site forces every reveal visible
+   there, so a script failure (or no-JS) still shows a complete page; this is the
+   working proxy for "content invisible without JS", and it catches the dry-run
+   failure (sections `opacity:0` until a scroll fired). The main pass also scrolls
+   each section into view before measuring, so reveal-on-scroll is triggered, not
+   mistaken for empty. The *literal* JS-disabled load is not available: dev-browser
+   has no `setJavaScriptEnabled` and runs inline scripts regardless (probed 24
+   Dec), so a real no-JS gate would need a different browser; the reduced-motion
+   pass is the closest the harness can run, and faking a JS-off pass that still ran
+   JS would be a gate that lies.
 C. **The look must extend below the hero AND differ across directions.**
    `check-composition` prints carry-family but passes "100% shared shapes (fine)"
    for A/C and B/C. Shared *shapes* are fine (fixed spine); shared *look* /
