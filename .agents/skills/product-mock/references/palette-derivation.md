@@ -179,9 +179,21 @@ secondary copy is the default state and black is reserved for emphasis.
 - [ ] Exactly one saturated colour in the token list, with one meaning written beside it.
 - [ ] A painted-share target per token, and a measurement against the built page. 0.00% is a
       failure, not restraint.
-- [ ] The primary action is **ink**, unless the deviation axis *is* colour. kuote's primary
-      button is ink precisely because the character is spent on photography, and a loud
-      button would spend it in the wrong place.
+- [ ] **The primary action must be the single most prominent element on the page — and which
+      way it earns that is a CHOICE, not a default to fall into.** A button reads as *the*
+      action two ways: by **weight** (a solid ink/dark pill — the only filled element on a pale
+      ground) or by **hue** (one *licensed accent*: the single saturated spot the muted rule
+      allows, reserved for the action alone). Both are valid. kuote's is ink-by-weight because
+      the character is spent on photography and a loud button would waste it — but **ink is not
+      the automatic answer.** Convention is a coloured primary; a quiet brand can earn the same
+      prominence by weight. Pick one deliberately and write which, with why.
+- [ ] **The action colour must clear a real gap from the body ink** (a distinct lightness or
+      hue). A near-ink "accent" used on the button is the silent failure the live guide hit:
+      the swatch says *accent*, the eye says *black*, and nobody chose the quiet action — the
+      muted palette just collapsed it into ink. If the chosen `--action` sits within that gap
+      of `--ink`, **warn, don't ship**: either push it to a real accent or commit to
+      ink-by-weight on purpose. The judge is not the writer — measure `--action` against
+      `--ink` and against the ground, never eyeball it.
 - [ ] A "don't" line for the inversion the build will attempt anyway — kuote's is *"treat
       the primary as a neutral because it happens to be brown"* (§12).
 
