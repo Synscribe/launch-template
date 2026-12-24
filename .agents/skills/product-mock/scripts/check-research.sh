@@ -72,6 +72,28 @@ for lab in labels:
         fails.append(f"scan '{lab}': {comp} not found in any dissections dir — measure it with dissect-composition.sh")
     elif not os.path.isfile(os.path.join(found, slug + ".json")):
         fails.append(f"scan '{lab}': {comp} has no paint twin {slug}.json — run dissect-site.sh too (paint-only is the earlier project failure)")
+    else:
+        # The capture itself has to be a real page. stage-gate and the
+        # file-exists checks above pass on a dissection of a "This page couldn't
+        # load" or bot-wall capture; this reads what was actually measured. Only
+        # textual error markers and a zero-section capture are flagged — status
+        # codes are left out because "$500" and "500 customers" are real h1s.
+        try:
+            import json as _json
+            cd = _json.load(open(os.path.join(found, comp)))
+        except Exception:
+            cd = {}
+        h1 = str(cd.get("h1") or "").lower()
+        ERR = ["couldn't load", "could not load", "not found", "access denied",
+               "forbidden", "are you a robot", "just a moment", "enable javascript",
+               "application error", "can't be reached", "verify you are human",
+               "page isn't working"]
+        hit = next((p for p in ERR if p in h1), None)
+        secs = cd.get("sections")
+        if hit:
+            fails.append(f"scan '{lab}': the capture reads like an error page (h1: \"{cd.get('h1')}\") — re-run it against the live site, not a failed load")
+        elif isinstance(secs, list) and len(secs) == 0:
+            fails.append(f"scan '{lab}': the capture measured zero sections — a blocked or empty page, not a real scan; re-run it")
 
 if "<terms>" in text or "Search terms used:" not in text:
     fails.append("the search-terms line is unfilled — record what you searched (SaaS + structural part, not the customer industry)")
