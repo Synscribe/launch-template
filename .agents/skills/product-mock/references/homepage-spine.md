@@ -100,6 +100,15 @@ Rules for the repeats:
 - **The repeat inherits the section's own evidence**, so it reads as a
   consequence ("Little Rock Recovery started in September → Start billing"),
   not as a floating button.
+- **The action repeats; the sentence does not.** Each banner's line names what
+  the reader has just seen. Read live on 24 Dec 2026: kuote runs three banners
+  with three lines ("See your carrier screens prefilled." after the prefill
+  walkthrough, "Review the work before it goes out." after the benefits, "See
+  Kuote on your own file." at the close); folkfold runs two ("Review your first
+  analysis free." mid-page, "Build your workforce plan from the roles behind
+  it." at the close). A dry run wrote the same offer into its mid-page banner,
+  its getting-started section and its closing banner; a fresh reader named all
+  three as one section said three times.
 - `check-duplicate-links.sh` still applies: repeated CTAs share one
   destination on purpose; two DIFFERENT labels pointing at one page is the
   defect it catches.
@@ -181,7 +190,31 @@ measured 3 Dec 2026) and `library.md`:
 - **10 Pricing** — when there is no public price, the slot becomes *getting
   started*: say what the next step is even when you will not say what it
   costs. Hiding the step is the defect; withholding the price is a choice.
+  **With no price, getting started is not a section of its own: it is the
+  body of the final CTA** (what the first step asks of the buyer, beside the
+  one action). Read live on 24 Dec 2026: of eight sites, only the one with
+  plans to show (littlebird) has a section here; kuote, folkfold, telli,
+  cal.com, 1password, stripe and supabase go from their last content section
+  to the closing banner. A getting-started section followed by a closing
+  banner makes one offer twice.
 - **11 Final CTA** — repeat the value proposition, one action, no new message.
+  It restates the promise of the page; it does not restate the banner or the
+  section directly above it.
+
+Three more repeats the first section read found (24 Dec 2026, a dry run's
+13-section page, a fresh reader given only pictures of the sections). None is
+a slot rule; each is a thing to check when filling the page plan's `adds`
+column:
+- **Two kinds of proof for one claim.** A figures row and a customer quote that
+  both say "it is faster" are one proof shown twice. Stripe and cal.com do run
+  figures and customer stories as separate sections, so the rule is not "merge
+  them": each must prove a different claim, or the quote sits with its figure.
+- **A use-case card that re-explains a product section.** Slot 08 lets a
+  visitor find their situation. A card for an audience whose product already
+  has its own section names the situation and links to it; it does not explain
+  the product again.
+- **A line said twice.** The boundary ("it prepares, your people decide")
+  belongs to the trust slot. It is not also the closing line of a step.
 
 Also measured as present on all three references and absent from kuote: a
 live-chat launcher, and an interactive moment (telli: enter your number, the

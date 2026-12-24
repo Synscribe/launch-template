@@ -55,6 +55,13 @@ reads like the line for another, they are one section: merge them and record
 the merge. The gate fails a row with no `adds` and two rows with the same one.
 It compares wording only, so read the column top to bottom yourself as well.
 
+Four repeats to look for while filling it, all found by the first section read
+(`read-sections.sh`, stage 6) on a page whose plan had passed this gate:
+the same offer in a mid-page banner, a getting-started section and the closing
+banner; a figures row and a quote proving the same claim; a use-case card that
+re-explains a product section; one line closing two sections. The rules are in
+`references/homepage-spine.md`.
+
 This column exists because of one page (an earlier dry run, 24 Dec 2026). The homepage spine
 lists "solution" and "how it works" as two slots. The build filled both. The
 solution section said *read by AI, checked by a person, linked to its source*.
