@@ -42,7 +42,7 @@
   document.querySelectorAll('[data-count]').forEach(function (el) { el.style.minWidth = el.getAttribute('data-count').length + 'ch'; });
 
   /* entrances: arm, then play once when the stage is in view */
-  var players = [].slice.call(document.querySelectorAll('[data-hero="blur"], [data-hero="lines"], [data-hero="chars"], [data-stat]'));
+  var players = [].slice.call(document.querySelectorAll('[data-hero="blur"], [data-hero="lines"], [data-hero="chars"], [data-stat], [data-logos="line"], [data-logos="rule"]'));
   function play(spec) {
     spec.removeAttribute('data-play');
     void spec.offsetWidth;                       // let the armed state paint before it is released
@@ -1148,6 +1148,7 @@
 
   /* 60 — the crowd. Each side is the visible edge of a wheel of cards centred outside the panel: a card at angle a sits at
      RX·cos a, RY·sin a from the centre (the path is taller than it is wide) and is turned by a, so the one passing the middle is level. Scroll turns both wheels. */
+  var CC_RIDE = { ui: [225, 143, 30], pages: [158, 204, 40], logos: [140, 140, 30], photos: [170, 200, 40] };   // width, height, degrees between pieces
   document.querySelectorAll('[data-cta="crowd"]').forEach(function (spec) {
     var stage = spec.querySelector('.stage'), panel = spec.querySelector('.cc'), cards = [].slice.call(spec.querySelectorAll('.cc-card')), raf = 0, on = false, t0 = performance.now();
     function frame(now) {
@@ -1155,18 +1156,24 @@
       var r = stage.getBoundingClientRect(), vh = window.innerHeight, d = (vh / 2 - r.top - r.height / 2) / (r.width / 1440);   // design pixels scrolled past the middle of the window
       var cs = getComputedStyle(panel), k = parseFloat(cs.getPropertyValue('--k')) || 1, W = parseFloat(cs.getPropertyValue('--w')), H = parseFloat(cs.getPropertyValue('--h'));
       var RX = 248 * k, RY = 330 * k, turn = d * 1.17 / RY * 180 / Math.PI + (reduce ? 0 : (now - t0) / 1000 / rate() * 2);
+      var ride = CC_RIDE[panel.getAttribute('data-ride')] || CC_RIDE.ui, n = 360 / ride[2];                              // pieces a wheel: the step keeps the gap along the chain near 30px
       cards.forEach(function (c) {
         var i = +c.style.getPropertyValue('--i'), right = c.getAttribute('data-side') === 'r';
-        var a = ((i * 30 + turn + (right ? 15 : 0)) % 360 + 540) % 360 - 180, rad = a * Math.PI / 180;      // -180 … 180, 0 is level
-        if (Math.abs(a) > 100) { c.style.opacity = 0; return; }
+        var a = ((i * ride[2] + turn + (right ? ride[2] / 2 : 0)) % 360 + 540) % 360 - 180, rad = a * Math.PI / 180;      // -180 … 180, 0 is level
+        if (i >= n || Math.abs(a) > 100) { c.style.opacity = 0; return; }
         var x = -73 * k + RX * Math.cos(rad), y = H / 2 + RY * Math.sin(rad);
         if (right) x = W - x;
         c.style.opacity = 1;
-        c.style.transform = 'translate(' + px(x - 112.5 * k) + ',' + px(y - 71.5 * k) + ') rotate(' + (right ? -a : a).toFixed(2) + 'deg)';
+        c.style.transform = 'translate(' + px(x - ride[0] / 2 * k) + ',' + px(y - ride[1] / 2 * k) + ') rotate(' + (right ? -a : a).toFixed(2) + 'deg)';
       });
       if (on && !reduce) raf = requestAnimationFrame(frame);
     }
     frame(performance.now());
+    spec.querySelectorAll('[data-ride-set]').forEach(function (b) { b.addEventListener('click', function () {
+      panel.setAttribute('data-ride', b.getAttribute('data-ride-set'));
+      spec.querySelectorAll('[data-ride-set]').forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
+      if (!raf) frame(performance.now());
+    }); });
     spec.querySelectorAll('[data-size-set]').forEach(function (b) { b.addEventListener('click', function () { requestAnimationFrame(frame); }); });
     if (reduce) return;
     new IntersectionObserver(function (es) { on = es[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(frame); }, { threshold: 0.02 }).observe(stage);
@@ -1251,5 +1258,66 @@
   });
   document.querySelectorAll('[data-curtain-replay]').forEach(function (b) {
     b.addEventListener('click', function () { b.closest('.spec').__replay = 1; });
+  });
+  /* 65 — one logo at a time comes to full strength, so a row of two or three is never dead */
+  document.querySelectorAll('[data-logos="line"]').forEach(function (spec) {
+    var stage = spec.querySelector('.stage'), at = -1, timer = 0;
+    function step() {
+      var ls = [].filter.call(spec.querySelectorAll('.lg'), function (l) { return l.offsetParent; });
+      ls.forEach(function (l) { l.classList.remove('is-lit'); });
+      at = (at + 1) % ls.length; ls[at].classList.add('is-lit');
+      setTimeout(function () { ls[at] && ls[at].classList.remove('is-lit'); }, 1200 * rate());
+      timer = setTimeout(step, 2500 * rate());
+    }
+    if (reduce) return;
+    new IntersectionObserver(function (es) { clearTimeout(timer); if (es[0].isIntersecting) timer = setTimeout(step, 1800 * rate()); }, { threshold: 0.5 }).observe(stage);
+  });
+  /* 67 — sets of logos change in place: the set on show leaves upward while the next comes up, one logo after another */
+  document.querySelectorAll('[data-logos="swap"]').forEach(function (spec) {
+    var stage = spec.querySelector('.stage'), row = spec.querySelector('.ls-row'), ls = [].slice.call(row.querySelectorAll('.lg')), at = 0, timer = 0, on = false;
+    function per() { return +stage.getAttribute('data-n') || 3; }
+    function lay() {                                   // centre each set of n in the 720px row, 40px apart
+      var n = per();
+      ls.forEach(function (l, i) {
+        var g = Math.floor(i / n), k = i % n, size = Math.min(n, ls.length - g * n), w = size * 116 + (size - 1) * 40;
+        l.style.left = px((720 - w) / 2 + k * 156); l.style.setProperty('--k', k); l.__g = g;
+        l.classList.remove('is-in', 'is-out');
+      });
+      at = 0; ls.forEach(function (l) { if (l.__g === 0) l.classList.add('is-in'); });
+    }
+    function step() {
+      var groups = Math.ceil(ls.length / per()), next = (at + 1) % groups;
+      ls.forEach(function (l) {
+        l.classList.remove('is-in', 'is-out'); void l.offsetWidth;
+        if (l.__g === at) l.classList.add('is-out'); else if (l.__g === next) l.classList.add('is-in');
+      });
+      at = next; timer = setTimeout(step, 2500 * rate());
+    }
+    lay();
+    spec.querySelectorAll('[data-n-set]').forEach(function (b) { b.addEventListener('click', function () { clearTimeout(timer); requestAnimationFrame(function () { lay(); if (on && !reduce) timer = setTimeout(step, 2500 * rate()); }); }); });
+    if (reduce) return;
+    new IntersectionObserver(function (es) { on = es[0].isIntersecting; clearTimeout(timer); if (on) timer = setTimeout(step, 2500 * rate()); }, { threshold: 0.5 }).observe(stage);
+  });
+  document.querySelectorAll('[data-p-set]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var spec = b.closest('.spec');
+      spec.querySelector('.stage').setAttribute('data-photo', b.getAttribute('data-p-set'));
+      spec.querySelectorAll('[data-p-set]').forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
+    });
+  });
+  document.querySelectorAll('[data-c-set]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var spec = b.closest('.spec');
+      spec.querySelector('.stage').setAttribute('data-c', b.getAttribute('data-c-set'));
+      spec.querySelectorAll('[data-c-set]').forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
+    });
+  });
+  /* ---- Logos (65-66): how many logos the client really has ---- */
+  document.querySelectorAll('[data-n-set]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var spec = b.closest('.spec');
+      spec.querySelector('.stage').setAttribute('data-n', b.getAttribute('data-n-set'));
+      spec.querySelectorAll('[data-n-set]').forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
+    });
   });
 })();

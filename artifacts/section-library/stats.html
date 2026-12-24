@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..700&family=Petrona:wght@300..500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="bench.css?v=7">
+<link rel="stylesheet" href="bench.css?v=15">
 </head>
 <body>
 <div class="wrap">
@@ -126,6 +126,78 @@
   <div class="stage"><div class="sb-card sb-a"><small>A figure that leans</small><div class="sb-ball"><b>4×</b></div></div><div class="sb-card sb-b"><small>A figure on a drum</small><div class="sb-drum"><b>88%</b><b>89%</b><b>90%</b><b>91%</b><b>92%</b><b>93%</b><b>94%</b><b>95%</b><b>96%</b><b>97%</b><b>98%</b><b>99%</b></div></div><div class="sb-card sb-c"><small>A figure that ticks up</small><b data-to="1500" data-unit="+">1500+</b></div></div>
 </section>
 
+<div class="group" id="logos">
+  <h2>Logos</h2>
+  <p>Who already uses the product. 65 and 66 are built for the usual case of a few logos. 67 makes a handful look like more. 68 is the sliding row, for a client with eight or more.</p>
+</div>
+
+<!-- 65 -->
+<section class="spec" id="s65" data-logos="line" data-register="inherits" data-flow="proves">
+  <div class="spec__head"><span class="spec__n">65</span><h2 class="spec__name">One quiet line of logos</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">proves</span>
+    <span class="spec__src">measured on littlebird.ai</span><span class="ct-sizes" role="group" aria-label="How many logos"><button class="spec__btn" type="button" data-n-set="2" aria-pressed="false">2</button><button class="spec__btn" type="button" data-n-set="3" aria-pressed="true">3</button><button class="spec__btn" type="button" data-n-set="4" aria-pressed="false">4</button><button class="spec__btn" type="button" data-n-set="6" aria-pressed="false">6</button><button class="spec__btn" type="button" data-n-set="8" aria-pressed="false">8</button></span><button class="spec__btn" type="button" data-replay>Replay</button></div>
+  <p class="spec__note">A small grey line of words, and under it the logos in one centred row. The words fade in, then the logos come up out of a soft blur one after another. After that one logo at a time comes to full strength for a moment, left to right, so the row is never dead. Every logo is drawn in
+  the same single ink at the same strength, so two logos look as deliberate as eight. This is the one to use when the client
+  has two to four names: the row simply gets shorter and stays centred.</p>
+  <ul class="spec__facts"><li>label <b>14px</b>, ink at <b>64%</b></li><li>logos <b>22 to 30px</b> tall, up to <b>120px</b> wide</li>
+    <li>one ink, at <b>42%</b></li><li>gap <b>44px</b></li><li><b>17px</b> between label and row</li><li>row <b>1240px</b> wide at most</li><li>arrive: up <b>20%</b> of their height from a <b>10px</b> blur, <b>800ms</b></li><li>one logo lit every <b>2.5s</b></li></ul>
+  <p class="spec__warn">Only logos the client may show. Recolour each file to the page's ink; do not show them in their own
+  colours. The source row has eight logos and does not move; the shorter rows are ours. The arrival is the one measured on interfere.com's logo strip, with our 70ms step between logos. The lit logo is ours, on the 2.5s beat of Spell's logos-carousel.</p>
+  <div class="stage" data-n="3"><div class="lr"><p class="lr-lab">Used by teams at</p><div class="lr-row"><span class="lg" style="--i:0">Logo</span><span class="lg" style="--i:1">Logo</span><span class="lg" style="--i:2">Logo</span><span class="lg" style="--i:3">Logo</span><span class="lg" style="--i:4">Logo</span><span class="lg" style="--i:5">Logo</span><span class="lg" style="--i:6">Logo</span><span class="lg" style="--i:7">Logo</span></div></div></div>
+</section>
+
+<!-- 66 -->
+<section class="spec" id="s66" data-logos="rule" data-register="inherits" data-flow="proves">
+  <div class="spec__head"><span class="spec__n">66</span><h2 class="spec__name">Logos under a rule, beside a heading</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">proves</span>
+    <span class="spec__src">measured on oreca.com</span><span class="ct-sizes" role="group" aria-label="How many logos"><button class="spec__btn" type="button" data-n-set="3" aria-pressed="true">3, still</button><button class="spec__btn" type="button" data-n-set="5" aria-pressed="false">5, sliding</button><button class="spec__btn" type="button" data-n-set="8" aria-pressed="false">8, sliding</button></span><span class="ct-sizes" role="group" aria-label="Photo"><button class="spec__btn" type="button" data-p-set="off" aria-pressed="true">No photo</button><button class="spec__btn" type="button" data-p-set="on" aria-pressed="false">With photo</button></span><button class="spec__btn" type="button" data-replay>Replay</button></div>
+  <p class="spec__note">Without a photo (the default, ours) the heading, rule and logos start at the left margin and run the full width. With a photo, as on the source: a tall photo on the left, and to its right a two-line heading whose first line starts after a small bracketed
+  tag, then a thin rule with a tick at its left end, then the logos under the rule. With many logos the row slides left at a
+  steady pace and never stops. With five it still slides, spaced wider so no logo shows twice. With three it stands still, spread along the rule. On arrival the rule draws from its tick to the right and the logos come up out of a blur along it.</p>
+  <ul class="spec__facts"><li>band <b>282px</b> tall</li><li>photo <b>212 × 283</b></li><li>heading <b>54 / 59px</b>, weight 600</li>
+    <li>rule from <b>260px</b> to the right margin</li><li>logo boxes <b>120 × 68</b>, <b>64px</b> apart</li><li>slides <b>120px a second</b>, linear</li><li>does <b>not</b> pause on hover</li><li>arrive: up <b>20%</b> from a <b>10px</b> blur, <b>800ms</b></li></ul>
+  <p class="spec__warn">The still layout for three logos is ours. With five the logos are spread so one set fills the row exactly and each logo is on screen once as it slides (spacing ours, pace measured), and so is the rule drawing in (800ms). The logos' arrival is interfere.com's, measured; the source always slides because it has 78. The source
+  shows a small pause button at the pointer; that is not built. The photo is a slot for the client's own picture; use "With photo" only when the client has one.</p>
+  <div class="stage" data-n="3" data-photo="off"><div class="lo">
+    <div class="lo-photo">Client photo</div>
+    <h3 class="lo-h"><span class="lo-tag">[Partners]</span>Trusted by the teams<br>who built it with us.</h3>
+    <div class="lo-rule"></div>
+    <div class="lo-track"><div class="lo-run"><div class="lo-set"><span class="lg" style="--i:0">Logo</span><span class="lg" style="--i:1">Logo</span><span class="lg" style="--i:2">Logo</span><span class="lg" style="--i:3">Logo</span><span class="lg" style="--i:4">Logo</span><span class="lg" style="--i:5">Logo</span><span class="lg" style="--i:6">Logo</span><span class="lg" style="--i:7">Logo</span></div><div class="lo-set" aria-hidden="true"><span class="lg" style="--i:0">Logo</span><span class="lg" style="--i:1">Logo</span><span class="lg" style="--i:2">Logo</span><span class="lg" style="--i:3">Logo</span><span class="lg" style="--i:4">Logo</span><span class="lg" style="--i:5">Logo</span><span class="lg" style="--i:6">Logo</span><span class="lg" style="--i:7">Logo</span></div></div></div>
+  </div></div>
+</section>
+
+<!-- 67 -->
+<section class="spec" id="s67" data-logos="swap" data-register="inherits" data-flow="proves">
+  <div class="spec__head"><span class="spec__n">67</span><h2 class="spec__name">A few logos that change in place</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">proves</span>
+    <span class="spec__src">values from Spell UI logos-carousel (MIT)</span><span class="ct-sizes" role="group" aria-label="How many show at once"><button class="spec__btn" type="button" data-n-set="2" aria-pressed="false">2 at a time</button><button class="spec__btn" type="button" data-n-set="3" aria-pressed="true">3 at a time</button><button class="spec__btn" type="button" data-n-set="4" aria-pressed="false">4 at a time</button></span></div>
+  <p class="spec__note">The row holds a few logos and never gets wider. Every two and a half seconds the set leaves upward into a
+  soft blur, one logo after another, while the next set comes up from below in the same order. Six logos shown three at a time
+  read as a longer list than six in a row, and the page keeps its quiet width.</p>
+  <ul class="spec__facts"><li>new set every <b>2500ms</b></li><li>each logo <b>600ms</b>, ease</li><li><b>140ms</b> between logos</li>
+    <li>travel <b>40px</b>, blur <b>4px</b></li><li>first change after <b>500ms</b></li><li>gap <b>40px</b>, row <b>720px</b> at most</li></ul>
+  <p class="spec__warn">Needs at least two full sets, so four logos or more. With two or three logos use 65. Timings are the
+  component's defaults, read from its published source; the label above the row is ours.</p>
+  <div class="stage" data-n="3"><div class="lr"><p class="lr-lab">Used by teams at</p><div class="ls-row"><span class="lg" style="--i:0">Logo 1</span><span class="lg" style="--i:1">Logo 2</span><span class="lg" style="--i:2">Logo 3</span><span class="lg" style="--i:3">Logo 4</span><span class="lg" style="--i:4">Logo 5</span><span class="lg" style="--i:5">Logo 6</span><span class="lg" style="--i:6">Logo 7</span><span class="lg" style="--i:7">Logo 8</span></div></div></div>
+</section>
+
+<!-- 68 -->
+<section class="spec" id="s68" data-logos="marquee" data-register="inherits" data-flow="proves">
+  <div class="spec__head"><span class="spec__n">68</span><h2 class="spec__name">The endless row</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">proves</span>
+    <span class="spec__src">values from Spell UI marquee (MIT) and interfere.com</span><span class="ct-sizes" role="group" aria-label="How many logos"><button class="spec__btn" type="button" data-c-set="2" aria-pressed="false">2 logos</button><button class="spec__btn" type="button" data-c-set="3" aria-pressed="false">3 logos</button><button class="spec__btn" type="button" data-c-set="8" aria-pressed="true">8 logos</button></span><span class="ct-sizes" role="group" aria-label="Loop time"><button class="spec__btn" type="button" data-n-set="20" aria-pressed="true">20s a loop</button><button class="spec__btn" type="button" data-n-set="30" aria-pressed="false">30s a loop</button></span></div>
+  <p class="spec__note">The plain sliding row: the logos pass from right to left at one steady speed and the row has no start or
+  end. Both edges fade out so logos appear and leave softly instead of being cut. The pointer does not stop it.</p>
+  <ul class="spec__facts"><li>one loop <b>20s</b> (Spell) or <b>30s</b> (interfere.com), linear</li><li>edges fade over <b>10%</b> of the width each side</li>
+    <li>the list is drawn <b>twice</b> and moves by half its length</li><li>no pause on hover</li></ul>
+  <p class="spec__warn">With two or three logos the window narrows to fit one set exactly, so each logo is on screen once:
+  a logo leaves through the left fade as its copy enters through the right one. The pace stays the same, so the loop is
+  shorter. The narrow window, the gap and the logo size are ours.</p>
+  <div class="stage" data-n="20" data-c="8"><div class="lr"><p class="lr-lab">Used by teams at</p><div class="lm"><div class="lm-run"><div class="lm-set"><span class="lg" style="--i:0">Logo</span><span class="lg" style="--i:1">Logo</span><span class="lg" style="--i:2">Logo</span><span class="lg" style="--i:3">Logo</span><span class="lg" style="--i:4">Logo</span><span class="lg" style="--i:5">Logo</span><span class="lg" style="--i:6">Logo</span><span class="lg" style="--i:7">Logo</span></div><div class="lm-set" aria-hidden="true"><span class="lg" style="--i:0">Logo</span><span class="lg" style="--i:1">Logo</span><span class="lg" style="--i:2">Logo</span><span class="lg" style="--i:3">Logo</span><span class="lg" style="--i:4">Logo</span><span class="lg" style="--i:5">Logo</span><span class="lg" style="--i:6">Logo</span><span class="lg" style="--i:7">Logo</span></div></div></div></div></div>
+</section>
+
+
+
 </main>
 
 <section class="prov">
@@ -144,6 +216,12 @@
       <tr><td>Stat column entrance</td><td>8px, 340ms cubic-bezier(.22,1,.36,1), delay 40 + 70 × n ms; fires at 35% in view on the source</td><td>aside.com, benchmark rows. Fired at 50% here to match the count</td></tr>
       <tr><td>Stat figures and labels</td><td>10 hrs, 3 min, &gt;90%</td><td>trykuote.com, read on 22 Dec 2026</td></tr>
       <tr><td>Stat bento</td><td>cards 453 × 327, radius 26.3px, gaps 23px; ball 229px with a 20px-blur twin, follows the pointer by 8% of its x offset and 5% of y with a 0.5s power3 ease, springs back in 1.5s elastic; drum of 12 figures in a 156px face, neighbours tilted 12° each and scaled .93 / .80 / .63, rolls once at "top 90%"; count from 80% of the value in 12 steps over 1.5s</td><td>ethiack.com (ball, drum) and hazel.ai (count). <b>The drum's roll time and the ball's idle drift are ours</b></td></tr>
+      <tr><td>Logo line</td><td>label 14px at 64% ink; eight logos 22 to 30px tall and 52 to 120px wide, about 44px apart, in a 1240px row 17px under the label; every logo forced to black at 42% opacity; no motion, no hover</td><td>littlebird.ai, read on 24 Dec 2026. Rows of two to six are ours</td></tr>
+      <tr><td>Logos under a rule</td><td>band 282px on rgb(238,238,238); photo 212 × 283; heading 54/59.4px weight 600, letter-spacing −1.62px, at x 490, first line indented behind a mono tag; logo track x 260 to 1416, 175px below the band's top; boxes 120 × 68 at a 184px pitch; 455px in 3.795s = 120px a second, linear; same speed with the pointer on it</td><td>oreca.com, read on 24 Dec 2026. Rule position read off a still (about 150px below the top). The still layout for few logos is ours</td></tr>
+      <tr><td>Logos arriving</td><td>translateY(20%) + blur(10px) + opacity 0 → settled, 800ms cubic-bezier(.25,.1,.25,1); the source waits 1s and brings the strip in as one</td><td>interfere.com, logo strip. The 70ms step between logos is ours (aside.com's column step); the 1s wait is cut to 150ms</td></tr>
+      <tr><td>Logo line, the lit logo</td><td>one logo to full strength for 1.2s, the next 2.5s later</td><td><b>Ours.</b> The 2.5s beat is the default interval of Spell UI's logos-carousel (MIT)</td></tr>
+      <tr><td>Logos changing in place</td><td>enter translateY(40px) + blur(4px) + opacity 0 → settled; exit the same upward; 600ms ease, 0.14s between logos, a new set every 2500ms, first change after 500ms; row max 720px, gap 40px</td><td>Spell UI logos-carousel, defaults read from spell.sh/r/logos-carousel.json on 24 Dec 2026 (MIT)</td></tr>
+      <tr><td>Endless row</td><td>list drawn twice, translateX 0 → −50%, 20s linear infinite; mask fades 10% at each side; pauseOnHover false</td><td>Spell UI marquee, defaults read from spell.sh/r/marquee.json (MIT). 30s and no pause on hover also measured on interfere.com</td></tr>
       <tr><td>Play button</td><td>2.2s a hand-over</td><td>Bench control only. On a real page the scroll is the clock</td></tr>
       <tr><td>Page copy, colours, type, the striped product slot</td><td>—</td><td>Bench chrome. A client build takes all of it from its design book</td></tr>
     </tbody>
@@ -151,6 +229,6 @@
 </section>
 
 </div>
-<script src="bench.js?v=6"></script>
+<script src="bench.js?v=12"></script>
 </body>
 </html>

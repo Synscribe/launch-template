@@ -1256,6 +1256,21 @@ a { color: inherit; }
 .stage .cc-card small { font-size: calc(10.5 * var(--k) * var(--u)); letter-spacing: .08em; text-transform: uppercase; opacity: .65; }
 .stage .cc-card b { font-size: calc(21 * var(--k) * var(--u)); font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; }
 .stage .cc-card em { font-size: calc(11.5 * var(--k) * var(--u)); font-style: normal; opacity: .7; }
+/* 60 — what rides the chain is a slot: UI pieces (the source's cards, without the bank-card chip), pages, logo tiles, photos */
+.cc { --cw: 225; --ch: 143; }
+.cc[data-ride="pages"] { --cw: 158; --ch: 204; } .cc[data-ride="logos"] { --cw: 140; --ch: 140; } .cc[data-ride="photos"] { --cw: 170; --ch: 200; }
+.cc .cc-card { width: calc(var(--cw) * var(--k) * var(--u)); height: calc(var(--ch) * var(--k) * var(--u)); }
+.cc .cc-chip { height: 0; opacity: 0; }
+.cc[data-ride="pages"] .cc-card { border-radius: calc(6 * var(--k) * var(--u)); background: #fbfaf6; padding: calc(14 * var(--k) * var(--u)); gap: calc(5 * var(--k) * var(--u)); justify-content: flex-start; }
+.cc[data-ride="pages"] .cc-chip, .cc[data-ride="pages"] .cc-card em { display: none; }
+.stage .cc[data-ride="pages"] .cc-card b { font-size: calc(14 * var(--k) * var(--u)); padding-bottom: calc(8 * var(--k) * var(--u)); }
+.cc[data-ride="pages"] .cc-card::after { content: ""; flex: 1; background: repeating-linear-gradient(to bottom, rgba(23,48,28,.16) 0 calc(3 * var(--k) * var(--u)), transparent calc(3 * var(--k) * var(--u)) calc(13 * var(--k) * var(--u))); -webkit-mask-image: linear-gradient(90deg, #000 78%, transparent 78%); mask-image: linear-gradient(90deg, #000 78%, transparent 78%); }
+.cc[data-ride="logos"] .cc-card, .cc[data-ride="photos"] .cc-card { padding: 0; align-items: center; justify-content: center; box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) calc(-12 * var(--u)) rgba(23,48,28,.35);
+  background: repeating-linear-gradient(135deg, #f7f5ef 0 calc(9 * var(--k) * var(--u)), #ece9df calc(9 * var(--k) * var(--u)) calc(18 * var(--k) * var(--u))); }
+.cc[data-ride="logos"] .cc-card { border-radius: calc(30 * var(--k) * var(--u)); } .cc[data-ride="photos"] .cc-card { border-radius: calc(12 * var(--k) * var(--u)); }
+.cc[data-ride="logos"] .cc-card > *, .cc[data-ride="photos"] .cc-card > * { display: none; }
+.cc[data-ride="logos"] .cc-card::after, .cc[data-ride="photos"] .cc-card::after { content: "Logo"; font-size: calc(12 * var(--k) * var(--u)); letter-spacing: .06em; color: #8d897c; }
+.cc[data-ride="photos"] .cc-card::after { content: "Client photo"; }
 @media (prefers-reduced-motion: reduce) {
   .ce-track, .ce-lab b, .cw-disc, .cw-hub, .cw-cap span, .cw-cap i { transition: none !important; }
 }
@@ -1325,3 +1340,75 @@ a { color: inherit; }
 /* ---------- PICKING TAGS: register and flow, shown so the board stays a picture ---------- */
 .spec__tag { font-size: 11px; line-height: 1; padding: 4px 8px; border-radius: 999px; color: var(--ink-2, var(--ink-3)); background: color-mix(in srgb, currentColor 9%, transparent); white-space: nowrap; }
 .spec__tag[data-k="flow"] { background: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 28%, transparent); }
+
+/* ---------- LOGOS (65-66) ---------- */
+[data-logos] .stage { aspect-ratio: 1440 / var(--sh, 300); }
+.stage .lg { flex: none; display: grid; place-items: center; width: calc(116 * var(--u)); height: calc(26 * var(--u)); font-size: calc(10 * var(--u)); letter-spacing: .06em; color: rgba(27,28,21,.5);
+  background: repeating-linear-gradient(135deg, rgba(27,28,21,.10) 0 calc(5 * var(--u)), rgba(27,28,21,.04) calc(5 * var(--u)) calc(10 * var(--u))); }
+[data-n="2"] .lg:nth-child(n+3), [data-n="3"] .lg:nth-child(n+4), [data-n="4"] .lg:nth-child(n+5), [data-n="5"] .lg:nth-child(n+6), [data-n="6"] .lg:nth-child(n+7) { display: none; }
+/* 65 — one quiet line (littlebird.ai) */
+[data-logos="line"] .stage { background: #fffaeb; }
+.lr { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.stage .lr-lab { margin: 0 0 calc(17 * var(--u)); font-size: calc(14 * var(--u)); color: rgba(27,28,21,.64); }
+.lr-row { display: flex; align-items: center; justify-content: center; gap: calc(44 * var(--u)); max-width: calc(1240 * var(--u)); }
+.lr-row .lg:nth-child(3n) { width: calc(84 * var(--u)); height: calc(22 * var(--u)); } .lr-row .lg:nth-child(3n+2) { height: calc(30 * var(--u)); }
+/* 66 — logos under a rule, beside a heading (oreca.com) */
+[data-logos="rule"] .stage { --sh: 400; background: #eee; color: #0b233e; }
+.lo { position: absolute; left: 0; right: 0; top: calc(59 * var(--u)); height: calc(282 * var(--u)); }
+.stage .lo-photo { position: absolute; left: calc(24 * var(--u)); top: 0; width: calc(212 * var(--u)); height: calc(283 * var(--u)); border-radius: calc(4 * var(--u)); display: grid; place-items: center; font-size: calc(12 * var(--u)); color: #7d8794;
+  background: repeating-linear-gradient(135deg, #dcdfe3 0 calc(12 * var(--u)), #d2d6db calc(12 * var(--u)) calc(24 * var(--u))); }
+.stage .lo-h { position: absolute; left: calc(490 * var(--u)); top: 0; width: calc(926 * var(--u)); margin: 0; font-size: calc(54 * var(--u)); line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; text-indent: calc(235 * var(--u)); }
+.stage .lo-tag { position: absolute; left: 0; top: calc(40 * var(--u)); text-indent: 0; font: 500 calc(12 * var(--u)) / 1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .04em; text-transform: uppercase; }
+.lo-rule { position: absolute; left: calc(260 * var(--u)); right: calc(24 * var(--u)); top: calc(150 * var(--u)); height: 1px; background: #9a9da3; }
+.lo-rule::before { content: ""; position: absolute; left: 0; bottom: 0; width: 1px; height: calc(10 * var(--u)); background: #9a9da3; }
+.lo-track { position: absolute; left: calc(260 * var(--u)); width: calc(1156 * var(--u)); top: calc(175 * var(--u)); height: calc(68 * var(--u)); overflow: hidden; }
+.lo-run { display: flex; width: max-content; height: 100%; animation: lo-slide calc(12.267s * var(--speed)) linear infinite; }      /* 8 × 184px at 120px a second */
+.lo-track .lo-run { gap: 0; }      /* an older specimen shares the class and sets a gap, which made the loop jump 20px */
+.lo-set { display: flex; align-items: center; }
+.lo-set .lg { width: calc(120 * var(--u)); height: calc(40 * var(--u)); margin-right: calc(64 * var(--u)); color: rgba(11,35,62,.6); }
+/* 66 without a photo (ours): everything starts at the left margin */
+[data-photo="off"] .lo-photo { display: none; }
+.stage[data-photo="off"] .lo-h { left: calc(24 * var(--u)); width: calc(1392 * var(--u)); }
+[data-photo="off"] .lo-rule { left: calc(24 * var(--u)); }
+[data-photo="off"] .lo-track { left: calc(24 * var(--u)); width: calc(1392 * var(--u)); }
+@keyframes lo-slide { to { transform: translateX(-50%); } }
+[data-n="3"] .lo-run { animation: none; width: 100%; }
+[data-n="3"] .lo-set { width: 100%; justify-content: space-around; } [data-n="3"] .lo-set + .lo-set { display: none; }
+[data-n="3"] .lo-set .lg, [data-n="5"] .lo-set .lg { margin-right: 0; }
+/* five (ours): one set is exactly the row wide, so each logo is on screen once; durations keep 120px a second */
+[data-n="5"] .lo-run { width: 200%; animation-duration: calc(9.633s * var(--speed)); }
+[data-n="5"][data-photo="off"] .lo-run { animation-duration: calc(11.6s * var(--speed)); }
+[data-n="5"] .lo-set { width: 50%; justify-content: space-around; }
+@media (prefers-reduced-motion: reduce) { .lo-run { animation: none; } }
+/* 65-66 — arrival (interfere.com) and the lit logo (ours) */
+[data-logos] .lg { opacity: .6; transition: opacity calc(800ms * var(--speed)) cubic-bezier(.25,.1,.25,1), transform calc(800ms * var(--speed)) cubic-bezier(.25,.1,.25,1), filter calc(800ms * var(--speed)) cubic-bezier(.25,.1,.25,1); transition-delay: calc((150ms + var(--i) * 70ms) * var(--speed)); }
+[data-logos][data-armed]:not([data-play]) .lg { opacity: 0; transform: translateY(20%); filter: blur(calc(10 * var(--u))); transition: none; }
+[data-logos] .lr-lab, [data-logos] .lo-h, [data-logos] .lo-photo { transition: opacity calc(600ms * var(--speed)) ease; }
+[data-logos][data-armed]:not([data-play]) .lr-lab, [data-logos][data-armed]:not([data-play]) .lo-h, [data-logos][data-armed]:not([data-play]) .lo-photo { opacity: 0; transition: none; }
+.lo-rule { transform-origin: 0 50%; transition: transform calc(800ms * var(--speed)) cubic-bezier(.25,.1,.25,1); }
+[data-logos][data-armed]:not([data-play]) .lo-rule { transform: scaleX(0); transition: none; }
+[data-logos="line"] .lg.is-lit { opacity: 1; transition: opacity calc(500ms * var(--speed)) ease; transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) { [data-logos] .lg, .lo-rule, [data-logos] .lr-lab, [data-logos] .lo-h, [data-logos] .lo-photo { transition: none !important; } }
+/* 67 — a few logos that change in place (Spell UI logos-carousel) */
+.ls-row { position: relative; width: calc(720 * var(--u)); height: calc(30 * var(--u)); }
+.ls-row .lg { position: absolute; top: 50%; left: 0; margin-top: calc(-13 * var(--u)); opacity: 0; transition: none; }
+.ls-row .lg.is-in { animation: ls-in calc(600ms * var(--speed)) ease both; animation-delay: calc(var(--k) * 140ms * var(--speed)); }
+.ls-row .lg.is-out { animation: ls-out calc(600ms * var(--speed)) ease both; animation-delay: calc(var(--k) * 140ms * var(--speed)); }
+@keyframes ls-in { from { transform: translateY(calc(40 * var(--u))); filter: blur(calc(4 * var(--u))); opacity: 0; } to { transform: none; filter: blur(0); opacity: .6; } }
+@keyframes ls-out { from { transform: none; filter: blur(0); opacity: .6; } to { transform: translateY(calc(-40 * var(--u))); filter: blur(calc(4 * var(--u))); opacity: 0; } }
+[data-logos="swap"] .stage .lg, [data-logos="marquee"] .stage .lg { display: grid; }
+/* 68 — the endless row (Spell UI marquee) */
+.lm { width: calc(1240 * var(--u)); overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%); }
+.lm-run { display: flex; width: max-content; animation: lo-slide calc(20s * var(--speed)) linear infinite; }
+.lm-run { --loop: 20s; --frac: 1; animation-duration: calc(var(--loop) * var(--frac) * var(--speed)); }
+[data-n="30"] .lm-run { --loop: 30s; }
+/* two or three logos: the window is one set wide, so no logo shows twice; --frac keeps the 8-logo pace (set width / 1437) */
+[data-c="2"] .lm, [data-c="3"] .lm { margin-inline: auto; -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%); }
+[data-c="2"] .lm { width: calc(440 * var(--u)); } [data-c="2"] .lm-run { --frac: .306; }
+[data-c="3"] .lm { width: calc(660 * var(--u)); } [data-c="3"] .lm-run { --frac: .459; }
+[data-c="2"] .lm-set .lg, [data-c="3"] .lm-set .lg { width: calc(100 * var(--u)); margin: 0 calc(60 * var(--u)); }
+[data-c="2"] .lm-set .lg:nth-child(n+3), [data-c="3"] .lm-set .lg:nth-child(n+4) { display: none; }
+.lm-set { display: flex; align-items: center; } .lm-set .lg { margin-right: calc(64 * var(--u)); opacity: .6; }
+@media (prefers-reduced-motion: reduce) { .lm-run { animation: none; } .ls-row .lg.is-in { animation: none; opacity: .6; } }
+[data-logos="swap"] .stage .lr-lab { margin-bottom: calc(34 * var(--u)); }      /* room for a logo to leave upward without crossing the words */
+
