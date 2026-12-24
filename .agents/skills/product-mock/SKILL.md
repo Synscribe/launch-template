@@ -458,6 +458,19 @@ references are.
    carry-family (illustration / photo / product-UI / type), ground, inks, type and
    vocabulary — run through every slot. **So the directions differ by look and
    paint, and share structure by design.**
+   **Narrow the bench by job + flow, not by mood.** Each specimen carries two
+   picking tags: `data-flow` (how the section hands to the next — opens / continues
+   / breaks / proves / summarizes / any) and `data-register`. For a slot, filter by
+   its **job** (which bench page it lives on — hero, stats, how, features, cta,
+   seams) and the **flow** your `page-plan.md` calls for at that seam, then by
+   content fit (step count, feature count, how many logos). That lands 2–3
+   candidates; pick one, name the alternates, founder vetoes. **Register is NOT a
+   bench filter.** A motion or layout reads calm or bold from the GROUND under it,
+   so almost every specimen is tagged `data-register="inherits"`. Register is set
+   once — at the ground + palette (Stage 3): pick the ground from the `surfaces`
+   page by register, and every section above inherits that mood. Only a specimen
+   whose texture, scale, or a supplied photo fixes its mood regardless of colour
+   carries a real register, and those are the only ones register narrows.
    **BUT vary the HERO layout across the directions — pluck a DIFFERENT hero
    specimen from the bench for each** (centred, split, asymmetric, full-bleed), not
    the default "centred text, product below" three times. The full spine stays

@@ -20,6 +20,7 @@ artifacts/*
 !artifacts/gap-variations/
 !artifacts/micro-ui-library/
 !artifacts/nav-library/
+!artifacts/section-library/
 # but not generated scratch inside them: verifier screenshots and bench lockfiles
 artifacts/footer-library/_verify/shots/
 artifacts/*/package-lock.json

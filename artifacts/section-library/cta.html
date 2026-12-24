@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CTA bench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..700&family=Petrona:wght@300..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bench.css?v=7">
+</head>
+<body>
+<div class="wrap">
+<nav class="benchnav" aria-label="Benches"><a href="index.html">All benches</a><a href="hero.html">Hero</a><a href="seams.html">Seams</a><a href="stats.html">Stats</a><a href="how.html">How it works</a><a href="features.html">Features</a><a href="surfaces.html">Surfaces</a><a href="cta.html" aria-current="page">CTA</a></nav>
+<header class="masthead">
+  <h1>CTA bench</h1>
+  <p>Banners that ask for the demo. Every one keeps the shape we already ship on trykuote.com and folkfold.com: a rounded banner inside the page width, a headline, one line, one button, and the whole banner is the link. What changes is what happens inside it. Each has two sizes, one to drop between two sections and one for the end of the page.</p>
+</header>
+
+<div class="controls">
+  <label>Speed <input id="speed" type="range" min="0.25" max="3" step="0.25" value="1"><output id="speedOut">1×</output></label>
+  <button id="replayAll" type="button">Replay all</button>
+  <span>Use the Mid-page and Closing buttons on each specimen to see both sizes.</span>
+</div>
+
+<main>
+
+<div class="group" id="cta">
+  <h2>Demo banners</h2>
+  <p>One per page as the closing banner. The same one, in its smaller size, may repeat once mid-page after the walkthrough. The grey bars above and below each banner stand for the sections around it.</p>
+</div>
+
+<!-- 58 -->
+<section class="spec" id="s58" data-cta="edge" data-register="inherits" data-flow="summarizes">
+  <div class="spec__head"><span class="spec__n">58</span><h2 class="spec__name">The button is the bottom edge</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">summarizes</span>
+    <span class="spec__src">measured on effortel.com</span><span class="ct-sizes" role="group" aria-label="Where it sits"><button class="spec__btn" type="button" data-size-set="mid" aria-pressed="true">Mid-page</button><button class="spec__btn" type="button" data-size-set="close" aria-pressed="false">Closing</button></span></div>
+  <p class="spec__note">The banner has no small button. Its whole bottom edge is the button: a wide dark bar with the label, and a square
+  with an arrow at the right end. On hover the bar slides right by one square. The arrow leaves on the right, a second arrow
+  arrives on the left, and the label's letters spread a little as it moves. Move the pointer over the banner to see it.</p>
+  <ul class="spec__facts"><li>slide <b>102px</b> in <b>700ms</b></li><li><b>cubic-bezier(.602,-.005,0,.995)</b></li><li>banner <b>980 × 394</b>, radius <b>24</b>, inset <b>4</b></li>
+    <li>bar <b>98</b> tall, radius <b>20</b>; square <b>98</b></li><li>heading <b>48/53</b>, line <b>290</b> wide</li></ul>
+  <p class="spec__warn">Nothing moves on a phone, because there is no hover. The banner must read as a button while still, which is why the bar is dark and full width. The mid-page size is our own scaling of the measured one. The letter spread on hover is estimated from the label's width (191 to 229px).</p>
+  <div class="stage" data-size="mid">
+    <div class="ct-page"><div class="ct-stub ct-stub--above" aria-hidden="true"><i></i><i></i><i></i></div>
+      <a class="ce" href="#">
+        <div class="ce-text"><h3 class="ce-h">See it run on your own file.</h3><p class="ce-p">Bring one client file to a 30-minute call. We set it up with you, and you watch it do the work.</p></div>
+        <div class="ce-row"><div class="ce-track"><span class="ce-ico" aria-hidden="true"><svg viewBox="0 0 31 31" fill="none" aria-hidden="true"><path d="M4 15.5h21M16 6l9.5 9.5L16 25" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ce-lab"><b>Book a demo</b></span><span class="ce-ico" aria-hidden="true"><svg viewBox="0 0 31 31" fill="none" aria-hidden="true"><path d="M4 15.5h21M16 6l9.5 9.5L16 25" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+      </a><div class="ct-stub ct-stub--below" aria-hidden="true"><b class="ct-next"></b><i></i><i></i><div class="ct-foot"><b></b><i></i><i></i><i></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 59 -->
+<section class="spec" id="s59" data-cta="wheel" data-register="inherits" data-flow="summarizes">
+  <div class="spec__head"><span class="spec__n">59</span><h2 class="spec__name">A wheel of tools steps round beside the copy</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">summarizes</span>
+    <span class="spec__src">measured from a recording of antimetal.com</span><span class="ct-sizes" role="group" aria-label="Where it sits"><button class="spec__btn" type="button" data-size-set="mid" aria-pressed="true">Mid-page</button><button class="spec__btn" type="button" data-size-set="close" aria-pressed="false">Closing</button></span></div>
+  <p class="spec__note">Copy and the button sit on the left. On the right the product's mark sits in the middle of a wheel of tool
+  logos. Every two seconds the wheel steps one place: the next tool arrives at the front, full size and full strength, and the
+  others shrink and fade as they wind away along a spiral. A line under the button names the tool that has just connected.
+  The banner's edge crops the wheel.</p>
+  <ul class="spec__facts"><li>one step every <b>2.2s</b></li><li>the move takes <b>about 350ms</b>, with a small overshoot</li><li>front slot <b>213px</b> from the mark</li>
+    <li>next slots at <b>47°, 76°, 100°, 119°, 137°</b></li><li>radius grows <b>238, 293, 354, 399, 442px</b></li><li>discs <b>138px</b> at the front</li></ul>
+  <p class="spec__warn">The source section is no longer on the live site, so this was measured from a screen recording at 30 frames a second, not from the page. Positions are good to a few pixels; the overshoot curve, the fade of each slot and the caption swap are set by eye. The two-letter discs are slots: a client build puts real tool logos there, and only tools the product really connects to.</p>
+  <div class="stage" data-size="mid">
+    <div class="ct-page"><div class="ct-stub ct-stub--above" aria-hidden="true"><i></i><i></i><i></i></div>
+      <a class="cw" href="#">
+        <div class="cw-copy"><p class="cw-eyebrow">Works with your tools</p><h3 class="cw-h">Connect what you already use.</h3><p class="cw-p">Nothing to move and nothing to retype. See it on your own stack.</p>
+          <span class="cw-btn">Book a demo</span><p class="cw-cap" aria-live="off"><i></i><span>Connected your mail</span></p></div>
+        <div class="cw-wheel" aria-hidden="true"><div class="cw-hub"><b></b></div><i class="cw-disc" data-tool="your mail" style="--hue:#c9573a"><b>ML</b></i><i class="cw-disc" data-tool="your calendar" style="--hue:#3d6fd1"><b>CA</b></i><i class="cw-disc" data-tool="your CRM" style="--hue:#2f8f6b"><b>CR</b></i><i class="cw-disc" data-tool="your drive" style="--hue:#c79a2b"><b>DR</b></i><i class="cw-disc" data-tool="your team chat" style="--hue:#7a4fc4"><b>CH</b></i><i class="cw-disc" data-tool="your forms" style="--hue:#c2477f"><b>FM</b></i><i class="cw-disc" data-tool="your billing" style="--hue:#2a8ea3"><b>BL</b></i><i class="cw-disc" data-tool="your documents" style="--hue:#5a6b2f"><b>DC</b></i><i class="cw-disc" data-tool="your sheets" style="--hue:#3c8a3a"><b>SH</b></i><i class="cw-disc" data-tool="your phone system" style="--hue:#b0552a"><b>PH</b></i><i class="cw-disc" data-tool="your client portal" style="--hue:#4a5bb5"><b>PT</b></i><i class="cw-disc" data-tool="your e-sign tool" style="--hue:#8a3f3f"><b>SG</b></i></div>
+      </a><div class="ct-stub ct-stub--below" aria-hidden="true"><b class="ct-next"></b><i></i><i></i><div class="ct-foot"><b></b><i></i><i></i><i></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 60 -->
+<section class="spec" id="s60" data-cta="crowd" data-register="inherits" data-flow="summarizes">
+  <div class="spec__head"><span class="spec__n">60</span><h2 class="spec__name">Product cards crowd in from both edges</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">summarizes</span>
+    <span class="spec__src">measured from a recording of inkgames.com/inkpay</span><span class="ct-sizes" role="group" aria-label="Where it sits"><button class="spec__btn" type="button" data-size-set="mid" aria-pressed="true">Mid-page</button><button class="spec__btn" type="button" data-size-set="close" aria-pressed="false">Closing</button></span></div>
+  <p class="spec__note">A coloured panel with the headline and one button in the middle. Down each side runs a neat chain of the
+  product's own cards, one after another with no overlap. Each chain is the visible edge of a large wheel whose centre is
+  outside the panel, so every card is turned 30° more than the one above it and sits level as it passes the middle. As the
+  page scrolls, both wheels turn and the cards travel down the panel. Scroll this page to see it.</p>
+  <ul class="spec__facts"><li>panel <b>1406 × 641</b> at 1440 wide</li><li>cards <b>225 × 143</b>, <b>30°</b> apart</li><li>path <b>248px</b> wide, <b>330px</b> tall, centre <b>73px</b> outside the edge</li>
+    <li>cards travel <b>1.17px</b> for each 1px scrolled</li><li>heading <b>69px</b>, two lines, centred</li></ul>
+  <p class="spec__warn">The source page has been taken down, so this was measured from a screen recording: card centres and angles were read off two frames at known scroll positions and fitted to an oval, good to about 20px. The slow turn while the page is still is ours, so the banner is alive without scrolling. The source cards are credit cards; ours are slots for small pieces of the client's real product UI. The 24px corner is our house radius, not the source's.</p>
+  <div class="stage" data-size="mid">
+    <div class="ct-page"><div class="ct-stub ct-stub--above" aria-hidden="true"><i></i><i></i><i></i></div>
+      <a class="cc" href="#">
+        <div class="cc-cards" aria-hidden="true"><div class="cc-card" data-side="l" style="--i:0"><span class="cc-chip"></span><small>Quote ready</small><b>3 carriers</b><em>compared side by side</em></div><div class="cc-card" data-side="l" style="--i:1"><span class="cc-chip"></span><small>Client file</small><b>12 documents</b><em>read and sourced</em></div><div class="cc-card" data-side="l" style="--i:2"><span class="cc-chip"></span><small>Portal prefill</small><b>41 fields</b><em>filled, 2 to review</em></div><div class="cc-card" data-side="l" style="--i:3"><span class="cc-chip"></span><small>Reply draft</small><b>Ready to send</b><em>waiting for your check</em></div><div class="cc-card" data-side="l" style="--i:4"><span class="cc-chip"></span><small>Renewal</small><b>Due in 30 days</b><em>file already prepared</em></div><div class="cc-card" data-side="l" style="--i:5"><span class="cc-chip"></span><small>Application</small><b>ACORD 125</b><em>prefilled from the file</em></div><div class="cc-card" data-side="l" style="--i:6"><span class="cc-chip"></span><small>Review</small><b>2 fields</b><em>need a second look</em></div><div class="cc-card" data-side="l" style="--i:7"><span class="cc-chip"></span><small>Comparison</small><b>Offer B</b><em>lowest for this cover</em></div><div class="cc-card" data-side="l" style="--i:8"><span class="cc-chip"></span><small>Inbox</small><b>4 new files</b><em>sorted by client</em></div><div class="cc-card" data-side="l" style="--i:9"><span class="cc-chip"></span><small>Sent</small><b>Today, 9:12</b><em>to the client</em></div><div class="cc-card" data-side="l" style="--i:10"><span class="cc-chip"></span><small>Certificate</small><b>Issued</b><em>sent to the holder</em></div><div class="cc-card" data-side="l" style="--i:11"><span class="cc-chip"></span><small>Loss runs</small><b>5 years</b><em>read from the PDF</em></div><div class="cc-card" data-side="r" style="--i:0"><span class="cc-chip"></span><small>Application</small><b>ACORD 125</b><em>prefilled from the file</em></div><div class="cc-card" data-side="r" style="--i:1"><span class="cc-chip"></span><small>Review</small><b>2 fields</b><em>need a second look</em></div><div class="cc-card" data-side="r" style="--i:2"><span class="cc-chip"></span><small>Comparison</small><b>Offer B</b><em>lowest for this cover</em></div><div class="cc-card" data-side="r" style="--i:3"><span class="cc-chip"></span><small>Inbox</small><b>4 new files</b><em>sorted by client</em></div><div class="cc-card" data-side="r" style="--i:4"><span class="cc-chip"></span><small>Sent</small><b>Today, 9:12</b><em>to the client</em></div><div class="cc-card" data-side="r" style="--i:5"><span class="cc-chip"></span><small>Certificate</small><b>Issued</b><em>sent to the holder</em></div><div class="cc-card" data-side="r" style="--i:6"><span class="cc-chip"></span><small>Loss runs</small><b>5 years</b><em>read from the PDF</em></div><div class="cc-card" data-side="r" style="--i:7"><span class="cc-chip"></span><small>Quote ready</small><b>3 carriers</b><em>compared side by side</em></div><div class="cc-card" data-side="r" style="--i:8"><span class="cc-chip"></span><small>Client file</small><b>12 documents</b><em>read and sourced</em></div><div class="cc-card" data-side="r" style="--i:9"><span class="cc-chip"></span><small>Portal prefill</small><b>41 fields</b><em>filled, 2 to review</em></div><div class="cc-card" data-side="r" style="--i:10"><span class="cc-chip"></span><small>Reply draft</small><b>Ready to send</b><em>waiting for your check</em></div><div class="cc-card" data-side="r" style="--i:11"><span class="cc-chip"></span><small>Renewal</small><b>Due in 30 days</b><em>file already prepared</em></div></div>
+        <div class="cc-copy"><p class="cc-eyebrow">Your next quote</p><h3 class="cc-h">Start with the file<br>you already have.</h3><span class="cc-btn">Book a demo</span></div>
+      </a><div class="ct-stub ct-stub--below" aria-hidden="true"><b class="ct-next"></b><i></i><i></i><div class="ct-foot"><b></b><i></i><i></i><i></i></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="group" id="closing">
+  <h2>Closing scene</h2>
+  <p>For the end of the page only. The ask and the footer are one scene.</p>
+</div>
+
+<!-- 62 -->
+<section class="spec" id="s62" data-h2n="liftoff" data-register="inherits" data-flow="summarizes">
+  <div class="spec__head"><span class="spec__n">62</span><h2 class="spec__name">The page lifts off the closing scene</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">summarizes</span>
+    <span class="spec__src">from a screen recording sent by Jaz, 23 Dec 2026</span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">The last section of the page is a rounded card. As the reader reaches the end, the card rides up and shrinks
+  a little, and the closing scene is found already sitting underneath it: one line, one button, the footer links, and the
+  ask repeated as a giant line that runs sideways with small pictures between the words. The scene itself rises more slowly
+  than the card, so it seems to be uncovered, not scrolled in.</p>
+  <ul class="spec__facts"><li>card inset <b>29px</b>, radius <b>29px</b>, shrinks to <b>97%</b></li><li>scene rises at <b>0.68×</b> the scroll</li><li>statement <b>36px</b> at left <b>106</b></li>
+    <li>links at <b>926</b> and <b>1178</b>, <b>37px</b> apart</li><li>giant line about <b>168px</b>, pictures <b>182 × 96</b></li></ul>
+  <p class="spec__warn">Measured from a 600px screen recording, not from a page: positions are good to about 5px, and the speed of the sideways line is ours. The source is a studio footer whose ask is "Let's talk". Ours carries the page's primary action, and the pictures are slots for the client's real product screens. This is a footer as well as a CTA, so a page that uses it does not also take a footer from the footer bench.</p>
+  <div class="stage"><div class="hn-scroll" tabindex="0" aria-label="The last section lifting off the closing scene, scroll to change"><div class="lo-page"><div class="lo-card"><p>The last section of the page</p><span class="hn-slot">Scroll down</span></div></div>
+    <div class="lo-foot"><div class="lo-top"><div class="lo-ask"><p class="lo-h">See it run on<br>your own file.</p><a class="lo-btn" href="#"><span>Book a demo</span><i aria-hidden="true">→</i></a></div>
+      <ul class="lo-links"><li>Features</li><li>Use cases</li><li>Blog</li><li>Pricing</li><li>Contact</li></ul><ul class="lo-small"><li>LinkedIn</li><li>Privacy</li><li>Terms</li></ul></div>
+      <div class="lo-line" aria-hidden="true"><div class="lo-run"><b>Book a demo</b><i></i><b>Book a demo</b><i></i><b>Book a demo</b><i></i><b>Book a demo</b><i></i><b>Book a demo</b><i></i><b>Book a demo</b><i></i></div></div></div></div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
+</main>
+
+<section class="prov">
+  <h2>Where these numbers came from</h2>
+  <p>One row per decision. Anything marked <b>not measured</b> was set on this bench. The house banner these are built on is written up in <code>product-mock/references/cta.md</code>.</p>
+  <table>
+    <thead><tr><th>Number</th><th>Value</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>The shape: banner, headline, one line, one button, whole banner is the link</td><td>Kuote 1016 × 199, radius 26, padding 64/40, three on the page. Folkfold 1238 × 300, radius 24, two on the page</td><td>trykuote.com and folkfold.com, read on the live pages on 23 Dec 2026</td></tr>
+      <tr><td>Edge button, layout</td><td>banner 980 × 394, radius 24.6, inset 4.1; text padding 42.7 / 43.2 / 65.7; heading 49.2/54.2 at −0.04em; line 290 wide, 16.4/23; bar 972 × 98, radius 20.5, in two pieces 870 + 98 with a 4px gap</td><td>effortel.com, closing card, computed styles at 1440 wide. The source sets its type in vw, so the values are 2.6% over round numbers; the bench uses the round ones</td></tr>
+      <tr><td>Edge button, hover</td><td>every piece moves 102px right in 700ms, cubic-bezier(.602,-.005,0,.995); a hidden square enters from the left as the right one leaves</td><td>effortel.com, transition values and positions read at rest and 900ms into the hover</td></tr>
+      <tr><td>Edge button, letter spread</td><td>−0.04em to about +0.05em; label moves 8px further than its bar</td><td><b>Estimated</b> from the label growing from 191 to 229px</td></tr>
+      <tr><td>Edge button, mid-page size</td><td>1016 wide; heading 34/38; bar and square 72</td><td><b>Not measured.</b> Our scaling to the Kuote banner width</td></tr>
+      <tr><td>Wheel, slots</td><td>front slot 213px right of the mark; then 238px at 47°, 293px at 76°, 354px at 100°, 399px at 119°, 442px at 137°, the same below; discs 138px at the front and smaller with each slot</td><td>antimetal.com integrations section, from a 1920-wide recording (details.so clip, 120fps, sampled at 30). The section is not on the live site as of 23 Dec 2026</td></tr>
+      <tr><td>Wheel, timing</td><td>a step every 2.2s; the move takes about 350ms and overshoots by about 6px before settling</td><td>Same recording: one disc tracked frame by frame across two steps</td></tr>
+      <tr><td>Wheel, fade per slot, overshoot curve, ring flash, caption swap</td><td>opacity 1, .95, .9, .6, .45, .25 going up and .6, .3, .08 going down; cubic-bezier(.3,1.25,.5,1); 500ms ring; 300ms caption</td><td><b>By eye</b> from the same recording</td></tr>
+      <tr><td>Wheel, pointer halo</td><td>—</td><td><b>Not rebuilt.</b> The source draws a dotted patch under the pointer</td></tr>
+      <tr><td>Crowd, panel and cards</td><td>panel 1406 × 641 with 17px page margins at 1440 wide; cards 225 × 143; on each side an oval path 248px by 330px (half-widths) centred 73px outside the panel edge at mid height, one card every 30°, each turned to its angle on the wheel; heading 69px</td><td>inkgames.com/inkpay, from a 1920-wide recording (details.so clip), scaled by 0.75. The page has been removed from the live site</td></tr>
+      <tr><td>Crowd, turn with the scroll</td><td>both wheels turn so the cards move down the panel 1.17px for each 1px scrolled (about 18° per 124px at the recording's size)</td><td>Same recording: three cards a side matched across two frames 124px of scroll apart. About ±10%</td></tr>
+      <tr><td>Crowd, idle turn; 24px radius; mid-page size 1238 × 360</td><td>2° a second; mid-page wheel at 62%</td><td><b>Not measured.</b> Ours</td></tr>
+      <tr><td>Page copy, colours, type, the grey section bars</td><td>—</td><td>Bench chrome. A client build takes all of it from its design book</td></tr>
+          <tr><td>Lift-off, card and scene</td><td>card inset 29px with a 29px radius, shrinking to 97%; the scene rises at 0.68× the scroll; statement 36px at left 106; link columns at 926 and 1178 with 37px between rows; giant line about 168px with 182 × 96 pictures between the words</td><td>Screen recording sent by Jaz on 23 Dec 2026 (600 × 374; no source link), six frames read at full size and scaled by 2.4. About ±5px</td></tr>
+      <tr><td>Lift-off, the sideways line's speed; the scene's height of 700px</td><td>60px a second</td><td><b>Not measured.</b> Ours</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</div>
+<script src="bench.js?v=6"></script>
+</body>
+</html>
