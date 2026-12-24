@@ -1354,41 +1354,40 @@ a { color: inherit; }
 .lr-row .lg:nth-child(3n) { width: calc(84 * var(--u)); height: calc(22 * var(--u)); } .lr-row .lg:nth-child(3n+2) { height: calc(30 * var(--u)); }
 /* 66 — logos under a rule, beside a heading (oreca.com) */
 [data-logos="rule"] .stage { --sh: 400; background: #eee; color: #0b233e; }
-.lo { position: absolute; left: 0; right: 0; top: calc(59 * var(--u)); height: calc(282 * var(--u)); }
-.stage .lo-photo { position: absolute; left: calc(24 * var(--u)); top: 0; width: calc(212 * var(--u)); height: calc(283 * var(--u)); border-radius: calc(4 * var(--u)); display: grid; place-items: center; font-size: calc(12 * var(--u)); color: #7d8794;
+.lu { position: absolute; left: 0; right: 0; top: calc(59 * var(--u)); height: calc(282 * var(--u)); }
+.stage .lu-photo { position: absolute; left: calc(24 * var(--u)); top: 0; width: calc(212 * var(--u)); height: calc(283 * var(--u)); border-radius: calc(4 * var(--u)); display: grid; place-items: center; font-size: calc(12 * var(--u)); color: #7d8794;
   background: repeating-linear-gradient(135deg, #dcdfe3 0 calc(12 * var(--u)), #d2d6db calc(12 * var(--u)) calc(24 * var(--u))); }
-.stage .lo-h { position: absolute; left: calc(490 * var(--u)); top: 0; width: calc(926 * var(--u)); margin: 0; font-size: calc(54 * var(--u)); line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; text-indent: calc(235 * var(--u)); }
-.stage .lo-tag { position: absolute; left: 0; top: calc(40 * var(--u)); text-indent: 0; font: 500 calc(12 * var(--u)) / 1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .04em; text-transform: uppercase; }
-.lo-rule { position: absolute; left: calc(260 * var(--u)); right: calc(24 * var(--u)); top: calc(150 * var(--u)); height: 1px; background: #9a9da3; }
-.lo-rule::before { content: ""; position: absolute; left: 0; bottom: 0; width: 1px; height: calc(10 * var(--u)); background: #9a9da3; }
-.lo-track { position: absolute; left: calc(260 * var(--u)); width: calc(1156 * var(--u)); top: calc(175 * var(--u)); height: calc(68 * var(--u)); overflow: hidden; }
-.lo-run { display: flex; width: max-content; height: 100%; animation: lo-slide calc(12.267s * var(--speed)) linear infinite; }      /* 8 × 184px at 120px a second */
-.lo-track .lo-run { gap: 0; }      /* an older specimen shares the class and sets a gap, which made the loop jump 20px */
-.lo-set { display: flex; align-items: center; }
-.lo-set .lg { width: calc(120 * var(--u)); height: calc(40 * var(--u)); margin-right: calc(64 * var(--u)); color: rgba(11,35,62,.6); }
+.stage .lu-h { position: absolute; left: calc(490 * var(--u)); top: 0; width: calc(926 * var(--u)); margin: 0; font-size: calc(54 * var(--u)); line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; text-indent: calc(235 * var(--u)); }
+.stage .lu-tag { position: absolute; left: 0; top: calc(40 * var(--u)); text-indent: 0; font: 500 calc(12 * var(--u)) / 1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .04em; text-transform: uppercase; }
+.lu-rule { position: absolute; left: calc(260 * var(--u)); right: calc(24 * var(--u)); top: calc(150 * var(--u)); height: 1px; background: #9a9da3; }
+.lu-rule::before { content: ""; position: absolute; left: 0; bottom: 0; width: 1px; height: calc(10 * var(--u)); background: #9a9da3; }
+.lu-track { position: absolute; left: calc(260 * var(--u)); width: calc(1156 * var(--u)); top: calc(175 * var(--u)); height: calc(68 * var(--u)); overflow: hidden; }
+.lu-run { display: flex; width: max-content; height: 100%; animation: lo-slide calc(12.267s * var(--speed)) linear infinite; }      /* 8 × 184px at 120px a second */
+.lu-set { display: flex; align-items: center; }
+.lu-set .lg { width: calc(120 * var(--u)); height: calc(40 * var(--u)); margin-right: calc(64 * var(--u)); color: rgba(11,35,62,.6); }
 /* 66 without a photo (ours): everything starts at the left margin */
-[data-photo="off"] .lo-photo { display: none; }
-.stage[data-photo="off"] .lo-h { left: calc(24 * var(--u)); width: calc(1392 * var(--u)); }
-[data-photo="off"] .lo-rule { left: calc(24 * var(--u)); }
-[data-photo="off"] .lo-track { left: calc(24 * var(--u)); width: calc(1392 * var(--u)); }
+[data-photo="off"] .lu-photo { display: none; }
+.stage[data-photo="off"] .lu-h { left: calc(24 * var(--u)); width: calc(1392 * var(--u)); }
+[data-photo="off"] .lu-rule { left: calc(24 * var(--u)); }
+[data-photo="off"] .lu-track { left: calc(24 * var(--u)); width: calc(1392 * var(--u)); }
 @keyframes lo-slide { to { transform: translateX(-50%); } }
-[data-n="3"] .lo-run { animation: none; width: 100%; }
-[data-n="3"] .lo-set { width: 100%; justify-content: space-around; } [data-n="3"] .lo-set + .lo-set { display: none; }
-[data-n="3"] .lo-set .lg, [data-n="5"] .lo-set .lg { margin-right: 0; }
+[data-n="3"] .lu-run { animation: none; width: 100%; }
+[data-n="3"] .lu-set { width: 100%; justify-content: space-around; } [data-n="3"] .lu-set + .lu-set { display: none; }
+[data-n="3"] .lu-set .lg, [data-n="5"] .lu-set .lg { margin-right: 0; }
 /* five (ours): one set is exactly the row wide, so each logo is on screen once; durations keep 120px a second */
-[data-n="5"] .lo-run { width: 200%; animation-duration: calc(9.633s * var(--speed)); }
-[data-n="5"][data-photo="off"] .lo-run { animation-duration: calc(11.6s * var(--speed)); }
-[data-n="5"] .lo-set { width: 50%; justify-content: space-around; }
-@media (prefers-reduced-motion: reduce) { .lo-run { animation: none; } }
+[data-n="5"] .lu-run { width: 200%; animation-duration: calc(9.633s * var(--speed)); }
+[data-n="5"][data-photo="off"] .lu-run { animation-duration: calc(11.6s * var(--speed)); }
+[data-n="5"] .lu-set { width: 50%; justify-content: space-around; }
+@media (prefers-reduced-motion: reduce) { .lu-run { animation: none; } }
 /* 65-66 — arrival (interfere.com) and the lit logo (ours) */
 [data-logos] .lg { opacity: .6; transition: opacity calc(800ms * var(--speed)) cubic-bezier(.25,.1,.25,1), transform calc(800ms * var(--speed)) cubic-bezier(.25,.1,.25,1), filter calc(800ms * var(--speed)) cubic-bezier(.25,.1,.25,1); transition-delay: calc((150ms + var(--i) * 70ms) * var(--speed)); }
 [data-logos][data-armed]:not([data-play]) .lg { opacity: 0; transform: translateY(20%); filter: blur(calc(10 * var(--u))); transition: none; }
-[data-logos] .lr-lab, [data-logos] .lo-h, [data-logos] .lo-photo { transition: opacity calc(600ms * var(--speed)) ease; }
-[data-logos][data-armed]:not([data-play]) .lr-lab, [data-logos][data-armed]:not([data-play]) .lo-h, [data-logos][data-armed]:not([data-play]) .lo-photo { opacity: 0; transition: none; }
-.lo-rule { transform-origin: 0 50%; transition: transform calc(800ms * var(--speed)) cubic-bezier(.25,.1,.25,1); }
-[data-logos][data-armed]:not([data-play]) .lo-rule { transform: scaleX(0); transition: none; }
+[data-logos] .lr-lab, [data-logos] .lu-h, [data-logos] .lu-photo { transition: opacity calc(600ms * var(--speed)) ease; }
+[data-logos][data-armed]:not([data-play]) .lr-lab, [data-logos][data-armed]:not([data-play]) .lu-h, [data-logos][data-armed]:not([data-play]) .lu-photo { opacity: 0; transition: none; }
+.lu-rule { transform-origin: 0 50%; transition: transform calc(800ms * var(--speed)) cubic-bezier(.25,.1,.25,1); }
+[data-logos][data-armed]:not([data-play]) .lu-rule { transform: scaleX(0); transition: none; }
 [data-logos="line"] .lg.is-lit { opacity: 1; transition: opacity calc(500ms * var(--speed)) ease; transition-delay: 0s; }
-@media (prefers-reduced-motion: reduce) { [data-logos] .lg, .lo-rule, [data-logos] .lr-lab, [data-logos] .lo-h, [data-logos] .lo-photo { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { [data-logos] .lg, .lu-rule, [data-logos] .lr-lab, [data-logos] .lu-h, [data-logos] .lu-photo { transition: none !important; } }
 /* 67 — a few logos that change in place (Spell UI logos-carousel) */
 .ls-row { position: relative; width: calc(720 * var(--u)); height: calc(30 * var(--u)); }
 .ls-row .lg { position: absolute; top: 50%; left: 0; margin-top: calc(-13 * var(--u)); opacity: 0; transition: none; }
