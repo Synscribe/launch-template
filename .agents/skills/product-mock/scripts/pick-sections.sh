@@ -4,7 +4,7 @@
 #   ./pick-sections.sh <client-dir> [--hero photo|illustration|product|words|plain]
 #                                   [--logo solid|detailed] [--figures N]
 #                                   [--steps N] [--step-art photos|screens|phone|none]
-#                                   [--features N] [--again]
+#                                   [--features N] [--logos N] [--again]
 #
 # WHY THIS EXISTS
 # The section bench is a library. Left to choose from it, an agent takes what it
@@ -26,7 +26,7 @@
 # never two; other pages get entrances and looping cards only.
 set -euo pipefail
 CLIENT="${1:?usage: pick-sections.sh <client-dir> [flags] — see the head of this file}"; shift
-HERO=""; LOGO=""; FIGURES=""; STEPS=""; STEPART=""; FEATURES=""; AGAIN=""
+HERO=""; LOGO=""; FIGURES=""; STEPS=""; STEPART=""; FEATURES=""; LOGOS=""; AGAIN=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --hero) HERO="$2"; shift 2 ;;
@@ -35,6 +35,7 @@ while [ $# -gt 0 ]; do
     --steps) STEPS="$2"; shift 2 ;;
     --step-art) STEPART="$2"; shift 2 ;;
     --features) FEATURES="$2"; shift 2 ;;
+    --logos) LOGOS="$2"; shift 2 ;;
     --again) AGAIN="--again"; shift ;;
     *) echo "FAIL  unknown flag $1" >&2; exit 1 ;;
   esac
@@ -72,6 +73,11 @@ L_PHOTO="Product sinking into a photo"; L_WORDS="Words only"; L_SPLIT="Words lef
 # The solution is a heading, never a section with its own picture (eight live sites, 24 Dec 2026:
 # homepage-spine.md, 05 + 06). These two are the bench's words-only reveals.
 M_MID="A heading lit from the middle out"; M_READ="A sentence that lights up as it is read"
+# Logos, the problem section and the FAQ (benches added 24 Dec 2026).
+G_LINE="One quiet line of logos"; G_RULE="Logos under a rule, beside a heading"; G_SWAP="A few logos that change in place"; G_ROW="The endless row"
+P_CARDS="Picture cards that open in turn"; P_LIST="A list that steps by itself, with a bar and a changing picture"
+Q_ONE="One answer open at a time"; Q_PLUS="A plus that becomes a minus"; Q_DOTS="Five dots that fold into a line"; Q_ROWS="Grey rows with a plus that turns"; Q_SPLIT="Heading left, ruled questions right"; Q_PHOTO="Big questions beside a photo"
+EXTRA=("$G_LINE" "$G_RULE" "$G_SWAP" "$G_ROW" "$P_CARDS" "$P_LIST" "$Q_ONE" "$Q_PLUS" "$Q_DOTS" "$Q_ROWS" "$Q_SPLIT" "$Q_PHOTO")
 ALL=("$E_BLUR" "$E_LINE" "$E_LETTER" "$E_GROW" "$T_COL" "$T_PIX" "$H_ARC" "$H_PANEL" "$H_MARK" "$H_MELT" "$S_COUNT" "$S_ROLL" "$W_STACK" "$W_LABEL" "$W_SIDE" "$W_LIST" "$W_PHOTO" "$W_PHONE" "$W_LINE" "$W_ROWS" "$F_ALIVE" "$F_CAROUSEL" "$F_PLAY" "$F_GRID" "$L_PHOTO" "$L_WORDS" "$L_SPLIT" "$M_MID" "$M_READ")
 
 [ -d "$CLIENT/brand" ] || { echo "FAIL  $CLIENT/brand does not exist — run init-client.sh first" >&2; exit 1; }
@@ -80,14 +86,14 @@ ALL=("$E_BLUR" "$E_LINE" "$E_LETTER" "$E_GROW" "$T_COL" "$T_PIX" "$H_ARC" "$H_PA
 for name in "${FOOTERS[@]}"; do
   grep -qF "spec__name\">$name<" "$FBENCH" || { echo "FAIL  the footer bench has no specimen named \"$name\" — update the names in $0" >&2; exit 1; }
 done
-for name in "${ALL[@]}"; do
-  grep -qF "spec__name\">$name<" "$BENCH"/hero.html "$BENCH"/seams.html "$BENCH"/stats.html "$BENCH"/how.html "$BENCH"/features.html || { echo "FAIL  no section bench has a specimen named \"$name\" — update the names in $0" >&2; exit 1; }
+for name in "${ALL[@]}" "${EXTRA[@]}"; do
+  grep -qF "spec__name\">$name<" "$BENCH"/hero.html "$BENCH"/seams.html "$BENCH"/stats.html "$BENCH"/how.html "$BENCH"/features.html "$BENCH"/faq.html || { echo "FAIL  no section bench has a specimen named \"$name\" — update the names in $0" >&2; exit 1; }
 done
 case "$HERO" in ""|photo|illustration|product|words|plain) ;; *) echo "FAIL  --hero must be photo, illustration, product, words or plain" >&2; exit 1 ;; esac
 case "$LOGO" in ""|solid|detailed) ;; *) echo "FAIL  --logo must be solid or detailed" >&2; exit 1 ;; esac
 case "$STEPART" in ""|photos|screens|phone|none) ;; *) echo "FAIL  --step-art must be photos, screens, phone or none" >&2; exit 1 ;; esac
-for n in "$FIGURES" "$STEPS" "$FEATURES"; do
-  case "$n" in ""|*[!0-9]*) [ -z "$n" ] || { echo "FAIL  --figures, --steps and --features take a whole number" >&2; exit 1; } ;; esac
+for n in "$FIGURES" "$STEPS" "$FEATURES" "$LOGOS"; do
+  case "$n" in ""|*[!0-9]*) [ -z "$n" ] || { echo "FAIL  --figures, --steps, --features and --logos take a whole number" >&2; exit 1; } ;; esac
 done
 
 if [ -f "$OUT" ] && [ "$AGAIN" != "--again" ]; then
@@ -146,6 +152,21 @@ elif [ "$FEATURES" -le 3 ]; then feats="$(one_of "$F_ALIVE" "$F_PLAY")"
 elif [ "$FEATURES" -le 5 ]; then feats="$F_CAROUSEL"
 else feats="$F_GRID"; fi
 
+# Logos: only logos the client really has. A few stand still or change in place; a row slides only when it can fill itself.
+if [ -z "$LOGOS" ]; then logos="NOT DECIDED. Pass --logos with the number of customer logos the client may show. None means no logo row; one to three take \"$G_LINE\" or \"$G_RULE\"; four to seven take \"$G_SWAP\" or \"$G_RULE\"; eight or more take \"$G_ROW\""
+elif [ "$LOGOS" -eq 0 ]; then logos="none (the client has no logos to show, and none may be invented)"
+elif [ "$LOGOS" -le 3 ]; then logos="$(one_of "$G_LINE" "$G_RULE")"
+elif [ "$LOGOS" -le 7 ]; then logos="$(one_of "$G_SWAP" "$G_RULE")"
+else logos="$(one_of "$G_ROW" "$G_RULE")"; fi
+
+# Problem: a features-type section with three pictures of the old way going wrong. It comes from the same
+# bench as the features but must never be the same specimen, so the pain does not look like the product.
+ppool=(); for c in "$F_ALIVE" "$F_PLAY" "$P_CARDS" "$P_LIST"; do [ "$c" = "$feats" ] || ppool+=("$c"); done
+problem="$(one_of "${ppool[@]}")"
+
+# FAQ. "$Q_PHOTO" is left out of the draw because it needs a client photo.
+faq="$(one_of "$Q_ONE" "$Q_PLUS" "$Q_DOTS" "$Q_ROWS" "$Q_SPLIT")"
+
 # Footer, from the footer bench. The hanging arc is the rising arc's pair. Two more need the
 # client's own artwork, so they are only in the pool when the hero already proves there is some.
 if [ "$handover" = "$H_ARC" ]; then close="$C_ARC (the pair of the hero's arc; it needs its own full picture)"
@@ -160,7 +181,7 @@ fi
 {
   echo "# Homepage sections"
   echo
-  echo "Picked from the section benches (\`artifacts/section-library/\`: hero, seams, stats, how, features) and the footer bench (\`artifacts/footer-library/index.html\`) on $(date +%Y-%m-%d)."
+  echo "Picked from the section benches (\`artifacts/section-library/\`: hero, seams, stats, how, features, faq) and the footer bench (\`artifacts/footer-library/index.html\`) on $(date +%Y-%m-%d)."
   echo "What the client has decided each line; chance only chose between specimens that fit equally."
   echo "Take the mechanism and timings from the bench; take every colour, face and radius from \`brand/style-guide.md\`."
   echo "Every picture or logo slot on a specimen is replaced with the client's real file."
@@ -169,16 +190,19 @@ fi
   echo "- Hero entrance: $entrance"
   echo "- Hero to first section: $handover ($why)"
   echo "- Seams further down: $seams"
+  echo "- Logos: $logos"
+  echo "- Problem: $problem (three problems, each picture showing the old way going wrong; not the features specimen)"
   echo "- Stats: $stats"
   echo "- Solution: the heading of How it works, with \"$M_MID\" (words only: one heading and at most one sentence, no picture; the product is first shown in How it works). Only if the solution needs two or three short paragraphs, take \"$M_READ\" in its place"
   echo "- How it works: $how"
-  echo "- Features: $feats"
+  echo "- Features: $feats (use cases may take the same type)"
+  echo "- FAQ: $faq (with a client photo, \"$Q_PHOTO\" may replace it)"
   echo "- Footer: $close"
   echo
   echo "Limits: this page has one hero handover and one pinned section (How it works). Do not pin anything else."
   echo "Other pages (features, use cases, pricing) use the entrances and the looping feature cards only: no handover, no pinning. If one of them needs a How it works, it takes \"$W_ROWS\". A features or use-case page takes the hero layout \"$L_SPLIT\"."
   echo
-  echo "Given: hero=${HERO:-not given}, logo=${LOGO:-not given}, figures=${FIGURES:-not given}, steps=${STEPS:-not given}, step art=${STEPART:-not given}, features=${FEATURES:-not given}."
+  echo "Given: hero=${HERO:-not given}, logo=${LOGO:-not given}, figures=${FIGURES:-not given}, steps=${STEPS:-not given}, step art=${STEPART:-not given}, features=${FEATURES:-not given}, logos=${LOGOS:-not given}."
 } > "$OUT"
 
 echo "Picked:"; echo; cat "$OUT"
