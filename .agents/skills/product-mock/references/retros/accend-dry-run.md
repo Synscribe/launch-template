@@ -53,9 +53,16 @@ a generated page score 10/10.
    (one painterly hand, a different scene/mood per section; bake-off variations for a
    single slot stay identical), drawn from the reference survey (littlebird / duna /
    corridor / adaline all do this). The earlier focal-event inversion stays.
-   **Acceptance test still owed: generate real before/after grounds and confirm they
-   read varied and alive, not fog.** The fog guidance is a genuine harness bug, present
-   since kuote.
+   **Acceptance test — validated 25 Dec.** Four grounds generated: the old prompt
+   verbatim (before) and three per-section prompts on the revised template (after).
+   `check-ground` on the two meadow scenes, same ink/paper: the BEFORE scored
+   detail 1.6 — the numeric signature of fog, flat light, text sits at 0% scrim
+   because nothing is there — while the AFTER hero scored detail 4.4 with real
+   brushwork and depth, taking text at a 27% scrim. The other two after grounds (a
+   sunlit ledger table, a dusk path to a lit window) read as two more distinct,
+   alive scenes in one painterly hand. Before = flat fog; after = three varied,
+   alive grounds. The fog guidance was a genuine harness bug, present since kuote;
+   the revised template fixes it. Hole closed.
 3. **"Primary action is ink" was a silent default** (`palette-derivation.md` line
    182) → replaced. The action must be the most prominent element by **weight OR
    one licensed accent**, and `--action` must clear a real gap from `--ink` or the
