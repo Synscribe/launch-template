@@ -136,7 +136,7 @@ cover-noimg	cover-ratio	fail	Nothing was measured
 
 # The stage 2 reference sheet. Added 10 Dec 2026, when the founder's pick moved
 # from candidates this harness invented to real sites it measured.
-good	build-reference-sheet	pass	2 rows, roles ['ceiling', 'peer']
+good	build-reference-sheet	pass	3 rows, roles ['ceiling', 'character', 'peer']
 empty	build-reference-sheet	fail	no rows
 paint-only	build-reference-sheet	fail	no skeleton measured
 all-peers	build-reference-sheet	fail	no best-in-class exemplar
