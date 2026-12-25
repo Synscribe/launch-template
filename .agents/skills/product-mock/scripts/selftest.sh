@@ -82,6 +82,11 @@ run_gate() {  # $1 gate  $2 fixture
     ground-carry)
       local gl; gl="$(./check-ai-tells.sh "$url" 2>&1 | grep "the ground stopped there" || true)"
       if [ -n "$gl" ]; then echo "  FAIL  $gl"; else echo "PASS  the product stands on the picture in more than one section"; fi ;;
+    # The LIGHT all-type page: type-only AND metronomic rhythm together are the
+    # hard combo (dry-run hole D). Asked by itself — a hero version trips neither.
+    alltype)
+      local al; al="$(./check-ai-tells.sh "$url" 2>&1 | grep "even stack is the generated look" || true)"
+      if [ -n "$al" ]; then echo "  FAIL  $al"; else echo "PASS  no all-type-and-metronomic combination"; fi ;;
     # Text on a picture (an <img>, a CSS background) used to pass unread as
     # "no readable ground". Read from a screenshot now; these two prove it.
     pictures)    ./verify-build.sh "$url" 2>&1 | grep "Text over pictures" ;;

@@ -56,6 +56,11 @@ zebra-clean	zebra	pass	no four sections alternate
 # fail; asked here by itself so the note is proven to fire and to stay quiet.
 ground-stops	ground-carry	fail	the ground stopped there
 ground-carries	ground-carry	pass	more than one section
+# The all-type page (dry-run hole D): type-only + metronomic rhythm, promoted
+# from two soft notes to one hard flag. alltype-hero is the same page with a
+# towering hero, so the combo must stay silent — proving it needs both halves.
+alltype-dirty	alltype	fail	even stack
+alltype-hero	alltype	pass	no all-type-and-metronomic combination
 #
 # --- the slop detector ----------------------------------------------------
 # Cream with a serif display face is the tell the founder has rejected four

@@ -89,7 +89,25 @@ if g and max(g) > 245 and min(g) > 245:
     soft.append(f"ground is pure/near white ({ground}) — a treated ground almost never is; check it's a decision")
 if g and max(g) < 24:
     soft.append(f"ground is near-pure-black ({ground}) — the default dark AI reaches for; check it's a decision, not a reflex")
-if carry == "type" and mshare < 0.12:
+# Section heights up front — the metronomic test is needed twice: on its own as
+# a soft note, and combined with type-only just below as a HARD flag.
+hs = sorted(s.get("h", 0) for s in secs if s.get("h"))
+med = hs[len(hs) // 2] if len(hs) >= 4 else 0
+metronomic = bool(med) and max(hs) < med * 1.6
+type_low = carry == "type" and mshare < 0.12
+# The LIGHT all-type page, promoted to a HARD flag (dry-run hole D). Type-only
+# and metronomic rhythm are each a soft note alone — a lean authority page can
+# have either. TOGETHER, on a pale ground with almost no imagery and no section
+# that towers, they ARE the generated SaaS look: an even stack of type-and-cards
+# that never leads with an image or lets one section dominate. (The dark version
+# is its own HARD tell above; this is the pale-ground one that was shipping.)
+combo = type_low and metronomic and not (g and max(g) < 32)
+if combo:
+    hard.append(f"type carries the page (media {mshare:.0%}) AND the section rhythm is metronomic "
+                f"(tallest is only {max(hs)/med:.1f}× the median — nothing dominates): an all-type page "
+                f"with an even stack is the generated look; a designed page leads with imagery or lets one "
+                f"section tower. Each half is a soft note alone — together they are the tell")
+if type_low and not combo:
     soft.append(f"type carries the page with almost no imagery (media {mshare:.0%}) — legitimate for an authority play, but it is also the AI default; confirm it's intentional and the type is genuinely well set")
 # The ground stopped at the hero: the product sits on a picture once, then every
 # later product card is on a flat panel. Measured 24 Dec 2026 on the picture-led
@@ -102,13 +120,12 @@ flat = [i for i, s in enumerate(secs) if (s.get("look") or {}).get("ui", 0) >= 3
 if len(over) == 1 and len(flat) >= 2:
     soft.append(f"the product stands on a picture in one section only (section {over[0]}) and on a flat panel in {len(flat)} others "
                 f"(sections {', '.join(map(str, flat))}) — the ground stopped there; kuote, folkfold and littlebird carry it into 3-4 sections")
-# metronomic rhythm: no section dominates. A real page has a towering hero or a
-# full-bleed break; an even stack of same-height sections reads as generated.
-hs = sorted(s.get("h", 0) for s in secs if s.get("h"))
-if len(hs) >= 4:
-    med = hs[len(hs)//2]
-    if med and max(hs) < med * 1.6:
-        soft.append(f"metronomic rhythm — tallest section is only {max(hs)/med:.1f}× the median; nothing dominates. A designed page has a towering hero or a full-bleed break, not an even stack")
+# metronomic rhythm on its own — no section dominates. A real page has a
+# towering hero or a full-bleed break; an even stack reads as generated. (When
+# it also coincides with type-only it is promoted to the hard combo above, so
+# don't double-report it here.)
+if metronomic and not combo:
+    soft.append(f"metronomic rhythm — tallest section is only {max(hs)/med:.1f}× the median; nothing dominates. A designed page has a towering hero or a full-bleed break, not an even stack")
 
 print(f"\nAI-tell scan — {url}")
 print(f"  measured: {nsec} sections, {distinct} distinct, dominant {dom:.0%}, columns {min(cols)}-{max(cols)}, "
