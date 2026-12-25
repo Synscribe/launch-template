@@ -69,12 +69,30 @@ To keep going, tell the agent "continue the launch". It finds the first unchecke
 
 ## 2. Design and Mole setup
 
-- [ ] `[you]` Hand the agent the brand guide, or ask it to draft one from the product bible. About 30 to 45 minutes together with the next two tasks.
-- [ ] `[agent]` Make the logo, favicon (the small tab icon) and wordmark (the company name set as a logo) from the brand guide.
+- [ ] `[agent]` Start the design harness (the `product-mock` skill, the staged process that takes the company details to a finished design). First turn on its design checks for this repo, so every later commit is checked against the design:
+
+  ```bash
+  .agents/skills/product-mock/scripts/init-client.sh . http://localhost:3000
+  .agents/skills/product-mock/scripts/install-gate-hook.sh .
+  ```
+
+  The harness then reads the product bible and organisation information you pasted in block 1 and asks you only for what is missing.
+
+- [ ] `[agent]` Research reference sites and build 3 to 5 finished hero designs of this client's own site, each with a different structure. Follow the harness; do not skip to the homepage.
+- [ ] `[you]` Pick one design on the pick page the agent opens. If none is right, say so and the agent makes a new set. Send any reference sites you like, and make the images the agent asks for from the prompts it gives you.
+- [ ] `[agent]` Write the design book from the pick: `brand/style-guide.md` (the colours, type, spacing and section gaps, each measured from the picked design) and `brand/visual-families.md` (the 4 to 6 kinds of micro UI this product gets).
+- [ ] `[you]` Read the design book and approve it. Every page built after this must follow it.
+- [ ] `[agent]` Make the logo, favicon (the small tab icon) and wordmark (the company name set as a logo) from the design book.
 - [ ] `[you]` Hand the agent the shared nav bar and footer reference links. You supply these, so ask the team if you don't have them.
-- [ ] `[agent]` Build the homepage and the landing page structure. Start the navigation bar and footer from those shared reference links, and follow `docs/recipes/header.md` for the dropdown menus. Write the footer's company paragraph for this client: it sits on every page and search engines read it. `BRAND-05` stays failed until the template's menus are replaced. Build component-first: make reusable components, not one-off elements. About 30 to 45 minutes.
+- [ ] `[agent]` Build the homepage and the landing page structure. For the navigation bar, run `.agents/skills/product-mock/scripts/pick-nav.sh .` once. For the homepage sections, run `.agents/skills/product-mock/scripts/pick-sections.sh .` once with the facts from the product bible (`--hero`, `--logo`, `--figures`, `--steps`, `--step-art`, `--features`); it writes `brand/sections.md`, and any line it marks NOT DECIDED is settled by the rule printed on that line, not by preference. It picks one desktop navigation and one phone menu at random from the navigation bench (`artifacts/nav-library/index.html`) and writes the pick to `brand/nav.md`; build those two. Start the footer from the shared reference links, and follow `docs/recipes/header.md` for the dropdown menus. Write the footer's company paragraph for this client: it sits on every page and search engines read it. `BRAND-05` stays failed until the template's menus are replaced. Build component-first: make reusable components, not one-off elements. About 30 to 45 minutes.
 - [ ] `[agent]` Build one micro UI (a small illustrated product panel) for every feature id in the pasted feature list. Each one must look different from the others. Every one must work on a phone, including its animation. Spacing must be neither too wide nor squished.
 - [ ] `[you]` Set `VISUAL_REVIEW_ENABLED="true"` in `.env` (copy it from `.env.example`) before starting the dev server, or the page stays closed. Then open the `/dev/visuals` page, and review every micro UI. Send back anything that looks alike or breaks on a phone.
+- [ ] `[agent]` Run the design checks against the running site and fix what fails. They measure every page against the design book, including the gap between sections and the side margins at desktop and phone width. Fix the page, never the check.
+
+  ```bash
+  .agents/skills/product-mock/scripts/preflight-build.sh . http://localhost:3000
+  ```
+
 - [ ] `[agent]` Check that the link preview images (the image shown when a page is shared) are present and match the brand.
 - [ ] `[agent]` Replace or remove the template's `/vs` pages. They sell Launch Template, not the client. Follow `docs/recipes/comparisons.md`; `BRAND-04` stays failed until this is done.
 - [ ] `[mole]` Set up Mole: the call to action banner, featured images, the default refiners (Mole's built-in editing rules), and the landing page pillars (the main topics each landing page covers). Run the schema check on the pillars.

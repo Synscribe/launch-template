@@ -3,9 +3,16 @@
 #   ./check-composition.sh gates/composition.json
 #
 # Three questions, all answered with measurements:
-#   1. Is this candidate one skeleton restyled?  (flat page)
+#   1. Is this candidate one skeleton restyled?  (flat page — a single page too
+#      repetitive within itself)
 #   2. Is it compositionally the thing it claims to be built from?  (master)
-#   3. Could its crops be mistaken for a sibling's?  (mistakable)
+#   3. How do the candidates differ? — the homepage is a FIXED ~10-section
+#      template built by plucking sections from the bench, so two directions
+#      SHARING structure is expected, not a fault. This question no longer
+#      fails on shared section shapes; it REPORTS the overlap and prints what
+#      each direction leans on (carry-family) so you can confirm they differ by
+#      LOOK and paint. What still fails here is shared PAINT — two directions on
+#      the same ground colour or the same headline.
 #
 # Exits non-zero on FAIL. Measures each URL with dissect-composition.js, so
 # there is exactly one copy of the measurement logic in the harness.
@@ -96,17 +103,18 @@ def profile(d):
         "dom": d["dominantShare"], "distinct": d["distinctSkeletons"],
         "measMin": min(meas) if meas else None, "measMax": max(meas) if meas else None,
         "fams": fams, "display": max((x["display"] for x in s), default=0),
+        "carry": (d.get("look") or {}).get("carryGuess", "?"),
     }
 
 fails, warns = [], []
 print("\n== candidates ==")
-print(f"{'name':<28} {'secs':>4} {'cols':>7} {'align':>7} {'dom':>5} {'skel':>5} {'measure':>9} {'disp':>5}")
+print(f"{'name':<28} {'secs':>4} {'cols':>7} {'align':>7} {'dom':>5} {'skel':>5} {'measure':>9} {'disp':>5} {'carry':>11}")
 P = {}
 for n, d in cands.items():
     p = P[n] = profile(d)
     print(f"{n:<28} {p['sections']:>4} {str(p['colMin'])+'-'+str(p['colMax']):>7} "
           f"{''.join(sorted(p['aligns'])):>7} {p['dom']:>5.0%} {p['distinct']:>5} "
-          f"{(str(p['measMin'])+'-'+str(p['measMax']) if p['measMin'] else '-'):>9} {p['display']:>5}")
+          f"{(str(p['measMin'])+'-'+str(p['measMax']) if p['measMin'] else '-'):>9} {p['display']:>5} {p['carry']:>11}")
 
 # --- 1. one skeleton restyled -------------------------------------------
 for n, p in P.items():
@@ -182,7 +190,7 @@ if len(cands) > 1:
         print(f"  closest pair              {closest[2]:.0f} between {closest[0]} and {closest[1]} "
               f"(needs {cfg.get('minGroundGap', 14)})")
         # The WIDEST pair alone is the wrong question: one dark outlier lets
-        # three identical creams through. Measured on the Peekshifts run, two
+        # three identical creams through. Measured on the earlier project run, two
         # candidates sat one value apart in one channel and the spread check
         # still passed. Both ends get asked.
         if closest[2] < cfg.get("minGroundGap", 14):
@@ -206,22 +214,43 @@ if len(cands) > 1:
             fails.append(f"{len(who)} candidates open with the identical headline "
                          f"\"{text[:60]}…\" — the pick page reads as one page recoloured. "
                          f"A different document says it differently")
-    faces = {d.get("face") for d in cands.values() if d.get("face")}
-    if len(faces) == 1 and len(cands) > 2:
-        warns.append(f"every candidate sets its headline in {list(faces)[0]} — "
-                     f"check this is a decision, not a default")
+    # The directions must DIFFER by material, not just mood (vocab-map §2b). With
+    # 3+ candidates, isolated builders that each reach for the same default face
+    # produce one page three times — so distinct faces is a FAIL, not a warn.
+    named_faces = [d.get("face") for d in cands.values() if d.get("face")]
+    if len(cands) >= 3 and len(set(named_faces)) < len(named_faces):
+        from collections import Counter
+        dupe = [f for f, n in Counter(named_faces).items() if n > 1]
+        fails.append(f"directions share a typeface ({', '.join(dupe)}) — the three must "
+                     f"differ by face (vocab-map §2b); same face is one direction twice")
+    # All-flat grounds: no direction carries a built ground (no-null rule). The
+    # look rollup says whether each has an image ground; canvas/shader shows as a
+    # media kind. Flat = no image ground AND almost no media.
+    def is_flat(d):
+        L = d.get("look") or {}
+        kinds = L.get("mediaKinds") or {}
+        return L.get("imageGroundSections", 0) == 0 and not kinds.get("canvas") and (L.get("mediaShare", 0) < 0.08)
+    if len(cands) >= 3 and all(is_flat(d) for d in cands.values()):
+        fails.append("every direction stands on a flat ground — none carries a built ground "
+                     "(illustration / treated-photo / shader). No-null rule: the ground is always built, "
+                     "and the three must differ by ground medium (vocab-map §2b)")
 
-# --- 3. mistakable siblings ---------------------------------------------
+# --- 3. how the candidates differ (report, do not fail on shared shapes) --
+# The homepage is a FIXED ~10-section template, built by plucking sections from
+# the bench, so two directions sharing section shapes is the INTENDED build, not
+# "one skeleton in two palettes". This block used to FAIL on that overlap; it no
+# longer does (founder, 23 Dec: shared layout in different paint is fine). It
+# now reports the overlap and, more usefully, prints what each direction LEANS
+# ON — the axis that actually separates directions under a shared spine. Shared
+# PAINT (ground colour, headline) is still failed, above, in "the set".
 if len(P) > 1:
-    print("\n== siblings ==")
+    print("\n== how the candidates differ (shared structure is expected) ==")
     for a, b in itertools.combinations(P, 2):
         fa, fb = P[a]["fams"], P[b]["fams"]
         ov = len(fa & fb) / max(1, min(len(fa), len(fb)))
-        verdict = "FAIL" if ov > cfg.get("maxSiblingOverlap", 0.5) else "ok"
-        print(f"  {verdict:<4} {a}  vs  {b}   {ov:.0%} shared shapes   {sorted(fa & fb) or '—'}")
-        if verdict == "FAIL":
-            fails.append(f"{a} and {b} share {ov:.0%} of their section shapes {sorted(fa & fb)} — "
-                         f"crops of the two are mistakable; they are one skeleton in two palettes")
+        ca, cb = P[a]["carry"], P[b]["carry"]
+        look = f"carry {ca} vs {cb}" + ("  — same, so check they differ by paint" if ca == cb and ca != "?" else "")
+        print(f"  {a}  vs  {b}   {ov:.0%} shared shapes (fine)   {look}")
 
 print()
 for w in warns: print(f"warn  {w}")

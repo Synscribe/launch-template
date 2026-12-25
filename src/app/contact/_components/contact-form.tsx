@@ -300,7 +300,7 @@ export function ContactForm({
       ) : null}
 
       <Button
-        className="mt-7 h-auto w-full rounded-full bg-signal px-6 py-3.5 text-base font-semibold text-white shadow-[0_8px_28px_rgba(224,78,34,0.2)] hover:bg-signal-strong sm:w-auto"
+        className="mt-7 h-auto w-full rounded-full bg-signal px-6 py-3.5 text-base font-semibold text-white shadow-[var(--shadow-action)] hover:bg-signal-strong sm:w-auto"
         disabled={
           !deliveryConfigured ||
           state === "sending" ||

@@ -1,0 +1,455 @@
+{
+  "url": "https://cal.com/",
+  "pageWidth": 1440,
+  "height": 18245,
+  "ground": "rgb(255, 255, 255)",
+  "h1": "Where people Intro call 30m 6:30 PM 6:30 PM Booked 12:30 AM 12:30 PM find SIN the time to meet",
+  "face": "calSans",
+  "sections": [
+    {
+      "i": 0,
+      "y": 72,
+      "h": 730,
+      "colsMax": 2,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.522,
+      "measure": null,
+      "rep": 5,
+      "repAxis": "h",
+      "media": 3,
+      "heads": 1,
+      "display": 80,
+      "density": 35,
+      "look": {
+        "mShare": 0.01,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 7,
+        "uiOver": true
+      },
+      "sig": "c1Cr5hm3+"
+    },
+    {
+      "i": 1,
+      "y": 802,
+      "h": 982,
+      "colsMax": 11,
+      "colsMedian": 7,
+      "align": "C",
+      "com": 0.442,
+      "measure": 37,
+      "rep": 12,
+      "repAxis": "v",
+      "media": 2,
+      "heads": 0,
+      "display": 20,
+      "density": 41,
+      "look": {
+        "mShare": 0.61,
+        "ground": "image",
+        "bleed": "inline",
+        "ui": 8,
+        "uiOver": true
+      },
+      "sig": "c7Cr6+vm2"
+    },
+    {
+      "i": 2,
+      "y": 1784,
+      "h": 1024,
+      "colsMax": 2,
+      "colsMedian": 1,
+      "align": "R",
+      "com": 0.605,
+      "measure": 53,
+      "rep": 15,
+      "repAxis": "v",
+      "media": 17,
+      "heads": 1,
+      "display": 56,
+      "density": 174,
+      "look": {
+        "mShare": 0.5,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 5,
+        "uiOver": true
+      },
+      "sig": "c1Rr6+vm3+"
+    },
+    {
+      "i": 3,
+      "y": 2807,
+      "h": 1229,
+      "colsMax": 8,
+      "colsMedian": 3,
+      "align": "C",
+      "com": 0.545,
+      "measure": null,
+      "rep": 3,
+      "repAxis": "h",
+      "media": 2,
+      "heads": 2,
+      "display": 56,
+      "density": 102,
+      "look": {
+        "mShare": 0.05,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 14,
+        "uiOver": true
+      },
+      "sig": "c3Cr3hm2"
+    },
+    {
+      "i": 4,
+      "y": 4037,
+      "h": 1566,
+      "colsMax": 6,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.529,
+      "measure": null,
+      "rep": 4,
+      "repAxis": "h",
+      "media": 7,
+      "heads": 7,
+      "display": 56,
+      "density": 57,
+      "look": {
+        "mShare": 0.12,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 26,
+        "uiOver": true
+      },
+      "sig": "c2Cr4hm3+"
+    },
+    {
+      "i": 5,
+      "y": 5603,
+      "h": 1559,
+      "colsMax": 3,
+      "colsMedian": 3,
+      "align": "C",
+      "com": 0.458,
+      "measure": null,
+      "rep": 12,
+      "repAxis": "v",
+      "media": 2,
+      "heads": 1,
+      "display": 56,
+      "density": 53,
+      "look": {
+        "mShare": 0.21,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 15,
+        "uiOver": true
+      },
+      "sig": "c3Cr6+vm2"
+    },
+    {
+      "i": 6,
+      "y": 7162,
+      "h": 913,
+      "colsMax": 4,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.441,
+      "measure": 48,
+      "rep": 3,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 1,
+      "display": 56,
+      "density": 94,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 24,
+        "uiOver": false
+      },
+      "sig": "c2Cr3v"
+    },
+    {
+      "i": 7,
+      "y": 8075,
+      "h": 1770,
+      "colsMax": 6,
+      "colsMedian": 1,
+      "align": "L",
+      "com": 0.361,
+      "measure": null,
+      "rep": 6,
+      "repAxis": "h",
+      "media": 2,
+      "heads": 5,
+      "display": 56,
+      "density": 69,
+      "look": {
+        "mShare": 0.68,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 6,
+        "uiOver": true
+      },
+      "sig": "c1Lr6+hm2"
+    },
+    {
+      "i": 8,
+      "y": 9846,
+      "h": 1572,
+      "colsMax": 3,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.455,
+      "measure": 41,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 0,
+      "heads": 1,
+      "display": 56,
+      "density": 163,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 13,
+        "uiOver": false
+      },
+      "sig": "c2C"
+    },
+    {
+      "i": 9,
+      "y": 11417,
+      "h": 1235,
+      "colsMax": 1,
+      "colsMedian": 1,
+      "align": "L",
+      "com": 0.256,
+      "measure": null,
+      "rep": 6,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 1,
+      "display": 56,
+      "density": 23,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 2,
+        "uiOver": false
+      },
+      "sig": "c1Lr6+h"
+    },
+    {
+      "i": 10,
+      "y": 12652,
+      "h": 1477,
+      "colsMax": 4,
+      "colsMedian": 1,
+      "align": "L",
+      "com": 0.356,
+      "measure": 28,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 3,
+      "heads": 3,
+      "display": 56,
+      "density": 50,
+      "look": {
+        "mShare": 0.59,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 7,
+        "uiOver": true
+      },
+      "sig": "c1Lm3+"
+    },
+    {
+      "i": 11,
+      "y": 14129,
+      "h": 907,
+      "colsMax": 3,
+      "colsMedian": 1,
+      "align": "L",
+      "com": 0.346,
+      "measure": 43,
+      "rep": 4,
+      "repAxis": "v",
+      "media": 3,
+      "heads": 4,
+      "display": 56,
+      "density": 59,
+      "look": {
+        "mShare": 0.08,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 3,
+        "uiOver": false
+      },
+      "sig": "c1Lr4vm3+"
+    },
+    {
+      "i": 12,
+      "y": 15036,
+      "h": 822,
+      "colsMax": 3,
+      "colsMedian": 2,
+      "align": "R",
+      "com": 0.581,
+      "measure": 45,
+      "rep": 3,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 6,
+      "display": 56,
+      "density": 55,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 8,
+        "uiOver": false
+      },
+      "sig": "c2Rr3v"
+    },
+    {
+      "i": 13,
+      "y": 15858,
+      "h": 759,
+      "colsMax": 5,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.495,
+      "measure": 46,
+      "rep": 3,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 1,
+      "display": 80,
+      "density": 32,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c1Cr3h"
+    },
+    {
+      "i": 14,
+      "y": 16665,
+      "h": 1580,
+      "colsMax": 7,
+      "colsMedian": 5,
+      "align": "C",
+      "com": 0.471,
+      "measure": null,
+      "rep": 25,
+      "repAxis": "v",
+      "media": 1,
+      "heads": 0,
+      "display": 14,
+      "density": 112,
+      "look": {
+        "mShare": 0.16,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 4,
+        "uiOver": false
+      },
+      "sig": "c5Cr6+vm1"
+    }
+  ],
+  "droppedShort": 2,
+  "signatures": [
+    [
+      "c1Cr5hm3+",
+      1
+    ],
+    [
+      "c7Cr6+vm2",
+      1
+    ],
+    [
+      "c1Rr6+vm3+",
+      1
+    ],
+    [
+      "c3Cr3hm2",
+      1
+    ],
+    [
+      "c2Cr4hm3+",
+      1
+    ],
+    [
+      "c3Cr6+vm2",
+      1
+    ],
+    [
+      "c2Cr3v",
+      1
+    ],
+    [
+      "c1Lr6+hm2",
+      1
+    ],
+    [
+      "c2C",
+      1
+    ],
+    [
+      "c1Lr6+h",
+      1
+    ],
+    [
+      "c1Lm3+",
+      1
+    ],
+    [
+      "c1Lr4vm3+",
+      1
+    ],
+    [
+      "c2Rr3v",
+      1
+    ],
+    [
+      "c1Cr3h",
+      1
+    ],
+    [
+      "c5Cr6+vm1",
+      1
+    ]
+  ],
+  "distinctSkeletons": 15,
+  "dominantShare": 0.07,
+  "sigSequence": "c1Cr5hm3+ c7Cr6+vm2 c1Rr6+vm3+ c3Cr3hm2 c2Cr4hm3+ c3Cr6+vm2 c2Cr3v c1Lr6+hm2 c2C c1Lr6+h c1Lm3+ c1Lr4vm3+ c2Rr3v c1Cr3h c5Cr6+vm1",
+  "columnProfile": "171323212111215",
+  "look": {
+    "carryGuess": "product-ui",
+    "why": "142 UI element(s), 8 section(s) with UI sitting over media — the product's own interface carries it",
+    "mediaShare": 0.2,
+    "mediaKinds": {
+      "canvas": 9,
+      "vector": 5,
+      "raster": 24
+    },
+    "imageGroundSections": 1,
+    "fullBleedSections": 0,
+    "containedSections": 0,
+    "uiTotal": 142,
+    "uiOverlaySections": 8,
+    "displayMax": 80,
+    "dominantMedia": [],
+    "note": "carryGuess is a signal-derived guess; photo-vs-illustration is not machine-decidable — judge dominantMedia by eye."
+  }
+}

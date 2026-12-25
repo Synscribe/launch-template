@@ -145,6 +145,11 @@ client look like itself:
 > photographic layers and ran 60→12px, the visuals carried zero and ran 15→9px.
 > Same palette, different company. A brand is not a palette.
 
+**Client build with no `brand/style-guide.md` or no `brand/visual-families.md`:
+stop.** Tell the user to run the design harness (`product-mock`) through stage 3
+first, and build nothing until both files exist. The template's own demo visuals
+are exempt.
+
 **If `product-mock` has produced a page for this client, open it before you
 build anything** and name its grammar out loud — the type range, the radius, the
 shadow temperature, and above all whether photographs sit inside its frames.
@@ -181,6 +186,17 @@ Read as well:
 
 For launch or marketplace images, also read `references/launch-assets.md` before changing the
 gallery or exporter.
+
+Built libraries in this repo. Open the one that fits before writing a visual from scratch:
+
+| You need | Open |
+|---|---|
+| A composition to start from | `artifacts/micro-ui-library/index.html` (the `.mjs` examples, rendered side by side) |
+| The measured geometry behind a composition | `references/composition-vocabulary.md` |
+| An interaction mechanic as a loop (card swap, gauge, rolling counter, toast stack) | `artifacts/bencho-bench/` (six loops, running from `references/examples/`) |
+| An interactive block to adapt (checklist, slide to confirm, 22 in all) | `artifacts/bencho-clones/` (token contract in `CLONES.md`) |
+| A measured feature grammar as a reusable part (ring, held frame, accretion) | `artifacts/feature-visual-kit/` |
+| A header, footer or scroll animation | not this skill: `product-mock` owns `artifacts/nav-library`, `artifacts/footer-library` and `artifacts/annnimate-bench` |
 
 **Porting to a new company or repo: read `references/brand-adoption.md` first.**
 

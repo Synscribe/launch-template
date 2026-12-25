@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surface bench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..700&family=Petrona:wght@300..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bench.css?v=7">
+</head>
+<body>
+<div class="wrap">
+<nav class="benchnav" aria-label="Benches"><a href="index.html">All benches</a><a href="hero.html">Hero</a><a href="seams.html">Seams</a><a href="stats.html">Stats</a><a href="how.html">How it works</a><a href="features.html">Features</a><a href="surfaces.html" aria-current="page">Surfaces</a><a href="cta.html">CTA</a><a href="faq.html">FAQ</a><a href="pictures.html">Pictures</a></nav>
+<header class="masthead">
+  <h1>Surface bench</h1>
+  <p>Grounds that are alive: light, grain, mosaic and flow, and how they answer the pointer. A surface is not a section. It is what a hero, a closing block or a card stands on. They are drawn here on a small 2D canvas or in plain CSS so they run everywhere; each note says what a build would move to a shader.</p>
+</header>
+
+<div class="controls">
+  <label>Speed <input id="speed" type="range" min="0.25" max="3" step="0.25" value="1"><output id="speedOut">1×</output></label>
+  <button id="replayAll" type="button">Replay all</button>
+  <span>Move the pointer over a stage.</span>
+</div>
+
+<main>
+
+<div class="group" id="surfaces">
+  <h2>Grounds that move and answer the pointer</h2>
+  <p>Each is shown as a hero ground with a headline on it, because that is where one is used most, but the same ground can sit behind a closing block or a stat band. They run by themselves; the pointer only adds to them. Every one stops when it is off screen and holds one still frame under reduced motion.</p>
+</div>
+
+
+<!-- 43 -->
+<section class="spec" id="s43" data-surf="orbs" data-register="calm" data-flow="any">
+  <div class="spec__head"><span class="spec__n">43</span><h2 class="spec__name">Soft-focus light field with passing highlights</h2>
+    <span class="spec__tag" data-k="register">calm</span><span class="spec__tag" data-k="flow">any</span>
+    <span class="spec__src">read from the Orchid preview film on <a href="https://www.details.so/inspo/orchid-84509a">details.so</a></span></div>
+  <p class="spec__note">Reads as coloured glass photographed far out of focus. The left third of the hero is plain paper for the words, and the picture fades in from there. Five soft shapes stand still: a large periwinkle orb, a darker blue one low down, a black-violet one top right, a dark block bottom right and a thin cyan streak. Only one band moves: every second or so a pair of small warm lights appears at the upper left of the big orb, slides down and right across it, swells and goes out, and a warm glow on the orb's top brightens as they cross. The stillness of the big shapes is what makes the small lights read as light.</p>
+  <ul class="spec__facts"><li>plain paper to <b>38%</b>, fade over about <b>240px</b></li><li>blur about <b>6%</b> of the width</li><li>a pass every <b>1.1s</b>, lasting <b>0.8–1s</b></li><li>lights grow <b>3–4×</b> as they cross</li><li>only about <b>17%</b> of the picture changes</li></ul>
+  <p class="spec__warn">This is read from frames of a five-second film, not from a live page, so there is no code behind the numbers and the real technique is unknown; the pointer and scroll behaviour could not be seen. Built here in CSS: still gradients under one blur, with six small bars on a 3.3s track. The colours are the film's; a build takes the brand's. It needs a calm, light page around it.</p>
+  <div class="stage"><div class="ob-field"><div class="ob-blur"><i class="ob-sky"></i><i class="ob-c"></i><i class="ob-b"></i><i class="ob-d"></i><i class="ob-a"></i><i class="ob-e"></i><i class="ob-glow"></i></div><div class="ob-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><header class="pg-bar"><span class="pg-logo">Meridian</span><a href="#">Features</a><a href="#">Use cases</a><a href="#">Blog</a><a class="pg-cta" href="#">Get started</a></header><div class="sf-copy"><h3>The headline sits on the plain side.</h3><p>One line under it.</p></div></div>
+</section>
+
+
+<!-- 44 -->
+<section class="spec" id="s44" data-surf="dapple" data-register="calm" data-flow="any">
+  <div class="spec__head"><span class="spec__n">44</span><h2 class="spec__name">Dappled light with a pointer trail</h2>
+    <span class="spec__tag" data-k="register">calm</span><span class="spec__tag" data-k="flow">any</span>
+    <span class="spec__src">measured on <a href="https://microsoft.ai/">microsoft.ai</a></span></div>
+  <p class="spec__note">Sunlight through leaves on a slate wall. A few very large, soft bands of warm light lie across a cool ground, all slanted at one angle; some reach from one edge of the hero to the other. They drift very slowly, as if a canopy were moving above them, and each one breathes a little at its edge. The pointer carries its own long, soft streak of light with a tail that follows it, brighter when it moves fast. Left alone for four seconds, that light wanders by itself.</p>
+  <ul class="spec__facts"><li>space turned <b>33°</b> and stretched <b>4×</b></li><li>about <b>1.3</b> patch cells to the stage height; each patch about <b>3</b> heights long</li><li>patch edge fully soft: fades over its whole radius</li><li>the canopy lights the ground between patches at <b>60%</b></li><li>slate <b>rgb(115,139,156)</b> → tan <b>#d8ae7c</b> → sand <b>#e4d093</b></li><li>pointer trail of <b>12</b> points, head eased <b>8/s</b>, tail <b>22/s</b>, streak <b>2.5×</b> longer than wide</li><li>speckle at the light edge, redrawn every frame, strength <b>.23</b></li><li>drawn at <b>75%</b> of screen resolution</li><li>light wanders when the pointer is away</li></ul>
+  <p class="spec__warn">Runs as a WebGL shader, like the source, and was compared with the source running. The fine speckle that flickers where light meets shadow is what keeps it from looking like a slow fade; do not drop it. One part is not rebuilt: the source nudges its own exposure to hold the average brightness steady. A browser without WebGL gets a softer 2D drawing of the same recipe with an even, still grain. Keep text in the cream of the lightest patch or darker than the slate; mid tones disappear on it.</p>
+  <div class="stage"><canvas class="sf-cv"></canvas><canvas class="sf-gl"></canvas><i class="sf-grain"></i><header class="pg-bar"><span class="pg-logo">Meridian</span><a href="#">Features</a><a href="#">Use cases</a><a href="#">Blog</a><a class="pg-cta" href="#">Get started</a></header><div class="sf-copy"><h3>A serif headline on the wall.</h3><p>One calm line under it.</p></div></div>
+</section>
+
+
+<!-- 45 -->
+<section class="spec" id="s45" data-surf="mosaic" data-register="technical" data-flow="any">
+  <div class="spec__head"><span class="spec__n">45</span><h2 class="spec__name">Mosaic screen with a pointer spot</h2>
+    <span class="spec__tag" data-k="register">technical</span><span class="spec__tag" data-k="flow">any</span>
+    <span class="spec__src">measured on <a href="https://ethiack.com/">ethiack.com</a></span></div>
+  <p class="spec__note">A dark terminal ground made of big square cells. Most of it stays near black. Underneath is a slow cloud of noise, cut to a grid, each cell to one of six brightness levels, so the cloud shows as dim blocks that switch, not as a fade. A few lone cells light up and go out. The pointer carries a bright cluster cut to the same grid, pale at its centre, and each row of cells is nudged sideways by a slow wave, like a worn screen. Left alone, the cluster wanders by itself. It suits a security, data or developer product.</p>
+  <ul class="spec__facts"><li><b>18</b> rows of cells, about <b>45px</b> each at 900 high (the source uses 16 and 20 on cards, 48 over the hero photo)</li><li>six levels, cut at <b>.1 / .25 / .45 / .65 / .85</b></li><li>ramp <b>rgb(6,18,23)</b> → <b>rgb(81,219,119)</b>, pale at the top level</li><li>pointer spot falloff <b>20%</b> of the height</li><li>row shift up to <b>0.4%</b> of the width</li><li>scanlines at <b>10%</b></li></ul>
+  <p class="spec__warn">Compared with the source running in a browser with WebGL: there the ground is mostly dark and the cells are big, which this now follows. Not rebuilt: the soft glow the source lays around the bright cluster, and its other pictures fed through the same filter (a photo in the hero, a spiral, a scan band driven by scroll). How dim the cloud is, how often lone cells light, and the idle wander are set by eye, not measured. Put text on a solid plate or keep it large: small type over switching cells is hard to read.</p>
+  <div class="stage"><canvas class="sf-cv"></canvas><div class="mo-scan"></div><header class="pg-bar"><span class="pg-logo">Meridian</span><a href="#">Features</a><a href="#">Use cases</a><a href="#">Blog</a><a class="pg-cta" href="#">Get started</a></header><div class="sf-copy"><h3>A blunt headline.</h3><p>One line in the mono face.</p></div></div>
+</section>
+
+
+<!-- 46 -->
+<section class="spec" id="s46" data-surf="liquid" data-register="inherits" data-flow="any">
+  <div class="spec__head"><span class="spec__n">46</span><h2 class="spec__name">Liquid colour ground with a bloom reveal</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">any</span>
+    <span class="spec__src">measured on <a href="https://hazel.ai/">hazel.ai</a></span></div>
+  <p class="spec__note">A rounded block filled with a painted colour field that is never quite still. It arrives once: the colour blooms in from the top-left corner behind a soft, slightly ragged front, while the picture eases out from a close crop to its full size. After that it flows: the field bends slowly, as if the paint were on water, in a loop of nine or ten seconds, and the bending fades to nothing near the edges so the block's outline stays firm. It is for the one big closing block or a stat block, not for every card.</p>
+  <ul class="spec__facts"><li>reveal <b>2.5s</b>, front <b>17%</b> wide, from the top-left</li><li>zoom <b>0.5 → 1</b> over <b>3s</b></li><li>flow loop <b>9–10s</b>, bend up to <b>12%</b></li><li>still within <b>22%</b> of the edge</li><li>grain <b>3%</b></li></ul>
+  <p class="spec__warn">On the source the field is a still gradient picture fed to a WebGL shader; here the colours are our own five-point field, because the source's picture was not measured, and it is drawn on a small canvas. A build should use the client's gradient as the texture. Most of the other grainy grounds on that site are plain images with a weave and a grain laid over them and a slow parallax; they do not flow at all.</p>
+  <div class="stage"><header class="pg-bar"><span class="pg-logo">Meridian</span><a href="#">Features</a><a href="#">Use cases</a><a href="#">Blog</a><a class="pg-cta" href="#">Get started</a></header><div class="lq-card"><canvas class="sf-cv"></canvas><div class="sf-grain"></div><div class="sf-copy"><h3>Three words. Then three.</h3><p>A line, then the figures or the button.</p></div></div></div>
+</section>
+
+
+<!-- 47 -->
+<section class="spec" id="s47" data-surf="spot" data-register="bold" data-flow="any">
+  <div class="spec__head"><span class="spec__n">47</span><h2 class="spec__name">A pointer spotlight on the big name</h2>
+    <span class="spec__tag" data-k="register">bold</span><span class="spec__tag" data-k="flow">any</span>
+    <span class="spec__src">measured on <a href="https://hazel.ai/">hazel.ai</a></span></div>
+  <p class="spec__note">For a footer or closing block whose company name fills the width. The name is set almost in the colour of the ground. A second copy in a warm gradient lies exactly on top and is shown only through a wide soft spot. The spot follows the pointer about half a second behind, so the reader lights the name as they cross it. It pairs with the ghost name and the edge-to-edge name on the footer bench.</p>
+  <ul class="spec__facts"><li>spot about <b>half the screen</b> wide</li><li>follows with a <b>0.5s</b> lag</li><li>gradient <b>#DF9A65 → #DBA878 → #EBBE93</b></li><li>fades in over <b>0.35s</b></li></ul>
+  <p class="spec__warn">On the source nothing shows until the pointer arrives. Here the spot also walks the word by itself when the pointer has been away for 2.5s, so the name is never dead and a touch screen still gets it; that part is ours. The lag here is a simple ease, not the source's curve.</p>
+  <div class="stage"><p class="sp-note">The end of the page</p><div class="sp-word"><b>Meridian</b><b aria-hidden="true">Meridian</b></div></div>
+</section>
+
+<!-- 64 -->
+<section class="spec" id="s64" data-surf="curtain" data-register="inherits" data-flow="any">
+  <div class="spec__head"><span class="spec__n">64</span><h2 class="spec__name">A curtain of light falls behind the headline</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">any</span>
+    <span class="spec__src">from a screen recording sent by Jaz, 23 Dec 2026</span>
+    <button class="spec__btn" type="button" data-curtain-replay>Replay</button></div>
+  <p class="spec__note">A dark hero. The headline arrives out of a blur, a word at a time, then the line under it and the buttons.
+  Three quarters of a second in, hundreds of thin lines of colour start to fall from the top edge. They hang at uneven
+  lengths, like the folds of a curtain, long at the sides and short behind the words, and each line fades out toward its
+  tip. Once down, the folds sway slowly.</p>
+  <ul class="spec__facts"><li>lines about <b>5px</b> apart</li><li>fall starts at <b>0.75s</b>, down by about <b>1.7s</b></li><li>headline clear by <b>0.8s</b></li>
+    <li>ground <b>#1b1016</b>, lines <b>rgb(146,58,88)</b></li><li>longest folds reach about <b>85%</b> of the height</li></ul>
+  <p class="spec__warn">Measured from a 600px screen recording, not from a page. The timings and colours were read off the frames. The fold shapes are our own noise, set by eye to hang long at the sides and short behind the words, and the sway is ours. This is a mood piece: use it only where the brand's feeling calls for a curtain, a veil or rain, and take the colour from the brand.</p>
+  <div class="stage"><canvas class="cu-cv" aria-hidden="true"></canvas><div class="cu-copy"><h3 class="cu-h"><span style="--i:0">Evenings</span> <span style="--i:1">worth</span><br><span style="--i:2">dressing</span> <span style="--i:3">up</span> <span style="--i:4">for</span></h3><p class="cu-p" style="--i:5">One line that says what it is and who it is for.</p><div class="cu-btns" style="--i:6"><span>Primary action</span><span>Second action</span></div></div></div>
+</section>
+
+</main>
+
+<section class="prov">
+  <h2>Where these numbers came from</h2>
+  <p>One row per decision. The source sites are written up in
+  <code>product-mock/references/section-motion-catalogue.md</code> and <code>references/dissections/</code>. Anything marked <b>not measured</b> was set on this bench.</p>
+  <table>
+    <thead><tr><th>Number</th><th>Value</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>Soft-focus light field</td><td>film 1920 × 1196, 5.35s; plain to 38%; periwinkle orb at 60%, 45%, about 33% wide (#9aaeda → #6b73b2 → #44579b); blue orb 62%, 92% (#2f3f87); black-violet 82%, 8% (#32294f); block 92%, 90% (#232220); sky wash #9dc8e8; cyan streak 68%, 51% at about 20°; warm bars about 4% × 2.5% from (49%, 25%) to (80%, 45%), growing 3–4×, 0.8–1s a pass, one about every 1.1s; glow #f4a788</td><td>frames of the Orchid preview film on details.so. <b>No code was read; everything is from stills</b></td></tr>
+      <tr><td>Dappled light</td><td>space rotated −33°, stretched 4×; patch grid frequency 8.5 ÷ 6.5 = 1.31 per stage height, radius .22–.42 of a cell, edge fading over the full radius; lobes of 2 / 3 / 5 at 0.35 / 0.27 / 0.2 rad/s; second layer ×1.9 at half strength; density .75; canopy of two 3-octave noises at ×1.6 and ×0.8 drifting (0.03, −0.02)/s, ambient .31, cluster .6; light = patches × canopy + 0.6 × canopy, contrast 1.14; colour from .04 (width .35) and .35 (width .43); trail of 12 points, head 8/s, tail 22/s, radius .16 growing 40%, stretched 2.5× along the light, strength .2, brighter with pointer speed; idle path 0.5 + 0.2 sin(.13t) + 0.07 sin(.31t), 0.5 + 0.16 cos(.11t); speed .8; fade-in 0.7s</td><td>microsoft.ai, the shader's source, then compared with it running (headless Chrome with WebGL on). A WebGL shader here too, written from that recipe; edge speckle .23 at texture scale 1.5. <b>Ours:</b> no exposure balancing; the 2D fallback (144 × 90, even grain)</td></tr>
+      <tr><td>Mosaic screen</td><td>grid of 18 rows (source: 16 / 20 on cards, 48 on the hero photo); six levels cut at .1 / .25 / .45 / .65 / .85; ramp rgb(6,18,23) → rgb(81,219,119); pointer disc falloff .2 of the height; row shift 0.004 × (0.05 sin(50y + 3t) + 0.5 sin(8y + 1.5t)); scanlines at 10%</td><td>ethiack.com, the shader's source, then compared with it running (headless Chrome with WebGL on). <b>By eye, ours:</b> cloud strength, lone lit cells, pale top level, wander path, idle wander</td></tr>
+      <tr><td>Liquid ground</td><td>reveal field = 40% diagonal ramp + 60% distance from the corner + noise (scale 2.4, .02), smoothstep width .17, ease-out cubic, 2.5s; zoom .5 → 1 in 3s; flow: uv moved by warp × .12 − drift, warp = noise of noise at scale .5, drift .4 uv a cycle along a curl direction, soft limit d / (1 + 1.2|d|), zero within 22% of the edge, 9–10s loop; grain .03</td><td>hazel.ai, the shader's source. <b>The colours are ours</b>; the unrevealed side's blur is not built</td></tr>
+      <tr><td>Pointer spotlight on the name</td><td>gradient copy #DF9A65 → #DBA878 → #EBBE93 fades in over 0.35s, masked by a radial spot 50vw wide that follows the pointer with a 0.5s power3 lag</td><td>hazel.ai. <b>Ours:</b> the idle walk after 2.5s, and the ease standing in for the lag curve</td></tr>
+      <tr><td>Play button</td><td>2.2s a hand-over</td><td>Bench control only. On a real page the scroll is the clock</td></tr>
+      <tr><td>Page copy, colours, type, the striped product slot</td><td>—</td><td>Bench chrome. A client build takes all of it from its design book</td></tr>
+          <tr><td>Curtain of light</td><td>lines about 5px apart; ground #1b1016, lines rgb(146,58,88); headline resolves from a blur by 0.8s; the fall starts at 0.75s and is down by about 1.7s; the longest folds reach about 85% of the height</td><td>Screen recording sent by Jaz on 23 Dec 2026 (600 × 374, 25 frames a second; no source link)</td></tr>
+      <tr><td>Curtain, fold shapes and sway</td><td>three-octave noise, long at the sides, short in the middle; drifts slowly</td><td><b>By eye.</b> Ours</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</div>
+<script src="bench.js?v=6"></script>
+</body>
+</html>

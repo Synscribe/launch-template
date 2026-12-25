@@ -362,7 +362,7 @@ BRAND_SCRIPT = """
       });
     }
     // Fit each wordmark to the box the reference's own mark occupied. The new
-    // name is rarely the old one's length — "Peekshifts" against "Mitra" — so a
+    // name is rarely the old one's length — "an earlier project" against "Mitra" — so a
     // fixed size would either overflow the footer or sit lost inside it. Start
     // from the height, then shrink until the width fits.
     // SVG wordmark: the <text> replaced outlined letterforms, so the viewBox
@@ -370,7 +370,7 @@ BRAND_SCRIPT = """
     // squeezed into the old name's proportions.
     // A giant display wordmark KEEPS its frame and crops, the way cooldock's
     // and vansita's do on the live sites. A small logo in a row of links must
-    // not: "Peekshifts" in luffu.com's frame, built for "Luffu", came out as
+    // not: "an earlier project" in luffu.com's frame, built for "Luffu", came out as
     // "Acl". So the small ones grow sideways — height held, never shrunk,
     // which is the move a real rebrand would make.
     document.querySelectorAll('svg[data-wordmark="svg"]').forEach(function (svg) {
@@ -470,7 +470,7 @@ BRAND_SCRIPT = """
       // Same height as the reference's mark, width as the new name needs —
       // but never past the edge of the screen. getmitra.com's mark starts at
       // x=620 inside a 660px parent with overflow visible, so the width the
-      // new name wanted put 328px of "Peekshifts" off the right of a 1440px
+      // new name wanted put 328px of "an earlier project" off the right of a 1440px
       // window and the clone read "Peeks". Clamp the width to the room there
       // actually is and take the height down with it, so the letterforms
       // stay the shape the reference drew.
@@ -519,7 +519,7 @@ BRAND_SCRIPT = """
       // stays exact whatever typeface the project picks.
       var size = boxH;
       // Width is bounded by the room actually available, not by the old mark's
-      // width. "Peekshifts" is ten letters where "Arlo" was four; measuring
+      // width. "an earlier project" is ten letters where "Arlo" was four; measuring
       // against Arlo's box shrank it to half height while the space to its
       // right sat empty. Overflow is visible, so it may use that space.
       // The room is the page's right edge, not the old mark's box. A giant

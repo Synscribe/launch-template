@@ -1,7 +1,7 @@
 # pave.ai — dissected 2026-12-10
 
 AI vehicle inspection (computer vision on a physical object, sold to operators)
-— the closest business analogue to Peekshifts in any reference set so far.
+— the closest business analogue to an earlier project in any reference set so far.
 Measured live with dissect-site.sh; numbers below are from the printed summary.
 
 - H1: Sora 57.6px w700, line-height 61px, color rgb(244,248,249) — LIGHT text,

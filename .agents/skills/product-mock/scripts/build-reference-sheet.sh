@@ -8,7 +8,7 @@
 # enough to design a page from, so the gap got filled by association: a product
 # that watches a dining room was given a restaurant menu and a newspaper. And
 # three pages built in a hurry come out as one skeleton repainted, which is what
-# all three Peekshifts candidates were. The founder, 2026-12-10: "im still not v
+# all three an earlier project candidates were. The founder, 2026-12-10: "im still not v
 # happy with our direction part it has been very bad."
 #
 # So the pick moved earlier and the standard moved outward. Output quality is
@@ -18,7 +18,7 @@
 #   ./build-reference-sheet.sh <config.json>
 #
 # Config:
-#   { "client": "Peekshifts",
+#   { "client": "an earlier project",
 #     "out": "brand/reference-sheet.html",
 #     "rows": [
 #       { "slug": "7shifts-com", "url": "https://www.7shifts.com",
@@ -40,7 +40,7 @@
 # Refuses to build a sheet that is not deliberately composed: it needs at least
 # one vertical peer and at least one craft exemplar, every row needs a stated
 # reason, and every row needs BOTH dissectors banked. Paint-only is the
-# Peekshifts failure exactly — the library's note on carbonenewyork.com recorded
+# an earlier project failure exactly — the library's note on carbonenewyork.com recorded
 # cream, a serif and two weights, so the candidate inherited cream and a serif
 # and nothing else.
 set -uo pipefail
@@ -98,7 +98,7 @@ if rows:
     # Scan three. style-vocabulary.md calls this "the one that makes two clients
     # in the same industry look different", and until 14 Dec 2026 the role list
     # had no way to express it — so a sheet could pass with every row inside the
-    # client's own sector and nothing supplying character. The Peekshifts sheet
+    # client's own sector and nothing supplying character. The earlier project sheet
     # did exactly that: six rows, all SaaS or adjacent tech, and it still
     # concluded "a treated photographic ground has no peer in your sector" —
     # a scan-three finding argued for rather than measured.

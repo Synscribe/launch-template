@@ -1,6 +1,6 @@
 # reddottours.com — dissected 2026-12-10
 
-Luxury tailor-made travel (founder-sent type reference for Peekshifts).
+Luxury tailor-made travel (founder-sent type reference for an earlier project).
 Measured live with dissect-site.sh.
 
 - Ground rgb(244,243,239) warm paper. **Ink is warm brown, not black:**
@@ -14,7 +14,7 @@ Measured live with dissect-site.sh.
 - Body 17.04px ×298; display letter-spacing −0.015em at 19.4px.
 - Motion: one spin 15s linear infinite; hovers color-only 0.4s
   cubic-bezier(0.4,0,0.2,1) ×127 — colour is the only hover.
-- The lesson for Peekshifts: "sophisticated" here = light flared serif +
+- The lesson for an earlier project: "sophisticated" here = light flared serif +
   neutral grotesque + warm brown ink on warm paper, nothing heavy anywhere.
   Free stand-ins: Cormorant (light, flared) for Wicklow; Instrument Sans for
   Neue Montreal. Real faces named in case the founder licenses them later.

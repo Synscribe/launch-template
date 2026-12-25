@@ -42,6 +42,9 @@
 #                        relation  set | sequence | comparison | dominant | single
 #                        shape     the shape chosen, in the project's words
 #                        why       one line: why that shape for this relation
+#                        adds      REQUIRED. The one thing this section tells
+#                                  the reader that no earlier section did. Two
+#                                  rows with the same `adds` are one section.
 #                        source    REQUIRED. The dissection record this shape
 #                                  was measured from — a filename in
 #                                  references/dissections/, a path, or a list.
@@ -51,6 +54,18 @@
 #                                  is required, so "built without a reference"
 #                                  is a stated decision rather than a blank.
 #                        sourceWhy required only when source is "none"
+#                        job       optional. what the section is for: problem,
+#                                  features, use-cases, trust, faq, quotes,
+#                                  stats, logos, how, cta … The map rules key
+#                                  off it.
+#                        specimen  optional. the bench specimen this section was
+#                                  built from. Only features and use-cases may
+#                                  share one; any other reuse fails.
+#                        holder    optional. none|ground|frame|thumb|banner|edge
+#                                  — how the section carries a picture.
+#                        seam      how a `ground` leaves at its foot:
+#                                  fade|wash|seams-N. A ground with no seam is a
+#                                  hard cut, and fails.
 #   dissectionsDir     where bare filenames in `source` are looked up
 #                      [<skill>/references/dissections]
 #   width/height       viewport                       [1440x1000]
@@ -65,6 +80,7 @@
 #   - nothing measured, or a scaffold run                 (zero-input guard)
 #   - section count and plan rows disagree
 #   - a relation outside the five, or a row with no `why`
+#   - a row with no `adds`, or two rows whose `adds` are the same words
 #   - declared item count and rendered item count disagree
 #   - a sequence showing no order signal (no ordinals, no arrows)
 #   - a set showing one — the layout claims an order the content lacks
@@ -72,6 +88,9 @@
 #   - a comparison rendering in one column
 #   - two sections of DIFFERENT relation rendering the same skeleton
 #   - a row naming no `source`, or naming a record that is not on disk
+#   - a bench specimen reused by two sections that are not both features/use-cases
+#   - more than three picture grounds, two grounds in a row, a ground behind
+#     faq/quotes/stats/logos, or a ground that leaves by a hard cut (no seam)
 #
 # That last rule is why this gate exists at all in its current form. "Use the
 # footer library for reference" produced a footer whose every number was a

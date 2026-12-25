@@ -3,7 +3,7 @@
 #
 # WHY THIS EXISTS
 # Stage 2 says candidate failures get "falsified or fixed first". It grants the
-# permission and never sets the burden, so prose counted. On the Peekshifts
+# permission and never sets the burden, so prose counted. On the earlier project
 # build two findings reading
 #
 #   [low-contrast] 1.0:1 (need 3:1) — text #f0f1e7 on #f2f1e9
@@ -38,7 +38,7 @@ import os, re, sys, time
 rec_path, fal_path, client = sys.argv[1], sys.argv[2], sys.argv[3]
 
 # A record older than an hour describes a page that has probably moved on. The
-# prettier race on the Peekshifts build produced a verdict from a half-written
+# prettier race on the earlier project build produced a verdict from a half-written
 # file; a gate that will not say how old its input is can always be read as
 # current.
 age = time.time() - os.path.getmtime(rec_path)

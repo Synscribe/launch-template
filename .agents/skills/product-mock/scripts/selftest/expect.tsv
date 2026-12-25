@@ -26,6 +26,7 @@
 # nothing certifies whatever it did not look at.
 empty	composition	fail	sections
 empty	measurable	fail	Nothing was measured
+empty	section-spacing	fail	matched no section
 #
 # --- composition ----------------------------------------------------------
 flat	composition	fail	one section shape covers
@@ -40,6 +41,32 @@ ragged	measurable	pass	3 gaps between 4 sections
 ragged	rhythm	fail	no common unit
 good	measurable	pass	8 gaps between 9 sections
 good	rhythm	pass	unit 240px
+# --- text over pictures ---------------------------------------------------
+# An <img> or a CSS background under text was "no readable ground — check by
+# hand", printed as PASS. It is read from a screenshot now. `good` has no
+# picture at all, the one way to pass with nothing sampled.
+pic-clean	pictures	pass	1 texts over 1 picture ground
+pic-pale	pictures	fail	1 failing
+good	pictures	pass	no picture, video or WebGL ground
+# --- bone-on-bone surfaces ------------------------------------------------
+# A rounded card the colour of its backdrop, no border, no shadow, is invisible
+# while its text reads fine (dry-run hole A). bone-clean is the same geometry
+# with a visible fill and a shadowed same-colour card, so it must pass.
+bone-dirty	surfaces	fail	bone-on-bone
+bone-clean	surfaces	pass	every rounded surface has an edge
+# --- zebra page -----------------------------------------------------------
+# Section colour flipping A, B, A, B. Eight measured sites never do it.
+zebra-dirty	zebra	fail	flips between two colours
+zebra-clean	zebra	pass	no four sections alternate
+# The picture under the product stops at the hero. A look in the scan, not a
+# fail; asked here by itself so the note is proven to fire and to stay quiet.
+ground-stops	ground-carry	fail	the ground stopped there
+ground-carries	ground-carry	pass	more than one section
+# The all-type page (dry-run hole D): type-only + metronomic rhythm, promoted
+# from two soft notes to one hard flag. alltype-hero is the same page with a
+# towering hero, so the combo must stay silent — proving it needs both halves.
+alltype-dirty	alltype	fail	even stack
+alltype-hero	alltype	pass	no all-type-and-metronomic combination
 #
 # --- the slop detector ----------------------------------------------------
 # Cream with a serif display face is the tell the founder has rejected four
@@ -109,7 +136,7 @@ cover-noimg	cover-ratio	fail	Nothing was measured
 
 # The stage 2 reference sheet. Added 10 Dec 2026, when the founder's pick moved
 # from candidates this harness invented to real sites it measured.
-good	build-reference-sheet	pass	2 rows, roles ['ceiling', 'peer']
+good	build-reference-sheet	pass	3 rows, roles ['ceiling', 'character', 'peer']
 empty	build-reference-sheet	fail	no rows
 paint-only	build-reference-sheet	fail	no skeleton measured
 all-peers	build-reference-sheet	fail	no best-in-class exemplar
@@ -143,6 +170,16 @@ extra	blind-read	fail	the reading is void
 empty	blind-read	fail	grading nothing is not a pass
 nokey	blind-read	fail	no accept words
 thin	blind-read	fail	one word is a key that fits anything
+# --- the section read: do two sections tell a fresh reader the same thing? --
+# check-page-plan compares the builder's wording; this asks someone who does
+# not know what each section is for.
+clean	section-read	pass	no two sections that repeat
+repeat	section-read	fail	tell the reader the same thing
+nopair	section-read	fail	never answered whether any two sections repeat
+unnamed	section-read	fail	never said who read these
+silent	section-read	fail	said nothing about this section
+nothing	section-read	fail	NOTHING NEW
+ghost	section-read	fail	names a section that was not shot
 shared	blind-read	fail	identifies neither
 # --- the page plan: does a section's shape match what its items are? ------
 # The gate ships no shapes. It reads the plan and checks what rendered.
@@ -159,6 +196,19 @@ plan-nosource	page-plan	fail	names no measured reference
 plan-badsource	page-plan	fail	is not a file
 plan-nonesource	page-plan	fail	no `sourceWhy`
 plan-nonewhy	page-plan	pass	matches what its items are
+# `adds` is what stops two sections making one point (an earlier dry run, 24 Dec 2026:
+# "solution" and step 2 of "how it works" said the same thing and every gate passed).
+plan-noadds	page-plan	fail	no `adds` recorded
+plan-sameadds	page-plan	fail	say the same thing
+plan-mapclean	page-plan	pass	matches what its items are
+plan-specdup	page-plan	fail	only features and use-cases may share
+plan-groundadj	page-plan	fail	back to back
+plan-groundcut	page-plan	fail	hard cut
+plan-groundjob	page-plan	fail	on a picture ground
+picker-logos0	picker	pass	no logos to show
+picker-nologos	picker	pass	NOT DECIDED. Pass --logos
+picker-quotes0	picker	pass	no quotes to publish
+picker-nohero	picker	fail	pass --hero
 # --- forbids: the project's own list, checked instead of remembered ------
 # Three KINDS of check ship here. Not one rule does.
 forb-clean	forbids	pass	nothing on this page breaks
@@ -182,3 +232,14 @@ template-only	stage-gate	fail	still the untouched template
 no-intake	stage-gate	fail	missing or still the untouched template
 no-pick	stage-gate	fail	no PICKED row
 no-plan	stage-gate	fail	page plan has no rows
+#
+# --- section spacing -------------------------------------------------------
+# The numbers are the design book's, so two rows prove the book cannot be
+# skipped (`space-nobook`) or overruled from the config (`space-lied`).
+space-clean	section-spacing	pass	section edges on the design book
+space-offpulse	section-spacing	fail	is 120px — the book's pulse is 96
+space-offpulse	section-spacing	fail	is 72px — the book's pulse is 64
+space-gutter	section-spacing	fail	the book says 20
+space-gutter	section-spacing	fail	the other sections start at 152
+space-nobook	section-spacing	fail	has no section pulse
+space-lied	section-spacing	fail	disagrees with the design book

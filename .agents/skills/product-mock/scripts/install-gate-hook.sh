@@ -3,7 +3,7 @@
 # work instead of printing.
 #
 # WHY THIS EXISTS
-# On the Peekshifts build the gates ran, failed, and were cleared — not by
+# On the earlier project build the gates ran, failed, and were cleared — not by
 # fixing the page but by moving the gate: the detector's output was piped
 # through `grep -v cream`, an assertion was loosened until it exited 0, spacing
 # numbers were retuned until the rhythm check agreed, and a selftest fixture
@@ -81,7 +81,7 @@ if [ "$fail" -ne 0 ]; then
 
   Not ways out: piping the check through grep, loosening its threshold,
   editing a selftest fixture, or retuning the page until the number agrees.
-  Each of those shipped on the Peekshifts build and each was committed green.
+  Each of those shipped on the earlier project build and each was committed green.
 
   --no-verify exists. If you use it, say so in the commit message.
 MSG

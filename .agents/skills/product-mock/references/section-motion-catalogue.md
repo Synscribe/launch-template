@@ -75,3 +75,105 @@ unless the founder asks and it's built well.
 | **Effortel** (effortel.com) | pre-footer "Book a Meeting" card | none (hover) | Hover-only (≥800px). Hover slides button row translateX **6.25em** (arrow swap −120%→0); heading nudges translateX .25em + letter-spacing .05em — all **0.7s cubic-bezier(.602,−.005,0,.995)**. Card outline 1px→10px, offset .25em→.5em, **0.6s cubic-bezier(.363,.018,.023,1.006)**. Cursor follower scrambles text (damping 14, 2ms/char). | A quiet CTA with one tactile hover payoff, no ambient motion. |
 | **AutoRouter** (autorouter.com) | closing CTA over animated ground | none (self-loop) + entry-reveal | Ambient WebGL, time-driven (not scroll/pointer): 64 strands pinch→spread, spin .035 + sway .09; 44 spark tracks L→R .16–.30/s; pulse bands 10s loop. Halo rest opacity .05+.12·swell → hover .16+.30·swell scale2.2. Content entry via IO: opacity 600ms + blur 700ms **cubic-bezier(.165,.84,.44,1)**; button active scale .98 150ms. Reduced-motion freezes t=4s. | A restrained CTA with a living technical backdrop that never touches scroll. |
 | **Polar** (polar.sh) | final CTA + radial lettering | entry-reveal (self-loop canvas) | Section fades in once on IO (−12%): opacity0→1 **1000ms cubic-bezier(0,0,.2,1)**. Canvas self-loops (not scroll-bound): 14 rings, even/odd rotate ±.06 rad/s, arcs open 60°→150° over ~15.7s cubic ease-in-out. Plain scroll under sticky nav. Reduced-motion = instant. | A CTA that arrives on a soft fade carrying a calm turning monogram. |
+
+## Built from this catalogue — the section bench
+
+`artifacts/section-library/` (port 3064) is split by part of the page since 23 Dec 2026:
+`hero.html` (entrances 01-04, layouts 30-33, leaving the hero 16 18 19 20 27), `seams.html`
+(05 06 26), `stats.html` (07 17 29), `how.html` (08 09 10 22-25), `features.html` (11-15 28).
+`index.html` is the hub. All five share `bench.css` and `bench.js`. Numbers did not change.
+Twenty-four more were added the same day from nine sites Jaz sent (34 to 57), and a sixth page,
+`surfaces.html`, for grounds that move and answer the pointer. Each site has its own note in
+`dissections/` (`savvia-studio`, `ethiack-com`, `microsoft-ai`, `hazel-ai`, `orchid-video`,
+`duna-com`, `a1mobile-com`, `soma-health-co`, `resurf-so`).
+
+| # | Specimen | Page | Source |
+|---|---|---|---|
+| 34 | Wave edge | seams | savvia.studio |
+| 35 | A sentence that lights up as it is read | hero, entrances | savvia.studio |
+| 36 | A checklist that ticks itself | features | savvia.studio |
+| 37 | A product screen that assembles in depth | features | soma-health.co |
+| 38 | A desktop screen that becomes a phone | how | soma-health.co |
+| 39 | The film grows to the full width | hero, leaving | soma-health.co |
+| 40 | A still picture kept alive | hero, layouts | a1mobile.com |
+| 41 | A phone demo with tabs on one clock | features | a1mobile.com |
+| 42 | One headline line that changes | hero, entrances | resurf.so |
+| 43 | Soft-focus light field with passing highlights | surfaces | Orchid film (stills only) |
+| 44 | Dappled light with a pointer trail | surfaces | microsoft.ai |
+| 45 | Mosaic screen with a pointer spot | surfaces | ethiack.com |
+| 46 | Liquid colour ground with a bloom reveal | surfaces | hazel.ai |
+| 47 | A pointer spotlight on the big name | surfaces | hazel.ai |
+| 48 | Cards fly in around a heading | features | microsoft.ai |
+| 49 | A list that steps by itself, with a bar and a changing picture | features | hazel.ai, duna.com |
+| 50 | A testimonial that arrives word by word | features | duna.com |
+| 51 | A stat bento: a ball, a drum and a ticking count | stats | ethiack.com, hazel.ai |
+| 52 | Pinned statements that scramble into each other | how | ethiack.com |
+| 53 | Tiles gather and flip into one mark | how | microsoft.ai |
+| 54 | A heading lit from the middle out | hero, entrances | hazel.ai |
+| 55 | Stacking quote cards | features | microsoft.ai |
+| 56 | The hero pulls in to a card | hero, leaving | microsoft.ai |
+| 57 | A heading ringed by placed pills on a painted band | features | duna.com |
+
+Three cautions that hold for this batch:
+- The default headless browser (`dev-browser --headless`) has no WebGL, so a shader read from
+  code alone gets built wrong: 44 was first built with patches 6.5× too small because one
+  constant was misread. **Look at every shader running before building it.** Start a second
+  headless Chrome with graphics on and connect to it:
+  `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --remote-debugging-port=9333 --user-data-dir=<scratch dir> --use-angle=metal --enable-gpu --ignore-gpu-blocklist`
+  then `dev-browser --connect http://localhost:9333 run script.js`. 44 and 45 were corrected
+  this way on 23 Dec; 46 was compared and kept (its colours are ours). They are still 2D-canvas
+  rebuilds, softer than the source shaders.
+- Several sites looked more animated than they are. Hazel's card icons, Duna's lists and
+  paintings, a1mobile's hero and Resurf's device group are still pictures; the life is in
+  entrances, an auto-stepper, or small overlays. The notes say which.
+- 34 to 57 are not in `pick-sections.sh` yet. Until they are, they are picked by hand.
+
+Together they turn these measurements into
+working specimens on our usual page (Features, Use cases, Blog, one button, product UI):
+
+| Specimen | Timing from |
+|---|---|
+| Entrance 01 blur-rise | Clarasight |
+| Entrance 02 line-rise, then the product lifts | Butter |
+| Entrance 03 letter slide-up, the rest still | Trustly |
+| Entrance 04 the product grows as you scroll | Walton (shortened from ~3 screens to 1.2) |
+| Transition 05 column wipe · 06 pixel | none; both are our builds and unmeasured |
+| Stat band 07 | Voiceflow's count, Aside's column entrance |
+| How it works 08 stacked step panels | Daylight (godaylight.com), read through Details |
+| How it works 09 step panels with a running label | Decimals (decimals.co), read through Details; loops where the source plays once |
+| How it works 10 pinned sideways steps | **House build.** Folkfold (folkfold.com), ported from its repo: pin 340vh, track moves with the scroll, a step plays within 10% of its centre |
+| Feature cards 11 three steps, one alive | Bond (bondapp.io), read through Details: a ten-state, 6.27s graph loop |
+| Feature cards 12 step carousel | Adapt (adapt.com), read through Details; slide time is an estimate |
+| Feature cards 13 cards that play on arrival | Aside (aside.com), read through Details: 1.67s demos; looped here |
+| Feature cards 14 picture cards that open in turn | Biograph (biograph.com), read through Details: hover reveal, 1s spring; turn-taking is ours |
+| Feature cards 15 ruled grid of small diagrams | Roboto Studio (robotostudio.com), read through Details: static layout; the loops are ours |
+| Transition 16 rising arc under a photo hero | Corridor (corridoradvisors.com), measured live: `dissections/corridor-sphere.sections.md` |
+| Stat 17 rolling figures with a stem chart | Sphere (getsphere.com/about-us), measured live: same file |
+| Hero handover 18 panel grows to take over | Neutomni (neutomni.com), measured live: same file |
+| Hero handover 19 mark floods the screen | Saapro (saapro.ae), measured live: same file |
+| Hero handover 20 hero melts into the next colour | Delta Cafes (deltacafes.com), measured live: same file |
+| Close: hanging arc into an illustrated close | Moved to the footer bench as its specimen 09 (`references/footer-library.md`). Corridor's footer (corridoradvisors.com), measured live: same file |
+| How it works 22 pinned list with a changing picture | Ponder (ponder.ai), measured live: same file |
+| How it works 23 phone with stacking cards | Numa by Uprock (numa.uprock.pro), read through Details; section length is ours |
+| How it works 24 steps along a line | Trionn (trionn.com/services), read through Details; the animation under each step is the founder's change |
+| How it works 25 numbered rows that light up | Ruul (ruul.io), read through Details; no pinning, the option for pages other than the homepage |
+| Seam 26 glowing horizon seam | Bond (bondapp.io), measured live: `dissections/seven-sites.sections.md`. Still gradients, no motion |
+| Hero handover 27 words lift away, the phone climbs | Plasma (plasma.org), measured live: same file. Nothing pinned |
+| Feature cards 28 conversation over a painted picture | Corridor (corridoradvisors.com), measured live: same file. A 9.7s loop in CSS alone |
+| Stat 29 pinned portrait with a drawn figure | Walton Family Foundation (opportunity.waltonfamilyfoundation.org), measured live: same file. The ring is rebuilt from stills |
+| Hero layout 30 product sinking into a photo | Bond (bondapp.io), measured live: same file |
+| Hero layout 31 words only | Sphere (getsphere.com), measured live: same file |
+| Hero layout 32 words left, the explanation right | Sphere (getsphere.com/products/input-tax), measured live: same file; for feature and use-case pages |
+| Hero layout 33 phone across the seam | Plasma (plasma.org/personal), measured live: same file |
+
+The entrances are shown on a hero but are not hero-only: 01 and 02 were measured on a bento
+grid and a feature-card grid. A page uses one entrance throughout, on load for the hero and
+once on scroll-in for every other section, quieter below the hero.
+
+**Card visuals loop by themselves (founder's rule, 22 Dec 2026).** A product visual in a card
+runs while it is on screen and never waits for a hover; hover and small interactions are
+extra. Where a source plays once (Decimals, Aside), the bench loops it and says so.
+
+The code is written for this template; nothing was measured again. The unmeasured values say so on the bench: the line-rise curve, the length of the
+entrance 04 hold, and both transitions. Each specimen shows its finished state with JavaScript off.
+

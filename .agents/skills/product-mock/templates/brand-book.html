@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><!--SLOT--> Company — Brand Book</title>
+<title><!--SLOT: Company --> Guide</title>
 <link rel="stylesheet" href="tokens.css">
 <!--SLOT: this client's font <link> -->
 <style>
@@ -20,8 +20,9 @@
       beside it is prose nobody follows (the do/don't pairs and image-job
       cards earn their place; see Salesforce SLDS / Primer practice).
    3. EVERY LAW CARRIES A SOURCE in a .src span: the dissection, the
-      sampled image region, or the founder's words with a date. A law with
-      no source is taste smuggled in.
+      sampled image region, or the founder's decision with a date (the
+      decision, not a pasted chat line). A law with no source is taste
+      smuggled in.
    4. THE DO/DON'T PAIRS ARE THIS PROJECT'S OWN FAILURES — render the
       moves the founder actually rejected (from brand/direction.md), not
       generic examples.
@@ -78,9 +79,10 @@ footer.bk{margin-top:100px;border-top:1px solid var(--rule);padding-top:22px;fon
 <body>
 <div class="wrap">
   <header class="bk">
-    <span class="cap"><!--SLOT--> Company — brand book · agent-facing</span>
-    <h1><!--SLOT: the pick in the founder's own words, as a title --></h1>
-    <p class="sub"><!--SLOT: direction pair name-->. Binding values: <code>brand/style-guide.md</code>; tokens: <code>system/tokens.css</code> (rendered live below, so this page cannot drift). Round record and forbids: <code>brand/direction.md</code>. Build nothing that contradicts those three files.</p>
+    <span class="cap"><!--SLOT: direction pair name, e.g. "Painting × Light Academia" --></span>
+    <h1><!--SLOT: Company --> Guide</h1>
+    <p class="sub"><!--SLOT: one line naming the direction and what it is (not the founder's raw pick words). --></p>
+    <p class="src" style="margin-top:14px;max-width:70ch">For agents building new pages: values are bound by <code>brand/style-guide.md</code>, the CSS by <code>system/tokens.css</code> (the swatches below read it live), decisions and forbids by <code>brand/direction.md</code>. Build nothing that contradicts those three.</p>
   </header>
 
   <h2>Ground &amp; palette</h2>
@@ -145,7 +147,7 @@ footer.bk{margin-top:100px;border-top:1px solid var(--rule);padding-top:22px;fon
   <p class="law">AA minimum composited and MEASURED on every pairing (the palette table carries the ratios); focus always visible; state the reduced-motion story; every image carries alt text; decorative text is aria-hidden. <span class="src">verify-build + impeccable detect gates</span></p>
 
   <h2>Forbids (cumulative, founder-verdict-backed)</h2>
-  <p class="law"><!--SLOT: the forbids list from direction.md, each one a decision with the founder's words behind it. --> <span class="src">brand/direction.md</span></p>
+  <p class="law"><!--SLOT: the forbids list from direction.md, each one a decision with the founder's decision behind it (the decision, dated — not a pasted chat line). --> <span class="src">brand/direction.md</span></p>
 
   <footer class="bk"><!--SLOT--> · the component specimens above become imported modules when stage 4 lands in the product repo — until then <!--SLOT: reference page path --> is the reference implementation.</footer>
 </div>

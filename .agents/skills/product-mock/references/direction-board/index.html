@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction Shelf</title>
+<meta name="description" content="Real sites to build from, grouped by how each look is actually made.">
+<style>
+  :root{
+    --paper:#f4f5f6; --card:#ffffff; --ink:#1a1d21; --muted:#5c636b; --line:#d9dde1;
+    --accent:#3a5bd9; --avoid-ink:#9a2b2b; --avoid-line:#e3b9b9; --avoid-bg:#faeaea;
+    --tag-bg:#eef1f7; --tag-ink:#3a5bd9;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --paper:#15171a; --card:#1e2227; --ink:#eceef0; --muted:#9aa2ab; --line:#2e343b;
+    --accent:#8aa2ff; --avoid-ink:#e58f8f; --avoid-line:#4a2626; --avoid-bg:#2a1414;
+    --tag-bg:#222a3c; --tag-ink:#9bb0ff; color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --paper:#15171a; --card:#1e2227; --ink:#eceef0; --muted:#9aa2ab; --line:#2e343b;
+    --accent:#8aa2ff; --avoid-ink:#e58f8f; --avoid-line:#4a2626; --avoid-bg:#2a1414;
+    --tag-bg:#222a3c; --tag-ink:#9bb0ff; color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);margin:0;
+    font-family:"IBM Plex Sans",-apple-system,system-ui,sans-serif;line-height:1.5}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+  header{padding-block:40px 14px}
+  h1{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:clamp(28px,5vw,44px);
+    margin:0 0 10px;letter-spacing:-.01em}
+  .lede{max-width:66ch;color:var(--muted);font-size:16px;margin:0 0 6px}
+  .lede strong{color:var(--ink);font-weight:600}
+  .fam{padding-block:24px;border-top:1px solid var(--line)}
+  .fam h2{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:22px;margin:0 0 3px}
+  .fam .how{color:var(--muted);font-size:14px;margin:0 0 18px;max-width:72ch}
+  .fam .how b{color:var(--ink);font-weight:600}
+  .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+  .card .shot{display:block;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--card)}
+  .card .shot img{display:block;width:100%;height:188px;object-fit:cover;object-position:top}
+  .name{font-weight:600;font-size:14px;margin:9px 0 1px}
+  .vocab{color:var(--accent);font-size:12px;font-family:"IBM Plex Mono",ui-monospace,monospace;margin:0 0 5px}
+  .desc{color:var(--muted);font-size:13px;margin:0}
+  .desc b{color:var(--ink);font-weight:600}
+  /* avoid shelf */
+  .avoid{border-top:2px solid var(--avoid-line)}
+  .avoid h2{color:var(--avoid-ink)}
+  .avoid .shot{border:1px dashed var(--avoid-line)}
+  .avoid .shot img{opacity:.72;filter:saturate(.85)}
+  .tag{display:inline-block;font-size:10px;letter-spacing:.07em;text-transform:uppercase;
+    font-family:"IBM Plex Mono",ui-monospace,monospace;color:var(--avoid-ink);
+    border:1px solid var(--avoid-line);border-radius:4px;padding:1px 6px;margin-bottom:7px}
+  footer{padding-block:26px 48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);max-width:72ch}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>The design directions to pick from</h1>
+    <p class="lede">Real, shipped sites — <strong>not ours</strong>. Grouped by <strong>how each look is actually made</strong>, so you can see the style <em>and</em> how a build would produce it. For a client you'd pick 3–5 that start far apart, so the versions come out genuinely different instead of one page recoloured.</p>
+    <p class="lede">The first three groups are the <strong>distinctive</strong> directions to build a hero from. The fourth is standard <strong>product &amp; feature-section</strong> treatment — fine mid-page, just not where the hero gets its edge.</p>
+  </header>
+
+  <section class="fam">
+    <h2>1 · Built in code — no image file</h2>
+    <p class="how"><b>How it's made:</b> a script draws dots, typed characters or lines that settle into a shape. Recolours for free, animates, and can form the brand's <em>own</em> name or icon. These are the "crafts" — the particle field we built is this group.</p>
+    <div class="row">
+      <div class="card"><a class="shot" href="img/178.png" target="_blank"><img src="img/178.png" alt="Lonser"></a>
+        <p class="name">Lonser</p><p class="vocab">stipple field</p>
+        <p class="desc">Dots form a <b>spiral galaxy</b> with a lone figure. Built: canvas particles sampling a shape.</p></div>
+      <div class="card"><a class="shot" href="img/179.png" target="_blank"><img src="img/179.png" alt="Shopify Ventures"></a>
+        <p class="name">Shopify Ventures</p><p class="vocab">ASCII art</p>
+        <p class="desc">Typed characters form a <b>globe</b> and a <b>crowd</b>. Built: a character grid, shaded by brightness in code.</p></div>
+      <div class="card"><a class="shot" href="img/186.png" target="_blank"><img src="img/186.png" alt="Reboot"></a>
+        <p class="name">Reboot</p><p class="vocab">dot-matrix figures</p>
+        <p class="desc">A <b>crowd of people</b> made of dots (connection). Built: canvas dot field sampling figures.</p></div>
+      <div class="card"><a class="shot" href="img/187.png" target="_blank"><img src="img/187.png" alt="Opero"></a>
+        <p class="name">Opero</p><p class="vocab">scratchboard lines</p>
+        <p class="desc">Dashes <b>radiate from a street lamp</b> (light). Built: generative line field in code, or an engraving image.</p></div>
+    </div>
+  </section>
+
+  <section class="fam">
+    <h2>2 · A made illustration, placed as a picture</h2>
+    <p class="how"><b>How it's made:</b> an illustration generated once to a locked style, then dropped in — <em>not</em> a shader, not code. The craft lives in the prompt and a consistent subject. Risk: it has to read commissioned, not stock.</p>
+    <div class="row">
+      <div class="card"><a class="shot" href="img/182.png" target="_blank"><img src="img/182.png" alt="Duna"></a>
+        <p class="name">Duna</p><p class="vocab">painterly / gouache</p>
+        <p class="desc">A <b>painted sunrise landscape</b> — mountains, river. Built: an illustration asset.</p></div>
+      <div class="card"><a class="shot" href="img/188.png" target="_blank"><img src="img/188.png" alt="Valley"></a>
+        <p class="name">Valley</p><p class="vocab">impressionist painting</p>
+        <p class="desc">A <b>painted valley</b> with UI nodes on top. Built: illustration asset + product overlay.</p></div>
+    </div>
+  </section>
+
+  <section class="fam">
+    <h2>3 · A treatment over a real photo <span style="font-weight:400;color:var(--muted);font-size:15px">(the "shader over image" ones)</span></h2>
+    <p class="how"><b>How it's made:</b> a filter laid on a real photograph — grade, grain, blur, a two-colour threshold, or a sketch layer on top. The photo is a supplied asset; the treatment is the recipe. Real and good, but narrower than 1 and 2.</p>
+    <div class="row">
+      <div class="card"><a class="shot" href="img/181.png" target="_blank"><img src="img/181.png" alt="PamPam"></a>
+        <p class="name">PamPam</p><p class="vocab">treated bokeh photo</p>
+        <p class="desc"><b>Green light through leaves</b>, soft-focus. Built: real photo, blurred + graded.</p></div>
+      <div class="card"><a class="shot" href="img/183.png" target="_blank"><img src="img/183.png" alt="Crucible"></a>
+        <p class="name">Crucible</p><p class="vocab">soft-focus macro</p>
+        <p class="desc"><b>Lily petals</b>, blurred + glow. Built: macro photo, soft-focus. Borderline — leans soft/default.</p></div>
+      <div class="card"><a class="shot" href="img/180.png" target="_blank"><img src="img/180.png" alt="NNCODE"></a>
+        <p class="name">NNCODE</p><p class="vocab">duotone cut-out</p>
+        <p class="desc"><b>Stark mountains</b> in two colours. Built: photo thresholded to 2 tones; a code-drawn line-burst lower down.</p></div>
+      <div class="card"><a class="shot" href="img/191.png" target="_blank"><img src="img/191.png" alt="Soulera"></a>
+        <p class="name">Soulèra</p><p class="vocab">doodle over photo</p>
+        <p class="desc">A <b>calm room</b> with sketched figures over it. Built: photo + hand-drawn line overlay.</p></div>
+      <div class="card"><a class="shot" href="img/190.png" target="_blank"><img src="img/190.png" alt="runcycle"></a>
+        <p class="name">runcycle</p><p class="vocab">cross-stitch shader</p>
+        <p class="desc">A <b>Tuscan villa</b> stitched like embroidery. Built: a cross-stitch <b>shader over any source image</b> — quantise to a thread grid, draw an X per cell. The heaviest treatment here; needs a clear source image.</p></div>
+    </div>
+  </section>
+
+  <section class="fam">
+    <h2>4 · Product &amp; feature sections — fine as-is</h2>
+    <p class="how"><b>How it's made:</b> CSS gradients behind product screens. Common, and perfectly good for mid-page feature and product bands — just not where a brand gets its distinctive edge, so don't lead the hero with it alone.</p>
+    <div class="row">
+      <div class="card"><a class="shot" href="img/177.png" target="_blank"><img src="img/177.png" alt="Handhold"></a>
+        <p class="name">Handhold</p><p class="vocab">mesh / iridescent gradient</p>
+        <p class="desc">Flowing colour wash + glow cards. Built: animated CSS/shader gradient.</p></div>
+      <div class="card"><a class="shot" href="img/184.png" target="_blank"><img src="img/184.png" alt="ElevenCreative"></a>
+        <p class="name">ElevenCreative</p><p class="vocab">warm gradient + UI</p>
+        <p class="desc">Gradient cards + product screens. Built: CSS gradient + screenshots.</p></div>
+      <div class="card"><a class="shot" href="img/185.png" target="_blank"><img src="img/185.png" alt="Sales teams"></a>
+        <p class="name">Give sales teams their mornings back</p><p class="vocab">product-UI over sky</p>
+        <p class="desc">Product cards over a sky photo. Built: stock photo + product cards.</p></div>
+      <div class="card"><a class="shot" href="img/189.png" target="_blank"><img src="img/189.png" alt="opencal"></a>
+        <p class="name">opencal</p><p class="vocab">soft gradient + UI</p>
+        <p class="desc">Green gradient wash + scheduling UI. Built: CSS gradient + screens. Clean and solid for a product section.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    A good trio starts in three different groups — say one code craft (e.g. Shopify Ventures' ASCII), one made illustration (Duna's painting), one photo treatment (NNCODE's duotone). That's how a client's 3–5 versions come out genuinely different. Tap any image to open it full size.
+  </footer>
+</div>
+</body>
+</html>

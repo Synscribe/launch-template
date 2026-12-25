@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero bench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..700&family=Petrona:wght@300..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bench.css?v=7">
+</head>
+<body>
+<div class="wrap">
+<nav class="benchnav" aria-label="Benches"><a href="index.html">All benches</a><a href="hero.html" aria-current="page">Hero</a><a href="seams.html">Seams</a><a href="stats.html">Stats</a><a href="how.html">How it works</a><a href="features.html">Features</a><a href="surfaces.html">Surfaces</a><a href="cta.html">CTA</a><a href="faq.html">FAQ</a><a href="pictures.html">Pictures</a></nav>
+<header class="masthead">
+  <h1>Hero bench</h1>
+  <p>For the top of the page: ways for it to arrive, measured layouts, and ways for the hero to hand over to the first section. Pick one from each group. All of them are written for this template and built around our usual page: the bar with Features, Use cases, Blog and one button, a headline, and the product's own UI. Where a timing could be taken from a site we had measured, it was, and the table at the foot names the site. Where it could not, the specimen says so.</p>
+</header>
+
+<div class="controls">
+  <label>Speed <input id="speed" type="range" min="0.25" max="3" step="0.25" value="1"><output id="speedOut">1×</output></label>
+  <button id="replayAll" type="button">Replay all</button>
+  <span>Entrances play once when they scroll into view.</span>
+</div>
+
+<main>
+
+<div class="group" id="entrances">
+  <h2>Entrances</h2>
+  <p>How a block of the page arrives. They are shown on a hero because that is where an entrance is seen first, but
+  01 and 02 were both measured on sections further down a page (a bento grid and a feature-card grid), and they
+  belong there just as much. Each note says where it fits. Two rules keep them from turning into noise: a hero
+  plays its entrance on load and every other section plays it once, as it scrolls into view; and a page uses one
+  entrance throughout, quieter below the hero than on it. With JavaScript off, every one shows its finished state.</p>
+</div>
+
+<!-- 01 -->
+<section class="spec" id="s01" data-hero="blur" data-register="inherits" data-lead="product" data-flow="opens">
+  <div class="spec__head"><span class="spec__n">01</span><h2 class="spec__name">Blur-rise</h2>
+    <span class="spec__tag" data-k="lead">product-led</span><span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">opens</span>
+    <span class="spec__src">timing measured on clarasight.com</span>
+    <button class="spec__btn" type="button" data-replay>Replay</button></div>
+  <p class="spec__note">Each piece comes up 18px out of a soft blur, a twentieth of a second after the one before it: label,
+  headline, line, buttons, then the product. Quiet and even. The safest of the four, and the one to use when the
+  product UI is the thing to look at. <b>Fits any section:</b> a feature grid, the cards in How it works, a logo row,
+  pricing. Below the hero, drop the blur and keep the rise, or twelve blurred arrivals in a row start to look like a habit.</p>
+  <ul class="spec__facts"><li>rise <b>18px</b></li><li>scale <b>.985 → 1</b></li><li>blur <b>8px → 0</b></li>
+    <li><b>860ms</b> <b>cubic-bezier(.16,1,.3,1)</b></li><li><b>55ms</b> between pieces</li></ul>
+  <div class="stage">
+    <header class="pg-bar"><span class="pg-logo">Meridian</span><a href="#">Features</a><a href="#">Use cases</a><a href="#">Blog</a><a class="pg-cta" href="#">Book a demo</a></header>
+    <div class="pg-hero">
+      <p class="pg-eyebrow e" style="--i:0">For operations teams</p>
+      <h1 class="pg-h1 e" style="--i:1">The headline says what the product does</h1>
+      <p class="pg-dek e" style="--i:2">One line under it says who it is for and what changes for them.</p>
+      <div class="pg-acts e" style="--i:3"><a class="pg-btn" href="#">Book a demo</a><a class="pg-btn is-ghost" href="#">See how it works</a></div>
+      <div class="pg-win e" style="--i:4"><div class="pg-win__bar"><i></i><i></i><i></i></div><div class="pg-win__slot">PRODUCT UI · BUILT IN MICRO-UI</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="spec" id="s02" data-hero="lines" data-register="inherits" data-lead="product" data-flow="opens">
+  <div class="spec__head"><span class="spec__n">02</span><h2 class="spec__name">Line-rise, then the product lifts</h2>
+    <span class="spec__tag" data-k="lead">product-led</span><span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">opens</span>
+    <span class="spec__src">timing measured on butter.video</span>
+    <button class="spec__btn" type="button" data-replay>Replay</button></div>
+  <p class="spec__note">The headline rises a line at a time from behind an edge, then the rest follows, and the product
+  panel travels furthest: 30px. Its fade finishes before its movement does, so it is fully solid while it is still
+  settling. More presence than 01 without becoming a show. <b>Fits any section with
+  a heading and cards:</b> the heading rises by line, the cards lift after it. On How it works, let the steps lift in
+  their own order, 100ms apart, so the order is read from the motion.</p>
+  <ul class="spec__facts"><li>lines from <b>60%</b> below, <b>600ms</b>, <b>100ms</b> apart</li><li>panel rises <b>30px</b> in <b>800ms</b></li>
+    <li>panel fade <b>528ms</b>, linear</li><li><b>100ms</b> between pieces</li></ul>
+  <p class="spec__warn">Butter's own curve is a custom one that was recorded by name only. An ease-out-expo,
+  <code>cubic-bezier(.16,1,.3,1)</code>, stands in for it here.</p>
+  <div class="stage">
+    <header class="pg-bar"><span class="pg-logo">Meridian</span><a href="#">Features</a><a href="#">Use cases</a><a href="#">Blog</a><a class="pg-cta" href="#">Book a demo</a></header>
+    <div class="pg-hero">
+      <p class="pg-eyebrow e" style="--i:0">For operations teams</p>
+      <h1 class="pg-h1"><span class="ln"><span style="--i:1">The headline says what</span></span><span class="ln"><span style="--i:2">the product does</span></span></h1>
+      <p class="pg-dek e" style="--i:3">One line under it says who it is for and what changes for them.</p>
+      <div class="pg-acts e" style="--i:4"><a class="pg-btn" href="#">Book a demo</a><a class="pg-btn is-ghost" href="#">See how it works</a></div>
+      <div class="pg-win e" style="--i:5"><div class="pg-win__bar"><i></i><i></i><i></i></div><div class="pg-win__slot">PRODUCT UI · BUILT IN MICRO-UI</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="spec" id="s03" data-hero="chars" data-register="inherits" data-lead="product" data-flow="opens">
+  <div class="spec__head"><span class="spec__n">03</span><h2 class="spec__name">Letter slide-up, the rest still</h2>
+    <span class="spec__tag" data-k="lead">product-led</span><span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">opens</span>
+    <span class="spec__src">timing measured on trustly.com</span>
+    <button class="spec__btn" type="button" data-replay>Replay</button></div>
+  <p class="spec__note">Only the headline moves. Its letters slide up from below the line over a second, the last starting
+  0.4 seconds after the first. Everything else is already in place. Use it when the headline is the message and the
+  page should otherwise feel settled the moment it opens. <b>One heading per page:</b> the hero, or the closing call to
+  action. At 1.4 seconds it is too slow to repeat on every section heading.</p>
+  <ul class="spec__facts"><li>letters from <b>120%</b> below</li><li><b>1000ms</b> each, <b>power4.out</b></li>
+    <li>starts spread over <b>400ms</b></li><li>about <b>1.4s</b> in all</li><li>nothing else moves</li></ul>
+  <div class="stage">
+    <header class="pg-bar"><span class="pg-logo">Meridian</span><a href="#">Features</a><a href="#">Use cases</a><a href="#">Blog</a><a class="pg-cta" href="#">Book a demo</a></header>
+    <div class="pg-hero">
+      <p class="pg-eyebrow">For operations teams</p>
+      <h1 class="pg-h1" data-split>The headline says what the product does</h1>
+      <p class="pg-dek">One line under it says who it is for and what changes for them.</p>
+      <div class="pg-acts"><a class="pg-btn" href="#">Book a demo</a><a class="pg-btn is-ghost" href="#">See how it works</a></div>
+      <div class="pg-win"><div class="pg-win__bar"><i></i><i></i><i></i></div><div class="pg-win__slot">PRODUCT UI · BUILT IN MICRO-UI</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 42 -->
+<section class="spec" id="s42" data-swapline data-register="inherits" data-flow="opens">
+  <div class="spec__head"><span class="spec__n">42</span><h2 class="spec__name">One headline line that changes</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">opens</span>
+    <span class="spec__src">measured on <a href="https://resurf.so/">resurf.so</a></span></div>
+  <p class="spec__note">For a product with several uses and one promise. The first line of the headline stays. The second line, set in grey, is replaced every couple of seconds by another phrase: the old one drifts up 10px into a blur and is gone, and the new one comes up 10px out of a blur. The reader gets four reasons in the space of one headline, and the fixed line keeps it from reading as a slideshow.</p>
+  <ul class="spec__facts"><li>out <b>0.4s</b>, up <b>10px</b>, blur <b>10px</b></li><li>in <b>0.6s</b>, from <b>10px</b> below, blur <b>10px → 0</b></li><li><b>4</b> phrases</li></ul>
+  <p class="spec__warn">The time each phrase is held (2.2s here) was not measured. Keep every phrase about the same length, or the centred headline jumps sideways as it changes. The changing line is decoration for a reader with motion on: the first phrase must make sense by itself, because that is what a reader with reduced motion gets. The same site's card grid uses blur-rise (specimen 01) with a delay of 100ms + 50ms per column + 80ms per row.</p>
+  <div class="stage"><h3 class="sw-h"><span>The promise, in one line</span><span class="sw-line" data-lines="for the first kind of work.|for a second use.|for the third thing people do.|and for one more.">for the first kind of work.</span></h3><p class="sw-p">One sentence under the headline.</p></div>
+</section>
+
+<!-- 04 -->
+<section class="spec" id="s04" data-hero="grow" data-register="inherits" data-lead="product" data-flow="opens">
+  <div class="spec__head"><span class="spec__n">04</span><h2 class="spec__name">The product grows as you scroll</h2>
+    <span class="spec__tag" data-k="lead">product-led</span><span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">opens</span>
+    <span class="spec__src">mechanism measured on waltonfamilyfoundation.org</span></div>
+  <p class="spec__note">Scroll inside the stage. The first screen holds still while the product panel grows from half size to
+  full, tied to the scroll and trailing it by half a second. It is the only one of the four that takes over the
+  scroll, and the only one that makes the product the event. <b>Once per page:</b> on the hero, or on How it works when
+  one screen of the product is the whole explanation. Never on both.</p>
+  <ul class="spec__facts"><li>scale <b>.5 → 1</b></li><li>tied to scroll, <b>0.5s</b> behind</li><li>held for <b>1.2 screens</b></li></ul>
+  <p class="spec__warn">The heaviest of the four. On the measured site this drives a portrait, not a product panel, and it
+  holds the page for about three screens; here it is cut to 1.2. Use it only when the founder asks for it.</p>
+  <div class="stage">
+    <div class="gr-scroll" tabindex="0" aria-label="Hero, scroll to grow the product panel"><div class="gr-doc"><div class="gr-pin">
+      <header class="pg-bar"><span class="pg-logo">Meridian</span><a href="#">Features</a><a href="#">Use cases</a><a href="#">Blog</a><a class="pg-cta" href="#">Book a demo</a></header>
+      <div class="pg-hero">
+        <h1 class="pg-h1">The headline says what the product does</h1>
+        <p class="pg-dek">One line under it says who it is for and what changes for them.</p>
+        <div class="pg-win"><div class="pg-win__bar"><i></i><i></i><i></i></div><div class="pg-win__slot">PRODUCT UI · BUILT IN MICRO-UI</div></div>
+      </div>
+    </div></div></div>
+    <span class="hint">Scroll inside the stage</span>
+  </div>
+</section>
+
+<!-- 35 -->
+<section class="spec" id="s35" data-h2n="lit" data-register="inherits" data-flow="opens">
+  <div class="spec__head"><span class="spec__n">35</span><h2 class="spec__name">A sentence that lights up as it is read</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">opens</span>
+    <span class="spec__src">measured on <a href="https://savvia.studio/en/">savvia.studio</a></span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">For the statement that follows the hero: two or three short paragraphs in a narrow column. The text is there from the start at one fifth strength, and it darkens character by character as the reader scrolls, with a soft edge about ten characters wide. Each paragraph fades in just before its turn. The scroll is the reading speed, so nothing runs ahead of the reader. It needs no picture.</p>
+  <ul class="spec__facts"><li>rest <b>20%</b>, lit <b>100%</b></li><li>one unit of scroll per character, edge <b>10</b> characters wide</li><li><b>40</b> units to fade a paragraph in, <b>10</b> to rest after it</li><li>starts when the first line is <b>80%</b> down the screen</li><li>type <b>28px</b> serif, column <b>14em</b></li></ul>
+  <p class="spec__warn">Keep it short: at this size about 250 characters fill one screen of scroll, and a reader will not scroll three screens to finish a sentence. It is for one statement per page, not for body copy. At 20% the unread text is below contrast on purpose, so the same words must not be the only place a fact appears.</p>
+  <div class="stage"><div class="hn-scroll" tabindex="0" aria-label="A statement that lights up as you scroll"><div class="lt-pad"><h3>The hero has just ended</h3></div><div class="lt-box"><p>The statement goes here. It is the one thing the page wants believed.</p><p>A second short paragraph gives the reason, in plain words, and stops.</p><p>The last line names what happens next.</p></div><div class="lt-pad"></div></div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
+<!-- 54 -->
+<section class="spec" id="s54" data-midlit data-register="inherits" data-flow="opens">
+  <div class="spec__head"><span class="spec__n">54</span><h2 class="spec__name">A heading lit from the middle out</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">opens</span>
+    <span class="spec__src">measured on <a href="https://hazel.ai/">hazel.ai</a></span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">For a centred section heading. The heading is there at once, but faint and in the accent colour. Then it lights: each letter goes to full strength in the accent and, a moment later, settles to the text colour. The letters do not go left to right. They start at the middle of each line and spread to both ends, the second line a tenth of a second behind the first, so the heading seems to open. On a left-aligned heading the same thing runs from the left.</p>
+  <ul class="spec__facts"><li>rest <b>20%</b> in the accent colour</li><li>to full strength in <b>0.2s</b>, then to the text colour in <b>0.4s</b>, <b>0.2s</b> later</li><li>delay <b>0.1s</b> per line + <b>0.04s</b> per letter from the middle</li><li>fires once, as the heading enters</li></ul>
+  <p class="spec__warn">On a build it fires once per heading; here it replays each time the stage comes back into view, and Play runs it again. The accent must be the brand's. Long headings take long to finish from the middle (a 40-letter line needs 0.8s before the ends light), so keep to short lines.</p>
+  <div class="stage"><h3 class="ml-h"><span class="ml-line">A section heading that opens</span><span class="ml-line">from its middle</span></h3></div>
+</section>
+
+<div class="group" id="layouts">
+  <h2>Hero layouts</h2>
+  <p>Four measured ways to arrange a hero, one for each thing a client may have: a photo and a product screen, nothing
+  but words, words and a product film, or a phone app. Every size and position is read from the live page. They hold
+  still; any entrance above can be played on them. The words are placeholders and each picture is a labelled slot.</p>
+</div>
+
+<!-- 30 -->
+<section class="spec" id="s30" data-lay="photo" data-register="calm" data-flow="opens">
+  <div class="spec__head"><span class="spec__n">30</span><h2 class="spec__name">Product sinking into a photo</h2>
+    <span class="spec__tag" data-k="register">calm</span><span class="spec__tag" data-k="flow">opens</span>
+    <span class="spec__src">measured on <a href="https://www.bondapp.io/">bondapp.io</a></span></div>
+  <p class="spec__note">A dark page with one photograph behind the hero. The photo is veiled in the page colour at the top, where
+  the words sit, clear in the middle, and veiled again at the foot. The product screen stands on the photo with its
+  top corners rounded and its lower half fading away, so it seems to sink into the picture and the page below. The
+  screen is real markup, tinted a little toward the photo so it does not glare.</p>
+  <ul class="spec__facts"><li>headline <b>76px</b> serif, <b>860px</b> wide, starts <b>162px</b> down</li><li>line <b>20/31px</b>, <b>640px</b> wide, at <b>75%</b></li><li>button <b>211 × 48</b>, white pill</li>
+    <li>screen <b>940 × 560</b>, starts <b>548px</b> down, top corners <b>18px</b></li><li>screen fades from <b>52%</b> to <b>84%</b> of its height</li><li>screen tint: brightness <b>.93</b>, saturation <b>.94</b>, sepia <b>.06</b></li>
+    <li>photo veil: solid for <b>158px</b>, clear from <b>42%</b> to <b>64%</b></li><li>photo area <b>1068px</b> tall</li></ul>
+  <p class="spec__warn">The photo is a flat stand-in. It must be dark and calm where the words sit, with its subject in the
+  middle band. On the source the screen is the live product with tabs that switch; here it is a labelled slot.</p>
+  <div class="pic-pick"><span>The photo is the client's own.</span><label>Try your own picture<input type="file" accept="image/*" data-slot-file=""></label></div>
+  <div class="stage"><div class="lp-photo"><span class="slot-tag">Photo: a flat stand-in</span></div><div class="lp-veil"></div><div class="ly-nav"><b>Logo</b><span>Features</span><span>Use cases</span><span>Blog</span><span class="is-btn"><i>Get started</i></span></div>
+    <div class="lp-pills"><span>A proof point</span><span>A second proof point</span></div>
+    <h3 class="lp-h">The headline in two lines, centred on the photo</h3>
+    <p class="lp-sub">Two lines that say what the product does for the reader, in plain words.</p>
+    <span class="lp-btn">The one action</span><p class="lp-fine">One small line of reassurance under the button.</p>
+    <div class="lp-screen"><span class="slot-tag">Product screen: live markup, not a picture</span><div class="lp-side"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="lp-rows"><i></i><i></i><i></i><i></i><i></i></div></div>
+  </div>
+</section>
+
+<!-- 31 -->
+<section class="spec" id="s31" data-lay="words" data-register="inherits" data-flow="opens">
+  <div class="spec__head"><span class="spec__n">31</span><h2 class="spec__name">Words only</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">opens</span>
+    <span class="spec__src">measured on <a href="https://www.getsphere.com/">getsphere.com</a></span></div>
+  <p class="spec__note">A hero with no picture at all. A light serif headline in two centred lines sits high on a white page, with
+  one short paragraph and one small black button under it. Then nothing for most of the screen, and the customer
+  logos along the very bottom edge. The empty space is the design: it says the company is sure enough of the
+  sentence not to decorate it.</p>
+  <ul class="spec__facts"><li>headline <b>72px</b> at weight <b>300</b>, line height <b>1</b>, starts <b>119px</b> down</li><li>paragraph <b>20/26px</b>, <b>480px</b> wide</li>
+    <li>button label <b>16px</b>, <b>24px</b> above it the paragraph</li><li>about <b>440px</b> of empty page</li><li>logos <b>32px</b> tall on the bottom edge, <b>863px</b> down</li></ul>
+  <p class="spec__warn">This only works with a strong sentence and real customer logos; without the logos the page looks
+  unfinished. The button's box is worked out from its label, not read. The logos here are words standing in for marks.</p>
+  <div class="stage"><div class="ly-nav"><b>Logo</b><span>Features</span><span>Use cases</span><span>Blog</span><span class="is-btn"><i>Get started</i></span></div>
+    <h3 class="lw-h">One plain sentence<br>in two lines</h3><p class="lw-sub">One short paragraph: what it is and who it is for.</p><span class="lw-btn">The one action</span>
+    <div class="lw-logos"><span>Logo</span><span>Logo</span><span>Logo</span><span>Logo</span><span>Logo</span><span>Logo</span><span>Logo</span><span>Logo</span></div>
+  </div>
+</section>
+
+<!-- 32 -->
+<section class="spec" id="s32" data-lay="split" data-register="inherits" data-flow="opens">
+  <div class="spec__head"><span class="spec__n">32</span><h2 class="spec__name">Words left, the explanation right</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">opens</span>
+    <span class="spec__src">measured on <a href="https://www.getsphere.com/products/input-tax">getsphere.com/products/input-tax</a></span></div>
+  <p class="spec__note">For a feature or use-case page. A small label names the page. The headline sits on the left in two lines,
+  and the paragraph that explains it sits far to the right in a narrow column, its last line level with the
+  headline's last line. The buttons go under the headline. A full-width panel with the product film starts just
+  below. The reader gets the claim and the explanation side by side without a picture competing with either.</p>
+  <ul class="spec__facts"><li>headline <b>60/65px</b> at weight <b>300</b>, <b>716px</b> wide, <b>60px</b> from the edge</li><li>paragraph <b>20/26px</b>, <b>335px</b> wide, starts at <b>923px</b>, at <b>60%</b></li>
+    <li>label <b>14px</b>, <b>47px</b> above the headline</li><li>buttons <b>32px</b> under the headline</li><li>panel <b>1320px</b> wide</li></ul>
+  <p class="spec__warn">The panel's top and height are read from stills, so they are good to about 10px; its film did not
+  load in the test browser and is a labelled slot here. The button boxes are worked out from their labels.</p>
+  <div class="stage"><div class="ly-nav"><b>Logo</b><span>Features</span><span>Use cases</span><span>Blog</span><span class="is-btn"><i>Get started</i></span></div>
+    <span class="ls-tag">Name of this page</span><h3 class="ls-h">The claim, in two short sentences. One per line.</h3>
+    <p class="ls-p">The explanation: what the product does about it, in four short lines that end level with the headline.</p>
+    <span class="ls-btn">The one action</span><span class="ls-link">A second link ›</span>
+    <div class="ls-media"><span class="slot-tag">Product film or screen</span></div>
+  </div>
+</section>
+
+<!-- 33 -->
+<section class="spec" id="s33" data-h2n="seam" data-register="inherits" data-flow="opens">
+  <div class="spec__head"><span class="spec__n">33</span><h2 class="spec__name">Phone across the seam</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">opens</span>
+    <span class="spec__src">measured on <a href="https://www.plasma.org/personal">plasma.org/personal</a></span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">For a phone app. The hero is one dark screen with a centred headline, a line and two buttons. The phone
+  starts in the lower part of the hero and hangs down into the light section below, so the join between the two
+  colours runs behind it. Only the top of the phone shows at first, which is enough to say what the product is, and
+  the scroll brings the rest. Nothing is animated: the overlap does the work.</p>
+  <ul class="spec__facts"><li>hero <b>900px</b>, the phone starts <b>562px</b> down</li><li>phone screen <b>320 × 696</b>, corners <b>60px</b></li><li><b>46%</b> of the phone is in the hero, the rest below</li>
+    <li>headline <b>64px</b> at weight <b>300</b>, starts <b>200px</b> down</li><li>line <b>18/26px</b>, <b>530px</b> wide, at <b>60%</b></li><li>buttons <b>56px</b> tall, <b>12px</b> apart</li></ul>
+  <p class="spec__warn">The next section's heading must start below the phone, about 420px down, or the two collide. The phone
+  screen is a labelled slot: on a build it is the app's real first screen in a faithful iPhone frame.</p>
+  <div class="stage"><div class="hn-scroll" tabindex="0" aria-label="A hero with a phone that hangs into the next section, scroll to see it">
+    <div class="sm-hero"><div class="ly-nav"><b>Logo</b><span>Features</span><span>Use cases</span><span>Blog</span><span class="is-btn"><i>Get started</i></span></div><h3 class="sm-h">The headline,<br>in two centred lines</h3><p class="sm-sub">Two lines on what the app does and how soon the reader can start.</p><div class="sm-btns"><span>Get the app</span><span>Second action</span></div><div class="phone"><div><span class="slot-tag">App screen</span><u style="--h:150"></u><u style="--h:56"></u><u style="--h:200"></u><u style="--h:200"></u></div></div></div>
+    <div class="sm-next"><h3 class="sm-t">The first section's heading<br>starts under the phone</h3></div>
+  </div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
+<!-- 40 -->
+<section class="spec" id="s40" data-lay="alive" data-register="calm" data-flow="opens">
+  <div class="spec__head"><span class="spec__n">40</span><h2 class="spec__name">A still picture kept alive</h2>
+    <span class="spec__tag" data-k="register">calm</span><span class="spec__tag" data-k="flow">opens</span>
+    <span class="spec__src">measured on <a href="https://www.a1mobile.com/">a1mobile.com</a></span></div>
+  <p class="spec__note">For a client with one good picture and no film. The hero is a single photograph or painting in a large rounded frame, with the headline on it. Nothing in the picture is cut into layers and it does not move with the scroll. It is kept alive by three small things laid over it: a few birds that drift across and away, each on its own path and wing beat; a fine grain over the whole frame; and one small line above the headline that changes every two seconds. It costs one picture.</p>
+  <ul class="spec__facts"><li>frame <b>1384 × 810</b>, <b>28px</b> margins, corners <b>48px</b></li><li><b>10</b> birds, <b>19–44px</b> wide, crossing in <b>16–29s</b></li><li>wings <b>9° ↔ −24°</b> every <b>0.4–0.66s</b></li><li>bob <b>6–10px</b> every <b>2.8–5s</b></li><li>word wheel: <b>2.2s</b> hold, <b>0.39s</b> step</li><li>grain: <b>0.5px</b> dots</li></ul>
+  <p class="spec__warn">The sky and cloud are a flat stand-in: load the client's picture with the link above the stage. Birds suit a sky; for another picture choose another small thing that belongs in it (leaves, snow, sparks, boats) and keep the same rule: small, few, slow, never looping in step. The bird shape here is ours. The picture must leave calm space on the left for the words.</p>
+  <div class="pic-pick"><span>The picture is the client's own.</span><label>Try your own picture<input type="file" accept="image/*" data-slot-file=""></label></div>
+  <div class="stage"><div class="al-frame"><div class="al-pic"></div><header class="pg-bar"><span class="pg-logo">Meridian</span><a href="#">Features</a><a href="#">Use cases</a><a href="#">Blog</a><a class="pg-cta" href="#">Get started</a></header><div class="al-copy"><div class="al-wheel"><div><span>One thing it does</span><span>A second thing</span><span>A third thing</span><span>A fourth thing</span><span>A fifth thing</span><span>A sixth thing</span><span>One thing it does</span></div></div><h3>The headline sits on the picture.</h3><p>One line. One more short one.</p><em>The main action</em></div><div class="al-grain"></div><span class="slot-tag">Photo or painting: a flat stand-in</span></div></div>
+</section>
+
+<div class="group" id="leaving">
+  <h2>Leaving the hero</h2>
+  <p>How the hero hands over to the first section. Each belongs to a kind of hero, named in its note: a full photo, words only, a logo, a full picture, a photo with a phone. Use one per page, and only with the hero it was made for. Press Play, or scroll inside the stage. The joins between sections further down the page are on the seams bench.</p>
+</div>
+
+<!-- 16 -->
+<section class="spec" id="s16" data-arc data-register="inherits" data-flow="continues">
+  <div class="spec__head"><span class="spec__n">16</span><h2 class="spec__name">Rising arc</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">continues</span>
+    <span class="spec__src">measured on <a href="https://corridoradvisors.com/">corridoradvisors.com</a></span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">For a hero that is a full photograph. The next section does not meet it on a straight line: it comes up
+  as a wide, soft dome in its own colour, with a glow of the photo's colours along its rim. The dome is one flat shape
+  lying on its back at the foot of the hero, out of sight. As the page scrolls it tips upright, so it seems to swell
+  from the horizon, and by the time the hero has left it has become the top of the next section. The page itself
+  scrolls normally and nothing is pinned.</p>
+  <ul class="spec__facts"><li>tips from <b>72°</b> to <b>0°</b> over the first <b>700px</b> of scroll</li><li>stretches <b>1 → 1.15</b> tall</li>
+    <li>box <b>480px</b> tall, viewed from <b>1400px</b>, hinged at its foot</li><li>three layers: <b>164% / 152% / 140%</b> wide</li>
+    <li>blurred <b>70 / 55 / 28px</b></li><li>glow: bottom-edge hue at <b>50%</b> lightness, <b>32–45%</b> saturation</li><li>hero <b>200px</b> taller than the screen</li></ul>
+  <p class="spec__warn">The glow is taken from the picture, so it changes with it: switch the hero art above, or load your own
+  picture (it stays in this browser). The outer glow is the hue of the picture's bottom edge; on Corridor's own photo
+  this rule gives #60aa55 against their #5ba756. The inner glow is the picture's strongest other colour, which is our
+  rule and not something Corridor's page states. The dome is always the next section's colour. The three hero
+  pictures are flat stand-ins, not illustrations. The source eases the
+  tilt after the scroll with a spring that settles in about a second; the easing here is a plain catch-up, not
+  their spring. Once per page, under the hero only.</p>
+  <div class="ar-pick"><span>Hero art:</span><button class="spec__btn" type="button" data-art="meadow" aria-pressed="true">Meadow</button><button class="spec__btn" type="button" data-art="shore" aria-pressed="false">Shore</button><button class="spec__btn" type="button" data-art="dusk" aria-pressed="false">Dusk</button><label>Try your own picture<input type="file" accept="image/*" data-art-file></label><span class="ar-sw">glow <i data-sw="1"></i><b data-hex="1"></b> <i data-sw="2"></i><b data-hex="2"></b></span></div>
+  <div class="stage"><div class="ar-scroll" tabindex="0" aria-label="A hero and the section after it, scroll to change">
+    <div class="ar-hero"><canvas class="ar-art" width="720" height="550" aria-hidden="true"></canvas><h3>The headline sits on the picture</h3><p>One line under it, then the button.</p><span class="ar-ph">Illustration slot: a flat stand-in</span>
+      <div class="ar-persp"><div class="ar-box"><i></i><i></i><i></i></div></div></div>
+    <div class="ar-next"><h3>The section that takes over</h3><p>It starts where the dome ends, in the same colour, so there is no line between them.</p></div>
+  </div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
+<!-- 18 -->
+<section class="spec" id="s18" data-h2n="panel" data-register="inherits" data-flow="breaks">
+  <div class="spec__head"><span class="spec__n">18</span><h2 class="spec__name">Panel grows to take over</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">breaks</span>
+    <span class="spec__src">measured on <a href="https://neutomni.com/">neutomni.com</a></span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">The hero is words only: a very large name across the top and one sentence. A dark panel peeks up from the foot of the screen. As the page scrolls the hero stays put, the name shrinks to the size of a nav logo, and the panel grows from its peek until it is the whole screen, covering the sentence. It holds there while its contents move, then the page carries on. For a product, the panel is the screenshot or the demo reel: the hero says the line, and the scroll opens the product.</p>
+  <ul class="spec__facts"><li>panel <b>576 × 360</b>, peeking <b>230px</b>, grows to the <b>full screen</b></li><li>grows over the first <b>470px</b> of scroll, straight line</li><li>name shrinks <b>1400 → 140</b> wide in the first <b>335px</b></li><li>hero pinned about <b>1400px</b> on the source, <b>900</b> here</li><li>panel keeps its <b>16:10</b> shape</li></ul>
+  <p class="spec__warn">This is close to specimen 04 (product grows on scroll); the differences are that this one is pinned, starts as a peek, and ends edge to edge with no margin. Use one or the other. The 470px is from two readings, so it is good to about 20px. What moves inside the panel on the source (rows of project pictures sliding up) was not measured; the tiles here are a stand-in and their drift is ours.</p>
+  <div class="stage"><div class="hn-scroll" tabindex="0" aria-label="A hero and the section after it, scroll to change">
+    <div class="hn-track" style="--pin:900"><div class="hn-pin"><p class="pn-mark">Wordmark</p><h3 class="pn-h">One sentence that says what you make and who it is for</h3><div class="pn-panel"><span class="hn-slot">Product screen or demo reel</span><div class="pn-tiles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></div>
+    <div class="hn-next"><h3>The section after the product</h3><p>The page carries on in the hero's own colour once the panel has scrolled away.</p></div>
+  </div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
+<!-- 19 -->
+<section class="spec" id="s19" data-h2n="mark" data-register="inherits" data-flow="breaks">
+  <div class="spec__head"><span class="spec__n">19</span><h2 class="spec__name">Mark floods the screen</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">breaks</span>
+    <span class="spec__src">measured on <a href="https://www.saapro.ae/">saapro.ae</a></span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">The client's actual logo sits small in the middle of the hero, as the hero's only art; the stand-in here is four dots. The hero is held while the mark grows about thirteen times over, until its colour fills the screen. That colour then fades to the ground of the next section, which is already underneath. It works because the mark is a simple solid shape. It is the most branded of the handovers, so it suits a client whose logo is a plain form and whose brand colour is strong.</p>
+  <ul class="spec__facts"><li>mark <b>161px</b> across, grows <b>×13.3</b> from its centre</li><li>waits <b>180px</b>, then grows over <b>540px</b> of scroll</li><li>cover fades in over the last <b>160px</b></li><li>hero pinned <b>720px</b></li><li>hero is a panel with <b>8px</b> margin and round corners</li></ul>
+  <p class="spec__warn">Four circles never quite cover a screen: gaps stay between them and at the corners, and the fade to the next colour is what hides them. A mark with holes or thin strokes will not flood cleanly, so check the client's logo before choosing this. Use the logo as an SVG: it is enlarged thirteen times, and a PNG goes soft at that size. The fade always ends on the next section's colour, whatever colours the logo has.</p>
+  <div class="mk-pick"><span>The mark is the client's own logo file. Showing a four-dot stand-in.</span><label>Try your own logo<input type="file" accept="image/svg+xml,image/png,image/webp" data-mark-file></label></div>
+  <div class="stage"><div class="hn-scroll" tabindex="0" aria-label="A hero and the section after it, scroll to change">
+    <div class="hn-track" style="--pin:720"><div class="hn-pin"><div class="mk-hero"><h3>The headline, top left</h3></div><img class="mk-dots" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2'%3E%3Cg fill='%2353c14b'%3E%3Ccircle cx='.5' cy='.5' r='.5'/%3E%3Ccircle cx='1.5' cy='.5' r='.5'/%3E%3Ccircle cx='.5' cy='1.5' r='.5'/%3E%3Ccircle cx='1.5' cy='1.5' r='.5'/%3E%3C/g%3E%3C/svg%3E"><div class="mk-cover"></div></div></div>
+    <div class="hn-next"><h3>The section the colour lands on</h3><p>Its ground is the colour the flood fades to.</p></div>
+  </div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
+<!-- 20 -->
+<section class="spec" id="s20" data-h2n="melt" data-register="inherits" data-flow="continues">
+  <div class="spec__head"><span class="spec__n">20</span><h2 class="spec__name">Hero melts into the next colour</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">continues</span>
+    <span class="spec__src">measured on <a href="https://deltacafes.com/en/sustainability">deltacafes.com</a></span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">For a hero that is one full picture, photo or illustration. The hero is held for one screen of scroll. The next section's colour climbs up the picture from the bottom as a soft gradient and thickens until the picture is gone, while the picture itself eases back from a slight zoom. The headline does not move: for a moment it sits on the plain colour by itself, and then the next section's heading takes its place. Quieter than the rising arc, and it needs no shape, so it suits any picture.</p>
+  <ul class="spec__facts"><li>hero pinned about <b>900px</b></li><li>colour arrives over the first <b>800px</b>, slow-fast-slow</li><li>gradient band grows from <b>106px</b> to the full height</li><li>picture eases from <b>1.15</b> to <b>1</b></li><li>headline holds, then goes at <b>800px</b></li></ul>
+  <p class="spec__warn">The picture is a flat stand-in; this needs a real photo or illustration. On the source the next section is framed by line drawings that match the brand: that is artwork, not motion, so it is a labelled slot here. The curve is matched to four readings of the source, not read from its code.</p>
+  <div class="stage"><div class="hn-scroll" tabindex="0" aria-label="A hero and the section after it, scroll to change">
+    <div class="hn-track" style="--pin:900"><div class="hn-pin"><div class="ml-art"><span class="hn-slot">Full illustration or photo</span></div><div class="ml-grad"></div><div class="ml-fade"></div><h3 class="ml-h">The headline stays</h3></div></div>
+    <div class="hn-next"><div class="ml-lines"><span class="hn-slot">Line drawings in the brand's style</span></div><h3>The heading that takes its place</h3><p>Two lines that open the first section.</p></div>
+  </div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
+<!-- 27 -->
+<section class="spec" id="s27" data-h2n="lift" data-register="inherits" data-flow="continues">
+  <div class="spec__head"><span class="spec__n">27</span><h2 class="spec__name">Words lift away, the phone climbs</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">continues</span>
+    <span class="spec__src">measured on <a href="https://www.plasma.org/">plasma.org</a></span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">For a hero that is a full photo or a looping film, on a dark page. Nothing is pinned. As the page scrolls,
+  the headline block drifts up a little faster than the page and fades, and the logo row under it does the same a
+  beat later. The film darkens into the page colour at its foot, so there is no edge. In the section below, the
+  heading fades up as it comes into view and the phone rises a little faster than the page, so it seems to climb out of the dark.</p>
+  <ul class="spec__facts"><li>words: up <b>80px</b> at <b>0.14×</b> the scroll, gone by <b>500px</b></li><li>logos: up <b>56px</b> at <b>0.1×</b>, gone by <b>600px</b></li>
+    <li>next heading: <b>24px</b> up and in, between <b>70</b> and <b>305px</b></li><li>phone: <b>48px</b> extra rise between <b>250</b> and <b>560px</b></li>
+    <li>film veil <b>32%</b>, then a fade to the page colour from <b>62%</b></li><li>headline <b>80px</b>, light weight, second line italic</li></ul>
+  <p class="spec__warn">The film is a flat stand-in: load a picture to see it with the client's art. On the source a second
+  phone showing the card stands behind the first; it is left out here. The fade curves are fitted to readings taken
+  every 100px of scroll, not read from the code.</p>
+  <div class="pic-pick"><span>The hero is the client's own film or photo.</span><label>Try your own picture<input type="file" accept="image/*" data-slot-file=""></label></div>
+  <div class="stage"><div class="hn-scroll" tabindex="0" aria-label="A film hero and the section after it, scroll to change">
+    <div class="lf-hero"><div class="ly-nav"><b>Logo</b><span>Features</span><span>Use cases</span><span>Blog</span><span class="is-btn"><i>Get started</i></span></div><span class="slot-tag">Looping film or full photo: a flat stand-in</span>
+      <div class="lf-words"><h3 class="lf-h">The headline in two lines,<br><i>the second in italic</i></h3><p class="lf-sub">Two short lines that say who it is for and what they get.</p><div class="lf-btns"><span>Get started</span><span>Second action</span></div></div>
+      <div class="lf-logos"><span>Press logo</span><span>Press logo</span><span>Press logo</span><span>Press logo</span></div></div>
+    <div class="lf-next"><h3 class="lf-t">The heading of the first section</h3><p class="lf-note">A row of the client's own figures sits here, then the app store marks and one button.</p><span class="lf-cta">Explore</span><div class="phone"><div><span class="slot-tag">App screen</span><u style="--h:150"></u><u style="--h:56"></u><u style="--h:200"></u><u style="--h:200"></u></div></div></div>
+  </div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
+<!-- 39 -->
+<section class="spec" id="s39" data-h2n="filmgrow" data-register="inherits" data-flow="continues">
+  <div class="spec__head"><span class="spec__n">39</span><h2 class="spec__name">The film grows to the full width</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">continues</span>
+    <span class="spec__src">measured on <a href="https://www.soma-health.co/">soma-health.co</a></span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">For a hero that is words first with a film or photo under them. The film starts as a wide card with small corners, peeking over the bottom of the first screen. As the reader scrolls it grows from its top edge until it fills the page from side to side and its corners are square. The picture inside is scaled down by the same share while the card scales up, so the picture itself barely changes size: the frame opens, the picture does not zoom at you.</p>
+  <ul class="spec__facts"><li>film <b>1152 × 698</b>, corners <b>8px → 0</b></li><li>card scale <b>1 → 1.25</b> from the top centre</li><li>picture inside <b>1.13 → 1</b></li><li>over about <b>720px</b> of scroll</li></ul>
+  <p class="spec__warn">The source eases the growth out; the exact curve was not measured, and the one here is a cubic ease-out. Specimen 04 grows a product screen in a similar way; use this one when the thing under the hero is a film or photo and should end as a full-bleed band, and 04 when it is product UI that should stay a card.</p>
+  <div class="pic-pick"><span>The film is the client's own.</span><label>Try your own picture<input type="file" accept="image/*" data-slot-file=""></label></div>
+  <div class="stage"><div class="hn-scroll" tabindex="0" aria-label="A hero whose film grows to the full width as you scroll"><div class="fgw-hero"><h3>The headline, a short one</h3><p>One line under it, then the film.</p><div class="fgw-film"><div></div><span class="hn-slot">Film or photo: a flat stand-in</span></div></div><div class="hn-next"><h3>The first section</h3><p>The film has become a full-width band above it.</p></div></div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
+<!-- 56 -->
+<section class="spec" id="s56" data-h2n="inset" data-register="inherits" data-flow="continues">
+  <div class="spec__head"><span class="spec__n">56</span><h2 class="spec__name">The hero pulls in to a card</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">continues</span>
+    <span class="spec__src">measured on <a href="https://microsoft.ai/">microsoft.ai</a></span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">For a hero that is one full-bleed colour field or picture. For the first few hundred pixels of scroll the hero does not leave: it stays put and pulls in from its edges, its corners rounding, until it is a large card on the page ground. Only then does the next section come up over it. The move is small, about 50px a side, and it changes the hero from "the page" into "an object on the page" just as the reader starts to move.</p>
+  <ul class="spec__facts"><li>inset <b>0 → 7 → 30 → 49 → 51px</b> at <b>0 / 100 / 250 / 400 / 600px</b></li><li>height <b>900 → 836px</b></li><li>corners <b>0 → 11.8px</b></li></ul>
+  <p class="spec__warn">Only the left inset and the height were measured; the right side is assumed to match the left. It pairs naturally with a moving ground such as the dappled light on the surface bench. It is the quiet opposite of specimen 39, where a card grows to full width: do not use both.</p>
+  <div class="stage"><div class="hn-scroll" tabindex="0" aria-label="A hero that pulls in to a card as you scroll"><div class="in-track"><div class="in-hero"><h3>The hero fills the screen.</h3><span class="hn-slot" style="right: calc(60 * var(--u)); top: calc(90 * var(--u))">Colour field or picture: a flat stand-in</span></div></div><div class="hn-next"><h3>The first section</h3><p>It comes up after the hero has become a card.</p></div></div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
+</main>
+
+<section class="prov">
+  <h2>Where these numbers came from</h2>
+  <p>One row per decision. The source sites are written up in
+  <code>product-mock/references/section-motion-catalogue.md</code> and <code>references/dissections/</code>. Anything marked <b>not measured</b> was set on this bench.</p>
+  <table>
+    <thead><tr><th>Number</th><th>Value</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>Blur-rise</td><td>18px, scale .985, blur 8px, 860ms cubic-bezier(.16,1,.3,1), 55ms stagger</td><td>clarasight.com, bento reveal</td></tr>
+      <tr><td>Line-rise headline</td><td>lines from 60% below, 600ms, 100ms apart</td><td>butter.video, heading</td></tr>
+      <tr><td>Product panel lift</td><td>30px in 800ms, opacity 528ms linear, 100ms stagger</td><td>butter.video, feature cards</td></tr>
+      <tr><td>Line-rise curve</td><td>cubic-bezier(.16,1,.3,1)</td><td><b>Not measured.</b> Butter's "outFast" curve was recorded by name only</td></tr>
+      <tr><td>Letter slide-up</td><td>from 120% below, 1000ms power4.out, starts over 400ms</td><td>trustly.com, heading. power4.out written as cubic-bezier(.25,1,.5,1)</td></tr>
+      <tr><td>Product grows on scroll</td><td>scale .5 → 1, 0.5s behind the scroll</td><td>waltonfamilyfoundation.org, pinned portrait</td></tr>
+      <tr><td>Grow, length of hold</td><td>1.2 screens</td><td><b>Not measured.</b> The source holds for about 3; shortened here</td></tr>
+      <tr><td>Rising arc, the tilt</td><td>rotateX 72° → 0° and scaleY 1 → 1.15, linear in scroll over the first 700px; 480px box hinged at its foot; perspective 1400px, origin 50% 100%</td><td>corridoradvisors.com, read from the live page at 1440 wide, every 50px of scroll</td></tr>
+      <tr><td>Rising arc, the layers</td><td>half-ellipses 164% / 152% / 140% wide, 100% / 90% / 80% + 80px tall, blur 70 / 55 / 28px, opacity .9 / .6 / 1; colours #5ba756, #a79156, and the next section's #ebeae5</td><td>corridoradvisors.com, inline styles on the live page</td></tr>
+      <tr><td>Rising arc, glow from the picture</td><td>outer: hue of the bottom 10% of the art, lightness 50%, saturation held to 32–45%; inner: the most saturated band whose hue is at least 40° away, else the outer hue turned 70° toward warm</td><td>Outer rule checked on Corridor's photo (#60aa55 against their #5ba756). The inner rule is <b>ours</b></td></tr>
+      <tr><td>Rising arc, the lag</td><td>catch-up of 16% a frame</td><td><b>Not measured.</b> The source uses a spring that settles in roughly 1s after a jump; its constants were not read</td></tr>
+      <tr><td>Panel grows</td><td>panel 576 × 360 at (432, 670) → 1440 × 900 at (0, 0): 941 wide at 199px of scroll, 1323 at 399, full by 600; wordmark 1400 → 650 → 140 wide at 0 / 199 / 399; hero pinned to about 1400px</td><td>neutomni.com, element boxes read on the live page at 1440 × 900 every 200px of scroll. The 470px end point is worked out from two readings</td></tr>
+      <tr><td>Panel grows, contents</td><td>tiles drift up 22% while the panel holds</td><td><b>Not measured.</b> Ours</td></tr>
+      <tr><td>Mark floods</td><td>cluster 161 → 2138px (×13.3) about its centre between 180 and 720px of scroll; cover opacity 0 at 540, .26 at 600, .63 at 660, 1 at 720; hero pinned 720px</td><td>saapro.ae, element boxes read on the live page every 60px of scroll</td></tr>
+      <tr><td>Hero melts</td><td>solid layer opacity 0 / .07 / .55 / .95 / 1 at 0 / 200 / 400 / 600 / 800px; gradient band 106 / 161 / 542 / 864 / 900px tall; picture 1656 → 1440 wide (1.15 → 1) by 1000px; headline hidden at 800px</td><td>deltacafes.com/en/sustainability, read on the live page every 200px of scroll. Drawn here with an ease-in-out cubic, an <b>approximation</b> that fits those readings</td></tr>
+      <tr><td>Words lift, phone climbs</td><td>headline block y 0 / −14 / −28 / −42 / −56 / −70 / −80 and opacity 1 / .97 / .75 / .43 / .14 / 0 at 0 / 100 / 200 / 300 / 400 / 500 / 600px of scroll; logo row y −10 per 100px to −56, opacity .99 / .86 / .62 / .34 / .11 / 0 from 100 to 600px; next heading opacity 0 / .13 / .60 / .98 / 1 and y 24 / 21 / 9.5 / 0.5 / 0 at 0 to 400px; phone 0 / 11 / 29 / 45 / 48px ahead of the page at 200 / 300 / 400 / 500 / 600px; headline 80/80px −3.2px weight 300; phone screen 402 × 874, radius 60px</td><td>plasma.org, element boxes and computed styles read on the live page every 100px of wheel scroll</td></tr>
+      <tr><td>Product sinking into a photo</td><td>photo area 1068px; veil solid to 158px, .45 at 318px, clear 42% to 64%, .55 at 84%, solid at 100%, plus a 12% rust wash; pills 12/16px at y 116; headline 76/76px −2.43px, 860px wide at y 162; line 20/31px, 640px wide at y 330, 75%; button 211 × 48 at y 420; small line 13px at y 480; screen 940 × 560 at 250,548, radius 18px on top, border 1px black at 10%, shadow 0 30px 80px −30px rgba(0,0,0,.6), mask black to 52% then clear at 84%, filter brightness(.93) saturate(.94) sepia(.06)</td><td>bondapp.io, element boxes and computed styles at 1440 × 900. No entrance or scroll motion found</td></tr>
+      <tr><td>Words only</td><td>headline 72/72px −1.3px weight 300 at y 119; paragraph 20/26px, 480px wide at y 287; button label 16px at y 385; logos 32px tall at y 863; hero section 961px</td><td>getsphere.com, element boxes and computed styles at 1440 × 900. The button's box is worked out from its label</td></tr>
+      <tr><td>Words left, explanation right</td><td>label 14px at 100,151; headline 60/64.8px −1.08px weight 300, 716px wide at 60,198; paragraph 20/26px, 335px wide at 923,224, 60%; button labels 16px at y 374</td><td>getsphere.com/products/input-tax, element boxes and computed styles. The panel (60px margins, from about 486px down) is read from stills</td></tr>
+      <tr><td>Phone across the seam</td><td>hero 900px, rgb(16,23,19) to 9% white at the foot; headline 64/64px −2.05px weight 300 at y 200; line 18/26px, 530px wide at y 352, 60%; buttons 56px tall at y 444, 12px apart; phone screen 320 × 696 at 560,580, radius 60px; next section rgb(242,242,242) from 900px, its heading at 1323px</td><td>plasma.org/personal, element boxes and computed styles. No scroll motion: positions tracked every 100px and nothing moved</td></tr>
+      <tr><td>Sentence that lights up</td><td>characters at opacity .2 → 1; a paragraph's budget is 40 + characters + 10 units; progress is linear from the first paragraph's top at 80% of the screen height to the last one's bottom at 80%; the first 40 units fade the paragraph in by 6t⁵ − 15t⁴ + 10t³; character i is .2 + .8 × clamp((d − i) / 10); 28px serif in a 14em column</td><td>savvia.studio, the page's own script, so the formula is exact</td></tr>
+      <tr><td>Film grows to full width</td><td>card 1152 × 698, radius 8px → 0, scale 1 → 1.25 from the top centre over about 720px of scroll; the video inside counter-scales 1.13 → 1</td><td>soma-health.co, inline styles against scroll. <b>The ease-out curve is not measured</b></td></tr>
+      <tr><td>Still picture kept alive</td><td>frame 1384 × 810, 28px margins, radius 48px, ground rgb(1,107,167), one 2592 × 810 picture pinned right; grain of 0.5px grey dots; ten birds 19–44px wide: drift translate(0,0) scale(.95) → translate(1008..1267px, −378..−720px) scale(.68), linear, 16–29s, opacity 0 → .9 at 8%, held to 88%, 0 at 100%, delays −2 to −20s; bob ∓6–10px, 2.8–5s ease-in-out; wings 9° ↔ −24°, 0.4–0.66s ease-in-out; word wheel six 24px lines, 13s loop, 2.2s hold, 0.39s step, cubic-bezier(.4, 0, .2, 1)</td><td>a1mobile.com, CSS keyframes read from the page. The bird drawing and the cloud are <b>ours</b>. The breathing wordmark (scale 1 ↔ 1.06 in 8s) is not built</td></tr>
+      <tr><td>Headline line that changes</td><td>four phrases; out 400ms, translateY −10px with blur; in 600ms from 10px below with blur 10px → 0; grid entrance on the same site: opacity 0, blur 10px, translateY 10px → clear in 600ms, delay 100ms + 50ms per column + 80ms per row</td><td>resurf.so, keyframes read from the page. <b>The hold time and both easings are not measured</b></td></tr>
+      <tr><td>Heading lit from the middle</td><td>letters start at opacity .2 in the highlight colour; opacity 1 in 0.2s (power1.inOut); text colour in 0.4s (power3.out) 0.2s later; per-letter delay = line × 0.1 + distance × 0.04, distance from the middle of the line when centred and from the left when left-aligned</td><td>hazel.ai, GSAP timeline read from the page</td></tr>
+      <tr><td>Hero pulls in to a card</td><td>left inset 0 / 7 / 30 / 49 / 51px at 0 / 100 / 250 / 400 / 600px of scroll; height 900 → 836px; radius 0 → 11.8px</td><td>microsoft.ai, inline styles against scroll. <b>The right inset is assumed equal to the left</b></td></tr>
+      <tr><td>Play button</td><td>2.2s a hand-over</td><td>Bench control only. On a real page the scroll is the clock</td></tr>
+      <tr><td>Page copy, colours, type, the striped product slot</td><td>—</td><td>Bench chrome. A client build takes all of it from its design book</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</div>
+<script src="bench.js?v=6"></script>
+</body>
+</html>

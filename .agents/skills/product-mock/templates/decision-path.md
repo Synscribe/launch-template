@@ -5,7 +5,7 @@ The reader's side of the page. Every row cites `brand/intake.md`.
 **Why this file exists, and why it comes first.** Stage 2 used to open by
 asking what document the page pretends to be. That question has no good
 answer before the reader's side is known, and answering it first is what
-produced the Peekshifts round: a newspaper and a restaurant menu for a
+produced the earlier project round: a newspaper and a restaurant menu for a
 product that watches a dining room. The agent that built them described the
 chain exactly — *"I went from show one night specifically, a content
 decision, to the page is a printed log of that night, a costume. The first
@@ -47,7 +47,7 @@ serve a row here, or it does not exist.
 Supply problems and content rules, recorded here so they cannot be laundered
 into a design rationale later. **"Needs no photography" is a note about
 assets, never a reason to choose a direction** — that swap is how an asset
-gap became two of three Peekshifts candidates.
+gap became two of three an earlier project candidates.
 
 | Constraint | Kind | What it forbids |
 |---|---|---|

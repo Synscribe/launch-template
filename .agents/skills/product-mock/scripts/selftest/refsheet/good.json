@@ -11,6 +11,12 @@
       "url": "https://fixture-ceiling.com",
       "role": "ceiling",
       "why": "11 sections, the craft ceiling"
+    },
+    {
+      "slug": "fixture-archive-org",
+      "url": "https://fixture-archive.org",
+      "role": "character",
+      "why": "outside the category — an archive reading room, where the character comes from"
     }
   ],
   "ruledOut": [

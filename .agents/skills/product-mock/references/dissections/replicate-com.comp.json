@@ -1,0 +1,179 @@
+{
+  "url": "https://replicate.com/",
+  "pageWidth": 1440,
+  "height": 7878,
+  "ground": "rgb(255, 255, 255)",
+  "h1": "Run and fine-tune models. Deploy custom models. All with one line of code.",
+  "face": "basier-square",
+  "sections": [
+    {
+      "i": 0,
+      "y": 0,
+      "h": 894,
+      "colsMax": 6,
+      "colsMedian": 1,
+      "align": "L",
+      "com": 0.413,
+      "measure": null,
+      "rep": 5,
+      "repAxis": "h",
+      "media": 7,
+      "heads": 2,
+      "display": 72,
+      "density": 86,
+      "look": {
+        "mShare": 1,
+        "ground": "image",
+        "bleed": "full",
+        "ui": 4,
+        "uiOver": true
+      },
+      "sig": "c1Lr5hm3+"
+    },
+    {
+      "i": 1,
+      "y": 894,
+      "h": 274,
+      "colsMax": 32,
+      "colsMedian": 16,
+      "align": "R",
+      "com": 2.42,
+      "measure": 123,
+      "rep": 8,
+      "repAxis": "h",
+      "media": 16,
+      "heads": 0,
+      "display": 16,
+      "density": 1051,
+      "look": {
+        "mShare": 1,
+        "ground": "image",
+        "bleed": "full",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c16Rr6+hm3+"
+    },
+    {
+      "i": 2,
+      "y": 1168,
+      "h": 1210,
+      "colsMax": 24,
+      "colsMedian": 12,
+      "align": "R",
+      "com": 1.205,
+      "measure": 112,
+      "rep": 9,
+      "repAxis": "h",
+      "media": 24,
+      "heads": 1,
+      "display": 48,
+      "density": 416,
+      "look": {
+        "mShare": 1,
+        "ground": "image",
+        "bleed": "full",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c12Rr6+hm3+"
+    },
+    {
+      "i": 3,
+      "y": 6123,
+      "h": 1178,
+      "colsMax": 4,
+      "colsMedian": 2,
+      "align": "L",
+      "com": 0.392,
+      "measure": 36,
+      "rep": 3,
+      "repAxis": "h",
+      "media": 5,
+      "heads": 1,
+      "display": 128,
+      "density": 36,
+      "look": {
+        "mShare": 0.26,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c2Lr3hm3+"
+    },
+    {
+      "i": 4,
+      "y": 7301,
+      "h": 577,
+      "colsMax": 3,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.572,
+      "measure": null,
+      "rep": 8,
+      "repAxis": "v",
+      "media": 1,
+      "heads": 0,
+      "display": 18,
+      "density": 23,
+      "look": {
+        "mShare": 0.33,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c2Cr6+vm1"
+    }
+  ],
+  "droppedShort": 1,
+  "signatures": [
+    [
+      "c1Lr5hm3+",
+      1
+    ],
+    [
+      "c16Rr6+hm3+",
+      1
+    ],
+    [
+      "c12Rr6+hm3+",
+      1
+    ],
+    [
+      "c2Lr3hm3+",
+      1
+    ],
+    [
+      "c2Cr6+vm1",
+      1
+    ]
+  ],
+  "distinctSkeletons": 5,
+  "dominantShare": 0.2,
+  "sigSequence": "c1Lr5hm3+ c16Rr6+hm3+ c12Rr6+hm3+ c2Lr3hm3+ c2Cr6+vm1",
+  "columnProfile": "1161222",
+  "look": {
+    "carryGuess": "product-ui",
+    "why": "4 UI element(s), 1 section(s) with UI sitting over media — the product's own interface carries it",
+    "mediaShare": 0.72,
+    "mediaKinds": {
+      "video": 6,
+      "canvas": 2,
+      "raster": 52,
+      "vector": 3
+    },
+    "imageGroundSections": 3,
+    "fullBleedSections": 3,
+    "containedSections": 0,
+    "uiTotal": 4,
+    "uiOverlaySections": 1,
+    "displayMax": 128,
+    "dominantMedia": [
+      "https://static.replicateassets.com/fe/bba52e70481a90133086b8f19e012435ec769914/goo-D3l17_Fq.mp4",
+      "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAYGBgYHBgcICAcKCwoLCg8ODAwODxYQERAREBYiFRkVFRkVIh4kHhweJB42KiYmKjY+NDI0PkxERExfWl98f"
+    ],
+    "note": "carryGuess is a signal-derived guess; photo-vs-illustration is not machine-decidable — judge dominantMedia by eye."
+  }
+}
