@@ -90,6 +90,10 @@ run_gate() {  # $1 gate  $2 fixture
     # Text on a picture (an <img>, a CSS background) used to pass unread as
     # "no readable ground". Read from a screenshot now; these two prove it.
     pictures)    ./verify-build.sh "$url" 2>&1 | grep "Text over pictures" ;;
+    # A rounded card the colour of its backdrop, no border, no shadow, is
+    # invisible though its text reads fine. bone-clean is the same geometry with
+    # a visible fill (and a shadowed same-colour card), so it must pass.
+    surfaces)    ./verify-build.sh "$url" 2>&1 | grep "Surfaces visible" ;;
     # The ledger gate reads a directory, not a URL: its fixtures are whole
     # miniature client trees under selftest/ledgers/.
     ledger)      ./check-ledger.sh "$HERE/selftest/ledgers/$2" 2>&1 ;;

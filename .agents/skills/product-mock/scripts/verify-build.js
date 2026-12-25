@@ -527,6 +527,61 @@ add("Text over pictures passes WCAG AA",
         (picMoving ? ` — ${picMoving} text(s) were moving and are NOT scored; look at those by eye` : ""),
     "text on a picture is read from the painted pixels, never judged by eye");
 
+// --- 4c. SURFACES MUST BE VISIBLE (bone-on-bone) --------------------------
+// Every check above reads whether the TEXT is legible. None asks whether the
+// CARD is. A rounded box carries a fill so it reads as a distinct surface; if
+// that fill is the same colour as what is behind it AND it has no border and no
+// shadow, the card has no edge at all — it is invisible, and the rounding is a
+// decision the eye never receives. A dry run shipped bone-on-bone cards that
+// passed every contrast gate, because the words on them were perfectly readable
+// (24 Dec 2026). Rounding is the deliberate signal that a box is a surface, so a
+// rounded surface is where this is a defect and a plain layout div is not.
+const surfaces = await page.evaluate(() => {
+  const parse = (s) => (s.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
+  const alpha = (c) => c === "transparent" || c === "rgba(0, 0, 0, 0)" ? 0
+    : (/rgba/.test(c) ? parseFloat(c.match(/([\d.]+)\s*\)$/)[1]) : 1);
+  const lum = (c) => { const f = c.map((v) => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); });
+                       return .2126 * f[0] + .7152 * f[1] + .0722 * f[2]; };
+  const ratio = (a, b) => { const [L, D] = lum(a) > lum(b) ? [lum(a), lum(b)] : [lum(b), lum(a)]; return (L + .05) / (D + .05); };
+  const bad = [];
+  for (const el of document.body.querySelectorAll("*")) {
+    const cs = getComputedStyle(el);
+    const radius = Math.max(...["borderTopLeftRadius", "borderTopRightRadius", "borderBottomLeftRadius", "borderBottomRightRadius"]
+      .map((k) => parseFloat(cs[k]) || 0));
+    if (radius < 8) continue;                               // not a deliberate surface
+    const r = el.getBoundingClientRect();
+    if (r.width < 140 || r.height < 56) continue;           // a chip or pill is not a card
+    if (!el.textContent.trim()) continue;                   // a decorative shape may blend on purpose
+    if (+cs.opacity === 0 || cs.visibility === "hidden") continue;
+    if (cs.boxShadow && cs.boxShadow !== "none") continue;  // a shadow is an edge
+    const bw = ["borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth"].map((k) => parseFloat(cs[k]) || 0);
+    if (bw.some((w) => w >= 0.5) && alpha(cs.borderTopColor) > 0.15) continue;   // a border is an edge
+    const fa = alpha(cs.backgroundColor) * +cs.opacity;
+    if (fa < 0.5) continue;                                 // no real fill — not a bone-on-bone surface
+    // Backdrop = the nearest ancestor that actually paints a colour, composited.
+    let back = [255, 255, 255];
+    for (let p = el.parentElement; p && p !== document.documentElement; p = p.parentElement) {
+      const pa = alpha(getComputedStyle(p).backgroundColor);
+      if (pa > 0) { const c = parse(getComputedStyle(p).backgroundColor); back = [0, 1, 2].map((k) => c[k] * pa + back[k] * (1 - pa)); if (pa >= 1) break; }
+    }
+    const fc = parse(cs.backgroundColor);
+    const fill = [0, 1, 2].map((k) => fc[k] * fa + back[k] * (1 - fa));
+    const cr = ratio(fill, back);
+    if (cr < 1.035) {
+      // Report the outermost offender only: a bone card full of bone chips is one bug.
+      if (bad.some((b) => b.el.contains(el))) continue;
+      bad.push({ el, where: el.id ? "#" + el.id : ((el.getAttribute("class") || "").trim().split(/\s+/)[0] || el.tagName.toLowerCase()),
+                 fill: fill.map(Math.round), backdrop: back.map(Math.round), ratio: +cr.toFixed(3) });
+    }
+  }
+  return bad.slice(0, 8).map(({ el, ...b }) => b);
+});
+out.surfaces = surfaces;
+add("Surfaces visible (no bone-on-bone)", surfaces.length === 0,
+    surfaces.length ? surfaces.map((s) => `${s.where} fill rgb(${s.fill}) on rgb(${s.backdrop}) ${s.ratio}:1`).join("; ")
+                    : "every rounded surface has an edge (a different fill, a border, or a shadow)",
+    "a rounded card the colour of its backdrop with no border or shadow is invisible — the rounding is a decision the eye never gets");
+
 // --- 5. PIN BUDGET --------------------------------------------------------
 const pins = await page.evaluate(() =>
   (typeof ScrollTrigger === "undefined" ? [] : ScrollTrigger.getAll().filter((t) => t.pin))

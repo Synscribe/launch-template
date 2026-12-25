@@ -48,6 +48,12 @@ good	rhythm	pass	unit 240px
 pic-clean	pictures	pass	1 texts over 1 picture ground
 pic-pale	pictures	fail	1 failing
 good	pictures	pass	no picture, video or WebGL ground
+# --- bone-on-bone surfaces ------------------------------------------------
+# A rounded card the colour of its backdrop, no border, no shadow, is invisible
+# while its text reads fine (dry-run hole A). bone-clean is the same geometry
+# with a visible fill and a shadowed same-colour card, so it must pass.
+bone-dirty	surfaces	fail	bone-on-bone
+bone-clean	surfaces	pass	every rounded surface has an edge
 # --- zebra page -----------------------------------------------------------
 # Section colour flipping A, B, A, B. Eight measured sites never do it.
 zebra-dirty	zebra	fail	flips between two colours
