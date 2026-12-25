@@ -38,8 +38,8 @@ a generated page score 10/10.
 ### Fixed this session (2026-12-24)
 1. **Direction built as a lone hero** → `SKILL.md` Stage 2 now builds a **taller
    vertical slice** (hero + 2–3 sections incl. one AI-prone slot, motion in,
-   micro-UI placeheld). Surfaces the body reversion at pick time; see hole C for
-   the gate side, still open.
+   micro-UI placeheld). Surfaces the body reversion at pick time; the gate side
+   is hole C below, now closed.
 2. **Image grounds came out as flat fog — and worse, every generation looked the
    same** → `image-prompts.md` revised, still NOT validated against real generation.
    Two faults, one root. (a) The atmosphere stack ("soft, slightly hazy", "muted
@@ -66,43 +66,57 @@ a generated page score 10/10.
 5. Binned the 9 dry-run dissections (alloy/withaccend/oldtomcapital) left untracked
    in `references/dissections/`.
 
-### Still open — gate holes, ranked by leverage
-A. **"Unmeasurable" must never be PASS → WARN/needs-human.** Image grounds report
-   "no readable ground (fine)"; CSS background-image contrast is skipped; bone-on-
-   bone cards passed `verify-build`. The gate rubber-stamps exactly the grounds
-   that are the whole point. *(highest leverage — fixes three at once)*
-B. **Measure the real rendered state — scrolled, reduced-motion, no-JS.**
-   *Resolved to the tool's limit (24 Dec).* `verify-build` §6 loads the page,
-   emulates `prefers-reduced-motion: reduce`, and **fails any text left at
-   `opacity:0`/hidden at rest** — a careful site forces every reveal visible
-   there, so a script failure (or no-JS) still shows a complete page; this is the
-   working proxy for "content invisible without JS", and it catches the dry-run
-   failure (sections `opacity:0` until a scroll fired). The main pass also scrolls
-   each section into view before measuring, so reveal-on-scroll is triggered, not
-   mistaken for empty. The *literal* JS-disabled load is not available: dev-browser
-   has no `setJavaScriptEnabled` and runs inline scripts regardless (probed 24
-   Dec), so a real no-JS gate would need a different browser; the reduced-motion
-   pass is the closest the harness can run, and faking a JS-off pass that still ran
-   JS would be a gate that lies.
-C. **The look must extend below the hero AND differ across directions.**
-   `check-composition` prints carry-family but passes "100% shared shapes (fine)"
-   for A/C and B/C. Shared *shapes* are fine (fixed spine); shared *look* /
-   hero-only look is the reskin — fail on that, not shapes.
-D. **`check-ai-tells` soft notes should be hard flags.** "Type carries the page,
-   media 8%" + "metronomic rhythm" passed. Live-DOM product UI doesn't count as
-   media, so an all-type-and-cards page reads "media 8%" and ships. That combo IS
-   the generated look.
-E. **`check-research` passes on a broken scan.** It only checks files exist — it
-   would pass on a "This page couldn't load" error page for a competitor scan.
-   Verify real captured content.
-F. **Ledger holes.** No `kind` for a pick (had to log the pick as a "tweak"). And
-   its check passed having never been updated through stages 0–2 — it fails on what
-   is written, not on what is missing.
-G. **Bench vs taste conflict.** Bench hero 40 (headline on a framed picture)
-   contradicts taste rule 10 (art sits low, fading up). Nothing flags it.
-H. **Forbids citation quotes raw chat.** The book quoted "ok let's go with c"
-   verbatim as a source (template says cite the founder's words). Cite the
-   *decision* ("founder picked C, 2026-12-24"), not the message.
+### Resolved — gate holes (all closed by 2026-12-25)
+This list was the real output of the run. Each hole is now closed in the harness;
+where it lives is named so the "why" behind each gate stays findable. Holes with
+a `selftest:` line are fixture-backed — a page known to be bad is handed to the
+gate on every run, and the gate's reason is checked, not just its exit code.
+
+A. **"Unmeasurable" is no longer a silent PASS.** Two halves, both closed. The
+   grounds half (`verify-build` §4b "text over pictures", 24 Dec): the page is
+   screenshotted with the text hidden and the painted pixels under every `<img>`,
+   CSS-background, video and WebGL ground are read and failed closed — the ground
+   that used to print "no readable ground (fine)" now fails. The card half
+   (§4c "surfaces visible", 25 Dec): each rounded surface's fill is measured
+   against its backdrop, and a bone-on-bone card (fill = backdrop, no border, no
+   shadow) fails though every text check passed it, because the words on it read
+   fine. selftest: `pic-clean/pic-pale`, `bone-dirty/bone-clean`.
+B. **Measure the real rendered state.** *Resolved to the tool's limit (24 Dec).*
+   `verify-build` §6 loads the page, emulates `prefers-reduced-motion: reduce`,
+   and fails any text left at `opacity:0`/hidden at rest — the working proxy for
+   "content invisible without JS" (it caught the dry-run sections that were
+   `opacity:0` until a scroll fired). The *literal* JS-disabled load is not
+   available: dev-browser has no `setJavaScriptEnabled` and runs inline scripts
+   regardless (probed 24 Dec). Faking a JS-off pass that still ran JS would be a
+   gate that lies, so the reduced-motion pass is as far as the harness honestly goes.
+C. **The look extends below the hero AND differs across directions.** Closed by
+   the "set" block in `check-composition` plus one `check-ai-tells` note, not a
+   new gate. The set fails two directions that share a ground colour, a headline
+   or a typeface, or that are all flat-ground — directions must differ by paint,
+   not only by shape (shared *shapes* are the intended fixed spine, founder 23 Dec,
+   so that overlap is reported, not failed). And `check-ai-tells` flags "the
+   ground stopped at the hero" when the picture carries one section and flat
+   panels carry the rest. selftest: `ground-carry`.
+D. **All-type + metronomic is now a hard flag, not two soft notes** (25 Dec).
+   `check-ai-tells`: type-only + low media + metronomic rhythm on a pale ground,
+   together, is the generated SaaS look — the pale twin of the dark type-only
+   signature — and now fails; each half stays a soft note when it stands alone.
+   selftest: `alltype-dirty` fails, `alltype-hero` (same page, towering hero) passes.
+E. **`check-research` fails a broken scan** (commit 5589af2, 24 Dec). It reads
+   each capture's measured content and fails a scan whose h1 is an error marker,
+   or that captured zero sections, instead of passing on file-exists alone.
+F. **Ledger holes closed** (commits 0b3c563, 1f3baa2, 24 Dec). A pick is its own
+   `kind`, and a closed Direction stage that logs no `pick` fails — the founder's
+   choice can no longer be assumed rather than recorded.
+G. **Bench vs taste conflict dissolved** by the rule-10 rewrite (24 Dec). Rule 10
+   now admits two ground routes, and full-bleed art is route 2 (littlebird / duna
+   / corridor / adaline), so bench hero 40 ("a still picture kept alive") is a
+   route-2 specimen, not a contradiction. Nothing to flag.
+H. **Cite the decision, not the raw chat** (25 Dec). The direction table, the
+   style-guide and the brand-book slots told the agent to record "<founder's
+   words>" verbatim as a reason and law source, which is why a book quoted
+   "ok let's go with c". They now ask for the decision — what won, dated — not a
+   pasted chat line.
 
 ## Process notes
 - The run did its job: a clean-context agent + the honest "would a designer call
