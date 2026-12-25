@@ -52,6 +52,7 @@ export default async function UseCasePage({ params }: UseCasePageProps) {
   if (!useCase) notFound();
 
   const path = `/uses/${useCase.metadata.slug}`;
+  const ctaHref = useCase.cta.href ?? "/contact";
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: "Home", path: "/" },
     { name: "Uses", path: "/uses" },
@@ -81,17 +82,24 @@ export default async function UseCasePage({ params }: UseCasePageProps) {
                 {useCase.hero.summary}
               </p>
 
-              <div className="mt-8">
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
                 <Link
-                  href="#solution"
+                  href={ctaHref}
                   className={buttonVariants({
                     size: "lg",
                     className:
                       "h-auto rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-paper hover:-translate-y-0.5 hover:bg-ink/85",
                   })}
                 >
+                  {useCase.cta.label}
+                  <ArrowRightIcon data-icon="inline-end" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="#solution"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-ink underline-offset-4 hover:underline"
+                >
                   See what gets delivered
-                  <ArrowDownIcon data-icon="inline-end" aria-hidden="true" />
+                  <ArrowDownIcon className="size-4" aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -183,6 +191,23 @@ export default async function UseCasePage({ params }: UseCasePageProps) {
                 <UseCaseVisual id={capability.visualId} />
               </article>
             ))}
+          </div>
+
+          <div className="flex flex-col items-start gap-6 border-t border-ink/10 pt-12 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-2xl text-lg leading-8 font-medium text-ink">
+              {useCase.cta.description}
+            </p>
+            <Link
+              href={ctaHref}
+              className={buttonVariants({
+                size: "lg",
+                className:
+                  "h-auto shrink-0 rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-paper hover:-translate-y-0.5 hover:bg-ink/85",
+              })}
+            >
+              {useCase.cta.label}
+              <ArrowRightIcon data-icon="inline-end" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
@@ -298,7 +323,7 @@ export default async function UseCasePage({ params }: UseCasePageProps) {
                 </p>
               </div>
               <Link
-                href={useCase.cta.href ?? "/contact"}
+                href={ctaHref}
                 className={buttonVariants({
                   size: "lg",
                   className:

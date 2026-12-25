@@ -586,7 +586,7 @@ The included honeypot, completion-time check, same-origin check, and in-memory p
 
 Collect only useful attribution fields, document first/recent-page storage, avoid sensitive query values, and align analytics/storage with the privacy decision.
 
-The default keeps first-touch UTM fields, an external referrer without its query string, the first landing page, and at most five same-site paths. It drops all other query values, expires browser context after 90 days, validates it again on the server, and sends no form values or attribution to PostHog.
+The default keeps first-touch UTM fields, an external referrer without its query string, the first landing page, and at most five same-site paths. It drops all other query values, expires browser context after 90 days, validates it again on the server, and sends no attribution to PostHog. PostHog does get the email, name, company and website of a person who submits the form, but never the message.
 
 ## P0 — every site
 
@@ -940,7 +940,7 @@ For launch assets, inspect the exact reduced-motion PNGs emitted by `pnpm launch
 - Stage: at cutover
 - Recipe: [docs/recipes/posthog.md](../recipes/posthog.md)
 
-PostHog is included by default but inactive without a token. Verify the production project, pageviews and named conversion events, internal/staff exclusions, consent behavior where required, session-replay policy, retention, and that sensitive form values are not captured. Delete `src/instrumentation-client.ts` and `posthog-js` if analytics is unused.
+PostHog is included by default but inactive without a token. Verify the production project, pageviews and named conversion events, internal/staff exclusions, consent behavior where required, session-replay policy, retention, that a submitted form creates a person with the right email and name, and that the message text is not captured. Delete `src/instrumentation-client.ts` and `posthog-js` if analytics is unused.
 
 ### MON-01 — post-launch signals are checked
 

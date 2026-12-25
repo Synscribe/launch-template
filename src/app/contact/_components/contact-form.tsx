@@ -18,6 +18,7 @@ import {
   type ContactFields,
   validateContactFields,
 } from "@/lib/contact";
+import { trackContactLead } from "@/lib/lead-analytics";
 import { getVisitorContext } from "@/lib/visitor-context";
 
 import { useTurnstile } from "./turnstile";
@@ -114,7 +115,7 @@ export function ContactForm({
 
       resetTurnstile();
       if (process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN) {
-        posthog.capture("contact_form_submitted", { source: "contact" });
+        trackContactLead(posthog, validation.data);
       }
       setFields(initialFields);
       setState("success");

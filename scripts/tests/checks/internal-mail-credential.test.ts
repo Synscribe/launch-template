@@ -15,8 +15,12 @@ const temporaryDirectories: string[] = [];
 // A credential-shaped string that is not a real key. The real format is AKIA
 // plus exactly 16 characters, and the check matches that exactly — a fixture
 // one character long failed here, which is the pattern being strict, not wrong.
-const ACCESS_KEY = "AKIAFIXTUREKEY123456";
+// Each shape is built from parts, because the check also scans this file and
+// would otherwise report its own fixtures on every site.
+const ACCESS_KEY = ["AKIA", "FIXTUREKEY123456"].join("");
 const PASSWORD = "fixture-mail-password-value";
+const PASS_KEY = ["MAIL", "PASS"].join("_");
+const SES_HOST = ["email-smtp", "ap-southeast-1", "amazonaws", "com"].join(".");
 
 async function repository(): Promise<string> {
   const directory = await mkdtemp(path.join(tmpdir(), "launch-mail-"));
@@ -56,7 +60,7 @@ describe("internal mail credential check", () => {
     const cwd = await repository();
     await writeFile(
       path.join(cwd, ".env.local"),
-      `MAIL_HOST="email-smtp.ap-southeast-1.amazonaws.com"\nMAIL_USER="${ACCESS_KEY}"\nMAIL_PASS="${PASSWORD}"\n`,
+      `MAIL_HOST="${SES_HOST}"\nMAIL_USER="${ACCESS_KEY}"\n${PASS_KEY}="${PASSWORD}"\n`,
     );
     await track(
       cwd,
@@ -74,7 +78,10 @@ describe("internal mail credential check", () => {
 
   it("finds the live credential committed to a tracked file", async () => {
     const cwd = await repository();
-    await writeFile(path.join(cwd, ".env.local"), `MAIL_PASS="${PASSWORD}"\n`);
+    await writeFile(
+      path.join(cwd, ".env.local"),
+      `${PASS_KEY}="${PASSWORD}"\n`,
+    );
     await track(cwd, "deploy.md", `Set MAIL_PASS to ${PASSWORD} in Vercel.\n`);
 
     const findings = await checkInternalMailCredential(item, cwd);
@@ -84,6 +91,23 @@ describe("internal mail credential check", () => {
     expect(findings[0].message).toContain("outside internal control");
     // The report must not repeat the leak it is reporting.
     expect(findings[0].message).not.toContain(PASSWORD);
+  });
+
+  it("reads the live value from a plain .env file", async () => {
+    const cwd = await repository();
+    await writeFile(path.join(cwd, ".gitignore"), ".env\n");
+    await writeFile(path.join(cwd, ".env"), `${PASS_KEY}="${PASSWORD}"\n`);
+    await track(cwd, "deploy.md", `The password is ${PASSWORD}.\n`);
+
+    const findings = await checkInternalMailCredential(item, cwd);
+    expect(findings.map((finding) => finding.subject)).toEqual(["deploy.md"]);
+  });
+
+  it("does not report its own fixtures", async () => {
+    const findings = await checkInternalMailCredential(item, process.cwd());
+    expect(
+      findings.filter((finding) => finding.subject.startsWith("scripts/")),
+    ).toEqual([]);
   });
 
   it("finds a credential shape even with no live value to compare against", async () => {
@@ -101,7 +125,10 @@ describe("internal mail credential check", () => {
     temporaryDirectories.push(cwd);
     await run("git", ["init", "-q"], { cwd });
     await track(cwd, "readme.md", "# site\n");
-    await writeFile(path.join(cwd, ".env.local"), `MAIL_PASS="${PASSWORD}"\n`);
+    await writeFile(
+      path.join(cwd, ".env.local"),
+      `${PASS_KEY}="${PASSWORD}"\n`,
+    );
 
     const findings = await checkInternalMailCredential(item, cwd);
     expect(findings.some((f) => f.subject === ".env.local")).toBe(true);
@@ -130,7 +157,7 @@ describe("internal mail credential check", () => {
     await mkdir(path.join(cwd, "site"), { recursive: true });
     await writeFile(
       path.join(cwd, "site", ".env.local"),
-      `MAIL_PASS="${PASSWORD}"\n`,
+      `${PASS_KEY}="${PASSWORD}"\n`,
     );
     await track(cwd, "site/deploy.md", `MAIL_PASS is ${PASSWORD}\n`);
 
