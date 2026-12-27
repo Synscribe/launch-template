@@ -1,8 +1,8 @@
 # verkada.com — measured 2026-12-09
 
 Headless 1440×900, computed styles. Raw: `verkada-com.json`. Scanned for the
-Peekshifts build as the **adjacent-industry floor**: the reference for selling
-software that watches a physical space with cameras — the objection Peekshifts
+An earlier project build as the **adjacent-industry floor**: the reference for selling
+software that watches a physical space with cameras — the objection an earlier project
 has to answer and the category whose credibility it borrows.
 
 | Thing | Measured |
@@ -21,6 +21,6 @@ has to answer and the category whose credibility it borrows.
 **What it teaches.** The camera-software credibility floor is **dark, untracked
 and card-free**: a 56px display at `letter-spacing: normal`, no floating panels at
 all, and the video player as the only moving thing. Where restaurant software is
-white-and-tracked, physical-security software is dark-and-plain. Peekshifts sits
+white-and-tracked, physical-security software is dark-and-plain. An earlier project sits
 between the two, which is a positioning fact the direction has to resolve rather
 than average.

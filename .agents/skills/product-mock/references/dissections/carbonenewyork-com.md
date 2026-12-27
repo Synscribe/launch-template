@@ -1,7 +1,7 @@
 # carbonenewyork.com — measured 2026-12-09
 
 Headless 1440×900, computed styles. Raw: `carbonenewyork-com.json`. Scanned for
-the Peekshifts build as **the ICP's native voice**: a mid-century New York
+the earlier project build as **the ICP's native voice**: a mid-century New York
 supper club, i.e. what a restaurant looks like when a restaurant dresses itself.
 
 | Thing | Measured |

@@ -1,5 +1,10 @@
 # Ten navigations, measured
 
+> **22 Dec 2026:** these ten are no longer on the bench. They hide the menu behind a button
+> and move the page to show it, which does not suit a search-led SaaS site. The numbers
+> stay here as reference. The bench (`artifacts/nav-library/index.html`) now holds the
+> house builds and the nav.supply set, both at the end of this file.
+
 Source: the ten picks in [details.so/picks/nav](https://www.details.so/picks/nav), which
 is a list of ten live sites, not a technique. Each site below was opened headless at
 1440×900 (two exceptions noted), its menu button clicked, and every frame of the open
@@ -214,3 +219,138 @@ Trigger `button.is-menu`, 101×48 at (1307, 24).
 **The one that generalises:** the distance a nav moves predicts its duration far better
 than its style does. Panel-only navs run 171–494ms; every nav that moves the document runs
 552–758ms. A 200ms page-drop would read as a glitch and an 800ms panel slide as a stall.
+
+---
+
+## House builds — four navigations we shipped (measured 22 Dec 2026)
+
+These are our own builds, read off the live sites at 1440×900. They are specimens
+11–14 on the bench. The ten above are studied; these four are the ones a new site can
+start from, because the code already exists in a client repo.
+
+### 11. Scroll-fold pill — trykuote.com
+
+Source: `src/components/header-float.tsx` + `header-float.css` in the kuote repo.
+
+- Nothing opens. Past **420px** of scroll the bar folds; under **360px** it unfolds.
+  The 60px gap is hysteresis, so resting at the edge does not flicker.
+- Inner box **1280×64 → 680×52**, top **0 → 10**, radius **0 → 999**.
+- **380ms**, `cubic-bezier(.22,1,.36,1)`. Sampled per frame: settled by ~330ms of motion.
+- The bar's own paint (canvas 85% + blur 24 + hairline) has **no transition** and cuts
+  in the first frame. Only the inner box eases.
+- Glass `rgba(251,250,247,.55)` + blur 12, edge `rgba(255,253,245,.65)`, cast
+  `0 10px 24px -14px rgba(60,46,24,.2)`.
+- The button goes radius **12 → 999** with the pill.
+
+### 12. Scroll-fold bar, square — folkfold.com
+
+Ported from Kuote. Same thresholds, duration and easing.
+
+- Inner box **1440×64 → 820×52**, top **0 → 10**, radius stays **0** (brand rule).
+- Glass `rgba(252,251,248,.6)` + blur 12, edge `rgba(231,228,219,.9)`, cast
+  `0 10px 26px -14px rgba(20,22,55,.22)`.
+- **Defect, live:** the resting bar has no `max-width`, and `none` cannot be
+  interpolated. The width cuts 1440 → 820 between two frames while height and top
+  ease over 380ms. Kuote avoids it because its bar rests at 1280px. Fix: give the
+  resting bar a real `max-width`.
+
+### 13. Hover mega menu, split trigger — whailpay.com
+
+Source: `desktop-nav.tsx` + `navigation-panel.tsx` in the whailpay repo.
+
+- Hover intent **150ms** to open, grace **180ms** to close (declared, not timed).
+  A click on the arrow pins it; outside click and Escape close it.
+- Entrance: opacity + **4px** drop, **200ms**, `cubic-bezier(0,0,.2,1)`. **No exit
+  transition** — it cuts shut.
+- Trigger is two controls: the name links to the section page, the arrow opens the menu.
+- Card **896×554**, hung left at x=80, **8px** under a 64px bar. Intro column **272**.
+  Rows **287×88**, radii card 12 / row 10 / icon tile 8.
+
+### 14. Hover mega menu, single trigger — Vesper (macremote-lime.vercel.app)
+
+The launch template's default header. Same timings as 13.
+
+- Trigger is one button; the name does not link.
+- Navigation is centred in the bar, so the card centres: **1024×318** at x=208.
+- Rows **357×68**, radii card 21.6 / row 16.8 / icon tile 12. Dark bar
+  `rgb(11,12,22)` at 75% + blur 24.
+
+**What held across the four:** all four keep a 64px bar and a blurred canvas at rest.
+The two folds and the two menus each differ only in values (radius, width, colour),
+never in mechanism — a brand changes the numbers, not the nav.
+
+
+---
+
+## nav.supply — eight on the bench, nine measured (22 Dec 2026)
+
+Source: [nav.supply](https://nav.supply/), Benjamin den Boer's fourteen Framer navigation
+patterns, free to remix. Each demo lives at `navs-<name>.framer.wiki`. Eight are specimens
+05–12 on the bench, dressed with what our sites carry: **Features, Use cases, Blog and one
+call to action**. The nested dropdown was measured and then left off the bench, because our
+menus have one level; its numbers stay in the table.
+
+**Why `dissect-nav.sh` was not used.** It tags the elements that exist before the click,
+and Framer mounts a dropdown when it opens, so the instrument reported nothing moving. These
+were recorded with a one-off recorder that also tracks inserted nodes (a MutationObserver
+feeding the same per-frame sampler). That gap in the instrument is still open.
+
+**Left out, on purpose:** Centered Popout, Desktop Menu, Circular Overlay, Fixed Popover,
+Full Overlay, Sliding Sidebar. Each puts a desktop site's links behind a button.
+
+| # | Pattern | Demo | What it does | The numbers |
+|---|---|---|---|---|
+| 05 | Hover dropdown | `navs-dropdowns` | Panel under its trigger, no hover intent | 150×108, 18px under a 64px bar, radius 15. Scale .95 → 1 in 142–150ms; opacity in 292ms; first frame 13–23ms after hover. Neighbouring panels cross-fade |
+| — | Nested dropdown (not on the bench) | `navs-nested` | A row opens a second panel beside it | 200×160, radius 20; rows 190×50. Scale .95 → 1 in 233ms with 2–4% overshoot; opacity 191ms. Second panel 15px right, 5px above its row — **its entrance was not recorded** |
+| 06 | Phone menu, accordion | `navs-dropdown-accordion` at 390 | The bar grows to full height; groups open in place | 64 → 844 in ~800ms, fitted cubic-bezier(.25,1,.23,1). Links fade 183ms at +50ms. A group opens 56 → 193.5 in 384ms |
+| 07 | Phone menu, grouped list | `navs-dropdowns` at 390 | Same bar, every link listed under group labels | Labels 10px caps at white 40%; rows 56; 32px above a label |
+| 08 | Phone menu with pictures | `navs-mobile` | Big links, then one wide and two small cards | Links 24/600, 41 apart; content fades 441ms; cards 350×219 and 170×106 |
+| 09 | Phone menu, staggered | `navs-fade` | Screen cuts to black; links slide in one by one | 20px slide in 525ms, fade 442ms, 50ms apart, first at +127ms; reverse order on close |
+| 10 | Hide on scroll | `navs-scroll-direction` | Slides away going down, returns on any scroll up | 64px in 309–324ms, 34–74ms after the direction changes; fitted cubic-bezier(.33,.4,.23,1.05) |
+| 11 | Expand at top | `navs-auto-collapse` | Tall three-column bar at the top, folds on first scroll | 194 → 64 in 650–701ms, fitted cubic-bezier(.2,1,.33,1); links fade 433ms; reopens only at scroll 0 |
+| 12 | Side-scroll row | `navs-scroll` at 390 | Second row of links scrolls sideways, no button | Two 64px rows; links white 60%, 20 apart. Nothing animates |
+
+**What held across the nine measured:** a 64px bar everywhere. Panels grow from 95%, never from
+zero, and the fade always outlasts or matches the growth. On a phone the bar itself
+becomes the menu (64 → full height in ~800ms); none of the nine uses a separate drawer
+or dims the page. Compared with the house builds: our mega menu waits 150ms before
+opening and cuts shut, these open at once and fade out over 190–290ms.
+
+### Every desktop specimen opens a mega menu on hover (bench rule, 22 Dec 2026)
+
+Founder's call: the bar is always Features, Use cases, Blog and one call to action, and
+Features and Use cases always open a mega menu on hover. On the bench that means:
+
+- **03, 04** are mega menus as shipped.
+- **01, 02 (Kuote, Folkfold)** carry a mega menu the live sites do not have. It is as wide
+  as the folded bar (680 and 820), so it hangs under the pill and under the full bar
+  alike. Timing is the house menu's (150ms in, 180ms out, 200ms fade + 4px drop, cut
+  shut). Copy is from each site's own Features and Use cases pages.
+- **05** is the house mega layout with nav.supply's dropdown entrance: no hover intent,
+  scale .95 → 1 in ~145ms, fade 292ms in and out. The entrance was measured on a 150px
+  panel; using it on a 1024px card is untested on a real site.
+- **10** (hide on scroll) uses the same menu as 05, hung left under the links.
+- **11** (expand at top) reopens when the pointer rests on the folded bar. The demo
+  reopens only at the top of the page.
+
+One shared component (`.mm-*` in the bench) draws all of these; the layout numbers are
+the template menu's, measured on 03 and 04 (intro column 272, 40px tiles, rows 4 apart).
+
+### The bench is nine, and the pick is random (22 Dec 2026)
+
+Founder's call, same day: three more specimens came off the bench — the grouped phone
+list, expand at top, and the side-scroll row. Their numbers stay in the table above.
+What is left, and how it is numbered on the bench now:
+
+| Pool | Specimens |
+|---|---|
+| Desktop | 01 scroll-fold pill · 02 scroll-fold square · 03 mega, split trigger · 04 mega, single trigger · 05 mega, grow-in · 09 hide on scroll |
+| Phone | 06 accordion · 07 with pictures · 08 staggered |
+
+**Nobody chooses.** `scripts/pick-nav.sh <client-dir>` takes one from each pool at random
+and writes `brand/nav.md`; a second run returns the same pick. The scroll-fold header
+counts as one desktop option, and its shape is the one thing that is not random: a
+design book whose buttons have square or nearly square corners (under 6px) takes the
+square bar, anything rounder takes the pill. The 6px line is a judgement, not a
+measurement — Folkfold's buttons are 0 and took the square bar, Kuote's are 12 and took
+the pill, and nothing in between has shipped.

@@ -4,7 +4,7 @@
 # WHY THIS EXISTS
 # "Gate configs copied into the client tree as gates/ on day one" has been in
 # the stage-6 checklist for weeks, as prose. Altair ran none of its gates for
-# six days because the folder did not exist. Peekshifts went all the way to a
+# six days because the folder did not exist. An earlier project went all the way to a
 # finished, founder-rejected home page with all 32 scripts vendored in the repo,
 # no gates/ directory, and nothing that ran one: the site was built by eye in
 # parallel with a harness nobody pointed at it. The last commits on that build
@@ -41,7 +41,7 @@ echo
 
 # ---- brand/: the written decisions, from the templates -----------------------
 echo "brand/"
-for t in intake.md page-plan.md direction.md style-guide.md decision-path.md vocab-map.md ledger.md; do
+for t in intake.md research.md page-plan.md direction.md style-guide.md decision-path.md vocab-map.md design-system.md ledger.md; do
   if [ -e "$DEST/brand/$t" ]; then echo "  kept     $t (already there)"
   elif [ -e "$TPL/$t" ]; then cp "$TPL/$t" "$DEST/brand/$t"; echo "  written  $t"
   else echo "  MISSING  $t — no template in the skill"; fi
@@ -59,8 +59,8 @@ One row per built section (stage 5), filled by references/section-build.md and
 gated by check-section-manifest.sh — every cell must be filled. Columns + a worked
 example: templates/section-manifest.md.
 
-| slot | source | scroll-kind | motion-matched | contrast |
-|---|---|---|---|---|
+| slot | source | scroll-kind | motion-matched | contrast | compared |
+|---|---|---|---|---|---|
 TXT
   echo "  written  section-manifest.md (header only)"
 else
@@ -80,12 +80,14 @@ BLANK = {
     "blind-read.json":       ["visuals"],
     "composition.json":      ["candidates"],
     "conformance.json":      ["routes", "tokens", "families", "bannedCopy"],
+    "consistency.json":      ["routes"],
     "cover-ratio.json":      [],
     "duplicate-links.json":  ["allow"],
     "forbids.json":          ["forbids"],
     "og-renders.json":       ["routes"],
     "page-plan.json":        ["plan"],
     "scoped-styles.json":    ["allowed_bare"],
+    "section-spacing.json":  ["routes"],
     "single-ground.json":    ["allowed"],
     "tokens.json":           ["tokenSheets", "sources", "ignore"],
     "visual-family.json":    ["allowedRadii"],
@@ -97,6 +99,8 @@ NEEDS = {
     "conformance.json": "routes, the token names, the type families, the banned copy",
     "tokens.json":      "the one token sheet and the source dirs",
     "composition.json": "one candidate per direction, with its masters",
+    "consistency.json": "the client's routes (every page in the template)",
+    "section-spacing.json": "the routes only. The pulse and gutter are read from brand/style-guide.md",
 }
 
 for name in sorted(os.listdir(src)):

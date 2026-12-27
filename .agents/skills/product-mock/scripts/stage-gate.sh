@@ -4,7 +4,7 @@
 # WHY THIS EXISTS
 # The seven stages have been ordered since the skill was written — "no page
 # before the guide, no guide before a measured direction" — and the ordering
-# lived entirely in prose. So it got skipped. Peekshifts shipped routes before
+# lived entirely in prose. So it got skipped. An earlier project shipped routes before
 # a page plan existed at all; Altair showed four rounds of candidates before
 # any of them had composition masters, and the founder's verdict was "basic and
 # amateur" each time. Both were the same move: starting a stage whose input had
@@ -50,7 +50,7 @@ written() {
   [ -f "$TPL/$base" ] || return 0            # no template to compare: trust it
   ! cmp -s "$1" "$TPL/$base"
 }
-filled() { written "$1" && ! grep -qE '<(url or path|file|founder' "$1"; }
+filled() { written "$1" && ! grep -qE '<(url or path|file|founder)' "$1"; }
 
 declare -a S_NAME=( "0 intake" "1 research" "2 direction" "3 brand guide" \
                     "4 design system" "5 build" "6 verify & bank" )
@@ -64,11 +64,14 @@ if written "$B/intake.md"; then
   else S_OK[0]=no; S_WHY[0]="intake.md has no answered Gaps — say 'none' if the dump covered everything, but say it"; fi
 else S_OK[0]=no; S_WHY[0]="brand/intake.md is missing or still the untouched template"; fi
 
-# 1 — at least one measured record. A link is not a mood board.
-n_diss="$(ls "$DEST/references/dissections" 2>/dev/null | wc -l | tr -d ' ')"
-[ "$n_diss" = 0 ] && n_diss="$(ls "$(dirname "$0")/../references/dissections" 2>/dev/null | wc -l | tr -d ' ')"
-if [ "${n_diss:-0}" -gt 0 ]; then S_OK[1]=yes; S_WHY[1]="$n_diss measured record(s) reachable"
-else S_OK[1]=no; S_WHY[1]="no dissections — nothing has been measured to build from"; fi
+# 1 — the three scans RECORDED for this client. Counting any reachable
+#     dissection passed off the bundled library on day one; research.md is this
+#     client's own work. check-research.sh is the completeness verdict.
+if written "$B/research.md"; then
+  S_OK[1]=yes; S_WHY[1]="research.md present (run check-research.sh for the three measured scans — it, not this, is the verdict)"
+else
+  S_OK[1]=no; S_WHY[1]="brand/research.md missing or still the template — record the three measured scans (floor/competitor/out-of-category) before picking directions"
+fi
 
 # 2 — LINEAR: the design decisions come before the paint. decision-path (the
 #     reader's side) → vocab-map (image/non-image + the named vocabulary) →
@@ -92,10 +95,18 @@ fi
 if filled "$B/style-guide.md"; then S_OK[3]=yes; S_WHY[3]="style-guide.md written"
 else S_OK[3]=no; S_WHY[3]="style-guide.md missing or still the template — values bake here, before any page"; fi
 
-# 4 — one token home.
-if [ -s "$DEST/system/tokens.css" ] || ls "$DEST"/**/tokens.css >/dev/null 2>&1; then
-  S_OK[4]=yes; S_WHY[4]="tokens.css present"
-else S_OK[4]=no; S_WHY[4]="no tokens.css — a page-scoped :root breeds mirrored hexes"; fi
+# 4 — the token home AND the component-system doc. Existence only: whether the
+#     system is actually BUILT (every component on /dev, boxes checked) is
+#     check-design-system.sh's verdict, not this one's.
+tok=no
+if [ -s "$DEST/system/tokens.css" ] || ls "$DEST"/**/tokens.css >/dev/null 2>&1; then tok=yes; fi
+if [ "$tok" = yes ] && written "$B/design-system.md"; then
+  S_OK[4]=yes; S_WHY[4]="tokens.css + design-system.md present (run check-design-system.sh for completeness — it, not this, is the verdict)"
+elif [ "$tok" != yes ]; then
+  S_OK[4]=no; S_WHY[4]="no tokens.css — a page-scoped :root breeds mirrored hexes"
+else
+  S_OK[4]=no; S_WHY[4]="brand/design-system.md missing or still the template — the component inventory + states are agreed here, before any page"
+fi
 
 # 5 — the page plan BEFORE the routes, and gates/ to check them with.
 pp_rows=0

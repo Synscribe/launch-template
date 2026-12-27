@@ -1,7 +1,7 @@
 # leica-camera.com — measured 2026-12-09
 
 Headless 1440×900, computed styles. Raw: `leica-camera-com.json`. Scanned as the
-Peekshifts build's **outside-the-category** reference — an optics maker, chosen
+An earlier project build's **outside-the-category** reference — an optics maker, chosen
 because the product's claim is literally about seeing, and because the character
 of a site has to come from outside the category or every client in it ends up
 siblings.

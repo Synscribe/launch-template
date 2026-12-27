@@ -1,0 +1,354 @@
+{
+  "url": "https://pangrampangram.com/",
+  "pageWidth": 1440,
+  "height": 8260,
+  "ground": "rgb(250, 250, 250)",
+  "h1": "Pangram Pangram Foundry",
+  "face": "Neue Montreal",
+  "sections": [
+    {
+      "i": 0,
+      "y": 92,
+      "h": 519,
+      "colsMax": 2,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.5,
+      "measure": null,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 1,
+      "heads": 1,
+      "display": 121,
+      "density": 11,
+      "look": {
+        "mShare": 1,
+        "ground": "image",
+        "bleed": "inline",
+        "ui": 1,
+        "uiOver": true
+      },
+      "sig": "c1Cm1"
+    },
+    {
+      "i": 1,
+      "y": 641,
+      "h": 519,
+      "colsMax": 2,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.5,
+      "measure": null,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 1,
+      "heads": 1,
+      "display": 169,
+      "density": 12,
+      "look": {
+        "mShare": 1,
+        "ground": "image",
+        "bleed": "inline",
+        "ui": 1,
+        "uiOver": true
+      },
+      "sig": "c1Cm1"
+    },
+    {
+      "i": 2,
+      "y": 1191,
+      "h": 408,
+      "colsMax": 2,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.5,
+      "measure": null,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 1,
+      "heads": 1,
+      "display": 121,
+      "density": 11,
+      "look": {
+        "mShare": 1,
+        "ground": "image",
+        "bleed": "inline",
+        "ui": 1,
+        "uiOver": true
+      },
+      "sig": "c1Cm1"
+    },
+    {
+      "i": 3,
+      "y": 1701,
+      "h": 1414,
+      "colsMax": 5,
+      "colsMedian": 4,
+      "align": "C",
+      "com": 0.49,
+      "measure": null,
+      "rep": 12,
+      "repAxis": "v",
+      "media": 12,
+      "heads": 25,
+      "display": 103,
+      "density": 119,
+      "look": {
+        "mShare": 0.7,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 2,
+        "uiOver": true
+      },
+      "sig": "c4Cr6+vm3+"
+    },
+    {
+      "i": 4,
+      "y": 3218,
+      "h": 639,
+      "colsMax": 23,
+      "colsMedian": 8,
+      "align": "R",
+      "com": 0.746,
+      "measure": null,
+      "rep": 8,
+      "repAxis": "h",
+      "media": 8,
+      "heads": 9,
+      "display": 36,
+      "density": 56,
+      "look": {
+        "mShare": 1,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c8Rr6+hm3+"
+    },
+    {
+      "i": 5,
+      "y": 3960,
+      "h": 408,
+      "colsMax": 1,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.5,
+      "measure": 53,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 0,
+      "heads": 1,
+      "display": 48,
+      "density": 55,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c1C"
+    },
+    {
+      "i": 6,
+      "y": 4398,
+      "h": 220,
+      "colsMax": 2,
+      "colsMedian": 2,
+      "align": "L",
+      "com": 0.293,
+      "measure": null,
+      "rep": 6,
+      "repAxis": "h",
+      "media": 12,
+      "heads": 1,
+      "display": 14,
+      "density": 18,
+      "look": {
+        "mShare": 0.75,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c2Lr6+hm3+"
+    },
+    {
+      "i": 7,
+      "y": 4722,
+      "h": 519,
+      "colsMax": 1,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.5,
+      "measure": null,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 1,
+      "heads": 1,
+      "display": 97,
+      "density": 16,
+      "look": {
+        "mShare": 1,
+        "ground": "image",
+        "bleed": "inline",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c1Cm1"
+    },
+    {
+      "i": 8,
+      "y": 5271,
+      "h": 520,
+      "colsMax": 2,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.466,
+      "measure": 53,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 2,
+      "heads": 0,
+      "display": 16,
+      "density": 39,
+      "look": {
+        "mShare": 1,
+        "ground": "image",
+        "bleed": "inline",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c2Cm2"
+    },
+    {
+      "i": 9,
+      "y": 5821,
+      "h": 520,
+      "colsMax": 2,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.495,
+      "measure": null,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 2,
+      "heads": 0,
+      "display": 16,
+      "density": 25,
+      "look": {
+        "mShare": 1,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c2Cm2"
+    },
+    {
+      "i": 10,
+      "y": 6444,
+      "h": 639,
+      "colsMax": 16,
+      "colsMedian": 8,
+      "align": "R",
+      "com": 0.794,
+      "measure": null,
+      "rep": 8,
+      "repAxis": "h",
+      "media": 8,
+      "heads": 9,
+      "display": 36,
+      "density": 88,
+      "look": {
+        "mShare": 1,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c8Rr6+hm3+"
+    },
+    {
+      "i": 11,
+      "y": 7205,
+      "h": 1055,
+      "colsMax": 6,
+      "colsMedian": 5,
+      "align": "C",
+      "com": 0.448,
+      "measure": null,
+      "rep": 64,
+      "repAxis": "v",
+      "media": 1,
+      "heads": 0,
+      "display": 14,
+      "density": 101,
+      "look": {
+        "mShare": 0.03,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 2,
+        "uiOver": false
+      },
+      "sig": "c5Cr6+vm1"
+    }
+  ],
+  "droppedShort": 1,
+  "signatures": [
+    [
+      "c1Cm1",
+      4
+    ],
+    [
+      "c8Rr6+hm3+",
+      2
+    ],
+    [
+      "c2Cm2",
+      2
+    ],
+    [
+      "c4Cr6+vm3+",
+      1
+    ],
+    [
+      "c1C",
+      1
+    ],
+    [
+      "c2Lr6+hm3+",
+      1
+    ],
+    [
+      "c5Cr6+vm1",
+      1
+    ]
+  ],
+  "distinctSkeletons": 7,
+  "dominantShare": 0.33,
+  "sigSequence": "c1Cm1 c1Cm1 c1Cm1 c4Cr6+vm3+ c8Rr6+hm3+ c1C c2Lr6+hm3+ c1Cm1 c2Cm2 c2Cm2 c8Rr6+hm3+ c5Cr6+vm1",
+  "columnProfile": "111481212285",
+  "look": {
+    "carryGuess": "product-ui",
+    "why": "7 UI element(s), 4 section(s) with UI sitting over media — the product's own interface carries it",
+    "mediaShare": 0.79,
+    "mediaKinds": {
+      "raster": 37,
+      "vector": 12
+    },
+    "imageGroundSections": 5,
+    "fullBleedSections": 0,
+    "containedSections": 0,
+    "uiTotal": 7,
+    "uiOverlaySections": 4,
+    "displayMax": 169,
+    "dominantMedia": [
+      "https://pangrampangram.com/cdn/shop/files/Banner_-_Stylo_b4aa1c7e-6941-4606-9909-d9aa3a349f75.jpg?format=pjpg&v=1797340899&width=1920",
+      "https://pangrampangram.com/cdn/shop/files/Home_banner_images_-_Altera14.jpg?format=pjpg&v=1793113521&width=1920",
+      "https://pangrampangram.com/cdn/shop/files/Screenshot_2026-12-15_at_4.35.58_PM.png?format=pjpg&v=1797370579&width=1920"
+    ],
+    "note": "carryGuess is a signal-derived guess; photo-vs-illustration is not machine-decidable — judge dominantMedia by eye."
+  }
+}

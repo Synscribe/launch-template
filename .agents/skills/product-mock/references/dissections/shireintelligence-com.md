@@ -2,7 +2,7 @@
 
 Headless 1440×900, computed styles. Raw: `shireintelligence-com.json`. **The
 client's own live site** (Framer), measured as the baseline the rebrand to
-Peekshifts replaces. All 18 sitemap routes also read for content.
+An earlier project replaces. All 18 sitemap routes also read for content.
 
 | Thing | Measured |
 |---|---|

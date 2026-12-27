@@ -6,18 +6,16 @@
 <title>Navigation Bench</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..700&family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400..700&family=Petrona:wght@300..500&display=swap" rel="stylesheet">
 <style>
 /* ===================================================================
    NAVIGATION BENCH
-   Ten navigation mechanisms, each rebuilt from frames measured off the
-   live site. Every duration, distance, scale and easing below is cited
-   in the provenance table at the foot of the page; the raw recordings
-   are in .agents/skills/product-mock/references/dissections/*.nav.json
-   and the prose is in nav-patterns.nav.md.
-
-   The bench chrome is deliberately neutral and carries no client's
-   values — only the ten mechanisms are measured.
+   Nine navigations for search-led SaaS sites: four house builds and
+   five rebuilt from nav.supply. Every duration, distance and easing is
+   cited in the provenance table at the foot of the page; the prose is in
+   .agents/skills/product-mock/references/dissections/nav-patterns.nav.md.
+   The bench chrome is neutral. The house builds carry their client's
+   values on purpose; the nav.supply set carries the demos' own.
    =================================================================== */
 
 :root {
@@ -50,6 +48,8 @@ a { color: inherit; }
 .masthead { padding: 96px 0 32px; max-width: 760px; }
 .masthead h1 { font-size: clamp(34px, 5.4vw, 58px); line-height: 1.02; letter-spacing: -0.038em; }
 .masthead p { color: var(--ink-2); font-size: 17px; max-width: 62ch; }
+.masthead p + p { font-size: 14px; margin-top: 14px; }
+.masthead code { font-size: 12.5px; }
 .masthead .lead { margin-top: 22px; }
 
 .controls {
@@ -69,6 +69,19 @@ a { color: inherit; }
 }
 .controls button:hover { background: #fff; }
 .controls output { font-variant-numeric: tabular-nums; min-width: 3.2em; }
+
+/* ---- how to pick ---- */
+.pick { margin: 0 0 56px; padding: 22px 24px 20px; max-width: 880px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.pick h2 { font-size: 22px; letter-spacing: -0.026em; }
+.pick p { color: var(--ink-2); font-size: 14.5px; max-width: 74ch; margin: 10px 0 0; }
+.pick p b { color: var(--ink); font-weight: 500; }
+.pick__pools { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; margin: 18px 0 6px; }
+.pick h3 { font-size: 11.5px; font-weight: 500; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); }
+.pick ul { list-style: none; margin: 8px 0 0; padding: 0; font-size: 14px; }
+.pick li { padding: 6px 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; }
+.pick li b { font-weight: 500; }
+.pick li span { color: var(--ink-3); font-size: 12.5px; white-space: nowrap; }
+@media (max-width: 640px) { .pick__pools { grid-template-columns: 1fr; } }
 
 /* ---- one specimen ---- */
 .spec { margin: 0 0 64px; }
@@ -109,497 +122,480 @@ a { color: inherit; }
 }
 .stage * { font-size: calc(16 * var(--u)); }
 
-/* the mock page inside a stage */
-.page {
-  /* the page owns a layer between the behind-panels (0) and the scrim (2);
-     without it a "page moves aside" panel at z-index 1 paints OVER the page */
-  position: absolute; inset: 0; z-index: 1; background: var(--card);
-  display: flex; flex-direction: column; justify-content: flex-end;
-  padding: calc(64 * var(--u));
-  will-change: transform, filter;
+/* =========================  HOUSE BUILDS  =========================
+   Specimens 01–04 are navigations we shipped, not ones we studied. Unlike
+   the nav.supply set below they DO carry a client's values, because here the client's
+   build is the thing being recorded: every colour, size and duration was
+   read off the live site's computed styles and the source in its repo. */
+.house-head { margin: 112px 0 40px; padding-top: 32px; border-top: 1px solid var(--line); max-width: 760px; }
+.house-head h2 { font-size: 30px; letter-spacing: -0.032em; }
+.house-head p { color: var(--ink-2); font-size: 15px; max-width: 64ch; margin: 12px 0 0; }
+.spec__btn {
+  font-size: 12.5px; color: var(--ink); background: var(--card);
+  border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; cursor: pointer;
 }
-.page h2 {
-  font-size: calc(104 * var(--u)); line-height: .94; letter-spacing: -0.04em;
-  max-width: 14ch; margin-bottom: calc(26 * var(--u));
-}
-.page p { font-size: calc(17 * var(--u)); color: var(--ink-2); max-width: 44ch; margin: 0; }
-.page__thumbs { display: flex; gap: calc(12 * var(--u)); margin-top: calc(36 * var(--u)); }
-.page__thumbs i {
-  display: block; width: calc(132 * var(--u)); height: calc(88 * var(--u));
-  border-radius: calc(8 * var(--u));
-  background: linear-gradient(135deg, #d9d4cc, #efebe4);
-}
-.page__thumbs i:nth-child(2) { background: linear-gradient(135deg, #c9cdd6, #e6e9ee); }
-.page__thumbs i:nth-child(3) { background: linear-gradient(135deg, #d6cfc6, #ece6dd); }
+.spec__btn:hover { background: #fff; }
 
-/* shared chrome */
-.bar {
-  position: absolute; z-index: 3; inset: 0 0 auto 0; height: calc(108 * var(--u));
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 calc(40 * var(--u));
-  pointer-events: none;
+/* ==================  01 · 02 · SCROLL-FOLD HEADER  ==================
+   trykuote.com and folkfold.com share one mechanism: past 420px of scroll
+   the full-width bar folds into a floating glass bar, and unfolds below
+   360px. 380ms on cubic-bezier(.22,1,.36,1). The bar's own paint (canvas
+   85% + blur 24 + hairline) has no transition and cuts in the same frame. */
+[data-nav="fold"] .stage { background: var(--f-ground); color: var(--f-ink); font-family: var(--f-font); }
+[data-nav="fold"] .fold-scroll {
+  position: absolute; inset: 0; z-index: 1; overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: thin;
 }
-.bar > * { pointer-events: auto; }
-.wordmark { font-size: calc(19 * var(--u)); font-weight: 500; letter-spacing: -0.03em; }
-.burger {
-  appearance: none; border: 0; background: transparent; cursor: pointer;
-  width: calc(50 * var(--u)); height: calc(50 * var(--u));
-  display: grid; place-content: center; gap: calc(6 * var(--u));
-  padding: 0; color: inherit;
+[data-nav="fold"] .fold-doc { min-height: calc(2500 * var(--u)); padding: calc(190 * var(--u)) calc(112 * var(--u)) 0; }
+[data-nav="fold"] .fold-doc h2 {
+  font-size: calc(86 * var(--u)); line-height: .96; letter-spacing: -0.09em; font-weight: 400;
+  max-width: 13ch; margin: 0;
 }
-.burger i {
-  display: block; width: calc(22 * var(--u)); height: calc(2 * var(--u));
-  background: currentColor; border-radius: 999px;
-  transition: transform calc(262ms * var(--speed)) var(--e, ease), opacity calc(200ms * var(--speed)) linear;
-}
-.scrim {
-  position: absolute; inset: 0; z-index: 2; opacity: 0; pointer-events: none;
-  background: rgba(17,17,20,.6);
-}
-.panel { position: absolute; z-index: 4; }
-.menu-list { list-style: none; margin: 0; padding: 0; }
-.menu-list a {
-  display: block; text-decoration: none;
-  font-size: calc(30 * var(--u)); letter-spacing: -0.028em; line-height: 1.45;
-}
-.close {
-  appearance: none; border: 0; cursor: pointer; padding: 0;
-  display: grid; place-content: center; font-size: calc(20 * var(--u));
-}
-/* A control at opacity 0 still takes clicks. These close buttons sit over the
-   burger, so while closed they swallowed the click that should open the menu —
-   diagonal and layered never opened at all. Only clicking finds this; reading
-   the CSS does not, and nor does setting data-open by hand. */
-.close { pointer-events: none; }
-[data-open] .close { pointer-events: auto; }
-.swap .is-close { pointer-events: none; }
-[data-open] .swap .is-close { pointer-events: auto; }
-[data-open] .swap .is-open { pointer-events: none; }
+[data-nav="fold"] .fold-doc .hint { font-size: calc(15 * var(--u)); color: var(--f-muted); margin: calc(28 * var(--u)) 0 0; }
+[data-nav="fold"] .fold-stats { display: flex; gap: calc(96 * var(--u)); margin-top: calc(330 * var(--u)); }
+[data-nav="fold"] .fold-stats b { display: block; font-weight: 400; font-size: calc(72 * var(--u)); letter-spacing: -0.06em; line-height: 1; }
+[data-nav="fold"] .fold-stats span { display: block; font-size: calc(15 * var(--u)); margin-top: calc(34 * var(--u)); color: var(--f-ink); }
+[data-nav="fold"] .fold-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: calc(24 * var(--u)); margin-top: calc(220 * var(--u)); }
+[data-nav="fold"] .fold-tiles i { display: block; height: calc(420 * var(--u)); background: var(--f-tile); }
 
-/* =======================  1 · MORPHING NAVIGATION  =======================
-   primeasialeather.com. Scrim 494ms. Close button scales 0→1 in 262ms in
-   place of the burger. The content is a SECOND WAVE at +840ms — a 599ms
-   hold after the panel — rising 48px over 428ms. The hold is the pattern. */
-[data-nav="morph"] .panel {
-  inset: 0 0 auto 0; height: calc(560 * var(--u));
-  background: #fff; z-index: 4;
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path calc(494ms * var(--speed)) cubic-bezier(.5,.5,.15,.7);
+[data-nav="fold"] .fold-bar {
+  position: absolute; inset: 0 0 auto 0; z-index: 3; pointer-events: none;
+  background: var(--f-bar); backdrop-filter: blur(calc(24 * var(--u)));
+  border-bottom: 1px solid var(--f-line);
 }
-[data-nav="morph"] .scrim { background: rgba(113,111,106,.75); transition: opacity calc(494ms * var(--speed)) cubic-bezier(.5,.5,.15,.7); }
-[data-nav="morph"] .panel__inner { padding: calc(132 * var(--u)) calc(64 * var(--u)) 0; display: flex; gap: calc(64 * var(--u)); }
-[data-nav="morph"] .morph-cards { display: flex; gap: calc(14 * var(--u)); margin-left: auto; }
-[data-nav="morph"] .morph-cards i {
-  display: block; width: calc(190 * var(--u)); height: calc(250 * var(--u));
-  border-radius: calc(6 * var(--u)); background: linear-gradient(160deg, #2c2a26, #595349);
-  opacity: 0; transform: translateY(calc(48 * var(--u)));
-  transition: opacity calc(428ms * var(--speed)) cubic-bezier(.27,1.02,.98,.93) calc(599ms * var(--speed)),
-              transform calc(428ms * var(--speed)) cubic-bezier(.27,1.02,.98,.93) calc(599ms * var(--speed));
+[data-nav="fold"] .fold-inner {
+  pointer-events: auto; box-sizing: border-box;
+  width: 100%; max-width: var(--f-max); height: calc(64 * var(--u)); margin: 0 auto;
+  padding: 0 var(--f-pad);
+  display: flex; align-items: center; justify-content: space-between; gap: calc(24 * var(--u));
+  border: 1px solid transparent;
+  --fd: calc(380ms * var(--speed)); --fe: cubic-bezier(.22,1,.36,1);
+  transition: max-width var(--fd) var(--fe), height var(--fd) var(--fe), margin var(--fd) var(--fe),
+              padding var(--fd) var(--fe), border-radius var(--fd) var(--fe), border-color var(--fd) var(--fe),
+              background-color var(--fd) var(--fe), box-shadow var(--fd) var(--fe);
 }
-[data-nav="morph"] .close {
-  position: absolute; z-index: 6;
-  top: calc(25 * var(--u)); right: calc(25 * var(--u));
-  width: calc(50 * var(--u)); height: calc(50 * var(--u)); border-radius: 50%;
-  background: #f2c744; color: #17171a;
-  transform: scale(0); transform-origin: 100% 0;
-  transition: transform calc(262ms * var(--speed)) cubic-bezier(.5,.5,.15,.7);
+[data-nav="fold"] .fold-mark { text-decoration: none; white-space: nowrap; }
+[data-nav="fold"] .fold-links { display: flex; gap: calc(28 * var(--u)); list-style: none; margin: 0; padding: 0; }
+[data-nav="fold"] .fold-links > li > a {
+  font-size: calc(14 * var(--u)); font-weight: var(--f-link-w); color: var(--f-muted); text-decoration: none;
 }
-[data-nav="morph"][data-open] .panel { clip-path: inset(0 0 0 0); }
-[data-nav="morph"][data-open] .scrim { opacity: 1; }
-[data-nav="morph"][data-open] .close { transform: scale(1); }
-[data-nav="morph"][data-open] .morph-cards i { opacity: 1; transform: none; }
-[data-nav="morph"][data-open] .burger { opacity: 0; }
-
-/* =====================  2 · TOP MORPHING NAVIGATION  =====================
-   sunday.ai. One pill: 330×60 → 720×352. 286ms wide, 317ms tall, and it
-   OVERSHOOTS — 1.026 on width, 1.051 on height — then settles. Fitted
-   cubic-bezier(0.27,0.55,0.26,1.13), rms 0.0138 against the measured
-   curve. The scrim starts 70ms LATE and runs 205ms: panel leads, dimming
-   follows. overflow:hidden on the pill is the whole trick. */
-[data-nav="top-morph"] { --e: cubic-bezier(.27,.55,.26,1.13); }
-[data-nav="top-morph"] .panel {
-  top: calc(25 * var(--u)); left: 50%; z-index: 4;
-  display: flex; flex-direction: column;
-  width: calc(330 * var(--u)); height: calc(60 * var(--u));
-  margin-left: calc(-165 * var(--u));
-  background: #fff; border: 1px solid var(--line);
-  border-radius: calc(14 * var(--u)); overflow: hidden;
-  transition: width calc(286ms * var(--speed)) var(--e),
-              height calc(317ms * var(--speed)) var(--e),
-              margin-left calc(292ms * var(--speed)) var(--e);
+[data-nav="fold"] .fold-links > li > a:hover { color: var(--f-ink); }
+[data-nav="fold"] .fold-cta {
+  text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; gap: calc(8 * var(--u));
+  transition: border-radius calc(150ms * var(--speed)) cubic-bezier(.4,0,.2,1);
 }
-[data-nav="top-morph"] .scrim { transition: opacity calc(205ms * var(--speed)) ease calc(70ms * var(--speed)); }
-[data-nav="top-morph"] .pill-row {
-  height: calc(60 * var(--u)); display: flex; align-items: center;
-  justify-content: space-between; padding: 0 calc(20 * var(--u)); gap: calc(18 * var(--u));
-}
-[data-nav="top-morph"] .pill-row a {
-  font-size: calc(15 * var(--u)); text-decoration: none; white-space: nowrap;
-  transition: opacity calc(150ms * var(--speed)) linear;
-}
-/* the closed pill IS the nav bar, so its three links repeat the ones in the
-   open body — fade the small set out rather than show each label twice */
-[data-nav="top-morph"][data-open] .pill-row a { opacity: 0; pointer-events: none; }
-[data-nav="top-morph"] .pill-body {
-  /* min-height:0 is load-bearing: a flex item defaults to min-height:auto, which
-     kept this 6px tall inside the 60px closed pill and showed the top edge of
-     the image through it. overflow:hidden stops the child painting out of it. */
-  flex: 1; min-height: 0; overflow: hidden;
-  display: flex; align-items: center; gap: calc(20 * var(--u));
-  padding: 0 calc(20 * var(--u)) calc(20 * var(--u));
-}
-[data-nav="top-morph"] .pill-body .menu-list a { font-size: calc(24 * var(--u)); }
-/* the image is the measured one: 140×79 closed, 335×188 open */
-[data-nav="top-morph"] .pill-body i {
-  display: block; margin-left: auto; border-radius: calc(10 * var(--u));
-  width: calc(335 * var(--u)); height: calc(188 * var(--u));
-  background: linear-gradient(140deg, #cfd3da, #eceef1);
-}
-[data-nav="top-morph"][data-open] .panel {
-  width: calc(720 * var(--u)); height: calc(352 * var(--u)); margin-left: calc(-360 * var(--u));
-}
-[data-nav="top-morph"][data-open] .scrim { opacity: 1; }
-[data-nav="top-morph"][data-open] .burger i:nth-child(1) { transform: translateY(calc(4 * var(--u))) rotate(45deg); }
-[data-nav="top-morph"][data-open] .burger i:nth-child(2) { transform: translateY(calc(-4 * var(--u))) rotate(-45deg); }
-
-/* ========================  3 · LAYERED DRAWER  ==========================
-   jobyaviation.com. Five surfaces, ONE distance — all travel the panel's
-   own height — and five different durations: 478 / 631 / 684 / 714 / 904ms.
-   Scrim to 0.6 over 493ms. Measured curve is symmetric and matches the
-   site's declared cubic-bezier(0.65,0,0.35,1). Layer colours not measured.
-
-   Built once with the measured first-movement times (139/144/161/175/189ms)
-   as transition-delay, which was WRONG and verification caught it: under an
-   ease-in-out most of that 139ms is the curve's own ramp to the 2% detection
-   threshold, not a delay the site set. Only the ~50ms SPREAD between the
-   five is a real offset. Delays below are that spread; the cascade is
-   carried by the durations, which is the finding. */
-[data-nav="layered"] .panel {
-  inset: 0 0 auto 0; height: calc(722 * var(--u)); z-index: 4;
-  pointer-events: none;
-}
-[data-nav="layered"] .layer {
-  /* -100.5% not -100%: at fractional container heights the rounded edge of
-     the parked layer leaves a 1px seam along the top of the stage */
-  position: absolute; inset: 0; transform: translateY(-100.5%);
-  transition: transform var(--d) cubic-bezier(.65,0,.35,1) var(--t);
-  will-change: transform;
-}
-[data-nav="layered"] .layer:nth-child(1) { background: #c8d0cb; --d: calc(478ms * var(--speed)); --t: 0ms; }
-[data-nav="layered"] .layer:nth-child(2) { background: #aab6b0; --d: calc(631ms * var(--speed)); --t: calc(5ms * var(--speed)); }
-[data-nav="layered"] .layer:nth-child(3) { background: #8c9b96; --d: calc(684ms * var(--speed)); --t: calc(22ms * var(--speed)); }
-[data-nav="layered"] .layer:nth-child(4) { background: #5f6f6c; --d: calc(714ms * var(--speed)); --t: calc(36ms * var(--speed)); }
-[data-nav="layered"] .layer:nth-child(5) {
-  background: #22302e; color: #f4f2ee; pointer-events: auto;
-  --d: calc(904ms * var(--speed)); --t: calc(50ms * var(--speed));
-  padding: calc(150 * var(--u)) calc(40 * var(--u)) 0 calc(40 * var(--u));
-}
-[data-nav="layered"] .layer:nth-child(5) a { color: #f4f2ee; text-decoration: none; }
-[data-nav="layered"] .scrim { transition: opacity calc(493ms * var(--speed)) cubic-bezier(.65,0,.35,1); }
-[data-nav="layered"][data-open] .layer { transform: translateY(0); }
-[data-nav="layered"][data-open] .scrim { opacity: .6; }
-/* label slides out 20px as the close slides in from -20px, at +288ms */
-.swap { position: relative; width: calc(90 * var(--u)); height: calc(20 * var(--u)); }
-.swap > * {
-  position: absolute; inset: 0; font-size: calc(14 * var(--u)); border: 0; background: none;
-  cursor: pointer; padding: 0; text-align: left; color: inherit;
-  transition: transform calc(270ms * var(--speed)) cubic-bezier(.33,1,.68,1),
-              opacity calc(265ms * var(--speed)) cubic-bezier(.33,1,.68,1);
-}
-.swap .is-close { transform: translateX(calc(-20 * var(--u))); opacity: 0; transition-delay: calc(288ms * var(--speed)); }
-[data-open] .swap .is-open  { transform: translateX(calc(20 * var(--u))); opacity: 0; transition-delay: 0s; }
-[data-open] .swap .is-close { transform: none; opacity: 1; }
-
-/* =======================  4 · RIGHT SIDE DRAWER  ========================
-   inversa.com. The page translates -720px — exactly half of 1440 — over
-   552ms, and every child rides along. The drawer sits in the half it
-   vacates, so the menu reads as having been UNDER the page. 237ms of
-   measured dead air before anything moves; kept, because removing it
-   changes the pattern. Hardest scroll lock of the ten: html and body
-   overflow hidden AND body position fixed. */
-[data-nav="side-push"] .page {
-  transition: transform calc(552ms * var(--speed)) cubic-bezier(.6,.2,.38,.78) calc(237ms * var(--speed));
-}
-[data-nav="side-push"] .bar {
-  transition: transform calc(552ms * var(--speed)) cubic-bezier(.6,.2,.38,.78) calc(237ms * var(--speed));
-}
-[data-nav="side-push"] .panel {
-  inset: 0 0 0 auto; width: calc(720 * var(--u)); z-index: 0;
-  background: #17171a; color: #f4f2ee;
-  padding: calc(132 * var(--u)) calc(64 * var(--u));
-  display: flex; flex-direction: column; justify-content: space-between;
-}
-[data-nav="side-push"] .panel a { color: #f4f2ee; text-decoration: none; }
-[data-nav="side-push"] .panel .menu-list a { font-size: calc(38 * var(--u)); }
-[data-nav="side-push"] .drawer-img {
-  width: 100%; height: calc(220 * var(--u)); border-radius: calc(6 * var(--u));
-  background: linear-gradient(135deg, #3a3a40, #6a6a74);
-}
-[data-nav="side-push"][data-open] .page,
-[data-nav="side-push"][data-open] .bar { transform: translateX(calc(-720 * var(--u))); }
-
-/* ====================  5 · BOTTOM MORPHING NAVIGATION  ==================
-   flowty.co did not open under automation — see the dissection. NOTHING
-   here is measured from it. This is the mirror of the two measured top
-   morphs: sunday's 286ms and easing, growing upward instead of down,
-   with sunday's scrim offset. Labelled on the page as unmeasured. */
-[data-nav="bottom-morph"] .panel {
-  bottom: calc(50 * var(--u)); left: 50%; z-index: 4;
-  width: calc(404 * var(--u)); height: calc(56 * var(--u));
-  margin-left: calc(-202 * var(--u));
-  /* opaque: the translucent blur was invented, and it smeared the page headline
-     through the panel. flowty is unmeasured — don't also invent glass. */
-  background: #fbfaf8;
-  border: 1px solid var(--line); border-radius: calc(22 * var(--u));
-  overflow: hidden; display: flex; flex-direction: column-reverse;
-  /* borrowed wholesale from sunday.ai, the nearest measured morph: its 286ms
-     width / 317ms height and its fitted curve. Nothing here is flowty's. */
-  transition: width calc(286ms * var(--speed)) cubic-bezier(.27,.55,.26,1.13),
-              height calc(317ms * var(--speed)) cubic-bezier(.27,.55,.26,1.13),
-              margin-left calc(286ms * var(--speed)) cubic-bezier(.27,.55,.26,1.13);
-}
-[data-nav="bottom-morph"] .bar-row {
-  height: calc(56 * var(--u)); flex: 0 0 auto; display: flex; align-items: center;
-  justify-content: space-between; padding: 0 calc(8 * var(--u)) 0 calc(18 * var(--u));
-}
-[data-nav="bottom-morph"] .bar-row .cta {
-  background: var(--ink); color: #fff; border-radius: 999px;
-  padding: calc(9 * var(--u)) calc(22 * var(--u)); font-size: calc(14 * var(--u)); text-decoration: none;
-}
-[data-nav="bottom-morph"] .bar-body { padding: calc(22 * var(--u)) calc(18 * var(--u)) calc(6 * var(--u)); }
-[data-nav="bottom-morph"] .bar-body a { font-size: calc(22 * var(--u)); }
-[data-nav="bottom-morph"] .scrim { transition: opacity calc(205ms * var(--speed)) ease calc(70ms * var(--speed)); }
-[data-nav="bottom-morph"][data-open] .panel {
-  width: calc(468 * var(--u)); height: calc(330 * var(--u)); margin-left: calc(-234 * var(--u));
-}
-[data-nav="bottom-morph"][data-open] .scrim { opacity: 1; }
-
-/* ========================  6 · SERIF SIDE DRAWER  =======================
-   brunellocucinelli.com. The pick's own URL (shop.*) returns Access Denied
-   to automation, so this is www's menu: full-bleed, left -1440 → 0, in
-   171ms — the fastest open measured, by 90ms — and NO scrim at all. The
-   width and the serif face are www's; the narrow drawer of the original
-   pick is unmeasured. */
-[data-nav="serif"] .panel {
-  inset: 0; z-index: 4; background: #fbfaf8;
-  transform: translateX(-100%);
-  transition: transform calc(171ms * var(--speed)) cubic-bezier(.5,.3,0,.08);
-  padding: calc(132 * var(--u)) calc(64 * var(--u));
-  display: grid; grid-template-columns: 1fr 1fr; gap: calc(48 * var(--u));
-}
-[data-nav="serif"] .panel .menu-list a {
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-size: calc(46 * var(--u)); line-height: 1.3; letter-spacing: -0.01em;
-}
-[data-nav="serif"] .serif-img {
-  border-radius: calc(4 * var(--u));
-  background: linear-gradient(150deg, #cfc6b8, #efe8dc);
-}
-[data-nav="serif"][data-open] .panel { transform: translateX(0); }
-
-/* =======================  7 · DIAGONAL FULL SCREEN  =====================
-   exoape.com, measured at 420×880 — at 1440 the nav is inline links and
-   the same button only scrolls to contact. div.page does three things at
-   once over 650ms: translateY half the viewport height, rotate 7°, and
-   scale UP to 1.3. Every other page-moving nav here SHRINKS the page;
-   this one enlarges it, which is why it reads as the page falling past
-   you rather than retreating behind the menu. Fitted
-   cubic-bezier(0.4,0.15,0.05,0.77), rms 0.0063. */
-[data-nav="diagonal"] { --e7: cubic-bezier(.4,.15,.05,.77); --d7: calc(650ms * var(--speed)); }
-/* Measured on a PHONE, so it is shown on one. Rendered in the 1440x900 stage the
-   other nine use, translateY(half the viewport) does not clear a short wide
-   screen: the enlarged page stayed over the menu and hid three of the four
-   links behind a white diagonal wedge. The transform only makes sense at the
-   aspect it was recorded at, so this stage is 420x880 and its unit follows. */
-[data-nav="diagonal"] .stage {
-  aspect-ratio: 420 / 880; max-width: calc(420 * 1px * 1.05); margin: 0 auto;
-  --u: calc(100cqw / 420);
-  --H: calc(880 * var(--u));
-}
-[data-nav="diagonal"] .page {
-  transform-origin: 50% 0;
-  transition: transform var(--d7) var(--e7);
-}
-[data-nav="diagonal"] .bar { transition: opacity calc(300ms * var(--speed)) linear; }
-[data-nav="diagonal"] .panel {
-  inset: 0; z-index: 0; background: #121214; color: #f2f1ee;
-  padding: calc(120 * var(--u)) calc(28 * var(--u));
-  display: flex; flex-direction: column; justify-content: flex-start; gap: calc(40 * var(--u));
-}
-[data-nav="diagonal"] .panel a { color: #f2f1ee; text-decoration: none; }
-[data-nav="diagonal"] .panel .menu-list a { font-size: calc(40 * var(--u)); line-height: 1.28; }
-[data-nav="diagonal"] .diag-img {
-  height: calc(300 * var(--u)); border-radius: calc(4 * var(--u));
-  background: linear-gradient(145deg, #4a4a52, #87838c);
-}
-[data-nav="diagonal"] .close {
-  position: absolute; z-index: 6; top: calc(40 * var(--u)); right: calc(40 * var(--u));
-  background: none; color: #f2f1ee; font-size: calc(15 * var(--u));
-  opacity: 0; transition: opacity calc(300ms * var(--speed)) linear;
-}
-[data-nav="diagonal"][data-open] .page {
-  transform: translateY(calc(.5 * var(--H))) rotate(7deg) scale(1.3);
-}
-[data-nav="diagonal"][data-open] .bar { opacity: 0; pointer-events: none; }
-[data-nav="diagonal"][data-open] .close { opacity: 1; transition-delay: calc(260ms * var(--speed)); }
-
-/* =========================  8 · MINIMAL TOP MORPH  ======================
-   fourmula.ai. Read off the recorded stills, not just the numbers: the page is
-   WHITE, the control is a dark rgb(2,1,8) pill in the header, and the menu is a
-   light rgb(217,217,217) sheet that starts exactly behind that pill and grows
-   down out of it. menu__wrap goes 200x36 -> 240x519 over 319ms while its top
-   rises 27 -> 10, so it expands about its own centre. Burger lines are FLAT
-   when shut and rotate to ±45° (bbox 22x1 -> 16x16); nothing is tilted at rest.
-   Fitted cubic-bezier(.1,.27,0,.88), rms .0116. No scroll lock, no scrim.
-   Two earlier versions of this specimen were wrong: first 208x147 -> 240x529
-   over 245ms (numbers off the wrong node), then a white pill on a near-black
-   page with the label inside it and a ±14.33° resting tilt. Both came from
-   reading channels without looking at the stills the same probe saved. */
-[data-nav="pill-morph"] { --e8: cubic-bezier(.1,.27,0,.88); --d8: calc(319ms * var(--speed)); }
-[data-nav="pill-morph"] .page { background: #fff; }
-[data-nav="pill-morph"] .page__thumbs i { background: linear-gradient(135deg, #e3e0da, #f2efe9); }
-[data-nav="pill-morph"] .page__thumbs i:nth-child(2) { background: linear-gradient(135deg, #dde2e8, #eef1f4); }
-[data-nav="pill-morph"] .page__thumbs i:nth-child(3) { background: linear-gradient(135deg, #e7ded5, #f4efe8); }
-
-/* the sheet: behind the control pill, which is why nothing shows while shut */
-[data-nav="pill-morph"] .panel {
-  top: calc(27 * var(--u)); left: 50%; z-index: 2;
-  width: calc(200 * var(--u)); height: calc(36 * var(--u));
-  margin-left: calc(-100 * var(--u));
-  background: rgb(217, 217, 217); border-radius: calc(16 * var(--u));
-  overflow: hidden;
-  transition: width var(--d8) var(--e8), height var(--d8) var(--e8),
-              margin-left var(--d8) var(--e8), top var(--d8) var(--e8);
-}
-[data-nav="pill-morph"][data-open] .panel {
-  top: calc(10 * var(--u));
-  width: calc(240 * var(--u)); height: calc(519 * var(--u)); margin-left: calc(-120 * var(--u));
-}
-/* content is pushed down as the sheet opens: the first label sits at the sheet's
-   own top when shut and 83px inside it when open */
-[data-nav="pill-morph"] .pill-inner {
-  padding: 0 calc(22 * var(--u)); transition: padding-top var(--d8) var(--e8);
-}
-[data-nav="pill-morph"][data-open] .pill-inner { padding-top: calc(83 * var(--u)); }
-[data-nav="pill-morph"] .grp__label {
-  font-size: calc(11 * var(--u)); color: var(--ink-3);
-  height: calc(15 * var(--u)); line-height: calc(15 * var(--u));
-}
-[data-nav="pill-morph"] .grp--1 .menu-list { margin-top: calc(9 * var(--u)); }
-[data-nav="pill-morph"] .grp--1 .menu-list a {
-  font-size: calc(23 * var(--u)); line-height: calc(32 * var(--u)); color: var(--ink);
-}
-[data-nav="pill-morph"] .grp--2 { margin-top: calc(60 * var(--u)); }
-[data-nav="pill-morph"] .grp--3 { margin-top: calc(81 * var(--u)); }
-[data-nav="pill-morph"] .grp--4 { margin-top: calc(41 * var(--u)); }
-[data-nav="pill-morph"] .grp--2 .menu-list { margin-top: calc(9 * var(--u)); }
-[data-nav="pill-morph"] .grp--3 .menu-list { margin-top: calc(8 * var(--u)); }
-[data-nav="pill-morph"] .grp--2 .menu-list a,
-[data-nav="pill-morph"] .grp--3 .menu-list a {
-  font-size: calc(13 * var(--u)); line-height: calc(20 * var(--u)); color: var(--ink);
-}
-[data-nav="pill-morph"] .menu-list.is-row { display: flex; gap: calc(14 * var(--u)); }
-[data-nav="pill-morph"] .grp__rule {
-  height: 1px; background: #c0c0c0; margin: calc(40 * var(--u)) 0 0;
+[data-nav="fold"][data-open] .fold-bar { background: transparent; backdrop-filter: none; border-bottom-color: transparent; }
+[data-nav="fold"][data-open] .fold-inner {
+  max-width: var(--f-fold-w); height: calc(52 * var(--u)); margin-top: calc(10 * var(--u));
+  padding: 0 calc(12 * var(--u)) 0 calc(20 * var(--u));
+  background: var(--f-glass); backdrop-filter: blur(calc(12 * var(--u)));
+  border-color: var(--f-edge); border-radius: var(--f-fold-r); box-shadow: var(--f-cast);
 }
 
-/* the control: a dark pill that stays above the sheet the whole way */
-[data-nav="pill-morph"] .bar { z-index: 5; }
-[data-nav="pill-morph"] .ctrl {
-  position: absolute; top: calc(26 * var(--u)); left: 50%;
-  margin-left: calc(-103 * var(--u));
-  width: calc(206 * var(--u)); height: calc(40 * var(--u));
-  display: flex; align-items: center; gap: calc(12 * var(--u));
-  padding: 0 calc(18 * var(--u));
-  background: rgb(2, 1, 8); color: #f6f5f2;
-  border: 0; border-radius: 999px; cursor: pointer;
-  font-size: calc(14 * var(--u)); pointer-events: auto;
+/* 01 · kuote — folds to a 680×52 pill; the CTA goes from radius 12 to a pill with it */
+[data-brand="kuote"] .stage {
+  --f-font: Inter, system-ui, sans-serif;
+  --f-ground: rgb(243,240,232); --f-ink: rgb(75,65,57); --f-muted: rgb(116,103,93);
+  --f-bar: rgba(243,240,232,.85); --f-line: rgba(43,41,39,.14); --f-tile: rgba(43,41,39,.07);
+  --f-max: calc(1280 * var(--u)); --f-pad: calc(32 * var(--u)); --f-link-w: 400;
+  --f-fold-w: calc(680 * var(--u)); --f-fold-r: 999px;
+  --f-glass: rgba(251,250,247,.55); --f-edge: rgba(255,253,245,.65);
+  --f-cast: 0 calc(10 * var(--u)) calc(24 * var(--u)) calc(-14 * var(--u)) rgba(60,46,24,.2);
 }
-[data-nav="pill-morph"] .ctrl .burger { width: calc(22 * var(--u)); height: calc(22 * var(--u)); }
-[data-nav="pill-morph"] .ctrl .burger i {
-  width: calc(22 * var(--u));
-  transition: transform calc(116ms * var(--speed)) var(--e8), width calc(116ms * var(--speed)) var(--e8);
+[data-brand="kuote"] .fold-mark { font-size: calc(22 * var(--u)); font-weight: 600; letter-spacing: -0.05em; color: rgb(42,68,48); }
+[data-brand="kuote"] .fold-cta {
+  font-size: calc(12.8 * var(--u)); font-weight: 500; padding: calc(8 * var(--u)) calc(16 * var(--u));
+  height: calc(36 * var(--u)); box-sizing: border-box;
+  background: rgb(42,68,48); color: rgb(243,240,232); border-radius: calc(12 * var(--u));
 }
-[data-nav="pill-morph"][data-open] .ctrl .burger i { width: calc(16 * var(--u)); }
-[data-nav="pill-morph"][data-open] .ctrl .burger i:nth-child(1) { transform: translateY(calc(4 * var(--u))) rotate(45deg); }
-[data-nav="pill-morph"][data-open] .ctrl .burger i:nth-child(2) { transform: translateY(calc(-4 * var(--u))) rotate(-45deg); }
-/* one element, not two: the word is generated content, so there is no second
-   copy of "Close" sitting at opacity 0 waiting to be found by a reader or by
-   the reduced-motion check. The button's aria-label carries the real name. */
-[data-nav="pill-morph"] .ctrl__word { font-size: calc(14 * var(--u)); }
-[data-nav="pill-morph"] .ctrl__word::after { content: "Menu"; }
-[data-nav="pill-morph"][data-open] .ctrl__word::after { content: "Close"; }
+[data-brand="kuote"][data-open] .fold-cta { border-radius: 999px; }
 
-/* ========================  9 · PAGE DROP NAVIGATION  ====================
-   realevate.agency, on a.our-selection-btn — the site's SECOND nav; its
-   burger opens an ordinary panel. The most extreme geometry measured:
-   1440×900 → 641×401 (scale 0.445) parked at top 711, over 656ms, with
-   filter riding transform so the page blurs as it goes. The cards rise
-   675px in 564ms starting in the SAME FRAME, so page and cards pass each
-   other. Only 35% covered at the halfway mark, then a hard late
-   acceleration — declared cubic-bezier(0.18,0.13,0,0.99), and the measured
-   curve agrees. */
-[data-nav="page-drop"] { --e9: cubic-bezier(.82,.5,.21,.83); --d9: calc(656ms * var(--speed)); }
-[data-nav="page-drop"] .page {
-  transform-origin: 50% 0; border-radius: 0;
-  transition: transform var(--d9) var(--e9), filter var(--d9) var(--e9), border-radius var(--d9) var(--e9);
+/* 02 · folkfold — same fold, brand says no rounded edges: an 820×52 rectangle.
+   Its bar has NO max-width at rest, and `none` cannot be interpolated, so the
+   width cuts from full to 820 in one frame while height and margin ease.
+   Reproduced here as shipped (--f-max: none), not corrected. */
+[data-brand="folkfold"] .stage {
+  --f-font: Inter, system-ui, sans-serif;
+  --f-ground: rgb(244,243,239); --f-ink: rgb(23,24,29); --f-muted: rgb(107,108,114);
+  --f-bar: rgba(244,243,239,.85); --f-line: rgb(231,228,219); --f-tile: rgba(43,55,214,.09);
+  --f-max: none; --f-pad: calc(48 * var(--u)); --f-link-w: 300;
+  --f-fold-w: calc(820 * var(--u)); --f-fold-r: 0px;
+  --f-glass: rgba(252,251,248,.6); --f-edge: rgba(231,228,219,.9);
+  --f-cast: 0 calc(10 * var(--u)) calc(26 * var(--u)) calc(-14 * var(--u)) rgba(20,22,55,.22);
 }
-/* The chrome rides inside the scaled wrapper rather than fading: measured
-   logo top 64 → 739, which is exactly 64 × 0.445 + 711. Keeping it visible is
-   what makes the dropped card read as the page — the first build faded it and
-   the card came out a blank sliver. */
-[data-nav="page-drop"] .bar { transform-origin: 50% 0; transition: transform var(--d9) var(--e9); }
-[data-nav="page-drop"] .panel {
-  inset: 0 0 auto 0; z-index: 0; height: calc(700 * var(--u));
-  padding: calc(64 * var(--u)) calc(40 * var(--u)) 0;
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(14 * var(--u));
-  background: #e9e6e1;
+[data-brand="folkfold"] .fold-doc h2 { font-family: Petrona, Georgia, serif; font-weight: 300; letter-spacing: -0.02em; line-height: 1.04; font-size: calc(72 * var(--u)); max-width: 16ch; }
+[data-brand="folkfold"] .fold-stats b { font-family: Petrona, Georgia, serif; font-weight: 300; letter-spacing: -0.02em; }
+[data-brand="folkfold"] .fold-mark,
+[data-brand="folkfold"] .fold-cta { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: uppercase; }
+[data-brand="folkfold"] .fold-mark { font-size: calc(14 * var(--u)); letter-spacing: .04em; font-weight: 600; color: rgb(43,55,214); }
+[data-brand="folkfold"] .fold-cta {
+  font-size: calc(12.8 * var(--u)); letter-spacing: .06em; font-weight: 400;
+  padding: calc(10 * var(--u)) calc(16 * var(--u)); height: calc(39 * var(--u)); box-sizing: border-box;
+  background: rgb(43,55,214); color: #fff; border-radius: 0;
+  box-shadow: 0 calc(8 * var(--u)) calc(28 * var(--u)) rgba(43,55,214,.22);
 }
-[data-nav="page-drop"] .drop-card {
-  border-radius: calc(6 * var(--u)); padding: calc(22 * var(--u));
-  display: flex; align-items: flex-end; color: #fff; text-decoration: none;
-  font-size: calc(26 * var(--u)); letter-spacing: -0.02em;
-  writing-mode: vertical-rl; transform: translateY(calc(675 * var(--u)));
-  transition: transform calc(564ms * var(--speed)) cubic-bezier(.84,.56,.13,.78);
-}
-[data-nav="page-drop"] .drop-card:nth-child(1) { background: #1f2b5e; }
-[data-nav="page-drop"] .drop-card:nth-child(2) { background: #1d4536; }
-[data-nav="page-drop"] .drop-card:nth-child(3) { background: #4a2d4e; }
-[data-nav="page-drop"] .drop-card:nth-child(4) { background: #2b2b2f; }
-[data-nav="page-drop"][data-open] .page {
-  transform: translateY(calc(711 * var(--u))) scale(.445);
-  filter: blur(calc(2 * var(--u))); border-radius: calc(10 * var(--u));
-}
-[data-nav="page-drop"][data-open] .bar { transform: translateY(calc(711 * var(--u))) scale(.445); }
-[data-nav="page-drop"][data-open] .drop-card { transform: translateY(0); }
 
-/* =========================  10 · PUSH-DOWN DRAWER  ======================
-   cominvi.com.mx. page-wrap scales 1 → 0.9556 from transform-origin
-   50% 0 over 758ms and TAKES a 16px border-radius it does not have when
-   closed. In the open state the wrapper sits at y 470 — so the page is
-   pushed down 470px as well as shrunk — and the dark #151515 behind it is
-   body's own background, revealed rather than painted. Shrinking a page
-   without rounding it reads as a bug; the 16px is what sells it as a card.
-   Declared cubic-bezier(0.5,0,0,1) and the measured curve agree. */
-[data-nav="push-down"] { --e10: cubic-bezier(.5,.29,.09,.82); --d10: calc(758ms * var(--speed)); }
-[data-nav="push-down"] .stage { background: #151515; }
-[data-nav="push-down"] .page {
-  transform-origin: 50% 0; border-radius: 0; overflow: hidden;
-  transition: transform var(--d10) var(--e10), border-radius var(--d10) var(--e10);
+/* ====================  03 · 04 · HOVER MEGA MENU  ====================
+   whailpay.com and Vesper run the launch template's menu: 150ms of hover
+   intent before it opens, 180ms of grace before it closes, and the card
+   fades in over 200ms while it drops 4px. Closing has no transition at
+   all — the open class carries the only one. A click pins it open. */
+[data-nav="mega"] .stage { background: var(--m-ground); color: var(--m-ink); font-family: var(--m-font); }
+[data-nav="mega"] .mega-page {
+  position: absolute; inset: 0; z-index: 1; text-align: center;
+  padding: calc(450 * var(--u)) calc(160 * var(--u)) 0;
 }
-[data-nav="push-down"] .bar { transition: transform var(--d10) var(--e10); color: inherit; }
-[data-nav="push-down"] .panel {
-  inset: 0 0 auto 0; height: calc(470 * var(--u)); z-index: 0;
-  background: #151515; color: #f1efec;
-  padding: calc(150 * var(--u)) calc(40 * var(--u)) 0;
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(10 * var(--u)) calc(40 * var(--u));
-  align-content: start;
+[data-nav="mega"] .mega-page h2 {
+  font-size: calc(76 * var(--u)); line-height: 1.02; letter-spacing: -0.035em; font-weight: 600;
+  max-width: 16ch; margin: 0 auto;
 }
-[data-nav="push-down"] .panel a { color: #f1efec; text-decoration: none; font-size: calc(24 * var(--u)); }
-[data-nav="push-down"][data-open] .page {
-  transform: translateY(calc(470 * var(--u))) scale(.9556); border-radius: calc(16 * var(--u));
+[data-nav="mega"] .mega-bar {
+  position: absolute; inset: 0 0 auto 0; z-index: 3; height: calc(64 * var(--u));
+  background: var(--m-bar); backdrop-filter: blur(calc(24 * var(--u)));
+  border-bottom: 1px solid var(--m-line);
 }
-[data-nav="push-down"][data-open] .bar { transform: translateY(calc(470 * var(--u))) scale(.9556); }
+[data-nav="mega"] .mega-inner {
+  position: relative; box-sizing: border-box; height: 100%;
+  max-width: var(--m-max); margin: 0 auto; padding: 0 calc(32 * var(--u));
+  display: flex; align-items: center; gap: var(--m-gap); justify-content: var(--m-justify);
+}
+[data-nav="mega"] .mega-mark { display: inline-flex; align-items: center; gap: calc(10 * var(--u)); text-decoration: none; white-space: nowrap; }
+[data-nav="mega"] .mega-nav { height: 100%; }
+[data-nav="mega"] .mega-nav > ul { display: flex; align-items: center; height: 100%; gap: var(--m-nav-gap); list-style: none; margin: 0; padding: 0; }
+[data-nav="mega"] .mega-nav > ul > li { display: flex; align-items: center; height: 100%; }
+[data-nav="mega"] .mega-link {
+  appearance: none; border: 0; background: transparent; cursor: pointer; font-family: inherit;
+  display: inline-flex; align-items: center; gap: calc(4 * var(--u)); white-space: nowrap; text-decoration: none;
+  height: var(--m-link-h); padding: 0 calc(12 * var(--u)); border-radius: var(--m-link-r);
+  font-size: var(--m-link-size); color: var(--m-link); transition: background-color 150ms, color 150ms;
+}
+[data-nav="mega"] .mega-chev { width: calc(16 * var(--u)); height: calc(16 * var(--u)); transition: transform calc(200ms * var(--speed)) cubic-bezier(.4,0,.2,1); }
+[data-nav="mega"][data-open] .mega-chev { transform: rotate(180deg); }
+[data-nav="mega"] .mega-cta { margin-left: var(--m-cta-ml); text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; box-sizing: border-box; height: calc(36 * var(--u)); color: #fff; }
+
+[data-nav="mega"] .mega-panel {
+  position: absolute; left: calc(32 * var(--u)); right: calc(32 * var(--u)); top: 100%;
+  pointer-events: none; visibility: hidden; opacity: 0; transform: translateY(calc(-4 * var(--u)));
+}
+[data-nav="mega"][data-open] .mega-panel {
+  visibility: visible; opacity: 1; transform: none;
+  transition: opacity calc(200ms * var(--speed)) cubic-bezier(0,0,.2,1), transform calc(200ms * var(--speed)) cubic-bezier(0,0,.2,1);
+}
+[data-nav="mega"] .mega-wrap { max-width: var(--m-card-w); margin: var(--m-card-margin); padding-top: calc(8 * var(--u)); }
+[data-nav="mega"][data-open] .mega-wrap { pointer-events: auto; }
+[data-nav="mega"] .mega-card {
+  display: grid; grid-template-columns: calc(272 * var(--u)) 1fr; overflow: hidden; text-align: left;
+  border: 1px solid var(--m-line); border-radius: var(--m-card-r); background: var(--m-paper); box-shadow: var(--m-cast);
+}
+[data-nav="mega"] .mega-intro { padding: calc(28 * var(--u)); background: var(--m-ground); border-right: 1px solid var(--m-line); }
+[data-nav="mega"] .mega-intro p { margin: 0; font-size: calc(16 * var(--u)); line-height: 1.5; color: var(--m-ink); }
+[data-nav="mega"] .mega-all {
+  display: inline-flex; align-items: center; gap: calc(8 * var(--u)); min-height: calc(44 * var(--u)); margin-top: calc(16 * var(--u));
+  font-size: calc(14 * var(--u)); font-weight: var(--m-w); color: var(--m-all); text-decoration: none;
+}
+[data-nav="mega"] .mega-groups {
+  padding: calc(16 * var(--u)); display: grid; grid-template-columns: 1fr 1fr; align-content: start;
+  column-gap: var(--m-col-gap); row-gap: var(--m-row-gap);
+}
+[data-nav="mega"] .mega-group { padding: calc(8 * var(--u)) 0 calc(12 * var(--u)); }
+[data-nav="mega"] .mega-label { margin: 0; padding: 0 calc(12 * var(--u)) calc(4 * var(--u)); font-size: calc(12 * var(--u)); line-height: 1.3334; font-weight: 500; color: var(--m-muted); }
+[data-nav="mega"] .mega-row {
+  display: flex; align-items: flex-start; gap: calc(14 * var(--u)); padding: calc(12 * var(--u));
+  border-radius: var(--m-row-r); text-decoration: none; transition: background-color 150ms;
+}
+[data-nav="mega"] .mega-row:hover { background: var(--m-ground); }
+[data-nav="mega"] .mega-tile {
+  flex: none; box-sizing: border-box; width: calc(40 * var(--u)); height: calc(40 * var(--u));
+  display: grid; place-items: center; border: 1px solid var(--m-line); border-radius: var(--m-tile-r);
+  background: var(--m-ground); color: var(--m-signal);
+}
+[data-nav="mega"] .mega-tile svg { width: calc(18 * var(--u)); height: calc(18 * var(--u)); }
+[data-nav="mega"] .mega-row b { display: block; font-size: calc(15 * var(--u)); line-height: 1.3334; font-weight: var(--m-w); color: var(--m-ink); }
+[data-nav="mega"] .mega-row span span { display: block; text-wrap: pretty; margin-top: calc(4 * var(--u)); font-size: calc(14 * var(--u)); line-height: 1.4286; color: var(--m-muted); }
+
+/* 03 · whailpay — light, squared-off; the card hangs LEFT, under the logo.
+   Its trigger is two controls: the name is a link, the arrow is the button. */
+[data-brand="whailpay"] .stage {
+  --m-font: "Hanken Grotesk", Inter, system-ui, sans-serif;
+  --m-ground: rgb(241,243,246); --m-ink: rgb(12,25,46); --m-muted: rgb(94,103,121); --m-paper: #fff;
+  --m-line: rgba(12,25,46,.12); --m-bar: rgba(241,243,246,.85);
+  --m-signal: rgb(3,93,253); --m-all: rgb(4,80,216); --m-w: 500;
+  --m-max: calc(1344 * var(--u)); --m-gap: calc(40 * var(--u)); --m-justify: flex-start; --m-cta-ml: auto;
+  --m-nav-gap: calc(4 * var(--u)); --m-link-h: calc(36 * var(--u)); --m-link-r: calc(7 * var(--u));
+  --m-link-size: calc(15 * var(--u)); --m-link: rgb(12,25,46);
+  --m-card-w: calc(896 * var(--u)); --m-card-margin: 0; --m-card-r: calc(12 * var(--u));
+  --m-row-r: calc(10 * var(--u)); --m-tile-r: calc(8 * var(--u));
+  --m-col-gap: calc(16 * var(--u)); --m-row-gap: 0px;
+  --m-cast: 0 calc(2 * var(--u)) calc(6 * var(--u)) rgba(12,25,46,.06), 0 calc(18 * var(--u)) calc(48 * var(--u)) rgba(12,25,46,.16);
+}
+[data-brand="whailpay"] .mega-mark { gap: 0; font-size: calc(24 * var(--u)); font-weight: 700; letter-spacing: -0.03em; color: rgb(12,25,46); }
+[data-brand="whailpay"] .mega-mark em { font-style: normal; font-size: inherit; color: rgb(3,93,253); }
+[data-brand="whailpay"] .mega-link:hover { background: rgba(12,25,46,.06); }
+[data-brand="whailpay"] .mega-split { display: flex; align-items: center; height: calc(36 * var(--u)); border-radius: calc(7 * var(--u)); transition: background-color 150ms; }
+[data-brand="whailpay"][data-open] .mega-split { background: rgba(12,25,46,.06); }
+[data-brand="whailpay"] .mega-split .mega-link { padding-right: calc(4 * var(--u)); }
+[data-brand="whailpay"] .mega-split .mega-link:hover { background: transparent; }
+[data-brand="whailpay"] .mega-split button {
+  appearance: none; border: 0; background: transparent; cursor: pointer; padding: 0 calc(10 * var(--u)) 0 0;
+  height: calc(36 * var(--u)); display: flex; align-items: center; color: rgb(94,103,121);
+}
+[data-brand="whailpay"] .mega-split button:hover { color: rgb(12,25,46); }
+[data-brand="whailpay"] .mega-cta { font-size: calc(14.5 * var(--u)); font-weight: 500; padding: 0 calc(14 * var(--u)); background: rgb(3,93,253); border-radius: calc(7 * var(--u)); }
+
+/* 04 · Vesper — dark, pill-shaped; nav centred, so the card centres too.
+   Its trigger is ONE button: the name does not link anywhere. */
+[data-brand="vesper"] .stage {
+  --m-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif;
+  --m-ground: rgb(11,12,22); --m-ink: #fff; --m-muted: rgb(169,172,196); --m-paper: rgb(18,19,42);
+  --m-line: rgba(255,255,255,.09); --m-bar: rgba(11,12,22,.75);
+  --m-signal: rgb(163,168,255); --m-all: rgb(163,168,255); --m-w: 600;
+  --m-max: calc(1280 * var(--u)); --m-gap: calc(24 * var(--u)); --m-justify: space-between; --m-cta-ml: 0;
+  --m-nav-gap: calc(8 * var(--u)); --m-link-h: calc(40 * var(--u)); --m-link-r: 999px;
+  --m-link-size: calc(14 * var(--u)); --m-link: rgb(169,172,196);
+  --m-card-w: calc(1024 * var(--u)); --m-card-margin: 0 auto; --m-card-r: calc(21.6 * var(--u));
+  --m-row-r: calc(16.8 * var(--u)); --m-tile-r: calc(12 * var(--u));
+  --m-col-gap: calc(4 * var(--u)); --m-row-gap: calc(4 * var(--u));
+  --m-cast: 0 calc(24 * var(--u)) calc(60 * var(--u)) rgba(23,32,31,.16);
+}
+[data-brand="vesper"] .mega-page h2 { letter-spacing: -0.025em; }
+[data-brand="vesper"] .mega-mark { font-size: calc(16 * var(--u)); font-weight: 600; letter-spacing: -0.025em; color: #fff; }
+[data-brand="vesper"] .mega-mark i {
+  display: block; box-sizing: border-box; width: calc(28 * var(--u)); height: calc(28 * var(--u)); border-radius: calc(7 * var(--u));
+  background: radial-gradient(circle at 50% 50%, transparent 0 32%, rgb(163,168,255) 33% 39%, transparent 40%), linear-gradient(160deg, rgb(52,46,150), rgb(24,22,66));
+}
+[data-brand="vesper"] .mega-link:hover,
+[data-brand="vesper"][data-open] .mega-link[data-mega-trigger] { color: #fff; }
+[data-brand="vesper"] .mega-groups { row-gap: 0; }
+[data-brand="vesper"] .mega-group { padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: calc(4 * var(--u)); grid-column: 1 / -1; }
+[data-brand="vesper"] .mega-row { align-items: flex-start; }
+[data-brand="vesper"] .mega-cta { font-size: calc(12.8 * var(--u)); font-weight: 600; padding: calc(8 * var(--u)) calc(16 * var(--u)); background: rgb(79,85,224); border-radius: calc(12 * var(--u)); border: 1px solid rgba(255,255,255,.09); }
+
+/* ====================  NAV.SUPPLY PATTERNS  ====================
+   Specimens 05–09 are rebuilt from nav.supply, Benjamin den Boer's set of
+   Framer navigation patterns (free to remix). Each demo was recorded per
+   frame on 22 Dec 2026; the dark neutral dress is the demos' own, and it
+   is a placeholder — the mechanism is the thing to take.
+   Only the patterns that keep every link in the page are here. */
+[data-ns] .stage { background: #000; color: #fff; font-family: Inter, system-ui, sans-serif; border-color: #222; }
+[data-ns] .ns-ground { position: absolute; inset: 0; display: grid; place-items: center; }
+[data-ns] .ns-shapes { display: flex; align-items: flex-end; gap: calc(4 * var(--u)); }
+[data-ns] .ns-shapes i { display: block; width: calc(64 * var(--u)); height: calc(64 * var(--u)); background: #262626; }
+[data-ns] .ns-shapes i:nth-child(1) { border-radius: calc(4 * var(--u)); }
+[data-ns] .ns-shapes i:nth-child(2) { border-radius: 50%; }
+[data-ns] .ns-shapes i:nth-child(3) { clip-path: polygon(50% 6%, 100% 100%, 0 100%); }
+[data-ns] .ns-bar {
+  position: absolute; inset: 0 0 auto 0; z-index: 3; box-sizing: border-box; height: calc(64 * var(--u));
+  display: flex; align-items: center; padding: 0 calc(20 * var(--u));
+  background: #000; border-bottom: 1px solid #151515;
+}
+[data-ns] .ns-logo {
+  display: inline-flex; align-items: center; gap: calc(14 * var(--u)); text-decoration: none; color: #fff;
+  font-size: calc(15 * var(--u)); font-weight: 600; letter-spacing: -0.01em;
+}
+[data-ns] .ns-logo i {
+  display: block; width: calc(16 * var(--u)); height: calc(24 * var(--u)); background: #fff;
+  clip-path: polygon(0 0, 100% 0, 100% 34%, 50% 34%, 100% 67%, 50% 67%, 50% 100%, 0 67%, 0 34%, 50% 34%, 0 0);
+}
+[data-ns] .ns-links { display: flex; align-items: center; gap: calc(20 * var(--u)); height: 100%; margin: 0 0 0 auto; padding: 0; list-style: none; }
+[data-ns] .ns-links > li { position: relative; display: flex; align-items: center; height: 100%; }
+[data-ns] .ns-link {
+  appearance: none; border: 0; background: none; padding: 0; cursor: pointer; font-family: inherit;
+  display: inline-flex; align-items: center; gap: calc(6 * var(--u)); white-space: nowrap; text-decoration: none;
+  font-size: calc(15 * var(--u)); font-weight: 500; letter-spacing: -0.01em; color: #fff; transition: color 150ms;
+}
+[data-ns] .ns-chev { width: calc(10 * var(--u)); height: calc(10 * var(--u)); color: #666; transition: transform calc(200ms * var(--speed)); }
+
+/* ---- the shared hover mega menu -------------------------------------------
+   One component, used by every desktop specimen that is not already a mega
+   menu (01, 02, 05, 09). The layout is the launch template's, measured on 03
+   and 04: an intro column of 272, then rows with a 40px tile. Colour, radius
+   and the way it arrives come from each specimen's own variables. */
+.mm-item { display: flex; align-items: center; height: 100%; }
+.mm-trigger { appearance: none; border: 0; background: none; padding: 0; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: calc(4 * var(--u)); white-space: nowrap; }
+.mm-chev { width: calc(14 * var(--u)); height: calc(14 * var(--u)); opacity: .6; transition: transform calc(200ms * var(--speed)) cubic-bezier(.4,0,.2,1); }
+.mm-item[data-mm] .mm-chev { transform: rotate(180deg); }
+.mm-panel {
+  position: absolute; left: 0; right: 0; top: 100%; z-index: 5; pointer-events: none;
+  visibility: hidden; opacity: 0; transform: var(--mm-from); transition: var(--mm-out, none);
+}
+.mm-item[data-mm] > .mm-panel { visibility: visible; opacity: 1; transform: none; transition: var(--mm-in); }
+/* the gap under the bar belongs to the menu, or the pointer drops it on the way down */
+.mm-wrap { max-width: var(--mm-w); margin: var(--mm-margin, 0 auto); padding-top: var(--mm-gap); }
+.mm-item[data-mm] .mm-wrap { pointer-events: auto; }
+.mm-card {
+  display: grid; grid-template-columns: var(--mm-intro-w, calc(272 * var(--u))) 1fr; overflow: hidden; text-align: left;
+  background: var(--mm-paper); border: var(--mm-border, 0); border-radius: var(--mm-r); box-shadow: var(--mm-cast, none);
+}
+.mm-intro { padding: calc(28 * var(--u)); background: var(--mm-intro-bg); border-right: 1px solid var(--mm-line); }
+.stage .mm-intro p { margin: 0; font-size: calc(16 * var(--u)); line-height: 1.5; color: var(--mm-ink); }
+.stage .mm-all { display: inline-flex; align-items: center; gap: calc(8 * var(--u)); min-height: calc(44 * var(--u)); margin-top: calc(16 * var(--u)); font-size: calc(14 * var(--u)); font-weight: 500; color: var(--mm-accent); text-decoration: none; }
+.mm-list { list-style: none; margin: 0; padding: calc(16 * var(--u)); display: grid; grid-template-columns: repeat(var(--mm-cols, 2), 1fr); gap: calc(4 * var(--u)); align-content: start; }
+.mm-list a { display: flex; align-items: flex-start; gap: calc(14 * var(--u)); padding: calc(12 * var(--u)); border-radius: var(--mm-row-r); text-decoration: none; transition: background-color 150ms; }
+.mm-list a:hover { background: var(--mm-hover); }
+.mm-tile { flex: none; box-sizing: border-box; width: calc(40 * var(--u)); height: calc(40 * var(--u)); display: grid; place-items: center; border-radius: var(--mm-tile-r); background: var(--mm-tile-bg, var(--mm-intro-bg)); border: 1px solid var(--mm-line); color: var(--mm-accent); }
+.mm-tile svg { width: calc(18 * var(--u)); height: calc(18 * var(--u)); }
+.stage .mm-list b { display: block; font-size: calc(15 * var(--u)); line-height: 1.3334; font-weight: 500; color: var(--mm-ink); }
+.stage .mm-list span span { display: block; margin-top: calc(4 * var(--u)); font-size: calc(14 * var(--u)); line-height: 1.4286; color: var(--mm-muted); text-wrap: pretty; }
+
+/* how a menu arrives. house: the template's, as on 03 and 04. grow: nav.supply's dropdown. */
+[data-nav="fold"] .stage {
+  --mm-gap: calc(8 * var(--u)); --mm-from: translateY(calc(-4 * var(--u)));
+  --mm-in: opacity calc(200ms * var(--speed)) cubic-bezier(0,0,.2,1), transform calc(200ms * var(--speed)) cubic-bezier(0,0,.2,1);
+}
+[data-ns] .stage {
+  --mm-gap: calc(18 * var(--u)); --mm-from: scale(.95);
+  --mm-in: opacity calc(292ms * var(--speed)) linear, transform calc(145ms * var(--speed)) cubic-bezier(.2,.9,.3,1), visibility 0s;
+  --mm-out: opacity calc(292ms * var(--speed)) linear, transform calc(145ms * var(--speed)) cubic-bezier(.2,.9,.3,1), visibility 0s calc(292ms * var(--speed));
+  --mm-paper: #111; --mm-intro-bg: #0c0c0c; --mm-line: #1e1e1e; --mm-ink: #fff; --mm-muted: rgba(255,255,255,.6); --mm-accent: #fff;
+  --mm-hover: rgba(255,255,255,.05); --mm-tile-bg: rgba(255,255,255,.05); --mm-border: 1px solid #222;
+  --mm-r: calc(20 * var(--u)); --mm-row-r: calc(15 * var(--u)); --mm-tile-r: calc(7 * var(--u));
+}
+[data-ns] .ns-links > li.mm-item { position: static; }
+[data-ns] .mm-item[data-mm] > .ns-link { color: #666; }
+[data-nav="ns-mega"] .stage { --mm-w: calc(1024 * var(--u)); }
+[data-nav="ns-hide"] .stage { --mm-w: calc(896 * var(--u)); --mm-margin: 0 0 0 calc(20 * var(--u)); }
+
+/* 01 · 02 — the fold's menu is as wide as the folded bar, so it sits under the pill and under the full bar alike */
+[data-nav="fold"] .fold-inner { position: relative; }
+[data-nav="fold"] .fold-links { height: 100%; align-items: center; }
+[data-nav="fold"] .fold-links > li { display: flex; align-items: center; height: 100%; }
+[data-nav="fold"] .mm-trigger { font-size: calc(14 * var(--u)); font-weight: var(--f-link-w); color: var(--f-muted); transition: color 150ms; }
+[data-nav="fold"] .mm-trigger:hover, [data-nav="fold"] .mm-item[data-mm] > .mm-trigger { color: var(--f-ink); }
+[data-brand="kuote"] .stage {
+  --mm-w: calc(680 * var(--u)); --mm-cols: 1; --mm-intro-w: calc(236 * var(--u));
+  --mm-paper: rgb(251,250,247); --mm-intro-bg: rgb(243,240,232); --mm-line: rgba(43,41,39,.14); --mm-border: 1px solid rgba(43,41,39,.14);
+  --mm-ink: rgb(43,41,39); --mm-muted: rgb(116,103,93); --mm-accent: rgb(42,68,48); --mm-hover: rgba(43,41,39,.05);
+  --mm-r: calc(22 * var(--u)); --mm-row-r: calc(14 * var(--u)); --mm-tile-r: calc(10 * var(--u));
+  --mm-cast: 0 calc(18 * var(--u)) calc(48 * var(--u)) calc(-20 * var(--u)) rgba(60,46,24,.28);
+}
+[data-brand="folkfold"] .stage {
+  --mm-w: calc(820 * var(--u)); --mm-cols: 2; --mm-intro-w: calc(250 * var(--u));
+  --mm-paper: rgb(252,251,248); --mm-intro-bg: rgb(244,243,239); --mm-line: rgb(231,228,219); --mm-border: 1px solid rgb(231,228,219);
+  --mm-ink: rgb(23,24,29); --mm-muted: rgb(107,108,114); --mm-accent: rgb(43,55,214); --mm-hover: rgba(43,55,214,.05);
+  --mm-r: 0px; --mm-row-r: 0px; --mm-tile-r: 0px;
+  --mm-cast: 0 calc(18 * var(--u)) calc(48 * var(--u)) calc(-20 * var(--u)) rgba(20,22,55,.26);
+}
+[data-brand="folkfold"] .mm-intro p { font-family: Petrona, Georgia, serif; font-weight: 300; font-size: calc(20 * var(--u)); line-height: 1.3; }
+[data-brand="folkfold"] .mm-list b { font-weight: 400; }
+[data-brand="folkfold"] .mm-all { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: uppercase; letter-spacing: .06em; font-size: calc(12 * var(--u)); font-weight: 400; }
+
+/* the call to action. Ours: the demos end their bar with a plain "Remix" link */
+[data-ns] .ns-cta {
+  margin-left: calc(24 * var(--u)); box-sizing: border-box; height: calc(34 * var(--u)); padding: 0 calc(14 * var(--u));
+  display: inline-flex; align-items: center; border-radius: calc(10 * var(--u)); background: #fff; color: #000;
+  font-size: calc(14 * var(--u)); font-weight: 600; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap;
+}
+[data-ns] .nsm-cta {
+  box-sizing: border-box; height: calc(48 * var(--u)); margin-top: calc(28 * var(--u)); padding: 0 calc(18 * var(--u));
+  display: flex; align-items: center; justify-content: center; border-radius: calc(12 * var(--u)); background: #fff; color: #000;
+  font-size: calc(15 * var(--u)); font-weight: 600; letter-spacing: -0.01em; text-decoration: none;
+}
+[data-ns] .nsm-cta.is-small { height: calc(32 * var(--u)); margin: 0 calc(6 * var(--u)) 0 0; padding: 0 calc(12 * var(--u)); border-radius: calc(9 * var(--u)); font-size: calc(13 * var(--u)); }
+
+/* ---- the phone: an iPhone frame, because a phone menu judged in a bare
+   rectangle is judged at the wrong size ---- */
+.spec--phone { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 12px 40px; align-items: start; }
+.spec--phone .phone { grid-row: 1 / span 4; }
+.spec--phone .spec__head, .spec--phone .spec__note, .spec--phone .spec__facts, .spec--phone .spec__warn { grid-column: 2; margin-bottom: 0; }
+.phone { position: relative; padding: 9px; border-radius: 48px; background: #18181a; box-shadow: inset 0 0 0 1.5px #3b3b40, 0 0 0 1px #000, 0 18px 40px -18px rgba(0,0,0,.35); }
+.phone .stage { aspect-ratio: 390 / 844; border: 0; border-radius: 39px; --u: calc(100cqw / 390); }
+.ph-status {
+  position: absolute; inset: 0 0 auto 0; z-index: 9; height: calc(54 * var(--u)); pointer-events: none;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 calc(34 * var(--u)) 0 calc(42 * var(--u));
+}
+.stage .ph-status b { font-size: calc(16 * var(--u)); font-weight: 600; letter-spacing: -0.01em; }
+.ph-status i { display: block; width: calc(25 * var(--u)); height: calc(12 * var(--u)); border-radius: calc(4 * var(--u)); background: #fff; }
+.ph-island { position: absolute; z-index: 9; top: calc(11 * var(--u)); left: 50%; width: calc(124 * var(--u)); height: calc(36 * var(--u)); margin-left: calc(-62 * var(--u)); border-radius: calc(20 * var(--u)); background: #000; box-shadow: 0 0 0 1px #1c1c1e; }
+.ph-home { position: absolute; z-index: 9; bottom: calc(8 * var(--u)); left: 50%; width: calc(134 * var(--u)); height: calc(5 * var(--u)); margin-left: calc(-67 * var(--u)); border-radius: 99px; background: rgba(255,255,255,.85); pointer-events: none; }
+.ph-view { position: absolute; inset: calc(54 * var(--u)) 0 0 0; overflow: hidden; }
+
+/* ---- 06–08 — phone menus: the bar itself grows to fill the screen ---- */
+[data-nav="ns-phone"] .nsm-nav {
+  position: absolute; inset: 0 0 auto 0; z-index: 3; height: calc(64 * var(--u)); overflow: hidden; background: #000;
+  transition: height calc(800ms * var(--speed)) cubic-bezier(.25,1,.25,1);
+}
+[data-nav="ns-phone"][data-open] .nsm-nav { height: 100%; }
+[data-nav="ns-phone"] .nsm-top {
+  box-sizing: border-box; height: calc(64 * var(--u)); padding: 0 calc(14 * var(--u)) 0 calc(20 * var(--u));
+  display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #151515;
+}
+[data-nav="ns-phone"] .nsm-burger {
+  appearance: none; border: 0; background: none; padding: 0; cursor: pointer; color: #777;
+  width: calc(40 * var(--u)); height: calc(40 * var(--u)); display: grid; place-content: center; gap: calc(5 * var(--u));
+}
+[data-nav="ns-phone"] .nsm-burger i { display: block; width: calc(16 * var(--u)); height: calc(1.5 * var(--u)); background: currentColor; border-radius: 9px; transition: transform calc(200ms * var(--speed)); }
+[data-nav="ns-phone"][data-open] .nsm-burger i:first-child { transform: translateY(calc(3.25 * var(--u))) rotate(45deg); }
+[data-nav="ns-phone"][data-open] .nsm-burger i:last-child { transform: translateY(calc(-3.25 * var(--u))) rotate(-45deg); }
+[data-nav="ns-phone"] .nsm-body { padding: 0 calc(20 * var(--u)); opacity: 0; transition: opacity var(--mfade, calc(183ms * var(--speed))) var(--mcurve, linear); }
+[data-nav="ns-phone"][data-open] .nsm-body { opacity: 1; transition-delay: calc(50ms * var(--speed)); }
+[data-nav="ns-phone"] .nsm-row {
+  appearance: none; border: 0; background: none; width: 100%; cursor: pointer; font-family: inherit; text-align: left;
+  box-sizing: border-box; height: calc(56 * var(--u)); padding: 0; display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid #222; color: #fff; text-decoration: none;
+  font-size: calc(15 * var(--u)); font-weight: 500; letter-spacing: -0.01em;
+}
+[data-nav="ns-phone"] .nsm-row .ns-chev { width: calc(16 * var(--u)); height: calc(16 * var(--u)); }
+
+/* 06 · accordion — a group opens in place and pushes the rows under it down */
+[data-variant="accordion"] .nsm-sub { display: grid; grid-template-rows: 0fr; transition: grid-template-rows calc(384ms * var(--speed)) cubic-bezier(.3,1.1,.3,1); }
+[data-variant="accordion"] .nsm-sub > div { overflow: hidden; min-height: 0; }
+[data-variant="accordion"] .nsm-acc[data-on] .nsm-sub { grid-template-rows: 1fr; }
+[data-variant="accordion"] .nsm-acc[data-on] .ns-chev { transform: rotate(180deg); }
+[data-variant="accordion"] .nsm-sub ul { list-style: none; margin: 0; padding: calc(24 * var(--u)) 0 calc(26 * var(--u)) calc(26 * var(--u)); display: grid; gap: calc(10 * var(--u)); border-bottom: 1px solid #222; }
+[data-variant="accordion"] .nsm-sub a { display: flex; align-items: center; gap: calc(18 * var(--u)); color: #fff; text-decoration: none; font-size: calc(15 * var(--u)); font-weight: 500; letter-spacing: -0.01em; line-height: 1.5; }
+[data-variant="accordion"] .nsm-sub i { flex: none; display: block; width: calc(16 * var(--u)); height: calc(16 * var(--u)); background: #333; }
+[data-variant="accordion"] .nsm-sub i.sq { border-radius: calc(2 * var(--u)); }
+[data-variant="accordion"] .nsm-sub i.ci { border-radius: 50%; }
+[data-variant="accordion"] .nsm-sub i.tr { clip-path: polygon(50% 4%, 100% 100%, 0 100%); }
+
+/* 07 · with media — big links, then picture cards */
+[data-variant="media"] .stage { --mfade: calc(441ms * var(--speed)); --mcurve: cubic-bezier(.18,.17,.15,1); }
+[data-variant="media"] .nsm-big { list-style: none; margin: 0; padding: calc(83 * var(--u)) 0 0; display: grid; gap: calc(5 * var(--u)); }
+[data-variant="media"] .nsm-big a { color: #fff; text-decoration: none; font-size: calc(24 * var(--u)); font-weight: 600; letter-spacing: -0.02em; line-height: 1.5; }
+[data-variant="media"] .nsm-cards { display: grid; grid-template-columns: 1fr 1fr; gap: calc(10 * var(--u)); margin-top: calc(42 * var(--u)); }
+[data-variant="media"] .nsm-cards span {
+  display: grid; place-items: center; height: calc(106 * var(--u)); border-radius: calc(10 * var(--u));
+  background: #111; border: 1px dashed #333; color: #666; font-size: calc(11 * var(--u));
+}
+[data-variant="media"] .nsm-cards span:first-child { grid-column: 1 / -1; height: calc(219 * var(--u)); }
+
+/* 08 · staggered — the screen cuts to black at once; the links slide in one by one */
+[data-variant="stagger"] .nsm-nav { transition: height 0s calc(1000ms * var(--speed)); }
+[data-variant="stagger"][data-open] .nsm-nav { transition: height 0s; }
+[data-variant="stagger"] .nsm-body { opacity: 1; transition: none; padding-top: calc(21 * var(--u)); }
+[data-variant="stagger"] .nsm-st {
+  display: block; color: #fff; text-decoration: none; opacity: 0; transform: translateX(calc(20 * var(--u)));
+  transition: transform calc(525ms * var(--speed)) cubic-bezier(.25,.5,.15,1) calc((110ms + (var(--n) - var(--i)) * 50ms) * var(--speed)),
+              opacity calc(442ms * var(--speed)) cubic-bezier(.2,.23,.12,.97) calc((110ms + (var(--n) - var(--i)) * 50ms) * var(--speed));
+}
+[data-variant="stagger"][data-open] .nsm-st {
+  opacity: 1; transform: none;
+  transition-delay: calc((127ms + var(--i) * 50ms) * var(--speed)), calc((160ms + var(--i) * 50ms) * var(--speed));
+}
+[data-variant="stagger"] .nsm-st.big { font-size: calc(40 * var(--u)); font-weight: 600; letter-spacing: -0.025em; line-height: 1.3; }
+[data-variant="stagger"] .nsm-st.small { font-size: calc(15 * var(--u)); font-weight: 500; letter-spacing: -0.01em; line-height: 2; }
+[data-variant="stagger"] .nsm-st.nsm-cta { display: flex; margin-top: 0; color: #000; }
+[data-variant="stagger"] .nsm-st.rule { height: 1px; background: #222; margin: calc(30 * var(--u)) 0 calc(34 * var(--u)); }
+
+/* ---- 09 — the scroll-driven bar; scroll inside the stage ---- */
+[data-ns] .ns-scroll { position: absolute; inset: 0; z-index: 1; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #333 transparent; }
+[data-ns] .ns-doc { display: grid; grid-template-columns: 1fr 1fr; gap: calc(10 * var(--u)); padding: calc(64 * var(--u)) calc(10 * var(--u)) calc(10 * var(--u)); }
+[data-ns] .ns-doc i { display: block; height: calc(400 * var(--u)); border-radius: calc(10 * var(--u)); background: #111; }
+[data-ns] .ns-doc i:nth-child(4n + 1) { height: calc(600 * var(--u)); }
+[data-ns] .ns-hint { position: absolute; z-index: 2; left: 50%; bottom: calc(28 * var(--u)); transform: translateX(-50%); padding: calc(7 * var(--u)) calc(14 * var(--u)); border-radius: 99px; background: rgba(255,255,255,.1); color: rgba(255,255,255,.75); font-size: calc(13 * var(--u)); pointer-events: none; white-space: nowrap; }
+
+/* 09 · hide on scroll down, return on scroll up — the direction is the trigger, not a position */
+[data-nav="ns-hide"] .ns-bar { transition: transform calc(315ms * var(--speed)) cubic-bezier(.33,.4,.23,1); }
+[data-nav="ns-hide"][data-away] .ns-bar { transform: translateY(-100%); }
+[data-nav="ns-hide"] .ns-links { margin-left: calc(24 * var(--u)); gap: calc(15 * var(--u)); }
+[data-nav="ns-hide"] .ns-cta { margin-left: auto; }
+[data-nav="ns-hide"] .ns-link { font-size: calc(18 * var(--u)); font-weight: 400; letter-spacing: -0.02em; }
+
+@media (max-width: 720px) {
+  .spec--phone { grid-template-columns: 1fr; }
+  .spec--phone .phone { grid-row: auto; max-width: 300px; }
+  .spec--phone .spec__head, .spec--phone .spec__note, .spec--phone .spec__facts, .spec--phone .spec__warn { grid-column: 1; }
+}
 
 /* ---- provenance table ---- */
 .prov { margin-top: 128px; }
@@ -610,12 +606,9 @@ a { color: inherit; }
 .prov th { font-weight: 500; color: var(--ink-3); font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; }
 .prov td:first-child { white-space: nowrap; color: var(--ink-2); }
 code { font-family: inherit; letter-spacing: 0; }
-.prov code, .spec__warn code, .spec__src code { font-family: inherit; font-size: 12px; background: var(--card);
+.prov code, .spec__warn code, .spec__src code, .pick code { font-family: inherit; font-size: 12px; background: var(--card);
   border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; letter-spacing: 0; }
 
-@container (max-width: 560px) {
-  .stage .page h2 { font-size: calc(132 * var(--u)); }
-}
 @media (max-width: 640px) {
   .masthead { padding-top: 64px; }
   .prov table, .prov thead, .prov tbody, .prov tr, .prov th, .prov td { display: block; }
@@ -635,11 +628,36 @@ code { font-family: inherit; letter-spacing: 0; }
 
 <header class="masthead">
   <h1>Navigation bench</h1>
-  <p class="lead">Ten navigation mechanisms, each rebuilt from frames measured off the live site — not
-  from watching it. Every duration, distance, scale and easing on this page is cited in the table at
-  the foot; two patterns are marked unmeasured because the site would not open under automation.
-  Open each one, and use the speed slider to watch what the numbers actually do.</p>
+  <p class="lead">Nine navigations for a SaaS site that lives on search. Each carries our usual bar: Features, Use cases,
+  Blog and one call to action. Every desktop one opens a mega menu on hover. Four are our own shipped builds, five are
+  rebuilt from nav.supply. Each was measured off the live page, and every number is cited in the table at the foot,
+  including which parts are ours.</p>
 </header>
+
+<section class="pick" id="pick">
+  <h2>How to pick</h2>
+  <p>Do not choose. Take <b>one desktop navigation and one phone menu at random</b>, so sites do not all end up with the
+  same header. From the client repo, run <code>.agents/skills/product-mock/scripts/pick-nav.sh .</code> once; it writes
+  the pick to <code>brand/nav.md</code> and every later session reads it from there.</p>
+  <div class="pick__pools">
+    <div><h3>Desktop, pick one</h3><ul>
+      <li><b>Scroll-fold header</b> <span>01 pill or 02 square, see below</span></li>
+      <li><b>Hover mega menu, split trigger</b> <span>03</span></li>
+      <li><b>Hover mega menu, single trigger</b> <span>04</span></li>
+      <li><b>Hover mega menu, grow-in</b> <span>05</span></li>
+      <li><b>Hide on scroll down, return on scroll up</b> <span>09</span></li>
+    </ul></div>
+    <div><h3>Phone, pick one</h3><ul>
+      <li><b>Phone menu, accordion</b> <span>06</span></li>
+      <li><b>Phone menu with pictures</b> <span>07</span></li>
+      <li><b>Phone menu, staggered</b> <span>08</span></li>
+    </ul></div>
+  </div>
+  <p><b>Pill or square is not random.</b> If the pick is the scroll-fold header, its shape follows the button in the
+  client's design book: buttons with square or nearly square corners (radius under 6px) take the square bar, 02;
+  rounded and pill buttons take the pill, 01. The colours, type and radius of every specimen come from the design book
+  in the same way. Only the mechanism and its timings are taken from this page.</p>
+</section>
 
 <div class="controls">
   <label>Speed <input id="speed" type="range" min="0.25" max="3" step="0.25" value="1"><output id="speedOut">1×</output></label>
@@ -650,265 +668,285 @@ code { font-family: inherit; letter-spacing: 0; }
 
 <main>
 
-<!-- 1 -->
-<section class="spec" data-nav="morph">
-  <div class="spec__head"><span class="spec__n">01</span><h2 class="spec__name">Morphing navigation</h2>
-    <span class="spec__src">measured on <a href="https://www.primeasialeather.com/leathers">primeasialeather.com</a></span></div>
-  <p class="spec__note">The panel arrives, then you wait, then the images land. That 599ms hold is the pattern —
-  without it this is an ordinary dropdown.</p>
+<div class="house-head" id="house">
+  <h2>House builds</h2>
+  <p>Four navigations we shipped on client sites, recorded so the next site starts from one of them. The colours and
+  type inside these four stages are the client's, read off the live site. The mechanism is what carries over.</p>
+</div>
+
+<!-- 01 -->
+<section class="spec" data-nav="fold" data-brand="kuote" data-mm-in="150" data-mm-out="180">
+  <div class="spec__head"><span class="spec__n">01</span><h2 class="spec__name">Scroll-fold pill</h2>
+    <span class="spec__src">shipped on <a href="https://trykuote.com/">trykuote.com</a> · <code>header-float.tsx</code></span>
+    <button class="spec__btn" type="button" data-fold-jump>Scroll to fold</button></div>
+  <p class="spec__note">Nothing opens. Past the first screen the full-width bar folds into a small glass pill, and near
+  the top it unfolds again. Scroll inside the stage. The two thresholds are 60px apart on purpose, so a reader resting
+  at the edge does not make it flicker. The bar's own paint has no transition and cuts in the first frame; only the
+  inner box eases. Use cases and Features each open a mega menu on hover, and it hangs under the pill as well as under the full bar.</p>
+  <p class="spec__warn">The mega menu is a bench addition. The live site has plain links for Use cases and Features. Its timing is the house menu from 03 (150ms in, 180ms out, 200ms fade); its names and descriptions are the site's own.</p>
   <ul class="spec__facts">
-    <li>scrim <b>494ms</b></li><li>close button scale 0→1 <b>262ms</b></li>
-    <li>content wave at <b>+840ms</b></li><li>rise <b>48px</b> over <b>428ms</b></li>
-    <li>scrim fill <b>rgba(113,111,106,.75)</b></li>
+    <li><b>1280×64 → 680×52</b></li><li>top <b>0 → 10</b></li><li>radius <b>0 → 999</b></li>
+    <li><b>380ms</b> <b>cubic-bezier(.22,1,.36,1)</b></li>
+    <li>folds past <b>420px</b>, unfolds under <b>360px</b></li>
+    <li>glass <b>rgba(251,250,247,.55)</b> + blur <b>12</b></li><li>edge <b>rgba(255,253,245,.65)</b></li>
+    <li>button radius <b>12 → 999</b></li>
   </ul>
   <div class="stage">
-    <div class="page"><h2>Accelerate ahead</h2><p>Future-forward tannery partner to the brands that still care how a hide is finished.</p>
-      <div class="page__thumbs"><i></i><i></i><i></i></div></div>
-    <div class="scrim"></div>
-    <div class="panel"><div class="panel__inner">
-      <ul class="menu-list"><li><a href="#" data-close>Leathers</a></li><li><a href="#" data-close>Company</a></li><li><a href="#" data-close>Sustainability</a></li><li><a href="#" data-close>Contact</a></li></ul>
-      <div class="morph-cards"><i></i><i></i></div>
-    </div></div>
-    <button class="close" type="button" data-close aria-label="Close menu">✕</button>
-    <header class="bar"><span class="wordmark">Meridian</span>
-      <button class="burger" type="button" data-trigger aria-label="Open menu"><i></i><i></i></button></header>
-  </div>
-</section>
-
-<!-- 2 -->
-<section class="spec" data-nav="top-morph">
-  <div class="spec__head"><span class="spec__n">02</span><h2 class="spec__name">Top morphing navigation</h2>
-    <span class="spec__src">measured on <a href="https://www.sunday.ai/">sunday.ai</a></span></div>
-  <p class="spec__note">One pill changes size; nothing is added to the page. It overshoots its target by 3–5% and
-  settles back, and the dimming starts 70ms after the pill — the panel leads, the scrim follows.</p>
-  <ul class="spec__facts">
-    <li><b>330×60 → 720×352</b></li><li>width <b>286ms</b></li><li>height <b>317ms</b></li>
-    <li>overshoot <b>1.026 / 1.051</b></li><li>scrim <b>205ms</b> at <b>+70ms</b></li>
-    <li>image <b>140×79 → 335×188</b></li>
-    <li>fitted <b>cubic-bezier(.27,.55,.26,1.13)</b> rms .0138</li>
-  </ul>
-  <div class="stage">
-    <div class="page"><h2>Robots that help</h2><p>General-purpose machines for the ordinary work of a house, learning from demonstration.</p>
-      <div class="page__thumbs"><i></i><i></i><i></i></div></div>
-    <div class="scrim"></div>
-    <div class="panel">
-      <div class="pill-row"><a href="#">Technology</a><a href="#">Company</a><a href="#">Careers</a>
-        <button class="burger" type="button" data-trigger aria-label="Toggle menu"><i></i><i></i></button></div>
-      <div class="pill-body">
-        <ul class="menu-list"><li><a href="#" data-close>Technology</a></li><li><a href="#" data-close>Company</a></li><li><a href="#" data-close>Careers</a></li></ul>
-        <i></i></div>
-    </div>
-    <header class="bar"><span class="wordmark">Meridian</span></header>
-  </div>
-</section>
-
-<!-- 3 -->
-<section class="spec" data-nav="layered">
-  <div class="spec__head"><span class="spec__n">03</span><h2 class="spec__name">Layered drawer</h2>
-    <span class="spec__src">measured on <a href="https://www.jobyaviation.com/">jobyaviation.com</a></span></div>
-  <p class="spec__note">Five surfaces, one distance, five durations. They leave within 50ms of each other and arrive
-  430ms apart, which is why the colours fan out instead of marching. Build the cascade from duration, not delay —
-  the first version of this specimen used the measured 139–189ms first-movement times as delays, and verification
-  caught it: under an ease-in-out most of that is the curve's own ramp, not an offset the site set.</p>
-  <ul class="spec__facts">
-    <li>travel <b>722px</b> ×5</li><li>offsets <b>0/5/22/36/50ms</b></li>
-    <li>runs <b>478/631/684/714/904ms</b></li><li>scrim to <b>0.6</b> over <b>493ms</b></li>
-    <li>declared <b>cubic-bezier(.65,0,.35,1)</b>, measured agrees</li>
-  </ul>
-  <div class="stage">
-    <div class="page"><h2>Quiet flight</h2><p>Electric air taxis certified for the cities people actually live in.</p>
-      <div class="page__thumbs"><i></i><i></i><i></i></div></div>
-    <div class="scrim"></div>
-    <div class="panel">
-      <div class="layer"></div><div class="layer"></div><div class="layer"></div><div class="layer"></div>
-      <div class="layer"><ul class="menu-list"><li><a href="#" data-close>Experience</a></li><li><a href="#" data-close>Technology</a></li><li><a href="#" data-close>Company</a></li><li><a href="#" data-close>Careers</a></li></ul></div>
-    </div>
-    <header class="bar">
-      <span class="swap"><button class="is-open" type="button" data-trigger>Menu</button><button class="is-close" type="button" data-close>Close</button></span>
-      <span class="wordmark">Meridian</span></header>
-  </div>
-</section>
-
-<!-- 4 -->
-<section class="spec" data-nav="side-push">
-  <div class="spec__head"><span class="spec__n">04</span><h2 class="spec__name">Right side drawer</h2>
-    <span class="spec__src">measured on <a href="https://inversa.com/">inversa.com</a></span></div>
-  <p class="spec__note">The page moves exactly half the viewport and the drawer occupies the half it vacates, so the
-  menu reads as having been underneath all along. The 237ms of dead air before anything moves is measured,
-  and kept — removing it changes the pattern.</p>
-  <ul class="spec__facts">
-    <li>page <b>−720px</b> = <b>50vw</b></li><li><b>552ms</b></li><li>delay <b>237ms</b></li>
-    <li>fitted <b>cubic-bezier(.6,.2,.38,.78)</b> rms .0096</li>
-    <li>lock: <b>html + body hidden, body fixed</b></li>
-  </ul>
-  <div class="stage">
-    <div class="panel">
-      <ul class="menu-list"><li><a href="#" data-close>Origin</a></li><li><a href="#" data-close>Team</a></li><li><a href="#" data-close>Partners</a></li><li><a href="#" data-close>Contact</a></li></ul>
-      <div class="drawer-img"></div>
-    </div>
-    <div class="page"><h2>Move faster</h2><p>Detection and response for the species that do not wait for a committee.</p>
-      <div class="page__thumbs"><i></i><i></i><i></i></div></div>
-    <header class="bar"><span class="wordmark">Meridian</span>
-      <button class="burger" type="button" data-trigger aria-label="Toggle menu"><i></i><i></i></button></header>
-  </div>
-</section>
-
-<!-- 5 -->
-<section class="spec" data-nav="bottom-morph">
-  <div class="spec__head"><span class="spec__n">05</span><h2 class="spec__name">Bottom morphing navigation</h2>
-    <span class="spec__src">source not measured</span></div>
-  <p class="spec__warn"><b>Nothing here is measured.</b> flowty.co would not open under automation — a click collapsed
-  its bar, a hover moved it sub-pixel, a coordinate click did nothing. This specimen is the mirror of the two
-  top morphs that were measured: sunday's 286ms and easing, growing upward, with its 70ms scrim offset.
-  Treat the geometry as a placeholder until someone measures the real thing.</p>
-  <ul class="spec__facts"><li>404×56 → 468×330</li><li>width <b>286ms</b> · height <b>317ms</b></li><li>borrowed geometry <i>and</i> easing</li></ul>
-  <div class="stage">
-    <div class="page"><h2>Silence the noise</h2><p>A focus timer that blocks the apps you keep reopening without deciding to.</p>
-      <div class="page__thumbs"><i></i><i></i><i></i></div></div>
-    <div class="scrim"></div>
-    <div class="panel">
-      <div class="bar-row"><button class="burger" type="button" data-trigger aria-label="Toggle menu"><i></i><i></i></button>
-        <a class="cta" href="#">Download</a></div>
-      <div class="bar-body"><ul class="menu-list"><li><a href="#" data-close>Features</a></li><li><a href="#" data-close>Pricing</a></li><li><a href="#" data-close>Changelog</a></li></ul></div>
-    </div>
-    <header class="bar"><span class="wordmark">Meridian</span></header>
-  </div>
-</section>
-
-<!-- 6 -->
-<section class="spec" data-nav="serif">
-  <div class="spec__head"><span class="spec__n">06</span><h2 class="spec__name">Serif side drawer</h2>
-    <span class="spec__src">measured on <a href="https://www.brunellocucinelli.com/en-gb/">brunellocucinelli.com</a> (www, not the pick's shop.*)</span></div>
-  <p class="spec__warn">The pick's own URL, <code>shop.brunellocucinelli.com/en-gb/ai</code>, returns Access Denied to
-  automation. These numbers are www's full-bleed menu, which is the same design system but not the same menu.
-  The 171ms is worth carrying; the narrow-drawer geometry of the original is unmeasured.</p>
-  <ul class="spec__facts">
-    <li>left <b>−1440 → 0</b></li><li><b>171ms</b> — fastest of the ten by 90ms</li>
-    <li><b>no scrim</b></li><li>lock: <b>body only</b></li>
-  </ul>
-  <div class="stage">
-    <div class="page"><h2>Made slowly</h2><p>Cashmere from Solomeo, where the factory keeps a library and closes for lunch.</p>
-      <div class="page__thumbs"><i></i><i></i><i></i></div></div>
-    <div class="panel">
-      <ul class="menu-list"><li><a href="#" data-close>Women</a></li><li><a href="#" data-close>Men</a></li><li><a href="#" data-close>Eyewear</a></li><li><a href="#" data-close>Gifts</a></li><li><a href="#" data-close>Stores</a></li></ul>
-      <div class="serif-img"></div>
-    </div>
-    <header class="bar"><button class="burger" type="button" data-trigger aria-label="Open menu"><i></i><i></i></button>
-      <span class="wordmark">Meridian</span><span></span></header>
-  </div>
-</section>
-
-<!-- 7 -->
-<section class="spec" data-nav="diagonal">
-  <div class="spec__head"><span class="spec__n">07</span><h2 class="spec__name">Diagonal full screen</h2>
-    <span class="spec__src">measured on <a href="https://www.exoape.com/">exoape.com</a> at 420×880</span></div>
-  <p class="spec__note">Three things at once: down half a viewport, 7° of rotation, and a scale <em>up</em> to 1.3.
-  Every other page-moving nav here shrinks the page. Enlarging it is why this reads as the page falling past you
-  rather than retreating behind the menu.</p>
-  <ul class="spec__facts">
-    <li>translateY <b>50% of height</b></li><li>rotate <b>7°</b></li><li>scale <b>1.3</b></li>
-    <li><b>650ms</b></li><li>fitted <b>cubic-bezier(.4,.15,.05,.77)</b> rms .0063</li>
-    <li>icon grows <b>96→140px</b> over <b>886ms</b></li>
-  </ul>
-  <div class="stage">
-    <div class="panel">
-      <ul class="menu-list"><li><a href="#" data-close>Work</a></li><li><a href="#" data-close>Studio</a></li><li><a href="#" data-close>News</a></li><li><a href="#" data-close>Contact</a></li></ul>
-      <div class="diag-img"></div>
-    </div>
-    <div class="page"><h2>Digital design experience</h2><p>Experiences for brands where people live, work and unwind.</p>
-      <div class="page__thumbs"><i></i><i></i><i></i></div></div>
-    <button class="close" type="button" data-close>Close ✕</button>
-    <header class="bar"><span class="wordmark">Meridian</span>
-      <button class="burger" type="button" data-trigger aria-label="Open menu"><i></i><i></i></button></header>
-  </div>
-</section>
-
-<!-- 8 -->
-<section class="spec" data-nav="pill-morph">
-  <div class="spec__head"><span class="spec__n">08</span><h2 class="spec__name">Minimal top morph</h2>
-    <span class="spec__src">measured on <a href="https://fourmula.ai/">fourmula.ai</a></span></div>
-  <p class="spec__note">A dark control pill sits in the header; the menu is a light sheet that starts at exactly the
-  pill's size and position, hidden behind it, then grows down out of it. That is why nothing shows while shut — not
-  clipping, but the sheet being the same 200×36 box as the thing covering it. It expands about its own centre and
-  rises 17px, and its content is pushed down 83px rather than faded in. Four labelled groups fill the 519px. The only
-  one of the ten that locks nothing and dims nothing.</p>
-  <ul class="spec__facts">
-    <li><b>200×36 → 240×519</b></li><li><b>319ms</b></li><li>rises <b>top 27 → 10</b></li>
-    <li>content pushed <b>83px</b></li><li>bars <b>flat → ±45°</b> in <b>116ms</b></li>
-    <li><b>no scroll lock, no scrim</b></li>
-    <li>sheet <b>rgb(217,217,217)</b> · pill <b>rgb(2,1,8)</b> · page <b>#fff</b></li>
-    <li>fitted <b>cubic-bezier(.1,.27,0,.88)</b> rms .0116</li>
-  </ul>
-  <div class="stage">
-    <div class="page"><h2>Your catalog, re-shot</h2><p>Product photography generated from the samples you already own.</p>
-      <div class="page__thumbs"><i></i><i></i><i></i></div></div>
-    <div class="panel">
-      <div class="pill-inner">
-        <div class="grp grp--1"><div class="grp__label">Menu</div>
-          <ul class="menu-list"><li><a href="#" data-close>Products</a></li><li><a href="#" data-close>Videos</a></li><li><a href="#" data-close>Features</a></li><li><a href="#" data-close>Pricing</a></li></ul>
-          <div class="grp__rule"></div></div>
-        <div class="grp grp--2"><div class="grp__label">Other</div>
-          <ul class="menu-list"><li><a href="#" data-close>Privacy Policy</a></li><li><a href="#" data-close>Terms of Service</a></li><li><a href="#" data-close>Cookie Policy</a></li></ul></div>
-        <div class="grp grp--3"><div class="grp__label">Social media</div>
-          <ul class="menu-list is-row"><li><a href="#" data-close>Instagram</a></li></ul></div>
-        <div class="grp grp--4"><div class="grp__label">Sign in</div></div>
+    <div class="fold-scroll" tabindex="0" aria-label="Kuote page, scroll to fold the header"><div class="fold-doc">
+      <h2>AI for insurance agencies</h2>
+      <p class="hint">Scroll this stage past the first screen.</p>
+      <div class="fold-stats">
+        <div><b>10 hrs</b><span>saved per user, every week</span></div>
+        <div><b>3 min</b><span>per comparison, against 30 by hand</span></div>
+        <div><b>&gt;90%</b><span>of email drafts sent without an edit</span></div>
       </div>
-    </div>
-    <header class="bar"><span class="wordmark">Meridian</span>
-      <button class="ctrl" type="button" data-trigger aria-label="Toggle menu">
-        <span class="burger"><i></i><i></i></span>
-        <span class="ctrl__word" aria-hidden="true"></span>
-      </button></header>
+      <div class="fold-tiles"><i></i><i></i><i></i><i></i></div>
+    </div></div>
+    <header class="fold-bar"><div class="fold-inner">
+      <a class="fold-mark" href="#">Kuote</a>
+      <ul class="fold-links"><li class="mm-item"><button class="mm-trigger " type="button" data-mm-trigger aria-expanded="false">Use cases<svg class="mm-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="mm-panel"><div class="mm-wrap"><div class="mm-card"><div class="mm-intro"><p>Insurance agency workflows for quoting and client service.</p><a class="mm-all" href="#">See all use cases <span aria-hidden="true">→</span></a></div><ul class="mm-list"><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>AI comparative rater</b><span>Prepare portal applications and compare returned carrier quotes.</span></span></a></li><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Commercial insurance quoting software</b><span>Prepare commercial portals and ACORD forms from one file.</span></span></a></li><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Insurance proposal software</b><span>Turn reviewed quote comparisons into branded client proposals.</span></span></a></li><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Insurance agency CSR software</b><span>Find policy answers and prepare client replies in your inbox.</span></span></a></li></ul></div></div></div></li><li class="mm-item"><button class="mm-trigger " type="button" data-mm-trigger aria-expanded="false">Features<svg class="mm-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="mm-panel"><div class="mm-wrap"><div class="mm-card"><div class="mm-intro"><p>Insurance agency automation for applications and quote comparisons.</p><a class="mm-all" href="#">See all features <span aria-hidden="true">→</span></a></div><ul class="mm-list"><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Carrier portal automation</b><span>Fill mapped carrier screens from one client profile.</span></span></a></li><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>ACORD form prefill</b><span>Prefill supported ACORD forms from your client documents.</span></span></a></li><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Quote comparison</b><span>Compare carrier terms and prepare a client proposal.</span></span></a></li><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Carrier portal prefill</b><span>Check prepared fields, their sources and the answers still missing.</span></span></a></li></ul></div></div></div></li><li><a href="#">Blog</a></li></ul>
+      <a class="fold-cta" href="#">Book a demo <span aria-hidden="true">→</span></a>
+    </div></header>
   </div>
 </section>
 
-<!-- 9 -->
-<section class="spec" data-nav="page-drop">
-  <div class="spec__head"><span class="spec__n">09</span><h2 class="spec__name">Page drop navigation</h2>
-    <span class="spec__src">measured on <a href="https://realevate.agency/">realevate.agency</a>, on <code>a.our-selection-btn</code></span></div>
-  <p class="spec__note">The site has two navigations and this is the second one — its burger opens an ordinary panel.
-  The live page becomes a card a little over a third of its size and parks near the bottom while the cards rise to
-  meet it, both starting in the same frame, so they pass each other. Only 35% of the distance is covered at the
-  halfway mark; the rest arrives in a hurry.</p>
+<!-- 02 -->
+<section class="spec" data-nav="fold" data-brand="folkfold" data-mm-in="150" data-mm-out="180">
+  <div class="spec__head"><span class="spec__n">02</span><h2 class="spec__name">Scroll-fold bar, square</h2>
+    <span class="spec__src">shipped on <a href="https://folkfold.com/">folkfold.com</a> · ported from Kuote</span>
+    <button class="spec__btn" type="button" data-fold-jump>Scroll to fold</button></div>
+  <p class="spec__note">The same fold with a different brand's rules: Folkfold has no rounded edges, so the pill
+  becomes an 820px rectangle, the button stays a rectangle, and the cast is tinted blue. One mechanism, two brands,
+  and nothing but the values changed. Use cases and Features each open a mega menu on hover, square like everything else here.</p>
+  <p class="spec__warn"><b>Shipped with a defect, shown here as shipped.</b> At rest this bar has no
+  <code>max-width</code>, and a browser cannot animate from <code>none</code>. Recorded on the live site: the width
+  jumps 1440 → 820 in a single frame while the height and top offset ease over 380ms. Kuote does not have this
+  because its bar rests at 1280px. Fix on the site: give the resting bar a real <code>max-width</code>.</p>
+  <p class="spec__warn">The mega menu is a bench addition. The live site has plain links for Use cases and Features. Its timing is the house menu from 03 (150ms in, 180ms out, 200ms fade); its names and descriptions are the site's own.</p>
   <ul class="spec__facts">
-    <li><b>1440×900 → 641×401</b> (scale <b>.445</b>)</li><li>drops to <b>top 711</b></li>
-    <li><b>656ms</b></li><li>cards rise <b>675px</b> over <b>564ms</b></li>
-    <li><b>filter rides transform</b> — the page blurs</li>
-    <li>declared <b>cubic-bezier(.18,.13,0,.99)</b></li>
+    <li><b>1440×64 → 820×52</b></li><li>width <b>cuts, 1 frame</b></li><li>height, top <b>380ms</b></li>
+    <li>radius <b>0 → 0</b></li><li>folds past <b>420px</b>, unfolds under <b>360px</b></li>
+    <li>glass <b>rgba(252,251,248,.6)</b> + blur <b>12</b></li><li>edge <b>rgba(231,228,219,.9)</b></li>
+    <li>cast <b>rgba(20,22,55,.22)</b></li>
   </ul>
   <div class="stage">
-    <div class="panel">
-      <a class="drop-card" href="#" data-close>By The Sea</a><a class="drop-card" href="#" data-close>Evergreen</a>
-      <a class="drop-card" href="#" data-close>Urban Living</a><a class="drop-card" href="#" data-close>Rare Gems</a>
-    </div>
-    <div class="page"><h2>Elevating life</h2><p>Exceptional property in Cyprus, Montenegro and Georgia. From €100,000.</p>
-      <div class="page__thumbs"><i></i><i></i><i></i></div></div>
-    <header class="bar"><span class="wordmark">Meridian</span>
-      <button class="burger" type="button" data-trigger aria-label="Open selection"><i></i><i></i></button></header>
+    <div class="fold-scroll" tabindex="0" aria-label="Folkfold page, scroll to fold the header"><div class="fold-doc">
+      <h2>Value creation plan software for private equity</h2>
+      <p class="hint">Scroll this stage past the first screen.</p>
+      <div class="fold-stats">
+        <div><b>Spans and layers.</b><span>Step 01 · Structure</span></div>
+      </div>
+      <div class="fold-tiles"><i></i><i></i><i></i><i></i></div>
+    </div></div>
+    <header class="fold-bar"><div class="fold-inner">
+      <a class="fold-mark" href="#">Folkfold</a>
+      <ul class="fold-links"><li class="mm-item"><button class="mm-trigger " type="button" data-mm-trigger aria-expanded="false">Use cases<svg class="mm-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="mm-panel"><div class="mm-wrap"><div class="mm-card"><div class="mm-intro"><p>Private equity workforce analysis use cases</p><a class="mm-all" href="#">See all use cases <span aria-hidden="true">→</span></a></div><ul class="mm-list"><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>EBITDA improvement</b><span>Size the workforce savings behind your EBITDA target.</span></span></a></li><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Private equity value creation</b><span>Build the workforce part of your value creation plan.</span></span></a></li><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Human capital due diligence</b><span>Assess the target’s workforce costs and structure.</span></span></a></li><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Org design</b><span>Model changes to reporting lines, roles and locations.</span></span></a></li></ul></div></div></div></li><li class="mm-item"><button class="mm-trigger " type="button" data-mm-trigger aria-expanded="false">Features<svg class="mm-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="mm-panel"><div class="mm-wrap"><div class="mm-card"><div class="mm-intro"><p>Workforce analysis features for private equity</p><a class="mm-all" href="#">See all features <span aria-hidden="true">→</span></a></div><ul class="mm-list"><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Job architecture</b><span>Map inconsistent job titles to a common set of roles and tasks.</span></span></a></li><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Spans and layers</b><span>Find narrow management spans and extra reporting layers.</span></span></a></li><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Compensation benchmarking</b><span>Compare pay against competitors by role and country.</span></span></a></li><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Span of control</b><span>See how many people report to each manager.</span></span></a></li></ul></div></div></div></li><li><a href="#">Blog</a></li><li><a href="#">Contact</a></li></ul>
+      <a class="fold-cta" href="#">Book a demo</a>
+    </div></header>
   </div>
 </section>
 
-<!-- 10 -->
-<section class="spec" data-nav="push-down">
-  <div class="spec__head"><span class="spec__n">10</span><h2 class="spec__name">Push-down drawer</h2>
-    <span class="spec__src">measured on <a href="https://www.cominvi.com.mx/">cominvi.com.mx</a></span></div>
-  <p class="spec__note">The page is pushed down 470px and shrunk to 0.9556 from its top centre, and it takes a 16px
-  radius it does not have when closed. The dark behind it is the body's own background, revealed rather than
-  painted. Shrinking a page without rounding it reads as a bug; the radius is what sells it as a card.</p>
+<!-- 03 -->
+<section class="spec" data-nav="mega" data-brand="whailpay">
+  <div class="spec__head"><span class="spec__n">03</span><h2 class="spec__name">Hover mega menu, split trigger</h2>
+    <span class="spec__src">shipped on <a href="https://www.whailpay.com/">whailpay.com</a> · <code>desktop-nav.tsx</code></span></div>
+  <p class="spec__note">Rest the pointer on Features. It waits 150ms before it opens, so crossing the header on the way
+  to something else does not flash a menu, and it waits 180ms before it closes, so a slow diagonal to the card does not
+  lose it. The trigger is two controls: the word is a link to the Features page, the arrow opens the menu. Clicking the
+  arrow pins it open. The card hangs from the left, under the logo, and closing has no animation at all. The site has
+  two menus; this is the Features one.</p>
   <ul class="spec__facts">
-    <li>scale <b>1 → 0.9556</b></li><li>origin <b>50% 0</b></li><li>pushed <b>470px</b></li>
-    <li>radius <b>0 → 16px</b></li><li><b>758ms</b></li>
-    <li>declared <b>cubic-bezier(.5,0,0,1)</b>, measured agrees</li><li><b>no scroll lock</b></li>
+    <li>opens after <b>150ms</b></li><li>closes after <b>180ms</b></li>
+    <li>fade + drop <b>4px</b> in <b>200ms</b> <b>cubic-bezier(0,0,.2,1)</b></li><li>close <b>0ms</b></li>
+    <li>card <b>896×554</b>, <b>8px</b> under the bar</li><li>intro column <b>272</b></li>
+    <li>rows <b>287×88</b>, radius <b>10</b></li><li>card radius <b>12</b></li>
+    <li>arrow turns <b>180°</b> in <b>200ms</b></li>
   </ul>
   <div class="stage">
-    <div class="panel">
-      <a href="#" data-close>Our Services</a><a href="#" data-close>Technology</a><a href="#" data-close>Safety</a>
-      <a href="#" data-close>About us</a><a href="#" data-close>Blog</a><a href="#" data-close>Join the Team</a>
+    <div class="mega-page"><h2>Virtual card for AI agents</h2></div>
+    <header class="mega-bar"><div class="mega-inner">
+      <a class="mega-mark" href="#">Wh<em>AI</em>lPay</a>
+      <nav class="mega-nav" aria-label="WhailPay navigation"><ul>
+        <li class="mega-item">
+          <span class="mega-split"><a class="mega-link" href="#" data-close>Features</a>
+            <button type="button" data-mega-trigger aria-label="Features menu"><svg class="mega-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></span>
+          <div class="mega-panel"><div class="mega-wrap"><div class="mega-card">
+            <div class="mega-intro"><p>What you control when an AI agent pays, and how each control works.</p>
+              <a class="mega-all" href="#" data-close>See All Features <span aria-hidden="true">→</span></a></div>
+            <div class="mega-groups">
+              <div class="mega-group"><p class="mega-label">Controls and Checkout</p>
+                <a class="mega-row" href="#" data-close><span class="mega-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>AI Agent Spending Limits</b><span>Hard caps per merchant, enforced at the network</span></span></a>
+                <a class="mega-row" href="#" data-close><span class="mega-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Passkey Approval</b><span>Approve each agent purchase with Face ID</span></span></a>
+                <a class="mega-row" href="#" data-close><span class="mega-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>AI Agent Voice Approval</b><span>Say yes to a purchase by speaking</span></span></a>
+                <a class="mega-row" href="#" data-close><span class="mega-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Agentic Checkout</b><span>Checkouts that complete, with no merchant setup</span></span></a>
+                <a class="mega-row" href="#" data-close><span class="mega-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>White-Label Card Vault</b><span>A card vault under your own brand</span></span></a>
+              </div>
+              <div class="mega-group"><p class="mega-label">Cards for AI Agents</p>
+                <a class="mega-row" href="#" data-close><span class="mega-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>AI Agent Credit Card</b><span>An existing card, or a new virtual card</span></span></a>
+                <a class="mega-row" href="#" data-close><span class="mega-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>AI Agent Debit Card</b><span>Your agent pays with your own debit card</span></span></a>
+                <a class="mega-row" href="#" data-close><span class="mega-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>AI Agent Credit Card Rewards</b><span>Keep your points when an agent pays</span></span></a>
+                <a class="mega-row" href="#" data-close><span class="mega-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>One-Time Virtual Card for Agents</b><span>A single-use Visa that closes after one charge</span></span></a>
+                <a class="mega-row" href="#" data-close><span class="mega-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Virtual Prepaid Credit Card for Agents</b><span>A funded Visa that spends only what you load</span></span></a>
+              </div>
+            </div>
+          </div></div></div>
+        </li>
+        <li><a class="mega-link" href="#">Use Cases</a></li>
+        <li><a class="mega-link" href="#">For Companies</a></li>
+        <li><a class="mega-link" href="#">Blog</a></li>
+      </ul></nav>
+      <a class="mega-cta" href="#">Contact Us for Early Access</a>
+    </div></header>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="spec" data-nav="mega" data-brand="vesper">
+  <div class="spec__head"><span class="spec__n">04</span><h2 class="spec__name">Hover mega menu, single trigger</h2>
+    <span class="spec__src">shipped on <a href="https://macremote-lime.vercel.app/">Vesper</a> · the launch template's default</span></div>
+  <p class="spec__note">The same menu as 03 with the template's original trigger: one button, so the word Features
+  opens the menu and links nowhere. The navigation sits in the middle of the bar, so the card centres under it instead
+  of hanging left. Dark ground, pill shapes, and one group of links in two columns. Same 150ms in, 180ms out, 200ms
+  fade.</p>
+  <ul class="spec__facts">
+    <li>opens after <b>150ms</b></li><li>closes after <b>180ms</b></li>
+    <li>fade + drop <b>4px</b> in <b>200ms</b></li><li>close <b>0ms</b></li>
+    <li>card <b>1024×318</b>, centred, <b>8px</b> under the bar</li><li>intro column <b>272</b></li>
+    <li>rows <b>357×68</b>, radius <b>16.8</b></li><li>card radius <b>21.6</b></li>
+    <li>bar <b>rgb(11,12,22)</b> at <b>75%</b> + blur <b>24</b></li>
+  </ul>
+  <div class="stage">
+    <div class="mega-page"><h2>Remote desktop for AI agents on Mac</h2></div>
+    <header class="mega-bar"><div class="mega-inner">
+      <a class="mega-mark" href="#"><i></i>Vesper</a>
+      <nav class="mega-nav" aria-label="Vesper navigation"><ul>
+        <li class="mega-item">
+          <button class="mega-link" type="button" data-mega-trigger>Features
+            <svg class="mega-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+          <div class="mega-panel"><div class="mega-wrap"><div class="mega-card">
+            <div class="mega-intro"><p>See your Mac, control it by touch, and keep an eye on your agents.</p>
+              <a class="mega-all" href="#" data-close>See all features <span aria-hidden="true">→</span></a></div>
+            <div class="mega-groups"><div class="mega-group">
+              <a class="mega-row" href="#" data-close><span class="mega-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>iPhone as a trackpad</b><span>Slide, tap and scroll by touch</span></span></a>
+              <a class="mega-row" href="#" data-close><span class="mega-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Sharp text when you zoom</b><span>Zoom in to read the small print</span></span></a>
+              <a class="mega-row" href="#" data-close><span class="mega-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Unlock with Face ID</b><span>Open your locked Mac with a look</span></span></a>
+              <a class="mega-row" href="#" data-close><span class="mega-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Copy and paste</b><span>Move text between your devices</span></span></a>
+              <a class="mega-row" href="#" data-close><span class="mega-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Fit to iPhone</b><span>A desktop shaped like your phone</span></span></a>
+              <a class="mega-row" href="#" data-close><span class="mega-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>AI agents</b><span>See when one needs your answer</span></span></a>
+              <a class="mega-row" href="#" data-close><span class="mega-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Terminal on iPhone</b><span>Your Mac’s terminal, easy to read</span></span></a>
+              <a class="mega-row" href="#" data-close><span class="mega-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Private connection</b><span>Encrypted between your devices</span></span></a>
+            </div></div>
+          </div></div></div>
+        </li>
+        <li><a class="mega-link" href="#">Use cases</a></li>
+        <li><a class="mega-link" href="#">Pricing</a></li>
+        <li><a class="mega-link" href="#">Blog</a></li>
+      </ul></nav>
+      <a class="mega-cta" href="#">Download</a>
+    </div></header>
+  </div>
+</section>
+
+<div class="house-head" id="supply">
+  <h2>nav.supply patterns</h2>
+  <p>Five patterns rebuilt from <a href="https://nav.supply/">nav.supply</a>, Benjamin den Boer's free set of Framer
+  navigations, each recorded frame by frame. They are dressed with what our sites carry: Features, Use cases, Blog and
+  one call to action. Feature and use-case names are placeholders, and the black-and-grey look is the demos' own.
+  Left out: the six that put a desktop site's links behind a button, the nested dropdown, and three that were on this
+  bench and removed on 22 Dec 2026 (the grouped phone list, expand at top, and the side-scroll row).</p>
+</div>
+
+<!-- 05 -->
+<section class="spec" data-ns data-nav="ns-mega" data-variant="grow">
+  <div class="spec__head"><span class="spec__n">05</span><h2 class="spec__name">Hover mega menu, grow-in</h2>
+    <span class="spec__src">entrance from <a href="https://navs-dropdowns.framer.wiki/">nav.supply · Dropdowns Simple</a>, layout from 04</span></div>
+  <p class="spec__note">The mega menu from 03 and 04 with a different way of arriving. There is no waiting: the card starts
+  the frame the pointer reaches Features. It grows from 95% while it fades in, and the fade takes twice as long as the
+  growth, so it reads as quick without popping. It also fades out, where 03 and 04 cut shut. Slide from Features to
+  Use cases and the two cards cross-fade.</p>
+  <ul class="spec__facts"><li>scale <b>.95 → 1</b> in <b>~145ms</b></li><li>fade <b>292ms</b>, in and out</li>
+    <li>starts <b>13–23ms</b> after hover</li><li><b>18px</b> under a <b>64px</b> bar</li>
+    <li>card <b>1024</b> wide, intro column <b>272</b></li><li>card radius <b>20</b>, rows <b>15</b>, tile <b>7</b></li>
+    <li>card <b>#111</b> on <b>#000</b></li></ul>
+  <p class="spec__warn">The demo this entrance was measured on opens a small 150px panel. Carrying it to a card seven
+  times wider is ours: at this size the 5% growth moves each edge about 25px, which was not tested on a real site.</p>
+  <div class="stage"><div class="ns-ground"><div class="ns-shapes"><i></i><i></i><i></i></div></div>
+    <header class="ns-bar"><a class="ns-logo" href="#"><i></i>Framer</a>
+      <ul class="ns-links"><li class="mm-item"><button class="mm-trigger ns-link" type="button" data-mm-trigger aria-expanded="false">Features<svg class="mm-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="mm-panel"><div class="mm-wrap"><div class="mm-card"><div class="mm-intro"><p>A sentence on what the product does, written for someone who has not seen it.</p><a class="mm-all" href="#">See all features <span aria-hidden="true">→</span></a></div><ul class="mm-list"><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Feature 1</b><span>One line on what feature 1 does for the reader.</span></span></a></li><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Feature 2</b><span>One line on what feature 2 does for the reader.</span></span></a></li><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Feature 3</b><span>One line on what feature 3 does for the reader.</span></span></a></li><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Feature 4</b><span>One line on what feature 4 does for the reader.</span></span></a></li></ul></div></div></div></li><li class="mm-item"><button class="mm-trigger ns-link" type="button" data-mm-trigger aria-expanded="false">Use cases<svg class="mm-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="mm-panel"><div class="mm-wrap"><div class="mm-card"><div class="mm-intro"><p>A sentence on who uses it and for which jobs.</p><a class="mm-all" href="#">See all use cases <span aria-hidden="true">→</span></a></div><ul class="mm-list"><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Use case 1</b><span>One line on what use case 1 does for the reader.</span></span></a></li><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Use case 2</b><span>One line on what use case 2 does for the reader.</span></span></a></li><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Use case 3</b><span>One line on what use case 3 does for the reader.</span></span></a></li><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Use case 4</b><span>One line on what use case 4 does for the reader.</span></span></a></li></ul></div></div></div></li><li><a class="ns-link" href="#">Blog</a></li></ul><a class="ns-cta" href="#">Book a demo</a></header>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="spec spec--phone" data-ns data-nav="ns-phone" data-variant="accordion">
+  <div class="spec__head"><span class="spec__n">06</span><h2 class="spec__name">Phone menu, accordion</h2>
+    <span class="spec__src">rebuilt from <a href="https://navs-dropdown-accordion.framer.wiki/">nav.supply · Dropdowns to Accordion</a></span></div>
+  <p class="spec__note">The phone form of the mega menu. The bar itself grows to fill the screen, so there is no
+  separate drawer and no dimmed page. Features and Use cases are one row each; tapping a row opens it in place and
+  pushes Blog down. Best when the use-case list is long, because the menu stays one screen tall until asked.</p>
+  <ul class="spec__facts"><li>bar <b>64 → full height</b> in <b>800ms</b></li><li><b>cubic-bezier(.25,1,.25,1)</b></li><li>links fade in <b>183ms</b>, <b>50ms</b> late</li><li>rows <b>56</b> tall, hairline <b>#222</b></li><li>a group of three opens <b>+137px</b> in <b>384ms</b></li><li>sub-links <b>32.5</b> apart</li></ul>
+  <div class="phone"><div class="stage">
+    <div class="ph-status"><b>9:41</b><i></i></div><div class="ph-island"></div>
+    <div class="ph-view"><div class="ns-ground"><div class="ns-shapes"><i></i><i></i><i></i></div></div>
+      <nav class="nsm-nav"><div class="nsm-top"><a class="ns-logo" href="#"><i></i>Framer</a><button class="nsm-burger" type="button" data-trigger aria-label="Open menu"><i></i><i></i></button></div>
+        <div class="nsm-body"><div class="nsm-acc"><button class="nsm-row" type="button" data-acc aria-expanded="false">Features<svg class="ns-chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></button><div class="nsm-sub"><div><ul><li><a href="#"><i class="sq"></i>Feature 1</a></li><li><a href="#"><i class="ci"></i>Feature 2</a></li><li><a href="#"><i class="tr"></i>Feature 3</a></li></ul></div></div></div><div class="nsm-acc"><button class="nsm-row" type="button" data-acc aria-expanded="false">Use cases<svg class="ns-chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></button><div class="nsm-sub"><div><ul><li><a href="#"><i class="sq"></i>Use case 1</a></li><li><a href="#"><i class="ci"></i>Use case 2</a></li><li><a href="#"><i class="tr"></i>Use case 3</a></li><li><a href="#"><i class="sq"></i>Use case 4</a></li></ul></div></div></div><a class="nsm-row" href="#">Blog</a><a class="nsm-cta" href="#">Book a demo</a></div></nav>
     </div>
-    <div class="page"><h2>Underground, on time</h2><p>Contract mining for operators who measure a shift in metres, not hours.</p>
-      <div class="page__thumbs"><i></i><i></i><i></i></div></div>
-    <header class="bar"><span class="wordmark">Meridian</span>
-      <button class="burger" type="button" data-trigger aria-label="Open menu"><i></i><i></i></button></header>
+    <div class="ph-home"></div>
+  </div></div>
+</section>
+
+<!-- 07 -->
+<section class="spec spec--phone" data-ns data-nav="ns-phone" data-variant="media">
+  <div class="spec__head"><span class="spec__n">07</span><h2 class="spec__name">Phone menu with pictures</h2>
+    <span class="spec__src">rebuilt from <a href="https://navs-mobile.framer.wiki/">nav.supply · Mobile Menu</a></span></div>
+  <p class="spec__note">Three large links, then picture cards: one wide and two small. The cards turn the bottom half of
+  the menu into a place to feature something, such as the newest blog post or the two use cases that sell best.
+  Everything fades in together, slower than the list menus.</p>
+  <ul class="spec__facts"><li>bar <b>64 → full height</b> in <b>800ms</b></li><li>content fades <b>441ms</b></li><li>links <b>24px / 600</b>, <b>41</b> apart</li><li>cards <b>350×219</b> and <b>170×106</b>, radius <b>10</b></li><li><b>10px</b> between cards</li></ul>
+  <div class="phone"><div class="stage">
+    <div class="ph-status"><b>9:41</b><i></i></div><div class="ph-island"></div>
+    <div class="ph-view"><div class="ns-ground"><div class="ns-shapes"><i></i><i></i><i></i></div></div>
+      <nav class="nsm-nav"><div class="nsm-top"><a class="ns-logo" href="#" aria-label="Home"><i></i></a><button class="nsm-burger" type="button" data-trigger aria-label="Open menu"><i></i><i></i></button></div>
+        <div class="nsm-body"><ul class="nsm-big"><li><a href="#">Features</a></li><li><a href="#">Use cases</a></li><li><a href="#">Blog</a></li></ul>
+          <div class="nsm-cards"><span>newest blog post · 350×219</span><span>use case · 170×106</span><span>use case · 170×106</span></div><a class="nsm-cta" href="#">Book a demo</a></div></nav>
+    </div>
+    <div class="ph-home"></div>
+  </div></div>
+</section>
+
+<!-- 08 -->
+<section class="spec spec--phone" data-ns data-nav="ns-phone" data-variant="stagger">
+  <div class="spec__head"><span class="spec__n">08</span><h2 class="spec__name">Phone menu, staggered</h2>
+    <span class="spec__src">rebuilt from <a href="https://navs-fade.framer.wiki/">nav.supply · Mobile Menu: Transitions</a></span></div>
+  <p class="spec__note">The showiest phone menu, and still a plain list. The screen cuts to black at once, then each link
+  slides in 20px from the right, 50ms after the one above it, with the button last. On the way out they leave in
+  reverse. With only three links and a button the whole entrance is over in about 0.8 seconds.</p>
+  <ul class="spec__facts"><li>screen cuts in <b>1 frame</b></li><li>each link slides <b>20px</b> in <b>525ms</b></li><li>fade <b>442ms</b>, <b>33ms</b> behind the slide</li><li><b>50ms</b> between links</li><li>first link at <b>+127ms</b></li><li>closes in <b>reverse order</b></li><li>links <b>40px / 600</b>, <b>52</b> apart</li></ul>
+  <p class="spec__warn">On the demo the bar's height snaps back the moment the menu closes, which nothing shows on a
+  black page. Here the black is held for one second so the links can be seen leaving.</p>
+  <div class="phone"><div class="stage">
+    <div class="ph-status"><b>9:41</b><i></i></div><div class="ph-island"></div>
+    <div class="ph-view"><div class="ns-ground"><div class="ns-shapes"><i></i><i></i><i></i></div></div>
+      <nav class="nsm-nav"><div class="nsm-top"><a class="ns-logo" href="#" aria-label="Home"><i></i></a><button class="nsm-burger" type="button" data-trigger aria-label="Open menu"><i></i><i></i></button></div>
+        <div class="nsm-body" style="--n:4"><a class="nsm-st big" style="--i:0" href="#">Features</a><a class="nsm-st big" style="--i:1" href="#">Use cases</a><a class="nsm-st big" style="--i:2" href="#">Blog</a><span class="nsm-st rule" style="--i:3"></span><a class="nsm-st nsm-cta" style="--i:4" href="#">Book a demo</a></div></nav>
+    </div>
+    <div class="ph-home"></div>
+  </div></div>
+</section>
+
+<!-- 09 -->
+<section class="spec" data-ns data-nav="ns-hide">
+  <div class="spec__head"><span class="spec__n">09</span><h2 class="spec__name">Hide on scroll down, return on scroll up</h2>
+    <span class="spec__src">rebuilt from <a href="https://navs-scroll-direction.framer.wiki/">nav.supply · Appear On Scroll</a></span></div>
+  <p class="spec__note">Scroll inside the stage. Going down, the bar slides away and the page gets the whole screen. The
+  moment the reader scrolls back up, even a little, it returns with the button. The trigger is the direction of
+  travel, not a position on the page, so the call to action is never more than a flick away on a long blog post or
+  landing page. Features and Use cases open a mega menu on hover, with the grow-in entrance from 05.</p>
+  <ul class="spec__facts"><li>bar <b>64px</b> slides <b>−64</b></li><li><b>~315ms</b></li><li>fitted <b>cubic-bezier(.33,.4,.23,1.05)</b> rms .01</li><li>starts <b>34–74ms</b> after the scroll turns</li><li>links <b>18px / 400</b>, beside the logo</li></ul>
+  <div class="stage">
+    <div class="ns-scroll" tabindex="0" aria-label="Page, scroll down then up"><div class="ns-doc"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <header class="ns-bar"><a class="ns-logo" href="#" aria-label="Home"><i></i></a>
+      <ul class="ns-links"><li class="mm-item"><button class="mm-trigger ns-link" type="button" data-mm-trigger aria-expanded="false">Features<svg class="mm-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="mm-panel"><div class="mm-wrap"><div class="mm-card"><div class="mm-intro"><p>A sentence on what the product does, written for someone who has not seen it.</p><a class="mm-all" href="#">See all features <span aria-hidden="true">→</span></a></div><ul class="mm-list"><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Feature 1</b><span>One line on what feature 1 does for the reader.</span></span></a></li><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Feature 2</b><span>One line on what feature 2 does for the reader.</span></span></a></li><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Feature 3</b><span>One line on what feature 3 does for the reader.</span></span></a></li><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Feature 4</b><span>One line on what feature 4 does for the reader.</span></span></a></li></ul></div></div></div></li><li class="mm-item"><button class="mm-trigger ns-link" type="button" data-mm-trigger aria-expanded="false">Use cases<svg class="mm-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="mm-panel"><div class="mm-wrap"><div class="mm-card"><div class="mm-intro"><p>A sentence on who uses it and for which jobs.</p><a class="mm-all" href="#">See all use cases <span aria-hidden="true">→</span></a></div><ul class="mm-list"><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Use case 1</b><span>One line on what use case 1 does for the reader.</span></span></a></li><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Use case 2</b><span>One line on what use case 2 does for the reader.</span></span></a></li><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Use case 3</b><span>One line on what use case 3 does for the reader.</span></span></a></li><li><a href="#"><span class="mm-tile"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3"/></svg></span><span><b>Use case 4</b><span>One line on what use case 4 does for the reader.</span></span></a></li></ul></div></div></div></li><li><a class="ns-link" href="#">Blog</a></li></ul><a class="ns-cta" href="#">Book a demo</a></header>
+    <span class="ns-hint">Scroll down, then back up</span>
   </div>
 </section>
 
@@ -916,28 +954,37 @@ code { font-family: inherit; letter-spacing: 0; }
 
 <section class="prov">
   <h2>Where these numbers came from</h2>
-  <p>One row per decision. Anything without a source row is the bench's own chrome, which deliberately
-  carries no client's values — the mechanisms are the only measured thing here.</p>
+  <p>One row per decision. Anything without a source row is the bench's own chrome. Every nav.supply row was
+  recorded on 22 Dec 2026 from the demo at <code>navs-&lt;name&gt;.framer.wiki</code>, per frame, in a headless browser.</p>
   <table>
     <thead><tr><th>Number</th><th>Value</th><th>Source</th></tr></thead>
     <tbody>
-      <tr><td>Morph scrim, fill and duration</td><td>rgba(113,111,106,.75), 494ms</td><td>primeasialeather.com, recorded frames</td></tr>
-      <tr><td>Morph content hold</td><td>+840ms start, 428ms, 48px rise</td><td>primeasialeather.com</td></tr>
-      <tr><td>Top-morph pill geometry</td><td>330×60 → 720×352</td><td>sunday.ai</td></tr>
-      <tr><td>Top-morph overshoot</td><td>1.026 width / 1.051 height</td><td>sunday.ai; easing fitted at rms 0.0138</td></tr>
-      <tr><td>Scrim lag</td><td>70ms after the panel, 205ms</td><td>sunday.ai</td></tr>
-      <tr><td>Layer cascade</td><td>722px ×5; 139–189ms starts; 478–904ms runs</td><td>jobyaviation.com</td></tr>
-      <tr><td>Layer easing</td><td>cubic-bezier(.65,0,.35,1)</td><td>jobyaviation.com declared it; measured curve agrees</td></tr>
-      <tr><td>Side-push distance and delay</td><td>−720px (50vw), 552ms, 237ms delay</td><td>inversa.com</td></tr>
-      <tr><td>Serif drawer speed</td><td>171ms, full-bleed, no scrim</td><td>brunellocucinelli.com (www — the pick's shop.* refuses automation)</td></tr>
-      <tr><td>Diagonal transform</td><td>translateY 50%, rotate 7°, scale 1.3, 650ms</td><td>exoape.com at 420×880</td></tr>
-      <tr><td>Pill morph</td><td>200×36 → 240×519, top 27 → 10, 319ms, no overshoot</td><td>fourmula.ai</td></tr>
-      <tr><td>Burger start angle</td><td>±14.33° → ±45° in 116ms</td><td>fourmula.ai</td></tr>
-      <tr><td>Page drop</td><td>scale .445, top 711, 656ms, blur rides transform</td><td>realevate.agency, a.our-selection-btn</td></tr>
-      <tr><td>Drop card rise</td><td>675px over 564ms, same frame as the page</td><td>realevate.agency</td></tr>
-      <tr><td>Push-down scale and radius</td><td>0.9556 from 50% 0, 470px, radius 16px, 758ms</td><td>cominvi.com.mx</td></tr>
-      <tr><td>Bottom morph, everything</td><td>404×56 → 468×330, 286/317ms</td><td><b>No source.</b> flowty.co would not open; borrowed from sunday's measured morph</td></tr>
-      <tr><td>Layer colours, all mock content, bench chrome</td><td>—</td><td>Not measured. Chosen for this bench, carried from nowhere</td></tr>
+      <tr><td>Scroll-fold geometry, Kuote</td><td>1280×64 → 680×52, top 10, radius 999, 380ms</td><td>trykuote.com, sampled per frame 22 Dec 2026; matches <code>header-float.css</code></td></tr>
+      <tr><td>Scroll-fold thresholds</td><td>fold past 420px, unfold under 360px</td><td><code>header-float.tsx</code> in the kuote and folkfold repos</td></tr>
+      <tr><td>Scroll-fold glass, Kuote</td><td>rgba(251,250,247,.55), blur 12, edge rgba(255,253,245,.65)</td><td>trykuote.com computed styles</td></tr>
+      <tr><td>Scroll-fold geometry, Folkfold</td><td>1440×64 → 820×52, top 10, radius 0</td><td>folkfold.com, sampled per frame 22 Dec 2026</td></tr>
+      <tr><td>Folkfold width cut</td><td>1440 → 820 between two frames; height and top ease 380ms</td><td>folkfold.com; resting <code>max-width</code> computes to <code>none</code></td></tr>
+      <tr><td>Scroll-fold glass, Folkfold</td><td>rgba(252,251,248,.6), blur 12, edge rgba(231,228,219,.9)</td><td>folkfold.com computed styles</td></tr>
+      <tr><td>Mega menu hover intent</td><td>150ms to open, 180ms to close</td><td><code>desktop-nav.tsx</code> in the whailpay and macremote repos. Declared, not timed</td></tr>
+      <tr><td>Mega menu entrance</td><td>opacity + 4px drop, 200ms, cubic-bezier(0,0,.2,1); no exit</td><td>whailpay.com and Vesper computed styles</td></tr>
+      <tr><td>Mega card, WhailPay</td><td>896×554 at left 80, top 72; intro 272; rows 287×88; radii 12 / 10 / 8</td><td>whailpay.com at 1440 wide</td></tr>
+      <tr><td>Mega card, Vesper</td><td>1024×318 centred, top 72; intro 272; rows 357×68; radii 21.6 / 16.8 / 12</td><td>macremote-lime.vercel.app at 1440 wide</td></tr>
+      <tr><td>House-build colours, type and copy</td><td>—</td><td>Each client's live site. Menu copy is the site's own</td></tr>
+      <tr><td>House-build logos and menu icons</td><td>—</td><td><b>Not reproduced.</b> Logos are set as text and every menu icon is one placeholder glyph</td></tr>
+      <tr><td>Grow-in entrance, source panel</td><td>150 wide (108 tall with three rows) at 18px under a 64px bar, radius 15, #111</td><td>navs-dropdowns, painted boxes at 1440 wide</td></tr>
+      <tr><td>Grow-in entrance, timing</td><td>scale .95 → 1 in 142–150ms, opacity 0 → 1 in 292ms, first frame 13–23ms after hover</td><td>navs-dropdowns and navs-dropdown-accordion, per frame</td></tr>
+      <tr><td>Grow-in entrance, curve</td><td>cubic-bezier(.2,.9,.3,1)</td><td><b>Not a clean fit.</b> The growth is too short to fit (rms .02); an ease-out was chosen to match its fast start</td></tr>
+      <tr><td>Phone menu, growing bar</td><td>64 → 844 in 791–808ms</td><td>navs-dropdown-accordion, navs-dropdowns, navs-mobile at 390×844; fitted cubic-bezier(.25,1,.23,1) rms .001</td></tr>
+      <tr><td>Phone menu, list fade</td><td>183ms, about 50ms after the tap</td><td>navs-dropdown-accordion, navs-dropdowns</td></tr>
+      <tr><td>Accordion group</td><td>56 → 193.5 in 384ms, 1% overshoot; rows 56 tall</td><td>navs-dropdown-accordion. Rebuilt without the overshoot's exact shape</td></tr>
+      <tr><td>Menu with pictures</td><td>links 24/600, 41 apart; content fades 441ms; cards 350×219 and 170×106</td><td>navs-mobile. Card sizes read off the screenshot</td></tr>
+      <tr><td>Staggered menu</td><td>20px slide in 525ms, fade 442ms, 50ms apart, first at +127ms; reverse on close</td><td>navs-fade, per frame; slide fitted cubic-bezier(.25,.5,.13,.97) rms .005</td></tr>
+      <tr><td>Hide on scroll</td><td>64px in 309–324ms, 34–74ms after the direction changes</td><td>navs-scroll-direction, four runs; fitted cubic-bezier(.33,.4,.23,1.05) rms .01</td></tr>
+      <tr><td>Mega menus on 01, 02, 05 and 09</td><td>intro 272 (236 and 250 on the folds), rows with a 40px tile, 4px apart</td><td><b>Bench additions.</b> Layout from the template's menu as measured on 03 and 04. Kuote and Folkfold ship plain links; their menu copy is from each site's Features and Use cases pages</td></tr>
+      <tr><td>Link names and the Book a demo button</td><td>—</td><td><b>Ours, not the demos'.</b> The demos list Product, Resources, Community and end with a plain link</td></tr>
+      <tr><td>Burger to cross</td><td>200ms</td><td><b>Not measured.</b> Chosen for the bench</td></tr>
+      <tr><td>Bar hairline, row hairline, icon grey</td><td>#151515, #222, #333</td><td>Pixel colours from the demo screenshots</td></tr>
+      <tr><td>iPhone frame, status bar, picture placeholders</td><td>—</td><td>Bench chrome. The demos were measured in a bare 390×844 viewport</td></tr>
     </tbody>
   </table>
 </section>
@@ -960,11 +1007,116 @@ code { font-family: inherit; letter-spacing: 0; }
     root.style.setProperty('--speed', speed.value);
     out.textContent = speed.value + '×';
   });
+  /* 01 · 02 — the fold is driven by scroll inside the stage, with the sites' own
+     hysteresis. Thresholds are in design pixels, so they scale with the stage. */
+  document.querySelectorAll('[data-nav="fold"]').forEach(function (spec) {
+    var stage = spec.querySelector('.stage'), sc = spec.querySelector('.fold-scroll'), raf = 0;
+    function unit() { return stage.clientWidth / 1440; }
+    sc.addEventListener('scroll', function () {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function () {
+        var y = sc.scrollTop / unit(), open = spec.hasAttribute('data-open');
+        if (!open && y > 420) spec.setAttribute('data-open', '');
+        else if (open && y < 360) spec.removeAttribute('data-open');
+      });
+    }, { passive: true });
+    spec.querySelector('[data-fold-jump]').addEventListener('click', function () {
+      sc.scrollTo({ top: sc.scrollTop / unit() > 360 ? 0 : 900 * unit(), behavior: 'smooth' });
+    });
+  });
+  /* 03 · 04 — hover intent, as desktop-nav.tsx has it: 150ms before opening,
+     180ms before closing, and a click pins the menu so leaving does not shut it. */
+  document.querySelectorAll('[data-nav="mega"]').forEach(function (spec) {
+    var item = spec.querySelector('.mega-item'), timer = 0, pinned = false;
+    function rate() { return parseFloat(root.style.getPropertyValue('--speed')) || 1; }
+    function show(open, pin) { clearTimeout(timer); pinned = !!pin; spec.toggleAttribute('data-open', open); }
+    item.addEventListener('pointerenter', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      clearTimeout(timer);
+      if (!spec.hasAttribute('data-open')) timer = setTimeout(function () { show(true); }, 150 * rate());
+    });
+    item.addEventListener('pointerleave', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      clearTimeout(timer);
+      if (!pinned) timer = setTimeout(function () { show(false); }, 180 * rate());
+    });
+    spec.querySelector('[data-mega-trigger]').addEventListener('click', function () {
+      // Hover may have just opened it, so a first click keeps it open.
+      if (spec.hasAttribute('data-open') && pinned) show(false); else show(true, true);
+    });
+    document.addEventListener('pointerdown', function (e) {
+      if (spec.hasAttribute('data-open') && !item.contains(e.target)) show(false);
+    });
+  });
+  /* a mock link must not jump the bench back to the top of the page */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('.stage a[href="#"]');
+    if (a) e.preventDefault();
+  });
+  /* the shared mega menu (01, 02, 05, 09). Hover intent comes from the specimen:
+     the house builds wait 150ms to open and 180ms to close, as desktop-nav.tsx does;
+     the nav.supply set opens and closes on the frame, as its demos do. Once one
+     menu is open, moving to its neighbour switches at once. A click pins. */
+  document.querySelectorAll('.spec').forEach(function (spec) {
+    var items = spec.querySelectorAll('.mm-item');
+    if (!items.length) return;
+    var tin = +spec.getAttribute('data-mm-in') || 0, tout = +spec.getAttribute('data-mm-out') || 0, timer = 0, pinned = false;
+    function rate() { return parseFloat(root.style.getPropertyValue('--speed')) || 1; }
+    function show(on, pin) {
+      clearTimeout(timer); pinned = !!pin;
+      items.forEach(function (it) {
+        it.toggleAttribute('data-mm', it === on);
+        it.querySelector('[data-mm-trigger]').setAttribute('aria-expanded', it === on ? 'true' : 'false');
+      });
+    }
+    spec.__mm = show;
+    items.forEach(function (it) {
+      it.addEventListener('pointerenter', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        clearTimeout(timer);
+        if (it.hasAttribute('data-mm')) return;
+        if (!tin || spec.querySelector('.mm-item[data-mm]')) show(it, false);
+        else timer = setTimeout(function () { show(it, false); }, tin * rate());
+      });
+      it.addEventListener('pointerleave', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        clearTimeout(timer);
+        if (pinned) return;
+        if (!tout) show(null); else timer = setTimeout(function () { show(null); }, tout * rate());
+      });
+      it.querySelector('[data-mm-trigger]').addEventListener('click', function () {
+        // Hover may have just opened it, so a first click keeps it open.
+        if (it.hasAttribute('data-mm') && pinned) show(null); else show(it, true);
+      });
+    });
+    document.addEventListener('pointerdown', function (e) { if (!e.target.closest('.mm-item') || !spec.contains(e.target)) show(null); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') show(null); });
+  });
+  /* 06 — accordion groups open one at a time, in place */
+  document.querySelectorAll('[data-acc]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var acc = btn.closest('.nsm-acc'), on = !acc.hasAttribute('data-on');
+      acc.toggleAttribute('data-on', on);
+      btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    });
+  });
+  /* 09 — the bar follows the DIRECTION of the scroll, not its position */
+  document.querySelectorAll('[data-nav="ns-hide"]').forEach(function (spec) {
+    var sc = spec.querySelector('.ns-scroll'), last = 0;
+    sc.addEventListener('scroll', function () {
+      var y = sc.scrollTop, d = y - last;
+      if (Math.abs(d) < 2) return;
+      spec.toggleAttribute('data-away', d > 0 && y > 0);
+      last = y;
+    }, { passive: true });
+  });
   document.getElementById('openAll').addEventListener('click', function () {
     document.querySelectorAll('.spec').forEach(function (s) { s.setAttribute('data-open', ''); });
+    document.querySelectorAll('.spec').forEach(function (s) { if (s.__mm) s.__mm(s.querySelector('.mm-item'), true); });
   });
   document.getElementById('closeAll').addEventListener('click', function () {
     document.querySelectorAll('.spec').forEach(function (s) { s.removeAttribute('data-open'); });
+    document.querySelectorAll('.spec').forEach(function (s) { if (s.__mm) s.__mm(null); });
   });
 })();
 </script>

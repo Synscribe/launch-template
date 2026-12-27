@@ -28,3 +28,4 @@ Open stage: 3
 | 1 | 2026-12-09 | header is too big | tweak | 3 | brand/style-guide.md type scale |
 | 2 | 2026-12-09 | the gap section reads as dead space | rejection | 2 | brand/direction.md, device retired |
 | 3 | 2026-12-09 | needs a mobile pass | tweak | 6 | deferred: 6 |
+| 4 | 2026-12-09 | picked "Ledger" over Lantern and Dossier | pick | 2 | brand/direction.md PICKED row |

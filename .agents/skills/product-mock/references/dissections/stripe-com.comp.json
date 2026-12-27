@@ -1,0 +1,286 @@
+{
+  "url": "https://stripe.com/en-sg",
+  "pageWidth": 1440,
+  "height": 14925,
+  "ground": "rgba(0, 0, 0, 0)",
+  "h1": "Financial infrastructure for global growth. Accept payments across borders, offer financial services and build innovative revenue models – all on one platform powered by AI.",
+  "face": "sohne-var",
+  "sections": [
+    {
+      "i": 0,
+      "y": 76,
+      "h": 753,
+      "colsMax": 2,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.43,
+      "measure": null,
+      "rep": 36,
+      "repAxis": "h",
+      "media": 2,
+      "heads": 2,
+      "display": 48,
+      "density": 54,
+      "look": {
+        "mShare": 1,
+        "ground": "image",
+        "bleed": "full",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c1Cr6+hm2"
+    },
+    {
+      "i": 1,
+      "y": 829,
+      "h": 2196,
+      "colsMax": 10,
+      "colsMedian": 3,
+      "align": "C",
+      "com": 0.445,
+      "measure": null,
+      "rep": 4,
+      "repAxis": "v",
+      "media": 19,
+      "heads": 7,
+      "display": 32,
+      "density": 140,
+      "look": {
+        "mShare": 1,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 17,
+        "uiOver": true
+      },
+      "sig": "c3Cr4vm3+"
+    },
+    {
+      "i": 2,
+      "y": 3025,
+      "h": 560,
+      "colsMax": 1,
+      "colsMedian": 1,
+      "align": "L",
+      "com": 0.285,
+      "measure": null,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 2,
+      "heads": 0,
+      "display": 48,
+      "density": 10,
+      "look": {
+        "mShare": 1,
+        "ground": "image",
+        "bleed": "inline",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c1Lm2"
+    },
+    {
+      "i": 3,
+      "y": 3585,
+      "h": 977,
+      "colsMax": 4,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.51,
+      "measure": null,
+      "rep": 6,
+      "repAxis": "h",
+      "media": 2,
+      "heads": 1,
+      "display": 56,
+      "density": 22,
+      "look": {
+        "mShare": 0.91,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 4,
+        "uiOver": false
+      },
+      "sig": "c1Cr6+hm2"
+    },
+    {
+      "i": 4,
+      "y": 4562,
+      "h": 4530,
+      "colsMax": 8,
+      "colsMedian": 2,
+      "align": "R",
+      "com": 0.828,
+      "measure": 54,
+      "rep": 8,
+      "repAxis": "h",
+      "media": 25,
+      "heads": 8,
+      "display": 32,
+      "density": 119,
+      "look": {
+        "mShare": 0.56,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 12,
+        "uiOver": true
+      },
+      "sig": "c2Rr6+hm3+"
+    },
+    {
+      "i": 5,
+      "y": 9092,
+      "h": 2341,
+      "colsMax": 5,
+      "colsMedian": 2,
+      "align": "L",
+      "com": 0.411,
+      "measure": 39,
+      "rep": 3,
+      "repAxis": "h",
+      "media": 6,
+      "heads": 4,
+      "display": 48,
+      "density": 71,
+      "look": {
+        "mShare": 0.34,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c2Lr3hm3+"
+    },
+    {
+      "i": 6,
+      "y": 11433,
+      "h": 1813,
+      "colsMax": 2,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.435,
+      "measure": 57,
+      "rep": 8,
+      "repAxis": "h",
+      "media": 5,
+      "heads": 10,
+      "display": 32,
+      "density": 139,
+      "look": {
+        "mShare": 0.33,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 3,
+        "uiOver": true
+      },
+      "sig": "c1Cr6+hm3+"
+    },
+    {
+      "i": 7,
+      "y": 13247,
+      "h": 380,
+      "colsMax": 4,
+      "colsMedian": 3,
+      "align": "C",
+      "com": 0.499,
+      "measure": 44,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 0,
+      "heads": 0,
+      "display": 32,
+      "density": 82,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c3C"
+    },
+    {
+      "i": 8,
+      "y": 13627,
+      "h": 1299,
+      "colsMax": 4,
+      "colsMedian": 2,
+      "align": "L",
+      "com": 0.346,
+      "measure": 83,
+      "rep": 10,
+      "repAxis": "v",
+      "media": 1,
+      "heads": 0,
+      "display": 16,
+      "density": 115,
+      "look": {
+        "mShare": 0.01,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 3,
+        "uiOver": true
+      },
+      "sig": "c2Lr6+vm1"
+    }
+  ],
+  "droppedShort": 7,
+  "signatures": [
+    [
+      "c1Cr6+hm2",
+      2
+    ],
+    [
+      "c3Cr4vm3+",
+      1
+    ],
+    [
+      "c1Lm2",
+      1
+    ],
+    [
+      "c2Rr6+hm3+",
+      1
+    ],
+    [
+      "c2Lr3hm3+",
+      1
+    ],
+    [
+      "c1Cr6+hm3+",
+      1
+    ],
+    [
+      "c3C",
+      1
+    ],
+    [
+      "c2Lr6+vm1",
+      1
+    ]
+  ],
+  "distinctSkeletons": 8,
+  "dominantShare": 0.22,
+  "sigSequence": "c1Cr6+hm2 c3Cr4vm3+ c1Lm2 c1Cr6+hm2 c2Rr6+hm3+ c2Lr3hm3+ c1Cr6+hm3+ c3C c2Lr6+vm1",
+  "columnProfile": "131122132",
+  "look": {
+    "carryGuess": "product-ui",
+    "why": "39 UI element(s), 4 section(s) with UI sitting over media — the product's own interface carries it",
+    "mediaShare": 0.57,
+    "mediaKinds": {
+      "raster": 39,
+      "vector": 13,
+      "canvas": 6
+    },
+    "imageGroundSections": 2,
+    "fullBleedSections": 1,
+    "containedSections": 0,
+    "uiTotal": 39,
+    "uiOverlaySections": 4,
+    "displayMax": 56,
+    "dominantMedia": [
+      "https://b.stripecdn.com/mkt-ssr-statics/assets/wave-fallback-desktop-1x-nl5gjr11.webp",
+      "data:image/svg+xml;utf8,<svg width='10' height='10' xmlns='http://www.w3.org/2000/svg'><rect x='0' y='0' width='2' height='2' fill='%2330437"
+    ],
+    "note": "carryGuess is a signal-derived guess; photo-vs-illustration is not machine-decidable — judge dominantMedia by eye."
+  }
+}

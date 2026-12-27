@@ -1,0 +1,206 @@
+{
+  "url": "https://dope.security/",
+  "pageWidth": 1440,
+  "height": 19829,
+  "ground": "rgb(9, 9, 9)",
+  "h1": "Your new Secure Web Gateway withAI DLP",
+  "face": "Whyte Inktrap",
+  "sections": [
+    {
+      "i": 0,
+      "y": 0,
+      "h": 1000,
+      "colsMax": 8,
+      "colsMedian": 2,
+      "align": "R",
+      "com": 0.586,
+      "measure": 50,
+      "rep": 3,
+      "repAxis": "h",
+      "media": 3,
+      "heads": 1,
+      "display": 88,
+      "density": 37,
+      "look": {
+        "mShare": 1,
+        "ground": "image",
+        "bleed": "full",
+        "ui": 1,
+        "uiOver": true
+      },
+      "sig": "c2Rr3hm3+"
+    },
+    {
+      "i": 1,
+      "y": 1000,
+      "h": 1154,
+      "colsMax": 1,
+      "colsMedian": 1,
+      "align": "L",
+      "com": 0.392,
+      "measure": null,
+      "rep": 8,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 17,
+      "display": 74,
+      "density": 21,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c1Lr6+v"
+    },
+    {
+      "i": 2,
+      "y": 13363,
+      "h": 2000,
+      "colsMax": 1,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.506,
+      "measure": null,
+      "rep": 9,
+      "repAxis": "h",
+      "media": 22,
+      "heads": 0,
+      "display": 20,
+      "density": 11,
+      "look": {
+        "mShare": 1,
+        "ground": "flat",
+        "bleed": "full",
+        "ui": 1,
+        "uiOver": true
+      },
+      "sig": "c1Cr6+hm3+"
+    },
+    {
+      "i": 3,
+      "y": 15363,
+      "h": 876,
+      "colsMax": 3,
+      "colsMedian": 2,
+      "align": "L",
+      "com": 0.362,
+      "measure": null,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 0,
+      "heads": 1,
+      "display": 146,
+      "density": 12,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c2L"
+    },
+    {
+      "i": 4,
+      "y": 16239,
+      "h": 1412,
+      "colsMax": 3,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.537,
+      "measure": 35,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 6,
+      "heads": 4,
+      "display": 64,
+      "density": 19,
+      "look": {
+        "mShare": 0.28,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 4,
+        "uiOver": false
+      },
+      "sig": "c2Cm3+"
+    },
+    {
+      "i": 5,
+      "y": 17747,
+      "h": 2081,
+      "colsMax": 10,
+      "colsMedian": 3,
+      "align": "L",
+      "com": 0.415,
+      "measure": 27,
+      "rep": 4,
+      "repAxis": "h",
+      "media": 2,
+      "heads": 6,
+      "display": 88,
+      "density": 32,
+      "look": {
+        "mShare": 1,
+        "ground": "image",
+        "bleed": "full",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c3Lr4hm2"
+    }
+  ],
+  "droppedShort": 1,
+  "signatures": [
+    [
+      "c2Rr3hm3+",
+      1
+    ],
+    [
+      "c1Lr6+v",
+      1
+    ],
+    [
+      "c1Cr6+hm3+",
+      1
+    ],
+    [
+      "c2L",
+      1
+    ],
+    [
+      "c2Cm3+",
+      1
+    ],
+    [
+      "c3Lr4hm2",
+      1
+    ]
+  ],
+  "distinctSkeletons": 6,
+  "dominantShare": 0.17,
+  "sigSequence": "c2Rr3hm3+ c1Lr6+v c1Cr6+hm3+ c2L c2Cm3+ c3Lr4hm2",
+  "columnProfile": "211223",
+  "look": {
+    "carryGuess": "product-ui",
+    "why": "6 UI element(s), 2 section(s) with UI sitting over media — the product's own interface carries it",
+    "mediaShare": 0.55,
+    "mediaKinds": {
+      "raster": 28,
+      "video": 8,
+      "vector": 16
+    },
+    "imageGroundSections": 2,
+    "fullBleedSections": 3,
+    "containedSections": 0,
+    "uiTotal": 6,
+    "uiOverlaySections": 2,
+    "displayMax": 146,
+    "dominantMedia": [
+      "https://cdn.prod.website-files.com/623381c2c01066b228a1670b/66a84f0d684fecbb44da24bf_timeline-4-background-radial-gradient.webp",
+      "https://cdn.prod.website-files.com/623381c2c01066b228a1670b/663d6ca3fa159fb0e4fd2ca0_footer-background.webp"
+    ],
+    "note": "carryGuess is a signal-derived guess; photo-vs-illustration is not machine-decidable — judge dominantMedia by eye."
+  }
+}

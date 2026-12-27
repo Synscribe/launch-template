@@ -1,0 +1,93 @@
+{
+  "url": "https://apify.com/",
+  "pageWidth": 1440,
+  "height": 10202,
+  "ground": "rgb(2, 2, 2)",
+  "h1": "Apify is the largest marketplace of trusted tools for AI. Get real-time web data, track competitors, generate leads, monitor social media, and integrate your apps and agents.",
+  "face": "Inter",
+  "sections": [
+    {
+      "i": 0,
+      "y": 1272,
+      "h": 955,
+      "colsMax": 6,
+      "colsMedian": 2,
+      "align": "L",
+      "com": 0.417,
+      "measure": 47,
+      "rep": 6,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 16,
+      "display": 48,
+      "density": 66,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 15,
+        "uiOver": false
+      },
+      "sig": "c2Lr6+h"
+    },
+    {
+      "i": 1,
+      "y": 9432,
+      "h": 770,
+      "colsMax": 7,
+      "colsMedian": 3,
+      "align": "C",
+      "com": 0.57,
+      "measure": null,
+      "rep": 6,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 0,
+      "display": 16,
+      "density": 67,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 1,
+        "uiOver": false
+      },
+      "sig": "c3Cr6+v"
+    }
+  ],
+  "droppedShort": 5,
+  "signatures": [
+    [
+      "c2Lr6+h",
+      1
+    ],
+    [
+      "c3Cr6+v",
+      1
+    ]
+  ],
+  "distinctSkeletons": 2,
+  "dominantShare": 0.5,
+  "sigSequence": "c2Lr6+h c3Cr6+v",
+  "columnProfile": "23",
+  "look": {
+    "carryGuess": "type",
+    "why": "media averages 0% of a section, display type to 48px — the type carries it",
+    "mediaShare": 0,
+    "mediaKinds": {
+      "raster": 25
+    },
+    "imageGroundSections": 0,
+    "fullBleedSections": 0,
+    "containedSections": 0,
+    "uiTotal": 16,
+    "uiOverlaySections": 0,
+    "displayMax": 48,
+    "dominantMedia": [
+      "https://apify.com/img/section-background-texture-dark-mode.svg",
+      "https://apify.com/img/pattern/particles.svg",
+      "https://apify.com/img/homepage/get-paid-animation-dark.svg"
+    ],
+    "note": "carryGuess is a signal-derived guess; photo-vs-illustration is not machine-decidable — judge dominantMedia by eye."
+  }
+}

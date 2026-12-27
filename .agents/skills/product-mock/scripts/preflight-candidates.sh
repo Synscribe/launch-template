@@ -4,7 +4,7 @@
 #
 # Every failure this session traced to the same shape: the instrument existed
 # and nothing made it run. The impeccable detector would have caught the banned
-# kickers, the em-dash saturation and the overused face on all four Peekshifts
+# kickers, the em-dash saturation and the overused face on all four an earlier project
 # candidates — it was simply never invoked, exactly as it was never invoked on
 # the four rejected Altair rounds. A gate nobody is forced to run is a gate
 # that does not exist, so this runs all of them and refuses the page on any
@@ -65,7 +65,7 @@ fi
 if [ -n "$PICK" ] && [ -f "$PICK" ]; then
   echo
   echo "── 3. the pick page itself ───────────────────────────────────────────"
-  # The page the founder actually reads is a page too. Peekshifts' shipped with
+  # The page the founder actually reads is a page too. An earlier project's shipped with
   # body text at 2.9:1.
   n="$(count_patterns "$PICK")"
   if [ "$n" -gt 0 ]; then echo "FAIL  pick page — $n anti-patterns"; FAILED=1; else echo "ok    pick page"; fi
@@ -97,6 +97,6 @@ if [ "$FAILED" -eq 0 ]; then
 else
   echo "PRE-FLIGHT: FAIL — fix or falsify every line above BEFORE the founder sees this."
   echo "Showing an ungated candidate is how four rounds got rejected on Altair and"
-  echo "how four candidates shipped as one skeleton on Peekshifts."
+  echo "how four candidates shipped as one skeleton on an earlier project."
 fi
 exit "$FAILED"

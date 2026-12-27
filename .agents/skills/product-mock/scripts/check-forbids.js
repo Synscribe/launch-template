@@ -55,7 +55,7 @@ const result = await page.evaluate((rules) => {
         if (!rule.selector) throw new Error("needs a `selector`");
         // Visibility is NOT the test here. A retired class left in the markup
         // is the rule waiting to come back the next time someone styles it,
-        // which is exactly how the Peekshifts hairline returned twice. Pass
+        // which is exactly how the earlier project hairline returned twice. Pass
         // visibleOnly to narrow it when a selector is genuinely about paint.
         document.querySelectorAll(rule.selector).forEach((el) => {
           if (rule.visibleOnly !== true || vis(el)) hits.push(name(el));

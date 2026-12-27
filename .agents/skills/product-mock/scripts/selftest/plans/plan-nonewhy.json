@@ -6,7 +6,8 @@
       "relation": "set",
       "shape": "shape",
       "why": "because the content says so",
-      "source": "example-set.md"
+      "source": "example-set.md",
+      "adds": "what the a set tells the reader"
     },
     {
       "label": "A sequence",
@@ -14,7 +15,8 @@
       "relation": "sequence",
       "shape": "shape",
       "why": "because the content says so",
-      "source": "example-seq.md"
+      "source": "example-seq.md",
+      "adds": "what the a sequence tells the reader"
     },
     {
       "label": "A comparison",
@@ -24,7 +26,8 @@
       "why": "because the content says so",
       "itemSelector": ".cols > div",
       "source": "none",
-      "sourceWhy": "a two-column comparison of two plans; no reference was needed or used"
+      "sourceWhy": "a two-column comparison of two plans; no reference was needed or used",
+      "adds": "what the a comparison tells the reader"
     }
   ]
 }

@@ -1,7 +1,7 @@
 # squareup.com/us/en/restaurants — measured 2026-12-09
 
 Headless 1440×900, computed styles. Raw: `squareup-restaurants.json`. Scanned as
-the **category default / anti-reference** for the Peekshifts build (Toast returns
+the **category default / anti-reference** for the earlier project build (Toast returns
 403 to a headless agent; Square is the other incumbent the bible names).
 
 Use this row to know what to avoid, not what to copy.
@@ -22,5 +22,5 @@ Use this row to know what to avoid, not what to copy.
 one weight, two body sizes a pixel apart (16 and 15), a single-layer shadow and
 no motion of any kind. It reads as a utility catalogue — which is Square's
 choice at their scale, and exactly the "every POS site looks alike" default the
-Peekshifts direction has to leave. **A near-zero tracking display at 64px is the
+An earlier project direction has to leave. **A near-zero tracking display at 64px is the
 category's tell.**

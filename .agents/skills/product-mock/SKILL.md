@@ -10,7 +10,7 @@ description: >
   measured ranges for window chrome and shadows. Use when building a company's site
   from a product bible, a hero visual, a product screenshot that is not a screenshot,
   an app window mock, a feature panel, a landing page hero, or when the user shares
-  reference sites and wants their look applied. Triggers on: build the site, launch
+  reference sites and wants their look applied. Triggers on: design harness, build the site, launch
   site, new company website, hero visual, product mock, app window, product shot for
   the site, landing page hero, make this look like <reference site>, micro UI, make
   the UI sleeker, frosted glass panel, product panel.
@@ -56,6 +56,26 @@ If a visual needs to know the scroll position, it belongs to `product-mock`. If
 it loops happily in a 400px box regardless of the page, `micro-ui` builds it —
 once `product-mock` has settled what it is made of.
 
+## Built libraries: open one before building a part
+
+| You need | Open |
+|---|---|
+| A header or menu | Run `scripts/pick-nav.sh <client-dir>` once: it picks one desktop and one phone navigation at random and writes `brand/nav.md`. Build those from `artifacts/nav-library/index.html`. Do not choose one yourself |
+| The homepage's sections | Run `scripts/pick-sections.sh <client-dir>` once with the facts from the product bible (hero kind, logo shape, figures supplied, and the step, feature, logo `--logos`, quote `--quotes` and integration `--integrations` counts): it writes `brand/sections.md`. The choice follows what the client has; chance only breaks ties. Build those specimens from `artifacts/section-library` and no others — and **what each section's pictures must show** (problem / features / use-cases / trust are one type, told apart by their micro-UI and images) is in `references/section-visuals.md`. One hero handover and one pinned section per homepage. |
+| A footer or closing scene | `artifacts/footer-library/index.html` — nine measured footers in our own markup, with the company name as a live field (`references/footer-library.md`). `pick-sections.sh` picks one. |
+| A scroll or text animation — drawer, accordion, scroll reveal, stacking cards, scramble text | `artifacts/annnimate-bench/` — 21 GSAP components, each with a result in `verification.json` |
+| A text animation on a framer-motion page — headline reveal, word stagger, scramble, highlight, rolling list | `references/text-animations.md` — the ten from Spell UI (MIT), where each belongs on the page, and the four fixes each needs before it ships |
+| An effect you saw on motion.dev/examples, or a Motion recipe for text, scroll, tickers, numbers, page transitions | `references/motion-examples.md` — what the 559 examples cover, which are free and which are Motion+ (paid: measure the demo and build our own, never clone the source), and which bench specimen already does the same job |
+| The mid-page or closing CTA banner | `references/cta.md` — the house banner measured on trykuote.com and folkfold.com (rounded, one headline, one line, one button, whole banner is the link), the three measured ways to make it move (bench `artifacts/section-library/cta.html`, 58–60, each in a mid-page and a closing size), and what was looked at and not taken |
+| An interaction you saw on framer.university or the Framer Marketplace, or a small CTA extra (proof line under the button, pointer arrow, pick-a-time) | `references/framer-university.md` — 624 Framer University resources and the Marketplace's animated components; all Framer-only, so nothing installs: open the demo, measure it and build our own |
+| A CTA button motion, an animated border, an integrations picture, or anything from magicui.design | `references/magic-ui.md` — the 80 Magic UI components (MIT): the seven buttons with a verdict each, what the bench already covers, what is new, and the ones to avoid because they read as AI-made |
+| An entrance for a hero or any section, a transition between two sections, or a stat band | `artifacts/section-library/` — one bench per part of the page (`hero.html`, `seams.html`, `stats.html`, `how.html`, `features.html`, `faq.html`, `pictures.html`; `index.html` lists every specimen). Handovers out of the hero are on the hero bench, joins further down on the seams bench — four entrances, two section transitions (column wipe, pixel), a count-up stat band, and three How it works layouts (stacked step panels, step panels with a running label, and Folkfold's pinned sideways steps), and four hero-to-next handovers (rising arc, panel grows, mark floods, hero melts), a pinned list with a changing picture (the scrollytelling How it works), a phone with stacking cards, steps along a line, numbered rows that light up, a closing scene with a hanging arc and a floating footer card, rolling figures with a stem chart, and five rows of feature cards whose visuals loop by themselves (one live card among three, a step carousel, cards that play on arrival, picture cards that open in turn, a ruled grid of small diagrams), each naming the measured site its timing comes from or saying it has none. One entrance per page, quieter below the hero; one kind of transition per page |
+| A ground that moves or answers the pointer (soft light, dappled light, mosaic, liquid colour, a spotlight on the name) | `artifacts/section-library/surfaces.html`, specimens 43 to 47. 44 is a WebGL shader with a 2D fallback; 45 and 46 are 2D canvas; 44 and 45 were compared with their sources running (see the catalogue for how to see a shader headless). One per page, under the hero or the closing block. |
+| A hero layout (photo with a product screen, words only, words beside an explanation, a phone app) | `artifacts/section-library/hero.html`, group "Hero layouts", specimens 30 to 33: every size and position measured on a live page. They hold still; play any entrance on them. `pick-sections.sh` names the one that fits the hero the client has. |
+| An interactive block — checklist, toast stack, slide to confirm | `artifacts/bencho-clones/` — 22 token-driven React clones, token contract in `CLONES.md` |
+| A feature-visual grammar as a reusable part — ring, held frame, accretion | `artifacts/feature-visual-kit/` — the parts built so far from `references/feature-visual-language.md` |
+| A micro UI composition | `artifacts/micro-ui-library/index.html` and `micro-ui/references/composition-vocabulary.md`; the six Bencho loops run in `artifacts/bencho-bench/` |
+
 ## First action on a new build: activate the gates (NOT optional)
 
 Before stage 0, before you write a single file, run these two commands in order:
@@ -68,7 +88,7 @@ scripts/install-gate-hook.sh <client-dir>         # installs the pre-commit hook
 Until BOTH have run, the harness is a drawer of unused checks: the ledger, the
 per-stage gates and the section-manifest gate all exist but never fire, and the
 build silently reverts to "by eye". This is not hypothetical — **Altair ran 6 days
-with no gates because `gates/` was never created, and Peekshifts shipped a
+with no gates because `gates/` was never created, and an earlier project shipped a
 founder-rejected home page with all 32 scripts vendored and not one ever run.** The
 gates do not make the lazy route impossible; they make it *cost* something — but only
 once the hook is live. **No stage-5 build work until it is.** This is the one step
@@ -89,7 +109,7 @@ stage *owes* is baked into the gate, not into the ledger — a stage closes only
 files are on disk, so "closed" cannot be reached by deleting a requirement. Nothing past
 the open stage may be closed.
 
-Without it the seven stages are prose, and prose cannot block: on the Peekshifts build
+Without it the seven stages are prose, and prose cannot block: on the earlier project build
 stage 3 owed the style guide **and** the rendered brand book, only the guide existed, the
 stage was marked closed, and the work walked on to stage 5. The founder caught it from
 memory three stages later. A step that cannot be failed is a step that gets skipped the
@@ -100,7 +120,7 @@ message.
 |---|---|---|---|
 | 0 | Intake | `brand/intake.md` (`templates/intake.md`) | Drops org info + product bible; answers only the gaps |
 | 1 | Research | `references/dissections/*`, library rows | Optionally sends reference links (each gets dissected, same session) |
-| 2 | Direction | `brand/reference-sheet.html` + one rebuild + `brand/direction.md` (`templates/direction.md`) | **Picks a measured REFERENCE** — a real shipped site, not a candidate we invented; generates images from the prompts we hand over |
+| 2 | Direction | `brand/reference-sheet.html` + 3–5 finished rebuilds + `brand/direction.md` (`templates/direction.md`) | **Picks one of 3–5 FINISHED directions** of their own site, by gut; generates images from the prompts we hand over after the pick |
 | 3 | Brand guide | `brand/style-guide.md` (`templates/style-guide.md`) + `brand/visual-families.md` | Tunes the sliders; approves; values bake; **agrees the 4–6 visual families** |
 | 4 | Design system | token sheet, parent components, `/dev` guide route | — |
 | 5 | Build | the routes, the visual family, the copy | Sends catches; each one routes per the change-routing rule |
@@ -125,7 +145,7 @@ non-designer drives the build (no eye in the loop to catch slop):
   labelled square placeholder for any micro-UI not built yet. Benchmark:
   trykuote.com.
 
-### Every comment is a tweak or a rejection, and that is the founder's call
+### Every comment is a tweak, a rejection, or a pick, and that is the founder's call
 
 A comment from the founder gets logged in the ledger before it is acted on, with its kind.
 
@@ -139,12 +159,16 @@ A comment from the founder gets logged in the ledger before it is acted on, with
   stage 2 that means candidates on the pick page and the founder clicking one. Never
   resolve a rejection by building the options and merging the best parts: that is picking
   their design for them, which is the one thing the pick exists to prevent.
+- **A pick** records the founder choosing one of the options the harness put in
+  front of them — a direction at stage 2, a layout, a nav. It is a settled
+  decision that carries forward like a tweak, and it is what a rejection's re-run
+  ends in. Log it with kind `pick` in the ledger, never as a tweak.
 
 **Classify out loud, and when a comment reads as a rejection, stop and ask rather than
 decide.** The branches are not symmetric. Tweak is the branch where work continues, so it
 is the one that gets chosen by default — "they want it more image-led" reads like an
 instruction you can act on. Mistaking a tweak for a rejection costs one pointless
-question; mistaking a rejection for a tweak cost the Peekshifts founder their pick.
+question; mistaking a rejection for a tweak cost the earlier project founder their pick.
 
 ---
 
@@ -167,14 +191,14 @@ hand-copying is how micro-ui became four different skills with one name.
 `stage-gate.sh <client-dir>` answers "where is this tree, and what may start
 next" at any point, and `stage-gate.sh <client-dir> <n>` refuses stage *n*
 whose inputs do not exist. The order was prose until 14 Dec 2026, which is how
-Peekshifts shipped routes before a page plan existed and Altair showed four
+An earlier project shipped routes before a page plan existed and Altair showed four
 rounds of candidates with no composition masters behind them.
 
 It creates `brand/` from the templates and `gates/` from the worked configs,
 with every client-specific list emptied so the gates fail until they are
 filled. That failing state is correct and it is the point: a harness nobody
 installs is a toolbox. Altair ran none of its gates for six days because
-`gates/` did not exist, and Peekshifts reached a finished, founder-rejected
+`gates/` did not exist, and an earlier project reached a finished, founder-rejected
 home page with all 32 scripts vendored in the repo and not one gate ever
 pointed at the page — tuned by eye instead, commit by commit. A checklist item
 that creates a folder is a script.
@@ -204,7 +228,12 @@ non-empty — unanswered is how template defaults ship.
    the direct competitor (as the **anti-reference** only), and something from
    outside the category entirely (where the character comes from). Browse
    `refero.design/styles/search` for the third. Scanning only the same category
-   is how every client in a sector ends up looking alike. The curated galleries in
+   is how every client in a sector ends up looking alike.
+   **The out-of-category scan feeds the ART direction, not just the layout.** When
+   a direction's ground is an illustration or a treated image, its style is derived
+   from this scan (+ `references/art-direction.md`) — art that carries the brand's
+   feeling, looked outward from a world unrelated to the product. Measure this
+   scan for its *art* (technique, register, subject), not only its sections. The curated galleries in
    `references/build-sources.md` (details.so, footer.design, nav.supply, refero) are
    where to look when a specific part — a nav, a footer, a pattern — needs peers.
 1b. **Use the details.so MCP, and search SaaS — never the client's customer
@@ -214,7 +243,7 @@ non-empty — unanswered is how template defaults ship.
    `mcp__details__get_inspiration` first. (The MCP may not be installed on
    every machine — that rule is still to be written.)
    **The catalog's tags describe the business in the picture, not the product
-   being sold to it.** Searching Peekshifts' own industry returned restaurants,
+   being sold to it.** Searching an earlier project's own industry returned restaurants,
    hotels and travel brands — the buyer, not the product — and before that,
    "camera video intelligence" returned film-production studios. Both searches
    came back marked `relationship: "broader"` on every result, which is the
@@ -231,13 +260,15 @@ non-empty — unanswered is how template defaults ship.
    file previously read it the other way round: that a reference is "a floor to
    raise, not a thing to copy", and that a candidate reproducing one has capped
    itself at it. That licensed invention, and invention is where the newspaper
-   and the restaurant menu came from. **The picked reference is the standard.**
-   Going beyond it is a separate decision the founder makes after seeing it
-   rebuilt — never one the agent takes while building.
-   **Never pick the reference on the user's behalf.** The MCP's own rule: list
-   every result, explain a `broader` relationship honestly rather than dressing
-   it up, declare no winner, and wait for the user to choose by number or name
-   before spending a credit.
+   and the restaurant menu came from. **Each direction's reference is its
+   standard.** Going beyond it is a separate decision the founder makes after
+   seeing it built — never one the agent takes while building.
+   **The agent chooses which references to measure and build directions from** —
+   the harness is the standing authorization (the MCP's "explicitly asked to
+   choose and continue" case); the founder's pick is on finished pages, not
+   references. The MCP's list-everything-declare-no-winner-and-wait rule governs
+   only the other case: when the user is actively browsing references with you.
+   Report a `broader` relationship honestly either way, never dressed up.
 2. **Read the live site**, don't guess from a screenshot and don't trust a listing page — it
    names typefaces the site doesn't actually render. Use `dev-browser --headless` (always
    `--headless`; a visible window obstructs the user) and read *computed* styles:
@@ -281,6 +312,14 @@ across sites, promote it to the "Measured laws" table in
 **Never add a site to the library from a screenshot or from memory.** The
 point of the file is that it holds things nobody has to trust me about.
 
+**Record the three scans in `brand/research.md`** (from `templates/research.md`),
+each naming its measured site and dissection file. `scripts/check-research.sh
+<client-dir>` is the Stage-1 eval: it refuses unless all three scans are recorded
+and each site was measured with BOTH dissectors (paint + skeleton). It exists
+because `stage-gate`'s floor ("a dissection is reachable") passes off the bundled
+library before this client has measured anything — the three scans are this
+client's own work.
+
 ## Stage 2 · Direction — the founder picks from 3–5 FINISHED directions of their own site
 
 > **Updated model (read `references/landing-page-template.md`).** The founder no
@@ -295,7 +334,7 @@ point of the file is that it holds things nobody has to trust me about.
 > spec/analysis table; lead with the look.
 
 **What the page is MADE of is settled here, before any candidate is built:
-`references/homepage-spine.md` holds the ten slots, the CTA-repetition law and
+`references/homepage-spine.md` holds the eleven slots, the CTA-repetition law and
 the omit/merge rules.** The spine says which slots exist; the direction below
 says, in its masters' measured composition grammar, how each slot is composed
 — two clients through the same slots must not come out siblings. (It does NOT
@@ -308,25 +347,29 @@ two or three whole pages from them, and have the founder pick one of those. Two
 words are not enough to design a page from, so the gap got filled by
 association: a product that watches a dining room was given a restaurant menu
 and a newspaper. And three whole pages built in a hurry come out as one skeleton
-repainted, which is what all three Peekshifts candidates were. The founder's
-verdict across Altair, Peekshifts and shire was "im still not v happy with our
+repainted, which is what all three an earlier project candidates were. The founder's
+verdict across Altair, an earlier project and shire was "im still not v happy with our
 direction part it has been very bad", and the fixes before this one — composition
 masters, the crop test, gates before the pick — all constrained the agent's
 invention without replacing it. The composition gate says so in its own source:
 it proves a page is not flat, and cannot prove it is good.
 
-**So the pick moved earlier and the standard moved outward: the founder picks a
-real, shipped, measured site, and the candidate is that site's structure rebuilt
-with this client's content.** Output quality is then bounded by the reference
-rather than by what an agent invents from two adjectives. The gates below still
-run, but they are not what makes a direction good — the reference is.
+**So the standard moved outward: the founder still picks a finished page by gut,
+but each of the 3–5 directions is a rebuild of a DIFFERENT real, shipped,
+measured site.** Output quality is then bounded by the references rather than by
+what an agent invents from two adjectives, and the directions differ by
+structure — one reference's skeleton each — rather than by paint. The three came
+out as one skeleton repainted before because nothing anchored each to its own
+measured structure and the composition gate was not enforced; both are fixed
+below. The gates still run, but they are not what makes a direction good — the
+references are.
 
 0. **The reader's side first — `brand/decision-path.md`, before any
    vocabulary.** Start from `templates/decision-path.md`: who decides, where
    they are, what they must decide and in what order, what stalls them, and
    the constraints named AS constraints. **This stage used to open by asking
    what document the page pretends to be, and that is the wrong first
-   question.** Peekshifts got a newspaper and a restaurant menu for a product
+   question.** an earlier project got a newspaper and a restaurant menu for a product
    that watches a dining room, because "what document is this?" was answered
    before "what does the reader need?" was asked. The agent that built them
    traced the chain itself: *"I went from show one night specifically, a
@@ -348,31 +391,33 @@ run, but they are not what makes a direction good — the reference is.
    **Stage 2 is LINEAR and gated — do these in order, never jump ahead:**
    (a) `brand/decision-path.md` (this step) →
    (b) the reference sheet + the three scans (step 1) →
-   (c) **`brand/vocab-map.md`** — per direction: a hero **STRATEGY** (photo-led ·
-       illustration-led · 3D/object-led · product-led · story-led · built-signature,
-       from `references/hero-strategies.md`) × a named **vocabulary** (technique ×
-       mood, from `references/style-vocabulary.md`) × the image/non-image **ground**
-       (+ any shader) × its **motion/storytelling**, each citing `decision-path.md` →
-   (d) build the 3–5 directions, **spread across STRATEGIES** (not one skeleton
-       recoloured), from the vocab-map →
-   (e) the founder picks from cheap proxies (a built shader, a reference tile +
-       labelled slot, or a storyboard — `hero-strategies.md` §pick), and only the
-       winner is generated/built.
+   (c) **`brand/vocab-map.md`** — the image/non-image **ground** decision AND the
+       named **vocabulary** (technique × mood) per direction, each picked from
+       `references/style-vocabulary.md` (the measured library from the EF board +
+       the 50-design-styles reference) and citing `decision-path.md` →
+   (d) build the 3–5 directions, **one GRAMMAR each**, from the vocab-map →
+   (e) the founder picks — each direction built as a taller vertical slice (hero +
+       2–3 sections with the motion in, micro-UI placeheld; step 3), and only the
+       winner's full 11-section page is built out (Stage 5).
    `scripts/stage-gate.sh` refuses to advance past the first step you skipped and
    reports it as the open step. **Building directions before `vocab-map.md` exists
-   is exactly what produces four palette/font reskins of one skeleton — the gate now
-   stops that.** `references/hero-strategies.md` is the companion read: the six
-   strategies, the technique×mood naming (plek / trajectory / nudge / butter /
-   a1mobile, measured), shaders, storytelling beats, the per-strategy pick/build
+   is exactly what produces four palette/font reskins — one LOOK in four palettes
+   instead of four designs — the gate now stops that.** The skeleton is shared on
+   purpose (the fixed spine); the vocabulary is the ONE character spend, so if a
+   direction is not one of the vocab-map's distinct looks, it is a reskin.
+   `references/hero-strategies.md` is a companion read for the hero specifically:
+   six hero strategies, shaders, storytelling beats, the per-strategy pick/build
    cost, the three tests (meaningful to the ICP · realised · alive), and the rule
-   that **Stage 1 must SEE the live hero**, not infer it from CSS.
+   that **Stage 1 must SEE the live hero**, not infer it from CSS. (Its six
+   strategies overlap `references/art-direction.md`'s route taxonomy — the two
+   haven't been reconciled into one vocabulary yet.)
 
 1. **Assemble the reference sheet — SaaS sites in THIS client's industry,
    derived from the intake and never from taste.** The search axis is
    `industry x SaaS`, and both halves come out of `brand/intake.md`:
    - **Industry** means the industry the client's product is SOLD INTO, and the
      references are the SaaS products sold into it — vertical peers, the sites
-     this buyer has already been shown by other vendors. Peekshifts sells to
+     this buyer has already been shown by other vendors. An earlier project sells to
      restaurants, so the references are restaurant-operations software, **not
      restaurants**. Searching the customer's own industry returns the customer:
      "hospitality" gave hotels and dining rooms, every result marked
@@ -400,7 +445,7 @@ run, but they are not what makes a direction good — the reference is.
    **Measure every site on the sheet with BOTH dissectors** —
    `scripts/dissect-site.sh` for the paint, `scripts/dissect-composition.sh` for
    the skeleton — and bank the `.comp.json` beside the `.json`. Running only the
-   first is what produced the Peekshifts failure: the library's note on
+   first is what produced the earlier project failure: the library's note on
    carbonenewyork.com read *cream, 83% serif, two weights, four colours*, all
    paint, so the candidate inherited cream and a serif and nothing else.
    Measured properly, that site swings between one, four and eight columns and
@@ -411,31 +456,87 @@ run, but they are not what makes a direction good — the reference is.
    **Never pick on the founder's behalf.** List every result, report a `broader`
    relationship honestly instead of dressing it up, declare no winner, and wait.
 
-2. **The founder picks a reference — not a candidate.**
-   `scripts/build-reference-sheet.sh` renders the sheet: a full-page screenshot
-   per site with its measured grammar beside it — section count, column profile,
-   what carries hierarchy, where the asymmetry sits, how imagery is handled, the
-   rhythm — and a link to the live page. **Real sites cannot go in an iframe**
-   (most send `X-Frame-Options`), so the sheet shows crops; that is also what
-   makes two rows comparable at a glance.
-   One or two picks. Record them in `brand/direction.md` with the founder's own
-   words for why, and record what was rejected — a rejected reference is a
-   decision, not noise, so it does not get re-pitched next week.
+2. **The agent selects 3–5 references with genuinely different LOOKS to build
+   from — the founder never picks a reference, they pick a finished page.** A
+   non-designer can judge a finished page by gut; they cannot judge a crop sheet,
+   and asking them to is how the pick stalled. **Start from the measured shelf,
+   `references/page-shapes.md`** — the whole-page shapes already measured here,
+   **grouped by what CARRIES them** (illustration / photo / product-UI / type),
+   with the sibling pairs too alike to pick both already flagged, and the shapes
+   that read as AI-built set aside as things to differ from rather than build on —
+   a reference earns its place by taste first, a clean measured skeleton second.
+   **Pick across carry-families** so the directions differ by LOOK; go to Details
+   only for a look the shelf lacks (its Gaps section names the known ones).
+   `scripts/build-reference-sheet.sh` still renders the sheet — a full-page
+   screenshot per site with its measured grammar beside it (section count, column
+   profile, what carries hierarchy, where the asymmetry sits, how imagery is
+   handled, the rhythm) — but the sheet is the agent's working material, not a
+   founder decision point. **The directions all sit on the same spine, so what
+   must differ is the look** — not the skeleton. The composition gate below no
+   longer enforces skeleton difference; it prints each direction's carry-family
+   so you can confirm the looks are actually different. Record the chosen
+   references and why in `brand/direction.md`, and record the ones measured and
+   set aside — a set-aside reference is a decision, not noise, so it does not get
+   re-pitched next week.
 
-3. **One candidate, built as a REBUILD of the picked reference.** Not "inspired
-   by": the picked site's skeleton, section order, column behaviour, asymmetry
-   and imagery treatment, carrying this client's content, inks and type from the
-   guide.
-   **Write the mapping down in `brand/direction.md` as a table, one row per
-   slot** — the reference's section, the job it does, what fills it here.
-   **Where the fit breaks, the table says so instead of forcing it.** A reference
-   with eleven sections of product screenshots does not map onto a product with
-   no screenshots yet; the honest row reads "ref §4 product tour → no equivalent,
-   slot carries the live-read card instead", which is a decision the founder can
-   see and argue with. Substituting silently is how a rebuild turns back into an
-   invention.
-   **One candidate built properly, not three built thin.** The three were never
-   meaningfully different, and building three was the reason each was rushed.
+3. **Each direction is the FIXED SPINE, filled from the section bench, under ONE
+   look.** The skeleton is not rebuilt per direction — it is `homepage-spine.md`'s
+   ten slots, the SAME for every direction. For each slot you **pluck a section
+   from the section bench** (`artifacts/section-library` — measured specimens with
+   a layout and a scroll motion baked in, picked the way the nav and footer are
+   picked from `nav-library` / `footer-library`; the bench is being built out, so
+   until a slot's specimen exists, build it and bank it there). What makes the 3–5
+   different is the **look drawn from each direction's reference** — its
+   carry-family (illustration / photo / product-UI / type), ground, inks, type and
+   vocabulary — run through every slot. **So the directions differ by look and
+   paint, and share structure by design.**
+   **Narrow the bench by job + flow, not by mood.** Each specimen carries two
+   picking tags: `data-flow` (how the section hands to the next — opens / continues
+   / breaks / proves / summarizes / any) and `data-register`. For a slot, filter by
+   its **job** (which bench page it lives on — hero, stats, how, features, cta,
+   seams) and the **flow** your `page-plan.md` calls for at that seam, then by
+   content fit (step count, feature count, how many logos). That lands 2–3
+   candidates; pick one, name the alternates, founder vetoes. **Register is NOT a
+   bench filter.** A motion or layout reads calm or bold from the GROUND under it,
+   so almost every specimen is tagged `data-register="inherits"`. Register is set
+   once — at the ground + palette (Stage 3): pick the ground from the `surfaces`
+   page by register, and every section above inherits that mood. Only a specimen
+   whose texture, scale, or a supplied photo fixes its mood regardless of colour
+   carries a real register, and those are the only ones register narrows.
+   **BUT vary the HERO layout across the directions — pluck a DIFFERENT hero
+   specimen from the bench for each** (centred, split, asymmetric, full-bleed), not
+   the default "centred text, product below" three times. The full spine stays
+   shared, but the hero (and a signature section or two) is where composition
+   should differ, so the three aren't one layout in three paints — build it
+   straight from the bench at Stage 2, don't hand-draw a generic one. (Observed 23
+   Dec: all three directions came out centred-text-product-below because the heroes
+   were drawn freehand; the bench is the fix.)
+   **Build each direction as a TALLER VERTICAL SLICE, not a lone hero.** A hero can
+   look distinctive while the page reverts to the AI kit two screens down (the 3-up
+   stat row, the bento of cards) — the sections most likely to revert are exactly
+   the ones a founder picking off a hero can't see. So build the **hero + 2–3
+   sections below it, stacked as they'd appear, one of them an AI-prone slot**
+   (stats / how-it-works / features), with the **scroll + stat motion actually
+   running** — a still can't show whether a page reads alive or generated, and that
+   is half the pick. Micro-UI stays a labelled placeholder (step 5). The rest of the
+   spine is only MAPPED in `direction.md`'s table, not built; the full 11-section
+   page is built once, for the winner, at Stage 5. The extra sections are cheap —
+   the costly thing per direction is the built ground, paid whether you show one
+   section or four.
+   **Write the mapping down in `brand/direction.md` as a table per direction, one
+   row per spine slot** — the slot and its job, the bench section chosen for it,
+   and how this direction's look fills it. **Where the bench lacks a fit, the table
+   says so instead of forcing it.** A slot whose usual device is a wall of product
+   screenshots does not fit a product with no screenshots yet; the honest row reads
+   "how-it-works → no screenshot specimen fits, slot carries the live-read card
+   instead", a decision the founder can see and argue with. Substituting silently
+   is how a fill turns back into an invention.
+   **3–5 built properly, each a distinct look — not three thin reskins.** A thin
+   reskin is same look AND same paint; the composition gate no longer fails two
+   directions for sharing section shapes (that is the intended build), but it
+   still fails shared PAINT — one ground colour or one headline across two
+   directions. Build only as many as you can build properly — three real
+   directions beat five rushed ones.
 
 4. **The vocabulary pair is DESCRIPTIVE now, not generative.**
    `references/style-vocabulary.md` still gives words for what the picked
@@ -459,7 +560,7 @@ run, but they are not what makes a direction good — the reference is.
    material and the devices — ground, face, rules, how imagery sits, how
    claims and steps read. It never changes the page type.** A candidate that
    turns into a newspaper, a menu, a catalogue or a report has substituted a
-   costume for a product site; that is what happened on Peekshifts, and it
+   costume for a product site; that is what happened on an earlier project, and it
    came from this skill previously defining the pair as "the production
    process the page pretends to be made by".
    A candidate must still **EMBODY** its pair rather than wear it as a
@@ -478,20 +579,52 @@ run, but they are not what makes a direction good — the reference is.
    banked, run the test without one rather than borrowing our own work back.
    **The crop test is now an instrument, because as prose it did not run.**
    `scripts/check-composition.sh gates/composition.json` measures each
-   candidate's skeleton and fails three ways: one section shape covering
-   over half the page, a candidate flatter than the master it claims to be
-   built from, and two candidates sharing their section shapes. Run it
-   before the founder sees anything. It is the only gate that can tell a
-   vocabulary from a palette, because it ignores paint entirely.
+   candidate's skeleton and fails these ways: one section shape covering
+   over half a single page, a candidate flatter than the master it claims to be
+   built from, and two candidates sharing PAINT (one ground colour or one
+   headline across directions). It no longer fails two candidates for sharing
+   section SHAPES — the fixed template + section bench mean shared structure is
+   the intended build; it reports that overlap and prints what each direction
+   leans on (carry-family) so you can confirm they differ by look. Run it
+   before the founder sees anything.
    **Gates run before the founder sees a candidate, never after:**
-   `verify-build.sh` + `scripts/detect.sh` + `check-composition.sh` on
-   every candidate. Showing an ungated candidate is how four rounds got
-   rejected on the Altair dry run — and how all three Peekshifts candidates
-   shipped one skeleton restyled.
+   `verify-build.sh` + `scripts/detect.sh` + `check-composition.sh` +
+   `scripts/check-fonts.sh <url>` + `scripts/check-ai-tells.sh <url>` on every
+   candidate. **Each direction is built from its `vocab-map.md` §2b look spec**
+   (roster face + weights + tracking + a built ground), so `check-fonts` passes —
+   building a direction with an ad-libbed face (Fraunces, Space Grotesk) or stock
+   weights is an earlier dry run's miss and this gate fails it. Showing an ungated
+   candidate is how four rounds got rejected on the Altair dry run — and how all
+   three an earlier project candidates shipped one skeleton restyled. `check-ai-tells.sh`
+   is the "does it look AI-made" scan (the measured tells scored against the
+   avoid shelf); a hard FLAG is a lead to falsify against the page, and the blind
+   read + founder still judge beauty, which no scan measures. The full gate/eval
+   map per stage is `references/stage-checks.md`.
+   **Always present the 3–5 directions as ONE pick page: `brand/pick.html`** (from
+   `templates/direction-picker.html`), each direction shown **beside the reference
+   it's built from**, served on a local port — give the founder that single URL.
+   Never hand over bare per-direction links; the side-by-side-with-reference pick
+   page is how the founder sees and chooses (founder, 23 Dec).
+   **The pick page carries a hero-composition toggle** (image below / image right /
+   no image) — so the founder also chooses the HERO layout, not just the look.
+   Build each direction's hero to honour it: an iframe reads `?hero=below|right|none`,
+   an inline render responds to `.hero-below|right|none`. (folkfold = image-right,
+   kuote = product window, "no image" = text/ground carries it.)
+   **Who picks what:** the founder picks the **direction (look) + the hero
+   composition** — the big, composition-defining calls. The agent picks **every
+   other section** from the bench; the founder never picks ten section layouts (that
+   is the crop-sheet stall — founders judge a finished page). For each section the
+   agent **narrows the bench to ~2–3** by the slot's **job** (bench tagged by job),
+   the **page-plan relation word** (sequence → steps/scrollytelling, comparison →
+   columns, set → grid, dominant → featured), the **direction's register** (motion
+   intensity + the ground it sits on), and **coherence** (one page, not ten
+   grammars) — then picks one and **names 1–2 alternates** (`agent picks, founder
+   vetoes`). This only stays non-random if the **bench specimens are tagged (job +
+   relation + register)**; an untagged pile is where a random-feeling pick creeps in.
    **Run the detector through `scripts/detect.sh`, never by hand.** It writes
    every finding to `brand/.detect-record.txt`, and `check-falsifications.sh`
    grades that record rather than the terminal — so trimming the output buys
-   nothing. Every Peekshifts detector call ended `| grep -v crea…`, deleting
+   nothing. Every an earlier project detector call ended `| grep -v crea…`, deleting
    the cream finding the founder had rejected four times.
    **A finding is fixed, or falsified with an artifact.** The falsification
    names the finding verbatim, says why it is wrong, and cites a file that
@@ -508,7 +641,7 @@ run, but they are not what makes a direction good — the reference is.
    blocks: the right aspect ratio, in position, labelled with what will fill
    them. The images get generated after the pick (step 6 below) and dropped
    into those slots. **Never choose a direction because it needs no
-   photography.** Two of three Peekshifts candidates were picked partly on
+   photography.** Two of three an earlier project candidates were picked partly on
    that basis, which turned a supply problem into a design decision and
    narrowed the set before the founder ever saw it.
 
@@ -545,18 +678,29 @@ run, but they are not what makes a direction good — the reference is.
    reads as nonsense. So the prompt describes the *scene the feature needs* (e.g.
    a busy service, tables in varied states), the build ASKS the user to generate
    it, and if the delivered image does not support the reads it is regenerated —
-   never faked, never forced. (Peekshifts Floor Intelligence, 2026-12-14.)
+   never faked, never forced. (an earlier project Floor Intelligence, 2026-12-14.)
 
 
 
-## Stage 3 · Brand guide — measured, cited, tuned, baked
+## Stage 3 · Brand guide — INHERIT the pick, then formalize and tune (never invent)
+
+**Stage 3 does not invent the look.** The type (face + weights + tracking),
+palette (ground + ink + accent) and ground treatment were decided in Stage 2's
+`vocab-map.md` §2b and are already in the picked direction. Stage 3 **inherits
+those values** into `style-guide.md`, then formalizes the rest and tunes against
+the real page. If you find yourself choosing a face or a ground colour here, the
+Stage-2 spec was skipped — go back; inventing paint at Stage 3 is what left the
+directions built on defaults.
+
 
 3. **Write the style guide, then cite every number.** The numbers go into
    `brand/style-guide.md` first (start from `templates/style-guide.md` — every
    table in it carries a Source column on purpose). Then, in the prototype, put a "where these numbers came
    from" table at the bottom, one row per decision, naming the site it came from. If a
    row has no source, the user is entitled to ask why, and usually the answer is that
-   you made it up. How this client's colour, ground and type values are *derived* —
+   you made it up. `scripts/check-style-guide.sh <client-dir>` is the Stage-3 eval:
+   it refuses if any value row carries no Source, or a required section or the
+   contrast floor is missing. How this client's colour, ground and type values are *derived* —
    `references/palette-derivation.md`. For what consensus says beautiful systems share —
    `references/design-principles.md` (13 sourced rules).
 4. **Render the brand book.** `brand/style-guide.md` is the binding text; the
@@ -609,7 +753,7 @@ having them does.
 **A family is an object, not a mood.** The useful way to name one is the thing
 the visual physically is — the surface the feature actually lives on. That makes
 the family testable: two scenes in different families cannot be mistaken for
-each other at a glance, because they are not the same kind of thing. Peekshifts
+each other at a glance, because they are not the same kind of thing. An earlier project
 settled on five, and this is the shape to copy (the words are its own):
 
 | Family | The object | What may go in it |
@@ -697,8 +841,14 @@ dependency. Build order is: category scan → style guide → pages.
 ## Stage 4 · The shared design system (from the second surface on)
 
 The style guide holds the client's values; the **design system** holds the components that
-consume them. Full doctrine with the kuote evidence: `references/design-system.md`. The
-short form, binding on every harness-built site:
+consume them. **Fill `brand/design-system.md` from `templates/design-system.md`** — the
+component inventory, the states each must define, the 3-tier token taxonomy, the patterns
+and the accessibility floor, with a `/dev` specimen per component. It is the field spec the
+build composes from; `scripts/check-design-system.sh <client-dir>` gates its completeness
+and **Stage 5 may not start until that passes** (the brand guide was fully templatised and
+the design system was prose — which is how a build invented four buttons and three card
+grammars route by route). Full doctrine with the kuote evidence: `references/design-system.md`.
+The short form, binding on every harness-built site:
 
 - **Any UI request starts at the client's design guide and shared components.** Compose
   from what exists; extend a shared component for a recurring need; update the guide page
@@ -754,9 +904,17 @@ itself making claims that are not true of its own content — most visibly when
 the shape contradicts the copy, as "Five pieces. Start with one." did by
 rendering 01–05 in order.
 
+**Before the first route, the design system must be built.** Run
+`scripts/check-design-system.sh <client-dir>`; a FAIL blocks the build — every
+component in `brand/design-system.md`'s inventory needs its `/dev` specimen and
+`tokens.css` every foundation category, because a build that invents components
+route by route is how one site shipped four buttons and three card grammars.
+
 So, per route, before building: write `brand/page-plan.md` from
 `templates/page-plan.md`. The argument first — proof may never appear before
-the claim it proves — then one row per section giving its items, its relation
+the claim it proves — then one row per section giving what it **adds** (the one
+thing it tells the reader that no earlier section did; two rows with the same
+answer are one section, so merge them), its items, its relation
 (`set` · `sequence` · `comparison` · `dominant` · `single`), its shape and why
 that shape. `scripts/check-page-plan.sh` grades the built page against it; run
 it with no plan to scaffold one off a page that already exists.
@@ -778,7 +936,7 @@ is not the same as having measured it.
 
 And turn the style guide's Forbids section from prose into
 `gates/forbids.json`, checked by `scripts/check-forbids.sh`. Every founder
-rejection becomes an entry the day it is said: the Peekshifts hairline had to
+rejection becomes an entry the day it is said: the earlier project hairline had to
 be reported three times because the first two corrections lived in a chat log.
 The skill ships three kinds of check — `absent`, `geometry`, `declared` — and
 not one rule.
@@ -954,22 +1112,16 @@ fan squeezed sideways). "Shorter micro UIs" on mobile means the measured stage f
 (`stage-floor.sh`), not a guess. The patterns that survived the founder's mobile pass
 are in `references/patterns.md`.
 
-### Footers: start from the library, don't redraw one
+### Footers: start from the bench, don't redraw one
 
-`artifacts/footer-library/index.html` holds **15 real footers cloned from live
-sites** — each one the reference's own markup and CSS, so its motion is the real
-motion, with the logotype as a variable that keeps its treatment and every colour
-and background picture on a token a brand guide fills 1:1. Type a name in the
-panel and all 15 become that company's footer. Rebuild or add a site with
-`scripts/clone-footer-library.sh` / `clone-footer.sh`.
-
-Read `references/footer-library.md` before touching the capture: it holds the
-six wordmark kinds and their fitting rules, and the capture laws that cost the
-most to find — copy the whole scenery group rather than the node holding the
-picture (a backdrop's blend is what the group does together, and no invented
-mask substitutes for it), zero a translation only on the element you are
-positioning, and size the room above the band from the content's reach, not the
-group's box.
+`artifacts/footer-library/index.html` holds **nine measured footers**, each
+rebuilt in our own markup from sizes read on a live site, with the template's
+links and the company name as a field that is resized to fit. `pick-sections.sh`
+writes the one to use into `brand/sections.md`. Take the arrangement and its
+measurements from the bench and every colour, face and radius from
+`brand/style-guide.md`. Read `references/footer-library.md` for which footer
+suits which client and the four rules they share. To add one, measure the live
+footer with `scripts/dissect-footer.sh` first; do not build from a screenshot.
 
 ## Stage 6 · Verify & bank
 
@@ -977,7 +1129,10 @@ group's box.
 
 `dissect-site.sh` measures somebody else's site so you can learn from it.
 `verify-build.sh` measures **yours**, so you can tell whether you applied what
-you learned. **Run it before you show the page to anyone.**
+you learned. **Run it before you show the page to anyone**, and run
+`scripts/check-ai-tells.sh <url>` on the built page too — the "does it look
+AI-made" scan (measured tells scored against the avoid shelf; a hard FLAG is a
+lead to falsify, not a verdict). Then the blind read for comprehension.
 
 ```bash
 scripts/verify-build.sh http://127.0.0.1:3061/your-page.html
@@ -1125,6 +1280,21 @@ The check cannot prove the reader was blind; nothing in a script can. The
 answers file names its reader, this rule says who may be one, and the builder
 writing its own answers is a gate run in bad faith, like any other.
 
+### The section read — do two sections say the same thing?
+
+Run it on every finished page at stage 6, the same way as the blind read.
+`check-page-plan.sh` makes you write what each section adds, but it can only
+compare your own wording, and you cannot see a repeat in a page you planned.
+1. `./read-sections.sh <url> out/` shoots each section by itself.
+2. Dispatch a fresh-context agent with `out/questions.txt` and the images only.
+   It says what each section tells it, then names any two that tell it the same
+   thing.
+3. `./check-section-read.sh out/ answers.tsv` grades it. A named pair fails.
+
+**On a named pair, merge the sections.** Do not restyle the weaker one: a dry
+run rebuilt a repeated section three times before its founder asked what the
+difference was. A repeated call to action is not a repeat.
+
 **Instrument discipline, learned the expensive way:**
 - **Gate the class, not the instance.** Every instrument exists because the
   founder caught one case — but a check written at the case's level only
@@ -1217,7 +1387,7 @@ further along than this one or the harness isn't working.
 - [ ] `scripts/preflight-build.sh <client-dir> <url>` passes — the one command
       that runs every configured gate and refuses the page on any failure.
       This replaces walking the list below by hand, which is how both Altair
-      and Peekshifts reached a rejected page with every script vendored and
+      and an earlier project reached a rejected page with every script vendored and
       not one gate ever run. `gates/` comes from `scripts/init-client.sh` at
       stage 0, not from prose at the end; its configs arrive with every
       client-specific list emptied, so they fail until filled, and a gate that
@@ -1227,6 +1397,14 @@ further along than this one or the harness isn't working.
       gate's output is read for its scanned-subject count: a PASS over zero
       subjects is a broken path, not a clean page.
 - [ ] `scripts/check-conformance.sh` passes on every route, `<head>` included
+- [ ] `scripts/check-consistency.sh gates/consistency.json` passes — one side
+      gutter across ALL pages, and ONE shared nav + footer (from `nav-library` /
+      `footer-library`) on every page. Centre-aligned sections are fine (folkfold
+      mixes them); this checks the gutter and the shared furniture, not alignment.
+- [ ] Nav and footer are picked from the bench (`nav-library` / `footer-library`),
+      not hand-drawn, and are the same shared components site-wide
+- [ ] Every page's values trace to `brand/style-guide.md` + `system/tokens.css`
+      (the brand book + design system) — no off-guide colour/face/spacing
 - [ ] `scripts/check-tokens.sh` and `scripts/check-scoped-styles.sh` pass on the sources
 - [ ] If the page carries a visual family: `audit-visual-family.sh`,
       `check-single-ground.sh`, `stage-floor.sh`, `check-lead-visuals.sh` and
@@ -1235,11 +1413,14 @@ further along than this one or the harness isn't working.
       colliding, ghosting, or still assembling through most of its loop
 - [ ] If the set is more than five scenes: a blind read passed, by a reader who
       was not this build, with the key written before the shots
+- [ ] Every page: a section read passed (`read-sections.sh` +
+      `check-section-read.sh`), by a reader who was not this build — no two
+      sections tell it the same thing
 - [ ] Site-wide: `check-og-renders.sh` on every route with a share card,
       `check-cover-ratio.sh` where artwork displays, `check-duplicate-links.sh`
       on the chrome
 - [ ] Homepage only: section inventory compared against
-      `references/homepage-spine.md` (the ten slots + the CTA-repetition law)
+      `references/homepage-spine.md` (the eleven slots + the CTA-repetition law)
       and `references/dissections/homepage-structures.md`, every missing or
       merged slot a recorded decision
 - [ ] Retro updated: every founder catch this build got its class-level rule or gate

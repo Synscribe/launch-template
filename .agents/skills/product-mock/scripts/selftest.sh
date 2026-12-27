@@ -73,6 +73,27 @@ run_gate() {  # $1 gate  $2 fixture
     # test asks them separately rather than trusting one line.
     rhythm)      ./verify-build.sh "$url" 2>&1 | grep "Section rhythm quantised" ;;
     measurable)  ./verify-build.sh "$url" 2>&1 | grep "Section rhythm measurable" ;;
+    # One tell out of check-ai-tells, asked by itself: a bare fixture trips the
+    # other tells (too few sections, one shape), so the verdict line says nothing
+    # about this one.
+    zebra)
+      local zl; zl="$(./check-ai-tells.sh "$url" 2>&1 | grep "flips between two colours" || true)"
+      if [ -n "$zl" ]; then echo "  FAIL  $zl"; else echo "PASS  no four sections alternate between two colours"; fi ;;
+    ground-carry)
+      local gl; gl="$(./check-ai-tells.sh "$url" 2>&1 | grep "the ground stopped there" || true)"
+      if [ -n "$gl" ]; then echo "  FAIL  $gl"; else echo "PASS  the product stands on the picture in more than one section"; fi ;;
+    # The LIGHT all-type page: type-only AND metronomic rhythm together are the
+    # hard combo (dry-run hole D). Asked by itself — a hero version trips neither.
+    alltype)
+      local al; al="$(./check-ai-tells.sh "$url" 2>&1 | grep "even stack is the generated look" || true)"
+      if [ -n "$al" ]; then echo "  FAIL  $al"; else echo "PASS  no all-type-and-metronomic combination"; fi ;;
+    # Text on a picture (an <img>, a CSS background) used to pass unread as
+    # "no readable ground". Read from a screenshot now; these two prove it.
+    pictures)    ./verify-build.sh "$url" 2>&1 | grep "Text over pictures" ;;
+    # A rounded card the colour of its backdrop, no border, no shadow, is
+    # invisible though its text reads fine. bone-clean is the same geometry with
+    # a visible fill (and a shadowed same-colour card), so it must pass.
+    surfaces)    ./verify-build.sh "$url" 2>&1 | grep "Surfaces visible" ;;
     # The ledger gate reads a directory, not a URL: its fixtures are whole
     # miniature client trees under selftest/ledgers/.
     ledger)      ./check-ledger.sh "$HERE/selftest/ledgers/$2" 2>&1 ;;
@@ -129,6 +150,19 @@ json.dump(d, open(sys.argv[3], "w"))' "$HERE/selftest/forbids/$list.json" "$url"
       local ft; ft="$(mktemp -t ftext).json"
       printf '{"url":"%s","cellSelector":"[id^=\\"ft-\\"]","idPrefix":"ft-","scopeSelector":".ftscope"}\n' "$url" > "$ft"
       ./check-floating-text.sh "$ft" 2>&1; rm -f "$ft" ;;
+    # The pages differ in one defect each; the book is the same for all of
+    # them. Two cases never reach a page: a book with no numbers in it, and a
+    # config that names a different pulse from the book's — the move that
+    # would let the gate be cleared by editing the config.
+    section-spacing)
+      local ss book extra=""; ss="$(mktemp -t sspace).json"
+      book="$HERE/selftest/spacing/style-guide.md"
+      case "$2" in
+        space-nobook) book="$HERE/../templates/style-guide.md" ;;
+        space-lied)   extra=',"pulse":{"desktop":80,"mobile":64}' ;;
+      esac
+      printf '{"base":"http://127.0.0.1:%s","routes":["/%s.html"],"styleGuide":"%s"%s}\n' "$PORT" "$2" "$book" "$extra" > "$ss"
+      ./check-section-spacing.sh "$ss" 2>&1; rm -f "$ss" ;;
     og-renders)
       local og; og="$(mktemp -t ogr).json"
       printf '{"base":"http://127.0.0.1:%s","routes":[]}\n' "$PORT" > "$og"
@@ -141,8 +175,26 @@ json.dump(d, open(sys.argv[3], "w"))' "$HERE/selftest/forbids/$list.json" "$url"
       ./stage-gate.sh "$HERE/selftest/stagegate/$2" 5 2>&1 ;;
     # A grader, not a browser gate: each case is a key and an answers file, so
     # it proves the grading without needing a reader.
+    section-read)
+      ./check-section-read.sh "$HERE/selftest/sectionread/$2" "$HERE/selftest/sectionread/$2/answers.tsv" 2>&1 ;;
     blind-read)
       ./check-blind-read.sh "$HERE/selftest/blindread/$2" "$HERE/selftest/blindread/$2/answers.tsv" 2>&1 ;;
+    # The picker writes brand/sections.md from its flags; a case is a flag set
+    # and the deciding line it must produce. Run on a throwaway copy of a PICKED
+    # fixture client so the committed one stays clean.
+    picker)
+      local pc; pc="$(mktemp -d -t picker)"
+      cp -R "$HERE/selftest/picker-client/." "$pc/"
+      local pf
+      case "$2" in
+        picker-logos0)  pf=(--hero words --logos 0) ;;
+        picker-nologos) pf=(--hero words) ;;
+        picker-quotes0) pf=(--hero words --quotes 0) ;;
+        picker-nohero)  pf=(--logos 2) ;;
+        *)              pf=(--hero words) ;;
+      esac
+      ./pick-sections.sh "$pc" "${pf[@]}" 2>&1; cat "$pc/brand/sections.md" 2>/dev/null
+      rm -rf "$pc" ;;
     # Both take the same one-URL config shape.
     duplicate-links|cover-ratio)
       local cfg2; cfg2="$(mktemp -t gate).json"

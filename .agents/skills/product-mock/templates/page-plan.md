@@ -44,10 +44,30 @@ this, and it reads as being sold something before knowing what it is.
 One row per section, **in render order**. Every row needs a `why`; a shape
 nobody justified is a shape nobody chose.
 
-| # | Section | Items | Relation | Shape | Why that shape | Measured from |
-|---|---|---|---|---|---|---|
-| 0 | | | | | | |
-| 1 | | | | | | |
+| # | Section | Adds | Items | Relation | Shape | Why that shape | Measured from |
+|---|---|---|---|---|---|---|---|
+| 0 | | | | | | | |
+| 1 | | | | | | | |
+
+**Adds** is the one thing this section tells the reader that no earlier section
+did, in one plain line. Write it before the shape. If the line for a section
+reads like the line for another, they are one section: merge them and record
+the merge. The gate fails a row with no `adds` and two rows with the same one.
+It compares wording only, so read the column top to bottom yourself as well.
+
+Four repeats to look for while filling it, all found by the first section read
+(`read-sections.sh`, stage 6) on a page whose plan had passed this gate:
+the same offer in a mid-page banner, a getting-started section and the closing
+banner; a figures row and a quote proving the same claim; a use-case card that
+re-explains a product section; one line closing two sections. The rules are in
+`references/homepage-spine.md`.
+
+This column exists because of one page (an earlier dry run, 24 Dec 2026). The homepage spine
+lists "solution" and "how it works" as two slots. The build filled both. The
+solution section said *read by AI, checked by a person, linked to its source*.
+Step 2 of how it works said the same. The founder asked "what's the difference
+between the two sections" after three rebuilds of the first one, and there was
+none. A slot in the spine is a job the page must do, not a section it must have.
 
 **Measured from** is the dissection record the shape came from, and the gate
 checks the file is really there. Citing a record that does not exist counts as
@@ -105,6 +125,37 @@ visual type, not by job, so search accordingly — dissect the one that is picke
 with `scripts/dissect-composition.sh`, and bank it in
 `references/dissections/`. The catalogue grows per project; the skill stays
 empty of shapes.
+
+## The picture map — specimen, holder, seam
+
+A second table, keyed by the same `#`, records what each section is built from
+and how it carries a picture. Its JSON-twin fields are `job`, `specimen`,
+`holder`, `seam`. `scripts/check-page-plan.sh` reads them and runs Jaz's bench
+rules as plain comparisons.
+
+| # | Job | Specimen | Holder | Seam |
+|---|---|---|---|---|
+| 0 | | | | |
+| 1 | | | | |
+
+- **job** — what the section is for: `problem`, `features`, `use-cases`, `trust`,
+  `faq`, `quotes`, `stats`, `logos`, `how`, `cta`, … The rules key off this.
+- **specimen** — the bench specimen the section was built from (its number).
+- **holder** — how the section holds a picture: `none | ground | frame | thumb |
+  banner | edge`. `ground` is a full-bleed picture behind the whole section.
+- **seam** — how a ground leaves at its bottom edge: `fade`, `wash`, or a seams
+  specimen (`seams-72`). Never a hard cut.
+
+The rules the gate runs over this map:
+- A specimen may not be reused by two sections — **only features and use-cases
+  may share one**, so the problem never lands on the features' specimen.
+- At most **three** picture grounds on a page; never **two grounds in a row**;
+  never a ground behind **faq / quotes / stats / logos**; every ground names a
+  **seam**.
+
+Leave the fields off a section that uses no picture and the map rules pass it
+by. `pick-sections.sh` fills them; the gate catches a hand-built page that
+skipped the picker.
 
 ## Open
 

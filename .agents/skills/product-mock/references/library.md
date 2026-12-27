@@ -116,7 +116,7 @@ workings in [`dissections/`](dissections/README.md) — add a site with
 `scripts/dissect-site.sh <url> <slug>` before citing it.
 
 **Sample: 21 sites, all measured, raw JSON in [`dissections/`](dissections/README.md).**
-The six added on 2026-12-09 are the Peekshifts restaurant-software scan — owner,
+The six added on 2026-12-09 are the earlier project restaurant-software scan — owner,
 7shifts, squareup/restaurants, verkada, leica-camera and the client's own
 shireintelligence.com — plus carbonenewyork and noma, measured the same day as
 the buyer's own world.
@@ -256,7 +256,7 @@ the device needs a visible edge.
 
 ---
 
-## Added 2026-12-10 — the Peekshifts luxury-hospitality references
+## Added 2026-12-10 — the earlier project luxury-hospitality references
 
 Three founder-sent references (reddottours-com.md, ledeliziedeltartufo-com.md,
 casamomo-boutique.md) agreed with each other on a register, measured:
@@ -267,7 +267,7 @@ casamomo-boutique.md) agreed with each other on a register, measured:
 | One weight carries the whole site; bold barely exists | 3 of 3 | reddottours w400 ×767 (700 ×1); tartufo w400 ×725; casamomo w400 ×1238 (only weight) |
 | Page ink is warm, never black | 3 of 3 | rgb(92,84,72) ×468; deep green rgb(23,33,23) ×173; cream-on-green-black #fff0ca/#0e1201 |
 | Type on photographs is warm-tinted, not pure white | 2 of 3 (pools.capital uses pure white — the counterexample is recorded) | casamomo cream rgb(255,240,202) ×479; tartufo blush rgb(236,209,198) ×269 |
-| Surfaces are box-free: text sits on hairline rules or directly on photographs | 3 of 3 | zero bordered cards on any of the three (the Peekshifts thread box was a build invention and was removed for it) |
+| Surfaces are box-free: text sits on hairline rules or directly on photographs | 3 of 3 | zero bordered cards on any of the three (the earlier project thread box was a build invention and was removed for it) |
 
 Instrument lesson from the same build: back-to-back `verify-build.sh` runs can
 smear state through `~/.dev-browser/tmp` (one page reports another's gap
@@ -398,8 +398,13 @@ under automation and contributes nothing.
 | **The scrim follows the panel** | sunday | panel starts at 0ms, scrim at +70ms over 205ms. Dimming first announces the menu before it exists |
 | ~~A menu locks the page behind it~~ | **falsified** | 8 of 10 lock (`html { overflow: hidden }`, inversa adding `body { position: fixed }`) — but **fourmula and cominvi lock nothing at all**, and both read as finished work. Not a law |
 
-Rebuilt from these numbers as a live bench: `artifacts/nav-library/index.html`
-— ten specimens, each annotated with its own measurements and a provenance row.
+These ten were on the bench until 22 Dec 2026, when they were removed: each hides the
+whole menu behind a button, which does not suit a SaaS site that depends on search. The
+laws above still hold. **The bench now holds nine link-first navigations** —
+`artifacts/nav-library/index.html`: four house builds (Kuote, Folkfold, WhailPay, Vesper)
+and five rebuilt from nav.supply, dressed with our usual bar (Features, Use cases, Blog, one call to action), each with its measurements and a provenance row. Do not choose one:
+`scripts/pick-nav.sh <client-dir>` picks one desktop and one phone navigation at random and
+writes `brand/nav.md`. Prose in `dissections/nav-patterns.nav.md`.
 
 ### A phone layout is a different composition, not a scaled one
 Measured on five sites at 390×844 on 2026-12-09 (`dissections/mobile-390-2026-12-09.md`).

@@ -375,11 +375,212 @@ out.contrast = contrast;
 add("Text over grounds passes WCAG AA",
     contrast.sampled === 0 || contrast.failing.length === 0,
     (contrast.sampled === 0
-      ? `no readable ground (${nGrounds} found, ${unreadable} WebGL/cross-origin — check by hand)`
+      ? `no 2d-canvas ground (${nGrounds} found, ${unreadable} not readable this way — the picture check below reads them from a screenshot)`
       : `${contrast.sampled} samples over ${nGrounds} grounds, worst ${contrast.worst.ratio}:1 ` +
         `needs ${contrast.worst.need} ("${contrast.worst.text}" in ${contrast.worst.where})`) +
     (contrast.failing.length ? ` — ${contrast.failing.length} failing` : ""),
     "a scrim you eyeballed is a scrim you guessed");
+
+// --- 4b. TEXT OVER PICTURES -----------------------------------------------
+// The check above reads a 2d canvas and nothing else. A photograph in an <img>,
+// a painting set as a CSS background, a video and a WebGL canvas all fell
+// through it as "no readable ground — check by hand", which printed PASS. A dry
+// run shipped text on three paintings that way, measured by nobody (24 Dec 2026).
+//
+// So this does not composite anything by hand. It hides the text, takes a real
+// screenshot, and reads the pixels where the words were: whatever the browser
+// painted there — picture, gradient veil, blur, card — is the backdrop. Five
+// points along the first line, worst one scored, because a picture is not one
+// colour and the words must read where it is least kind.
+const HIDE = "*,*::before,*::after{color:transparent!important;-webkit-text-fill-color:transparent!important;" +
+             "text-shadow:none!important;caret-color:transparent!important;transition:none!important}";
+const nPics = await page.evaluate(() => {
+  const ps = [...document.querySelectorAll("body *")].filter((g) => {
+    const r = g.getBoundingClientRect();
+    if (r.width < 200 || r.height < 120) return false;
+    if (/^(IMG|VIDEO|PICTURE)$/.test(g.tagName)) return true;
+    if (g.tagName === "CANVAS") { let c = null; try { c = g.getContext("2d"); } catch (e) {} return !c; }
+    return /url\(/.test(getComputedStyle(g).backgroundImage);
+  });
+  ps.forEach((g, i) => g.setAttribute("data-vb-pic", i));
+  return ps.length;
+});
+const picRows = [];
+let picUnread = 0, picMoving = 0;
+for (let gi = 0; gi < Math.min(nPics, 60); gi++) {
+  await page.evaluate((i) => document.querySelector(`[data-vb-pic="${i}"]`).scrollIntoView({ block: "center" }), gi);
+  await page.waitForTimeout(700);
+  const todo = await page.evaluate((i) => {
+    const g = document.querySelector(`[data-vb-pic="${i}"]`);
+    const gr = g.getBoundingClientRect();
+    const patch = document.createElement("style");
+    patch.textContent = "*{pointer-events:auto!important}";
+    document.head.appendChild(patch);
+    const rows = [], range = document.createRange();
+    for (const t of document.querySelectorAll("p, span, dt, dd, h1, h2, h3, li, em, b, a, button, div")) {
+      if (t.hasAttribute("data-vb-read")) continue;          // one reading per text, however grounds nest
+      const node = [...t.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+      if (!node) continue;
+      range.selectNode(node);
+      const b = range.getClientRects()[0];
+      if (!b || b.width < 6 || b.height < 5) continue;
+      if (b.bottom < 0 || b.top > innerHeight || b.left < 0 || b.right > innerWidth) continue;
+      const cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+      if (cx < gr.left || cx > gr.right || cy < gr.top || cy > gr.bottom) continue;
+      let dim = false;
+      for (let q = t; q && q !== document.body; q = q.parentElement) {
+        const cs = getComputedStyle(q);
+        if (+cs.opacity < .9 || cs.visibility === "hidden") { dim = true; break; }
+      }
+      if (dim) continue;                                      // text waiting its turn has no contrast yet
+      const stack = document.elementsFromPoint(cx, cy);
+      if (stack.indexOf(t) < 0 || stack.indexOf(g) < 0) continue;
+      const ts = getComputedStyle(t);
+      const path = [];
+      for (let q = t; q && q !== document.body; q = q.parentElement) {
+        path.unshift(q.id ? "#" + q.id : (((q.getAttribute("class") || "").trim().split(/\s+/)[0]) || q.tagName.toLowerCase()));
+      }
+      t.setAttribute("data-vb-read", String(rows.length));
+      rows.push({ color: ts.color,
+                  size: parseFloat(ts.fontSize), weight: +ts.fontWeight,
+                  text: t.textContent.trim().slice(0, 34), where: path.slice(-3).join(" > ") });
+    }
+    patch.remove();
+    return rows;
+  }, gi);
+  if (!todo.length) continue;
+  await page.evaluate((css) => { const h = document.createElement("style"); h.setAttribute("data-vb-hide", ""); h.textContent = css; document.head.appendChild(h); }, HIDE);
+  await page.waitForTimeout(120);
+  // Where the words are is read AFTER the text is hidden and again after the
+  // shot, with nothing in between but the shot itself. A card on a turning
+  // wheel moves a few pixels in the time a slower sequence takes, and the
+  // sample then lands on the picture beside the card: the first run of this
+  // check failed grey text on a white card at 1.02:1 for exactly that reason.
+  const where = () => page.evaluate((n) => {
+    const range = document.createRange(), out = [];
+    for (let i = 0; i < n; i++) {
+      const t = document.querySelector(`[data-vb-read="${i}"]`);
+      const node = t && [...t.childNodes].find((x) => x.nodeType === 3 && x.textContent.trim());
+      if (!node) { out.push(null); continue; }
+      range.selectNode(node);
+      const b = range.getClientRects()[0];
+      out.push(b ? { x: b.left, y: b.top + b.height / 2, w: b.width } : null);
+    }
+    return out;
+  }, todo.length);
+  const before = await where();
+  let shot = "";
+  try { shot = (await page.screenshot()).toString("base64"); } catch (e) { shot = ""; }
+  const after = await where();
+  await page.evaluate(() => { document.querySelectorAll("[data-vb-hide]").forEach((e) => e.remove());
+                              document.querySelectorAll("[data-vb-read]").forEach((e) => e.setAttribute("data-vb-read", "")); });
+  const still = [];
+  todo.forEach((r, i) => {
+    const a = before[i], z = after[i];
+    if (!a || !z || Math.abs(a.x - z.x) > 2 || Math.abs(a.y - z.y) > 2) { picMoving++; return; }
+    r.pts = [.1, .3, .5, .7, .9].map((f) => [a.x + a.w * f, a.y]);
+    still.push(r);
+  });
+  todo.length = 0; todo.push(...still);
+  if (!todo.length) continue;
+  const read = shot ? await page.evaluate(async ({ shot, todo }) => {
+    const img = new Image(); img.src = "data:image/png;base64," + shot;
+    try { await img.decode(); } catch (e) { return null; }
+    const c = document.createElement("canvas"); c.width = img.width; c.height = img.height;
+    const x = c.getContext("2d"); x.drawImage(img, 0, 0);
+    const k = img.width / innerWidth;
+    const lum = (v) => { const f = v.map((n) => { n /= 255; return n <= .03928 ? n / 12.92 : Math.pow((n + .055) / 1.055, 2.4); });
+                         return .2126 * f[0] + .7152 * f[1] + .0722 * f[2]; };
+    const ratio = (a, b) => { const [L, D] = lum(a) > lum(b) ? [lum(a), lum(b)] : [lum(b), lum(a)]; return (L + .05) / (D + .05); };
+    return todo.map((r) => {
+      const m = r.color.match(/[\d.]+/g).map(Number), fa = m.length > 3 ? m[3] : 1;
+      let worst = 99, at = null;
+      for (const [px, py] of r.pts) {
+        // 3x3 mean: film grain on a painting is noise, not the backdrop.
+        const d = x.getImageData(Math.max(0, Math.round(px * k) - 1), Math.max(0, Math.round(py * k) - 1), 3, 3).data;
+        const bg = [0, 1, 2].map((ch) => { let s = 0; for (let i = 0; i < 9; i++) s += d[i * 4 + ch]; return s / 9; });
+        const fg = [0, 1, 2].map((ch) => m[ch] * fa + bg[ch] * (1 - fa));
+        const got = ratio(bg, fg);
+        if (got < worst) { worst = got; at = bg.map(Math.round); }
+      }
+      const need = (r.size >= 24 || (r.size >= 18.66 && r.weight >= 700)) ? 3 : 4.5;
+      return { text: r.text, where: r.where, size: Math.round(r.size), ratio: +worst.toFixed(2), need, backdrop: at, pass: worst >= need };
+    });
+  }, { shot, todo }) : null;
+  if (!read) { picUnread += todo.length; continue; }
+  picRows.push(...read);
+}
+await page.evaluate(() => { scrollTo(0, 0); document.querySelectorAll("[data-vb-read]").forEach((e) => e.removeAttribute("data-vb-read")); });
+picRows.sort((a, b) => a.ratio - b.ratio);
+const picFail = picRows.filter((r) => !r.pass);
+out.pictures = { grounds: nPics, sampled: picRows.length, unread: picUnread, moving: picMoving, failing: picFail.slice(0, 8), worst: picRows[0] || null };
+// Fail closed: text found over a picture that could not be read is a FAIL, not
+// a note. No picture at all is the only way to pass with nothing sampled.
+add("Text over pictures passes WCAG AA",
+    picUnread === 0 && picFail.length === 0,
+    nPics === 0 ? "no picture, video or WebGL ground on this page"
+      : picRows.length === 0 && picUnread === 0 ? `${nPics} picture ground(s), no text over any of them`
+      : `${picRows.length} texts over ${nPics} picture ground(s)` +
+        (picRows.length ? `, worst ${picRows[0].ratio}:1 needs ${picRows[0].need} ("${picRows[0].text}" in ${picRows[0].where})` : "") +
+        (picFail.length ? ` — ${picFail.length} failing: ${picFail.slice(0, 4).map((r) => `"${r.text}" ${r.ratio}:1`).join("; ")}` : "") +
+        (picUnread ? ` — ${picUnread} text(s) could not be read from the screenshot` : "") +
+        (picMoving ? ` — ${picMoving} text(s) were moving and are NOT scored; look at those by eye` : ""),
+    "text on a picture is read from the painted pixels, never judged by eye");
+
+// --- 4c. SURFACES MUST BE VISIBLE (bone-on-bone) --------------------------
+// Every check above reads whether the TEXT is legible. None asks whether the
+// CARD is. A rounded box carries a fill so it reads as a distinct surface; if
+// that fill is the same colour as what is behind it AND it has no border and no
+// shadow, the card has no edge at all — it is invisible, and the rounding is a
+// decision the eye never receives. A dry run shipped bone-on-bone cards that
+// passed every contrast gate, because the words on them were perfectly readable
+// (24 Dec 2026). Rounding is the deliberate signal that a box is a surface, so a
+// rounded surface is where this is a defect and a plain layout div is not.
+const surfaces = await page.evaluate(() => {
+  const parse = (s) => (s.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
+  const alpha = (c) => c === "transparent" || c === "rgba(0, 0, 0, 0)" ? 0
+    : (/rgba/.test(c) ? parseFloat(c.match(/([\d.]+)\s*\)$/)[1]) : 1);
+  const lum = (c) => { const f = c.map((v) => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); });
+                       return .2126 * f[0] + .7152 * f[1] + .0722 * f[2]; };
+  const ratio = (a, b) => { const [L, D] = lum(a) > lum(b) ? [lum(a), lum(b)] : [lum(b), lum(a)]; return (L + .05) / (D + .05); };
+  const bad = [];
+  for (const el of document.body.querySelectorAll("*")) {
+    const cs = getComputedStyle(el);
+    const radius = Math.max(...["borderTopLeftRadius", "borderTopRightRadius", "borderBottomLeftRadius", "borderBottomRightRadius"]
+      .map((k) => parseFloat(cs[k]) || 0));
+    if (radius < 8) continue;                               // not a deliberate surface
+    const r = el.getBoundingClientRect();
+    if (r.width < 140 || r.height < 56) continue;           // a chip or pill is not a card
+    if (!el.textContent.trim()) continue;                   // a decorative shape may blend on purpose
+    if (+cs.opacity === 0 || cs.visibility === "hidden") continue;
+    if (cs.boxShadow && cs.boxShadow !== "none") continue;  // a shadow is an edge
+    const bw = ["borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth"].map((k) => parseFloat(cs[k]) || 0);
+    if (bw.some((w) => w >= 0.5) && alpha(cs.borderTopColor) > 0.15) continue;   // a border is an edge
+    const fa = alpha(cs.backgroundColor) * +cs.opacity;
+    if (fa < 0.5) continue;                                 // no real fill — not a bone-on-bone surface
+    // Backdrop = the nearest ancestor that actually paints a colour, composited.
+    let back = [255, 255, 255];
+    for (let p = el.parentElement; p && p !== document.documentElement; p = p.parentElement) {
+      const pa = alpha(getComputedStyle(p).backgroundColor);
+      if (pa > 0) { const c = parse(getComputedStyle(p).backgroundColor); back = [0, 1, 2].map((k) => c[k] * pa + back[k] * (1 - pa)); if (pa >= 1) break; }
+    }
+    const fc = parse(cs.backgroundColor);
+    const fill = [0, 1, 2].map((k) => fc[k] * fa + back[k] * (1 - fa));
+    const cr = ratio(fill, back);
+    if (cr < 1.035) {
+      // Report the outermost offender only: a bone card full of bone chips is one bug.
+      if (bad.some((b) => b.el.contains(el))) continue;
+      bad.push({ el, where: el.id ? "#" + el.id : ((el.getAttribute("class") || "").trim().split(/\s+/)[0] || el.tagName.toLowerCase()),
+                 fill: fill.map(Math.round), backdrop: back.map(Math.round), ratio: +cr.toFixed(3) });
+    }
+  }
+  return bad.slice(0, 8).map(({ el, ...b }) => b);
+});
+out.surfaces = surfaces;
+add("Surfaces visible (no bone-on-bone)", surfaces.length === 0,
+    surfaces.length ? surfaces.map((s) => `${s.where} fill rgb(${s.fill}) on rgb(${s.backdrop}) ${s.ratio}:1`).join("; ")
+                    : "every rounded surface has an edge (a different fill, a border, or a shadow)",
+    "a rounded card the colour of its backdrop with no border or shadow is invisible — the rounding is a decision the eye never gets");
 
 // --- 5. PIN BUDGET --------------------------------------------------------
 const pins = await page.evaluate(() =>

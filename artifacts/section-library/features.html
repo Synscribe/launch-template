@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Features bench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..700&family=Petrona:wght@300..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bench.css?v=23">
+</head>
+<body>
+<div class="wrap">
+<nav class="benchnav" aria-label="Benches"><a href="index.html">All benches</a><a href="hero.html">Hero</a><a href="seams.html">Seams</a><a href="stats.html">Stats</a><a href="how.html">How it works</a><a href="features.html" aria-current="page">Features</a><a href="surfaces.html">Surfaces</a><a href="cta.html">CTA</a><a href="faq.html">FAQ</a><a href="pictures.html">Pictures</a></nav>
+<header class="masthead">
+  <h1>Features bench</h1>
+  <p>Rows of feature cards and the blocks that sit among them: product demos, lists that step, testimonials. All of them are written for this template and built around our usual page: the bar with Features, Use cases, Blog and one button, a headline, and the product's own UI. Where a timing could be taken from a site we had measured, it was, and the table at the foot names the site. Where it could not, the specimen says so.</p>
+</header>
+
+<div class="controls">
+  <label>Speed <input id="speed" type="range" min="0.25" max="3" step="0.25" value="1"><output id="speedOut">1×</output></label>
+  <button id="replayAll" type="button">Replay all</button>
+  <span>Entrances play once when they scroll into view.</span>
+</div>
+
+<main>
+
+<div class="group" id="features">
+  <h2>Feature introductions</h2>
+  <p>Rows of cards, each with a small product visual, for the features section or a short How it works. One rule holds
+  for all of them: a visual runs by itself while it is on screen. Nothing waits for a hover. Hover and small
+  interactions are extra, for the reader who does reach for the page. The visuals are stand-ins for a client's own
+  micro UIs.</p>
+  <p><b>One pool, four sections.</b> The problem, features, use cases and trust sections all pick from this page: problem
+  from the ones tagged "also: problem", trust from the ones tagged "also: trust". Features and use cases may share a type.
+  The problem section must take a different specimen from the others, so the pain never looks like the product.</p>
+</div>
+
+<!-- 11 -->
+<section class="spec" id="s11" data-cards="graph" data-register="inherits" data-flow="continues">
+  <div class="spec__head"><span class="spec__n">11</span><h2 class="spec__name">Three steps, one of them alive</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">continues</span><span class="spec__tag" data-k="job">also: problem</span>
+    <span class="spec__src">mechanism from <a href="https://www.details.so/inspo/bondapp-b16ca6">bondapp.io</a>, via Details</span>
+    <button class="spec__btn" type="button" data-replay>Replay</button></div>
+  <p class="spec__note">Three columns under a centred heading. The two outer pictures stay still; the middle one builds itself.
+  Six labels appear one by one around a hub, each sending a dot inward along its own line. Then the labels link to
+  each other, one is ringed, the picture holds, fades and starts again. Keeping two cards still is the point: the eye
+  goes to the one that moves, so put the step that needs explaining in the middle.</p>
+  <ul class="spec__facts"><li>cycle <b>6.27s</b> in ten states</li><li>a label every <b>420ms</b>, fading in <b>350ms</b></li>
+    <li>line draws <b>280ms</b>; dot travels <b>380ms</b>, <b>50ms</b> late</li><li>links <b>350ms</b>, <b>60ms</b> apart</li>
+    <li>holds <b>2.4s</b>, fades <b>500ms</b></li><li>runs only while <b>40%</b> in view</li><li>section enters <b>16px</b> out of a <b>6px</b> blur, <b>800ms</b></li></ul>
+  <p class="spec__warn">Left out: the pulse behind the hub and the 80 background dots that brighten as the graph grows. The two
+  outer cards are still on the source too, so they are still here; that is the one place this bench does not loop.</p>
+  <div class="stage"><div class="cd-sec">
+    <h3 class="cd-h">How it works</h3><p class="cd-sub">One line that says how little it takes.</p>
+    <div class="cd-row">
+      <div class="cd-col" style="--i:0"><div class="cd-art"><div class="tiles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><p class="cd-step">Step 1</p><h4 class="cd-t">Connect your tools</h4><p class="cd-p">One sentence on what the reader hands over.</p></div>
+      <div class="cd-col" style="--i:1"><div class="cd-art"><div class="gr"><svg viewBox="0 0 350 240" preserveAspectRatio="none" aria-hidden="true"><line pathLength="1" x1="74" y1="40" x2="175" y2="120" data-spoke/><line pathLength="1" x1="276" y1="40" x2="175" y2="120" data-spoke/><line pathLength="1" x1="292" y1="120" x2="175" y2="120" data-spoke/><line pathLength="1" x1="262" y1="202" x2="175" y2="120" data-spoke/><line pathLength="1" x1="88" y1="202" x2="175" y2="120" data-spoke/><line pathLength="1" x1="50" y1="120" x2="175" y2="120" data-spoke/><line class="link" pathLength="1" style="--k:0" x1="74" y1="40" x2="276" y2="40" data-link/><line class="link" pathLength="1" style="--k:1" x1="276" y1="40" x2="292" y2="120" data-link/><line class="link" pathLength="1" style="--k:2" x1="292" y1="120" x2="262" y2="202" data-link/><line class="link" pathLength="1" style="--k:3" x1="50" y1="120" x2="88" y2="202" data-link/><line class="link" pathLength="1" style="--k:4" x1="88" y1="202" x2="262" y2="202" data-link/></svg><span class="hub" style="left:50%; top:50%"></span><span class="cd-chip" data-node style="left:21.14%; top:16.67%">Source one</span><span class="cd-chip" data-node style="left:78.86%; top:16.67%">Source two</span><span class="cd-chip" data-node style="left:83.43%; top:50.00%">Record</span><span class="cd-chip you" data-node style="left:74.86%; top:84.17%">You</span><span class="cd-chip" data-node style="left:25.14%; top:84.17%">Task</span><span class="cd-chip" data-node style="left:14.29%; top:50.00%">Owner</span><i class="dot"></i></div></div><p class="cd-step">Step 2</p><h4 class="cd-t">It learns your work</h4><p class="cd-p">One sentence on what the product works out.</p></div>
+      <div class="cd-col" style="--i:2"><div class="cd-art"><div class="list"><div><i></i>First thing to do</div><div><i></i>Second thing to do</div><div><i></i>A thing already done</div></div></div><p class="cd-step">Step 3</p><h4 class="cd-t">Your list stays current</h4><p class="cd-p">One sentence on what the reader ends up with.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 12 -->
+<section class="spec" id="s12" data-cards="carousel" data-register="inherits" data-flow="continues">
+  <div class="spec__head"><span class="spec__n">12</span><h2 class="spec__name">Step carousel</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">continues</span><span class="spec__tag" data-k="job">also: problem</span>
+    <span class="spec__src">mechanism from <a href="https://www.details.so/inspo/adapt-356092">adapt.com</a>, via Details</span></div>
+  <p class="spec__note">A row of numbered cards that starts level with the heading's left edge and runs off the right of the
+  screen. Two round arrows under it move one card at a time, and the row can be dragged. The arrow at the end of the
+  range dims. Each card's picture loops by itself. Use it when there are more steps than fit: with four cards on a
+  wide screen everything is already visible and the arrows have nothing to do, so it shows five here.</p>
+  <ul class="spec__facts"><li>cards <b>274</b> wide, picture <b>368</b> tall</li><li>first card lines up with the <b>heading</b></li>
+    <li>arrows move <b>one card</b>; end arrow at <b>40%</b> opacity, <b>200ms</b></li><li>drag starts after <b>10px</b></li><li>pictures loop every <b>4s</b></li></ul>
+  <p class="spec__warn">The source's card pictures are still images; here each one loops, by our rule. The slide itself is
+  timed by the Embla carousel library in units that are not milliseconds, so the 520ms used here is an estimate, and
+  drag has no momentum on this bench.</p>
+  <div class="stage"><div class="cd-sec">
+    <h3 class="cd-h">A heading that names the job</h3><p class="cd-sub" style="font-size: calc(48 * var(--u)); letter-spacing: -0.04em; line-height: 1.05; margin: 0; color: #86868f;">and a second line in grey</p>
+    <div class="cd-view"><div class="cd-track"><div class="cd-card"><div class="cd-art"><div class="lp"><div class="lp-bubble"><b>A teammate</b><span>asks a question in plain words</span></div></div></div><h4 class="cd-t"><span>01</span>Ask</h4><p class="cd-p">One line on how the reader starts.</p></div><div class="cd-card"><div class="cd-art"><div class="lp"><svg class="lp-hub" viewBox="0 0 100 80" preserveAspectRatio="none"><path pathLength="1" d="M10 10 V30 H50 V40"/><path pathLength="1" d="M50 10 V40"/><path pathLength="1" d="M90 10 V30 H50"/><path pathLength="1" d="M50 40 V50 H10 V70"/><path pathLength="1" d="M50 50 V70"/><path pathLength="1" d="M50 50 H90 V70"/></svg></div></div><h4 class="cd-t"><span>02</span>Connect</h4><p class="cd-p">One line on what it draws on.</p></div><div class="cd-card"><div class="cd-art"><div class="lp"><div class="lp-dots"><i></i><i></i><i></i><b></b></div></div></div><h4 class="cd-t"><span>03</span>Decide</h4><p class="cd-p">One line on the choice it makes.</p></div><div class="cd-card"><div class="cd-art"><div class="lp"><div class="lp-check"><div><i style="--k:0"></i>First result</div><div><i style="--k:1"></i>Second result</div><div><i style="--k:2"></i>Third result</div></div></div></div><h4 class="cd-t"><span>04</span>Act</h4><p class="cd-p">One line on what it hands back.</p></div><div class="cd-card"><div class="cd-art"><div class="lp"><div class="lp-bars"><i style="--k:0; --h:40%"></i><i style="--k:1; --h:65%"></i><i style="--k:2; --h:50%"></i><i style="--k:3; --h:90%"></i><i style="--k:4; --h:72%"></i></div></div></div><h4 class="cd-t"><span>05</span>Report</h4><p class="cd-p">One line on what the team sees after.</p></div></div></div>
+    <div class="cd-nav"><button type="button" data-prev aria-label="Previous step"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 2.5L4 6l3.5 3.5"/></svg></button><button type="button" data-next aria-label="Next step"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5L8 6 4.5 9.5"/></svg></button></div>
+  </div></div>
+</section>
+
+<!-- 13 -->
+<section class="spec" id="s13" data-cards="play" data-register="inherits" data-flow="continues">
+  <div class="spec__head"><span class="spec__n">13</span><h2 class="spec__name">Cards that play on arrival</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">continues</span><span class="spec__tag" data-k="job">also: problem</span>
+    <span class="spec__src">mechanism from <a href="https://www.details.so/inspo/aside-e395b1">aside.com</a>, via Details</span>
+    <button class="spec__btn" type="button" data-replay>Replay</button></div>
+  <p class="spec__note">Three cards, each a tinted panel with the request written at the top and the product doing it below: a
+  pointer finds the button and presses it, a reply types itself, rows fill in. Each demonstration is short, under
+  two seconds, and starts when a third of its card is on screen. Then it rests and plays again. The caption under
+  each card is one bold phrase and one grey sentence, on one line of thought.</p>
+  <ul class="spec__facts"><li>each demo <b>1.67s</b> (100 frames at 60 a second)</li><li>starts at <b>35%</b> in view</li>
+    <li>panel <b>320px</b> tall</li><li>three columns; under <b>1024px</b> a sideways snap row of <b>320px</b> cards</li><li>loops after a <b>2.4s</b> rest</li></ul>
+  <p class="spec__warn">On the source each demo is a Rive animation that plays once and stops. These three are ours, drawn in
+  CSS to the same length, and they loop; the 2.4s rest is our choice. The source's tilted wall of app icons above
+  the cards is a separate piece and is not built.</p>
+  <div class="stage"><div class="cd-sec">
+    <h3 class="cd-h" style="text-align:center; font-size: calc(40 * var(--u));">What it can do for you</h3>
+    <div class="cd-row">
+      <div class="cd-col"><div class="cd-art"><span class="pl-ask">A request, in the user's words</span><div class="pl-ui"><p>Sign in</p><div class="pl-field">name@company.com</div><span class="pl-btn press">Continue</span></div><i class="pl-ptr"></i></div><p class="cd-cap"><b>First ability</b> One grey sentence on what it does for the reader.</p></div>
+      <div class="cd-col"><div class="cd-art"><span class="pl-ask">A second request, a little longer than the first</span><div class="pl-ui"><p>Reply</p><div class="pl-field" style="width:92%"><span class="pl-typed">Sounds good. Thursday works.</span></div></div></div><p class="cd-cap"><b>Second ability</b> One grey sentence on what it does for the reader.</p></div>
+      <div class="cd-col"><div class="cd-art"><span class="pl-ask">A third request</span><div class="pl-ui"><div class="pl-row in" style="--k:0">Line item 1<span>a detail</span><span>ready</span></div><div class="pl-row in" style="--k:1">Line item 2<span>a detail</span><span>ready</span></div><div class="pl-row in" style="--k:2">Line item 3<span>a detail</span><span>ready</span></div><div class="pl-row in" style="--k:3">Line item 4<span>a detail</span><span>ready</span></div><div class="pl-row in" style="--k:4">Line item 5<span>a detail</span><span>ready</span></div><div class="pl-row in" style="--k:5">Line item 6<span>a detail</span><span>ready</span></div></div></div><p class="cd-cap"><b>Third ability</b> One grey sentence on what it does for the reader.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 14 -->
+<section class="spec" id="s14" data-cards="reveal" data-register="inherits" data-flow="continues">
+  <div class="spec__head"><span class="spec__n">14</span><h2 class="spec__name">Picture cards that open in turn</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">continues</span><span class="spec__tag" data-k="job">also: problem</span>
+    <span class="spec__src">mechanism from <a href="https://www.details.so/inspo/biograph-9eb536">biograph.com</a>, via Details</span>
+    <button class="spec__btn" type="button" data-replay>Replay</button></div>
+  <p class="spec__note">Three tall photographs, one per step, with the step's caption underneath. One at a time, a photograph
+  blurs and a piece of product UI settles onto it out of a soft, slightly oversized state; it holds, clears, and the
+  next card opens. On the source this happens only under the pointer. Here the cards take turns by themselves and
+  the pointer does nothing, so the section plays the same for everyone. Good for How it works when the steps are
+  things people do, not screens.</p>
+  <ul class="spec__facts"><li>photo blurs to <b>20px</b></li><li>overlay from <b>0</b> opacity, <b>5px</b> blur, scale <b>1.2</b></li>
+    <li>both over <b>1s</b>, no bounce</li><li>ring turns once in <b>60s</b>; spinners once in <b>5s</b></li>
+    <li>cards <b>10px</b> apart, about <b>505</b> tall</li><li>each card open for <b>3.4s</b>, in turn</li><li>runs only while <b>40%</b> in view</li></ul>
+  <p class="spec__warn">The photographs are labelled slots: a real build needs three real photos, and the blur only looks right
+  on one. The turn-taking and its 3.4s are ours; the source opens on hover and on press-and-hold on a phone. The
+  source times the change with a spring; this uses a one-second ease-out curve, which is close but not the same
+  curve.</p>
+  <div class="stage"><div class="cd-sec">
+    <h3 class="cd-h" style="font-size: calc(44 * var(--u));">How it works</h3><p class="cd-sub">One sentence on the whole method, before the three steps.</p>
+    <div class="rv-row"><div class="rv-col"><div class="rv-art"><div class="rv-ph" style="--c1:#3b2f63; --c2:#45377a"><span>Photo: step one being done</span></div><div class="rv-ov"><div class="rv-ring"><div class="rv-spin"><i style="transform: rotate(0.0deg) translateY(calc(-112 * var(--u))); opacity:0.35"></i><i style="transform: rotate(15.0deg) translateY(calc(-112 * var(--u))); opacity:0.68"></i><i style="transform: rotate(30.0deg) translateY(calc(-112 * var(--u))); opacity:1.00"></i><i style="transform: rotate(45.0deg) translateY(calc(-112 * var(--u))); opacity:0.51"></i><i style="transform: rotate(60.0deg) translateY(calc(-112 * var(--u))); opacity:0.84"></i><i style="transform: rotate(75.0deg) translateY(calc(-112 * var(--u))); opacity:0.35"></i><i style="transform: rotate(90.0deg) translateY(calc(-112 * var(--u))); opacity:0.68"></i><i style="transform: rotate(105.0deg) translateY(calc(-112 * var(--u))); opacity:1.00"></i><i style="transform: rotate(120.0deg) translateY(calc(-112 * var(--u))); opacity:0.51"></i><i style="transform: rotate(135.0deg) translateY(calc(-112 * var(--u))); opacity:0.84"></i><i style="transform: rotate(150.0deg) translateY(calc(-112 * var(--u))); opacity:0.35"></i><i style="transform: rotate(165.0deg) translateY(calc(-112 * var(--u))); opacity:0.68"></i><i style="transform: rotate(180.0deg) translateY(calc(-112 * var(--u))); opacity:1.00"></i><i style="transform: rotate(195.0deg) translateY(calc(-112 * var(--u))); opacity:0.51"></i><i style="transform: rotate(210.0deg) translateY(calc(-112 * var(--u))); opacity:0.84"></i><i style="transform: rotate(225.0deg) translateY(calc(-112 * var(--u))); opacity:0.35"></i><i style="transform: rotate(240.0deg) translateY(calc(-112 * var(--u))); opacity:0.68"></i><i style="transform: rotate(255.0deg) translateY(calc(-112 * var(--u))); opacity:1.00"></i><i style="transform: rotate(270.0deg) translateY(calc(-112 * var(--u))); opacity:0.51"></i><i style="transform: rotate(285.0deg) translateY(calc(-112 * var(--u))); opacity:0.84"></i><i style="transform: rotate(300.0deg) translateY(calc(-112 * var(--u))); opacity:0.35"></i><i style="transform: rotate(315.0deg) translateY(calc(-112 * var(--u))); opacity:0.68"></i><i style="transform: rotate(330.0deg) translateY(calc(-112 * var(--u))); opacity:1.00"></i><i style="transform: rotate(345.0deg) translateY(calc(-112 * var(--u))); opacity:0.51"></i></div><div><b>24</b><span>things checked<br>in one pass</span></div></div></div></div><h4 class="rv-t">1.&nbsp; Step one, named plainly</h4><p class="rv-p">Two lines on what the reader does first and how little it asks of them.</p></div><div class="rv-col"><div class="rv-art"><div class="rv-ph" style="--c1:#57452f; --c2:#66523a"><span>Photo: step two being done</span></div><div class="rv-ov"><div class="rv-panel"><h5>The summary the reader gets</h5><div>First area<em>fine</em></div><div>Second area<em>fine</em></div><div>Third area<em class="hot">check</em></div><div>Fourth area<em>fine</em></div><div>Fifth area<em>fine</em></div></div></div></div><h4 class="rv-t">2.&nbsp; Step two, named plainly</h4><p class="rv-p">Two lines on what comes back and who walks them through it.</p></div><div class="rv-col"><div class="rv-art"><div class="rv-ph" style="--c1:#55302a; --c2:#663a31"><span>Photo: step three being done</span></div><div class="rv-ov"><div class="rv-list"><div><p>A task in progress<small>a short detail</small></p><i class="busy"></i></div><div><p>Another in progress<small>a short detail</small></p><i class="busy"></i></div><div><p>A task done<small>a short detail</small></p><i class="done"></i></div><div><p>Another done<small>a short detail</small></p><i class="done"></i></div></div></div></div><h4 class="rv-t">3.&nbsp; Step three, named plainly</h4><p class="rv-p">Two lines on what keeps happening after the first visit.</p></div></div>
+  </div></div>
+</section>
+
+<!-- 15 -->
+<section class="spec" id="s15" data-cards="grid" data-register="inherits" data-flow="continues">
+  <div class="spec__head"><span class="spec__n">15</span><h2 class="spec__name">Ruled grid of small diagrams</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">continues</span><span class="spec__tag" data-k="job">also: problem</span><span class="spec__tag" data-k="job">also: trust</span>
+    <span class="spec__src">layout from <a href="https://www.details.so/inspo/robotostudio-jyrzhk">robotostudio.com</a>, via Details</span></div>
+  <p class="spec__note">Six features in a three-by-two grid drawn with hairlines, between two rails that run the height of the
+  page. Each cell has a small square diagram with corner ticks, a title and a short paragraph. Nothing enters and
+  nothing reacts; the page is just scrolled. It is the quiet option, for when there are six things to say and none
+  needs a big picture. Each diagram here runs one small loop.</p>
+  <ul class="spec__facts"><li>three columns; two under <b>1280px</b>, one under <b>768px</b></li><li>diagram <b>112px</b> square (126 here)</li>
+    <li>cell padding <b>24px</b></li><li>rails <b>134px</b> in from each side at 1280</li><li>diagram loops every <b>4s</b></li></ul>
+  <p class="spec__warn">The source's diagrams are still drawings and there is no motion in this section at all, so every loop
+  here is ours, as is the single accent colour (the source uses several). Sizes are read from the recording at 1280
+  wide and scaled, not taken from the stylesheet.</p>
+  <div class="stage"><div class="gd-rail"></div>
+    <h3 class="gd-h"><span>Six things</span> it does well</h3>
+    <div class="gd"><div class="gd-c"><div class="gd-fr"><s></s><s></s><s></s><s></s><div class="dg dg1"><i class="dg-dot a"></i><i class="dg-dot b"></i></div></div><h4 class="gd-t">Work on it together</h4><p class="gd-p">Three or four lines that say what this feature does for the reader, in their words, and stop.</p></div><div class="gd-c"><div class="gd-fr"><s></s><s></s><s></s><s></s><div class="dg dg2"><i class="dg-bar" style="--k:0; top:8%; width:90%"></i><i class="dg-bar" style="--k:1; top:30%; width:60%"></i><i class="dg-bar" style="--k:2; top:52%; width:78%"></i><i class="dg-bar" style="--k:3; top:74%; width:40%"></i></div></div><h4 class="gd-t">See it before it ships</h4><p class="gd-p">Three or four lines that say what this feature does for the reader, in their words, and stop.</p></div><div class="gd-c"><div class="gd-fr"><s></s><s></s><s></s><s></s><div class="dg dg3"><i class="f"></i><i class="c"></i><i class="dg-bar" style="--k:0; top:42%; width:70%"></i><i class="dg-bar" style="--k:1; top:62%; width:92%"></i><i class="dg-bar" style="--k:2; top:82%; width:50%"></i></div></div><h4 class="gd-t">Found by search</h4><p class="gd-p">Three or four lines that say what this feature does for the reader, in their words, and stop.</p></div><div class="gd-c"><div class="gd-fr"><s></s><s></s><s></s><s></s><div class="dg dg4"><i class="slot"></i><i class="tile"></i></div></div><h4 class="gd-t">Files in one place</h4><p class="gd-p">Three or four lines that say what this feature does for the reader, in their words, and stop.</p></div><div class="gd-c"><div class="gd-fr"><s></s><s></s><s></s><s></s><div class="dg dg5"><i class="r" style="--k:0"></i><i class="r" style="--k:1"></i><i class="dg-dot core"></i></div></div><h4 class="gd-t">Sent everywhere at once</h4><p class="gd-p">Three or four lines that say what this feature does for the reader, in their words, and stop.</p></div><div class="gd-c"><div class="gd-fr"><s></s><s></s><s></s><s></s><div class="dg dg6"><i style="--k:0"></i><i style="--k:5"></i><i style="--k:10"></i><i style="--k:15"></i><i style="--k:4"></i><i style="--k:9"></i><i style="--k:14"></i><i style="--k:3"></i><i style="--k:8"></i><i style="--k:13"></i><i style="--k:2"></i><i style="--k:7"></i><i style="--k:12"></i><i style="--k:1"></i><i style="--k:6"></i><i style="--k:11"></i></div></div><h4 class="gd-t">Pictures made for you</h4><p class="gd-p">Three or four lines that say what this feature does for the reader, in their words, and stop.</p></div></div>
+  </div>
+</section>
+
+<!-- 28 -->
+<section class="spec" id="s28" data-chat data-register="inherits" data-flow="continues">
+  <div class="spec__head"><span class="spec__n">28</span><h2 class="spec__name">Conversation over a painted picture</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">continues</span>
+    <span class="spec__src">measured on <a href="https://corridoradvisors.com/">corridoradvisors.com</a></span></div>
+  <p class="spec__note">For a service a person asks for in words. On the left: the feature's name, what it covers as a short list,
+  and one customer quote. On the right: a tall card that is one painted picture, and on it a small conversation
+  plays by itself. A question pops in, the company is seen typing, the answer replaces the typing, and three steps
+  tick off one after another. It holds, clears, and starts again. The picture carries the mood and the conversation
+  carries the proof, so the card needs no product screenshot.</p>
+  <ul class="spec__facts"><li>one loop <b>9.7s</b></li><li>question at <b>0s</b>, typing at <b>1.0s</b>, answer at <b>2.1s</b></li><li>ticks at <b>2.7 / 3.2 / 3.8s</b></li>
+    <li>all clear at <b>8.85s</b></li><li>pop: <b>0.9 → 1</b> with a slight overshoot, about <b>300ms</b></li><li>card <b>746 × 660</b>, radius <b>24px</b></li>
+    <li>bubbles radius <b>36px</b>, shadow <b>0 8px 30px</b> at <b>12%</b></li><li>text column <b>510px</b>, gap <b>40px</b></li></ul>
+  <p class="spec__warn">The picture is a flat stand-in; this needs a real illustration in the brand's style, and one per
+  feature if the section repeats. On the source each repeat swaps sides. The words in the bubbles must be the
+  client's own, taken from a real exchange. The pop times are read every 100ms, so each is good to about a tenth of a second.</p>
+  <div class="pic-pick"><span>The card is the client's own illustration.</span><label>Try your own picture<input type="file" accept="image/*" data-slot-file=""></label></div>
+  <div class="stage">
+    <div class="ch-text"><h3 class="ch-h">The feature, named in the customer's words</h3>
+      <ul class="ch-list"><li>The first thing this covers</li><li>The second thing</li><li>The third thing</li><li>The fourth thing</li></ul>
+      <p class="ch-quote">A customer quote goes here: two or three lines, in their words, about this feature.</p>
+      <p class="ch-who">Customer name<span>Role, company</span></p></div>
+    <div class="ch-card"><span class="slot-tag">Painted illustration: a flat stand-in</span>
+      <div class="ch-b ch-b1"><span class="ch-av"></span><div><span class="ch-name">A customer</span><p class="ch-msg">The question they would really ask, in two lines.</p><span class="ch-file">a_file.pdf</span></div></div>
+      <div class="ch-b ch-b2"><span class="ch-av is-co"></span><span class="ch-dots"><i></i><i></i><i></i></span></div>
+      <div class="ch-b ch-b3"><span class="ch-av is-co"></span><div><span class="ch-name">The company</span><p class="ch-msg">The answer, in two lines, saying what was found and done.</p>
+        <div class="ch-steps"><div class="ch-step"><i></i><span>First step done</span><em>Day 1</em></div><div class="ch-step"><i></i><span>Second step done</span><em>Day 2</em></div><div class="ch-step"><i></i><span>The result</span><em>Day 9</em></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 36 -->
+<section class="spec" id="s36" data-cards="tick" data-register="inherits" data-flow="continues">
+  <div class="spec__head"><span class="spec__n">36</span><h2 class="spec__name">A checklist that ticks itself</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">continues</span>
+    <span class="spec__src">measured on <a href="https://savvia.studio/en/">savvia.studio</a></span></div>
+  <p class="spec__note">For plans, tiers or service levels. On the left, three options in large type, one of them lit. On the right, one list of everything that can be included. When the option changes, a drawn cursor goes to each row that differs and ticks or unticks it, one after another, so the reader watches the difference being made. It plays by itself and loops through the options.</p>
+  <ul class="spec__facts"><li>options <b>54px</b> serif, rows <b>99px</b></li><li>panel <b>663 × 484</b>, rings <b>20px</b></li><li>cursor travel <b>140ms + 0.28ms per px</b>, at most <b>320ms</b></li><li>press dips to <b>80%</b> for <b>230ms</b></li><li>tick: disc <b>0.36s</b> with overshoot, ring pulse <b>0.6s</b>, stroke <b>0.4s</b></li></ul>
+  <p class="spec__warn">On the source the reader chooses the option and the cursor then does the ticking; here it also cycles by itself so the card is alive without a click. On a build keep both. The list must be one list shared by all options, or there is nothing to compare. The hold between options (1.7s) is ours.</p>
+  <div class="stage"><div class="tk-opts"><b class="is-on">Done for you</b><b>Done with you</b><b>Advice only</b><p>One line on who the lit option is for.</p></div><div class="tk-panel"><h4>What the option includes</h4><div class="tk-rows"><span>Strategy</span><span>Page copy</span><span>Design</span><span>Build</span><span>Launch</span><span>Hosting</span><span>Analytics</span><span>Search basics</span><span>Training</span><span>Handover</span><span>Monthly review</span><span>Priority support</span></div></div><div class="tk-cur" aria-hidden="true"><svg viewBox="0 0 22 22"><path d="M4 3l13 6.2-5.4 1.7L9.7 16.5z" fill="#1c2530" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg></div></div>
+</section>
+
+
+<!-- 37 -->
+<section class="spec" id="s37" data-h2n="assemble" data-register="inherits" data-flow="continues">
+  <div class="spec__head"><span class="spec__n">37</span><h2 class="spec__name">A product screen that assembles in depth</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">continues</span>
+    <span class="spec__src">measured on <a href="https://www.soma-health.co/">soma-health.co</a></span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">For showing the product's main screen as the sum of its parts. As the section scrolls into view the screen is in pieces: the main panel far back and low, the side rail and button out to the sides and turned, the picture and its labels in front. Each piece flies to its place on its own stretch of the scroll, so they land one after another and the last to arrive are the two cards under the screen. Nothing fades: every piece is solid the whole way, which is what makes it read as a real object being put together.</p>
+  <ul class="spec__facts"><li>cluster <b>656 × 605</b>, viewed from <b>1426px</b></li><li>progress runs over <b>843px</b> of scroll</li><li>main panel from <b>220px</b> low and <b>520px</b> back, tilted <b>10°</b></li><li>side pieces from <b>200px</b> out, turned <b>10°</b></li><li>lower cards last, from <b>280px</b> out, turned <b>14°</b></li><li>labels pop <b>8%</b> as they land</li></ul>
+  <p class="spec__warn">It needs a product screen that really is made of parts: a panel, a picture, a few labels, two or three small cards. Do not cut one flat screenshot into pieces to fake it. The pieces here are plain stand-ins with our own labels. Use it once on a page, for the main product view.</p>
+  <div class="stage"><div class="hn-scroll" tabindex="0" aria-label="A product screen that assembles as you scroll"><div class="as-pad"><h3>The section before the product</h3><p>Scroll on: the screen below is in pieces until the reader reaches it.</p></div><div class="as-sec"><div class="as-view"><div class="as-stage" data-a="0,.96,0,16,-160,5,0,0,0"><div class="as-main" data-a=".06,.6,0,220,-520,10,0,0,0"></div><div class="as-rail" data-a=".12,.66,-200,180,-260,6,10,0,0"></div><div class="as-btn" data-a=".14,.7,200,180,-200,6,-10,0,0"></div><p class="as-hi" data-a=".14,.66,0,140,90,-10,0,0,0">A greeting, one line</p><p class="as-note" data-a=".16,.7,0,170,90,-10,0,0,0">The note the product writes for the user, in two short lines.</p><div class="as-pic" data-a=".12,.72,0,240,120,10,0,0,0"><span class="hn-slot">The product's main picture</span></div><span class="as-chip" data-a=".18,.82,-40,120,110,0,0,-5,1" style="left: calc(84 * var(--u)); top: calc(156 * var(--u))">A label</span><span class="as-chip" data-a=".2,.855,40,140,110,0,0,6,1" style="left: calc(500 * var(--u)); top: calc(156 * var(--u))">A tag</span><span class="as-chip" data-a=".22,.89,-40,130,110,0,0,-6,1" style="left: calc(84 * var(--u)); top: calc(440 * var(--u))">A figure</span><span class="as-chip" data-a=".24,.925,40,120,110,0,0,5,1" style="left: calc(470 * var(--u)); top: calc(440 * var(--u))">A date range</span><div class="as-card" data-a=".5,.97,-280,80,-140,6,14,0,0" style="left: calc(46 * var(--u))"><span>A first score</span><b class="as-pill" data-a=".22,.9,0,140,140,-12,0,4,1">82</b></div><div class="as-card" data-a=".5,.97,280,80,-140,6,-14,0,0" style="left: calc(330 * var(--u))"><span>A second score</span><b class="as-pill" data-a=".22,.9,0,140,140,-12,0,-4,1">+4</b></div></div></div></div></div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
+
+<!-- 41 -->
+<section class="spec" id="s41" data-cards="phonetabs" data-register="inherits" data-flow="continues">
+  <div class="spec__head"><span class="spec__n">41</span><h2 class="spec__name">A phone demo with tabs on one clock</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">continues</span>
+    <span class="spec__src">measured on <a href="https://www.a1mobile.com/">a1mobile.com</a></span></div>
+  <p class="spec__note">For a product that does several jobs through one conversation. A row of small tabs names the jobs, and a phone under it plays each one as a four-beat exchange: the customer's message, the reply, a tick, and a confirmation card. Then the screen clears and the next tab takes over. The tab row slides so the live tab is always in the middle. It runs by itself on one clock, so the reader sees every job without touching anything.</p>
+  <ul class="spec__facts"><li><b>5</b> tabs of <b>4.2s</b>, a <b>21s</b> loop</li><li>question at <b>0.2s</b>, reply <b>0.9s</b>, tick <b>1.5s</b>, confirmation <b>1.9s</b></li><li>each rises <b>10px</b> and fades in, ease-out</li><li>all leave together at <b>3.85s</b></li><li>stops when off screen</li></ul>
+  <p class="spec__warn">Four beats per job is the limit; a longer exchange cannot be read in four seconds. On a build a tap on a tab should jump to it and the clock should carry on from there; here the tabs only play. The messages are placeholders and must be the client's real exchanges. The phone frame is the bench's shared one, not the source's size (344 × 585 there).</p>
+  <div class="stage"><h3 class="ph-h">One line that names the range</h3><div class="ph-rail"><div><span>First job</span><span>Second job</span><span>Third job</span><span>Fourth job</span><span>Fifth job</span></div></div><div class="phone"><div><div class="ph-scene"><span>A customer asks for the first thing.</span><span>The product answers and does it.</span><span>Done</span><span>A confirmation with the detail that matters.</span></div><div class="ph-scene"><span>A second kind of request.</span><span>A short reply.</span><span>Done</span><span>What was booked, ordered or sent.</span></div><div class="ph-scene"><span>A third request, in the customer's words.</span><span>The reply.</span><span>Done</span><span>The result, as a small card.</span></div><div class="ph-scene"><span>A fourth.</span><span>The reply.</span><span>Done</span><span>The result.</span></div><div class="ph-scene"><span>A fifth.</span><span>The reply.</span><span>Done</span><span>The result.</span></div></div></div></div>
+</section>
+
+
+<!-- 48 -->
+<section class="spec" id="s48" data-h2n="flyin" data-register="inherits" data-flow="continues">
+  <div class="spec__head"><span class="spec__n">48</span><h2 class="spec__name">Cards fly in around a heading</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">continues</span><span class="spec__tag" data-k="job">also: problem</span>
+    <span class="spec__src">measured on <a href="https://microsoft.ai/">microsoft.ai</a></span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">For a family of products, models or plans that should arrive as a set. The section is held. It opens on a large heading alone. As the reader scrolls, the heading fades, softens and shrinks back, and six cards come in from beyond the edges of the screen: each starts far out, turned in three directions, a little small, dim and blurred, and flies to its place on a slightly curved path. They leave in order, top centre first, then bottom centre, then the corners, and settle into a plain three-by-two grid.</p>
+  <ul class="spec__facts"><li>heading fades, blurs <b>6px</b>, shrinks to <b>82%</b> over <b>860px</b></li><li>cards start <b>405–706px</b> out, <b>160px</b> back</li><li>turned <b>14° / 16° / 9°</b>, <b>90%</b> size, <b>30%</b> strength, <b>3px</b> blur</li><li>ease <b>1 − (1 − p)⁴</b>, <b>0.06</b> apart</li><li>path bowed <b>16%</b></li><li>card <b>363 × 354</b>, corners <b>11px</b></li></ul>
+  <p class="spec__warn">The whole run is 3,042px of held scroll on the source, which is long; here it is 2,100px, and the share given to the flight is ours. On the source a third row then arrives while the grid drifts up; not built. With reduced motion the source drops the whole pin and shows the plain grid, and so does this. Use it for one set of six, not for every card grid.</p>
+  <div class="stage"><div class="hn-scroll" tabindex="0" aria-label="Cards fly in around a heading as you scroll"><div class="hn-track" style="--pin: 2100"><div class="hn-pin"><h3 class="fy-h">One heading for the whole set</h3><div class="fy-card" data-from="-651,-706" style="left: calc(151 * var(--u)); top: calc(84 * var(--u)); --t: #dfe6ea"><small>A category</small><b>The name of item 1</b><i></i><p>Two short lines that say what it is and who it is for.</p></div><div class="fy-card" data-from="0,-642" style="left: calc(538 * var(--u)); top: calc(84 * var(--u)); --t: #ead9c4"><small>A category</small><b>The name of item 2</b><i></i><p>Two short lines that say what it is and who it is for.</p></div><div class="fy-card" data-from="651,-706" style="left: calc(925 * var(--u)); top: calc(84 * var(--u)); --t: #d9e3d2"><small>A category</small><b>The name of item 3</b><i></i><p>Two short lines that say what it is and who it is for.</p></div><div class="fy-card" data-from="-400,455" style="left: calc(151 * var(--u)); top: calc(462 * var(--u)); --t: #e6d6de"><small>A category</small><b>The name of item 4</b><i></i><p>Two short lines that say what it is and who it is for.</p></div><div class="fy-card" data-from="0,405" style="left: calc(538 * var(--u)); top: calc(462 * var(--u)); --t: #d6dde8"><small>A category</small><b>The name of item 5</b><i></i><p>Two short lines that say what it is and who it is for.</p></div><div class="fy-card" data-from="400,455" style="left: calc(925 * var(--u)); top: calc(462 * var(--u)); --t: #ece4c9"><small>A category</small><b>The name of item 6</b><i></i><p>Two short lines that say what it is and who it is for.</p></div></div></div><div class="hn-next"><h3>The next section</h3><p>The grid scrolls away as an ordinary block.</p></div></div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
+
+<!-- 49 -->
+<section class="spec" id="s49" data-cards="stepper" data-register="inherits" data-flow="continues">
+  <div class="spec__head"><span class="spec__n">49</span><h2 class="spec__name">A list that steps by itself, with a bar and a changing picture</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">continues</span><span class="spec__tag" data-k="job">also: problem</span>
+    <span class="spec__src">measured on <a href="https://hazel.ai/">hazel.ai</a> and <a href="https://duna.com/">duna.com</a></span></div>
+  <p class="spec__note">A picture on one side and a short list on the other. One row is open. A thin bar across its top fills steadily, and when it is full the next row opens by itself. Three things then change on their own clocks: the rows resize, the old text slips up and out while the new text rises from well below, and the old picture drifts up and out before the new one rises in a moment later. The offsets are what make it feel made and not switched. A click on a row opens it and the bar starts again.</p>
+  <ul class="spec__facts"><li>bar <b>7s</b>, linear</li><li>rows resize in <b>0.6s</b></li><li>old text out <b>0.25s</b>, new text rises <b>64px</b> in <b>1s</b></li><li>old picture leaves in <b>0.5s</b>, new enters from <b>64px</b> in <b>0.8s</b> after <b>0.6s</b></li><li>picture box <b>636 × 593</b>, corners <b>24px</b>; list <b>480px</b></li></ul>
+  <p class="spec__warn">Hazel holds each row for 7s; Duna runs the same pattern at 4s with a plain 0.28s cross-fade of the picture and a 0.4s change. Use 7s when each row has two lines to read and 4s when it has one. The pictures in both sources are still images: what plays is the change between them. The row heights here (48 and 157) are ours; Hazel's are 32 and 141, Duna's 60 and 116.</p>
+  <div class="stage"><div class="sp-pics"><div style="--t: #d9c7a8"><span>Picture for row 1: a stand-in</span></div><div style="--t: #b9c6cf"><span>Picture for row 2: a stand-in</span></div><div style="--t: #cfd6b8"><span>Picture for row 3: a stand-in</span></div><div style="--t: #e1c3b4"><span>Picture for row 4: a stand-in</span></div></div><div class="sp-list"><h3>The heading for this group</h3><div class="sp-row"><b>The first thing it does</b><p>Two lines that explain it in plain words, and what the reader gets from it.</p></div><div class="sp-row"><b>The second thing</b><p>Two lines that explain it, with the one detail that matters.</p></div><div class="sp-row"><b>The third thing</b><p>Two lines. Keep every row about this long.</p></div><div class="sp-row"><b>The fourth thing</b><p>Two lines, then the list starts again.</p></div></div></div>
+</section>
+
+
+<!-- 50 -->
+<section class="spec" id="s50" data-cards="quote" data-register="inherits" data-flow="proves">
+  <div class="spec__head"><span class="spec__n">50</span><h2 class="spec__name">A testimonial that arrives word by word</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">proves</span>
+    <span class="spec__src">measured on <a href="https://duna.com/">duna.com</a></span></div>
+  <p class="spec__note">One customer at a time, in a wide card: the quote on the left in large type, the portrait on the right. Above it a row of customer logos, all dimmed but the one speaking. Every four seconds the quote is cut and the next one arrives a word at a time, each word coming out of a slight blur and rising 4px, twenty thousandths of a second after the one before; the portrait fades in a beat later. It reads as someone speaking, and the logo row tells the reader how many more there are.</p>
+  <ul class="spec__facts"><li>card <b>1120 × 460</b>: quote <b>640</b>, portrait <b>480</b></li><li>quote <b>32/38.4px</b></li><li>change every <b>4s</b>, old one cut</li><li>words: blur <b>2px → 0</b>, up <b>4px</b>, <b>0.5s</b> each, <b>20ms</b> apart</li><li>portrait fades <b>0.6s</b> from <b>0.3s</b></li><li>logos at <b>30%</b>, live one at <b>100%</b></li></ul>
+  <p class="spec__warn">The portrait must be the real person, with their consent; here it is a labelled colour panel. The logos are text stand-ins. Four seconds is short for a long quote: at this size keep quotes under about 20 words or lengthen the hold. The easings are not measured.</p>
+  <div class="stage"><div class="qt-logos"><span>Company one</span><span>Company two</span><span>Company three</span></div><div class="qt-card"><blockquote></blockquote><cite></cite><div class="qt-face"><span>Portrait: the real customer</span></div></div><script type="application/json">[["The first customer says, in their own words, what changed for them after they started.", "Name, role, company one", "#c9d3cf"], ["A second customer names the number that moved and how long it took to move.", "Name, role, company two", "#d6cdbf"], ["A third says what they would tell someone who is still deciding.", "Name, role, company three", "#c7cfdb"]]</script></div>
+</section>
+
+
+<!-- 55 -->
+<section class="spec" id="s55" data-h2n="stackq" data-register="inherits" data-flow="proves">
+  <div class="spec__head"><span class="spec__n">55</span><h2 class="spec__name">Stacking quote cards</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">proves</span>
+    <span class="spec__src">measured on <a href="https://microsoft.ai/">microsoft.ai</a></span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">Three cards that pile up as the reader scrolls. Each one sticks a little lower than the one before, so the tops of the earlier cards stay in view as a stack of edges, and each new card pushes the ones under it back by shrinking them from their top edge. When all three are down the pile holds briefly and then leaves as one. Nothing is pinned beyond the cards themselves, so the page keeps moving.</p>
+  <ul class="spec__facts"><li>cards <b>530 × 459</b>, corners <b>11px</b></li><li>stick at <b>188 / 221 / 253px</b></li><li>a covered card shrinks <b>5.5%</b> for each card on it, from the top</li><li>pile holds <b>225px</b></li></ul>
+  <p class="spec__warn">Specimen 08 stacks whole-screen step panels with their own demos; this is the light version, for quotes or short reasons. The gap between cards before they stack (90px here) is ours. Three is the measured count; more than four and the first is too small to read.</p>
+  <div class="stage"><div class="hn-scroll" tabindex="0" aria-label="Three cards that stack as you scroll"><div class="sq-pad"><h3>What people say</h3></div><div class="sq-wrap"><div class="sq-card" style="--top: 188; --t: #e9e0c8"><p>The first quote, two or three lines in the reader's own kind of words.</p><small>Name, role</small></div><div class="sq-card" style="--top: 221; --t: #d9e3d2"><p>The second quote lands on top and pushes the first one back.</p><small>Name, role</small></div><div class="sq-card" style="--top: 253; --t: #d6dde8"><p>The third does the same, and the pile holds for a moment.</p><small>Name, role</small></div></div><div class="sq-pad"></div></div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
+
+<!-- 57 -->
+<section class="spec" id="s57" data-band data-register="inherits" data-flow="continues">
+  <div class="spec__head"><span class="spec__n">57</span><h2 class="spec__name">A heading ringed by placed pills on a painted band</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">continues</span>
+    <span class="spec__src">measured on <a href="https://duna.com/">duna.com</a></span></div>
+  <p class="spec__note">A full-width band of the brand's painting or photograph, with one heading in the middle and eight small white pills placed around it, four on each side, mirrored. Each pill names one thing the product does. A small frosted label sits above the heading. Nothing moves on the source, and nothing needs to: the picture gives the warmth and the pills give the list. It is a way to show eight features without eight cards.</p>
+  <ul class="spec__facts"><li>band <b>1440 × 740</b></li><li>pills <b>30px</b> tall, <b>13px</b> text, <b>90%</b> white</li><li>left at <b>(144,130) (264,196) (96,540) (240,610)</b></li><li>right mirrored at <b>(1131,130) (1030,196) (1238,540) (1044,610)</b></li><li>label: <b>10%</b> white with a <b>10px</b> blur</li></ul>
+  <p class="spec__warn">This one has no motion at all on the source, and it is here as a layout. The picture is a flat stand-in: load the client's. The pills must sit on calm parts of the picture; move them to suit the art, keeping the two sides mirrored. The same site's hero is one still painting whose words rise 16px and fade in over about 0.9s.</p>
+  <div class="pic-pick"><span>The band is the client's own picture.</span><label>Try your own picture<input type="file" accept="image/*" data-slot-file=""></label></div>
+  <div class="stage"><span class="bd-tag">A small label</span><h3 class="bd-h">One heading that sums the eight</h3><p class="bd-p">A line under it, then one button.</p><span class="bd-pill" style="left: calc(144 * var(--u)); top: calc(130 * var(--u))">A first task</span><span class="bd-pill" style="left: calc(264 * var(--u)); top: calc(196 * var(--u))">A second task</span><span class="bd-pill" style="left: calc(96 * var(--u)); top: calc(540 * var(--u))">A third task</span><span class="bd-pill" style="left: calc(240 * var(--u)); top: calc(610 * var(--u))">A fourth</span><span class="bd-pill" style="left: calc(1131 * var(--u)); top: calc(130 * var(--u))">A fifth task</span><span class="bd-pill" style="left: calc(1030 * var(--u)); top: calc(196 * var(--u))">A sixth task</span><span class="bd-pill" style="left: calc(1238 * var(--u)); top: calc(540 * var(--u))">A seventh</span><span class="bd-pill" style="left: calc(1044 * var(--u)); top: calc(610 * var(--u))">An eighth task</span><span class="slot-tag">Painting or photo: a flat stand-in</span></div>
+</section>
+
+<!-- 63 -->
+<section class="spec" id="s63" data-h2n="stream" data-register="inherits" data-flow="proves">
+  <div class="spec__head"><span class="spec__n">63</span><h2 class="spec__name">Quotes stream past a pinned heading</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">proves</span>
+    <span class="spec__src">from a screen recording sent by Jaz, 23 Dec 2026</span>
+    <button class="spec__btn" type="button" data-autoplay>Play</button></div>
+  <p class="spec__note">The heading stays in the middle of the screen. A photo of a customer's work rises from below on the left
+  of centre, then that customer's quote rises on the right, then the next pair. Each one is small as it enters, full size as
+  it crosses the middle, where it passes over the heading, and small again as it leaves at the top. Each quote card takes
+  its colour from the photo before it.</p>
+  <ul class="spec__facts"><li>items <b>317 × 396</b> at full size</li><li>about <b>55%</b> size at the screen's edges</li><li>photos <b>100px</b> left of centre, quotes <b>100px</b> right</li>
+    <li>about <b>400px</b> between one item and the next</li><li>heading about <b>80px</b>, two lines, centred</li></ul>
+  <p class="spec__warn">Measured from a 600px screen recording, not from a page. Sizes and positions were read off nine frames; how far a scroll moves the items is not known, so here they move with the scroll one for one. Use it only with the client's real photos and real, named quotes. The striped panels are slots, never stock pictures.</p>
+  <div class="stage"><div class="hn-scroll" tabindex="0" aria-label="Photos and quotes rising past a pinned heading, scroll to change"><div class="qs-track"><div class="qs-pin"><h3 class="qs-h">Our work,<br>their words</h3><div class="qs-it qs-pic" style="--k:0"><span class="hn-slot">Client photo 1</span></div><div class="qs-it qs-quote qs-q1" style="--k:1"><p>“A real sentence from a real customer goes here.”</p><small>Named customer<br>their role</small></div><div class="qs-it qs-pic" style="--k:2"><span class="hn-slot">Client photo 2</span></div><div class="qs-it qs-quote qs-q2" style="--k:3"><p>“One line, in their words, about the result.”</p><small>Named customer<br>their role</small></div><div class="qs-it qs-pic" style="--k:4"><span class="hn-slot">Client photo 3</span></div><div class="qs-it qs-quote qs-q3" style="--k:5"><p>“Short enough to read as it passes.”</p><small>Named customer<br>their role</small></div></div></div></div><span class="hint">Press Play, or scroll inside the stage</span></div>
+</section>
+
+<!-- 75 -->
+<section class="spec" id="s75" data-cards="trust" data-register="inherits" data-flow="proves">
+  <div class="spec__head"><span class="spec__n">75</span><h2 class="spec__name">A ruled grid of marks</h2>
+    <span class="spec__tag" data-k="register">inherits</span><span class="spec__tag" data-k="flow">proves</span><span class="spec__tag" data-k="job">also: trust</span>
+    <span class="spec__src">measured on hebbia.com/investing, via Details</span>
+    <button class="spec__btn" type="button" data-replay>Replay</button></div>
+  <p class="spec__note">For the trust section. A centred serif heading, then six cells in three columns divided by faint rules.
+  Each cell is one mark with one short label under it and nothing else: a standard the client holds, a law it meets, how
+  the data is kept. One plain sentence sits under the grid. Nothing answers the pointer.</p>
+  <ul class="spec__facts"><li>grid <b>1305px</b> wide, cells <b>435 × 235</b></li><li>marks <b>108px</b>, <b>31px</b> from the cell top</li><li>labels <b>16px</b>, centred, <b>31px</b> under the mark</li>
+    <li>heading <b>45 / 50px</b> serif, <b>47px</b> above the grid</li><li>one sentence <b>30px</b> under the grid</li><li>arrive: up <b>16px</b> from a <b>6px</b> blur, <b>800ms</b>, <b>70ms</b> apart</li></ul>
+  <p class="spec__warn">The source does not move at all; the arrival is ours, borrowed from specimen 15. The source's marks
+  are dark metal renders; here each is a slot. Show only standards the client really holds: a mark for a certificate that is
+  "in progress" is a false claim. The dark ground is the source's; a client build takes its own colours.</p>
+  <div class="stage"><div class="tg">
+    <h3 class="tg-h">Built for the teams<br>with the strictest rules</h3>
+    <div class="tg-grid"><div class="tg-c" style="--i:0"><span class="tg-m">Mark</span><p>A standard the client holds</p></div><div class="tg-c" style="--i:1"><span class="tg-m">Mark</span><p>A second standard</p></div><div class="tg-c" style="--i:2"><span class="tg-m">Mark</span><p>A third standard</p></div><div class="tg-c" style="--i:3"><span class="tg-m">Mark</span><p>A privacy law it meets</p></div><div class="tg-c" style="--i:4"><span class="tg-m">Mark</span><p>How the data is encrypted</p></div><div class="tg-c" style="--i:5"><span class="tg-m">Mark</span><p>A regional law it meets</p></div></div>
+    <p class="tg-note">One plain sentence on how the data is protected.</p>
+  </div></div>
+</section>
+
+</main>
+
+<section class="prov">
+  <h2>Where these numbers came from</h2>
+  <p>One row per decision. The source sites are written up in
+  <code>product-mock/references/section-motion-catalogue.md</code> and <code>references/dissections/</code>. Anything marked <b>not measured</b> was set on this bench.</p>
+  <table>
+    <thead><tr><th>Number</th><th>Value</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>One live card, the clock</td><td>states of 300, 420 × 6, 700, 2400 and 350ms (6270ms a cycle); runs at 40% in view</td><td>bondapp.io, source read through Details</td></tr>
+      <tr><td>One live card, the graph</td><td>hub at (175,120) on a 350×240 stage; six nodes; label 350ms, line 280ms, dot 380ms after 50ms ease-in; links 350ms, 60ms apart; fade 500ms</td><td>bondapp.io. The hub pulse and the brightening background dots are <b>not built</b></td></tr>
+      <tr><td>One live card, section entrance</td><td>16px and blur 6px → rest, 800ms cubic-bezier(.22,1,.36,1), 70ms apart</td><td>bondapp.io</td></tr>
+      <tr><td>Step carousel, layout and arrows</td><td>cards 32.5rem with a 43.7rem picture (274 × 368 here); snap to the heading's left edge; end arrow 40% opacity, 200ms; drag threshold 10px</td><td>adapt.com, source read through Details</td></tr>
+      <tr><td>Step carousel, slide time</td><td>520ms</td><td><b>Not measured.</b> The source uses Embla's default, which is not a duration in milliseconds</td></tr>
+      <tr><td>Step carousel, card pictures</td><td>4s loops</td><td><b>Not measured.</b> Ours; the source's are still images</td></tr>
+      <tr><td>Cards that play, timing</td><td>one 1.67s timeline per card (100 frames at 60 a second), started at 35% in view; panel 320px</td><td>aside.com, source read through Details</td></tr>
+      <tr><td>Cards that play, demos and loop</td><td>2.4s rest between plays</td><td><b>Not measured.</b> The demos are ours (the source's are Rive files) and the source plays once</td></tr>
+      <tr><td>Picture cards, the reveal</td><td>photo blur 0 → 20px; overlay opacity 0, blur 5px, scale 1.2 → 1, 0, 1; spring of 1s with no bounce; ring −360° in 60s, spinners 360° in 5s, both linear; 10px gap</td><td>biograph.com, source read through Details. The spring is drawn here as cubic-bezier(.22,1,.36,1) over 1s, an <b>approximation</b></td></tr>
+      <tr><td>Picture cards, turn-taking</td><td>one card open every 3.4s; no hover behaviour</td><td><b>Not measured.</b> Ours; the source opens on hover, and on press-and-hold on a phone</td></tr>
+      <tr><td>Ruled grid, layout</td><td>3 columns (2 under 1280px, 1 under 768px); 112px diagrams; 24px cell padding; rails 134px in at 1280</td><td>robotostudio.com: breakpoints from the source through Details, sizes read off the recording</td></tr>
+      <tr><td>Ruled grid, diagram loops</td><td>4s loops, one accent colour</td><td><b>Not measured.</b> Ours; the source's section has no motion</td></tr>
+      <tr><td>Conversation over a picture, timing</td><td>loop 9.7s (three loops timed); question 0s, typing +1.0s, answer +2.1s, typing gone +2.25s, ticks +2.7 / +3.2 / +3.8s, all out +8.85s; pop scale .9 → 1.005 → 1 with opacity 0 → 1 in about 300ms; tick 0 → 1.25 → 1; label opacity .35 → 1; day label 0 → 1 about 200ms after its tick</td><td>corridoradvisors.com, opacity and box of every element in the card sampled every 100ms</td></tr>
+      <tr><td>Conversation over a picture, layout</td><td>row 1296 × 660; text column 510px, title 42/44px −0.84px, list 20/30px with 36px indent, quote 18/28px; card 746 × 660 radius 24px; question bubble 400 × 150 at 239,138; typing bubble 125 × 66 at 108,327; answer 440 × 220 at 107,304; radius 36px, fill rgb(252,250,242), shadow 0 8px 30px rgba(0,0,0,.12), padding 16 18 16 16; avatar 40px; name 15/18px weight 500; text 16/22px; steps box 354 × 110 radius 17px, rows 20px tall and 30px apart</td><td>corridoradvisors.com, element boxes and computed styles at 1440 × 900</td></tr>
+      <tr><td>Checklist that ticks itself</td><td>options 54px serif in 99px rows, description opens in 0.55s; panel 663 × 484 with a two-column list of 20px rings; cursor travel min(320, 140 + distance × 0.28)ms, cubic-bezier(.22, 1, .36, 1), dips to .8 for 230ms; disc scale 0 → 1 in 0.36s cubic-bezier(.34, 1.5, .64, 1), ring pulse 0.6s, stroke drawn in 0.4s</td><td>savvia.studio, the page's own script. <b>Ours:</b> the automatic cycle through the options and its 1.7s hold</td></tr>
+      <tr><td>Screen that assembles</td><td>p linear in scroll, 0 with the cluster top 876px down the screen and 1 at 33px; per piece t = clamp((p − w0) / (w1 − w0)), e = t³(t(6t − 15) + 10), offset and rotation × (1 − e); windows and starts: stage 0–.96 (0, 16, −160; 5°), main panel .06–.60 (0, 220, −520; 10°), rail .12–.66 (−200, 180, −260; 6°, 10°), button .14–.70 (200, 180, −200; 6°, −10°), text .14–.66 and .16–.70 (140 / 170 low, 90 forward; −10°), picture .12–.72 (0, 240, 120; 10°), chips .18 + .02n to .82 + .035n (∓40, 120–140, 110; ∓5–6° roll), lower cards .50–.97 (∓280, 80, −140; 6°, ±14°), pills .22–.90 (0, 140, 140; −12°, ±4°); pop = 1 + 0.08 t³ sin(180° × t); perspective 1426px</td><td>soma-health.co, the page's own custom properties read against scroll. The captions that flip up at the end are <b>not built</b></td></tr>
+      <tr><td>Phone demo with tabs</td><td>one 21s loop, five tabs of 4.2s; per turn the question arrives over 0.2–0.6s, the reply 0.9–1.3s, the tick 1.5–1.8s, the confirmation 1.9–2.4s, each translateY 10px → 0 with opacity, ease-out; all leave over 3.85–4.2s; the rail slides to keep the live tab centred; paused off screen</td><td>a1mobile.com, CSS keyframes read from the page. The rail's 0.5s slide and curve are <b>ours</b></td></tr>
+      <tr><td>Cards fly in</td><td>3,942px track with a 900px sticky stage, perspective 1400px; six cards from (∓651, −706), (0, −642), (∓400, 455), (0, 405), z −160, rotateX 14°, rotateY 16°, rotateZ 9°, scale .9, opacity .3, blur 3px; ease 1 − (1 − p)⁴, 0.06 apart by rank, path bowed 16%; heading fades, blurs to 6px and scales to .82 over about 860px; card 363 × 354, radius 11, padding 22</td><td>microsoft.ai, inline styles against scroll. <b>The 2,100px run and the flight's share of it are ours</b></td></tr>
+      <tr><td>List that steps by itself</td><td>Hazel: bar fills in 7s linear, rows resize 0.6s power2.inOut, old text out y −1rem in 0.25s, new text y 4rem → 0 in 1s power4.out with 0.03 stagger, old picture leaves 2rem in 0.5s, new enters from 4rem in 0.8s after 0.6s; box 636 × 593 radius 24, list 480 wide, rows 32 / 141. Duna: every 4.0s, change about 0.4s, picture cross-fade about 0.28s; box 496 × 496 radius 8, rows 60 / 116</td><td>hazel.ai (GSAP timeline read from the page) and duna.com (frame log). <b>Row heights here are ours</b>; Duna's easings are not measured</td></tr>
+      <tr><td>Testimonial word by word</td><td>card 1120 × 460 (quote 640 + portrait 480), quote 32/38.4px, logos at opacity .3 and 1; change every 4.0s with the old one cut; words opacity 0 → 1, blur 2px → 0, y 4px → 0, about 0.5s each, about 20ms apart; portrait fades 0.6s from about 0.3s</td><td>duna.com, frame log. <b>Easings not measured</b></td></tr>
+      <tr><td>Stacking quote cards</td><td>three cards 530 × 459, radius 11, sticky tops 188 / 221 / 253px; a covered card scales from its top by 5.5% per card above (.945, .89; floor .8); the pile holds 225px</td><td>microsoft.ai, inline styles against scroll. <b>The 90px gap between cards is ours</b></td></tr>
+      <tr><td>Pills on a painted band</td><td>band 1440 × 740; eight pills, 90% white, 30px tall, 13px text, at left (144,130) (264,196) (96,540) (240,610) and right (1131,130) (1030,196) (1238,540) (1044,610); frosted label 10% white with blur(10px); still on the source</td><td>duna.com, element boxes and computed styles</td></tr>
+      <tr><td>Play button</td><td>2.2s a hand-over</td><td>Bench control only. On a real page the scroll is the clock</td></tr>
+      <tr><td>Page copy, colours, type, the striped product slot</td><td>—</td><td>Bench chrome. A client build takes all of it from its design book</td></tr>
+          <tr><td>Quote stream</td><td>items 317 × 396; scale 1 at mid screen falling to about .55 at the top and bottom edges; photos centred 100px left of the middle and quotes 100px right; about 400px between items; heading about 80px</td><td>Screen recording sent by Jaz on 23 Dec 2026 (600 × 374; no source link), nine frames read at full size and scaled by 2.4</td></tr>
+      <tr><td>Quote stream, scroll rate and the shape of the size curve</td><td>one for one with the scroll; 1 − .45 × d<sup>1.5</sup>, d being the distance from mid screen</td><td><b>Not measured</b> (rate) and <b>fitted by eye</b> to four sizes (curve)</td></tr>
+      <tr><td>Ruled grid of marks</td><td>section #0e0b0b; heading 45.4/50 serif centred in 800px; grid x68, 1305 wide, three columns of 435, rows 235, rules #1f1f1f; marks 108px at 31px from the top; labels 16/17.6 centred; note 16px, 30px under the grid; no hover, no motion</td><td>hebbia.com/investing, computed styles read live. The arrival motion is <b>not measured</b>, ours</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</div>
+<script src="bench.js?v=16"></script>
+</body>
+</html>

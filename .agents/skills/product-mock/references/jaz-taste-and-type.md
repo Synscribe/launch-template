@@ -37,16 +37,25 @@ with the client's content. Invented "moods" read AI; measured bones don't.
 9. **No section-label eyebrows.** A tracked all-caps kicker that just names a
    section (esp. numbered `"0X · NAME"`) is an AI tell — let the heading carry
    it. Only a meaningful positioning line is ok, never a section counter.
-10. **Aesthetic art is a GROUND, never a loud hero.** When a project takes the
-    non-realistic / art route (exemplars: kuote treated-photo, Littlebird
-    illustration, telli painterly — same technique, different media), the page is
-    clean light paper FIRST, editorial serif headline in empty space up top. The
-    art sits **low (bottom half / edges), soft, pale, low-contrast, and FADES into
-    the page** — no hard rectangle, it dissolves into the paper so text/UI stay
-    legible with no heavy scrim. The **product-UI floats on top of it**: art gives
-    the soul, the UI gives the proof it's software. The art is the ONE deviation;
-    type, layout and buttons stay plain (the credibility floor). A big, hard,
-    full-bleed art image is the mistake — restraint IS the technique.
+10. **Aesthetic art is a GROUND, never a loud hero.** On the non-realistic / art
+    route, art carries the soul and the UI/type gives the proof it's software; art
+    is the ONE deviation, type/layout/buttons stay plain (the credibility floor).
+    Pick ONE of two ground routes per direction — both keep a calm zone for the
+    text, both stay a ground the UI sits on, neither is empty spectacle:
+    - **Recessive wash** (kuote treated-photo, telli painterly). Clean light paper
+      first, editorial serif headline in empty space up top. The art sits low
+      (bottom half / edges), soft, pale, low-contrast, and FADES into the page — no
+      hard rectangle — so text/UI stay legible with no heavy scrim. Product-UI
+      floats on top.
+    - **Full-bleed varied painterly** (littlebird, duna, corridor, adaline). Rich
+      painted scenes that fill the frame, a DIFFERENT scene per section — one
+      hand/palette, theme-and-variation, never one image repeated — alternating
+      with clean paper/product sections. The scene stays full-strength; what stays
+      calm is the text's own zone within it (see `image-prompts.md`), light scrim
+      at most.
+    Restraint is route 1's technique; variation-on-one-hand is route 2's. (The old
+    rule called full-bleed art "the mistake" — that was route 1 mistaken for the
+    only route. Jaz, 24 Dec 2026, from the reference survey.)
 11. **Motion matches the restraint — no scroll-jacking.** Measured off the same
     exemplars: NONE use heavy choreography (no GSAP timelines, no Lenis smooth-
     scroll, no pinned/scrubbed scroll, no framer orchestration). Motion is three
@@ -56,6 +65,15 @@ with the client's content. Invented "moods" read AI; measured bones don't.
     micro-transitions on buttons/cards/links (where most of the "transitions"
     actually live). The page scrolls normally. **If the motion announces itself,
     it's wrong.**
+    **Correction, 24 Dec 2026 (seen live, on an earlier dry run).** "No pinned scroll" is not
+    true of the exemplars as they stand today. trykuote.com holds its meadow and
+    the product cards on it for several screens of how-it-works while the step
+    text changes; folkfold.com holds its dithered ground beside steps 01 to 04.
+    Each page holds ONE scene, and that held scene is most of what makes the page
+    feel like one piece. So the rule is: **one held scene per homepage (the
+    how-it-works), plus at most one hero handover, and nothing else pinned** —
+    the same limit `pick-sections.sh` writes. Reading this rule as "nothing may be held" produced a page of
+    unrelated sections that each scroll past once.
 12. **Study animated/interactive references LIVE — never from a still.** A
     screenshot flattens exactly what makes a ground feel alive: a cursor-reveal, a
     shader, ambient drift. If a reference has motion or interaction (antimetal's
@@ -66,6 +84,9 @@ with the client's content. Invented "moods" read AI; measured bones don't.
     is how you ship the wrong thing and burn the client's time (learned the hard
     way recreating antimetal's ground from stills — guessed mosaic, dots, grid, all
     wrong, until I moved the cursor on the real site and saw the halftone reveal).
+- **The allowed font roster is `type-system.md`** — the only typefaces to use
+  (two defaults + a small curated alternate set, each with its weight/tracking
+  rule). Never pick a face outside it.
 - **Faces:** Petrona (serif display) + **Inter** (sans body/UI) is the house
   default; or the ink-matched substitute for the picked reference's own face.
 - **Weight: 300–400 only. NO bold** unless the product is genuinely fun/loud.
@@ -74,6 +95,9 @@ with the client's content. Invented "moods" read AI; measured bones don't.
   reference (`substitute_size = ref_size × ref_xheight / sub_xheight`). Tune the
   substitute's OWN tracking to match visually; don't copy the reference's value.
   Tool: `shire/brand/_type-match.html` (drag the word over a screenshot).
+- **Don't oversize.** Display stays within the kuote curve (~46–62px), weight **300**.
+  A 70px+/weight-400 headline reads AI/bombastic (founder, 22 Dec 2026 — I shipped
+  clamp-to-74px w400; wrong). Smaller + lighter + tighter tracking is the house look.
 - **Tracking tightens with SIZE** (a curve), benchmarked to kuote:
 
   | role | size | tracking | weight |
@@ -90,7 +114,7 @@ with the client's content. Invented "moods" read AI; measured bones don't.
   generalise.** Lifting the picked direction's type into the shared bible is where
   it silently loosens: copy the tracking, the size clamp, the line-height AND the
   font-loading verbatim, then **re-measure the bible's computed px + em against the
-  pick** before trusting it. (Peekshifts: the hero drifted −0.055 vs the locked
+  pick** before trusting it. (an earlier project: the hero drifted −0.055 vs the locked
   −0.061 and capped smaller the moment it went into the bible.)
   - **opsz gotcha:** load the variable font the SAME way the pick does. Requesting
     an `opsz` (optical-size) axis the pick didn't use makes the browser auto-resize

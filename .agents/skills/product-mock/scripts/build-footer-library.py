@@ -75,7 +75,7 @@ PAGE = """<!doctype html>
 </header>
 <div class="panel" id="panel">
   <span class="tok"><label for="company">company</label>
-    <input type="text" id="company" class="wide" value="Peekshifts"></span>
+    <input type="text" id="company" class="wide" value="an earlier project"></span>
   <span class="tok"><label for="tagline">tagline</label>
     <input type="text" id="tagline" class="xwide" value="Every shift covered, before you ask."></span>
 {panel}

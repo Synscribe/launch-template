@@ -3,7 +3,7 @@
 #
 # WHY THIS EXISTS
 # The seven stages were prose in a markdown file, and prose cannot block. On
-# the Peekshifts build stage 3 owed two artifacts — the style guide and the
+# the earlier project build stage 3 owed two artifacts — the style guide and the
 # RENDERED brand book — and only one existed. The pipeline went on to stage 5
 # anyway, because nothing anywhere recorded that stage 3 was still open. The
 # founder caught it from memory three stages later ("i thought you had to build
@@ -143,6 +143,7 @@ else:
 
 # 5. Outstanding comments. A row whose last cell is empty was never acted on.
 rows = [l for l in text.splitlines() if l.strip().startswith("|")]
+kinds = set()
 for l in rows:
     cells = [c.strip() for c in l.strip().strip("|").split("|")]
     if len(cells) < 6:
@@ -150,13 +151,23 @@ for l in rows:
     num, said, kind, landed = cells[0], cells[2], cells[3], cells[5]
     if not num.isdigit() or not said:
         continue           # header, separator, or the blank template row
+    kinds.add(kind.lower())
     if landed.lower().startswith("deferred"):
         notes.append(f"comment {num} parked — {landed} ({said[:48]})")
         continue
     if not landed:
         fails.append(f"comment {num} has no landing — nothing records what was done with \"{said[:60]}\"")
-    if kind.lower() not in ("tweak", "rejection"):
-        fails.append(f"comment {num} is unclassified (kind '{kind}') — tweak carries forward, rejection reopens a stage")
+    if kind.lower() not in ("tweak", "rejection", "pick"):
+        fails.append(f"comment {num} is unclassified (kind '{kind}') — tweak carries forward, rejection reopens a stage, pick records the founder choosing an option (a direction, a layout)")
+
+# 6. A closed Direction stage means the founder picked, and the pick is the one
+# thing the ledger exists to carry forward. If stage 2 is closed but no row is a
+# `pick`, the ledger was never updated when the choice happened — the dry-run
+# hole, where the check passed having recorded nothing through stages 0-2.
+if status.get(2) == "closed" and "pick" not in kinds:
+    fails.append("stage 2 (Direction) is closed but the ledger logs no `pick` — the "
+                 "founder's choice of direction has to be recorded as a pick-kind row, "
+                 "or nothing distinguishes a pick that was made from one that was assumed")
 
 for n in notes:
     print(f"  note  {n}")

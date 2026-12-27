@@ -2,7 +2,7 @@
 # Run the slop detector and WRITE DOWN what it said.
 #
 # WHY THIS EXISTS
-# Every impeccable call on the Peekshifts build looked like this:
+# Every impeccable call on the earlier project build looked like this:
 #
 #   impeccable detect home-v1.html --no-advisory 2>&1 | grep -E "^\s+\[" | grep -v crea…
 #

@@ -1,0 +1,12 @@
+{
+  "base": "http://localhost:3100",
+  "routes": [
+    "/",
+    "/features",
+    "/uses",
+    "/contact"
+  ],
+  "styleGuide": "../brand/style-guide.md",
+  "sectionSelector": "main > section, main > .hero, main > div[id]",
+  "ignoreSelector": ""
+}

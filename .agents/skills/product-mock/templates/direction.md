@@ -26,9 +26,9 @@
 
 | # | Working name | Names pair | Prototype | Ground image | Verdict |
 |---|---|---|---|---|---|
-| 1 | | structural × atmospheric | <url or path> | <file> | **PICKED** — "<founder's words>" |
-| 2 | | | | | rejected — "<founder's words>" |
-| 3 | | | | | rejected — "<founder's words>" |
+| 1 | | structural × atmospheric | <url or path> | <file> | **PICKED** — <the decision in a few words: what won and why, dated — NOT a pasted chat line> |
+| 2 | | | | | rejected — <why it lost, in a few words> |
+| 3 | | | | | rejected — <why it lost, in a few words> |
 
 ## Images
 
