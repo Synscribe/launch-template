@@ -195,6 +195,20 @@ json.dump(d, open(sys.argv[3], "w"))' "$HERE/selftest/forbids/$list.json" "$url"
       esac
       ./pick-sections.sh "$pc" "${pf[@]}" 2>&1; cat "$pc/brand/sections.md" 2>/dev/null
       rm -rf "$pc" ;;
+    # pick-nav drops the pictures phone menu when the design book bans
+    # photography (nav-nophoto), the same shape as the section picker keeping
+    # art-dependent specimens out of the draw. nav-photo proves it does NOT
+    # over-exclude. Run on a throwaway copy; the guard turns a wrong pick into
+    # a FAIL line the expect file can catch, since the pick itself is random.
+    picker-nav)
+      local nc out2; nc="$(mktemp -d -t pnav)"
+      cp -R "$HERE/selftest/picker-nav/$2/." "$nc/"
+      out2="$(./pick-nav.sh "$nc" 2>&1)"
+      printf '%s\n' "$out2"
+      if printf '%s\n' "$out2" | grep -q "is excluded" && printf '%s\n' "$out2" | grep -q "^- Phone: Phone menu with pictures"; then
+        echo "  FAIL  picked the pictures phone menu though it was excluded from the pool"
+      fi
+      rm -rf "$nc" ;;
     # Both take the same one-URL config shape.
     duplicate-links|cover-ratio)
       local cfg2; cfg2="$(mktemp -t gate).json"
