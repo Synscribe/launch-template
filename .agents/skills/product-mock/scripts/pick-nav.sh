@@ -1,7 +1,12 @@
 #!/usr/bin/env bash
 # Pick this client's navigation from the bench: one desktop, one phone, at random.
 #
-#   ./pick-nav.sh <client-dir> [--again]
+#   ./pick-nav.sh <client-dir> [--again] [--no-photos]
+#
+# --no-photos drops the one phone menu that features content in photo-sized
+# cards. The picker also reads the design book and drops it on its own when the
+# book bans photography — the flag is the certain route when you would rather
+# not rely on how the book is worded.
 #
 # WHY THIS EXISTS
 # Asked to choose a navigation, an agent takes the first specimen on the page or
@@ -16,8 +21,16 @@
 # One thing is NOT random: the scroll-fold header comes as a pill (01) or a
 # square bar (02), and that follows the button in the client's design book.
 set -euo pipefail
-CLIENT="${1:?usage: pick-nav.sh <client-dir> [--again]}"
-AGAIN="${2:-}"
+CLIENT="${1:?usage: pick-nav.sh <client-dir> [--again] [--no-photos]}"
+shift
+AGAIN=""; NOPHOTO=""
+for a in "$@"; do
+  case "$a" in
+    --again)                 AGAIN="--again" ;;
+    --no-photos|--no-photography) NOPHOTO="flag" ;;
+    *) echo "FAIL  unknown argument: $a (expected --again or --no-photos)" >&2; exit 1 ;;
+  esac
+done
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BENCH="$HERE/../../../../artifacts/nav-library/index.html"
 OUT="$CLIENT/brand/nav.md"
@@ -51,11 +64,33 @@ if [ -f "$OUT" ] && [ "$AGAIN" != "--again" ]; then
   echo "Already picked (pass --again only if the founder rejected it):"; echo; cat "$OUT"; exit 0
 fi
 
+# The pictures phone menu features content in photo-sized cards. A brand whose
+# design book bans photography should not be handed it at random, the same way
+# pick-sections.sh keeps the artwork footers and the photo FAQ out of the draw
+# unless the brand has art. --no-photos forces this; otherwise read the book.
+if [ -z "$NOPHOTO" ]; then
+  for book in "$GUIDE" "$CLIENT/brand/direction.md" "$CLIENT/brand/brand-book.html"; do
+    [ -f "$book" ] || continue
+    if grep -Eiq 'no (photo|photograph|photography|photographs|imagery)|without (any )?photograph|never (use )?photo|illustrations? only' "$book"; then
+      NOPHOTO="book:$(basename "$book")"; break
+    fi
+  done
+fi
+
+PHONE_POOL=("${PHONE[@]}")
+phone_note="all three phone menus were eligible (accordion, with pictures, staggered)"
+if [ -n "$NOPHOTO" ]; then
+  PHONE_POOL=()
+  for name in "${PHONE[@]}"; do [ "$name" = "Phone menu with pictures" ] || PHONE_POOL+=("$name"); done
+  if [ "$NOPHOTO" = flag ]; then why="you passed --no-photos"; else why="the design book (${NOPHOTO#book:}) bans photography"; fi
+  phone_note="the pictures menu is excluded because $why; picked from accordion and staggered"
+fi
+
 # /dev/urandom, not $RANDOM: bash seeds $RANDOM from the process id, so runs a
 # few seconds apart landed on the same specimen far more often than one in five.
 roll() { echo $(( $(od -An -N2 -tu2 /dev/urandom | tr -d ' ') % $1 )); }
 d="${DESKTOP[$(roll ${#DESKTOP[@]})]}"
-p="${PHONE[$(roll ${#PHONE[@]})]}"
+p="${PHONE_POOL[$(roll ${#PHONE_POOL[@]})]}"
 
 shape=""
 if [ "$d" = "Scroll-fold" ]; then
@@ -84,6 +119,7 @@ fi
   echo "- Desktop: $d"
   [ -n "$shape" ] && echo "- Fold shape: $shape"
   echo "- Phone: $p"
+  echo "- Phone pool: $phone_note."
   echo "- Links: Features, Use cases, Blog, and one call to action. Features and Use cases open a mega menu on hover."
 } > "$OUT"
 

@@ -60,7 +60,7 @@ once `product-mock` has settled what it is made of.
 
 | You need | Open |
 |---|---|
-| A header or menu | Run `scripts/pick-nav.sh <client-dir>` once: it picks one desktop and one phone navigation at random and writes `brand/nav.md`. Build those from `artifacts/nav-library/index.html`. Do not choose one yourself |
+| A header or menu | Run `scripts/pick-nav.sh <client-dir>` once: it picks one desktop and one phone navigation at random and writes `brand/nav.md`. It drops the pictures phone menu when the design book bans photography (or when you pass `--no-photos`). Build those from `artifacts/nav-library/index.html`. Do not choose one yourself |
 | The homepage's sections | Run `scripts/pick-sections.sh <client-dir>` once with the facts from the product bible (hero kind, logo shape, figures supplied, and the step, feature, logo `--logos`, quote `--quotes` and integration `--integrations` counts): it writes `brand/sections.md`. The choice follows what the client has; chance only breaks ties. Build those specimens from `artifacts/section-library` and no others — and **what each section's pictures must show** (problem / features / use-cases / trust are one type, told apart by their micro-UI and images) is in `references/section-visuals.md`. One hero handover and one pinned section per homepage. |
 | A footer or closing scene | `artifacts/footer-library/index.html` — nine measured footers in our own markup, with the company name as a live field (`references/footer-library.md`). `pick-sections.sh` picks one. |
 | A scroll or text animation — drawer, accordion, scroll reveal, stacking cards, scramble text | `artifacts/annnimate-bench/` — 21 GSAP components, each with a result in `verification.json` |

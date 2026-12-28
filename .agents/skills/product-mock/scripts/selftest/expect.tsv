@@ -209,6 +209,8 @@ picker-logos0	picker	pass	no logos to show
 picker-nologos	picker	pass	NOT DECIDED. Pass --logos
 picker-quotes0	picker	pass	no quotes to publish
 picker-nohero	picker	fail	pass --hero
+nav-nophoto	picker-nav	pass	the pictures menu is excluded
+nav-photo	picker-nav	pass	all three phone menus were eligible
 # --- forbids: the project's own list, checked instead of remembered ------
 # Three KINDS of check ship here. Not one rule does.
 forb-clean	forbids	pass	nothing on this page breaks
