@@ -1,6 +1,10 @@
-import type { NextRequest } from "next/server";
+import { after, type NextRequest } from "next/server";
 
 import { appendVary } from "@/lib/content-negotiation";
+import {
+  captureMarkdownServed,
+  isMarkdownTrackingEnabled,
+} from "@/lib/markdown-analytics";
 import {
   htmlToMarkdown,
   readMarkdownOverride,
@@ -42,6 +46,9 @@ function responseHeaders(source: Response): Headers {
     const value = source.headers.get(name);
     if (value) headers.set(name, value);
   }
+  // A cached copy would be served without reaching this handler, so the visit
+  // would go unrecorded.
+  if (isMarkdownTrackingEnabled()) headers.set("Cache-Control", "no-store");
   return headers;
 }
 
@@ -119,6 +126,18 @@ async function markdownResponse(
       (await readMarkdownOverride(sourceUrl.pathname)) ??
       htmlToMarkdown(await source.text());
     if (!body) body = "# No readable content\n";
+
+    const served = {
+      sourceUrl,
+      requestedPath: request.nextUrl.pathname,
+      trigger:
+        request.headers.get(MARKDOWN_EXPLICIT_HEADER) === "1"
+          ? ("md_url" as const)
+          : ("accept_header" as const),
+      statusCode: source.status,
+      headers: new Headers(request.headers),
+    };
+    after(() => captureMarkdownServed(served));
   }
 
   return new Response(body, {

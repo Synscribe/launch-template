@@ -1,10 +1,11 @@
 import type { NextRequest } from "next/server";
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 
 import {
   appendVary,
   negotiateDocumentRepresentation,
 } from "@/lib/content-negotiation";
+import { captureMarkdownServed } from "@/lib/markdown-analytics";
 import {
   MARKDOWN_BYPASS_HEADER,
   MARKDOWN_CACHE_KEY_PARAM,
@@ -14,6 +15,8 @@ import {
   MARKDOWN_SOURCE_HEADER,
   sourcePathnameFromMarkdownAlias,
 } from "@/lib/markdown-routing";
+
+const LLMS_TXT_PATH = "/llms.txt";
 
 function nextHtmlResponse(): NextResponse {
   const response = NextResponse.next();
@@ -45,6 +48,21 @@ function rewriteMarkdownResponse(
 }
 
 export function proxy(request: NextRequest): Response {
+  // A static file has no handler, so its requests are recorded here and it is
+  // then served unchanged.
+  if (request.nextUrl.pathname === LLMS_TXT_PATH) {
+    if (request.method === "GET") {
+      const served = {
+        sourceUrl: new URL(LLMS_TXT_PATH, request.url),
+        requestedPath: LLMS_TXT_PATH,
+        trigger: "llms_txt" as const,
+        headers: new Headers(request.headers),
+      };
+      after(() => captureMarkdownServed(served));
+    }
+    return NextResponse.next();
+  }
+
   if (
     !["GET", "HEAD"].includes(request.method) ||
     request.headers.get(MARKDOWN_BYPASS_HEADER) === "1"
@@ -89,6 +107,7 @@ export function proxy(request: NextRequest): Response {
 
 export const config = {
   matcher: [
+    "/llms.txt",
     "/((?!api/|_next/|_vercel/|favicon.ico|icon.svg|opengraph-image|robots.txt|sitemap.xml|feed.xml|llms.txt|.*\\.(?!md$)[^/]+$).*)",
   ],
 };

@@ -90,7 +90,8 @@ The internal route is implementation plumbing. Public agents should request the 
 - Unit tests: the adjacent `*.test.ts` files and `src/proxy.test.ts`
 - Live endpoint checks: `scripts/launch-audit.ts`
 - Runtime dependency: `turndown`
-- Environment values: none
+- Optional PostHog event: `src/lib/markdown-analytics.ts` (see [`posthog.md`](posthog.md))
+- Environment values: none required; `markdown_served` events use the existing PostHog values
 
 ## Verify locally
 
@@ -157,8 +158,8 @@ Header negotiation is the P0 baseline. If a project keeps negotiation but delibe
 
 The template keeps Markdown negotiation by default. If a project deliberately removes it:
 
-1. Remove the negotiation logic from `src/proxy.ts`, or delete the file if it has no other responsibility.
-2. Delete `src/app/api/agent-markdown`, `src/lib/content-negotiation.ts`, `src/lib/markdown-representation.ts`, `src/lib/markdown-routing.ts`, and their tests.
+1. Remove the negotiation logic from `src/proxy.ts`. Keep its `/llms.txt` branch and matcher entry if PostHog should still record those requests; otherwise delete the file.
+2. Delete `src/app/api/agent-markdown`, `src/lib/content-negotiation.ts`, `src/lib/markdown-representation.ts`, `src/lib/markdown-routing.ts`, and their tests. Also delete `src/lib/markdown-analytics.ts` and its test unless `/llms.txt` tracking stays.
 3. Delete any files under `src/content/markdown`.
 4. Remove the `/api/agent-markdown` entry from `outputFileTracingIncludes` in `next.config.ts`.
 5. Run `pnpm remove turndown` and `pnpm remove -D @types/turndown`.

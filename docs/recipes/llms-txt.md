@@ -12,7 +12,8 @@ Checklist item: `LLM-01`.
 - Automated source check: `scripts/checks/llms-txt-ready.ts`
 - Named-check registry: `scripts/checks/index.ts`
 - Live discovery-header, response, removal, and target audit: `scripts/launch-audit.ts`
-- Environment values: none. Write final absolute production URLs in the file; never derive them from a local or preview host.
+- Optional PostHog request tracking: `src/proxy.ts` (see [`posthog.md`](posthog.md))
+- Environment values: none required. Write final absolute production URLs in the file; never derive them from a local or preview host.
 
 Next.js serves `public/llms.txt` at `/llms.txt` as a static response. The shipped example describes Launch Template and deliberately includes `TEMPLATE_LLMS_TXT`, so client verification stays red until the file is replaced.
 
@@ -195,7 +196,7 @@ pnpm launch:audit --url "$PRODUCTION_URL" --mode production
 
 The launch baseline keeps and replaces `llms.txt`. If a client explicitly decides not to publish it:
 
-1. Delete `public/llms.txt`.
+1. Delete `public/llms.txt`. Remove the `/llms.txt` branch, matcher entry, and test from `src/proxy.ts` and `src/proxy.test.ts` so missing-file requests are not recorded as served.
 2. Set `LLM-01` to `not_applicable` in `docs/launch/checklist.json` and record the project decision.
 3. Build or restart the server. The file-presence check in `next.config.ts` removes the entire homepage discovery-header rule automatically.
 4. Confirm `/llms.txt` returns 404 and the homepage `Link` header contains neither `/llms.txt` nor the paired `/sitemap.xml` discovery entry.

@@ -4,7 +4,7 @@ import {
   unstable_doesMiddlewareMatch,
 } from "next/experimental/testing/server";
 import { NextRequest, type NextResponse } from "next/server";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   MARKDOWN_CACHE_KEY_PARAM,
@@ -15,7 +15,42 @@ import {
 
 import { config, proxy } from "./proxy";
 
+const { captureMock } = vi.hoisted(() => ({ captureMock: vi.fn() }));
+
+vi.mock("next/server", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("next/server")>()),
+  after: (callback: () => unknown) => callback(),
+}));
+vi.mock("@/lib/markdown-analytics", () => ({
+  captureMarkdownServed: captureMock,
+}));
+
 describe("Markdown negotiation proxy", () => {
+  beforeEach(() => {
+    captureMock.mockReset();
+  });
+
+  it("records llms.txt requests and serves the file unchanged", () => {
+    const url = "https://example.com/llms.txt";
+    expect(unstable_doesMiddlewareMatch({ config, nextConfig: {}, url })).toBe(
+      true,
+    );
+
+    const response = proxy(
+      new NextRequest(url, { headers: { Accept: "text/markdown" } }),
+    );
+    expect(isRewrite(response as NextResponse)).toBe(false);
+    expect(response.headers.get("x-middleware-next")).toBe("1");
+    expect(captureMock).toHaveBeenCalledOnce();
+    expect(captureMock.mock.calls[0][0]).toMatchObject({
+      requestedPath: "/llms.txt",
+      trigger: "llms_txt",
+    });
+
+    proxy(new NextRequest(url, { method: "HEAD" }));
+    expect(captureMock).toHaveBeenCalledOnce();
+  });
+
   it("runs for documents but skips internal and static resources", () => {
     expect(
       unstable_doesMiddlewareMatch({

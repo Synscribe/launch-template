@@ -703,7 +703,9 @@
       "group": "non-blocking quality and feature-dependent checks",
       "status": "todo",
       "details": [
-        "PostHog is included by default but inactive without a token. Verify the production project, pageviews and named conversion events, internal/staff exclusions, consent behavior where required, session-replay policy, retention, and that sensitive form values are not captured. Delete `src/instrumentation-client.ts` and `posthog-js` if analytics is unused."
+        "PostHog is included by default but inactive without a token. Verify the production project, pageviews and named conversion events, internal/staff exclusions, consent behavior where required, session-replay policy, retention, and that sensitive form values are not captured. If analytics is unused, follow the recipe to remove it.",
+        "",
+        "When Markdown negotiation is kept, request one `.md` URL and `/llms.txt` in production and confirm a `markdown_served` event arrives for each with the right path, user agent, and client IP. Confirm the privacy policy covers this collection."
       ],
       "recipe": "docs/recipes/posthog.md",
       "stage": "golive"

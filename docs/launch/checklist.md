@@ -827,7 +827,9 @@ For launch assets, inspect the exact reduced-motion PNGs emitted by `pnpm launch
 - Stage: at cutover
 - Recipe: [docs/recipes/posthog.md](../recipes/posthog.md)
 
-PostHog is included by default but inactive without a token. Verify the production project, pageviews and named conversion events, internal/staff exclusions, consent behavior where required, session-replay policy, retention, and that sensitive form values are not captured. Delete `src/instrumentation-client.ts` and `posthog-js` if analytics is unused.
+PostHog is included by default but inactive without a token. Verify the production project, pageviews and named conversion events, internal/staff exclusions, consent behavior where required, session-replay policy, retention, and that sensitive form values are not captured. If analytics is unused, follow the recipe to remove it.
+
+When Markdown negotiation is kept, request one `.md` URL and `/llms.txt` in production and confirm a `markdown_served` event arrives for each with the right path, user agent, and client IP. Confirm the privacy policy covers this collection.
 
 ### MON-01 — post-launch signals are checked
 
