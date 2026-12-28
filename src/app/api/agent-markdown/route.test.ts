@@ -9,9 +9,24 @@ import {
 
 import { GET, HEAD } from "./route";
 
+const { captureMock, trackingMock } = vi.hoisted(() => ({
+  captureMock: vi.fn(),
+  trackingMock: vi.fn(() => false),
+}));
+
+vi.mock("next/server", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("next/server")>()),
+  after: (callback: () => unknown) => callback(),
+}));
+vi.mock("@/lib/markdown-analytics", () => ({
+  captureMarkdownServed: captureMock,
+  isMarkdownTrackingEnabled: trackingMock,
+}));
+
 describe("Markdown representation route", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
+    captureMock.mockReset();
   });
 
   it("converts the rendered page and preserves its status", async () => {
@@ -47,6 +62,34 @@ describe("Markdown representation route", () => {
     const headers = options.headers as Headers;
     expect(headers.get("accept")).toBe("text/html");
     expect(headers.get(MARKDOWN_BYPASS_HEADER)).toBe("1");
+    expect(captureMock).toHaveBeenCalledOnce();
+    expect(captureMock.mock.calls[0][0]).toMatchObject({
+      trigger: "accept_header",
+      statusCode: 200,
+    });
+  });
+
+  it("prevents caching while tracking is enabled", async () => {
+    trackingMock.mockReturnValueOnce(true);
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response("<main><h1>Page</h1></main>", {
+          headers: {
+            "Cache-Control": "s-maxage=31536000",
+            "Content-Type": "text/html",
+          },
+        }),
+      ),
+    );
+
+    const response = await GET(
+      new NextRequest("https://example.com/api/agent-markdown", {
+        headers: { [MARKDOWN_SOURCE_HEADER]: "/" },
+      }),
+    );
+
+    expect(response.headers.get("cache-control")).toBe("no-store");
   });
 
   it("keeps a source 404 while returning a Markdown body", async () => {
@@ -93,6 +136,7 @@ describe("Markdown representation route", () => {
 
     expect(response.status).toBe(200);
     expect(response.body).toBeNull();
+    expect(captureMock).not.toHaveBeenCalled();
     expect(response.headers.get("content-type")).toBe(
       "text/markdown; charset=utf-8",
     );
@@ -120,6 +164,7 @@ describe("Markdown representation route", () => {
 
     expect(response.status).toBe(308);
     expect(response.headers.get("location")).toBe("/uses/new.md?from=old");
+    expect(captureMock).not.toHaveBeenCalled();
   });
 
   it("keeps negotiated and external redirect destinations unchanged", async () => {
