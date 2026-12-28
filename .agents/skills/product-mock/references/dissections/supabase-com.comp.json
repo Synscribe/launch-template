@@ -1,0 +1,338 @@
+{
+  "url": "https://supabase.com/",
+  "pageWidth": 1440,
+  "height": 7682,
+  "ground": "oklch(0.995 0 337.5)",
+  "h1": "Build in a weekend Scale to millions",
+  "face": "Manrope",
+  "sections": [
+    {
+      "i": 0,
+      "y": 56,
+      "h": 386,
+      "colsMax": 2,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.553,
+      "measure": 46,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 0,
+      "heads": 1,
+      "display": 46,
+      "density": 53,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 2,
+        "uiOver": false
+      },
+      "sig": "c2C"
+    },
+    {
+      "i": 1,
+      "y": 442,
+      "h": 949,
+      "colsMax": 4,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.47,
+      "measure": null,
+      "rep": 6,
+      "repAxis": "v",
+      "media": 12,
+      "heads": 7,
+      "display": 22,
+      "density": 72,
+      "look": {
+        "mShare": 0.72,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c1Cr6+vm3+"
+    },
+    {
+      "i": 2,
+      "y": 1391,
+      "h": 270,
+      "colsMax": 1,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.5,
+      "measure": null,
+      "rep": 12,
+      "repAxis": "v",
+      "media": 3,
+      "heads": 0,
+      "display": 14,
+      "density": 16,
+      "look": {
+        "mShare": 0.05,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c1Cr6+vm3+"
+    },
+    {
+      "i": 3,
+      "y": 1661,
+      "h": 862,
+      "colsMax": 3,
+      "colsMedian": 1,
+      "align": "L",
+      "com": 0.363,
+      "measure": null,
+      "rep": 3,
+      "repAxis": "h",
+      "media": 2,
+      "heads": 1,
+      "display": 34,
+      "density": 11,
+      "look": {
+        "mShare": 0.52,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 4,
+        "uiOver": true
+      },
+      "sig": "c1Lr3hm2"
+    },
+    {
+      "i": 4,
+      "y": 2524,
+      "h": 696,
+      "colsMax": 4,
+      "colsMedian": 3,
+      "align": "R",
+      "com": 0.602,
+      "measure": null,
+      "rep": 6,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 1,
+      "display": 34,
+      "density": 35,
+      "look": {
+        "mShare": 1,
+        "ground": "image",
+        "bleed": "inline",
+        "ui": 7,
+        "uiOver": true
+      },
+      "sig": "c3Rr6+h"
+    },
+    {
+      "i": 5,
+      "y": 3220,
+      "h": 898,
+      "colsMax": 4,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.495,
+      "measure": 60,
+      "rep": 4,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 1,
+      "display": 34,
+      "density": 96,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 2,
+        "uiOver": false
+      },
+      "sig": "c2Cr4h"
+    },
+    {
+      "i": 6,
+      "y": 4117,
+      "h": 812,
+      "colsMax": 2,
+      "colsMedian": 2,
+      "align": "R",
+      "com": 0.802,
+      "measure": 51,
+      "rep": 4,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 1,
+      "display": 34,
+      "density": 189,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 5,
+        "uiOver": false
+      },
+      "sig": "c2Rr4h"
+    },
+    {
+      "i": 7,
+      "y": 4929,
+      "h": 909,
+      "colsMax": 5,
+      "colsMedian": 4,
+      "align": "C",
+      "com": 0.481,
+      "measure": 21,
+      "rep": 5,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 1,
+      "display": 34,
+      "density": 241,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 1,
+        "uiOver": false
+      },
+      "sig": "c4Cr5v"
+    },
+    {
+      "i": 8,
+      "y": 5838,
+      "h": 373,
+      "colsMax": 4,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.447,
+      "measure": 23,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 1,
+      "heads": 1,
+      "display": 34,
+      "density": 207,
+      "look": {
+        "mShare": 0.5,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 1,
+        "uiOver": false
+      },
+      "sig": "c2Cm1"
+    },
+    {
+      "i": 9,
+      "y": 6211,
+      "h": 375,
+      "colsMax": 2,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.498,
+      "measure": null,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 0,
+      "heads": 1,
+      "display": 34,
+      "density": 18,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 2,
+        "uiOver": false
+      },
+      "sig": "c2C"
+    },
+    {
+      "i": 10,
+      "y": 6586,
+      "h": 1097,
+      "colsMax": 7,
+      "colsMedian": 4,
+      "align": "C",
+      "com": 0.539,
+      "measure": null,
+      "rep": 14,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 1,
+      "display": 15,
+      "density": 78,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 2,
+        "uiOver": false
+      },
+      "sig": "c4Cr6+v"
+    }
+  ],
+  "droppedShort": 1,
+  "signatures": [
+    [
+      "c2C",
+      2
+    ],
+    [
+      "c1Cr6+vm3+",
+      2
+    ],
+    [
+      "c1Lr3hm2",
+      1
+    ],
+    [
+      "c3Rr6+h",
+      1
+    ],
+    [
+      "c2Cr4h",
+      1
+    ],
+    [
+      "c2Rr4h",
+      1
+    ],
+    [
+      "c4Cr5v",
+      1
+    ],
+    [
+      "c2Cm1",
+      1
+    ],
+    [
+      "c4Cr6+v",
+      1
+    ]
+  ],
+  "distinctSkeletons": 9,
+  "dominantShare": 0.18,
+  "sigSequence": "c2C c1Cr6+vm3+ c1Cr6+vm3+ c1Lr3hm2 c3Rr6+h c2Cr4h c2Rr4h c4Cr5v c2Cm1 c2C c4Cr6+v",
+  "columnProfile": "21113224224",
+  "look": {
+    "carryGuess": "product-ui",
+    "why": "26 UI element(s), 2 section(s) with UI sitting over media — the product's own interface carries it",
+    "mediaShare": 0.25,
+    "mediaKinds": {
+      "raster": 10,
+      "vector": 4,
+      "video": 1
+    },
+    "imageGroundSections": 1,
+    "fullBleedSections": 0,
+    "containedSections": 0,
+    "uiTotal": 26,
+    "uiOverlaySections": 2,
+    "displayMax": 46,
+    "dominantMedia": [
+      "https://supabase.com/_next/image?url=%2Fimages%2Findex%2Fdashboard%2Fsupabase-table-editor-light.png&w=1920&q=75&dpl=dpl_6BNCMooYm2qePzBjzXX",
+      "https://xguihxuzqibwxjnimxev.supabase.co/storage/v1/object/public/videos/marketing/website/supabase-table-editor-light.webm"
+    ],
+    "note": "carryGuess is a signal-derived guess; photo-vs-illustration is not machine-decidable — judge dominantMedia by eye."
+  }
+}

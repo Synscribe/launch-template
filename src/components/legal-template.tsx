@@ -1,34 +1,33 @@
 import Link from "next/link";
 
+export type LegalSection = {
+  title: string;
+  paragraphs?: readonly string[];
+  items?: readonly string[];
+  /** Text shown after the list. */
+  closing?: string;
+};
+
 type LegalTemplateProps = {
-  eyebrow: string;
   title: string;
   introduction: string;
-  sections: Array<{ title: string; body: string }>;
+  sections: readonly LegalSection[];
+  contact: string;
 };
 
 export function LegalTemplate({
-  eyebrow,
   title,
   introduction,
   sections,
+  contact,
 }: LegalTemplateProps) {
   return (
     <main id="main-content" className="bg-paper">
       <article className="mx-auto w-full max-w-3xl px-5 pt-14 pb-20 sm:px-8 sm:pt-16 sm:pb-28 lg:pt-20">
-        <p className="text-xs font-bold tracking-[0.2em] text-signal uppercase">
-          {eyebrow}
-        </p>
-        <h1 className="mt-5 font-display text-5xl tracking-[-0.045em] sm:text-7xl">
+        <h1 className="font-display text-5xl tracking-[-0.045em] sm:text-7xl">
           {title}
         </h1>
-        <div className="mt-8 rounded-2xl border border-signal/20 bg-signal/5 p-5 text-sm leading-6 text-ink-muted">
-          <strong className="text-ink">Template status:</strong>{" "}
-          TODO_CLIENT_LEGAL_REVIEW. This page is an implementation scaffold, not
-          approved legal advice. Replace it with terms reviewed for the actual
-          organization, product, data practices, and markets before production.
-        </div>
-        <p className="mt-10 text-lg leading-8 text-ink-muted">{introduction}</p>
+        <p className="mt-8 text-lg leading-8 text-ink-muted">{introduction}</p>
 
         <div className="mt-14 space-y-10">
           {sections.map((section) => (
@@ -36,19 +35,39 @@ export function LegalTemplate({
               <h2 className="text-2xl font-semibold tracking-tight">
                 {section.title}
               </h2>
-              <p className="mt-4 leading-7 text-ink-muted">{section.body}</p>
+              {section.paragraphs?.map((paragraph) => (
+                <p className="mt-4 leading-7 text-ink-muted" key={paragraph}>
+                  {paragraph}
+                </p>
+              ))}
+              {section.items ? (
+                <ul className="mt-4 list-disc space-y-2 pl-5 leading-7 text-ink-muted">
+                  {section.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              ) : null}
+              {section.closing ? (
+                <p className="mt-4 leading-7 text-ink-muted">
+                  {section.closing}
+                </p>
+              ) : null}
             </section>
           ))}
-        </div>
 
-        <p className="mt-16 border-t border-ink/10 pt-8 text-sm text-ink-muted">
-          Return to the{" "}
-          <Link className="underline" href="/">
-            homepage
-          </Link>{" "}
-          or review <code>docs/launch/checklist.md</code> before approving this
-          route.
-        </p>
+          <section>
+            <h2 className="text-2xl font-semibold tracking-tight">
+              Contact us
+            </h2>
+            <p className="mt-4 leading-7 text-ink-muted">
+              {contact}{" "}
+              <Link className="underline underline-offset-3" href="/contact">
+                Contact us through this website
+              </Link>
+              .
+            </p>
+          </section>
+        </div>
       </article>
     </main>
   );

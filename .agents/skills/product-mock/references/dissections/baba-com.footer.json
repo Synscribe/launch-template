@@ -1,0 +1,169 @@
+{
+  "pageHeight": 11077,
+  "linkCount": 28,
+  "chosen": {
+    "tag": "footer",
+    "cls": "bg-landing-red-deep font-landing-sans te",
+    "byFallback": false,
+    "fromBottom": 0,
+    "candidates": 1
+  },
+  "footer": {
+    "height": 611,
+    "share": 5.5,
+    "width": 1440,
+    "widthShare": 1
+  },
+  "wordmark": {
+    "inFooter": {
+      "px": 15,
+      "text": "For every healthcare journey.",
+      "family": "Atkinson Hyperlegible Next",
+      "weight": "400",
+      "em": 0
+    },
+    "biggestHeadingOnPage": {
+      "px": 65,
+      "text": "Don't manage your healthcare alone"
+    },
+    "ratio": 0.23
+  },
+  "columns": {
+    "count": 4,
+    "looseLinks": 8,
+    "widths": [
+      149,
+      91,
+      99
+    ],
+    "sameWidth": false,
+    "detail": [
+      {
+        "items": 3,
+        "width": 149,
+        "x": 822,
+        "gaps": [
+          0,
+          0
+        ],
+        "medianGap": 0,
+        "heading": "Get started"
+      },
+      {
+        "items": 3,
+        "width": 149,
+        "x": 822,
+        "gaps": [
+          0,
+          0
+        ],
+        "medianGap": 0,
+        "heading": "Partners"
+      },
+      {
+        "items": 6,
+        "width": 91,
+        "x": 1051,
+        "gaps": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "medianGap": 0,
+        "heading": "Company"
+      },
+      {
+        "items": 8,
+        "width": 99,
+        "x": 1221,
+        "gaps": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "medianGap": 0,
+        "heading": "Our focus"
+      }
+    ],
+    "track": {
+      "display": "block",
+      "cols": "none",
+      "gap": "normal"
+    }
+  },
+  "rhythm": {
+    "medianGaps": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "ground": {
+    "body": "rgb(250, 249, 241)",
+    "footer": "rgb(188, 40, 35)",
+    "changes": true
+  },
+  "legal": {
+    "text": "Baba Care, 2026",
+    "px": 14,
+    "ownBorder": false,
+    "ownGround": false,
+    "widthShare": 0.07
+  },
+  "images": [
+    {
+      "tag": "img",
+      "box": "167\u00d756",
+      "ratio": 2.98,
+      "share": 0.12,
+      "objectFit": "fill",
+      "role": "link/logo"
+    },
+    {
+      "tag": "svg",
+      "box": "18\u00d718",
+      "ratio": 1,
+      "share": 0.01,
+      "objectFit": "fill",
+      "role": "link/logo"
+    },
+    {
+      "tag": "svg",
+      "box": "18\u00d718",
+      "ratio": 1,
+      "share": 0.01,
+      "objectFit": "fill",
+      "role": "link/logo"
+    },
+    {
+      "tag": "svg",
+      "box": "18\u00d718",
+      "ratio": 1,
+      "share": 0.01,
+      "objectFit": "fill",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "30\u00d714",
+      "ratio": 2.14,
+      "share": 0.02,
+      "objectFit": "fill",
+      "role": "link/logo"
+    }
+  ],
+  "types": [
+    "21\u00d7 Atkinson Hyperlegible Next 15px w400 0em \u2014 \"For every healthcare journey\"",
+    "5\u00d7 Atkinson Hyperlegible Next 14px w400 0em \u2014 \"Terms & Conditions\"",
+    "4\u00d7 Atkinson Hyperlegible Next 13px w500 0.025em \u2014 \"Get started\"",
+    "1\u00d7 Atkinson Hyperlegible Next 12px w400 0em \u2014 \"Baba Care, Inc. is a private\""
+  ],
+  "_url": "https://www.baba.com/"
+}

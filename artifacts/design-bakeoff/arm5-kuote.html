@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js")</script>
+<title>Arm 5 — kuote, rebuilt on the choreography laws</title>
+<meta name="description" content="One sourced risk profile keys every carrier portal you are appointed with. Every value cites the document it came from, and a field with no source stays blank.">
+<!--
+  ARM 5 — same product, same copy, rebuilt on the measured choreography laws in
+  references/library.md (section: Measured laws — choreography).
+
+    guise      the subject holds still while its context moves (31x / 1.1x)
+    littlebird growth in place, not travel; reading content capped at ~15px
+    skydive    transform-origin where the CONTENT is, not the box centre
+    guise      scroll-linked diagram, one-shot prose (0.96 -> 1.00)
+    all four   one pinned act, 3 screens, and it must buy a held frame
+    library    no frost: this ground is flat, and frost needs texture to mean anything
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3f0e8; --leaf:#fbfaf7; --ink:#17181a; --ink-2:#5a5953; --ink-3:#6f6d66;
+    --rule:#e4dfd4; --mark:#ecdcab; --mark-deep:#6b510a; --seal:#3f5c44; --flag:#9b4a2f;
+    --cast:0 9px 16px -9px rgba(60,46,24,.26), 0 1px 2px -1px rgba(60,46,24,.30);
+    --cast-lift:0 20px 36px -20px rgba(60,46,24,.32), 0 2px 4px -2px rgba(60,46,24,.26);
+    --s50:4px; --s75:8px; --s100:12px; --s200:16px; --s300:24px;
+    --s400:32px; --s500:40px; --s600:48px; --s700:64px; --s800:80px; --s900:96px;
+    --curve:cubic-bezier(.22,1,.36,1);   /* guise, 20+17 uses */
+    --lb:cubic-bezier(.16,1,.3,1);       /* littlebird, 33 uses */
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+       font-family:Inter,system-ui,sans-serif;font-weight:400;
+       font-size:17px;line-height:1.6;letter-spacing:-.011em;
+       -webkit-font-smoothing:antialiased;text-wrap:pretty}
+  .num{font-variant-numeric:lining-nums tabular-nums}
+
+  h1{font-size:60px;line-height:1.03;letter-spacing:-.032em;font-weight:400;margin:0 0 var(--s300);max-width:27ch;text-wrap:balance}
+  h2{font-size:34px;line-height:1.12;letter-spacing:-.030em;font-weight:400;margin:0 0 var(--s100);max-width:24ch;text-wrap:balance}
+  h3{font-size:19px;line-height:1.35;letter-spacing:-.016em;font-weight:500;margin:0 0 var(--s75)}
+  .dek{font-size:20px;line-height:1.45;letter-spacing:-.018em;color:var(--ink-2);max-width:58ch;margin:0 0 var(--s400)}
+  .sub{color:var(--ink-2);max-width:64ch;margin:0 0 var(--s500);letter-spacing:-.012em}
+  .fine{font-size:14px;line-height:1.5;letter-spacing:-.008em;color:var(--ink-3)}
+  .eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);margin:0 0 var(--s200)}
+
+  a{color:var(--ink)}
+  .skip{position:absolute;left:-9999px;top:var(--s100)}
+  .skip:focus{left:var(--s100);background:var(--leaf);padding:var(--s75) var(--s100);border-radius:8px;z-index:9}
+  :focus-visible{outline:2px solid var(--seal);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 var(--s400)}
+
+  header.site{padding:var(--s300) 0;border-bottom:1px solid var(--rule);position:relative;z-index:3;background:var(--paper)}
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s300)}
+  .brand{font-size:19px;letter-spacing:-.04em;font-weight:500}
+  .nav{display:flex;gap:var(--s300);font-size:15px;letter-spacing:-.01em}
+  .nav a{color:var(--ink-2);text-decoration:none}
+  .nav a:hover{color:var(--ink)}
+
+  @keyframes pop{0%{scale:1}58%{scale:1.16}100%{scale:1.12}}
+  @keyframes pop-out{0%{scale:1.12}52%{scale:.975}100%{scale:1}}
+  .btn{display:inline-flex;align-items:center;gap:var(--s75);padding:11px 18px;border-radius:10px;
+       font-size:15px;font-weight:500;letter-spacing:-.011em;text-decoration:none;border:0;cursor:pointer;
+       font-family:inherit;animation:pop-out .42s var(--curve);
+       transition:background-color .18s ease-out,box-shadow .18s ease-out}
+  .btn:active{animation:pop .34s var(--curve) forwards;box-shadow:var(--cast)}
+  .btn-p{background:var(--ink);color:var(--paper)}
+  .btn-p:hover{background:#000}
+  .btn-s{background:rgba(23,24,26,.06);color:var(--ink)}
+  .btn-s:hover{background:rgba(23,24,26,.10)}
+
+  /* ---------- hero: skydive's off-centre origin ---------- */
+  .hero{padding:var(--s500) 0 var(--s800)}
+  .ctas{display:flex;gap:var(--s100);align-items:center;flex-wrap:wrap}
+  /* littlebird's move: the product sits ON a treated photograph, inside an
+     ivory frame, rather than floating on the flat page. The frame is what
+     stops it reading as a full-bleed stock background. */
+  .groundframe{margin-top:var(--s500);background:var(--leaf);padding:11px;border-radius:22px;
+               box-shadow:0 26px 46px -28px rgba(60,46,24,.42),0 2px 4px -2px rgba(60,46,24,.22)}
+  .groundwell{position:relative;border-radius:13px;overflow:hidden;background:#b9b3a4}
+  .groundwell > canvas,.groundwell > img.rawground{position:absolute;inset:0;
+               width:100%;height:100%;display:block;object-fit:cover}
+  .herostage{position:relative;display:grid;cursor:pointer;
+             grid-template-columns:330px 1fr;gap:var(--s600);align-items:center;
+             padding:var(--s500) var(--s500);min-height:296px}
+  .replay{position:absolute;right:0;top:-30px;font-size:10px;letter-spacing:.07em;
+          text-transform:uppercase;color:var(--ink-3);background:none;border:0;padding:0;
+          font-family:inherit;cursor:pointer;opacity:0;transition:opacity .2s ease}
+  .herostage:hover .replay,.replay:focus-visible{opacity:1}
+  .fanwires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+  /* Over the photograph the amber wire disappears, so the fan goes to warm
+     white with a dark halo under it — legible on sky and on field alike. */
+  .fanwires path{fill:none;stroke:#fdfcf8;stroke-width:1.2;opacity:.75;
+                 filter:drop-shadow(0 0 2px rgba(40,34,20,.5))}
+
+  /* The origin sits on the typed line, 22% down — as the card grows from .62
+     the VALUE stays optically fixed and the card grows away around it. */
+  /* On a photograph the shadow has to work harder than it does on paper, and
+     it stays tinted to the ground (littlebird's 60,70,30), never neutral. */
+  .src1{background:var(--leaf);border-radius:13px;
+        box-shadow:0 22px 38px -20px rgba(34,30,14,.62),0 2px 5px -2px rgba(34,30,14,.46);
+        padding:var(--s200) var(--s300);position:relative;z-index:3;
+        transform-origin:50% 22%}
+  .src1 .k{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+  .src1 .typed{font-size:21px;letter-spacing:-.024em;margin-top:4px;min-height:30px;white-space:nowrap}
+  .src1 .caret{display:inline-block;width:1.5px;height:20px;background:var(--ink);
+               vertical-align:-3px;margin-left:1px;opacity:0}
+  .src1 .caret.on{animation:blink .9s steps(1) infinite;opacity:1}
+  @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+  .src1 .cite{display:inline-block;background:var(--mark);color:var(--mark-deep);
+              font-size:10px;padding:1px 5px;border-radius:4px;margin-top:6px;opacity:0}
+
+  .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s100);position:relative;z-index:2}
+  .chip{background:var(--leaf);border-radius:10px;padding:9px 12px;opacity:0;min-width:0;
+        box-shadow:0 12px 22px -14px rgba(34,30,14,.6),0 1px 2px -1px rgba(34,30,14,.4)}
+  .chip b{display:block;font-size:10.5px;font-weight:500;letter-spacing:-.004em;color:var(--ink-3);
+          white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chip .cv{font-size:13px;letter-spacing:-.012em;margin-top:2px;opacity:0;white-space:nowrap;
+            overflow:hidden;text-overflow:ellipsis;min-height:19px}
+  .ledger{margin-top:var(--s300);font-size:13.5px;color:var(--ink-3);letter-spacing:-.008em}
+  .ledger .big{font-size:17px;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+
+  /* One unit and its double (library.md): U = 80px, every section boundary 2U.
+     The sections already paid U each; a trailing margin on the last child was
+     silently adding 24-40px on top, which is what made the rhythm ragged. */
+  section{padding:var(--s800) 0;position:relative}
+  .wrap > *:last-child{margin-bottom:0}
+  .rule{border:0;border-top:1px solid var(--rule);margin:0}
+
+  /* ---------- the one pinned act: 3 screens ---------- */
+  /* The act is full-bleed, so it carries its own half of every boundary. */
+  #act{height:300vh;position:relative;margin:var(--s800) 0}
+  /* flex-start, not center: centering a board that GROWS pushes the subject
+     upward as the portals unfold, which is the one thing this act must not do.
+     Anchor the top and let the portals grow downward into the space. */
+  .stage{position:sticky;top:0;height:100vh;display:flex;align-items:flex-start;
+         padding-top:var(--s700);overflow:hidden}
+
+  .actground{position:absolute;inset:0;overflow:hidden;z-index:0}
+  .actground-move{position:absolute;inset:0;will-change:transform;transform-origin:50% 42%}
+  .actground-move > img,.actground-move > canvas{position:absolute;inset:0;
+        width:100%;height:100%;display:block;object-fit:cover}
+  /* The caption is reading content and sits over the photograph, so it gets a
+     paper scrim under it. Heavy at the top where the words are, gone by the
+     time it reaches the cards, so the picture stays a picture down there. */
+  .actscrim{position:absolute;inset:0;pointer-events:none;
+        background:linear-gradient(to bottom,
+          var(--paper) 0%, rgba(243,240,232,.97) 14%, rgba(243,240,232,.72) 24%,
+          rgba(243,240,232,.34) 34%, rgba(243,240,232,.20) 48%, rgba(243,240,232,.26) 100%)}
+  .stagegrid{position:relative;z-index:1}
+
+  /* On the ground the cards cast a real shadow, tinted to it. Same cards, same
+     radius, same type — only the shadow changes, because that is the only
+     thing that physically should. */
+  .stage .profile,.stage .portal{
+        box-shadow:0 20px 34px -18px rgba(34,30,14,.55),0 2px 5px -2px rgba(34,30,14,.38)}
+  .stage .slot{background:rgba(243,240,232,.92)}
+  /* .stage-prefixed so these beat the on-paper .wires rules further down. */
+  .stage .wires path{stroke:#fdfcf8;opacity:.6;stroke-width:1.1;
+        filter:drop-shadow(0 0 2px rgba(40,34,20,.45))}
+  .stage .wires path.dash{stroke:#c8643f;opacity:.8;filter:none}
+  /* fit-scale: set by JS when the open board is taller than the viewport, so
+     the act can never clip on a short window. It is a one-off responsive fit
+     applied before the act runs, not motion — the subject still never moves
+     during the scroll. transform-origin top so the caption stays put. */
+  .stagegrid{position:relative;width:100%;max-width:1080px;margin:0 auto;padding:0 var(--s400);
+             transform-origin:50% 0}
+  .actcap{margin-bottom:var(--s300)}
+  .pips{display:flex;gap:6px;margin-bottom:var(--s300)}
+  .pips i{display:block;width:30px;height:2px;border-radius:999px;background:var(--rule);
+          transition:background-color .35s ease}
+  .pips i.on{background:var(--ink)}
+  .caps{position:relative;height:64px}
+  .caps p{position:absolute;inset:0;margin:0;align-content:center;
+          font-size:23px;line-height:1.3;
+          letter-spacing:-.024em;color:var(--ink-2);opacity:0}
+  .caps p b{font-weight:500;color:var(--ink)}
+
+  .board{position:relative;display:grid;grid-template-columns:300px 1fr;gap:var(--s600);align-items:start}
+  .wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+  .wires path{fill:none;stroke:var(--mark-deep);stroke-width:.9;opacity:.24}
+  .wires path.dash{stroke:var(--flag);stroke-dasharray:3 4;opacity:.45}
+
+  /* THE SUBJECT. It never moves, scales or fades for the whole act. */
+  .profile{background:var(--leaf);border-radius:14px;box-shadow:var(--cast);position:relative;z-index:2}
+  .profile .cap{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s200);
+                padding:var(--s200) var(--s300);border-bottom:1px solid var(--rule)}
+  .cap b{font-weight:500;font-size:13px;letter-spacing:-.01em}
+  .cap span{font-size:11px;color:var(--ink-3)}
+  .pbody{padding:var(--s100) var(--s300) var(--s200)}
+  .frow{padding:9px 0;border-bottom:1px solid var(--rule)}
+  .frow:last-child{border-bottom:0}
+  .flabel{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+  .fval{font-size:14px;margin-top:1px;letter-spacing:-.01em}
+  .cite{display:inline-block;background:var(--mark);color:var(--mark-deep);
+        font-size:10px;padding:1px 5px;border-radius:4px;margin-top:3px;opacity:0}
+  .frow.nosrc .fval{color:var(--flag)}
+
+  /* Portals UNFOLD in place: 44px header strip -> full height. No travel. */
+  .portals{display:grid;grid-template-columns:1fr 1fr;gap:var(--s200);position:relative;z-index:2}
+  .portal{background:var(--leaf);border-radius:12px;box-shadow:var(--cast);
+          overflow:hidden;height:44px}
+  .portal .ph{display:flex;justify-content:space-between;align-items:center;gap:var(--s100);
+              height:44px;padding:0 var(--s200);font-size:12px;letter-spacing:-.008em;color:var(--ink-3)}
+  .portal .ph b{color:var(--ink);font-weight:500;font-size:13px}
+  .pslots{padding:0 var(--s200) var(--s200)}
+  .slot{background:var(--paper);border-radius:7px;padding:4px 9px;margin-bottom:4px;min-height:30px}
+  .slot .k{font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+  .slot .v{font-size:12.5px;letter-spacing:-.008em;margin-top:1px;min-height:16px;opacity:0}
+  .slot .v .src{color:var(--mark-deep);background:var(--mark);font-size:9px;padding:0 4px;border-radius:3px;margin-left:4px}
+  .slot.blank{box-shadow:inset 0 0 0 1px rgba(155,74,47,.4)}
+  .slot.blank .v{color:var(--flag)}
+  .tally{font-size:11px;color:var(--ink-3);margin-top:var(--s75);letter-spacing:-.006em}
+
+  /* ---------- one-shot prose reveal: 0.96 -> 1.00, settles, never reverses ---------- */
+  .js .reveal{opacity:0;transform:scale(.96);transform-origin:left top}
+
+  /* ---------- connector map ---------- */
+  .map{position:relative;margin-top:var(--s500);height:330px}
+  .map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .map svg path{fill:none;stroke-width:1.25}
+  .map svg path.live{stroke:var(--seal)}
+  .map svg path.dead{stroke:var(--ink-3);stroke-dasharray:3 5;opacity:.45}
+  .node{position:absolute;background:var(--leaf);border-radius:9px;box-shadow:var(--cast);
+        padding:8px 12px;font-size:13px;letter-spacing:-.01em;white-space:nowrap;opacity:0}
+  .node em{font-style:normal;font-size:11px;color:var(--ink-3);display:block;letter-spacing:-.004em}
+  .node.off{background:transparent;box-shadow:none;color:var(--ink-3);border:1px dashed var(--rule)}
+  .node.hub{background:var(--ink);color:var(--paper);font-weight:500;box-shadow:var(--cast-lift)}
+  .node .tick{color:var(--seal);margin-right:5px}
+
+  /* The map gets the same ivory frame as the hero, but a far heavier scrim:
+     this is the disclosure, so the three NOT-connected chips have to stay as
+     legible as the connected ones. The photograph is texture, not scenery. */
+  .mapframe{margin-top:var(--s500)}
+  .mapscrim{position:absolute;inset:0;pointer-events:none;
+        background:radial-gradient(128% 104% at 50% 42%,
+          rgba(243,240,232,.369) 0%, rgba(243,240,232,.328) 52%, rgba(243,240,232,.262) 100%)}
+  /* The nodes are absolutely positioned, so they resolve against .map's PADDING
+     box — padding would not inset them. Margin is what holds them off the edge. */
+  .mapwell .map{position:relative;z-index:1;width:calc(100% - 76px);margin:22px auto}
+  .mapwell .node{box-shadow:0 14px 24px -14px rgba(34,30,14,.5),0 2px 4px -2px rgba(34,30,14,.32)}
+  /* "Not connected" stays subordinate, but on a disclosure panel legible beats
+     recessive — ink-3 over a photograph is not readable. */
+  .mapwell .node.off{background:rgba(243,240,232,.82);border-color:rgba(90,89,83,.34);color:var(--ink-2)}
+  .mapwell .node.off em{color:var(--ink-2)}
+  /* At this scrim the meadow is dark enough to swallow a hairline, so every
+     wire carries a light halo — the same move the act's wires make over sky. */
+  .mapwell .map svg path.live{stroke:#2a4430;stroke-width:1.5;
+        filter:drop-shadow(0 0 2px rgba(252,250,244,.95))}
+  .mapwell .map svg path.dead{stroke:rgba(48,43,30,.9);
+        filter:drop-shadow(0 0 1.6px rgba(252,250,244,.95))}
+
+  .figs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:var(--s500);
+        background:var(--leaf);border-radius:18px;padding:var(--s400) var(--s300);
+        box-shadow:0 20px 38px -26px rgba(60,46,24,.34),0 1px 3px -1px rgba(60,46,24,.18)}
+  .fig{padding:0 var(--s400);border-left:1px solid var(--rule)}
+  .fig:first-child{border-left:0}
+  .fig .n{font-size:44px;line-height:1;letter-spacing:-.05em;font-variant-numeric:lining-nums tabular-nums}
+  .fig .meter{height:3px;border-radius:999px;background:var(--rule);margin-top:var(--s200);max-width:210px;overflow:hidden}
+  .fig .meter i{display:block;height:100%;width:0;border-radius:999px;background:var(--seal);
+                transition:width 1.05s var(--lb)}
+  .fig .vs{margin:var(--s100) 0 0;font-size:12.5px;color:var(--ink-3);letter-spacing:-.004em}
+  .fig p{margin:var(--s75) 0 0;font-size:15px;letter-spacing:-.01em;color:var(--ink-2)}
+  .fig cite{display:block;font-style:normal;font-size:12px;color:var(--ink-3);margin-top:var(--s75);letter-spacing:-.004em}
+
+  /* A real FAQ, not a tail on the connector section. Two columns: the question
+     holds the left rail, the answer the reading measure. Nothing is collapsed —
+     an accordion hides reading content, which is the one thing the library says
+     motion must never do. */
+  .faq{margin-top:var(--s500);border-top:1px solid var(--rule)}
+  .qa{display:grid;grid-template-columns:minmax(0,22ch) minmax(0,64ch);
+      gap:var(--s500);padding:var(--s400) 0;border-bottom:1px solid var(--rule)}
+  .qa dt{font-size:17px;font-weight:500;margin:0;letter-spacing:-.014em;text-wrap:balance}
+  .qa dd{margin:0;color:var(--ink-2);font-size:16px}
+  .qa dd .more{display:block;margin-top:var(--s75);font-size:13.5px;color:var(--ink-3)}
+
+  footer{border-top:1px solid var(--rule);padding:var(--s500) 0;font-size:14px;color:var(--ink-3)}
+  footer .wrap{display:flex;justify-content:space-between;gap:var(--s300);flex-wrap:wrap}
+  footer a{color:var(--ink-3);text-decoration:none}
+
+  @media(max-width:960px){
+    #act{height:auto}
+    .stage{position:static;height:auto;padding:var(--s500) 0}
+    .board{grid-template-columns:1fr}
+    .pips{display:none}
+    .caps{position:static;height:auto}
+    .caps p{position:static;opacity:1!important;margin-bottom:var(--s100);font-size:19px}
+    .wires,.fanwires{display:none}
+    .actground{position:static;height:230px;margin-bottom:var(--s400);border-radius:14px}
+    .actground-move{transform:none!important}
+    .actscrim{background:linear-gradient(to bottom,rgba(243,240,232,.30),rgba(243,240,232,.30))}
+    .portals{grid-template-columns:1fr}
+    .portal{height:auto!important}
+    .slot .v,.cite,.chip,.chip .cv{opacity:1!important}
+    .js .reveal{opacity:1;transform:none}
+    .herostage{grid-template-columns:1fr;gap:var(--s300);margin-top:var(--s500)}
+    .chips{grid-template-columns:1fr 1fr}
+    .src1{transform:none!important}
+    .qa{grid-template-columns:1fr;gap:var(--s100);padding:var(--s300) 0}
+    .figs{grid-template-columns:1fr;gap:var(--s400);padding:var(--s400)}
+    .figs .fig{border-left:0;padding:0}
+    .figs .fig + .fig{border-top:1px solid var(--rule);padding-top:var(--s400)}
+    .map{height:auto;display:grid;gap:var(--s100)}
+    .map svg{display:none}
+    .node{position:static!important;opacity:1!important;transform:none!important}
+    .mapwell .map{width:auto;margin:0;padding:var(--s300)}
+    .mapwell .node{white-space:normal}
+    .mapscrim{background:rgba(243,240,232,.45)}
+    h1{font-size:38px;letter-spacing:-.03em}
+    h2{font-size:26px}
+    .nav{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition-duration:.01ms!important}
+    #act{height:auto}
+    .stage{position:static;height:auto;padding:var(--s500) 0}
+    .wires,.fanwires,.pips{display:none}
+    .actground{position:static;height:230px;margin-bottom:var(--s400);border-radius:14px}
+    .actground-move{transform:none!important}
+    .actscrim{background:linear-gradient(to bottom,rgba(243,240,232,.30),rgba(243,240,232,.30))}
+    .caps{position:static;height:auto}
+    .caps p{position:static;opacity:1!important;margin-bottom:var(--s100)}
+    .portal{height:auto!important}
+    .slot .v,.cite,.chip,.chip .cv,.node{opacity:1!important}
+    .js .reveal{opacity:1;transform:none}
+    .src1{transform:none!important}
+  }
+  /* Without the script, none of the entrance animation runs, so every
+     hidden-by-default state above would stay hidden and the prose would
+     never paint. This is the reduced-motion settled state re-used: same
+     treatment the author already wrote, triggered by the missing script. */
+  html:not(.js) *{animation:none!important}
+    html:not(.js) *{animation:none!important;transition-duration:.01ms!important}
+    html:not(.js) #act{height:auto}
+    html:not(.js) .stage{position:static;height:auto;padding:var(--s500) 0}
+    html:not(.js) .wires,html:not(.js) .fanwires,html:not(.js) .pips{display:none}
+    html:not(.js) .actground{position:static;height:230px;margin-bottom:var(--s400);border-radius:14px}
+    html:not(.js) .actground-move{transform:none!important}
+    html:not(.js) .actscrim{background:linear-gradient(to bottom,rgba(243,240,232,.30),rgba(243,240,232,.30))}
+    html:not(.js) .caps{position:static;height:auto}
+    html:not(.js) .caps p{position:static;opacity:1!important;margin-bottom:var(--s100)}
+    html:not(.js) .portal{height:auto!important}
+    html:not(.js) .slot .v,html:not(.js) .cite,html:not(.js) .chip,html:not(.js) .chip .cv,html:not(.js) .node{opacity:1!important}
+    html:not(.js) .src1{transform:none!important}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <span class="brand">kuote</span>
+    <nav class="nav" aria-label="Primary"><a href="#act">How it keys a portal</a><a href="#proof">Measured</a><a href="#connects">What it connects to</a></nav>
+    <a class="btn btn-p" href="#start">Start free</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="hero">
+    <div class="wrap">
+      <h1>One risk profile. Every portal. Nothing retyped, nothing invented.</h1>
+      <p class="dek">kuote reads the file once, then keys the carrier portals you are already appointed with — commercial lines included. Every value carries the document it came from, and a field with no source stays blank.</p>
+      <div class="ctas">
+        <a class="btn btn-p" href="#start">Start free</a>
+        <a class="btn btn-s" href="#act">Watch it key a portal</a>
+      </div>
+
+      <div class="groundframe">
+       <div class="groundwell">
+        <img class="rawground" id="rawground" alt="" src="grounds/tuscan-hills.jpg">
+        <canvas id="ground" aria-hidden="true"></canvas>
+        <div class="herostage" id="herostage">
+        <button class="replay" type="button" id="replay1">Replay</button>
+        <svg class="fanwires" id="fanwires" aria-hidden="true"></svg>
+        <div class="src1" id="src1">
+          <div class="k">Typed once · read from the file</div>
+          <div class="typed"><span id="typed">Brightline Haulage LLC</span><span class="caret" id="caret"></span></div>
+          <span class="cite" id="cite1">ACORD 125 · p.1</span>
+        </div>
+        <div class="chips" id="chips"></div>
+        </div>
+       </div>
+      </div>
+      <p class="ledger"><span class="big" id="lcount">6</span> fields keyed from that one typing — four portals, the application and the submission mail, each carrying the page it came from.</p>
+      <p class="fine" style="margin-top:var(--s100)">One commercial auto agency, appointed with about fifteen carriers, had been re-keying this same risk six or seven times per submission.</p>
+    </div>
+  </div>
+
+  <!-- ===== the one pinned act ===== -->
+  <div id="act">
+    <div class="stage">
+      <!-- The ground, full bleed. It is the only thing in the act that scales:
+           guise measured its ground at 31x against a 1.1x subject, and that
+           split is what reads as immersion rather than as a zoom. -->
+      <div class="actground" aria-hidden="true">
+        <div class="actground-move" id="actgroundMove">
+          <img class="rawground" alt="" src="grounds/english-meadows.jpg">
+          <canvas id="ground2"></canvas>
+        </div>
+        <div class="actscrim"></div>
+      </div>
+      <div class="stagegrid">
+        <div class="actcap">
+          <div class="pips" id="pips" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="caps" id="caps">
+            <p>The file is already <b>one sourced risk profile</b>. Every value shows the document it came from.</p>
+            <p>Each portal you are appointed with <b>opens onto the same profile</b>, under its own field names.</p>
+            <p>Four portals, four screens, <b>one set of values</b>. No second typing, no drift between them.</p>
+            <p>One field had <b>no source in the file</b>. It stays blank in all four, flagged for you.</p>
+          </div>
+        </div>
+
+        <div class="board" id="board">
+          <svg class="wires" id="wires" aria-hidden="true"></svg>
+
+          <!-- The subject. Held absolutely still for the whole act. -->
+          <div class="profile" id="profile">
+            <div class="cap"><b>Risk profile</b><span>7 documents read</span></div>
+            <div class="pbody">
+              <div class="frow" data-row="insured"><div class="flabel">Named insured</div><div class="fval">Brightline Haulage LLC</div><span class="cite">ACORD 125 · p.1</span></div>
+              <div class="frow" data-row="ops"><div class="flabel">Operations</div><div class="fval">Local trucking, &lt;200 mi</div><span class="cite">Application · p.2</span></div>
+              <div class="frow" data-row="units"><div class="flabel">Power units</div><div class="fval">11</div><span class="cite">Vehicle schedule</span></div>
+              <div class="frow" data-row="losses"><div class="flabel">Loss history</div><div class="fval">2 claims / 36 mo</div><span class="cite">Loss run · 2 of 3</span></div>
+              <div class="frow nosrc" data-row="radius"><div class="flabel">Radius of operation</div><div class="fval">No source in the file</div></div>
+            </div>
+          </div>
+
+          <div class="portals" id="portals"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow reveal">Why the blank field matters</p>
+      <h2 class="reveal">The failure mode is failure, not a plausible answer.</h2>
+      <p class="sub reveal">A comparative rater returns prices for the risks it supports, which means personal lines. Commercial has no rater — which is where the re-keying is worst, the ACORD burden is heaviest and the premium is largest. When kuote cannot read something, the analysis fails rather than returning a profile that looks right. That is the difference between a demo and an E&amp;O decision.</p>
+    </div>
+  </section>
+
+  <section id="proof">
+    <div class="wrap">
+      <p class="eyebrow reveal">Measured, not claimed</p>
+      <h2 class="reveal">Two brokerages, two weeks of real usage data</h2>
+      <p class="sub reveal">These come from usage instrumentation at named agencies, with the reference times stated. Anything kuote has not measured is not on this page.</p>
+      <div class="figs" id="figs">
+        <div class="fig">
+          <div class="n num" data-to="90" data-suffix="s">90s</div>
+          <div class="meter"><i data-pct="10"></i></div>
+          <p class="vs">90 seconds of the 15 minutes it took by hand.</p>
+          <p>Median time to prepare a quote. 155 tasks in two weeks; 24 pre-filled portal submissions produced 7 carrier quotes.</p>
+          <cite>Hello Risk, two weeks of usage data, 9 Oct 2026. Reference: 15 min per quote by hand.</cite>
+        </div>
+        <div class="fig">
+          <div class="n num" data-to="2" data-suffix="">2</div>
+          <div class="meter"></div>
+          <p class="vs">No by-hand reference measured — the track stays empty.</p>
+          <p>Values corrected across every submission kuote prepared in that period. The other edits filled fields it had left blank.</p>
+          <cite>Hello Risk, same period.</cite>
+        </div>
+        <div class="fig">
+          <div class="n num" data-to="5" data-suffix=" min">5 min</div>
+          <div class="meter"><i data-pct="11"></i></div>
+          <p class="vs">5 minutes of the 45 it took by hand.</p>
+          <p>Quote comparison, against 45 minutes by hand. More than 9 in 10 past-due follow-ups were prepared without anyone launching a task.</p>
+          <cite>Concili, usage data, 19 Nov 2026.</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="connects">
+    <div class="wrap">
+      <p class="eyebrow reveal">Before you book anything</p>
+      <h2 class="reveal">What kuote connects to today</h2>
+      <p class="sub reveal">The list is short on purpose, and the dashed lines are as important as the solid ones. A supported carrier does not mean every one of its products is mapped. The AMS stays the system of record: read-only by default, through a dedicated user, never modifying or deleting a record.</p>
+
+      <div class="groundframe mapframe">
+       <div class="groundwell mapwell">
+        <img class="rawground" alt="" src="grounds/italian-lake.jpg">
+        <canvas id="ground3"></canvas>
+        <div class="mapscrim"></div>
+      <div class="map" id="map">
+        <svg id="mapwires" aria-hidden="true"></svg>
+        <div class="node" id="n-ez"   style="left:0;top:14px"><span class="tick">✓</span>EZLynx<em>daily read · creates on click</em></div>
+        <div class="node" id="n-mom"  style="left:0;top:84px"><span class="tick">✓</span>Momentum / NowCerts<em>live read · creates on request</em></div>
+        <div class="node off" id="n-epic" style="left:0;top:158px">Applied Epic<em>not connected</em></div>
+        <div class="node off" id="n-360"  style="left:0;top:214px">AMS360<em>not connected</em></div>
+        <div class="node off" id="n-hawk" style="left:0;top:270px">HawkSoft<em>not connected</em></div>
+
+        <div class="node hub" id="n-hub" style="left:50%;top:126px;transform:translateX(-50%)">kuote<em style="color:rgba(243,240,232,.65)">surface, not core</em></div>
+
+        <div class="node" id="n-portals" style="right:0;top:6px"><span class="tick">✓</span>Carrier portals<em>fills screens · never submits</em></div>
+        <div class="node" id="n-acord"   style="right:0;top:76px"><span class="tick">✓</span>~30 ACORD editions<em>blank stays blank</em></div>
+        <div class="node" id="n-mail"    style="right:0;top:146px"><span class="tick">✓</span>Gmail · Outlook / M365<em>drafts only · never sends</em></div>
+        <div class="node" id="n-sp"      style="right:0;top:216px"><span class="tick">✓</span>SharePoint<em>read-only · per-folder</em></div>
+      </div>
+       </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <p class="eyebrow reveal">The questions brokers ask first</p>
+      <h2 class="reveal">What it will not do.</h2>
+      <p class="sub reveal">Every answer below is a limit, not a feature. If a limit is not written here it is because kuote has not tested it, and an untested limit is not a promise.</p>
+
+      <dl class="faq">
+        <div class="qa reveal">
+          <dt>Will it submit a quote?</dt>
+          <dd>No. It fills screens and drafts mail.
+            <span class="more">Sending from Gmail is blocked by an automated test, not by policy alone.</span></dd>
+        </div>
+        <div class="qa reveal">
+          <dt>What about the portals you have not mapped?</dt>
+          <dd>A copy panel shows the profile beside the portal, so the value is one click away instead of retyped.
+            <span class="more">Still no second typing, but it is a copy, not a fill.</span></dd>
+        </div>
+        <div class="qa reveal">
+          <dt>Does it prefill a whole ACORD?</dt>
+          <dd>Around thirty editions, and not every field in them.
+            <span class="more">Some commercial applications prefill identity fields only, signature areas stay empty, and the agency holds its own ACORD licence.</span></dd>
+        </div>
+        <div class="qa reveal">
+          <dt>Does it change anything in our AMS?</dt>
+          <dd>Read-only by default, through a dedicated user.
+            <span class="more">It never modifies or deletes a record. Where it creates, it creates on click or on request — the two rows marked so on the map above.</span></dd>
+        </div>
+        <div class="qa reveal">
+          <dt>What happens when it cannot read a document?</dt>
+          <dd>The analysis fails and the field stays blank.
+            <span class="more">It does not infer a value to fill a gap. A blank field is the signal that a human still has to look.</span></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <hr class="rule" style="margin-bottom:var(--s500)">
+      <h2 class="reveal">Run it on your own file, free.</h2>
+      <p class="sub reveal">One user, one inbox, read-only, up to three quotes per comparison with a client-ready PDF. Live in about two minutes, nothing to install, no demo. The full version — AMS, carrier portals, team workflows — starts with a call.</p>
+      <a class="btn btn-p" href="#start" id="start">Start free</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>kuote — AI workspace for insurance brokers</span>
+    <span><a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Security</a></span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script>
+(function () {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const small = matchMedia("(max-width: 960px)").matches;
+
+  const PROFILE = {
+    insured: { v: "Brightline Haulage LLC", src: "ACORD 125" },
+    ops:     { v: "Local trucking, <200 mi", src: "Application" },
+    units:   { v: "11", src: "Schedule" },
+    losses:  { v: "2 claims / 36 mo", src: "Loss run" },
+    radius:  { v: null, src: null },
+  };
+  const PORTALS = [
+    { name: "Progressive", screen: "Commercial Auto", keys: ["Named insured","Business description","Power units","Prior losses","Radius"] },
+    { name: "GUARD",       screen: "Commercial Auto", keys: ["Applicant legal name","Nature of business","Number of vehicles","Loss history (36 mo)","Operating radius"] },
+    { name: "Cover Whale", screen: "Trucking",        keys: ["Motor carrier","Operation type","Units on policy","Claims in 36 months","Max radius"] },
+    { name: "Prime",       screen: "Excess",          keys: ["Insured","Operations","Units","Losses","Radius"] },
+  ];
+  const ORDER = ["insured","ops","units","losses","radius"];
+
+  const portalsEl = document.getElementById("portals");
+  PORTALS.forEach((p, pi) => {
+    const card = document.createElement("div");
+    card.className = "portal";
+    card.dataset.i = pi;
+    card.innerHTML =
+      '<div class="ph"><b>' + p.name + "</b><span>" + p.screen + "</span></div>" +
+      '<div class="pslots">' + p.keys.map((k, i) => {
+        const prop = ORDER[i], val = PROFILE[prop], blank = !val.v;
+        return '<div class="slot' + (blank ? " blank" : "") + '" data-prop="' + prop + '">' +
+               '<div class="k">' + k + "</div>" +
+               '<div class="v">' + (blank ? "left blank — no source"
+                 : val.v + '<span class="src">' + val.src + "</span>") + "</div></div>";
+      }).join("") + '<div class="tally">4 of 5 keyed from the profile</div></div>';
+    portalsEl.appendChild(card);
+  });
+
+  const VALUE = "Brightline Haulage LLC";
+  const DESTS = [
+    ["Progressive", "Named insured"], ["GUARD", "Applicant legal name"],
+    ["Cover Whale", "Motor carrier"], ["Prime", "Insured"],
+    ["ACORD 125", "Name of applicant"], ["Submission mail", "Subject"],
+  ];
+  const chipsEl = document.getElementById("chips");
+  DESTS.forEach(([n, f]) => {
+    const c = document.createElement("div");
+    c.className = "chip";
+    c.innerHTML = "<b>" + n + " · " + f + "</b><div class=\"cv\">" + VALUE + "</div>";
+    chipsEl.appendChild(c);
+  });
+
+  // Measure each portal's open height before anything is collapsed.
+  const OPEN = [...document.querySelectorAll(".portal")].map((p) => {
+    p.style.height = "auto";
+    const h = p.scrollHeight;
+    p.style.height = "";
+    return h;
+  });
+
+  if (reduce || small || !window.gsap) {
+    document.querySelectorAll(".src1,#cite1,.cite,.chip,.chip .cv,.slot .v,.node,.caps p")
+      .forEach((n) => (n.style.opacity = 1));
+    document.querySelectorAll(".portal").forEach((p) => (p.style.height = "auto"));
+    document.querySelectorAll(".reveal").forEach((n) => { n.style.opacity = 1; n.style.transform = "none"; });
+    document.querySelectorAll("#figs .meter i").forEach((b) => (b.style.width = b.dataset.pct + "%"));
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+
+  // ---------- one-shot prose: 0.96 -> 1.00, settles, never reverses ----------
+  // guise names this SectionHeadingReveal and uses it three times. Reading
+  // content is final; only the diagram is allowed to scrub back.
+  gsap.utils.toArray(".reveal").forEach((el) => {
+    ScrollTrigger.create({
+      trigger: el, start: "top 88%", once: true,
+      onEnter: () => gsap.to(el, { opacity: 1, scale: 1, duration: .55, ease: "power2.out" }),
+    });
+  });
+
+  // ---------- hero ----------
+  const herostage = document.getElementById("herostage");
+  const fanwires = document.getElementById("fanwires");
+  const typedEl = document.getElementById("typed");
+  const caretEl = document.getElementById("caret");
+  const lcount = document.getElementById("lcount");
+
+  function drawFan(progress) {
+    const b = herostage.getBoundingClientRect();
+    const s = document.getElementById("src1").getBoundingClientRect();
+    const x1 = s.right - b.left, y1 = s.top + s.height / 2 - b.top;
+    let d = "";
+    herostage.querySelectorAll(".chip").forEach((c) => {
+      const r = c.getBoundingClientRect();
+      const x2 = r.left - b.left, y2 = r.top + r.height / 2 - b.top;
+      const mx = x1 + (x2 - x1) * .5;
+      d += '<path d="M' + x1 + " " + y1 + " C" + mx + " " + y1 + " " +
+           mx + " " + y2 + " " + x2 + " " + y2 + '"/>';
+    });
+    fanwires.setAttribute("viewBox", "0 0 " + b.width + " " + b.height);
+    fanwires.innerHTML = d;
+    fanwires.querySelectorAll("path").forEach((pa) => {
+      const len = pa.getTotalLength();
+      pa.style.strokeDasharray = len;
+      pa.style.strokeDashoffset = len * (1 - progress);
+    });
+  }
+
+  let hero;
+  function playHero() {
+    if (hero) hero.kill();
+    typedEl.textContent = "";
+    caretEl.classList.remove("on");
+    lcount.textContent = "0";
+    // skydive: the card zooms from .62 with its origin on the typed line, so
+    // the VALUE holds its optical place while the card grows away around it.
+    gsap.set("#src1", { opacity: 0, scale: .62 });
+    gsap.set("#cite1", { opacity: 0 });
+    gsap.set(".chip", { opacity: 0 });
+    gsap.set(".chip .cv", { opacity: 0 });
+    drawFan(0);
+
+    const wire = { p: 0 }, count = { v: 0 }, type = { i: 0 };
+    hero = gsap.timeline({ delay: .3 });
+    hero
+      .to("#src1", { opacity: 1, scale: 1, duration: .85, ease: "power3.out" })
+      .add(() => caretEl.classList.add("on"), "-=.45")
+      .to(type, { i: VALUE.length, duration: VALUE.length * .034, ease: "none",
+                  onUpdate: () => (typedEl.textContent = VALUE.slice(0, Math.round(type.i))) }, "-=.4")
+      .add(() => caretEl.classList.remove("on"))
+      .to("#cite1", { opacity: 1, duration: .35, ease: "power2.out" }, "-=.05")
+      .to(wire, { p: 1, duration: .5, ease: "power2.inOut",
+                  onUpdate: () => drawFan(wire.p) }, "-=.1")
+      // littlebird: the chips do not travel. They appear where they belong.
+      .to(".chip", { opacity: 1, duration: .35, stagger: .075, ease: "power2.out" }, "-=.32")
+      .to(".chip .cv", { opacity: 1, duration: .3, stagger: .075, ease: "power2.out" }, "-=.42")
+      .to(count, { v: DESTS.length, duration: .55, ease: "power2.out",
+                   onUpdate: () => (lcount.textContent = Math.round(count.v)) }, "-=.4");
+  }
+  playHero();
+  herostage.addEventListener("click", playHero);
+  document.getElementById("replay1").addEventListener("click", (e) => { e.stopPropagation(); playHero(); });
+  window.addEventListener("resize", () => drawFan(1));
+
+  // ---------- the pinned act ----------
+  const wires = document.getElementById("wires");
+  const board = document.getElementById("board");
+  function drawWires(progress) {
+    const b = board.getBoundingClientRect();
+    wires.setAttribute("viewBox", "0 0 " + b.width + " " + b.height);
+    let d = "";
+    ORDER.forEach((prop) => {
+      const row = board.querySelector('.frow[data-row="' + prop + '"]');
+      if (!row) return;
+      const r = row.getBoundingClientRect();
+      const x1 = r.right - b.left, y1 = r.top + r.height / 2 - b.top;
+      board.querySelectorAll('.slot[data-prop="' + prop + '"]').forEach((slot) => {
+        const s = slot.getBoundingClientRect();
+        if (s.height < 2) return;                 // the portal is still folded
+        const x2 = s.left - b.left, y2 = s.top + s.height / 2 - b.top;
+        const mx = x1 + (x2 - x1) * .5;
+        d += '<path class="' + (prop === "radius" ? "dash" : "") + '" d="M' + x1 + " " + y1 +
+             " C" + mx + " " + y1 + " " + mx + " " + y2 + " " + x2 + " " + y2 + '"/>';
+      });
+    });
+    wires.innerHTML = d;
+    wires.querySelectorAll("path").forEach((p) => {
+      const len = p.getTotalLength();
+      p.style.strokeDasharray = p.classList.contains("dash") ? "3 4" : len;
+      if (!p.classList.contains("dash")) p.style.strokeDashoffset = len * (1 - progress);
+      else p.style.opacity = progress * .45;
+    });
+  }
+
+  const caps = gsap.utils.toArray("#caps p");
+  gsap.set(caps[0], { opacity: 1 });
+  const OUT = .18, IN = .18;
+  const BEAT = [{ out: .24, in: .44 }, { out: 1.10, in: 1.30 }, { out: 2.00, in: 2.20 }];
+  const EDGES = [.34, 1.20, 2.10];
+  const pips = [...document.querySelectorAll("#pips i")];
+  function setPips(t) {
+    let k = 0;
+    while (k < EDGES.length && t >= EDGES[k]) k++;
+    pips.forEach((el, i) => el.classList.toggle("on", i <= k));
+  }
+  setPips(0);
+
+  let actTl = null;
+  const tl = gsap.timeline({
+    // Both the pips and the wires read the TIMELINE's time, not ScrollTrigger's.
+    // With a scrub, ScrollTrigger.onUpdate fires on the scroll event while the
+    // playhead is still easing — reading it there lags by one scroll and never
+    // corrects the last one. The wires draw as the portals unfold (1.30 -> 2.20).
+    onUpdate: () => {
+      if (!actTl) return;
+      const t = actTl.time();
+      setPips(t);
+      drawWires(gsap.utils.clamp(0, 1, (t - 1.30) / .90));
+    },
+    scrollTrigger: {
+      trigger: "#act", start: "top top", end: "bottom bottom",
+      scrub: .6, pin: ".stage", anticipatePin: 1,
+    },
+  });
+  actTl = tl;
+
+  BEAT.forEach((b, i) => {
+    tl.to(caps[i], { opacity: 0, y: -10, duration: OUT }, b.out)
+      .to(caps[i + 1], { opacity: 1, y: 0, duration: IN, startAt: { y: 12 } }, b.in);
+  });
+
+  // The ground drifts and grows across the whole act while the profile card
+  // holds at exactly 0px. That contrast IS the immersion — guise's 31x ground
+  // against its 1.1x subject, scaled down to what a photograph can take before
+  // it turns to mush (1.00 -> 1.14).
+  gsap.set("#actgroundMove", { scale: 1, yPercent: 0 });
+  tl.to("#actgroundMove", { scale: 1.14, yPercent: -3, duration: 2.6, ease: "none" }, 0);
+
+  // Beat 1 — the profile's citations. The card itself never moves.
+  tl.to(".profile .cite", { opacity: 1, duration: .3, stagger: .06, ease: "power2.out" }, .1);
+
+  // Beat 2 — the portals UNFOLD in place: 44px header -> full height.
+  // littlebird's fd-card does exactly this (440x50 -> 440x276) and it is why
+  // the demonstration reads as calm: nothing crosses the screen.
+  PORTALS.forEach((_, pi) => {
+    tl.to('.portal[data-i="' + pi + '"]',
+          { height: OPEN[pi], duration: .55, ease: "power2.inOut" }, 1.30 + pi * .09);
+  });
+
+  // Beat 3 — the values land inside the opened cards.
+  PORTALS.forEach((_, pi) => {
+    ORDER.forEach((prop, si) => {
+      if (prop === "radius") return;
+      tl.to('.portal[data-i="' + pi + '"] .slot[data-prop="' + prop + '"] .v',
+            { opacity: 1, duration: .25, ease: "power2.out" },
+            1.72 + si * .05 + pi * .03);
+    });
+  });
+
+  // Beat 4 — the one field with no source, flagged everywhere at once.
+  tl.to("#wires", { opacity: .45, duration: .35 }, 2.15)
+    .to(".slot.blank .v", { opacity: 1, duration: .3, ease: "power2.out" }, 2.20)
+    .to(".slot.blank", { boxShadow: "inset 0 0 0 1.5px rgba(155,74,47,.75)", duration: .3 }, 2.20);
+
+  // Measure the act at its TALLEST (portals open) and scale the whole stage
+  // down if that will not fit the viewport. Jaz's window clipped the bottom
+  // row of portals; 100vh of stage is not a promise that the content fits it.
+  const stagegrid = document.querySelector(".stagegrid");
+  const stageEl = document.querySelector(".stage");
+  function fitStage() {
+    stagegrid.style.transform = "none";
+    // Don't predict the open height from the parts — the parts disagree with
+    // the layout by ~30px. Force the portals open, measure the real thing,
+    // put them back.
+    const portals = [...document.querySelectorAll(".portal")];
+    const prev = portals.map((p) => p.style.height);
+    portals.forEach((p, i) => (p.style.height = OPEN[i] + "px"));
+    const gridTop = stagegrid.getBoundingClientRect().top;
+    const boardBottom = document.getElementById("board").getBoundingClientRect().bottom;
+    const contentH = boardBottom - gridTop;
+    portals.forEach((p, i) => (p.style.height = prev[i]));
+
+    const padTop = parseFloat(getComputedStyle(stageEl).paddingTop) || 0;
+    const need = contentH + 24;                 // 24px of breathing room below
+    const have = innerHeight - padTop;
+    const k = Math.min(1, have / need);
+    stagegrid.style.transform = k < 1 ? "scale(" + k.toFixed(4) + ")" : "none";
+    return { need: Math.round(need), have, k };
+  }
+  fitStage();
+
+  window.addEventListener("resize", () => { fitStage(); ScrollTrigger.refresh(); });
+  window.__fitStage = fitStage;   // read by the headless check
+  drawWires(0);
+
+  // ---------- connector map ----------
+  const map = document.getElementById("map");
+  const mapwires = document.getElementById("mapwires");
+  function drawMap() {
+    const b = map.getBoundingClientRect();
+    const hub = document.getElementById("n-hub").getBoundingClientRect();
+    const hx1 = hub.left - b.left, hx2 = hub.right - b.left, hy = hub.top + hub.height / 2 - b.top;
+    const left = [["n-ez",1],["n-mom",1],["n-epic",0],["n-360",0],["n-hawk",0]];
+    const right = ["n-portals","n-acord","n-mail","n-sp"];
+    let d = "";
+    const deadX = hx1 - 40, deadYs = [];
+    left.forEach(([id, live]) => {
+      const r = document.getElementById(id).getBoundingClientRect();
+      const x = r.right - b.left, y = r.top + r.height / 2 - b.top;
+      const end = live ? hx1 : deadX;
+      const ey = live ? hy : y + (hy - y) * .22;
+      if (!live) deadYs.push(ey);
+      const mx = x + (end - x) / 2;
+      d += '<path class="' + (live ? "live" : "dead") + '" d="M' + x + " " + y + " C" + mx + " " + y + " " + mx + " " + ey + " " + end + " " + ey + '"/>';
+    });
+    // The dashed lines used to trail off into open space, which reads as an
+    // unfinished drawing rather than as a "no". They now stop against one wall.
+    if (deadYs.length) {
+      d += '<path class="dead wall" d="M' + deadX + " " + (Math.min(...deadYs) - 16) +
+           "V" + (Math.max(...deadYs) + 16) + '"/>';
+    }
+    right.forEach((id) => {
+      const r = document.getElementById(id).getBoundingClientRect();
+      const x = r.left - b.left, y = r.top + r.height / 2 - b.top;
+      const mx = hx2 + (x - hx2) / 2;
+      d += '<path class="live" d="M' + hx2 + " " + hy + " C" + mx + " " + hy + " " + mx + " " + y + " " + x + " " + y + '"/>';
+    });
+    mapwires.setAttribute("viewBox", "0 0 " + b.width + " " + b.height);
+    mapwires.innerHTML = d;
+  }
+  drawMap();
+  window.addEventListener("resize", drawMap);
+
+  ScrollTrigger.create({
+    trigger: "#map", start: "top 78%", once: true,
+    onEnter: () => {
+      drawMap();
+      gsap.to("#n-hub", { opacity: 1, duration: .5, ease: "power2.out" });
+      gsap.to(".node:not(.hub)", { opacity: 1, duration: .45, stagger: .05, delay: .15, ease: "power2.out" });
+      mapwires.querySelectorAll("path").forEach((p, i) => {
+        const len = p.getTotalLength();
+        p.style.strokeDasharray = p.classList.contains("wall") ? "1 3"
+          : p.classList.contains("dead") ? "3 5" : len;
+        if (!p.classList.contains("dead")) {
+          p.style.strokeDashoffset = len;
+          gsap.to(p, { strokeDashoffset: 0, duration: .8, delay: .25 + i * .06, ease: "power2.inOut" });
+        } else {
+          p.style.opacity = 0;
+          gsap.to(p, { opacity: p.classList.contains("wall") ? .68 : .8, duration: .5, delay: .6 + i * .06 });
+        }
+      });
+    },
+  });
+
+  // ---------- figures: Motion Bench count-up + meter ----------
+  gsap.utils.toArray("#figs .n").forEach((el) => {
+    const to = +el.dataset.to, suffix = el.dataset.suffix || "";
+    const fig = el.closest(".fig");
+    const bar = fig.querySelector(".meter i");
+    el.textContent = "0" + suffix;
+    ScrollTrigger.create({
+      trigger: fig, start: "top 85%", once: true,
+      onEnter: () => {
+        const dur = 1050, delay = 180;
+        let t0 = null;
+        requestAnimationFrame(function step(ts) {
+          if (t0 === null) t0 = ts;
+          const e = ts - t0 - delay;
+          if (e < 0) return requestAnimationFrame(step);
+          const k = Math.min(1, e / dur);
+          el.textContent = Math.round((1 - Math.pow(1 - k, 5)) * to) + suffix;
+          if (k < 1) requestAnimationFrame(step); else el.textContent = to + suffix;
+        });
+        if (bar) setTimeout(() => (bar.style.width = bar.dataset.pct + "%"), delay + 420);
+      },
+    });
+  });
+})();
+</script>
+
+<script type="module">
+  // The ground is decorative: it carries no reading content, so it is allowed
+  // to be a canvas. If the module fails to load the raw <img> underneath still
+  // shows a photograph, just an untreated one.
+  import { mountGround, ICM } from "./ground-shader.js";
+  // One treatment, one preset, every ground on the page. Different photographs,
+  // identical processing — that is what makes them read as one system.
+  mountGround(document.getElementById("ground"),  "grounds/tuscan-hills.jpg",   ICM);
+  mountGround(document.getElementById("ground2"), "grounds/english-meadows.jpg", ICM);
+  mountGround(document.getElementById("ground3"), "grounds/italian-lake.jpg",   ICM);
+</script>
+</body>
+</html>

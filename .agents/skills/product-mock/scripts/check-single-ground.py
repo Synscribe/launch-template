@@ -56,6 +56,22 @@ for dirpath, _, files in os.walk(root):
             print(f"FAIL  {rel} uses {comp} at line(s) {hits} — the frame owns the ground; "
                   f"a second one is the double border")
 
+# Scanning nothing is a misconfigured path, not a clean bill of health.
+# CHECKS.md has said so in prose since this gate was written, and nothing
+# enforced it: pointed at a directory holding no matching file, this printed
+# "scanned 0" and then PASS. Found by selftest.sh, 10 Dec 2026 — the same
+# zero-input false PASS as the preflight reporting ok over 19 anti-patterns
+# and the token check passing on no input.
+if scanned == 0:
+    print(f"FAIL  scanned 0 files — 'dir' resolves to nothing. "
+          f"Relative paths resolve against the CONFIG FILE's own directory, "
+          f"so a config in gates/ needs ../ to reach the tree above it.")
+    print("VERDICT: FAIL")
+    sys.exit(1)
+
 print(f"scanned {scanned} files; {owners} allowed owner(s), {fails} violation(s)")
+if owners == 0 and fails == 0:
+    print(f"warn  nothing in this tree owns {comp} — either the frame lives "
+          f"outside it, or 'component' names something this code never renders")
 print("VERDICT: " + ("PASS" if fails == 0 else "FAIL"))
 sys.exit(0 if fails == 0 else 1)

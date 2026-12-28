@@ -1,0 +1,18 @@
+{
+  "rows": [
+    {
+      "slug": "fixture-peer-com",
+      "url": "https://fixture-peer.com",
+      "role": "peer",
+      "why": "the buyer has already been shown pages like this"
+    },
+    {
+      "slug": "fixture-ceiling-com",
+      "url": "https://fixture-ceiling.com",
+      "role": "ceiling",
+      "why": ""
+    }
+  ],
+  "client": "Fixture",
+  "dissections": "diss"
+}

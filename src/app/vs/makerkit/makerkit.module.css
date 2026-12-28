@@ -1,0 +1,148 @@
+/* Route-local styling for the MakerKit comparison. Colors come from the token
+   block in globals.css. */
+
+.addresses {
+  display: grid;
+}
+
+.site,
+.app {
+  overflow: hidden;
+  border-radius: 1.25rem;
+}
+
+.site {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  box-shadow: 0 30px 70px rgba(18, 32, 30, 0.14);
+}
+
+.address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  border-bottom: 1px solid var(--line);
+  padding: 1rem 1.3rem;
+}
+
+.address span {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.address b {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--signal) 12%, var(--paper));
+  padding: 0.3rem 0.75rem;
+  color: var(--signal-strong);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.addresses ul {
+  padding: 0.5rem 1.3rem 1.1rem;
+}
+
+.addresses li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  font-size: 0.9rem;
+}
+
+.addresses li span {
+  margin-left: auto;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+.addresses code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.site i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 999px;
+  background: var(--mint);
+}
+
+.site i svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  stroke-width: 3;
+}
+
+/* The button joins the two cards, the way it joins the two addresses. */
+.login {
+  z-index: 1;
+  justify-self: center;
+  margin-block: -0.85rem;
+}
+
+.login b {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  background: var(--signal);
+  box-shadow: 0 0 0 5px var(--canvas);
+  padding: 0.65rem 1.2rem;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.login svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.app {
+  background: var(--night);
+  color: var(--paper);
+}
+
+.app .address {
+  border-color: rgba(255, 255, 255, 0.14);
+  padding-top: 1.5rem;
+}
+
+.app .address b {
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.app li span {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.audit {
+  display: grid;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.audit > code {
+  justify-self: start;
+  border-radius: 0.8rem;
+  background: var(--night);
+  padding: 0.8rem 1.1rem;
+  color: var(--mint);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85rem;
+}
+
+.audit > code::before {
+  color: rgba(255, 255, 255, 0.55);
+  content: "$ ";
+}

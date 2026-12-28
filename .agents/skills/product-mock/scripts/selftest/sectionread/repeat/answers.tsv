@@ -1,0 +1,5 @@
+reader: fresh agent, no context
+01	A person checks every figure the AI reads.
+02	Each figure is read by AI then checked by a person.
+03	It reads six kinds of tax form.
+pair	01	02	both say a person checks what the AI read

@@ -1,0 +1,127 @@
+{
+  "pageHeight": 12328,
+  "linkCount": 10,
+  "chosen": {
+    "tag": "footer",
+    "cls": "relative h-auto min-h-svh overflow-hidde",
+    "byFallback": false,
+    "fromBottom": 0,
+    "candidates": 1
+  },
+  "footer": {
+    "height": 1000,
+    "share": 8.1,
+    "width": 1440,
+    "widthShare": 1
+  },
+  "wordmark": {
+    "inFooter": {
+      "px": 16,
+      "text": "Don't miss out on future updates.",
+      "family": "aktiv-grotesk",
+      "weight": "500",
+      "em": 0
+    },
+    "biggestHeadingOnPage": {
+      "px": 31,
+      "text": "Ship."
+    },
+    "ratio": 0.52
+  },
+  "columns": {
+    "count": 3,
+    "looseLinks": 0,
+    "widths": [
+      216,
+      332
+    ],
+    "sameWidth": false,
+    "detail": [
+      {
+        "items": 5,
+        "width": 216,
+        "x": 612,
+        "gaps": [
+          11,
+          11,
+          11,
+          11
+        ],
+        "medianGap": 11,
+        "heading": null
+      },
+      {
+        "items": 3,
+        "width": 332,
+        "x": 1076,
+        "gaps": [
+          3,
+          3
+        ],
+        "medianGap": 3,
+        "heading": null
+      },
+      {
+        "items": 2,
+        "width": 332,
+        "x": 1076,
+        "gaps": [
+          3
+        ],
+        "medianGap": 3,
+        "heading": null
+      }
+    ],
+    "track": {
+      "display": "block",
+      "cols": "none",
+      "gap": "normal"
+    }
+  },
+  "rhythm": {
+    "medianGaps": [
+      11,
+      3,
+      3
+    ]
+  },
+  "ground": {
+    "body": "rgb(20, 19, 20)",
+    "footer": "rgb(20, 19, 20)",
+    "changes": false
+  },
+  "legal": {
+    "text": "Good Fella Studio GmbH.",
+    "px": 16,
+    "ownBorder": false,
+    "ownGround": false,
+    "widthShare": 0.96
+  },
+  "images": [
+    {
+      "tag": "svg",
+      "box": "11\u00d711",
+      "ratio": 1,
+      "share": 0.01,
+      "objectFit": "fill",
+      "role": "mark"
+    },
+    {
+      "tag": "svg",
+      "box": "1376\u00d7250",
+      "ratio": 5.5,
+      "share": 0.96,
+      "objectFit": "fill",
+      "role": "band"
+    }
+  ],
+  "types": [
+    "8\u00d7 aktiv-grotesk 16px w400 0em \u2014 \"contact@good-fella.com\"",
+    "6\u00d7 geistMono 14px w400 -0.02em \u2014 \"Accepting Projects.\nJoin the\"",
+    "5\u00d7 geistMono 16px w400 -0.02em \u2014 \"Home\"",
+    "1\u00d7 aktiv-grotesk 16px w500 0em \u2014 \"Don't miss out on future upd\"",
+    "1\u00d7 geistMono 14px w500 0em \u2014 \"Subscribe\"",
+    "1\u00d7 aktiv-grotesk 14px w400 0em \u2014 \"Unsubscribe anytime.\""
+  ],
+  "_url": "https://good-fella.com/"
+}

@@ -36,10 +36,19 @@ done/active, `tint` for the surface behind it, `FAINT` for not-yet. Vary the
 accent across the set so the page feels colourful without any single card being
 busy. Roughly 80% neutral, 20% accent.
 
-Typography is deliberately not in the contract: the visuals set no
-`font-family` and inherit the host page's typeface. Sizes are fixed by the
-system — plate title 15px/600, row title 12.5px/600, body 12–13.5px, meta
+Typography inherits the host page's **typeface** — the visuals set no
+`font-family`. The sizes below are the kit's *default* interface scale, not a
+universal law:
+
+plate title 15px/600, row title 12.5px/600, body 12–13.5px, meta
 10.5–11.5px/500–600, stat 20–24px/700–800 with `tabular-nums`.
+
+**Check them against the client's page before using them.** A brand whose page
+runs 60px display type and a brand whose page tops out at 24px should not get
+the same plate scale — the object will read as imported from another product.
+If the page's scale differs, put the client's scale in `brand.ts` under `type`
+and use that. Only the *relationships* are fixed: title heavier than row title,
+meta smallest, numbers tabular.
 
 For a filled-in example, read `examples/brand.ts`.
 

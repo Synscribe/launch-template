@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halftone reveal ground — interactive-grounds component</title>
+<style>
+  /* =========================================================================
+     HALFTONE REVEAL GROUND  ·  interactive-grounds component #1
+     A neutral paper ground that HIDES a colour gradient. A halftone of dots
+     reveals the colour (1) under the cursor and (2) in slow ripples that spawn
+     on their own. Neutral at rest — the colour is earned by interaction.
+
+     TO ADOPT FOR A BRAND, edit only CONFIG below:
+       • GRAD    — the hidden colour gradient (left→right). Use the brand's
+                   warm + cool accents; keep it EVENLY saturated (a pale middle
+                   makes the reveal fade there). This is the ONE brand swap.
+       • GROUND  — the neutral paper colours (near-bg, slightly darker edge).
+       • the numbers — baked from Solder's locked pick. Append ?tune to the URL
+                   to bring up sliders, dial to the brand, then paste the values
+                   back here. Ranges below each slider.
+
+     Drop-in: copy <div class="bg-grad">, <canvas id="halftone">, the .bg-grad
+     + #halftone CSS, and the whole <script>. Put them at the top of the page
+     root; everything else here is just demo scaffolding.
+     Respects prefers-reduced-motion (ripples + cursor animation stop; a static
+     neutral ground remains). Pointer-events:none, so it never blocks the page.
+     ========================================================================= */
+  :root { --ink:#171717; --ink-2:#6b675f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f4f2ee; color:var(--ink);
+         font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif; }
+  .page-root { min-height:100vh; position:relative; }
+
+  /* --- the component's two layers --- */
+  .bg-grad { position:fixed; inset:0; z-index:0; pointer-events:none;
+    background: radial-gradient(85% 75% at 50% 32%, #f7f5f0, #ebe8e1); }
+  #halftone { position:fixed; inset:0; width:100vw; height:100vh; z-index:1; pointer-events:none; }
+
+  /* --- demo scaffolding only (replace with the real page) --- */
+  .wrap { max-width:1100px; margin:0 auto; padding:0 24px; position:relative; z-index:2; }
+  .nav { display:flex; align-items:center; height:72px; font-size:18px; letter-spacing:-.02em; }
+  .hero { padding:96px 0; max-width:620px; }
+  .hero h1 { font-size:58px; line-height:1.04; font-weight:300; letter-spacing:-.03em; margin:0 0 20px; }
+  .hero p { font-size:19px; line-height:1.5; color:var(--ink-2); font-weight:300; margin:0; max-width:34ch; }
+  .hint { margin-top:28px; font-family:ui-monospace,monospace; font-size:11px; color:var(--ink-2); opacity:.7; }
+
+  #panel { position:fixed; top:84px; right:16px; z-index:50; width:230px; display:none;
+    background:rgba(255,255,255,.96); border:1px solid #e3e1db; border-radius:12px; padding:14px;
+    box-shadow:0 18px 40px -18px rgba(20,18,12,.3); font-family:ui-monospace,monospace; font-size:11px; color:var(--ink-2); backdrop-filter:blur(4px); }
+  #panel.on { display:block; }
+  #panel h4 { margin:0 0 10px; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink); }
+  #panel label { margin:9px 0 3px; display:flex; justify-content:space-between; } #panel label b { color:#b4430f; font-weight:500; }
+  #panel input[type=range]{ width:100%; accent-color:#b4430f; }
+  @media(max-width:880px){ #panel{display:none !important;} }
+</style>
+</head>
+<body>
+<div class="page-root">
+  <div class="bg-grad" aria-hidden="true"></div>
+  <canvas id="halftone" aria-hidden="true"></canvas>
+
+  <div class="wrap">
+    <nav class="nav">Brandmark</nav>
+    <section class="hero">
+      <h1>A headline sits in clean space up top.</h1>
+      <p>The ground stays neutral until you touch it — then the colour is revealed in halftone, under the cursor and in slow self-running ripples.</p>
+      <p class="hint">move your cursor · append ?tune to adjust</p>
+    </section>
+  </div>
+</div>
+
+<div id="panel">
+  <h4>halftone</h4>
+  <label>gap <b id="vgap"></b></label><input type="range" id="gap"  min="4"  max="30" step="1">
+  <label>dot size <b id="vdot"></b></label><input type="range" id="dot" min="0.4" max="3" step="0.1">
+  <label>soft (blur) <b id="vsoft"></b></label><input type="range" id="soft" min="0" max="10" step="0.5">
+  <label>reveal radius <b id="vsig"></b></label><input type="range" id="sig" min="60" max="420" step="10">
+  <label>reveal strength <b id="vrev"></b></label><input type="range" id="rev" min="0.05" max="1" step="0.05">
+  <label>ambient <b id="vbase"></b></label><input type="range" id="base" min="0" max="0.5" step="0.02">
+  <label>ripple <b id="vwave"></b></label><input type="range" id="wave" min="0" max="1" step="0.05">
+  <label>tone <b id="vcop"></b></label><input type="range" id="cop" min="0.2" max="1.4" step="0.05">
+</div>
+
+<script>
+(function(){
+  /* ===================== CONFIG — the only brand knobs ===================== */
+  var CONFIG = {
+    // locked values from Solder's pick; ?tune to re-dial for a new brand
+    gap:6, dot:2.0, soft:1.5, sig:190 /*reveal radius*/, rev:0.55 /*reveal strength*/,
+    base:0.03 /*ambient*/, wave:0.75 /*ripple*/, tone:0.45 /*colour strength*/,
+    // the hidden gradient — the ONE brand swap. Evenly saturated, warm→cool.
+    GRAD: [ [0.00,'#cf5f2e'], [0.50,'#cf7a86'], [1.00,'#6f86c4'] ],
+    // ripple motion
+    RSPEED:0.07, RWIDTH:48, RLIFE:9000, RINTERVAL:1700
+  };
+  /* ======================================================================== */
+
+  var cv=document.getElementById('halftone'); if(!cv) return;
+  var ctx=cv.getContext('2d'); var DPR=Math.min(2,window.devicePixelRatio||1);
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var P={ gap:CONFIG.gap, dot:CONFIG.dot, sig:CONFIG.sig, rev:CONFIG.rev, base:CONFIG.base, tone:CONFIG.tone, soft:CONFIG.soft, wave:CONFIG.wave };
+  var W,H, mx=null,my=null, hasMouse=false;
+  var ripples=[], lastSpawn=0, RSPEED=CONFIG.RSPEED, RWIDTH=CONFIG.RWIDTH, RLIFE=CONFIG.RLIFE, RINTERVAL=CONFIG.RINTERVAL;
+
+  /* offscreen gradient → sampled per cell so the reveal borrows the local colour */
+  var off=document.createElement('canvas'), octx=off.getContext('2d'), data=null;
+  function buildSample(){
+    if(!W) return;
+    off.width=W; off.height=H;
+    var gr=octx.createLinearGradient(0,0,W,0);
+    for(var i=0;i<CONFIG.GRAD.length;i++) gr.addColorStop(CONFIG.GRAD[i][0], CONFIG.GRAD[i][1]);
+    octx.fillStyle=gr; octx.fillRect(0,0,W,H);
+    try{ data=octx.getImageData(0,0,W,H).data; }catch(e){ data=null; }
+  }
+  function samp(x,y){ if(!data) return [150,142,132]; var xi=x<0?0:(x>=W?W-1:x|0), yi=y<0?0:(y>=H?H-1:y|0); var i=(yi*W+xi)*4; return [data[i],data[i+1],data[i+2]]; }
+
+  function size(){ W=innerWidth; H=innerHeight; cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR); ctx.setTransform(DPR,0,0,DPR,0,0); if(mx==null){mx=W*0.3;my=H*0.5;} buildSample(); }
+  addEventListener('mousemove',function(e){ mx=e.clientX; my=e.clientY; hasMouse=true; },{passive:true});
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    var t=performance.now();
+    var tx=hasMouse?mx:W*0.3, ty=hasMouse?my:H*0.5;
+    var g=P.gap, s2=2*P.sig*P.sig;
+    if(!reduce && P.wave>0){
+      if(t-lastSpawn > RINTERVAL){ ripples.push({x:Math.random()*W, y:Math.random()*H, s:t}); lastSpawn=t; }
+      for(var ri=ripples.length-1;ri>=0;ri--){ if(t-ripples[ri].s > RLIFE) ripples.splice(ri,1); }
+    }
+    for(var y=0;y<=H;y+=g){ for(var x=0;x<=W;x+=g){
+      var dc=Math.hypot(x-tx,y-ty); var rv=Math.exp(-(dc*dc)/s2);
+      var rp=0;
+      if(!reduce && P.wave>0){
+        for(var k2=0;k2<ripples.length;k2++){ var R=ripples[k2]; var age=t-R.s; var band=Math.hypot(x-R.x,y-R.y)-age*RSPEED;
+          var fd=1-age/RLIFE; if(fd<0)fd=0; rp+=Math.exp(-(band*band)/(2*RWIDTH*RWIDTH))*fd; }
+        rp=P.wave*(rp>1?1:rp);
+      }
+      var it=P.base+rv+rp; if(it>1)it=1; if(it<0.02)continue;
+      var side=0.6+it*(P.dot*2.2);
+      var a=(0.04+it*P.rev)*P.tone; if(a>0.95)a=0.95;
+      var c=samp(x,y);
+      ctx.fillStyle='rgba('+c[0]+','+c[1]+','+c[2]+','+a.toFixed(3)+')';
+      ctx.fillRect(x-side/2, y-side/2, side, side);
+    }}
+    if(!reduce) requestAnimationFrame(draw);
+  }
+  addEventListener('resize',size);
+  function applySoft(){ cv.style.filter = P.soft>0 ? 'blur('+P.soft+'px)' : 'none'; }
+  size(); applySoft(); draw();
+  if(reduce){ draw(); }  /* one static frame when motion is reduced */
+
+  /* tuning panel — only when ?tune is in the URL */
+  if(/[?&]tune\b/.test(location.search)){
+    var panel=document.getElementById('panel'); panel.classList.add('on');
+    function bind(id,key,fmt,fx){ var el=document.getElementById(id),out=document.getElementById('v'+id); if(!el)return;
+      el.value=P[key]; out.textContent=fmt(P[key]);
+      el.addEventListener('input',function(){ P[key]=parseFloat(el.value); out.textContent=fmt(P[key]); if(fx)fx(); if(reduce)draw(); }); }
+    var n2=function(v){return (+v).toFixed(2);}, i0=function(v){return (v|0)+'';};
+    bind('gap','gap',i0); bind('dot','dot',n2); bind('soft','soft',n2,applySoft); bind('sig','sig',i0); bind('rev','rev',n2); bind('base','base',n2); bind('wave','wave',n2); bind('cop','tone',n2);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+{
+  "pageHeight": 16421,
+  "linkCount": 9,
+  "chosen": {
+    "tag": "footer",
+    "cls": "h15bdsaq h154fjl1 lhkkdla h1co486y hr18n",
+    "byFallback": false,
+    "fromBottom": 32,
+    "candidates": 1
+  },
+  "footer": {
+    "height": 701,
+    "share": 4.3,
+    "width": 1376,
+    "widthShare": 0.96
+  },
+  "wordmark": {
+    "inFooter": {
+      "px": 48,
+      "text": "Healthcare that doesn't",
+      "family": "soehne",
+      "weight": "400",
+      "em": -0.03
+    },
+    "biggestHeadingOnPage": {
+      "px": 96,
+      "text": "The Arlo Advantage"
+    },
+    "ratio": 0.5
+  },
+  "columns": {
+    "count": 0,
+    "looseLinks": 9,
+    "widths": [],
+    "sameWidth": false,
+    "detail": [],
+    "track": null
+  },
+  "rhythm": {
+    "medianGaps": []
+  },
+  "ground": {
+    "body": "rgb(251, 250, 246)",
+    "footer": "rgb(255, 255, 255)",
+    "changes": true
+  },
+  "legal": {
+    "text": "ALL RIGHTS RESERVED.\u00a9 2026 RAILWAY HEALTH INC DBA ARLO.",
+    "px": 12,
+    "ownBorder": false,
+    "ownGround": false,
+    "widthShare": 0.19
+  },
+  "images": [
+    {
+      "tag": "img",
+      "box": "48\u00d748",
+      "ratio": 1,
+      "share": 0.03,
+      "objectFit": "cover",
+      "role": "mark"
+    },
+    {
+      "tag": "img",
+      "box": "48\u00d748",
+      "ratio": 1,
+      "share": 0.03,
+      "objectFit": "cover",
+      "role": "mark"
+    },
+    {
+      "tag": "img",
+      "box": "48\u00d748",
+      "ratio": 1,
+      "share": 0.03,
+      "objectFit": "cover",
+      "role": "mark"
+    },
+    {
+      "tag": "svg",
+      "box": "8\u00d78",
+      "ratio": 1,
+      "share": 0.01,
+      "objectFit": "fill",
+      "role": "link/logo"
+    },
+    {
+      "tag": "svg",
+      "box": "8\u00d78",
+      "ratio": 1,
+      "share": 0.01,
+      "objectFit": "fill",
+      "role": "link/logo"
+    },
+    {
+      "tag": "svg",
+      "box": "8\u00d78",
+      "ratio": 1,
+      "share": 0.01,
+      "objectFit": "fill",
+      "role": "link/logo"
+    },
+    {
+      "tag": "svg",
+      "box": "8\u00d78",
+      "ratio": 1,
+      "share": 0.01,
+      "objectFit": "fill",
+      "role": "link/logo"
+    },
+    {
+      "tag": "svg",
+      "box": "8\u00d78",
+      "ratio": 1,
+      "share": 0.01,
+      "objectFit": "fill",
+      "role": "link/logo"
+    },
+    {
+      "tag": "svg",
+      "box": "8\u00d78",
+      "ratio": 1,
+      "share": 0.01,
+      "objectFit": "fill",
+      "role": "link/logo"
+    },
+    {
+      "tag": "svg",
+      "box": "8\u00d78",
+      "ratio": 1,
+      "share": 0.01,
+      "objectFit": "fill",
+      "role": "link/logo"
+    },
+    {
+      "tag": "svg",
+      "box": "8\u00d78",
+      "ratio": 1,
+      "share": 0.01,
+      "objectFit": "fill",
+      "role": "link/logo"
+    },
+    {
+      "tag": "svg",
+      "box": "8\u00d78",
+      "ratio": 1,
+      "share": 0.01,
+      "objectFit": "fill",
+      "role": "link/logo"
+    },
+    {
+      "tag": "svg",
+      "box": "8\u00d78",
+      "ratio": 1,
+      "share": 0.01,
+      "objectFit": "fill",
+      "role": "link/logo"
+    },
+    {
+      "tag": "svg",
+      "box": "8\u00d78",
+      "ratio": 1,
+      "share": 0.01,
+      "objectFit": "fill",
+      "role": "link/logo"
+    },
+    {
+      "tag": "svg",
+      "box": "8\u00d78",
+      "ratio": 1,
+      "share": 0.01,
+      "objectFit": "fill",
+      "role": "link/logo"
+    },
+    {
+      "tag": "svg",
+      "box": "761\u00d7304",
+      "ratio": 2.5,
+      "share": 0.53,
+      "objectFit": "fill",
+      "role": "link/logo"
+    },
+    {
+      "tag": "svg",
+      "box": "32\u00d732",
+      "ratio": 1,
+      "share": 0.02,
+      "objectFit": "fill",
+      "role": "link/logo"
+    },
+    {
+      "tag": "svg",
+      "box": "32\u00d732",
+      "ratio": 1,
+      "share": 0.02,
+      "objectFit": "fill",
+      "role": "link/logo"
+    }
+  ],
+  "types": [
+    "6\u00d7 soehne 16px w400 -0.03em \u2014 \"For Brokers\"",
+    "2\u00d7 soehne 48px w400 -0.03em \u2014 \"Healthcare that doesn't\"",
+    "1\u00d7 soehne 12px w400 0.1em \u2014 \"ALL RIGHTS RESERVED. \u00a9 2026 \""
+  ],
+  "_url": "https://www.joinarlo.com/"
+}

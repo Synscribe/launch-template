@@ -1,0 +1,247 @@
+{
+  "url": "https://pools.capital/",
+  "pageWidth": 1440,
+  "height": 19198,
+  "ground": "rgb(246, 245, 241)",
+  "h1": "Private capital, run as one system.",
+  "face": "Season Serif",
+  "sections": [
+    {
+      "i": 0,
+      "y": 0,
+      "h": 1000,
+      "colsMax": 3,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.558,
+      "measure": null,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 2,
+      "heads": 1,
+      "display": 104,
+      "density": 12,
+      "sig": "c1Cm2"
+    },
+    {
+      "i": 1,
+      "y": 1000,
+      "h": 195,
+      "colsMax": 1,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.5,
+      "measure": null,
+      "rep": 6,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 0,
+      "display": 13,
+      "density": 29,
+      "sig": "c1Cr6+h"
+    },
+    {
+      "i": 3,
+      "y": 7995,
+      "h": 1763,
+      "colsMax": 9,
+      "colsMedian": 3,
+      "align": "C",
+      "com": 0.478,
+      "measure": 40,
+      "rep": 4,
+      "repAxis": "v",
+      "media": 8,
+      "heads": 5,
+      "display": 28,
+      "density": 60,
+      "sig": "c3Cr4vm3+"
+    },
+    {
+      "i": 4,
+      "y": 9758,
+      "h": 1253,
+      "colsMax": 4,
+      "colsMedian": 3,
+      "align": "C",
+      "com": 0.467,
+      "measure": 44,
+      "rep": 4,
+      "repAxis": "h",
+      "media": 9,
+      "heads": 5,
+      "display": 24,
+      "density": 34,
+      "sig": "c3Cr4hm3+"
+    },
+    {
+      "i": 5,
+      "y": 11011,
+      "h": 993,
+      "colsMax": 21,
+      "colsMedian": 18,
+      "align": "R",
+      "com": 0.661,
+      "measure": null,
+      "rep": 10,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 3,
+      "display": 16,
+      "density": 26,
+      "sig": "c18Rr6+h"
+    },
+    {
+      "i": 6,
+      "y": 12004,
+      "h": 905,
+      "colsMax": 1,
+      "colsMedian": 1,
+      "align": "R",
+      "com": 0.686,
+      "measure": null,
+      "rep": 4,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 1,
+      "display": 32,
+      "density": 34,
+      "sig": "c1Rr4v"
+    },
+    {
+      "i": 7,
+      "y": 12909,
+      "h": 631,
+      "colsMax": 2,
+      "colsMedian": 2,
+      "align": "R",
+      "com": 0.726,
+      "measure": null,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 0,
+      "heads": 1,
+      "display": 115,
+      "density": 16,
+      "sig": "c2R"
+    },
+    {
+      "i": 8,
+      "y": 13540,
+      "h": 1540,
+      "colsMax": 3,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.572,
+      "measure": 49,
+      "rep": 3,
+      "repAxis": "v",
+      "media": 2,
+      "heads": 0,
+      "display": 187,
+      "density": 47,
+      "sig": "c2Cr3vm2"
+    },
+    {
+      "i": 9,
+      "y": 15080,
+      "h": 1171,
+      "colsMax": 5,
+      "colsMedian": 4,
+      "align": "C",
+      "com": 0.505,
+      "measure": 29,
+      "rep": 5,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 10,
+      "display": 17,
+      "density": 76,
+      "sig": "c4Cr5h"
+    },
+    {
+      "i": 10,
+      "y": 16251,
+      "h": 1098,
+      "colsMax": 1,
+      "colsMedian": 1,
+      "align": "R",
+      "com": 0.634,
+      "measure": 70,
+      "rep": 7,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 9,
+      "display": 25,
+      "density": 45,
+      "sig": "c1Rr6+v"
+    },
+    {
+      "i": 12,
+      "y": 18230,
+      "h": 968,
+      "colsMax": 5,
+      "colsMedian": 4,
+      "align": "C",
+      "com": 0.471,
+      "measure": 49,
+      "rep": 8,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 0,
+      "display": 21,
+      "density": 65,
+      "sig": "c4Cr6+v"
+    }
+  ],
+  "signatures": [
+    [
+      "c1Cm2",
+      1
+    ],
+    [
+      "c1Cr6+h",
+      1
+    ],
+    [
+      "c3Cr4vm3+",
+      1
+    ],
+    [
+      "c3Cr4hm3+",
+      1
+    ],
+    [
+      "c18Rr6+h",
+      1
+    ],
+    [
+      "c1Rr4v",
+      1
+    ],
+    [
+      "c2R",
+      1
+    ],
+    [
+      "c2Cr3vm2",
+      1
+    ],
+    [
+      "c4Cr5h",
+      1
+    ],
+    [
+      "c1Rr6+v",
+      1
+    ],
+    [
+      "c4Cr6+v",
+      1
+    ]
+  ],
+  "distinctSkeletons": 11,
+  "dominantShare": 0.09,
+  "sigSequence": "c1Cm2 c1Cr6+h c3Cr4vm3+ c3Cr4hm3+ c18Rr6+h c1Rr4v c2R c2Cr3vm2 c4Cr5h c1Rr6+v c4Cr6+v",
+  "columnProfile": "113318122414"
+}

@@ -1,0 +1,32 @@
+/* READING-SPOTLIGHT — design.joinvoy.com's principles list.
+   A bell that peaks at 1.000 for the row sitting near viewport 390-450px and
+   falls to a FLOOR of 0.700 — never lower. The index numerals stay at full
+   opacity throughout, which is what stops it reading as a loading state: the
+   structure is always legible, only the prose dims.
+
+   Contrast with word-corridor's 0.22 floor: that text sits on an illustration
+   and may disappear into it. This is a list on a plain ground, so 0.7 is as
+   far as it can fall before it looks broken. The floor is set by the GROUND,
+   not by preference. */
+.reading-spotlight {
+  /* The part owns its row spacing. A host-level `gap` does NOT reach these
+     rows — the builder replaces the host's children with one wrapper, so a gap
+     set on the host applies to that wrapper alone. A first build left spacing
+     to the host, got a 225px list for six rows, and the floor never engaged. */
+  display: flex; flex-direction: column; gap: var(--row-gap, 30px);
+  --floor: .7;
+  --peak-top: 390px;    /* viewport band where a row reads as "current" */
+  --peak-bottom: 450px;
+  /* Falloff must be SHORTER than the list is tall, or no row is ever far
+     enough from the peak to reach the floor and the whole mechanism is
+     invisible. A first build used 420px on a 400px-tall list and measured a
+     floor of 0.933 instead of 0.700 — the bell was wider than its own list.
+     Rule of thumb: about two row pitches. */
+  --falloff: 150px;
+}
+.reading-spotlight__row { display: flex; gap: 18px; align-items: baseline; }
+.reading-spotlight__i {
+  opacity: 1;           /* deliberately NOT dimmed — the index is the structure */
+  flex: none; font-variant-numeric: tabular-nums;
+}
+.reading-spotlight__t { opacity: var(--o, var(--floor)); transition: opacity .1s linear; }

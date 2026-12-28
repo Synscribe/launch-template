@@ -1,0 +1,91 @@
+<!doctype html><html><head><meta charset='utf-8'><style>:root{--ground:#f2f1e9;--ground-2:#faf9f2;--ink:#2c2623;--ink-2:#6e675c;
+--line:#dbd9c9;--accent:#8d4a22;--sans:system-ui,sans-serif;--display:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:var(--ground)}
+.fl-slot{display:inline-block;vertical-align:middle;
+width:calc(var(--slot-w,24)*1px);height:calc(var(--slot-h,24)*1px);
+background:color-mix(in srgb,var(--ink) 12%,transparent);border-radius:4px;font-size:0;color:transparent}</style></head><body><!-- cloned from https://vansita.design/ · 1440x662
+     Everything client-specific is a variable:
+       Peekshifts  the company name  (6 occurrence(s))
+           an image slot      (0 img, 0 background)
+       var(--ground|--ground-2|--ink|--ink-2|--line|--accent|--sans)
+     Fill them from the project's design guide. A literal hex or a logo file
+     left in here is the reference's brand shipping into the next build. -->
+<style>
+#fl-vansita-design :where(*), #fl-vansita-design:where(*) { box-sizing: border-box; }
+#fl-vansita-design :where(a), #fl-vansita-design:where(a) { color: inherit; text-decoration: none; }
+#fl-vansita-design :where(a:focus-visible), #fl-vansita-design:where(a:focus-visible) { outline: var(--ink-2) solid 2px; outline-offset: 6px; }
+#fl-vansita-design :where(body *), #fl-vansita-design:where(body *) { scrollbar-width: none !important; scrollbar-gutter: auto !important; }
+#fl-vansita-design { --portfolio-max: 1456px; --portfolio-gutter: max(28px,5vw); --serif: "PS Times Regular","Times New Roman",serif; }
+@media (max-width: 809.98px) {#fl-vansita-design { --portfolio-gutter: 20px; }
+}
+#fl-vansita-design :where(.personal-footer), #fl-vansita-design:where(.personal-footer) { --about-serif: 'PS Times Regular','Times New Roman',serif; --about-sans: Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; box-sizing: border-box; color: var(--ink); }
+#fl-vansita-design :where(.personal-footer), #fl-vansita-design:where(.personal-footer) { --footer-wash-height: calc(min(170px,9.5625vw) + 6px); position: relative; height: clamp(550px, 46vw, 720px); background-color: var(--ground); background-image: linear-gradient(180deg,var(--ink-2) calc(100% - var(--footer-wash-height)),var(--ink-2) calc(100% - var(--footer-wash-height) * .45),var(--ground) 100%); background-size: 100% 100%; background-position: center bottom; background-repeat: no-repeat; touch-action: pan-y; }
+#fl-vansita-design :where(.footer-paper), #fl-vansita-design:where(.footer-paper) { position: absolute; inset: 0px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 74px 5vw 6px; }
+#fl-vansita-design :where(.footer-contact), #fl-vansita-design:where(.footer-contact) { text-align: center; }
+#fl-vansita-design :where(.footer-contact h2), #fl-vansita-design:where(.footer-contact h2) { font: 350 clamp(42px,4.5vw,62px)/1.1 var(--about-serif); letter-spacing: -1px; margin: 0px 0px 25px; }
+#fl-vansita-design :where(.footer-contact__actions), #fl-vansita-design:where(.footer-contact__actions) { display: flex; justify-content: center; gap: 12px; }
+#fl-vansita-design :where(.footer-contact__actions a), #fl-vansita-design:where(.footer-contact__actions a) { display: grid; place-items: center; min-width: 132px; padding: 13px 25px; border-radius: 99px; font: 400 15px/1.3 var(--about-sans); transition: transform 180ms, background 180ms; }
+#fl-vansita-design :where(.footer-contact__primary), #fl-vansita-design:where(.footer-contact__primary) { background: var(--ink); color: var(--ink-2); }
+#fl-vansita-design :where(.footer-contact__secondary), #fl-vansita-design:where(.footer-contact__secondary) { background: color-mix(in srgb, var(--ink-2) 60%, transparent); border: 1px solid var(--line); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {#fl-vansita-design :where(.footer-contact__actions a:hover), #fl-vansita-design:where(.footer-contact__actions a:hover) { transform: translateY(-2px); }
+}
+#fl-vansita-design :where(.footer-contact__primary:hover), #fl-vansita-design:where(.footer-contact__primary:hover) { background: var(--ink); }
+#fl-vansita-design :where(.footer-contact__secondary:hover), #fl-vansita-design:where(.footer-contact__secondary:hover) { background: var(--ink-2); }
+#fl-vansita-design :where(.footer-contact__actions a:focus-visible), #fl-vansita-design:where(.footer-contact__actions a:focus-visible) { outline: var(--ink-2) solid 2px; outline-offset: 5px; }
+#fl-vansita-design :where(.footer-name), #fl-vansita-design:where(.footer-name) { display: block; width: 100%; max-width: 1600px; height: auto; overflow: visible; user-select: none; font: 350 400px/1 var(--about-serif); letter-spacing: -0.025em; }
+#fl-vansita-design :where(.footer-name__faint), #fl-vansita-design:where(.footer-name__faint) { fill: var(--ground); filter: drop-shadow(color-mix(in srgb, var(--line) 33%, transparent) 0px -0.5px 0.3px) drop-shadow(var(--ink-2) 0px 0.8px 0.4px); }
+#fl-vansita-design :where(.footer-name__pressed), #fl-vansita-design:where(.footer-name__pressed) { fill: var(--line); opacity: 0; }
+@media (min-width: 1700px) {#fl-vansita-design :where(.personal-footer), #fl-vansita-design:where(.personal-footer) { height: 720px; }
+}
+@media (max-width: 650px) {#fl-vansita-design :where(.personal-footer), #fl-vansita-design:where(.personal-footer) { --footer-wash-height: calc((100vw - 28px) * .10625 + 9px); height: 410px; }
+#fl-vansita-design :where(.footer-paper), #fl-vansita-design:where(.footer-paper) { padding: 66px 14px 9px; }
+#fl-vansita-design :where(.footer-contact h2), #fl-vansita-design:where(.footer-contact h2) { font-size: 44px; }
+#fl-vansita-design :where(.footer-contact__actions a), #fl-vansita-design:where(.footer-contact__actions a) { min-width: 126px; padding: 12px 22px; }
+}
+@media (max-width: 360px) {#fl-vansita-design :where(.personal-footer), #fl-vansita-design:where(.personal-footer) { height: 390px; }
+}
+@media (prefers-reduced-motion: reduce) {#fl-vansita-design :where(.footer-contact__actions a), #fl-vansita-design:where(.footer-contact__actions a) { transition: none; }
+}
+#fl-vansita-design :where(.footer-contact__socials), #fl-vansita-design:where(.footer-contact__socials) { display: flex; justify-content: center; gap: 24px; margin-top: 24px; font: 400 13px/1.4 var(--about-sans); color: var(--ink-2); }
+#fl-vansita-design :where(.footer-contact__socials a), #fl-vansita-design:where(.footer-contact__socials a) { text-decoration: none; transition: color 160ms; }
+#fl-vansita-design :where(.footer-contact__socials a:hover), #fl-vansita-design:where(.footer-contact__socials a:hover) { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+#fl-vansita-design :where(.footer-contact__socials a:focus-visible), #fl-vansita-design:where(.footer-contact__socials a:focus-visible) { outline: var(--ink-2) solid 2px; outline-offset: 5px; border-radius: 2px; }
+#fl-vansita-design :where(:is(.hero-two .actions, .footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button), #fl-vansita-design:where(:is(.hero-two .actions, .footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button) { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid color-mix(in srgb, var(--line) 10%, transparent); border-radius: 60px; font-weight: 400; text-decoration: none; text-shadow: none; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); -webkit-tap-highlight-color: transparent; }
+#fl-vansita-design :where(:is(.hero-two .actions, .footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button--dark), #fl-vansita-design:where(:is(.hero-two .actions, .footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button--dark) { color: var(--ink-2); background: linear-gradient(color-mix(in srgb, var(--line) 10%, transparent), transparent), linear-gradient(var(--ink) 0%, var(--ink) 50%, var(--ink) 100%), linear-gradient(90deg, var(--line), var(--line)); box-shadow: color-mix(in srgb, var(--line) 10%, transparent) 0px 24px 24px, color-mix(in srgb, var(--line) 10%, transparent) 0px 4px 20px, color-mix(in srgb, var(--line) 20%, transparent) 0px 0px 20px inset; backdrop-filter: blur(10px); }
+@media (hover: hover) and (pointer: fine) {#fl-vansita-design :where(:is(.hero-two .actions, .footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button:hover), #fl-vansita-design:where(:is(.hero-two .actions, .footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button:hover) { transform: translateY(-1px); }
+}
+#fl-vansita-design :where(:is(.hero-two .actions, .footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button:active), #fl-vansita-design:where(:is(.hero-two .actions, .footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button:active) { transform: scale(0.97); transition-duration: 100ms; }
+#fl-vansita-design :where(:is(.hero-two .actions, .footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button:focus-visible), #fl-vansita-design:where(:is(.hero-two .actions, .footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button:focus-visible) { outline: var(--ink-2) solid 2px; outline-offset: 5px; }
+#fl-vansita-design :where(:is(.hero-two .actions, .footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button:focus-visible), #fl-vansita-design:where(:is(.hero-two .actions, .footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button:focus-visible) { transform: none; transition: none; }
+@media (prefers-reduced-motion: reduce) {#fl-vansita-design :where(:is(.hero-two .actions, .footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button), #fl-vansita-design:where(:is(.hero-two .actions, .footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button), #fl-vansita-design :where(:is(.hero-two .actions, .footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button:is(:hover, :active)), #fl-vansita-design:where(:is(.hero-two .actions, .footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button:is(:hover, :active)) { transform: none; transition: none; }
+}
+#fl-vansita-design :where(:is(.hero-two .actions, .footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button--outline), #fl-vansita-design:where(:is(.hero-two .actions, .footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button--outline) { color: var(--ink); background: var(--ink-2); border: 1px solid var(--line); box-shadow: color-mix(in srgb, var(--ground) 3%, transparent) 0px 2px 4px; }
+#fl-vansita-design :where(:is(.footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button), #fl-vansita-design:where(:is(.footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button) { min-height: 40px; height: 40px; min-width: 0px; padding: 10px 16px; font: 400 15px / 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: normal; white-space: nowrap; box-sizing: border-box; }
+@media (pointer: coarse) {#fl-vansita-design :where(:is(.footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button), #fl-vansita-design:where(:is(.footer-contact__actions, .playground-more, .creative-menu .contact-actions) a.soft-button) { min-height: 44px; height: 44px; }
+}
+#fl-vansita-design :where(::selection), #fl-vansita-design:where(::selection) { background: color-mix(in srgb, var(--ground) 15%, transparent); color: var(--ink-2); }
+#fl-vansita-design :where(body.home-bubble-experience .footer-contact__actions), #fl-vansita-design:where(body.home-bubble-experience .footer-contact__actions) { align-items: center; }
+#fl-vansita-design :where(body.home-bubble-experience :is(.creative-menu .contact-actions, .footer-contact__actions) a.soft-button--dark), #fl-vansita-design:where(body.home-bubble-experience :is(.creative-menu .contact-actions, .footer-contact__actions) a.soft-button--dark) { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; height: 54px; min-height: 54px; padding: 16px 24px; color: var(--ink-2); font: 400 16px / 20px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: normal; white-space: nowrap; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; background: linear-gradient(var(--ink-2), var(--ink)); box-shadow: color-mix(in srgb, var(--line) 10%, transparent) 0px 7px 14px, color-mix(in srgb, var(--ground) 6%, transparent) 0px 2px 3px, color-mix(in srgb, var(--line) 26%, transparent) 0px 1px 1px inset, color-mix(in srgb, var(--line) 20%, transparent) 0px -2px 2px inset; text-shadow: color-mix(in srgb, var(--line) 12%, transparent) 0px 1px 1px; backdrop-filter: none; filter: brightness(1); transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1), filter 180ms; -webkit-tap-highlight-color: transparent; }
+#fl-vansita-design :where(body.home-bubble-experience .footer-contact__actions a.soft-button--outline), #fl-vansita-design:where(body.home-bubble-experience .footer-contact__actions a.soft-button--outline) { height: 54px; min-height: 54px; padding-inline: 24px; }
+@media (hover: hover) and (pointer: fine) {#fl-vansita-design :where(body.home-bubble-experience :is(.creative-menu .contact-actions, .footer-contact__actions) a.soft-button--dark:hover), #fl-vansita-design:where(body.home-bubble-experience :is(.creative-menu .contact-actions, .footer-contact__actions) a.soft-button--dark:hover) { transform: translateY(-2px); filter: brightness(1.14); }
+}
+#fl-vansita-design :where(body.home-bubble-experience :is(.creative-menu .contact-actions, .footer-contact__actions) a.soft-button--dark:active), #fl-vansita-design:where(body.home-bubble-experience :is(.creative-menu .contact-actions, .footer-contact__actions) a.soft-button--dark:active) { transform: translateY(1px) scale(0.99); }
+#fl-vansita-design :where(body.home-bubble-experience :is(.creative-menu .contact-actions, .footer-contact__actions) a.soft-button--dark:focus-visible), #fl-vansita-design:where(body.home-bubble-experience :is(.creative-menu .contact-actions, .footer-contact__actions) a.soft-button--dark:focus-visible) { outline: var(--ink-2) solid 2px; outline-offset: 5px; transform: none; filter: brightness(1.14); }
+@media (prefers-reduced-motion: reduce) {#fl-vansita-design :where(body.home-bubble-experience :is(.creative-menu .contact-actions, .footer-contact__actions) a.soft-button--dark), #fl-vansita-design:where(body.home-bubble-experience :is(.creative-menu .contact-actions, .footer-contact__actions) a.soft-button--dark) { transition: none; }
+#fl-vansita-design :where(body.home-bubble-experience :is(.creative-menu .contact-actions, .footer-contact__actions) a.soft-button--dark:is(:hover, :active)), #fl-vansita-design:where(body.home-bubble-experience :is(.creative-menu .contact-actions, .footer-contact__actions) a.soft-button--dark:is(:hover, :active)) { transform: none; }
+}
+
+</style>
+<div id="fl-vansita-design" class="fl-clone">
+<footer class="personal-footer" id="contact" aria-label="Peekshifts" data-motion-ready="true" data-footer-state="closing" data-footer-sound-ready="false"><div class="footer-paper">
+<div class="footer-contact">
+ <h2>Let’s talk.</h2>
+ <div class="footer-contact__actions">
+  <a class="footer-contact__primary soft-button soft-button--dark" href="mailto:hello@peekshifts.com">Contact Me</a>
+  <a class="footer-contact__secondary soft-button soft-button--outline" href="/assets/Peekshifts-addanki-resume.pdf" target="_blank" rel="noopener">Resume</a>
+ </div>
+ <nav class="footer-contact__socials" aria-label="Social links"><a href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="#" target="_blank" rel="noopener noreferrer">X</a><a href="#" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+</div>
+<span class="fl-slot" data-slot="wordmark" role="img" aria-label="wordmark" style="--slot-w:1296;--slot-h:275"></span></div></footer>
+</div>
+</body></html>

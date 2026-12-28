@@ -1,0 +1,59 @@
+{
+  "_": "kuote's, as a worked example \u2014 never defaults. One file per route.",
+  "url": "http://127.0.0.1:3000/",
+  "width": 1440,
+  "minSectionHeight": 160,
+  "plan": [
+    {
+      "label": "Hero \u2014 the claim, with one live proof beside it",
+      "relation": "dominant",
+      "shape": "statement leading, the live reading supporting it",
+      "why": "the claim leads; the rows under it are evidence for it, not items to read",
+      "source": "normcph-com.md"
+    },
+    {
+      "label": "The problem \u2014 what the current tool cannot see",
+      "items": 4,
+      "relation": "set",
+      "shape": "four tiles, unequal",
+      "why": "independent symptoms, happening at once, none causing the next",
+      "source": "heron-ai.md"
+    },
+    {
+      "label": "How it works",
+      "items": 3,
+      "relation": "sequence",
+      "shape": "three stages, connected",
+      "why": "each stage genuinely feeds the next",
+      "source": "unitedcarriers-com.md"
+    },
+    {
+      "label": "Proof \u2014 who runs it, and one operator's words",
+      "items": 2,
+      "relation": "set",
+      "shape": "a quiet band",
+      "why": "two unrelated pieces of proof; it sits here because proof may not precede the claim",
+      "source": "teklafabrics-com.md"
+    },
+    {
+      "label": "The two ways in",
+      "items": 2,
+      "relation": "comparison",
+      "shape": "two columns, rows aligned",
+      "why": "the only question here is which of the two",
+      "itemSelector": ".door",
+      "_itemSelector": "the automatic count would find the rows inside each column, not the two columns being compared",
+      "source": "getfernand-com.md"
+    },
+    {
+      "label": "The ask",
+      "items": 0,
+      "relation": "single",
+      "shape": "one line, one button",
+      "why": "a second thing here is a second decision",
+      "source": "none",
+      "sourceWhy": "one line and one button; nothing here was taken from a reference"
+    }
+  ],
+  "_source": "Each row names the dissection record its shape was measured from, and the gate checks the file is on disk. A gallery with no dissections behind it is not a library \u2014 that is how a footer shipped with a 216px wordmark and a 0px link gap. \"none\" is allowed only with a sourceWhy."
+}

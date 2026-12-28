@@ -1,0 +1,140 @@
+{
+  "pageHeight": 6889,
+  "linkCount": 20,
+  "chosen": {
+    "tag": "div",
+    "cls": "shopify-section shopify-section-group-fo",
+    "byFallback": false,
+    "fromBottom": 0,
+    "candidates": 1
+  },
+  "footer": {
+    "height": 648,
+    "share": 9.4,
+    "width": 1440,
+    "widthShare": 1
+  },
+  "wordmark": {
+    "inFooter": {
+      "px": 14,
+      "text": "ANCIENT BATHING MODERN CLEANSING",
+      "family": "Highway Gothic Expanded",
+      "weight": "400",
+      "em": 0.035
+    },
+    "biggestHeadingOnPage": {
+      "px": 24,
+      "text": "THE GIFT OF PLEASURE"
+    },
+    "ratio": 0.58
+  },
+  "columns": {
+    "count": 4,
+    "looseLinks": 1,
+    "widths": [
+      337
+    ],
+    "sameWidth": true,
+    "detail": [
+      {
+        "items": 5,
+        "width": 337,
+        "x": 40,
+        "gaps": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "medianGap": 4,
+        "heading": "SITE INDEX"
+      },
+      {
+        "items": 4,
+        "width": 337,
+        "x": 381,
+        "gaps": [
+          4,
+          4,
+          4
+        ],
+        "medianGap": 4,
+        "heading": "LEGAL"
+      },
+      {
+        "items": 3,
+        "width": 337,
+        "x": 722,
+        "gaps": [
+          4,
+          4
+        ],
+        "medianGap": 4,
+        "heading": "SUPPORT"
+      },
+      {
+        "items": 7,
+        "width": 337,
+        "x": 1063,
+        "gaps": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "medianGap": 4,
+        "heading": "SOCIAL"
+      }
+    ],
+    "track": {
+      "display": "block",
+      "cols": "none",
+      "gap": "normal"
+    }
+  },
+  "rhythm": {
+    "medianGaps": [
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  "ground": {
+    "body": "rgb(255, 255, 255)",
+    "footer": "rgb(255, 255, 255)",
+    "changes": false
+  },
+  "legal": {
+    "text": "ALL RIGHTS RESERVED 39BC",
+    "px": 10,
+    "ownBorder": false,
+    "ownGround": false,
+    "widthShare": 0.94
+  },
+  "images": [
+    {
+      "tag": "img",
+      "box": "340\u00d7118",
+      "ratio": 2.88,
+      "share": 0.24,
+      "objectFit": "contain",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "66\u00d766",
+      "ratio": 1,
+      "share": 0.05,
+      "objectFit": "cover",
+      "role": "mark"
+    }
+  ],
+  "types": [
+    "25\u00d7 Highway Gothic Expanded 10px w400 0.1em \u2014 \"Subscribe\"",
+    "1\u00d7 Highway Gothic Expanded 14px w400 0.035em \u2014 \"ANCIENT BATHING MODERN CLEAN\""
+  ],
+  "_url": "https://39-bc.com/"
+}

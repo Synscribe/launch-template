@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>kuote — brand guideline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --paper:#f3f0e8; --leaf:#fbfaf7; --ink:#4b4139; --ink-2:#5a4743; --ink-3:#74675d;
+  --rule:#e4dfd4; --faint:#b5a99a; --forest:#2a4430; --forest-deep:#1f3324; --forest-tint:#dde3dc;
+  --mark:#ecdcab; --mark-deep:#6b510a;
+  --shadow-raised:0 14px 24px -14px rgba(48,38,26,.42), 0 2px 4px -2px rgba(48,38,26,.26);
+  --shadow-float:0 20px 34px -18px rgba(48,38,26,.48), 0 2px 5px -2px rgba(48,38,26,.32);
+  --container:1016px; --prose:686px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:16px; line-height:1.6; letter-spacing:-0.0117em;
+  font-weight:400;
+}
+.wrap{max-width:var(--container); margin:0 auto; padding:0 24px}
+.prose{max-width:var(--prose)}
+h1,h2,h3{font-weight:400; margin:0}
+h1{font-size:44px; line-height:1.0; letter-spacing:-0.05em}
+h2{font-size:34px; line-height:1.12; letter-spacing:-0.03em}
+h3{font-size:23px; line-height:1.3; letter-spacing:-0.024em; font-weight:500}
+p{margin:0 0 16px}
+.lede{font-size:20px; line-height:1.45; letter-spacing:-0.018em; color:var(--ink-2)}
+.meta{font-size:13.5px; line-height:1.6; letter-spacing:-0.008em; color:var(--ink-3)}
+.eyebrow{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); font-weight:500}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; letter-spacing:0}
+
+header.top{border-bottom:1px solid var(--rule); padding:80px 0 40px; margin-bottom:0}
+section{padding:48px 0; border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0}
+.sec-head{display:flex; gap:16px; align-items:baseline; margin-bottom:24px}
+.sec-n{font-size:13px; color:var(--faint); font-variant-numeric:tabular-nums; min-width:28px}
+
+.grid{display:grid; gap:12px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+.card{background:var(--leaf); border:1px solid var(--rule); border-radius:7px; padding:16px}
+.plate{background:var(--leaf); border-radius:7px; box-shadow:var(--shadow-raised); padding:24px}
+
+.sw{border-radius:7px; overflow:hidden; border:1px solid var(--rule)}
+.sw .chip{height:72px}
+.sw .lab{padding:8px 12px; background:var(--leaf); font-size:12.5px; letter-spacing:-0.008em}
+.sw .lab b{font-weight:500; display:block}
+.sw .lab span{color:var(--ink-3); font-family:ui-monospace,monospace; font-size:11.5px}
+
+table{width:100%; border-collapse:collapse; font-size:13.5px; letter-spacing:-0.008em}
+th,td{text-align:left; padding:9px 12px; border-bottom:1px solid var(--rule); vertical-align:top}
+th{font-weight:500; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3)}
+td.n{font-family:ui-monospace,monospace; font-size:12px; white-space:nowrap; color:var(--ink-2)}
+
+.bar{height:10px; background:var(--rule); border-radius:999px; overflow:hidden; min-width:60px}
+.bar i{display:block; height:100%}
+
+.flag{border-left:2px solid var(--forest); padding:4px 0 4px 14px; margin:16px 0; color:var(--ink-2); font-size:14px}
+.flag b{color:var(--forest); font-weight:500}
+.ok{border-left:2px solid var(--forest); padding:4px 0 4px 14px; margin:16px 0; color:var(--ink-2); font-size:14px}
+.ok b{color:var(--forest); font-weight:500}
+
+.do-dont{display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--rule); border-radius:7px; overflow:hidden}
+@media(max-width:760px){.do-dont{grid-template-columns:1fr}}
+.do-dont>div{padding:16px; font-size:13.5px; letter-spacing:-0.008em}
+.do-dont .d{background:var(--leaf)}
+.do-dont .x{background:var(--paper); border-left:1px solid var(--rule)}
+@media(max-width:760px){.do-dont .x{border-left:0; border-top:1px solid var(--rule)}}
+.do-dont ul{margin:8px 0 0; padding-left:18px} .do-dont li{margin-bottom:6px}
+
+.specimen{background:var(--leaf); border:1px solid var(--rule); border-radius:7px; padding:24px; margin-bottom:12px}
+.rad{display:flex; align-items:center; gap:12px; font-size:13px}
+.rad .box{width:52px; height:40px; background:var(--leaf); border:1px solid var(--faint); flex:0 0 auto}
+.toc{columns:2; column-gap:40px; font-size:14px; letter-spacing:-0.01em}
+@media(max-width:620px){.toc{columns:1}}
+.toc a{display:block; color:var(--ink-2); text-decoration:none; padding:3px 0; border-bottom:1px solid transparent}
+.toc a:hover{color:var(--ink); border-bottom-color:var(--rule)}
+.toc .num{color:var(--faint); font-variant-numeric:tabular-nums; margin-right:8px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">Brand guideline</div>
+    <h1 style="margin:12px 0 16px">kuote</h1>
+    <p class="lede prose">A quiet, dense, pastoral system — brown and forest on warm paper — for a product whose
+      buyer carries the errors-and-omissions policy. Every value here was measured off the built page, not chosen
+      in the abstract.</p>
+    <p class="meta">Measured 2 December 2026 from <code>arm5-kuote.html</code> at 1440×1000 ·
+      Pastoral revision · brown ink, one forest accent · Inter 400/500 only · every text value AA on paper and leaf</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="toc">
+      <a href="#essentials"><span class="num">01</span>Essentials</a>
+      <a href="#colour"><span class="num">02</span>Colour</a>
+      <a href="#type"><span class="num">03</span>Typography</a>
+      <a href="#layout"><span class="num">04</span>Layout &amp; spacing</a>
+      <a href="#radius"><span class="num">05</span>Corner radius</a>
+      <a href="#depth"><span class="num">06</span>Surfaces &amp; depth</a>
+      <a href="#imagery"><span class="num">07</span>Imagery</a>
+      <a href="#components"><span class="num">08</span>Components</a>
+      <a href="#sections"><span class="num">09</span>Section recipes</a>
+      <a href="#writing"><span class="num">10</span>Writing</a>
+      <a href="#motion"><span class="num">11</span>Motion</a>
+      <a href="#dodont"><span class="num">12</span>Do's and don'ts</a>
+    </div>
+  </div>
+</section>
+
+<section id="essentials">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-n">01</span><h2>Essentials</h2></div>
+    <div class="prose">
+      <p>kuote clears the credibility floor its industry demands — clean, legible, dense where
+      density is honest — and then spends all of its distinctiveness in <b style="font-weight:500">one
+      place</b>: treated pastoral photography on warm paper. Everything else is deliberately plain.</p>
+      <p>That is the whole mechanism. It reads as a legitimate business <i>because</i> the rest is
+      conventional, and it is memorable <i>because</i> of the one thing that is not.</p>
+    </div>
+    <div class="grid g3" style="margin-top:24px">
+      <div class="card"><div class="eyebrow">Ground</div>
+        <p style="margin:8px 0 0; font-size:14px">Warm paper <code>#f3f0e8</code>, never white, under brown ink and one forest accent.</p></div>
+      <div class="card"><div class="eyebrow">Voice</div>
+        <p style="margin:8px 0 0; font-size:14px">Two weights, tight tracking, 1.6 leading.
+        Nothing shouts.</p></div>
+      <div class="card"><div class="eyebrow">The deviation</div>
+        <p style="margin:8px 0 0; font-size:14px">Soft-focus landscape photography. The only
+        unconventional thing on the page.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="colour">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-n">02</span><h2>Colour</h2></div>
+
+          <h3 style="margin-bottom:12px">Primary — forest</h3>
+      <p class="meta prose" style="margin-bottom:16px">Forest is the brand's primary colour. It
+        carries every primary action and the hinge phrase of a heading. It is the colour the eye
+        should land on when it is deciding what to do next, which is why nothing else on the page
+        is allowed to compete with it at that weight.</p>
+      <div class="grid g4" style="margin-bottom:12px">
+        <div class="sw"><div class="chip" style="background:#2a4430"></div>
+          <div class="lab"><b>Forest</b><span>#2a4430</span></div></div>
+        <div class="sw"><div class="chip" style="background:#1f3324"></div>
+          <div class="lab"><b>Forest deep</b><span>#1f3324</span></div></div>
+        <div class="sw"><div class="chip" style="background:#dde3dc"></div>
+          <div class="lab"><b>Forest tint</b><span>#dde3dc</span></div></div>
+      </div>
+      <div class="flag"><b>Forest fills the primary button; paper sits on it.</b> Measured, forest on
+        paper is 9.37:1 and paper on forest is 9.37:1 — the pair clears AA either way round, so the
+        solid fill and the reversed label are both safe. Forest deep is the darker ground for a
+        full-bleed break; paper on it measures 11.84:1.</div>
+
+      <h3 style="margin:32px 0 12px">Text — ink</h3>
+      <p class="meta prose" style="margin-bottom:16px">Ink is a brown, and it is for reading. It
+        carries the headings and the body copy and it is the page's weight. It is not an accent and
+        it does not fill a button — reaching for ink to make something actionable is the mistake
+        this section exists to prevent.</p>
+      <div class="grid g4" style="margin-bottom:24px">
+        <div class="sw"><div class="chip" style="background:#4b4139"></div>
+          <div class="lab"><b>Ink</b><span>#4b4139</span></div></div>
+        <div class="sw"><div class="chip" style="background:#5a4743"></div>
+          <div class="lab"><b>Ink 2</b><span>#5a4743</span></div></div>
+        <div class="sw"><div class="chip" style="background:#74675d"></div>
+          <div class="lab"><b>Ink 3</b><span>#74675d</span></div></div>
+      </div>
+
+      <h3 style="margin:32px 0 12px">Surfaces</h3>
+      <div class="grid g4" style="margin-bottom:24px">
+        <div class="sw"><div class="chip" style="background:#f3f0e8"></div>
+          <div class="lab"><b>Paper</b><span>#f3f0e8</span></div></div>
+        <div class="sw"><div class="chip" style="background:#fbfaf7"></div>
+          <div class="lab"><b>Leaf</b><span>#fbfaf7</span></div></div>
+        <div class="sw"><div class="chip" style="background:#efece4"></div>
+          <div class="lab"><b>Inset</b><span>#efece4</span></div></div>
+      </div>
+
+      <h3 style="margin:32px 0 12px">Supporting neutrals</h3>
+      <p class="meta prose" style="margin-bottom:16px">Structure only. These never carry a heading
+        and never fill a surface.</p>
+      <div class="grid g4" style="margin-bottom:24px">
+        <div class="sw"><div class="chip" style="background:#e4dfd4"></div>
+          <div class="lab"><b>Rule</b><span>#e4dfd4</span></div></div>
+        <div class="sw"><div class="chip" style="background:#b5a99a"></div>
+          <div class="lab"><b>Faint</b><span>#b5a99a</span></div></div>
+      </div>
+
+      <h3 style="margin:32px 0 12px">Status</h3>
+      <p class="meta prose" style="margin-bottom:16px">One semantic signal, and it is not emphasis.
+        Mark highlights a value a person still has to look at.</p>
+      <div class="grid g4" style="margin-bottom:24px">
+        <div class="sw"><div class="chip" style="background:#ecdcab"></div>
+          <div class="lab"><b>Mark</b><span>#ecdcab</span></div></div>
+      </div>
+
+<h3 style="margin:32px 0 12px">How much of it to paint</h3>
+    <p class="meta prose" style="margin-bottom:16px">The ground does almost all the work. Forest is the primary colour, so it is not a
+      sliver — but it is still the smallest share, because a primary colour earns its force by
+      being the only thing wearing it. Measure a built page against this and treat a forest share
+      above 10% as a warning. <b>The forest row below is a target, not a measurement:</b> the
+      1&ndash;2% figure was measured on the single-section arm pages, and the ten-section page has
+      more actions on it. Re-measure once that page exists and correct this row.</p>
+    <table>
+      <tr><th>Colour</th><th style="width:38%">Share of painted area</th><th>Target</th></tr>
+      <tr><td>Paper <code>#f3f0e8</code></td>
+        <td><div class="bar"><i style="width:100%;background:#4b4139"></i></div></td>
+        <td class="n">~70%</td></tr>
+      <tr><td>Leaf <code>#fbfaf7</code></td>
+        <td><div class="bar"><i style="width:13%;background:#4b4139"></i></div></td>
+        <td class="n">~9%</td></tr>
+      <tr><td>Brown ink, all three values</td>
+        <td><div class="bar"><i style="width:20%;background:#4b4139"></i></div></td>
+        <td class="n">~14%</td></tr>
+      <tr><td>Structure <code>#e4dfd4</code> / <code>#b5a99a</code></td>
+        <td><div class="bar"><i style="width:6%;background:#4b4139"></i></div></td>
+        <td class="n">~4%</td></tr>
+      <tr><td><b style="font-weight:500;color:#2a4430">Forest</b></td>
+        <td><div class="bar"><i style="width:3%;background:#2a4430"></i></div></td>
+        <td class="n">1–2%</td></tr>
+    </table>
+
+    <div class="ok"><b>Resolved.</b> The earlier palette carried a seal green that measured
+      0.00% of painted area and a rust that measured 0.18% — a specified colour nobody painted,
+      and an accent too small to read as one. Both are gone. Forest replaces them as the single
+      accent with a 1–2% target, which is small but deliberate, and the near-black ink was
+      replaced with low-saturation brown so the page reads warm rather than merely quiet.</div>
+  </div>
+
+    <h3 style="margin:32px 0 12px">§02b · Forest is the primary</h3>
+    <p class="meta prose" style="margin-bottom:16px">Forest is the brand's <b>primary</b> colour. It
+      fills every primary action and carries the hinge phrase of a heading. It earns this on measurement, not taste:
+      <b>9.37:1 on paper against ink's 8.72:1</b>, so forest reads as emphasis <i>against</i>
+      the body copy rather than merely different from it.</p>
+    <table>
+      <tr><th>Use</th><th>How</th><th>Measured</th></tr>
+      <tr><td>Primary action</td><td>Forest fill, paper label</td><td>9.37:1</td></tr>
+      <tr><td>Primary action, pressed</td><td>Forest-deep fill, paper label</td><td>11.84:1</td></tr>
+      <tr><td>Hinge phrase in a heading</td><td>Forest text, rest stays ink</td><td>9.37:1</td></tr>
+      <tr><td>The sourceless field</td><td>Unchanged — forest stroke and tint</td><td>8.18:1 on tint</td></tr>
+      <tr><td>Everything else</td><td>Ink and the neutrals. Forest is not a decoration.</td><td>—</td></tr>
+    </table>
+    <div class="flag"><b>The restraint is the mechanism.</b> One action per section, and at most
+      one phrase per heading — never a whole heading in forest. A colour that appears everywhere
+      emphasises nothing, so this rule is not politeness, it is the thing that makes forest work
+      at all. <b>Budget: forest targets 3&ndash;6% of a page's painted area, and above 10% is a
+      warning.</b> That is checkable — <code>check-paint.js</code> already reports painted area per
+      colour, so the budget is a number someone can verify rather than a feeling.</div>
+</section>
+
+<section id="type">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-n">03</span><h2>Typography</h2></div>
+    <p class="lede prose" style="margin-bottom:24px">Inter, two weights, and one law: <b
+      style="font-weight:500">tracking tightens as size grows, leading loosens as size shrinks.</b></p>
+
+    <div class="ok"><b>Two weights only — 400 and 500.</b> The measured page uses no 600, no 700,
+      no italic. Emphasis comes from size, colour and space, never from weight. Adding a third
+      weight breaks the voice faster than any other single change.</div>
+
+    <h3 style="margin:32px 0 12px">The recipes</h3>
+    <table>
+      <tr><th>Role</th><th>Hex</th><th>Means</th><th>Where it may appear</th></tr>
+      <tr><td><b style="font-weight:500;color:#2a4430">Forest</b></td><td class="n">#2a4430</td>
+        <td>No source. The field was left blank.</td>
+        <td>Chip text and tint, a 2px left edge, a hairline ring. Never a large fill.</td></tr>
+      <tr><td><b style="font-weight:500;color:#1f3324">Forest deep</b></td><td class="n">#1f3324</td>
+        <td>The same, at small sizes.</td><td>10–11px text sitting on the forest tint.</td></tr>
+      <tr><td><b style="font-weight:500;color:#6b510a">Mark</b></td><td class="n">#6b510a</td>
+        <td>Quoted verbatim from a document.</td>
+        <td>Text on the <code>#ecdcab</code> parchment highlight.</td></tr>
+      <tr><td>Sourced</td><td class="n">—</td>
+        <td>Verified against a document.</td>
+        <td><b style="font-weight:500">No accent.</b> Plain ink — sourcing is the normal case,
+          so colouring it would invert the claim.</td></tr>
+    </table>
+
+    <div class="flag"><b>The eyebrow is the one reversal.</b> Everything else tightens; the
+      uppercase eyebrow opens to +0.14em. Uppercase without added tracking reads as a mistake.</div>
+
+    <h3 style="margin:32px 0 12px">Specimens</h3>
+    <div class="specimen">
+      <div style="font-size:60px;line-height:1.03;letter-spacing:-0.032em">One risk profile.
+        Every portal.</div>
+    </div>
+    <div class="specimen">
+      <div style="font-size:34px;line-height:1.12;letter-spacing:-0.03em;margin-bottom:12px">The
+        failure mode is failure, not a wrong answer</div>
+      <div style="font-size:17px;line-height:1.6;letter-spacing:-0.012em;color:var(--ink-2)">
+        kuote reads the file once, then keys every portal from the same sourced profile. When a
+        field has no source in the file, it is left blank and flagged — never guessed.</div>
+    </div>
+    <div class="specimen">
+      <div class="eyebrow" style="margin-bottom:8px">Carrier portal</div>
+      <div style="font-size:13px;line-height:1.6;letter-spacing:-0.012em">Brightline Haulage LLC
+        <span style="color:var(--ink-3)">· ACORD 125 p.1</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="layout">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-n">04</span><h2>Layout &amp; spacing</h2></div>
+    <div class="grid g2">
+      <div>
+        <h3 style="margin-bottom:12px">Containers</h3>
+        <table>
+          <tr><td>Page container</td><td class="n">1016px</td></tr>
+          <tr><td>Prose column</td><td class="n">686px</td></tr>
+          <tr><td>Framed media</td><td class="n">994px</td></tr>
+          <tr><td>Side gutter</td><td class="n">24px</td></tr>
+        </table>
+        <p class="meta" style="margin-top:12px">Prose never runs the full container. 686px is
+          roughly 72 characters at 17px — the line length the body scale was built for.</p>
+      </div>
+      <div>
+        <h3 style="margin-bottom:12px">Spacing scale</h3>
+        <table>
+          <tr><th>Step</th><th>Use</th></tr>
+          <tr><td class="n">4</td><td>base unit</td></tr>
+          <tr><td class="n">8</td><td>within a row</td></tr>
+          <tr><td class="n">12</td><td>between rows</td></tr>
+          <tr><td class="n">16</td><td>card padding, paragraph gap</td></tr>
+          <tr><td class="n">24</td><td>plate padding, gutter</td></tr>
+          <tr><td class="n">32 · 40</td><td>between blocks</td></tr>
+          <tr><td class="n">48 · 80</td><td>between sections</td></tr>
+        </table>
+        <div class="flag" style="margin-top:12px"><b>Off-grid values exist and should not.</b>
+          The measured page also uses 9px and 11px paddings. Those are drift — round them to the
+          scale.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="radius">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-n">05</span><h2>Corner radius</h2></div>
+    <p class="lede prose" style="margin-bottom:24px">Three radii. The built page uses ten, which is
+      drift rather than a system.</p>
+    <div class="grid g3">
+      <div class="card"><div class="rad"><div class="box" style="border-radius:3px"></div>
+        <div><b style="font-weight:500">3px</b><br><span class="meta">chips, tags, inline marks</span></div></div></div>
+      <div class="card"><div class="rad"><div class="box" style="border-radius:7px"></div>
+        <div><b style="font-weight:500">7px</b><br><span class="meta">plates, cards, framed media</span></div></div></div>
+      <div class="card"><div class="rad"><div class="box" style="border-radius:999px"></div>
+        <div><b style="font-weight:500">999px</b><br><span class="meta">pills, avatars, dots</span></div></div></div>
+    </div>
+    <div class="flag"><b>Measured on the live page:</b> 7px ×20, 3px ×16, 10px ×10, 9px ×10,
+      999px ×9, 4px ×5, 12px ×4, 13px ×3, 22px ×2, 14px ×1. Keep the three above; the other seven
+      are accidents of hand-authoring and should be collapsed, not reproduced.</div>
+  </div>
+
+    <h3 style="margin:32px 0 12px">Radii inside a visual — a second scale</h3>
+    <p class="meta prose" style="margin-bottom:16px">The three radii above govern the
+      <b>page</b>. A product visual is a different object at a different size — a 460px floating
+      window is not a 968px page plate — and the measured reference set gives it its own ladder,
+      nested so the outermost surface is roundest.</p>
+    <table>
+      <tr><th>Surface</th><th>Radius</th><th>Measured on</th></tr>
+      <tr><td>Photographic ground / outer frame</td><td>26px</td><td>littlebird panes 24–26px</td></tr>
+      <tr><td>Window or floating card</td><td>18px</td><td>littlebird content cards 16px</td></tr>
+      <tr><td>Field row inside a card</td><td>11px</td><td>arm5 inner rows 10–12px</td></tr>
+      <tr><td>Source chip</td><td>3px</td><td>shared with the page</td></tr>
+    </table>
+    <div class="flag"><b>This section exists because the build broke the rule above it.</b>
+      `_surface.tsx` introduced 26, 18 and 11 straight from the dissections while §05 still said
+      three radii exist and everything else is drift. The automated guideline check caught it on
+      its first real run. Two scales are fine; two scales where the document admits only one is
+      drift by any other name. <b>The measured sources disagree with each other too</b> — window
+      radius runs 12px (savvia, mymind), 13–16px (grida) and 24–26px (littlebird) — so re-measure
+      per client rather than treating this ladder as universal.</div>
+</section>
+
+<section id="depth">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-n">06</span><h2>Surfaces &amp; depth</h2></div>
+    <p class="lede prose" style="margin-bottom:24px">Shadows are <b style="font-weight:500">warm
+      black</b> — <code>rgba(48,38,26,…)</code>, never neutral grey. Two layers: a wide soft one
+      for the lift, a tight one for the contact edge.</p>
+    <div class="grid g2">
+      <div class="plate">
+        <div class="eyebrow" style="margin-bottom:8px">Raised — default</div>
+        <code style="font-size:11.5px">0 14px 24px -14px rgba(48,38,26,.5)<br>0 2px 4px -2px rgba(48,38,26,.32)</code>
+        <p class="meta" style="margin:12px 0 0">Plates, cards, anything sitting on paper.</p>
+      </div>
+      <div class="plate" style="box-shadow:var(--shadow-float)">
+        <div class="eyebrow" style="margin-bottom:8px">Floating — hero objects only</div>
+        <code style="font-size:11.5px">0 20px 34px -18px rgba(48,38,26,.55)<br>0 2px 5px -2px rgba(48,38,26,.38)</code>
+        <p class="meta" style="margin:12px 0 0">One per screen at most.</p>
+      </div>
+    </div>
+    <div style="margin-top:12px" class="card">
+      <div class="eyebrow" style="margin-bottom:8px">Flag ring — the blank-field state</div>
+      <div style="border-radius:3px; box-shadow:0 0 0 1px rgba(85,81,43,.45) inset; padding:10px 12px; background:var(--paper)">
+        <span style="font-size:12.5px;color:var(--ink-3)">Garaging address</span>
+        <span style="font-size:11px;color:var(--forest);margin-left:10px">no source — left blank</span>
+      </div>
+      <p class="meta" style="margin:12px 0 0">An inset hairline ring, never a fill. The empty field
+        must look deliberate, not broken.</p>
+    </div>
+    <div class="flag"><b>The built page uses six shadow variants.</b> Three of them differ by two
+      percent of opacity. Collapse to the two above plus the flag ring.</div>
+  </div>
+</section>
+
+<section id="imagery">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-n">07</span><h2>Imagery</h2></div>
+    <p class="lede prose" style="margin-bottom:16px">This is the brand. Everything else on this page
+      is a credibility floor that any competent B2B product could clear; the photography is what
+      makes it kuote.</p>
+    <p class="prose" style="margin-bottom:16px"><b>The ground is also the stage.</b> Any set of
+      product visuals — feature illustrations, micro UIs, gallery cards — shares ONE stage built on
+      this photography, owned by the one shared frame they all render through: never drawn inside an
+      individual visual, never doubled by a host's own tray. On the photograph, every visual's root
+      is an opaque lifted card; flat compositions that read as editorial on paper float as loose ink
+      here. A set where one visual carries its own ground and the rest sit flat is a defect of this
+      section, whatever each visual looks like alone.</p>
+
+    <h3 style="margin:24px 0 12px">How it is used — measured</h3>
+    <table>
+      <tr><th>Layer</th><th>Size</th><th>Role</th></tr>
+      <tr><td>english-meadows</td><td class="n">1441×1001</td><td>Full-bleed hero ground, behind everything</td></tr>
+      <tr><td>tuscan-hills</td><td class="n">994×296</td><td>Framed band inside the container</td></tr>
+      <tr><td>italian-lake</td><td class="n">994×374</td><td>Framed band inside the container</td></tr>
+    </table>
+    <p class="meta prose" style="margin-top:12px">Two distinct jobs. One full-bleed ground per page,
+      at the top only. Framed bands sit inside the 1016px container at 994px, breaking long stretches
+      of text. Never more than three photographic moments on one page.</p>
+
+    <h3 style="margin:32px 0 12px">The rules</h3>
+    <div class="grid g2">
+      <div class="card"><b style="font-weight:500">Soft focus, overcast light</b>
+        <p class="meta" style="margin:8px 0 0">No hard shadows, no direct sun, no saturation.
+          A sharp, vivid landscape looks like stock and breaks the quiet.</p></div>
+      <div class="card"><b style="font-weight:500">A scrim is mandatory</b>
+        <p class="meta" style="margin:8px 0 0">Warm paper at 26–37%, lifted in the centre. AA needs
+          only 17% — the extra is deliberate, to push the image behind the words.</p></div>
+      <div class="card"><b style="font-weight:500">No subject, no story</b>
+        <p class="meta" style="margin:8px 0 0">No people, no animals, no buildings in close-up.
+          The photograph is a place, not a scene. Nothing should pull the eye.</p></div>
+      <div class="card"><b style="font-weight:500">Minimum 200px square</b>
+        <p class="meta" style="margin:8px 0 0">Below that a landscape stops reading as a place and
+          becomes a coloured smear. In a smaller slot, use no photograph at all.</p></div>
+    </div>
+
+    <div class="ok"><b>Generating new images.</b> Use the prompt template in
+      <code>product-mock/references/image-prompts.md</code>, ask for four variations, then run
+      <code>scripts/check-ground.py</code> on each and keep the one that reaches AA with the
+      lightest scrim. Keep light, season and palette identical across a set.</div>
+  </div>
+</section>
+
+<section id="components">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-n">08</span><h2>Components</h2></div>
+    <div class="grid g2">
+      <div>
+        <div class="eyebrow" style="margin-bottom:10px">Plate</div>
+        <div class="plate">
+          <div style="font-size:17px;font-weight:500;letter-spacing:-0.014em">One client file, read once</div>
+          <div style="font-size:12.5px;color:var(--ink-3);margin-top:3px">Every value shows the document it came from</div>
+          <div style="height:1px;background:var(--rule);margin:16px 0"></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px">
+            <span style="color:var(--ink-3)">Radius of operation</span><span>500 mi</span></div>
+        </div>
+        <p class="meta" style="margin-top:8px">Leaf surface · 7px · raised shadow · 24px padding.</p>
+      </div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:10px">Source chip</div>
+        <div class="card" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <span style="font-size:11px;background:var(--forest-tint);color:var(--forest);padding:3px 8px;border-radius:3px">ACORD 125 · p.1</span>
+          <span style="font-size:11px;background:var(--mark);color:var(--mark-deep);padding:3px 8px;border-radius:3px">quoted</span>
+          <span style="font-size:11px;background:var(--forest-tint);color:var(--forest);padding:3px 8px;border-radius:3px">no source</span>
+        </div>
+        <p class="meta" style="margin-top:8px">11px · 3px radius · tint background, accent text.
+          Never a solid accent fill.</p>
+      </div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:10px">Button — primary</div>
+        <div class="card">
+          <span style="display:inline-block;background:var(--ink);color:var(--paper);font-size:15px;
+            font-weight:500;letter-spacing:-0.011em;padding:9px 18px;border-radius:7px">Start free</span>
+        </div>
+        <p class="meta" style="margin-top:8px">Ink fill, paper text. The only solid dark surface
+          on the page.</p>
+      </div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:10px">Data row</div>
+        <div class="card" style="padding:0">
+          <div style="display:flex;justify-content:space-between;padding:9px 16px;border-bottom:1px solid var(--rule);font-size:13px">
+            <span style="color:var(--ink-3)">Power units</span><span style="font-variant-numeric:tabular-nums">18</span></div>
+          <div style="display:flex;justify-content:space-between;padding:9px 16px;font-size:13px">
+            <span style="color:var(--ink-3)">Prior carrier</span><span style="color:var(--ink-3)">on dec page</span></div>
+        </div>
+        <p class="meta" style="margin-top:8px">Label ink-3, value ink, numbers tabular. Hairline
+          between rows, never around them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sections">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-n">09</span><h2>Section recipes</h2></div>
+    <table>
+      <tr><th>Section</th><th>Ground</th><th>Type</th><th>Rhythm</th></tr>
+      <tr><td>Hero</td><td>Full-bleed photograph + scrim</td><td>60px display, 20px lede</td><td>80px above, 80px below</td></tr>
+      <tr><td>Argument</td><td>Paper</td><td>34px head, 17px prose at 686px</td><td>48px between</td></tr>
+      <tr><td>Proof / demo</td><td>Leaf plate on paper</td><td>17px plate title, 13px rows</td><td>40px padding</td></tr>
+      <tr><td>Framed band</td><td>994px photograph</td><td>Caption 13.5px ink-3 below</td><td>48px above and below</td></tr>
+      <tr><td>FAQ / limits</td><td>Paper, hairline separated</td><td>17px question, 16px answer</td><td>24px per item</td></tr>
+    </table>
+    <p class="meta prose" style="margin-top:16px">Page flow: hero → argument → proof → framed band →
+      argument → limits → close. The photograph returns roughly every third section, never twice
+      in a row.</p>
+  </div>
+</section>
+
+<section id="writing">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-n">10</span><h2>Writing</h2></div>
+    <div class="do-dont">
+      <div class="d"><b style="font-weight:500;color:var(--forest)">Do</b>
+        <ul>
+          <li>Name the limit before the benefit.</li>
+          <li>Say what the product will not do.</li>
+          <li>Use the operator's words: portal, dec page, ACORD, loss runs.</li>
+          <li>Short declaratives. One idea per sentence.</li>
+          <li>Cite the document a number came from.</li>
+        </ul></div>
+      <div class="x"><b style="font-weight:500;color:var(--forest)">Don't</b>
+        <ul>
+          <li>Invent a figure. Ever. No percentages, no time saved.</li>
+          <li>Claim a connector that is not live.</li>
+          <li>State a price — kuote publishes none.</li>
+          <li>Use "seamless", "effortless", "powerful", "revolutionise".</li>
+          <li>Promise a quote. The product keys portals; carriers quote.</li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="motion">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-n">11</span><h2>Motion</h2></div>
+    <div class="grid g2">
+      <div class="card"><b style="font-weight:500">Page — scroll-driven</b>
+        <p class="meta" style="margin:8px 0 0">GSAP ScrollTrigger. Pinned acts, scrubbed timelines.
+          Motion belongs to the reader's scroll position, never to a timer.</p></div>
+      <div class="card"><b style="font-weight:500">Objects — self-contained loops</b>
+        <p class="meta" style="margin:8px 0 0">framer-motion, 7–9s per loop, blur-rise entry on
+          expo-out, staggered ~140ms. Paused off-screen.</p></div>
+    </div>
+    <div class="flag"><b>Reduced motion is a correctness requirement, not a courtesy.</b> Every
+      visual must render its resolved state with animation disabled. Anything whose correct value
+      arrives after first render must be rendered conditionally, never faded in — a global
+      <code>animation:none</code> freezes a fade at opacity 0 and the content disappears.</div>
+  </div>
+</section>
+
+<section id="dodont">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-n">12</span><h2>Do's and don'ts</h2></div>
+    <div class="do-dont">
+      <div class="d"><b style="font-weight:500;color:var(--forest)">Do</b>
+        <ul>
+          <li>Start every surface from paper <code>#f3f0e8</code>.</li>
+          <li>Keep ink a low-saturation brown. Never pure black.</li>
+          <li>Keep ink a low-saturation brown. Never pure black.</li>
+          <li>Keep ink a low-saturation brown. Never pure black.</li>
+          <li>Keep ink a low-saturation brown. Never pure black.</li>
+          <li>Keep ink a low-saturation brown. Never pure black.</li>
+          <li>Keep to Inter 400 and 500.</li>
+          <li>Tighten tracking as type grows.</li>
+          <li>Use warm-black shadows.</li>
+          <li>Give forest to the blank field, and to nothing else.</li>
+          <li>Put the photograph behind the work, scrimmed.</li>
+        </ul></div>
+      <div class="x"><b style="font-weight:500;color:var(--forest)">Don't</b>
+        <ul>
+          <li>Use pure white, pure black or neutral grey anywhere.</li>
+          <li>Add a third font weight to create emphasis.</li>
+          <li>Invent a corner radius. Three exist.</li>
+          <li>Use forest for emphasis, or colour a value that WAS sourced.</li>
+          <li>Treat the primary as a neutral because it happens to be brown.</li>
+          <li>Let a photograph sit in empty space with no content over it.</li>
+          <li>Carry this palette, these images or this scale to another client.</li>
+        </ul></div>
+    </div>
+    <div class="flag" style="margin-top:24px"><b>Nothing on this page transfers.</b> The
+      <i>method</i> transfers — measure the page, derive the tokens, spend character in one place.
+      The meadow, the warm paper and the 7px radius belong to kuote alone. A second client built
+      from these values is not a ported system; it is a sibling.</div>
+  </div>
+</section>
+
+<footer style="padding:48px 0 80px">
+  <div class="wrap">
+    <p class="meta">kuote brand guideline · measured from the built page, 2 December 2026 ·
+      source of truth for <code>src/components/visuals/kuote/brand.ts</code></p>
+  </div>
+</footer>
+
+</body>
+</html>

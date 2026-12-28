@@ -7,7 +7,7 @@ PostHog is present by default through Next.js `instrumentation-client`. It is in
 1. Set `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN` and `NEXT_PUBLIC_POSTHOG_HOST` in the deployment environment.
 2. Confirm the project belongs to the client and production environment.
 3. Decide consent, cookies, session replay, surveys, retention, and staff/internal exclusions for the client's markets.
-4. Define a small event plan. Never capture sensitive form values as event properties.
+4. Define a small event plan. The contact form identifies a lead by email, name, company and website, and the privacy page says so. Never send the message or any other form value.
 5. Verify pageviews and named conversion events in production.
 6. Mark `ANALYTICS-01` as `done` after the production checks pass.
 

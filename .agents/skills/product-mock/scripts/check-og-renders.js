@@ -91,4 +91,13 @@ if (CFG.expectRotation && CFG.routes.length > 2 && new Set(hashes).size === 1) {
 }
 
 console.log(`checked ${CFG.routes.length} route(s); ${fails} failing card(s)`);
-console.log("VERDICT: " + (fails === 0 ? "PASS" : "FAIL"));
+// Zero routes printed PASS. Found by preflight-build.sh's first run, 14 Dec
+// 2026, against a config whose `routes` had not been filled in yet: "checked 0
+// route(s); 0 failing card(s) — VERDICT: PASS". A gate must fail when it
+// measured nothing, or an unfilled config certifies the page.
+if (CFG.routes.length === 0) {
+  console.log("\n  FAIL  no routes to check — an empty route list proves nothing about this site");
+  console.log("VERDICT: FAIL");
+} else {
+  console.log("VERDICT: " + (fails === 0 ? "PASS" : "FAIL"));
+}

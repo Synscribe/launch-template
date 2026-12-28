@@ -121,6 +121,19 @@ for dirpath, _, files in os.walk(root):
                       f"sheet; it styles every route reached by client nav")
         # silent ok for clean non-global sheets keeps the report readable
 
+# Scanning nothing is a misconfigured path, not a clean bill of health.
+# CHECKS.md has said so in prose since this gate was written, and nothing
+# enforced it: pointed at a directory holding no matching file, this printed
+# "scanned 0" and then PASS. Found by selftest.sh, 10 Dec 2026 — the same
+# zero-input false PASS as the preflight reporting ok over 19 anti-patterns
+# and the token check passing on no input.
+if scanned == 0:
+    print(f"FAIL  scanned 0 sheets — 'dir' resolves to nothing. "
+          f"Relative paths resolve against the CONFIG FILE's own directory, "
+          f"so a config in gates/ needs ../ to reach the tree above it.")
+    print("VERDICT: FAIL")
+    sys.exit(1)
+
 print(f"scanned {scanned} sheets; {globals_seen} global, {fails} leaking "
       f"selector(s), {warned} warning(s)")
 print("VERDICT: " + ("PASS" if fails == 0 else "FAIL"))

@@ -1,0 +1,637 @@
+<!doctype html>
+<!-- cloned from https://good-fella.com/ · 1440x1000
+     Everything client-specific is a variable:
+       {{COMPANY}} {{DOMAIN}} {{TAGLINE}} {{IMAGE}}
+       var(--ground|--ground-2|--ink|--ink-2|--line|--accent|--sans|--display)
+     Fill them from the project's design guide. The ancestor chain below is the
+     reference's own, so its layout rules apply as written. -->
+<html class="geistmono_3b3e651d-module__HiZKDa__variable lenis"><head><meta charset="utf-8">
+<!-- Where this footer was taken from on the live page, so a check can measure
+     the same region instead of guessing at a <footer> tag that may not exist.
+     Half these sites have no footer element; 39-bc.com's is a plain div. -->
+<meta name="fl-live-path" content="body > div:nth-of-type(4) > div:nth-of-type(2)">
+<meta name="fl-live-url" content="https://good-fella.com/">
+<style>
+:root {
+  --ground: #141314;
+  --sans: aktiv-grotesk, ui-sans-serif, system-ui, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  --display: aktiv-grotesk, ui-sans-serif, system-ui, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  --c1: #eeeeee;  /* text (passes contrast on the ground) */
+  --c2: #818081;  /* text (passes contrast on the ground) */
+  --c3: #141314;  /* text */
+  --c4: rgba(238, 238, 238, 0.1);  /* line */
+  --c5: #333333;  /* bg */
+  --c6: #fd551d;  /* bg */
+  --c7: oklab(0.673539 0.170658 0.127716 / 0.06);  /* bg */
+  --c8: #000000;  /* text */
+}
+html, body { margin: 0; background: var(--ground);  }
+[data-has-backdrop] { position: relative; }
+.fl-backdrop { pointer-events: none; }
+/* The wrapper holds the geometry measured on the live page; the copied nodes
+   fill it, because their own offsets are relative to a page that no longer
+   exists around them (without this the aurora sat 482px low). Resizing a node
+   moves the pivot of any rotation on it, so each one's transform-origin is
+   carried across in pixels at capture — see clone-footer.js. */
+.fl-backdrop > * {
+  position: absolute !important; inset: 0 !important;
+  width: 100% !important; height: 100% !important; margin: 0 !important;
+  max-width: none !important; max-height: none !important; }
+/* Only the group's own root is pinned. Its children lay themselves out, the
+   way they do on the live page — forcing them all to fill squashed
+   getmitra.com's 741px video into its 423px wrapper. */
+/* The layer has to sit over the footer's own background but under its
+   content. A negative z-index put the aurora BEHIND getmitra's peach ground
+   and it vanished; at the captured z-index it covered the link columns. So
+   lift the content instead and leave the layer at 0. */
+[data-has-backdrop] > *:not(.fl-backdrop) { position: relative; z-index: 1; }
+[data-footer-body] { position: relative; }
+.fl-wordmark { display: inline-flex; align-items: center; white-space: nowrap;
+  /* Colour, weight and any emboss come from the mark this replaced, carried
+     inline at clone time. Imposing a colour here painted vansita.design's
+     embossed cream wordmark solid black. */
+  font-family: var(--display); color: currentColor; font-weight: 600;
+  letter-spacing: -0.02em; line-height: 1; overflow: visible; }
+.fl-slot { display: inline-block; vertical-align: middle;
+  width: calc(var(--slot-w, 24) * 1px); height: calc(var(--slot-h, 24) * 1px);
+  background: var(--img-ground, color-mix(in srgb, currentColor 12%, transparent));
+  border-radius: 4px; font-size: 0; color: transparent; }
+</style>
+<style>
+*, ::before, ::after, ::backdrop { --tw-translate-x: 0; --tw-translate-y: 0; --tw-translate-z: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-scale-z: 1; --tw-rotate-x: initial; --tw-rotate-y: initial; --tw-rotate-z: initial; --tw-skew-x: initial; --tw-skew-y: initial; --tw-pan-x: initial; --tw-pan-y: initial; --tw-pinch-zoom: initial; --tw-space-y-reverse: 0; --tw-divide-y-reverse: 0; --tw-border-style: solid; --tw-leading: initial; --tw-font-weight: initial; --tw-tracking: initial; --tw-ordinal: initial; --tw-slashed-zero: initial; --tw-numeric-figure: initial; --tw-numeric-spacing: initial; --tw-numeric-fraction: initial; --tw-shadow: 0 0 transparent; --tw-shadow-color: initial; --tw-shadow-alpha: 100%; --tw-inset-shadow: 0 0 transparent; --tw-inset-shadow-color: initial; --tw-inset-shadow-alpha: 100%; --tw-ring-color: initial; --tw-ring-shadow: 0 0 transparent; --tw-inset-ring-color: initial; --tw-inset-ring-shadow: 0 0 transparent; --tw-ring-inset: initial; --tw-ring-offset-width: 0px; --tw-ring-offset-color: var(--c1); --tw-ring-offset-shadow: 0 0 transparent; --tw-outline-style: solid; --tw-blur: initial; --tw-brightness: initial; --tw-contrast: initial; --tw-grayscale: initial; --tw-hue-rotate: initial; --tw-invert: initial; --tw-opacity: initial; --tw-saturate: initial; --tw-sepia: initial; --tw-drop-shadow: initial; --tw-drop-shadow-color: initial; --tw-drop-shadow-alpha: 100%; --tw-drop-shadow-size: initial; --tw-backdrop-blur: initial; --tw-backdrop-brightness: initial; --tw-backdrop-contrast: initial; --tw-backdrop-grayscale: initial; --tw-backdrop-hue-rotate: initial; --tw-backdrop-invert: initial; --tw-backdrop-opacity: initial; --tw-backdrop-saturate: initial; --tw-backdrop-sepia: initial; --tw-duration: initial; --tw-ease: initial; }
+:root, :host { --font-sans: "aktiv-grotesk",ui-sans-serif,system-ui,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"; --font-mono: var(--font-geist-mono),ui-monospace,"Fira Code",monospace; --spacing: .0625rem; --container-xl: 36rem; --container-2xl: 42rem; --font-weight-light: 300; --font-weight-medium: 500; --font-weight-bold: 700; --tracking-tighter: -.05em; --tracking-tight: -.025em; --tracking-wide: .025em; --ease-out: cubic-bezier(0,0,.2,1); --ease-in-out: cubic-bezier(.4,0,.2,1); --animate-pulse: pulse 2s ease-in-out infinite; --blur-sm: 8px; --aspect-video: 16/9; --default-transition-duration: .15s; --default-transition-timing-function: cubic-bezier(.4,0,.2,1); --default-font-family: var(--sans); --default-mono-font-family: var(--sans); --fluid-min-w: var(--layout-min-w,375); --fluid-max-w: var(--layout-max-w,1600); --fluid-slope: calc((100vw - calc(var(--spacing)*var(--fluid-min-w)))/(var(--fluid-max-w) - var(--fluid-min-w))); --text-display: clamp(calc(var(--spacing)*48),calc(var(--spacing)*48) + (128 - 48)*var(--fluid-slope),calc(var(--spacing)*128)); --text-display--font-weight: 500; --text-display--line-height: 1; --text-display--letter-spacing: -.035em; --text-h1: clamp(calc(var(--spacing)*32),calc(var(--spacing)*32) + (96 - 32)*var(--fluid-slope),calc(var(--spacing)*96)); --text-h1--font-weight: 400; --text-h1--line-height: 1.1; --text-h1--letter-spacing: -.035em; --text-h2: clamp(calc(var(--spacing)*36),calc(var(--spacing)*36) + (64 - 36)*var(--fluid-slope),calc(var(--spacing)*64)); --text-h2--font-weight: 500; --text-h2--line-height: 1.125; --text-h2--letter-spacing: -.05em; --text-h3: clamp(calc(var(--spacing)*28),calc(var(--spacing)*28) + (48 - 28)*var(--fluid-slope),calc(var(--spacing)*48)); --text-h3--font-weight: 500; --text-h3--line-height: 1.083; --text-h3--letter-spacing: -.05em; --text-h4: clamp(calc(var(--spacing)*28),calc(var(--spacing)*28) + (32 - 28)*var(--fluid-slope),calc(var(--spacing)*32)); --text-h4--font-weight: 500; --text-h4--line-height: 1.25; --text-h4--letter-spacing: -.025em; --text-h5: clamp(calc(var(--spacing)*20),calc(var(--spacing)*20) + (20 - 20)*var(--fluid-slope),calc(var(--spacing)*20)); --text-h5--font-weight: 500; --text-h5--line-height: 1.4; --text-h5--letter-spacing: -.025em; --text-h6: clamp(calc(var(--spacing)*16),calc(var(--spacing)*16) + (16 - 16)*var(--fluid-slope),calc(var(--spacing)*16)); --text-h6--font-weight: 400; --text-h6--line-height: 1; --text-h6--letter-spacing: -.05em; --text-subheadline: clamp(calc(var(--spacing)*20),calc(var(--spacing)*20) + (24 - 20)*var(--fluid-slope),calc(var(--spacing)*24)); --text-subheadline--font-weight: 400; --text-subheadline--line-height: 1.333; --text-subheadline--letter-spacing: normal; --text-body-lg: clamp(calc(var(--spacing)*18),calc(var(--spacing)*18) + (20 - 18)*var(--fluid-slope),calc(var(--spacing)*20)); --text-body-lg--font-weight: 400; --text-body-lg--line-height: 1.4; --text-body-lg--letter-spacing: normal; --text-body: calc(var(--spacing)*16); --text-body--font-weight: 400; --text-body--line-height: 1.5; --text-body--letter-spacing: normal; --text-body-sm: calc(var(--spacing)*14); --text-body-sm--font-weight: 400; --text-body-sm--line-height: 1.43; --text-body-sm--letter-spacing: normal; --text-accent-sm: clamp(calc(var(--spacing)*12),calc(var(--spacing)*12) + (14 - 12)*var(--fluid-slope),calc(var(--spacing)*14)); --text-accent-sm--font-weight: 400; --text-accent-sm--line-height: 1.5; --text-accent-sm--letter-spacing: -.02em; --text-accent: clamp(calc(var(--spacing)*14),calc(var(--spacing)*14) + (16 - 14)*var(--fluid-slope),calc(var(--spacing)*16)); --text-accent--font-weight: 400; --text-accent--line-height: 1.5; --text-accent--letter-spacing: -.02em; --text-accent-lg: clamp(calc(var(--spacing)*18),calc(var(--spacing)*18) + (20 - 18)*var(--fluid-slope),calc(var(--spacing)*20)); --text-accent-lg--font-weight: 400; --text-accent-lg--line-height: 1.6; --text-accent-lg--letter-spacing: -.02em; --ease-in-quad: cubic-bezier(.11,0,.5,0); --ease-out-quad: cubic-bezier(.5,1,.89,1); --ease-in-out-quad: cubic-bezier(.45,0,.55,1); --ease-in-cubic: cubic-bezier(.32,0,.67,0); --ease-out-cubic: cubic-bezier(.33,1,.68,1); --ease-in-out-cubic: cubic-bezier(.65,0,.35,1); --ease-in-quart: cubic-bezier(.5,0,.75,0); --ease-out-quart: cubic-bezier(.25,1,.5,1); --ease-in-out-quart: cubic-bezier(.76,0,.24,1); --ease-in-quint: cubic-bezier(.64,0,.78,0); --ease-out-quint: cubic-bezier(.22,1,.36,1); --ease-in-out-quint: cubic-bezier(.83,0,.17,1); --ease-out-expo: cubic-bezier(.16,1,.3,1); --ease-out-back: cubic-bezier(.34,1.56,.64,1); --ease-power2-out: var(--ease-out-cubic); --ease-power3-out: var(--ease-out-quart); --ease-power3-in-out: var(--ease-in-out-quart); --ease-power4-in-out: var(--ease-in-out-quint); --animate-fade-in: fadeIn .4s ease-in-out; --animate-fade-out: fadeOut .4s ease-in-out; --layout-min-w: 375; --layout-max-w: 1600; --spacing-header: var(--site-header-height); --color-black: var(--c3); --color-white: var(--c1); --color-brand: var(--color-brand); --color-background: var(--color-background); --color-foreground: var(--color-foreground); --color-background-muted: var(--color-background-muted); --color-foreground-muted: var(--color-foreground-muted); --color-brand-muted: var(--color-brand-muted); --color-border: var(--color-border); --color-border-muted: var(--color-border-muted); --color-surface: var(--color-surface); --radius-4: calc(var(--spacing)*4); --radius-8: calc(var(--spacing)*8); --radius-12: calc(var(--spacing)*12); --radius-full: 9999px; }
+*, ::after, ::before, ::backdrop { box-sizing: border-box; border: 0px solid; margin: 0px; padding: 0px; }
+::file-selector-button { box-sizing: border-box; border: 0px solid; margin: 0px; padding: 0px; }
+html, :host { text-size-adjust: 100%; tab-size: 4; line-height: 1.5; font-family: var(--sans); font-feature-settings: var(--default-font-feature-settings,normal); font-variation-settings: var(--default-font-variation-settings,normal); -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: inherit; }
+kbd { font-family: var(--sans); font-feature-settings: var(--default-mono-font-feature-settings,normal); font-variation-settings: var(--default-mono-font-variation-settings,normal); font-size: 1em; }
+ul { list-style: none; }
+img, svg, canvas { vertical-align: middle; display: block; }
+img { max-width: 100%; height: auto; }
+button, input { font: inherit; letter-spacing: inherit; color: inherit; opacity: 1; background-color: transparent; border-radius: 0px; }
+::file-selector-button { font: inherit; letter-spacing: inherit; color: inherit; opacity: 1; background-color: transparent; border-radius: 0px; }
+::file-selector-button { margin-inline-end: 4px; }
+::placeholder { opacity: 1; }
+::placeholder { color: currentcolor; }
+::placeholder { color: color-mix(currentcolor, transparent); }
+::-webkit-search-decoration { appearance: none; }
+::-webkit-date-and-time-value { min-height: 1lh; text-align: inherit; }
+::-webkit-datetime-edit { display: inline-flex; }
+::-webkit-datetime-edit-fields-wrapper { padding: 0px; }
+::-webkit-datetime-edit { padding-block: 0px; }
+::-webkit-datetime-edit-year-field { padding-block: 0px; }
+::-webkit-datetime-edit-month-field { padding-block: 0px; }
+::-webkit-datetime-edit-day-field { padding-block: 0px; }
+::-webkit-datetime-edit-hour-field { padding-block: 0px; }
+::-webkit-datetime-edit-minute-field { padding-block: 0px; }
+::-webkit-datetime-edit-second-field { padding-block: 0px; }
+::-webkit-datetime-edit-millisecond-field { padding-block: 0px; }
+::-webkit-datetime-edit-meridiem-field { padding-block: 0px; }
+::-webkit-calendar-picker-indicator { line-height: 1; }
+button, input:where([type="button"], [type="reset"], [type="submit"]) { appearance: button; }
+::file-selector-button { appearance: button; }
+::-webkit-inner-spin-button { height: auto; }
+::-webkit-outer-spin-button { height: auto; }
+[data-theme] { color: var(--color-foreground); background-color: var(--color-background); }
+.pointer-events-auto { pointer-events: auto; }
+.pointer-events-none { pointer-events: none; }
+.invisible { visibility: hidden; }
+.sr-only { clip-path: inset(50%); white-space: nowrap; border-width: 0px; width: 1px; height: 1px; margin: -1px; padding: 0px; position: absolute; overflow: hidden; }
+.absolute { position: absolute; }
+.relative { position: relative; }
+.inset-0 { inset: calc(var(--spacing)*0); }
+.inset-x-0 { inset-inline: calc(var(--spacing)*0); }
+.top-0 { top: calc(var(--spacing)*0); }
+.top-\[12\.5\%\] { top: 12.5%; }
+.right-0 { right: calc(var(--spacing)*0); }
+.-bottom-1 { bottom: calc(var(--spacing)*-1); }
+.bottom-0 { bottom: calc(var(--spacing)*0); }
+.-left-\[9999px\] { left: -9999px; }
+.left-0 { left: calc(var(--spacing)*0); }
+.-z-10 { z-index: calc(-10); }
+.z-10 { z-index: 10; }
+.z-20 { z-index: 20; }
+.z-30 { z-index: 30; }
+.mt-6 { margin-top: calc(var(--spacing)*6); }
+.mt-auto { margin-top: auto; }
+.mb-8 { margin-bottom: calc(var(--spacing)*8); }
+.block { display: block; }
+.flex { display: flex; }
+.grid { display: grid; }
+.hidden { display: none; }
+.inline { display: inline; }
+.inline-block { display: inline-block; }
+.inline-flex { display: inline-flex; }
+.size-8 { width: calc(var(--spacing)*8); height: calc(var(--spacing)*8); }
+.size-32 { width: calc(var(--spacing)*32); height: calc(var(--spacing)*32); }
+.size-\[0\.75em\] { width: 0.75em; height: 0.75em; }
+.size-full { width: 100%; height: 100%; }
+.h-\(--desired-height\,100\%\) { height: var(--desired-height,100%); }
+.h-32 { height: calc(var(--spacing)*32); }
+.h-40 { height: calc(var(--spacing)*40); }
+.h-auto { height: auto; }
+.h-full { height: 100%; }
+.h-px { height: 1px; }
+.min-h-svh { min-height: 100svh; }
+.w-\(--desired-width\,100\%\) { width: var(--desired-width,100%); }
+.w-1\/2 { width: 50%; }
+.w-fit { width: fit-content; }
+.w-full { width: 100%; }
+.w-px { width: 1px; }
+.max-w-full { max-width: 100%; }
+.min-w-0 { min-width: calc(var(--spacing)*0); }
+.flex-1 { flex: 1 1 0%; }
+.shrink-0 { flex-shrink: 0; }
+.origin-left { transform-origin: 0px center; }
+.origin-right { transform-origin: 100% center; }
+.-translate-x-\[calc\(32px\+6px\)\] { --tw-translate-x: calc(calc(32px + 6px)*-1); translate: var(--tw-translate-x)var(--tw-translate-y); }
+.scale-0 { --tw-scale-x: 0%; --tw-scale-y: 0%; --tw-scale-z: 0%; scale: var(--tw-scale-x)var(--tw-scale-y); }
+.scale-100 { --tw-scale-x: 100%; --tw-scale-y: 100%; --tw-scale-z: 100%; scale: var(--tw-scale-x)var(--tw-scale-y); }
+.scale-x-0 { --tw-scale-x: 0%; scale: var(--tw-scale-x)var(--tw-scale-y); }
+.scale-x-100 { --tw-scale-x: 100%; scale: var(--tw-scale-x)var(--tw-scale-y); }
+.-rotate-45 { rotate: -45deg; }
+.rotate-0 { rotate: none; }
+.animate-pulse { animation: var(--animate-pulse); }
+.cursor-pointer { cursor: pointer; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.justify-center { justify-content: center; }
+.gap-4 { gap: calc(var(--spacing)*4); }
+.gap-6 { gap: calc(var(--spacing)*6); }
+.gap-8 { gap: calc(var(--spacing)*8); }
+.gap-16 { gap: calc(var(--spacing)*16); }
+.gap-24 { gap: calc(var(--spacing)*24); }
+.\!gap-y-48 { row-gap: calc(var(--spacing)*48) !important; }
+.gap-y-32 { row-gap: calc(var(--spacing)*32); }
+.overflow-hidden { overflow: hidden; }
+.overflow-x-visible { overflow-x: visible; }
+.overflow-y-clip { overflow-y: clip; }
+.border { border-style: var(--tw-border-style); border-width: 1px; }
+.border-border { border-color: var(--color-border); }
+.bg-background { background-color: var(--color-background); }
+.bg-brand { background-color: var(--color-brand); }
+.bg-brand\/\[0\.06\] { background-color: var(--color-brand); }
+.bg-brand\/\[0\.06\] { background-color: color-mix(in oklab,var(--color-brand)6%,transparent); }
+.bg-current { background-color: currentcolor; }
+.bg-foreground { background-color: var(--color-foreground); }
+.bg-surface { background-color: var(--color-surface); }
+.object-cover { object-fit: cover; }
+.p-24 { padding: calc(var(--spacing)*24); }
+.px-4 { padding-inline: calc(var(--spacing)*4); }
+.px-8 { padding-inline: calc(var(--spacing)*8); }
+.px-12 { padding-inline: calc(var(--spacing)*12); }
+.py-2 { padding-block: calc(var(--spacing)*2); }
+.py-4 { padding-block: calc(var(--spacing)*4); }
+.py-8 { padding-block: calc(var(--spacing)*8); }
+.pt-48 { padding-top: calc(var(--spacing)*48); }
+.pt-\[12\.5\%\] { padding-top: 12.5%; }
+.text-center { text-align: center; }
+.font-mono { font-family: var(--sans); }
+.font-sans { font-family: var(--sans); }
+.text-accent { font-size: var(--text-accent); line-height: var(--tw-leading,var(--text-accent--line-height)); letter-spacing: var(--tw-tracking,var(--text-accent--letter-spacing)); font-weight: var(--tw-font-weight,var(--text-accent--font-weight)); }
+.text-accent-sm { font-size: var(--text-accent-sm); line-height: var(--tw-leading,var(--text-accent-sm--line-height)); letter-spacing: var(--tw-tracking,var(--text-accent-sm--letter-spacing)); font-weight: var(--tw-font-weight,var(--text-accent-sm--font-weight)); }
+.text-body { font-size: var(--text-body); line-height: var(--tw-leading,var(--text-body--line-height)); letter-spacing: var(--tw-tracking,var(--text-body--letter-spacing)); font-weight: var(--tw-font-weight,var(--text-body--font-weight)); }
+.text-body-sm { font-size: var(--text-body-sm); line-height: var(--tw-leading,var(--text-body-sm--line-height)); letter-spacing: var(--tw-tracking,var(--text-body-sm--letter-spacing)); font-weight: var(--tw-font-weight,var(--text-body-sm--font-weight)); }
+.text-h2 { font-size: var(--text-h2); line-height: var(--tw-leading,var(--text-h2--line-height)); letter-spacing: var(--tw-tracking,var(--text-h2--letter-spacing)); font-weight: var(--tw-font-weight,var(--text-h2--font-weight)); }
+.font-medium { --tw-font-weight: var(--font-weight-medium); font-weight: var(--font-weight-medium); }
+.whitespace-nowrap { white-space: nowrap; }
+.text-background { color: var(--color-background); }
+.text-brand { color: var(--color-brand); }
+.text-foreground { color: var(--color-foreground); }
+.text-foreground-muted { color: var(--color-foreground-muted); }
+.uppercase { text-transform: uppercase; }
+.no-underline { text-decoration-line: none; }
+.opacity-0 { opacity: 0; }
+.opacity-10 { opacity: 0.1; }
+.opacity-40 { opacity: 0.4; }
+.opacity-60 { opacity: 0.6; }
+.opacity-100 { opacity: 1; }
+.transition-colors { transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to; transition-timing-function: var(--tw-ease,var(--default-transition-timing-function)); transition-duration: var(--tw-duration,var(--default-transition-duration)); }
+.transition-opacity { transition-property: opacity; transition-timing-function: var(--tw-ease,var(--default-transition-timing-function)); transition-duration: var(--tw-duration,var(--default-transition-duration)); }
+.transition-transform { transition-property: transform, translate, scale, rotate; transition-timing-function: var(--tw-ease,var(--default-transition-timing-function)); transition-duration: var(--tw-duration,var(--default-transition-duration)); }
+.delay-0 { transition-delay: 0s; }
+.delay-300 { transition-delay: 0.3s; }
+.duration-200 { --tw-duration: .2s; transition-duration: 0.2s; }
+.duration-300 { --tw-duration: .3s; transition-duration: 0.3s; }
+.duration-700 { --tw-duration: .7s; transition-duration: 0.7s; }
+.ease-in-out { --tw-ease: var(--ease-in-out); transition-timing-function: var(--ease-in-out); }
+.ease-out { --tw-ease: var(--ease-out); transition-timing-function: var(--ease-out); }
+.\[transition-timing-function\:cubic-bezier\(0\.625\,0\.05\,0\,1\)\] { transition-timing-function: cubic-bezier(0.625, 0.05, 0, 1); }
+.\[transition-timing-function\:var\(--ease-power4-in-out\)\] { transition-timing-function: var(--ease-power4-in-out); }
+.outline-none { --tw-outline-style: none; outline-style: none; }
+.file\:border-0::file-selector-button { border-style: var(--tw-border-style); border-width: 0px; }
+.file\:bg-transparent::file-selector-button { background-color: transparent; }
+.file\:text-body-sm::file-selector-button { font-size: var(--text-body-sm); line-height: var(--tw-leading,var(--text-body-sm--line-height)); letter-spacing: var(--tw-tracking,var(--text-body-sm--letter-spacing)); font-weight: var(--tw-font-weight,var(--text-body-sm--font-weight)); }
+.file\:font-medium::file-selector-button { --tw-font-weight: var(--font-weight-medium); font-weight: var(--font-weight-medium); }
+.placeholder\:text-foreground-muted::placeholder { color: var(--color-foreground-muted); }
+.empty\:hidden:empty { display: none; }
+@media (hover: hover) {
+  .hover\:opacity-80:hover { opacity: 0.8; }
+}
+.focus\:border-foreground:focus { border-color: var(--color-foreground); }
+.focus-visible\:ring-2:focus-visible { --tw-ring-shadow: var(--tw-ring-inset,)0 0 0 calc(2px + var(--tw-ring-offset-width))var(--tw-ring-color,currentcolor); box-shadow: var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow); }
+.focus-visible\:ring-brand\/50:focus-visible { --tw-ring-color: var(--color-brand); }
+.focus-visible\:ring-brand\/50:focus-visible { --tw-ring-color: color-mix(in oklab,var(--color-brand)50%,transparent); }
+.focus-visible\:ring-offset-2:focus-visible { --tw-ring-offset-width: 2px; --tw-ring-offset-shadow: var(--tw-ring-inset,)0 0 0 var(--tw-ring-offset-width)var(--tw-ring-offset-color); }
+.focus-visible\:ring-offset-background:focus-visible { --tw-ring-offset-color: var(--color-background); }
+.disabled\:pointer-events-none:disabled { pointer-events: none; }
+.disabled\:cursor-not-allowed:disabled { cursor: not-allowed; }
+.disabled\:opacity-50:disabled { opacity: 0.5; }
+@media (min-width: 64rem) {
+  .lg\:flex { display: flex; }
+  .lg\:size-40 { width: calc(var(--spacing)*40); height: calc(var(--spacing)*40); }
+  .lg\:h-40 { height: calc(var(--spacing)*40); }
+  .lg\:h-svh { height: 100svh; }
+  .lg\:-translate-x-\[calc\(40px\+6px\)\] { --tw-translate-x: calc(calc(40px + 6px)*-1); translate: var(--tw-translate-x)var(--tw-translate-y); }
+  .lg\:items-center { align-items: center; }
+  .lg\:gap-y-0 { row-gap: calc(var(--spacing)*0); }
+  .lg\:p-64 { padding: calc(var(--spacing)*64); }
+  .lg\:px-12 { padding-inline: calc(var(--spacing)*12); }
+  .lg\:text-body { font-size: var(--text-body); line-height: var(--tw-leading,var(--text-body--line-height)); letter-spacing: var(--tw-tracking,var(--text-body--letter-spacing)); font-weight: var(--tw-font-weight,var(--text-body--font-weight)); }
+}
+:root { --color-background: var(--c1); --color-foreground: var(--c3); --color-background-muted: var(--c1); --color-foreground-muted: var(--c2); --color-brand: var(--c6); --color-brand-muted: var(--c6); --color-border: color-mix(in srgb, var(--c8) 20%, transparent); --color-border-muted: var(--c8)1a; --color-surface: var(--c1); --color-selection-bg: var(--c6); --color-selection-text: var(--c1); --lightningcss-light: initial; --lightningcss-dark: ; color-scheme: light; }
+[data-theme="dark"] { --color-background: var(--c3); --color-foreground: var(--c1); --color-background-muted: var(--c4); --color-foreground-muted: var(--c2); --color-brand: var(--c6); --color-brand-muted: var(--c6); --color-border: var(--c1)1a; --color-border-muted: var(--c1)0d; --color-surface: var(--c5); --color-selection-bg: var(--c6); --color-selection-text: var(--c3); --lightningcss-light: ; --lightningcss-dark: initial; color-scheme: dark; }
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0.01ms; animation-duration: 0.01ms; animation-iteration-count: 1; }
+}
+.text-accent-sm, .text-accent { font-family: var(--sans); text-transform: uppercase; }
+.zoom-in-image { transition: transform .6s var(--ease-power3-out); }
+.zoom-in-image:hover { transform: scale(1.075); }
+html, body { background-color: var(--color-background); flex-direction: column; height: 100%; min-height: 100svh; display: flex; }
+body { background-color: var(--color-background); font-family: var(--sans); font-size: var(--text-body); line-height: var(--tw-leading,var(--text-body--line-height)); letter-spacing: var(--tw-tracking,var(--text-body--letter-spacing)); font-weight: var(--tw-font-weight,var(--text-body--font-weight)); color: var(--color-foreground); -webkit-font-smoothing: antialiased; flex: 1 1 0%; }
+::selection { background-color: var(--color-selection-bg); color: var(--color-selection-text); }
+img { user-select: none; object-fit: cover; object-position: center center; }
+:root { --site-grid-columns: 12; --site-grid-gutter: 1rem; --site-grid-margin: 1rem; --site-max-width: 1920px; --grid-bleed-right: max(var(--site-grid-margin),calc((100vw - var(--site-max-width))/2)); --site-header-height: 104px; --hero-padding-top: 256px; --hero-padding-bottom: 164px; }
+@media (min-width: 640px) {
+  :root { --site-grid-margin: 1.5rem; }
+}
+@media (min-width: 1024px) {
+  :root { --site-grid-margin: 2rem; }
+}
+.grid-container { width: calc(100vw - var(--site-grid-margin)*2); max-width: var(--site-max-width); margin-inline: auto; }
+.grid-layout { grid-template-columns: repeat(var(--site-grid-columns),minmax(0,1fr)); gap: var(--site-grid-gutter); display: grid; }
+.grid-span-5 { grid-column-end: span 5; }
+.grid-span-12 { grid-column-end: span 12; }
+@media (min-width: 1024px) {
+  .lg\:grid-span-2 { grid-column-end: span 2; }
+  .lg\:grid-span-3 { grid-column-end: span 3; }
+  .lg\:grid-span-4 { grid-column-end: span 4; }
+}
+.grid-start-8 { grid-column-start: 8; }
+@media (min-width: 1024px) {
+  .lg\:grid-start-1 { grid-column-start: 1; }
+  .lg\:grid-start-5 { grid-column-start: 5; }
+  .lg\:grid-start-6 { grid-column-start: 6; }
+  .lg\:grid-start-10 { grid-column-start: 10; }
+}
+::view-transition-group(root) { z-index: auto; }
+::view-transition-image-pair(root) { isolation: isolate; will-change: transform, opacity; z-index: 1; }
+::view-transition-new(root) { z-index: 2; animation: auto ease 0s 1 normal none running none; }
+::view-transition-old(root) { z-index: 1; animation: auto ease 0s 1 normal none running none; }
+:root { --square-extend-left: 0px; }
+@media (orientation: portrait) {
+  :root { --square-extend-left: 100vw; }
+}
+body::before { content: ""; backdrop-filter: blur(); pointer-events: none; z-index: 9997; background-color: transparent; transition: none; position: fixed; inset: 0px; }
+footer { opacity: 1; }
+.geistmono_3b3e651d-module__HiZKDa__variable { --font-geist-mono: "geistMono","geistMono Fallback"; }
+html.lenis, html.lenis body { height: auto; }
+.goodfella-letter-animated { animation: 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0s 1 normal forwards running slideInFromBottom; transform: translateY(110%); }
+@keyframes pulse { 
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+@keyframes fadeIn { 
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes fadeOut { 
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes slideInFromBottom { 
+  0% { transform: translateY(110%); }
+  100% { transform: translateY(0%); }
+}
+</style></head>
+<body class=""><div>
+
+<div data-fidelity-subject data-has-backdrop style="position:relative;padding-top:0px"><div class="fl-backdrop" data-slot="ground" aria-hidden="true" style="position:absolute;left:32px;top:0px;width:1376px;height:0px;z-index:0;pointer-events:none"><div class="grid-container"><div class="grid bg-surface transition-colors duration-300" style="grid-template-rows: 0fr; clip-path: none;"><div class="overflow-hidden"><div class="p-24 lg:p-64"><div class="grid-layout gap-y-32"><nav class="grid-span-12 lg:grid-span-4 relative flex flex-col items-start gap-4"><div class="overflow-y-clip overflow-x-visible"><div style="transform: none;"><a class="block py-4 text-h2 transition-colors duration-300 text-brand" href="https://good-fella.com/">Home</a></div></div><div class="overflow-y-clip overflow-x-visible"><div style="transform: none;"><a class="block py-4 text-h2 transition-colors duration-300" href="https://good-fella.com/work">Work</a></div></div><div class="overflow-y-clip overflow-x-visible"><div style="transform: none;"><a class="block py-4 text-h2 transition-colors duration-300" href="https://good-fella.com/pricing">Pricing</a></div></div><div class="overflow-y-clip overflow-x-visible"><div style="transform: none;"><a class="block py-4 text-h2 transition-colors duration-300" href="https://good-fella.com/about">About</a></div></div><div class="overflow-y-clip overflow-x-visible"><div style="transform: none;"><a class="block py-4 text-h2 transition-colors duration-300" href="https://good-fella.com/contact">Contact</a></div></div></nav><div class="grid-span-12 lg:grid-span-2 lg:grid-start-5 flex flex-col gap-24"><div class="flex flex-col gap-4"><div class="overflow-hidden"><p class="text-accent text-foreground-muted transition-colors duration-300">Contact</p></div><div class="overflow-hidden"><a class="group relative w-fit cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background block text-body-sm transition-colors duration-300 lg:text-body" href="mailto:contact@good-fella.com">contact@good-fella.com<span class="pointer-events-none absolute inset-x-0 -bottom-1" aria-hidden="true"><span class="absolute inset-x-0 top-0 h-px bg-current origin-left scale-x-100 transition-transform duration-700 [transition-timing-function:cubic-bezier(0.625,0.05,0,1)] delay-300 group-hover:origin-right group-hover:scale-x-0 group-hover:delay-0 group-focus-visible:origin-right group-focus-visible:scale-x-0 group-focus-visible:delay-0"></span><span class="absolute inset-x-0 top-0 h-px bg-current origin-right scale-x-0 transition-transform duration-700 [transition-timing-function:cubic-bezier(0.625,0.05,0,1)] delay-0 group-hover:origin-left group-hover:scale-x-100 group-hover:delay-300 group-focus-visible:origin-left group-focus-visible:scale-x-100 group-focus-visible:delay-300"></span></span></a></div></div><div class="flex flex-col gap-4"><div class="overflow-hidden"><a class="group relative w-fit cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background block text-body-sm transition-colors duration-300 lg:text-body" href="mailto:julian@good-fella.com">Julian: julian@good-fella.com<span class="pointer-events-none absolute inset-x-0 -bottom-1" aria-hidden="true"><span class="absolute inset-x-0 top-0 h-px bg-current origin-left scale-x-100 transition-transform duration-700 [transition-timing-function:cubic-bezier(0.625,0.05,0,1)] delay-300 group-hover:origin-right group-hover:scale-x-0 group-hover:delay-0 group-focus-visible:origin-right group-focus-visible:scale-x-0 group-focus-visible:delay-0"></span><span class="absolute inset-x-0 top-0 h-px bg-current origin-right scale-x-0 transition-transform duration-700 [transition-timing-function:cubic-bezier(0.625,0.05,0,1)] delay-0 group-hover:origin-left group-hover:scale-x-100 group-hover:delay-300 group-focus-visible:origin-left group-focus-visible:scale-x-100 group-focus-visible:delay-300"></span></span></a></div><div class="overflow-hidden"><a class="group relative w-fit cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background block text-body-sm transition-colors duration-300 lg:text-body" href="mailto:adrian@good-fella.com">Adrian: adrian@good-fella.com<span class="pointer-events-none absolute inset-x-0 -bottom-1" aria-hidden="true"><span class="absolute inset-x-0 top-0 h-px bg-current origin-left scale-x-100 transition-transform duration-700 [transition-timing-function:cubic-bezier(0.625,0.05,0,1)] delay-300 group-hover:origin-right group-hover:scale-x-0 group-hover:delay-0 group-focus-visible:origin-right group-focus-visible:scale-x-0 group-focus-visible:delay-0"></span><span class="absolute inset-x-0 top-0 h-px bg-current origin-right scale-x-0 transition-transform duration-700 [transition-timing-function:cubic-bezier(0.625,0.05,0,1)] delay-0 group-hover:origin-left group-hover:scale-x-100 group-hover:delay-300 group-focus-visible:origin-left group-focus-visible:scale-x-100 group-focus-visible:delay-300"></span></span></a></div></div><div class="flex flex-col gap-4"><div class="overflow-hidden"><a class="group relative w-fit cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background block text-body-sm transition-colors duration-300 lg:text-body" href="https://www.instagram.com/good_fella_studio/" target="_blank" rel="noopener noreferrer">Instagram: @good_fella_studio<span class="pointer-events-none absolute inset-x-0 -bottom-1" aria-hidden="true"><span class="absolute inset-x-0 top-0 h-px bg-current origin-left scale-x-100 transition-transform duration-700 [transition-timing-function:cubic-bezier(0.625,0.05,0,1)] delay-300 group-hover:origin-right group-hover:scale-x-0 group-hover:delay-0 group-focus-visible:origin-right group-focus-visible:scale-x-0 group-focus-visible:delay-0"></span><span class="absolute inset-x-0 top-0 h-px bg-current origin-right scale-x-0 transition-transform duration-700 [transition-timing-function:cubic-bezier(0.625,0.05,0,1)] delay-0 group-hover:origin-left group-hover:scale-x-100 group-hover:delay-300 group-focus-visible:origin-left group-focus-visible:scale-x-100 group-focus-visible:delay-300"></span></span></a></div><div class="overflow-hidden"><a class="group relative w-fit cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background block text-body-sm transition-colors duration-300 lg:text-body" href="https://www.linkedin.com/company/good-fella-studio/" target="_blank" rel="noopener noreferrer">LinkedIn: @good-fella-studio<span class="pointer-events-none absolute inset-x-0 -bottom-1" aria-hidden="true"><span class="absolute inset-x-0 top-0 h-px bg-current origin-left scale-x-100 transition-transform duration-700 [transition-timing-function:cubic-bezier(0.625,0.05,0,1)] delay-300 group-hover:origin-right group-hover:scale-x-0 group-hover:delay-0 group-focus-visible:origin-right group-focus-visible:scale-x-0 group-focus-visible:delay-0"></span><span class="absolute inset-x-0 top-0 h-px bg-current origin-right scale-x-0 transition-transform duration-700 [transition-timing-function:cubic-bezier(0.625,0.05,0,1)] delay-0 group-hover:origin-left group-hover:scale-x-100 group-hover:delay-300 group-focus-visible:origin-left group-focus-visible:scale-x-100 group-focus-visible:delay-300"></span></span></a></div><div class="overflow-hidden"><a class="group relative w-fit cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background block text-body-sm transition-colors duration-300 lg:text-body" href="https://github.com/GoodFellaStudio" target="_blank" rel="noopener noreferrer">Github: @GoodFellaStudio<span class="pointer-events-none absolute inset-x-0 -bottom-1" aria-hidden="true"><span class="absolute inset-x-0 top-0 h-px bg-current origin-left scale-x-100 transition-transform duration-700 [transition-timing-function:cubic-bezier(0.625,0.05,0,1)] delay-300 group-hover:origin-right group-hover:scale-x-0 group-hover:delay-0 group-focus-visible:origin-right group-focus-visible:scale-x-0 group-focus-visible:delay-0"></span><span class="absolute inset-x-0 top-0 h-px bg-current origin-right scale-x-0 transition-transform duration-700 [transition-timing-function:cubic-bezier(0.625,0.05,0,1)] delay-0 group-hover:origin-left group-hover:scale-x-100 group-hover:delay-300 group-focus-visible:origin-left group-focus-visible:scale-x-100 group-focus-visible:delay-300"></span></span></a></div></div><div class="overflow-hidden"><p class="text-accent-sm text-foreground-muted transition-colors duration-300">Working Globally</p></div><div class="mt-auto flex flex-col gap-8"><p class="inline-flex items-start gap-8 text-accent-sm transition-colors duration-300"><span class="mt-6 inline-block size-8 shrink-0 bg-brand opacity-0" style="opacity: 0;"></span><span class="opacity-0">Accepting Projects.
+Join the waitlist.</span></p><p class="inline-flex items-start gap-8 text-accent-sm transition-colors duration-300"><span class="mt-6 inline-block size-8 shrink-0 bg-brand opacity-0" style="opacity: 0;"></span><span class="opacity-0">Only 3 spots left</span></p></div></div><div class="grid-span-5 grid-start-8 hidden gap-16 opacity-0 lg:flex" style="opacity: 0;"><div class="flex flex-1 flex-col gap-8"><a class="block flex-1 overflow-hidden" href="https://good-fella.com/about"><picture class="relative flex items-center justify-center zoom-in-image h-full w-full object-cover"><img loading="eager" decoding="sync" alt="Adrian and Julian dressed in black sitting on the floor against a white wall in a minimalist studio setting" width="1600" height="2400" class="h-(--desired-height,100%) w-(--desired-width,100%) max-w-full transition-opacity duration-700 ease-in-out opacity-0" srcset="https://cdn.sanity.io/images/degpnzrx/production/c6b897f2873c4b8c2d6f395cf6a5e0e5ed49d9ef-1600x2400.heif?w=320&amp;h=480&amp;q=90&amp;auto=format 320w, https://cdn.sanity.io/images/degpnzrx/production/c6b897f2873c4b8c2d6f395cf6a5e0e5ed49d9ef-1600x2400.heif?w=480&amp;h=720&amp;q=90&amp;auto=format 480w, https://cdn.sanity.io/images/degpnzrx/production/c6b897f2873c4b8c2d6f395cf6a5e0e5ed49d9ef-1600x2400.heif?w=600&amp;h=900&amp;q=90&amp;auto=format 600w, https://cdn.sanity.io/images/degpnzrx/production/c6b897f2873c4b8c2d6f395cf6a5e0e5ed49d9ef-1600x2400.heif?w=1024&amp;h=1536&amp;q=90&amp;auto=format 1024w, https://cdn.sanity.io/images/degpnzrx/production/c6b897f2873c4b8c2d6f395cf6a5e0e5ed49d9ef-1600x2400.heif?w=1440&amp;h=2160&amp;q=90&amp;auto=format 1440w, https://cdn.sanity.io/images/degpnzrx/production/c6b897f2873c4b8c2d6f395cf6a5e0e5ed49d9ef-1600x2400.heif?w=1600&amp;h=2400&amp;q=90&amp;auto=format 1600w" src="https://cdn.sanity.io/images/degpnzrx/production/c6b897f2873c4b8c2d6f395cf6a5e0e5ed49d9ef-1600x2400.heif?w=1600&amp;h=2400&amp;q=90&amp;auto=format" style="background-image: url(&quot;data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAeABQDASIAAhEBAxEB/8QAGgAAAQUBAAAAAAAAAAAAAAAAAAIFBgcIBP/EACMQAAICAgIBBAMAAAAAAAAAAAECAwQABQYhEQcTMlESMTP/xAAWAQEBAQAAAAAAAAAAAAAAAAABAgD/xAAXEQEBAQEAAAAAAAAAAAAAAAAAEQES/9oADAMBAAIRAxEAPwC9kGLOQTnHN62geKP31SQEM468lfrvGbY+qmvJqvVsCKsWT3pXHSgj9ZNw87qyJv6HDGmHbQ3IY7FeVZIpFDKynojDAsnc4G15RyKxflrW68rRgx1pVPkn6XOLacY3YsVYdhFNBFZjDFVHnz+I+s1/Lr6sk6TyQRtMg8K5XsYiWpBI6u8UbMvxJXsZUFU7wDm+mpcWp07dwV564MTJL03WGTvZ8B45sbj2bWsgaZ/kQPHnDCNX/9k=&quot;); background-size: cover;"><span class="pointer-events-none absolute inset-0 bg-brand/[0.06] transition-opacity duration-700 ease-in-out opacity-100" aria-hidden="true"></span></picture></a><p class="text-accent-sm transition-colors duration-300">About the Studio</p></div><div class="flex flex-1 flex-col gap-8"><a class="block flex-1 overflow-hidden transition-opacity duration-300 hover:opacity-80" href="https://good-fella.com/work/powerade"><picture class="relative flex items-center justify-center zoom-in-image h-full w-full object-cover"><img loading="eager" decoding="sync" alt="Powerade" sizes="800px" width="3840" height="2560" class="h-(--desired-height,100%) w-(--desired-width,100%) max-w-full transition-opacity duration-700 ease-in-out opacity-0" srcset="https://cdn.sanity.io/images/degpnzrx/production/f6c4f8afcce69097f69f97f64c75e62222c837c0-3840x2560.jpg?rect=0,2,3840,2556&amp;w=320&amp;h=213&amp;q=90&amp;auto=format 320w, https://cdn.sanity.io/images/degpnzrx/production/f6c4f8afcce69097f69f97f64c75e62222c837c0-3840x2560.jpg?w=480&amp;h=320&amp;q=90&amp;auto=format 480w, https://cdn.sanity.io/images/degpnzrx/production/f6c4f8afcce69097f69f97f64c75e62222c837c0-3840x2560.jpg?w=600&amp;h=400&amp;q=90&amp;auto=format 600w, https://cdn.sanity.io/images/degpnzrx/production/f6c4f8afcce69097f69f97f64c75e62222c837c0-3840x2560.jpg?rect=0,0,3838,2560&amp;w=1024&amp;h=683&amp;q=90&amp;auto=format 1024w, https://cdn.sanity.io/images/degpnzrx/production/f6c4f8afcce69097f69f97f64c75e62222c837c0-3840x2560.jpg?w=1440&amp;h=960&amp;q=90&amp;auto=format 1440w, https://cdn.sanity.io/images/degpnzrx/production/f6c4f8afcce69097f69f97f64c75e62222c837c0-3840x2560.jpg?w=1920&amp;h=1280&amp;q=90&amp;auto=format 1920w, https://cdn.sanity.io/images/degpnzrx/production/f6c4f8afcce69097f69f97f64c75e62222c837c0-3840x2560.jpg?rect=0,0,3839,2560&amp;w=2560&amp;h=1707&amp;q=90&amp;auto=format 2560w, https://cdn.sanity.io/images/degpnzrx/production/f6c4f8afcce69097f69f97f64c75e62222c837c0-3840x2560.jpg?w=3200&amp;h=2133&amp;q=90&amp;auto=format 3200w, https://cdn.sanity.io/images/degpnzrx/production/f6c4f8afcce69097f69f97f64c75e62222c837c0-3840x2560.jpg?w=3840&amp;h=2560&amp;q=90&amp;auto=format 3840w" src="https://cdn.sanity.io/images/degpnzrx/production/f6c4f8afcce69097f69f97f64c75e62222c837c0-3840x2560.jpg?w=3840&amp;h=2560&amp;q=90&amp;auto=format" style="background-image: url(&quot;data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAANABQDASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAUCAwYI/8QAIRAAAgEDBAMBAAAAAAAAAAAAAgMBAAQFBhETIiExUTL/xAAVAQEBAAAAAAAAAAAAAAAAAAAEBf/EAB4RAAEEAQUAAAAAAAAAAAAAAAABAgMRIRMUQVGB/9oADAMBAAIRAxEAPwDm/TWNt8jdNG7bxAAScT9n5V2ZxQAKzs1FC9u0zTTRkqXcmZpBmw+i9Uz1Tnn3aeIUpQmI/Ch2irccMe1pzUvvkA+R2thfDAwqipkfafFFSaQbk//Z&quot;); background-size: cover; object-position: 35.6% 50%;"><span class="pointer-events-none absolute inset-0 bg-brand/[0.06] transition-opacity duration-700 ease-in-out opacity-100" aria-hidden="true"></span></picture></a><p class="text-accent-sm transition-colors duration-300">Featured Project</p></div></div></div></div></div></div></div></div><div data-footer-body><footer data-theme="dark" class="relative h-auto min-h-svh overflow-hidden bg-background pt-48 lg:h-svh" style="transform: translate3d(0px, 0%, 0px);"><div class="pointer-events-none absolute top-[12.5%] bottom-0 left-0 z-20 w-1/2"><div class="size-full cursor-pointer"><div class="relative size-full"><div class="opacity-100" style="position: relative; width: 100%; height: 100%; overflow: hidden; pointer-events: auto; background: transparent;"><div style="width: 100%; height: 100%;"><canvas data-engine="three.js r182" style="display: block;"></canvas></div></div></div></div></div><div class="pointer-events-none absolute top-[12.5%] right-0 bottom-0 z-20 w-1/2"><div class="size-full cursor-pointer"><div class="relative size-full"><div class="opacity-100" style="position: relative; width: 100%; height: 100%; overflow: hidden; pointer-events: auto; background: transparent;"><div style="width: 100%; height: 100%;"><canvas data-engine="three.js r182" style="display: block;"></canvas></div></div></div></div></div><div class="grid-container pointer-events-none relative z-30 flex h-full flex-col" style="opacity: 1;"><div class="grid-layout !gap-y-48 lg:gap-y-0"><div class="grid-span-12 lg:grid-span-3 lg:grid-start-1 pointer-events-auto flex flex-col gap-16"><div><p class="mb-8 font-medium text-body text-foreground">Don't miss out on future updates.</p><form class="flex flex-col gap-6"><div class="flex flex-col gap-6"><input class="flex w-full border border-border bg-surface font-sans text-foreground file:border-0 file:bg-transparent file:font-medium placeholder:text-foreground-muted outline-none transition-colors duration-200 ease-out focus:border-foreground disabled:cursor-not-allowed disabled:opacity-50 h-40 px-12 py-8 text-body-sm file:text-body-sm" placeholder="Name" required="" autocomplete="name" type="text" name="name"><input class="flex w-full border border-border bg-surface font-sans text-foreground file:border-0 file:bg-transparent file:font-medium placeholder:text-foreground-muted outline-none transition-colors duration-200 ease-out focus:border-foreground disabled:cursor-not-allowed disabled:opacity-50 h-40 px-12 py-8 text-body-sm file:text-body-sm" placeholder="Email" required="" autocomplete="email" type="email" name="email"><button type="submit" class="group inline-flex min-w-0 shrink-0 cursor-pointer items-center justify-center whitespace-nowrap font-medium font-mono uppercase outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 text-body-sm w-full"><span class="relative flex w-full items-center gap-6"><span class="flex items-center justify-center transition-transform duration-700 [transition-timing-function:var(--ease-power4-in-out)] size-32 lg:size-40 origin-left -rotate-45 scale-0 bg-foreground text-background group-hover:rotate-0 group-hover:scale-100"><svg class="size-[0.75em]" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"></path></svg></span><span class="flex w-full flex-1 items-center justify-center transition-transform duration-700 [transition-timing-function:var(--ease-power4-in-out)] h-32 -translate-x-[calc(32px+6px)] px-8 lg:h-40 lg:-translate-x-[calc(40px+6px)] lg:px-12 bg-foreground text-background group-hover:translate-x-0"><span>Subscribe</span></span><span class="flex items-center justify-center transition-transform duration-700 [transition-timing-function:var(--ease-power4-in-out)] size-32 lg:size-40 absolute right-0 z-10 origin-right rotate-0 scale-100 bg-foreground text-background group-hover:-rotate-45 group-hover:scale-0"><svg class="size-[0.75em]" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"></path></svg></span></span></button></div><input autocomplete="off" tabindex="-1" aria-hidden="true" class="pointer-events-none absolute -left-[9999px] -z-10 h-px w-px overflow-hidden opacity-0" type="text" name="website"><p class="text-body-sm text-foreground-muted opacity-60">Unsubscribe anytime.</p></form></div><div class="flex flex-col items-start gap-4"><p class="flex items-center gap-8 text-accent-sm text-foreground-muted"><span class="inline-block size-8 shrink-0 animate-pulse bg-brand"></span><span>Accepting Projects.
+Join the waitlist.</span></p><span class="inline-flex items-center gap-8 text-accent-sm text-foreground-muted tex-foreground-muted"><span class="inline-block size-8 shrink-0 animate-pulse bg-brand"></span><span>Only 3 spots left</span></span></div></div><div class="grid-span-12 lg:grid-span-2 lg:grid-start-6 pointer-events-auto"><ul class="flex flex-col items-start gap-4 space-y-4 lg:items-center"><li><a class="text-accent text-foreground-muted" aria-label="Home" href="/"><span style="position: relative; display: inline-block; white-space: nowrap;"><span class="sr-only">Home</span><span aria-hidden="true" style="visibility: hidden; white-space: nowrap;">Home</span><span aria-hidden="true" style="position: absolute; top: 0px; left: 0px; white-space: nowrap;">Home</span></span></a></li><li><a class="text-accent text-foreground-muted" aria-label="Work" href="/work"><span style="position: relative; display: inline-block; white-space: nowrap;"><span class="sr-only">Work</span><span aria-hidden="true" style="visibility: hidden; white-space: nowrap;">Work</span><span aria-hidden="true" style="position: absolute; top: 0px; left: 0px; white-space: nowrap;">Work</span></span></a></li><li><a class="text-accent text-foreground-muted" aria-label="Pricing" href="/pricing"><span style="position: relative; display: inline-block; white-space: nowrap;"><span class="sr-only">Pricing</span><span aria-hidden="true" style="visibility: hidden; white-space: nowrap;">Pricing</span><span aria-hidden="true" style="position: absolute; top: 0px; left: 0px; white-space: nowrap;">Pricing</span></span></a></li><li><a class="text-accent text-foreground-muted" aria-label="About" href="/about"><span style="position: relative; display: inline-block; white-space: nowrap;"><span class="sr-only">About</span><span aria-hidden="true" style="visibility: hidden; white-space: nowrap;">About</span><span aria-hidden="true" style="position: absolute; top: 0px; left: 0px; white-space: nowrap;">About</span></span></a></li><li><a class="text-accent text-foreground-muted" aria-label="Contact" href="/contact"><span style="position: relative; display: inline-block; white-space: nowrap;"><span class="sr-only">Contact</span><span aria-hidden="true" style="visibility: hidden; white-space: nowrap;">Contact</span><span aria-hidden="true" style="position: absolute; top: 0px; left: 0px; white-space: nowrap;">Contact</span></span></a></li></ul></div><div class="grid-span-12 lg:grid-span-3 lg:grid-start-10 pointer-events-auto flex flex-col gap-16"><div class="prose prose-sm text-foreground-muted"><div class="flex flex-col gap-16"><div class="text-body empty:hidden" data-paragraph="true"><span class="invisible" style="visibility: visible;"><div class="split-line-mask" aria-hidden="true" style="position: relative; display: block; text-align: start; overflow: clip;"><div class="split-line" aria-hidden="true" style="position: relative; display: block; text-align: start;"><a class="group relative no-underline outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background" href="mailto:hello@{{DOMAIN}}">contact@{{DOMAIN}}<span class="pointer-events-none absolute inset-x-0 -bottom-1" aria-hidden="true"><span class="absolute inset-x-0 top-0 h-px origin-left scale-x-100 bg-current transition-transform delay-300 duration-700 [transition-timing-function:cubic-bezier(0.625,0.05,0,1)] group-hover:origin-right group-hover:scale-x-0 group-hover:delay-0 group-focus-visible:origin-right group-focus-visible:scale-x-0 group-focus-visible:delay-0"></span><span class="absolute inset-x-0 top-0 h-px origin-right scale-x-0 bg-current transition-transform delay-0 duration-700 [transition-timing-function:cubic-bezier(0.625,0.05,0,1)] group-hover:origin-left group-hover:scale-x-100 group-hover:delay-300 group-focus-visible:origin-left group-focus-visible:scale-x-100 group-focus-visible:delay-300"></span></span></a></div></div><div class="split-line-mask" aria-hidden="true" style="position: relative; display: block; text-align: start; overflow: clip;"><div class="split-line" aria-hidden="true" style="position: relative; display: block; text-align: start;"><a class="group relative no-underline outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background" href="mailto:hello@{{DOMAIN}}">julian@{{DOMAIN}}<span class="pointer-events-none absolute inset-x-0 -bottom-1" aria-hidden="true"><span class="absolute inset-x-0 top-0 h-px origin-left scale-x-100 bg-current transition-transform delay-300 duration-700 [transition-timing-function:cubic-bezier(0.625,0.05,0,1)] group-hover:origin-right group-hover:scale-x-0 group-hover:delay-0 group-focus-visible:origin-right group-focus-visible:scale-x-0 group-focus-visible:delay-0"></span><span class="absolute inset-x-0 top-0 h-px origin-right scale-x-0 bg-current transition-transform delay-0 duration-700 [transition-timing-function:cubic-bezier(0.625,0.05,0,1)] group-hover:origin-left group-hover:scale-x-100 group-hover:delay-300 group-focus-visible:origin-left group-focus-visible:scale-x-100 group-focus-visible:delay-300"></span></span></a></div></div><div class="split-line-mask" aria-hidden="true" style="position: relative; display: block; text-align: start; overflow: clip;"><div class="split-line" aria-hidden="true" style="position: relative; display: block; text-align: start;"><a class="group relative no-underline outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background" href="mailto:hello@{{DOMAIN}}">adrian@{{DOMAIN}}<span class="pointer-events-none absolute inset-x-0 -bottom-1" aria-hidden="true"><span class="absolute inset-x-0 top-0 h-px origin-left scale-x-100 bg-current transition-transform delay-300 duration-700 [transition-timing-function:cubic-bezier(0.625,0.05,0,1)] group-hover:origin-right group-hover:scale-x-0 group-hover:delay-0 group-focus-visible:origin-right group-focus-visible:scale-x-0 group-focus-visible:delay-0"></span><span class="absolute inset-x-0 top-0 h-px origin-right scale-x-0 bg-current transition-transform delay-0 duration-700 [transition-timing-function:cubic-bezier(0.625,0.05,0,1)] group-hover:origin-left group-hover:scale-x-100 group-hover:delay-300 group-focus-visible:origin-left group-focus-visible:scale-x-100 group-focus-visible:delay-300"></span></span></a></div></div></span></div><div class="text-body empty:hidden" data-paragraph="true"><span class="invisible" style="visibility: visible;"><div class="split-line-mask" aria-hidden="true" style="position: relative; display: block; text-align: start; overflow: clip;"><div class="split-line" aria-hidden="true" style="position: relative; display: block; text-align: start;"><a class="group relative no-underline outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background" href="/privacy-policy">Privacy Policy<span class="pointer-events-none absolute inset-x-0 -bottom-1" aria-hidden="true"><span class="absolute inset-x-0 top-0 h-px origin-left scale-x-100 bg-current transition-transform delay-300 duration-700 [transition-timing-function:cubic-bezier(0.625,0.05,0,1)] group-hover:origin-right group-hover:scale-x-0 group-hover:delay-0 group-focus-visible:origin-right group-focus-visible:scale-x-0 group-focus-visible:delay-0"></span><span class="absolute inset-x-0 top-0 h-px origin-right scale-x-0 bg-current transition-transform delay-0 duration-700 [transition-timing-function:cubic-bezier(0.625,0.05,0,1)] group-hover:origin-left group-hover:scale-x-100 group-hover:delay-300 group-focus-visible:origin-left group-focus-visible:scale-x-100 group-focus-visible:delay-300"></span></span></a></div></div><div class="split-line-mask" aria-hidden="true" style="position: relative; display: block; text-align: start; overflow: clip;"><div class="split-line" aria-hidden="true" style="position: relative; display: block; text-align: start;"><a class="group relative no-underline outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background" href="/legal-notice">Legal Notice<span class="pointer-events-none absolute inset-x-0 -bottom-1" aria-hidden="true"><span class="absolute inset-x-0 top-0 h-px origin-left scale-x-100 bg-current transition-transform delay-300 duration-700 [transition-timing-function:cubic-bezier(0.625,0.05,0,1)] group-hover:origin-right group-hover:scale-x-0 group-hover:delay-0 group-focus-visible:origin-right group-focus-visible:scale-x-0 group-focus-visible:delay-0"></span><span class="absolute inset-x-0 top-0 h-px origin-right scale-x-0 bg-current transition-transform delay-0 duration-700 [transition-timing-function:cubic-bezier(0.625,0.05,0,1)] group-hover:origin-left group-hover:scale-x-100 group-hover:delay-300 group-focus-visible:origin-left group-focus-visible:scale-x-100 group-focus-visible:delay-300"></span></span></a></div></div></span></div></div></div><div class="flex flex-col gap-4 text-accent-sm text-foreground-muted opacity-40"><button type="button" class="flex cursor-pointer items-center gap-6"><kbd class="bg-surface px-4 py-2">⌘G</kbd> grid</button><button type="button" class="flex cursor-pointer items-center gap-6"><kbd class="bg-surface px-4 py-2">C</kbd> change color</button></div></div></div><div class="pointer-events-auto pt-[12.5%] text-center text-body text-foreground-muted"><span>© 2026</span><span class="prose prose-sm inline"> <div class="flex flex-col gap-16"><div class="text-body empty:hidden" data-paragraph="true"><span class="invisible" style="visibility: visible;"><div class="split-line-mask" aria-hidden="true" style="position: relative; display: block; text-align: center; overflow: clip;"><div class="split-line" aria-hidden="true" style="position: relative; display: block; text-align: center;">{{COMPANY}} Studio GmbH.</div></div><div class="split-line-mask" aria-hidden="true" style="position: relative; display: block; text-align: center; overflow: clip;"><div class="split-line" aria-hidden="true" style="position: relative; display: block; text-align: center;">Let the Fellas handle it.</div></div></span></div></div></span></div><div class="mt-auto flex flex-col"><div class="mt-auto overflow-hidden"><svg viewBox="0 0 1727 314" fill="none" class="w-full text-foreground opacity-10 animate-watermark" preserveAspectRatio="xMinYMid meet" aria-hidden="true" data-wordmark="svg" style="width: 1376px; height: 250px; max-width: 100%;"><text style="animation-delay: 0s;" class="goodfella-letter-animated" x="0" y="313.9999990463257" font-size="436.11111111111114" font-family="var(--display)" font-weight="700" data-brand="company" data-fit="svg" fill="var(--c1)">{{COMPANY}}</text></svg></div></div></div></footer></div></div>
+</div>
+<script>
+/* Makes the clone self-sufficient: drop it anywhere, call applyBrand(), and it
+   wears that project's name and palette. The placeholders are wrapped at load
+   so they can be rewritten any number of times without reparsing, which is what
+   lets one control panel restyle a whole library at once. */
+(function () {
+  var ROLE = { COMPANY: "company", TAGLINE: "tagline", DOMAIN: "domain" };
+  var re = /\{\{(COMPANY|TAGLINE|DOMAIN)\}\}/g;
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  var hits = [];
+  while (walker.nextNode()) {
+    re.lastIndex = 0;
+    var par = walker.currentNode.parentElement;
+    // An HTML <span> inside an <svg> is in the wrong namespace and draws
+    // nothing, and an element already marked as a brand slot sets its own
+    // text. Both are handled elsewhere.
+    if (!par || par.closest("svg") || par.hasAttribute("data-brand")) continue;
+    if (re.test(walker.currentNode.nodeValue)) hits.push(walker.currentNode);
+  }
+  hits.forEach(function (node) {
+    var s = node.nodeValue, frag = document.createDocumentFragment(), last = 0, m;
+    re.lastIndex = 0;
+    while ((m = re.exec(s))) {
+      if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+      var sp = document.createElement("span");
+      sp.setAttribute("data-brand", ROLE[m[1]]);
+      sp.textContent = "{{" + m[1] + "}}";
+      frag.appendChild(sp);
+      last = re.lastIndex;
+    }
+    if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  });
+  window.applyBrand = function (b) {
+    b = b || {};
+    if (b.tokens) {
+      for (var k in b.tokens) document.documentElement.style.setProperty(k, b.tokens[k]);
+    }
+    var map = { company: b.company, tagline: b.tagline, domain: b.domain };
+    document.querySelectorAll("[data-brand]").forEach(function (el) {
+      var v = map[el.getAttribute("data-brand")];
+      if (v != null && v !== "") el.textContent = v;
+    });
+    if (b.domain) {
+      document.querySelectorAll('a[href*="DOMAIN"]').forEach(function (a) {
+        a.setAttribute("href", a.getAttribute("href").replace(/\{\{DOMAIN\}\}/g, b.domain));
+      });
+    }
+    // Fit each wordmark to the box the reference's own mark occupied. The new
+    // name is rarely the old one's length — "Peekshifts" against "Mitra" — so a
+    // fixed size would either overflow the footer or sit lost inside it. Start
+    // from the height, then shrink until the width fits.
+    // SVG wordmark: the <text> replaced outlined letterforms, so the viewBox
+    // has to follow the new name's measured advance width or the glyphs are
+    // squeezed into the old name's proportions.
+    // A giant display wordmark KEEPS its frame and crops, the way cooldock's
+    // and vansita's do on the live sites. A small logo in a row of links must
+    // not: "Peekshifts" in luffu.com's frame, built for "Luffu", came out as
+    // "Acl". So the small ones grow sideways — height held, never shrunk,
+    // which is the move a real rebrand would make.
+    document.querySelectorAll('svg[data-wordmark="svg"]').forEach(function (svg) {
+      var t = svg.querySelector('[data-brand="company"]');
+      if (!t || !t.getBBox) return;
+      var box = svg.getBoundingClientRect();
+      if (box.height > 90 || box.width > window.innerWidth * 0.45) {
+        // NEVER crop sideways when there is room. The frame grows to hold the
+        // new name, and max-width scales the whole mark down uniformly if the
+        // footer is narrower than that — smaller type, every letter present,
+        // and the mark still centred in the space it has. (The bottom crop,
+        // which is the reference's own, comes from the frame's height and is
+        // untouched by this.)
+        try {
+          var dvb = (svg.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+          if (dvb.length !== 4) return;
+          var db = t.getBBox();
+          if (!db.width) return;
+          var inset = Math.max(0, parseFloat(t.getAttribute("x") || dvb[0]) - dvb[0]);
+          var need = (db.x - dvb[0]) + db.width + inset;
+          if (need > dvb[2]) {
+            svg.setAttribute("viewBox", dvb[0] + " " + dvb[1] + " " + need + " " + dvb[3]);
+            if (box.height > 2) svg.style.width = (box.height * (need / dvb[3])) + "px";
+          }
+          svg.style.maxWidth = "100%";
+        } catch (e) { }
+        return;
+      }
+      try {
+        var bb = t.getBBox();
+        if (!bb.width || !bb.height) return;
+        var vb = (svg.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+        if (vb.length !== 4) return;
+        var need = (bb.x + bb.width) + vb[3] * 0.06;
+        if (need <= vb[2]) return;                       // the name already fits
+        svg.setAttribute("viewBox", vb[0] + " " + vb[1] + " " + need + " " + vb[3]);
+        if (box.height > 2) svg.style.width = (box.height * (need / vb[3])) + "px";
+      } catch (e) { /* a detached svg cannot be measured */ }
+    });
+
+    // Mask wordmark: the box behind it — its gradient, its animation — is left
+    // exactly as the reference wrote it. Only the mask is rebuilt, from the new
+    // name set as SVG text, so the effect shows through the new letters.
+    // cooldock.app's word is an HTML <p> in a <foreignObject>, sized in CSS,
+    // so it overflows rather than scaling. Same rule: shrink it until the
+    // whole name is on screen.
+    document.querySelectorAll('svg[data-wordmark="svg-html"]').forEach(function (svg) {
+      var el = svg.querySelector('[data-brand="company"]');
+      if (!el) return;
+      var fo = svg.querySelector("foreignObject");
+      var room = fo ? parseFloat(fo.getAttribute("width") || "0") : 0;
+      if (!room) return;
+      el.style.whiteSpace = "nowrap";
+      el.style.textAlign = "center";
+      for (var i = 0; i < 14 && el.scrollWidth > room; i++) {
+        var fs = parseFloat(getComputedStyle(el).fontSize);
+        if (!fs) break;
+        el.style.fontSize = (fs * Math.max(0.78, room / el.scrollWidth)) + "px";
+      }
+    });
+
+    document.querySelectorAll('[data-wordmark="mask"]').forEach(function (el) {
+      var name = (b.company || "Company");
+      var box = (el.getAttribute("data-brand-box") || "0x0").split("x").map(Number);
+      var boxH = box[1] || el.getBoundingClientRect().height || 40;
+      var face = getComputedStyle(el).getPropertyValue("--display").trim()
+                 || "Georgia, serif";
+      // Measure the name before writing the mask: the viewBox must be the
+      // name's own bounding box or the letters come out stretched.
+      var ns = "http://www.w3.org/2000/svg";
+      var probe = document.createElementNS(ns, "svg");
+      probe.setAttribute("style",
+        "position:absolute;left:-9999px;top:0;width:10px;height:10px;overflow:visible");
+      var pt = document.createElementNS(ns, "text");
+      pt.setAttribute("font-size", "100");
+      pt.setAttribute("font-family", face);
+      pt.setAttribute("font-weight", "700");
+      pt.textContent = name;
+      probe.appendChild(pt);
+      document.body.appendChild(probe);
+      var bb;
+      try { bb = pt.getBBox(); } catch (e) { bb = null; }
+      document.body.removeChild(probe);
+      if (!bb || !bb.width || !bb.height) return;
+
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' +
+                bb.x + " " + bb.y + " " + bb.width + " " + bb.height +
+                '"><text x="0" y="0" font-size="100" font-family="' +
+                face.replace(/"/g, "'") + '" font-weight="700" fill="#fff">' +
+                name.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</text></svg>";
+      var url = 'url("data:image/svg+xml,' + encodeURIComponent(svg).replace(/'/g, "%27") + '")';
+      el.style.maskImage = url;
+      el.style.webkitMaskImage = url;
+      el.style.maskRepeat = el.style.webkitMaskRepeat = "no-repeat";
+      el.style.maskSize = el.style.webkitMaskSize = "100% 100%";
+      el.style.maskPosition = el.style.webkitMaskPosition = "left center";
+      // Same height as the reference's mark, width as the new name needs —
+      // but never past the edge of the screen. getmitra.com's mark starts at
+      // x=620 inside a 660px parent with overflow visible, so the width the
+      // new name wanted put 328px of "Peekshifts" off the right of a 1440px
+      // window and the clone read "Peeks". Clamp the width to the room there
+      // actually is and take the height down with it, so the letterforms
+      // stay the shape the reference drew.
+      var wantW = boxH * (bb.width / bb.height);
+      var mb = el.getBoundingClientRect();
+      var lim = document.documentElement.clientWidth;
+      for (var a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+        var ov = getComputedStyle(a);
+        if (/hidden|clip|scroll|auto/.test(ov.overflowX + ov.overflow)) {
+          lim = a.getBoundingClientRect().right;
+          break;
+        }
+      }
+      var maskRoom = Math.max(40, Math.floor(lim - mb.left - 16));
+      // Shrinking is the LAST resort. getmitra.com's "Mitra" is cut off by the
+      // footer's bottom edge — that crop is the design — and scaling the mark
+      // down to make a longer name fit sideways throws it away. There are
+      // 600-odd empty pixels to the mark's left, so slide into those first,
+      // which is the move a real rebrand would make, and keep the reference's
+      // size and its bottom crop intact.
+      var shift = 0;
+      if (wantW > maskRoom) {
+        var stage = el.closest("[data-fidelity-subject]") || document.body;
+        var leftFloor = stage.getBoundingClientRect().left + 24;
+        shift = Math.min(wantW - maskRoom, Math.max(0, mb.left - leftFloor));
+        if (shift > 0) {
+          var had = el.style.transform || "";
+          el.style.transform = (had ? had + " " : "") + "translateX(" + (-shift) + "px)";
+          maskRoom += shift;
+        }
+      }
+      var scale = wantW > maskRoom ? maskRoom / wantW : 1;
+      el.style.height = (boxH * scale) + "px";
+      el.style.width = (wantW * scale) + "px";
+      el.style.aspectRatio = "auto";
+    });
+
+    document.querySelectorAll(".fl-wordmark").forEach(function (el) {
+      var boxH = parseFloat(el.style.height) || el.clientHeight || 40;
+      var boxW = parseFloat(el.style.width) || el.clientWidth || 200;
+      // Fill the HEIGHT the reference's letterforms filled. Do not GUESS the
+      // ratio of font size to ink: assuming caps are 0.72 of the size pushed
+      // every mark to about 140% of its box, because the ink measured here runs
+      // ascender to descender, not cap height. Set a size, measure what it
+      // actually drew, and scale once by the error. Exact in one step, and it
+      // stays exact whatever typeface the project picks.
+      var size = boxH;
+      // Width is bounded by the room actually available, not by the old mark's
+      // width. "Peekshifts" is ten letters where "Arlo" was four; measuring
+      // against Arlo's box shrank it to half height while the space to its
+      // right sat empty. Overflow is visible, so it may use that space.
+      // The room is the page's right edge, not the old mark's box. A giant
+      // wordmark sits in a band with empty space beside it; measuring against
+      // the parent alone left joinarlo's name at 55% of its height with half
+      // the footer blank to its right.
+      var eb = el.getBoundingClientRect();
+      // Stop at the first ancestor that would CUT the name off, and use its
+      // edge. Measuring to the viewport let cooldock's name run 93px past a
+      // footer with overflow hidden, so the fit said 94% while the reader saw
+      // the last letters sliced away.
+      var edge = document.documentElement.clientWidth;
+      for (var a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+        var o = getComputedStyle(a);
+        if (/hidden|clip|scroll|auto/.test(o.overflowX + o.overflow)) {
+          edge = a.getBoundingClientRect().right;
+          break;
+        }
+      }
+      // What is actually on screen, NOT the reference's own box. boxW was cut
+      // to the REFERENCE's name: keeping it as a floor sliced baseten's small
+      // mark in half (91px of box, 178px of word) and pushed its giant one
+      // 300px off a 1100px window, because the loop below saw "enough room".
+      var room = Math.max(40, Math.floor(edge - eb.left - 16));
+      el.style.width = "auto";
+      el.style.maxWidth = room + "px";
+      el.style.fontSize = size + "px";
+      var rng = document.createRange();
+      rng.selectNodeContents(el);
+      var ink = rng.getBoundingClientRect().height;
+      if (ink > 1) {
+        size = size * (boxH / ink);
+        el.style.fontSize = size + "px";
+      }
+      // Only now, and only if it is too wide for the room, give up some height.
+      for (var i = 0; i < 60 && el.scrollWidth > room && size > 6; i++) {
+        size *= 0.97;
+        el.style.fontSize = size + "px";
+      }
+    });
+    // LAST: sit the new letters where the reference's letters sat.
+    //
+    // Every branch above fits the name INSIDE the mark's box and stops there,
+    // which assumes the new type fills the box the way the old type did. It
+    // does not — descender depth is a property of the typeface. getmitra.com's
+    // "Mitra" is cut flush by the footer's bottom edge and good-fella's word
+    // all but touches it, while ours floated well above both. So measure the
+    // ink that actually got drawn and drop it until its bottom lands on the
+    // box bottom: where the reference clipped, this clips too.
+    document.querySelectorAll("[data-wordmark]").forEach(function (el) {
+      var ink = el.querySelector('[data-brand="company"]');
+      if (!ink || !ink.getBoundingClientRect) return;
+      var box = el.getBoundingClientRect();
+      var ib = ink.getBoundingClientRect();
+      if (!ib.height || box.height < 90) return;   // display marks only
+      var dy = box.bottom - ib.bottom;
+      if (Math.abs(dy) < 1.5) return;
+      if (ink.namespaceURI === "http://www.w3.org/2000/svg") {
+        // SVG user units, not screen pixels: the frame is scaled.
+        var vb = (el.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+        var k = (vb.length === 4 && box.height) ? vb[3] / box.height : 1;
+        ink.setAttribute("transform", "translate(0," + (dy * k) + ")");
+      } else {
+        var had = ink.style.transform || "";
+        ink.style.transform = (had ? had + " " : "") + "translateY(" + dy + "px)";
+      }
+    });
+
+    // A .fl-wordmark span holds its name as plain text, so it has no inner
+    // [data-brand] node for the pass above to measure — joinarlo.com's word
+    // kept a band of empty footer under it. Measure the text itself.
+    document.querySelectorAll(".fl-wordmark").forEach(function (el) {
+      var box = el.getBoundingClientRect();
+      if (box.height < 90) return;
+      var rng = document.createRange();
+      rng.selectNodeContents(el);
+      var ib = rng.getBoundingClientRect();
+      if (!ib.height) return;
+      var dy = box.bottom - ib.bottom;
+      if (Math.abs(dy) < 1.5) return;
+      var had = el.style.transform || "";
+      el.style.transform = (had ? had + " " : "") + "translateY(" + dy + "px)";
+    });
+
+    document.documentElement.setAttribute("data-branded", "1");
+    window.__flBrand = b;
+  };
+
+  /* Fitting a wordmark means MEASURING it, and the measurement only holds for
+     the font and the window it was taken in. The webfont settles after the
+     first pass and the frame is whatever width the browser is, so a name
+     fitted at load came out overflowing a moment later. */
+  var refit = null;
+  function reflow() {
+    if (!window.__flBrand) return;
+    clearTimeout(refit);
+    refit = setTimeout(function () { window.applyBrand(window.__flBrand); }, 60);
+  }
+  window.addEventListener("resize", reflow);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reflow);
+  /* A clone opened on its own still has to look like something, so it brands
+     itself with the defaults rather than showing raw {{COMPANY}} braces. */
+  window.applyBrand({ company: "Acme", tagline: "The one line that says what it does.",
+                      domain: "acme.com" });
+})();
+</script>
+</body></html>

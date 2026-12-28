@@ -46,6 +46,13 @@ dashboard… the page borrows the register of the artefact the work actually hap
 ground, ink text, a citation highlight, an approval seal, a flag."* Every token on that page
 is a part of a physical file. That is why nobody can argue with it.
 
+**Guard — don't slide into the costume (founder, 22 Dec 2026).** This derives the
+palette's *colours* from the object's materials (ink, paper, a highlight). It does
+NOT mean dress the page AS that document. Turning the page into a newspaper / menu /
+ledger / notebook is the costume **SKILL.md stage 2b forbids**. "Set as a document"
+here means the ink-and-paper *colour register* only — never the layout or a page
+that impersonates an artefact.
+
 **Checkable:**
 
 - [ ] One sentence in the guide naming the object, in a noun a non-designer would use.
@@ -172,9 +179,21 @@ secondary copy is the default state and black is reserved for emphasis.
 - [ ] Exactly one saturated colour in the token list, with one meaning written beside it.
 - [ ] A painted-share target per token, and a measurement against the built page. 0.00% is a
       failure, not restraint.
-- [ ] The primary action is **ink**, unless the deviation axis *is* colour. kuote's primary
-      button is ink precisely because the character is spent on photography, and a loud
-      button would spend it in the wrong place.
+- [ ] **The primary action must be the single most prominent element on the page — and which
+      way it earns that is a CHOICE, not a default to fall into.** A button reads as *the*
+      action two ways: by **weight** (a solid ink/dark pill — the only filled element on a pale
+      ground) or by **hue** (one *licensed accent*: the single saturated spot the muted rule
+      allows, reserved for the action alone). Both are valid. kuote's is ink-by-weight because
+      the character is spent on photography and a loud button would waste it — but **ink is not
+      the automatic answer.** Convention is a coloured primary; a quiet brand can earn the same
+      prominence by weight. Pick one deliberately and write which, with why.
+- [ ] **The action colour must clear a real gap from the body ink** (a distinct lightness or
+      hue). A near-ink "accent" used on the button is the silent failure the live guide hit:
+      the swatch says *accent*, the eye says *black*, and nobody chose the quiet action — the
+      muted palette just collapsed it into ink. If the chosen `--action` sits within that gap
+      of `--ink`, **warn, don't ship**: either push it to a real accent or commit to
+      ink-by-weight on purpose. The judge is not the writer — measure `--action` against
+      `--ink` and against the ground, never eyeball it.
 - [ ] A "don't" line for the inversion the build will attempt anyway — kuote's is *"treat
       the primary as a neutral because it happens to be brown"* (§12).
 
@@ -188,6 +207,75 @@ secondary copy is the default state and black is reserved for emphasis.
 - [ ] No ratio in the guide that no script printed.
 
 ---
+
+## When restraint reads bland (founder, 22 Dec 2026)
+
+The "one status colour, 1–2%, everything neutral" rule below is a **credibility-floor**
+move — right for conservative B2B, but applied by default it produces the timid,
+basic palette that reads AI. The distinctive references do the opposite and it is
+why they have life: they **commit to colour** — Shopify Ventures is ~30% hot pink
+with a lime accent, Opero ~24% deep blue, Lonser deep blue on cream, runcycle a full
+spread of thread pastels (measured from their images, 22 Dec 2026). A single muted
+accent on 95% neutral is the bland default, not the safe version of good.
+
+So **colour commitment is a deviation axis** a brand can spend on:
+- **Commit the hero colour** — real saturation, and a meaningful *share* (a colour
+  field, a bold ground), not a 2% chip.
+- **A two-colour pairing** (often warm + cool pulled from the same image) gives depth
+  a lone accent can't — the room photo has warm candle-gold AND cool blue; use both.
+- **Judge palette ON the imagery, not a swatch plate** — in a photo-forward direction
+  the image carries most of the colour (this file already says the photography drives
+  more of the look than the palette); an abstract card strips that out and any palette
+  looks flat. Build the options on the real hero.
+
+Restraint is still correct for a floor-clearing B2B with no credibility to spend
+(`style-vocabulary.md`); it is the wrong default for a brand with character budget.
+Decide which, and say so.
+
+## Measured registers — match the brand's WORLD, not "software = blue" (22 Dec 2026)
+
+Palettes from real sites in the brand's own world, measured from their images:
+
+- **Restaurant / hospitality** = **earthy**, and the food/room **photography carries
+  the colour**. Archer: olive `#6B6B49` + near-black `#211E12` + cream `#F4F5F3`.
+  Ramen house: cream `#FBF3E9` + one warm **red** punch. Wine bar / ghostbar: black
+  `#100C0A` + cream `#F0E7DD` + the dish photos. Optional single warm accent (red).
+  **Not amber-cliché, not blue.**
+- Accessibility gotcha: a **mid-tone** olive like `#6B6B49` fails AA with dark text
+  (black on it is only ~3.7:1). Deepen the ground to a dark olive (`#343826`) with
+  cream text, or lighten it — measure, don't eyeball (22 Dec 2026).
+- **Tech / software (esp. illustration-led)** = folkfold's blue (`#2b37d6`) or
+  gradients.
+
+The trap this fixes: an earlier project is restaurant *software*, and I twice reached for a
+tech palette (dot-matrix, then deep blue). It sells to restaurants, so it reads
+**hospitality** — earthy + real food/room photography. **Match the register to the
+brand's world, not to the fact that it's software.**
+
+## Best-practice checks (web colour systems) — the anti-AI layer
+
+The three constraints above decide WHERE colours come from. These decide whether the
+result reads designed or AI (added 22 Dec 2026, from web colour-system practice —
+Vision Australia 60-30-10; atmos / Refactoring UI colour systems):
+
+- **60-30-10.** ~60% dominant (a neutral), ~30% secondary, ~10% accent. This is the
+  same shape as the one-accent limit above, stated as proportions.
+- **Neutrals are TINTED, never pure.** `#000`/`#fff` and evenly-saturated hues are the
+  AI tell. Dark neutral = a low-saturation warm or cool near-black; light neutral = an
+  off-white with a hue. Deriving from the photo/object gives this for free (the room
+  photo's dark is `#1B1310`, a warm near-black — not `#000`).
+- **One accent, and it must survive GREYSCALE.** Desaturate the palette: if the accent
+  stops standing out, the hierarchy fails. (Pairs with the 1–2% painted-share rule.)
+- **Build a scale per colour** — tints→shades (e.g. 50–950, base 500, hue fixed, vary
+  lightness in HSL), neutrals getting the most steps. Then **semantic tokens**
+  (`--bg`, `--ink`, `--accent`, `--line`) point at the scale, so one change updates the
+  page. This is what `bible.css` ships.
+- **Verify contrast on the real text**, not the scale position (already enforced by
+  `verify-build.sh`).
+
+Why this matters for the "AI palette" complaint: an AI palette is the sector cliché
+(constraint-3 failure) rendered as pure, evenly-saturated hues with no tinted neutrals
+and no scale. Fix both ends: derive from a real source AND run these checks.
 
 ## Options, then a pick
 

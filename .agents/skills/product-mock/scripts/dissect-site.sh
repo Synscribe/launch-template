@@ -7,10 +7,14 @@
 set -euo pipefail
 URL="${1:?usage: dissect-site.sh <url> <slug>}"
 SLUG="${2:?usage: dissect-site.sh <url> <slug>}"
+WIDTH="${3:-1440}"   # a phone-width read is a different reference, not the same one
+HEIGHT="${4:-900}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OUT="$HERE/../references/dissections"
 mkdir -p "$OUT" ~/.dev-browser/tmp
 printf '%s' "$URL" > ~/.dev-browser/tmp/dissect-target.txt
+printf '%s' "$WIDTH" > ~/.dev-browser/tmp/dissect-width.txt
+printf '%s' "$HEIGHT" > ~/.dev-browser/tmp/dissect-height.txt
 
 dev-browser --headless --timeout 180 run "$HERE/dissect-site.js"
 cp ~/.dev-browser/tmp/dissect-out.json "$OUT/$SLUG.json"

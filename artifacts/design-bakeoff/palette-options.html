@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>kuote — palette options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --paper:#f3f0e8; --leaf:#fbfaf7; --ink:#17181a; --ink-2:#5a5953; --ink-3:#6f6d66;
+  --rule:#e4dfd4; --faint:#b9b3a4; --seal:#3f5c44; --seal-tint:#dfe7e0;
+  --flag:#9b4a2f; --flag-tint:#f1e2db; --mark:#ecdcab; --mark-deep:#6b510a;
+  --raised:0 14px 24px -14px rgba(34,30,14,.5), 0 2px 4px -2px rgba(34,30,14,.32);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:Inter,-apple-system,sans-serif; font-size:16px; line-height:1.6;
+  letter-spacing:-0.0117em; font-weight:400;
+}
+.wrap{max-width:1016px; margin:0 auto; padding:0 24px}
+h1{font-size:44px; line-height:1; letter-spacing:-0.05em; font-weight:400; margin:0 0 16px}
+h2{font-size:23px; line-height:1.3; letter-spacing:-0.024em; font-weight:500; margin:0}
+.lede{font-size:20px; line-height:1.45; letter-spacing:-0.018em; color:var(--ink-2); max-width:686px}
+.meta{font-size:13.5px; letter-spacing:-0.008em; color:var(--ink-3)}
+.eyebrow{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); font-weight:500}
+code{font-family:ui-monospace,Menlo,monospace; font-size:12px; letter-spacing:0}
+header{padding:80px 0 40px; border-bottom:1px solid var(--rule)}
+.opt{padding:48px 0; border-bottom:1px solid var(--rule)}
+.opt-head{display:flex; gap:16px; align-items:baseline; margin-bottom:8px}
+.opt-n{font-size:13px; color:var(--faint); min-width:28px; font-variant-numeric:tabular-nums}
+.why{max-width:686px; margin:8px 0 24px; color:var(--ink-2); font-size:16px}
+
+/* ---- the specimen, repeated per option. V* classes override only tokens. ---- */
+.plate{
+  background:var(--leaf); border-radius:7px; box-shadow:var(--raised);
+  max-width:620px; overflow:hidden;
+}
+.p-head{padding:20px 24px; border-bottom:1px solid var(--rule); display:flex;
+  justify-content:space-between; align-items:baseline; gap:16px}
+.p-title{font-size:17px; font-weight:500; letter-spacing:-0.012em}
+.p-sub{font-size:12.5px; color:var(--ink-3); margin-top:3px}
+.p-body{padding:4px 24px 18px}
+.row{display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+  padding:9px 0; border-bottom:1px solid var(--rule)}
+.row:last-child{border-bottom:0}
+.row .lab{font-size:9px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3); white-space:nowrap}
+.row .val{font-size:14px; text-align:right}
+.chip{font-size:10px; padding:2px 6px; border-radius:3px; white-space:nowrap}
+.chip-src{color:var(--seal)}
+.chip-flag{color:var(--flag)}
+.summary{font-size:11px; color:var(--seal); padding:10px 24px; border-top:1px solid var(--rule)}
+
+/* V1 — as built: accent is hairline text only */
+.v1 .chip-src{background:transparent}
+.v1 .chip-flag{background:transparent}
+
+/* V2 — seal earns its place: tinted chip fills + a verified band */
+.v2 .chip-src{background:var(--seal-tint)}
+.v2 .chip-flag{background:var(--flag-tint)}
+.v2 .summary{background:var(--seal-tint); color:var(--seal)}
+
+/* V3 — rust leads: the blank field becomes the loudest thing on the plate */
+.v3 .chip-src{background:transparent; color:var(--ink-3)}
+.v3 .chip-flag{background:var(--flag); color:var(--leaf)}
+.v3 .row.blank{background:var(--flag-tint); margin:0 -24px; padding-left:24px; padding-right:24px;
+  box-shadow:inset 2px 0 0 var(--flag)}
+.v3 .row.blank .lab{color:var(--flag)}
+
+/* V4 — warm the ink: near-black becomes warm brown-black, accents unchanged */
+.v4{--ink:#1d1812; --ink-2:#5b5347; --ink-3:#736a5c; --rule:#e2dccf; --leaf:#fcfbf8}
+.v4 .chip-src{background:var(--seal-tint)}
+.v4 .chip-flag{background:var(--flag-tint)}
+
+.bar{height:9px; background:var(--rule); border-radius:999px; overflow:hidden; width:200px; display:inline-block; vertical-align:middle}
+.bar i{display:block; height:100%}
+.measured{margin-top:16px; font-size:13px; color:var(--ink-3)}
+.measured b{font-weight:500; color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Decision · guideline §02</div>
+    <h1 style="margin-top:12px">Palette options</h1>
+    <p class="lede">The measured problem: the rust accent is <b style="font-weight:500">0.18%</b> of
+      painted area and the seal green is <b style="font-weight:500">0.00%</b>. The palette is
+      specified but barely painted, which is why the page reads as ink on paper.</p>
+    <p class="meta" style="margin-top:16px">Same plate, same content, four treatments. Pick by
+      looking, not by reading the percentages.</p>
+  </div>
+</header>
+
+<section class="opt">
+  <div class="wrap">
+    <div class="opt-head"><span class="opt-n">01</span><h2>As built</h2></div>
+    <p class="why">Accent appears only as coloured text on a 10px chip. Nothing is wrong with it —
+      it is simply almost invisible, which may be the honest intent rather than a bug.</p>
+    <div class="plate v1" id="v1">
+      <div class="p-head">
+        <div><div class="p-title">One client file, read once</div>
+          <div class="p-sub">Every value shows the document it came from</div></div>
+        <div class="eyebrow">5 read</div>
+      </div>
+      <div class="p-body">
+        <div class="row"><span class="lab">Named insured</span>
+          <span class="val">Brightline Haulage LLC <span class="chip chip-src">ACORD 125 · p.1</span></span></div>
+        <div class="row"><span class="lab">Radius of operation</span>
+          <span class="val">500 mi <span class="chip chip-src">ACORD 126 · p.2</span></span></div>
+        <div class="row"><span class="lab">Power units</span>
+          <span class="val">18 <span class="chip chip-src">Schedule.xlsx</span></span></div>
+        <div class="row blank"><span class="lab">Garaging address</span>
+          <span class="val"><span class="chip chip-flag">no source — left blank</span></span></div>
+      </div>
+      <div class="summary">4 of 5 keyed · never submitted</div>
+    </div>
+    <div class="measured" id="m1"></div>
+  </div>
+</section>
+
+<section class="opt">
+  <div class="wrap">
+    <div class="opt-head"><span class="opt-n">02</span><h2>Seal earns its place</h2></div>
+    <p class="why">Source chips get their tint as a fill, and the summary sits on a seal-tinted band.
+      The green finally does the job the palette claims for it — marking what is sourced — without
+      ever becoming a solid accent surface.</p>
+    <div class="plate v2" id="v2">
+      <div class="p-head">
+        <div><div class="p-title">One client file, read once</div>
+          <div class="p-sub">Every value shows the document it came from</div></div>
+        <div class="eyebrow">5 read</div>
+      </div>
+      <div class="p-body">
+        <div class="row"><span class="lab">Named insured</span>
+          <span class="val">Brightline Haulage LLC <span class="chip chip-src">ACORD 125 · p.1</span></span></div>
+        <div class="row"><span class="lab">Radius of operation</span>
+          <span class="val">500 mi <span class="chip chip-src">ACORD 126 · p.2</span></span></div>
+        <div class="row"><span class="lab">Power units</span>
+          <span class="val">18 <span class="chip chip-src">Schedule.xlsx</span></span></div>
+        <div class="row blank"><span class="lab">Garaging address</span>
+          <span class="val"><span class="chip chip-flag">no source — left blank</span></span></div>
+      </div>
+      <div class="summary">4 of 5 keyed · never submitted</div>
+    </div>
+    <div class="measured" id="m2"></div>
+  </div>
+</section>
+
+<section class="opt">
+  <div class="wrap">
+    <div class="opt-head"><span class="opt-n">03</span><h2>Rust leads</h2></div>
+    <p class="why">The blank field gets the whole row — rust tint, a 2px left edge, a solid chip —
+      and the source chips step back to neutral. This is the option that matches the brand thesis
+      most literally: the honest "no" is the product, so it should be the loudest thing on screen.</p>
+    <div class="plate v3" id="v3">
+      <div class="p-head">
+        <div><div class="p-title">One client file, read once</div>
+          <div class="p-sub">Every value shows the document it came from</div></div>
+        <div class="eyebrow">5 read</div>
+      </div>
+      <div class="p-body">
+        <div class="row"><span class="lab">Named insured</span>
+          <span class="val">Brightline Haulage LLC <span class="chip chip-src">ACORD 125 · p.1</span></span></div>
+        <div class="row"><span class="lab">Radius of operation</span>
+          <span class="val">500 mi <span class="chip chip-src">ACORD 126 · p.2</span></span></div>
+        <div class="row"><span class="lab">Power units</span>
+          <span class="val">18 <span class="chip chip-src">Schedule.xlsx</span></span></div>
+        <div class="row blank"><span class="lab">Garaging address</span>
+          <span class="val"><span class="chip chip-flag">no source — left blank</span></span></div>
+      </div>
+      <div class="summary">4 of 5 keyed · never submitted</div>
+    </div>
+    <div class="measured" id="m3"></div>
+  </div>
+</section>
+
+<section class="opt">
+  <div class="wrap">
+    <div class="opt-head"><span class="opt-n">04</span><h2>Warm the ink</h2></div>
+    <p class="why">Treats "lots of black" as the real complaint rather than the missing accent.
+      Ink moves from <code>#17181a</code> (a neutral near-black) to <code>#1d1812</code>, and the
+      greys warm with it. No new colour is added — the page simply stops being cold.</p>
+    <div class="plate v4" id="v4">
+      <div class="p-head">
+        <div><div class="p-title">One client file, read once</div>
+          <div class="p-sub">Every value shows the document it came from</div></div>
+        <div class="eyebrow">5 read</div>
+      </div>
+      <div class="p-body">
+        <div class="row"><span class="lab">Named insured</span>
+          <span class="val">Brightline Haulage LLC <span class="chip chip-src">ACORD 125 · p.1</span></span></div>
+        <div class="row"><span class="lab">Radius of operation</span>
+          <span class="val">500 mi <span class="chip chip-src">ACORD 126 · p.2</span></span></div>
+        <div class="row"><span class="lab">Power units</span>
+          <span class="val">18 <span class="chip chip-src">Schedule.xlsx</span></span></div>
+        <div class="row blank"><span class="lab">Garaging address</span>
+          <span class="val"><span class="chip chip-flag">no source — left blank</span></span></div>
+      </div>
+      <div class="summary">4 of 5 keyed · never submitted</div>
+    </div>
+    <div class="measured" id="m4"></div>
+  </div>
+</section>
+
+<section class="opt" style="border-bottom:0">
+  <div class="wrap">
+    <div class="opt-head"><span class="opt-n">05</span><h2>Side by side</h2></div>
+    <p class="why">The chips at the same scale they appear on a real page, where the question is
+      only whether you can tell a sourced value from a blank one at a glance.</p>
+    <div style="display:flex; gap:32px; flex-wrap:wrap">
+      <div class="v1" style="padding:14px; background:var(--leaf); border-radius:7px">
+        <div class="eyebrow" style="margin-bottom:8px">01 as built</div>
+        <span class="chip chip-src">ACORD 125 · p.1</span>
+        <span class="chip chip-flag" style="margin-left:6px">no source</span></div>
+      <div class="v2" style="padding:14px; background:var(--leaf); border-radius:7px">
+        <div class="eyebrow" style="margin-bottom:8px">02 seal earns it</div>
+        <span class="chip chip-src">ACORD 125 · p.1</span>
+        <span class="chip chip-flag" style="margin-left:6px">no source</span></div>
+      <div class="v3" style="padding:14px; background:var(--leaf); border-radius:7px">
+        <div class="eyebrow" style="margin-bottom:8px">03 rust leads</div>
+        <span class="chip chip-src">ACORD 125 · p.1</span>
+        <span class="chip chip-flag" style="margin-left:6px">no source</span></div>
+      <div class="v4" style="padding:14px; background:var(--leaf); border-radius:7px">
+        <div class="eyebrow" style="margin-bottom:8px">04 warm ink</div>
+        <span class="chip chip-src">ACORD 125 · p.1</span>
+        <span class="chip chip-flag" style="margin-left:6px">no source</span></div>
+    </div>
+  </div>
+</section>
+
+<footer style="padding:48px 0 80px"><div class="wrap">
+  <p class="meta">Options 02 and 03 are not exclusive, and 04 combines with any of them.
+    Measured accent share is computed live below each plate.</p>
+</div></footer>
+
+<script>
+// Measure painted accent area per variant, so the numbers under each plate are
+// the actual rendered result rather than an estimate.
+const ACCENTS = ["#3f5c44","#dfe7e0","#9b4a2f","#f1e2db","#ecdcab","#6b510a"];
+const toRgb = (h) => {
+  const n = parseInt(h.slice(1), 16);
+  return `rgb(${(n>>16)&255}, ${(n>>8)&255}, ${n&255})`;
+};
+const ACCENT_RGB = new Set(ACCENTS.map(toRgb));
+
+function measure(id) {
+  const root = document.getElementById(id);
+  let total = 0, accent = 0;
+  root.querySelectorAll("*").forEach((el) => {
+    const s = getComputedStyle(el);
+    const b = el.getBoundingClientRect();
+    const area = b.width * b.height;
+    if (area <= 0) return;
+    const bg = s.backgroundColor;
+    if (bg && bg !== "rgba(0, 0, 0, 0)") {
+      total += area;
+      if (ACCENT_RGB.has(bg)) accent += area;
+    }
+    const hasText = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+    if (hasText) {
+      total += area;
+      if (ACCENT_RGB.has(s.color)) accent += area;
+    }
+    if (s.boxShadow && s.boxShadow.includes("155, 74, 47")) accent += b.width * 2;
+  });
+  return total ? (accent / total) * 100 : 0;
+}
+
+window.addEventListener("load", () => {
+  [1, 2, 3, 4].forEach((i) => {
+    const pct = measure("v" + i);
+    const w = Math.min(100, pct * 4);
+    document.getElementById("m" + i).innerHTML =
+      `<b>${pct.toFixed(1)}%</b> of this plate's painted area is accent ` +
+      `<span class="bar"><i style="width:${w}%;background:#9b4a2f"></i></span>`;
+  });
+});
+</script>
+
+</body>
+</html>

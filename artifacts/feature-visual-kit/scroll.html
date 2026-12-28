@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scroll Grammars</title>
+<link rel="stylesheet" href="parts/pull-back.css?v=1796277099">
+<link rel="stylesheet" href="parts/word-corridor.css?v=1796277099">
+<link rel="stylesheet" href="parts/reading-spotlight.css?v=1796277099">
+<link rel="stylesheet" href="parts/depth-ladder.css?v=1796277099">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:#fbfbfa;color:#17181a;
+    font:400 15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:44px 24px 90px}
+  h1{font-size:27px;font-weight:400;letter-spacing:-.6px;margin:0 0 8px}
+  .lede{color:#5a5953;max-width:74ch;margin:0 0 8px}
+  h2{font-size:17px;font-weight:500;margin:0 0 4px;letter-spacing:-.2px}
+  .note{color:#6f6d66;font-size:13.5px;margin:0 0 10px;max-width:72ch}
+  .note code{background:rgba(0,0,0,.05);padding:1px 5px;border-radius:4px;font-size:12.5px}
+  section{margin-top:40px;padding-top:28px;border-top:1px solid rgba(0,0,0,.08)}
+  .track{position:relative;height:300vh}
+  .pinned{position:sticky;top:12vh;height:76vh;display:grid;place-items:center}
+  .stage{position:relative;overflow:hidden;border-radius:14px;background:#fff;
+    box-shadow:0 0 0 1px rgba(0,0,0,.07);width:100%}
+  table{border-collapse:collapse;font-size:13px;margin-top:10px}
+  td,th{text-align:left;padding:3px 16px 3px 0}
+  th{font-weight:500;color:#6f6d66}
+</style></head>
+<body><div class="wrap">
+  <h1>Scroll Grammars</h1>
+  <p class="lede">Four measured scroll mechanisms as parts. Each takes its
+  content as an argument and its numbers from the CSS. Scroll each section.</p>
+
+  <section>
+    <h2>pull-back — savvia's backwards dolly</h2>
+    <p class="note">You start inside the screen; scroll pulls the camera out. Payload type is sized in <code>cqw</code> so it tracks the dolly &mdash; <code>vw</code> would stay at its start size and clip.
+    The only scale input is <code>glassRatio: 0.2043</code> — the start scale
+    <code>4.8954</code> is derived from it, because on savvia the two were locked
+    at every sample. The payload degrades as the frame shrinks.</p>
+    <div class="track" id="pb-track">
+      <div class="pinned"><div class="stage" id="pb"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>word-corridor — vestris' pinned paragraph</h2>
+    <p class="note">Floor <code>0.22</code>, a lit front exactly <code>3</code>
+    words wide, <code>0.26</code> step per word behind it. The dim floor is the
+    trick: unlit words read as texture, so nothing moves aside.</p>
+    <div class="track" id="wc-track">
+      <div class="pinned">
+        <div style="max-width:30ch;font:500 34px/1.3 Inter;letter-spacing:-.9px" id="wc"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>reading-spotlight — joinvoy's principles list</h2>
+    <p class="note">A bell peaking for the row near viewport 390–450px, falling
+    to a floor of <code>0.700</code> and no lower. The index numerals stay at
+    full opacity — that is what stops it reading as a loading state.</p>
+    <div id="rs" style="font-size:25px;line-height:1.5;letter-spacing:-.4px;
+      display:flex;flex-direction:column;gap:30px;padding:30vh 0"></div>
+  </section>
+
+  <section>
+    <h2>depth-ladder — grida's parallax, computed</h2>
+    <p class="note">One base duration and a depth per layer. The five durations
+    are consequences, never authored.</p>
+    <div id="dl"></div>
+    <table id="dl-table"></table>
+  </section>
+</div>
+
+<script type="module">
+import { pullBack, wordCorridor, readingSpotlight, depthLadder }
+  from './parts/scroll-parts.js?v=1796277099';
+
+// A room: wall, floor, desk, a window of snow. Drawn, not photographed, so the
+// part has no external asset.
+const room = `
+  <div style="position:absolute;inset:0;background:
+      linear-gradient(#e7e3dc 0%, #ded9d1 58%, #cfc9c0 58.2%, #c4bdb3 100%)"></div>
+  <div style="position:absolute;left:8%;top:9%;width:26%;height:34%;
+      background:linear-gradient(#cfe0ea,#eef4f7);border-radius:3px;
+      box-shadow:0 0 0 7px #e9e5de, 0 2px 14px rgba(0,0,0,.14)"></div>
+  <div style="position:absolute;left:0;top:58%;width:100%;height:5%;
+      background:linear-gradient(#b9b1a6,#a89f93)"></div>
+  <div style="position:absolute;left:30%;top:60%;width:52%;height:3.4%;
+      background:#8d8275;border-radius:2px;filter:blur(.3px)"></div>`;
+
+const near = `
+  <div style="padding:7% 8%;font:500 9.2cqw/1.18 Inter;
+      letter-spacing:-.03em;color:#17181a">
+    A studio<br>that builds<br>the whole room.
+  </div>
+  <div style="position:absolute;left:8%;bottom:9%;font-size:2.6cqw;
+      color:#6f6d66">savvia</div>`;
+
+const far = `
+  <div style="position:absolute;inset:0;background:#fff">
+    <div style="height:22%;background:#ececef;display:flex;align-items:center;
+        gap:4%;padding:0 5%">
+      <div style="width:7%;aspect-ratio:1;border-radius:50%;background:#c9c9cf"></div>
+      <div style="flex:1;height:46%;border-radius:99px;background:#fff"></div>
+    </div>
+    <div style="position:absolute;left:0;top:22%;right:0;bottom:0;
+        background:linear-gradient(115deg,#1d2a3a,#44607f 55%,#86a6bd)"></div>
+  </div>`;
+
+pullBack(document.getElementById('pb'),
+  { room, near, far, hint: 'scroll inside to see the room',
+    track: document.getElementById('pb-track') });
+
+wordCorridor(document.getElementById('wc'),
+  'We build the room before we build the thing that sits in it, because a product with no world around it has nowhere to be used and nothing to be judged against.',
+  { track: document.getElementById('wc-track') });
+
+readingSpotlight(document.getElementById('rs'), [
+  'Measure the reference before admiring it.',
+  'A number that resolves to a ratio is almost always real.',
+  'A round number that appears once is usually an artifact.',
+  'Hold the page still and drive it as a person would.',
+  'The judge of done is never the writer.',
+  'Remove the line that causes it before adding a line against it.'
+]);
+
+const tiles = (h, n) => Array.from({ length: n }, (_, i) =>
+  `<div style="flex:none;width:168px;height:104px;border-radius:9px;
+     background:hsl(${h + i * 9} 34% ${70 - i * 2}%)"></div>`).join('');
+const DEPTHS = [8, 22, 45, 75, 100];
+const dl = depthLadder(document.getElementById('dl'),
+  DEPTHS.map((depth, i) => ({ depth, opacity: 0.35 + i * 0.16,
+                              html: tiles(205 + i * 14, 9) })),
+  { baseSeconds: 70, height: '330px' });
+
+document.getElementById('dl-table').innerHTML =
+  '<tr><th>depth</th><th>duration (computed)</th><th>grida measured</th></tr>' +
+  DEPTHS.map((d, i) => `<tr><td>${d}%</td><td>${dl.durations[i]}s</td>` +
+    `<td>${[875, 318.1818, 155.5556, 93.3333, 70][i]}s</td></tr>`).join('');
+</script>
+</body></html>

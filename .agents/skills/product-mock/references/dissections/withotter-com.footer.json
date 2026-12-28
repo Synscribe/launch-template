@@ -1,0 +1,72 @@
+{
+  "pageHeight": 3771,
+  "linkCount": 3,
+  "chosen": {
+    "tag": "footer",
+    "cls": "section cc-footer",
+    "byFallback": false,
+    "fromBottom": 0,
+    "candidates": 2
+  },
+  "footer": {
+    "height": 574,
+    "share": 15.2,
+    "width": 1440,
+    "widthShare": 1
+  },
+  "wordmark": {
+    "inFooter": {
+      "px": 40,
+      "text": "Build a care career that loves you b",
+      "family": "Jokker",
+      "weight": "600",
+      "em": 0
+    },
+    "biggestHeadingOnPage": {
+      "px": 80,
+      "text": "Build a care career that cares about"
+    },
+    "ratio": 0.5
+  },
+  "columns": {
+    "count": 0,
+    "looseLinks": 3,
+    "widths": [],
+    "sameWidth": false,
+    "detail": [],
+    "track": null
+  },
+  "rhythm": {
+    "medianGaps": []
+  },
+  "ground": {
+    "body": "rgb(255, 255, 255)",
+    "footer": "rgb(248, 246, 245)",
+    "changes": true
+  },
+  "legal": {
+    "text": "\u00a9 2025 With Otter Inc.",
+    "px": 16,
+    "ownBorder": false,
+    "ownGround": false,
+    "widthShare": 0.12
+  },
+  "images": [
+    {
+      "tag": "svg",
+      "box": "128\u00d744",
+      "ratio": 2.9,
+      "share": 0.09,
+      "objectFit": "fill",
+      "role": "mark"
+    }
+  ],
+  "types": [
+    "4\u00d7 Jokker 16px w500 0em \u2014 \"Terms of Use\"",
+    "1\u00d7 Jokker 40px w600 0em \u2014 \"Build a care career that lov\"",
+    "1\u00d7 Jokker 20px w400 0em \u2014 \"Level up your care career: g\"",
+    "1\u00d7 Jokker 16px w600 0em \u2014 \"Get started\"",
+    "1\u00d7 Jokker 6px w500 0em \u2014 \"\u25cf\""
+  ],
+  "_url": "https://withotter.com/"
+}

@@ -1,0 +1,4 @@
+/* a bare element in a page sheet styles every route reached by client nav */
+section {
+  padding: 120px 0;
+}

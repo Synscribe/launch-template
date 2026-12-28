@@ -1,0 +1,170 @@
+{
+ "accordion": {
+  "verdict": "PASS",
+  "region": "513,120-1167,480",
+  "tweens": 20,
+  "gsap": "3.13.0",
+  "when": "settled",
+  "ok": true
+ },
+ "ascii-overlay": {
+  "verdict": "SKIPPED (needs WebGL; headless Chromium has none)",
+  "region": "0,720-1200,800",
+  "tweens": 1,
+  "gsap": "3.13.0",
+  "when": "settled",
+  "ok": false
+ },
+ "curtain-slider": {
+  "verdict": "PASS",
+  "region": "0,0-1200,800",
+  "tweens": 13,
+  "gsap": "3.13.0",
+  "when": "settled",
+  "ok": true
+ },
+ "diagonal-gallery": {
+  "verdict": "PASS",
+  "region": "84,254-1101,776",
+  "tweens": 19,
+  "gsap": "3.13.0",
+  "when": "settled",
+  "ok": true
+ },
+ "dual-scramble": {
+  "verdict": "PASS",
+  "region": "0,100-1200,800",
+  "tweens": 1,
+  "gsap": "3.13.0",
+  "when": "settled",
+  "ok": true
+ },
+ "echo-headline": {
+  "verdict": "PASS",
+  "region": "297,327-914,466",
+  "tweens": 6,
+  "gsap": "3.13.0",
+  "when": "settled",
+  "ok": true
+ },
+ "elastic-divider": {
+  "verdict": "PASS",
+  "region": "33,413-1168,415",
+  "tweens": 6,
+  "gsap": "3.13.0",
+  "when": "settled",
+  "ok": true
+ },
+ "feature-dialog": {
+  "verdict": "PASS",
+  "region": "0,0-1200,800",
+  "tweens": 7,
+  "gsap": "3.13.0",
+  "when": "settled",
+  "ok": true
+ },
+ "floating-navbar": {
+  "verdict": "PASS",
+  "region": "0,0-1200,800",
+  "tweens": 24,
+  "gsap": "3.13.0",
+  "when": "settled",
+  "ok": true
+ },
+ "gooey-preloader": {
+  "verdict": "PASS",
+  "region": "0,0-1200,800",
+  "tweens": 8,
+  "gsap": "3.13.0",
+  "when": "settled",
+  "ok": true
+ },
+ "hover-index": {
+  "verdict": "PASS",
+  "region": "34,136-1166,672",
+  "tweens": 8,
+  "gsap": "3.13.0",
+  "when": "settled",
+  "ok": true
+ },
+ "image-fly-in": {
+  "verdict": "PASS",
+  "region": "0,3-1200,800",
+  "tweens": 3,
+  "gsap": "3.13.0",
+  "when": "settled",
+  "ok": true
+ },
+ "magnetic-tag-cloud": {
+  "verdict": "PASS (mid-flight, returns to rest)",
+  "region": "279,187-879,670",
+  "tweens": 8,
+  "gsap": "3.13.0",
+  "when": "mid-flight, returns to rest",
+  "ok": true
+ },
+ "multi-level-drawer-menu": {
+  "verdict": "PASS",
+  "region": "0,0-1200,800",
+  "tweens": 31,
+  "gsap": "3.13.0",
+  "when": "settled",
+  "ok": true
+ },
+ "pricing": {
+  "verdict": "PASS",
+  "region": "56,267-868,282",
+  "tweens": 3,
+  "gsap": "3.13.0",
+  "when": "settled",
+  "ok": true
+ },
+ "process-rail": {
+  "verdict": "PASS",
+  "region": "24,214-592,588",
+  "tweens": 11,
+  "gsap": "3.13.0",
+  "when": "settled",
+  "ok": true
+ },
+ "rotating-words": {
+  "verdict": "PASS",
+  "region": "513,161-672,682",
+  "tweens": 3,
+  "gsap": "3.13.0",
+  "when": "settled",
+  "ok": true
+ },
+ "scale-slider": {
+  "verdict": "PASS",
+  "region": "0,271-1200,800",
+  "tweens": 8,
+  "gsap": "3.13.0",
+  "when": "settled",
+  "ok": true
+ },
+ "split-flap-board": {
+  "verdict": "PASS",
+  "region": "295,294-901,508",
+  "tweens": 734,
+  "gsap": "3.13.0",
+  "when": "settled",
+  "ok": true
+ },
+ "stacking-cards": {
+  "verdict": "PASS",
+  "region": "308,217-892,582",
+  "tweens": 35,
+  "gsap": "3.13.0",
+  "when": "settled",
+  "ok": true
+ },
+ "text-reveal": {
+  "verdict": "PASS",
+  "region": "0,100-1200,800",
+  "tweens": 2,
+  "gsap": "3.13.0",
+  "when": "settled",
+  "ok": true
+ }
+}

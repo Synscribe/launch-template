@@ -50,7 +50,12 @@
  * real values from the client's palette, not from the suggestions above.
  */
 
-export type AccentRole = "positive" | "system" | "human" | "neutral";
+/**
+ * `emphasis` is the one role that carries the visual's POINT — the refused
+ * field, the missing source, the thing a reader should notice. Most products
+ * have exactly one. Keep it rare: an accent spent everywhere marks nothing.
+ */
+export type AccentRole = "positive" | "system" | "human" | "neutral" | "emphasis";
 
 export type Accent = { fg: string; tint: string; solid: string };
 
@@ -64,6 +69,47 @@ export const BRAND: {
   inset: string;
   surface: string;
   plate: { maxWidth: string; radius: string; shadow: string };
+  /**
+   * The interface scale INSIDE a visual. These are the kit's defaults, not a
+   * law — check them against the client's page. A page running 60 → 11px and a
+   * visual running 15 → 9px are two different companies.
+   */
+  type: {
+    title: number;
+    row: number;
+    meta: number;
+    micro: number;
+    /** Tracking tightens as size grows. Measure the client's own ladder. */
+    tracking: (size: number) => string;
+  };
+  /**
+   * `null` is the DEFAULT for a new client, not the exception — see
+   * `references/brand-adoption.md`. Photography never transfers.
+   */
+  ground: { src: string; scrim: string; radius: string; minPx: number } | null;
+  /**
+   * MEASURE THIS FROM THE CLIENT'S OWN PAGE — see
+   * `references/motion-contract.md` and `scripts/dissect-motion.js`.
+   * The kit's defaults are the kit's, not a client's.
+   */
+  motion: {
+    /** The page's dominant easing curve. */
+    ease: readonly [number, number, number, number];
+    /** Seconds between siblings in a cascade. */
+    stagger: number;
+    /** How a thing enters. Measure whether the page SCALES or TRANSLATES. */
+    reveal: { from: { opacity: number; scale?: number; y?: number }; blurPx: number };
+    /** Seconds, by job. A phase must never be shorter than the job inside it. */
+    durations: {
+      hover: number;
+      colour: number;
+      layout: number;
+      morph: number;
+      disclosure: number;
+    };
+    /** Shortest dwell that reads as a state rather than a flicker, in ms. */
+    minDwellMs: number;
+  };
 } = {
   accents: {
     // mint family — completion and supporting emphasis
@@ -89,6 +135,13 @@ export const BRAND: {
       tint: "var(--muted)",
       solid: "var(--ink-soft)", // TODO_CLIENT_TOKEN: add --ink-soft to globals.css
     },
+    // The one accent that marks the visual's POINT — the refused field, the
+    // missing source. Keep it rare: spent everywhere, it marks nothing.
+    emphasis: {
+      fg: "var(--accent-deep)", // TODO_CLIENT_TOKEN
+      tint: "var(--accent-tint)", // TODO_CLIENT_TOKEN
+      solid: "var(--accent)", // TODO_CLIENT_TOKEN
+    },
   },
 
   ink: "var(--ink)", // primary text
@@ -98,6 +151,37 @@ export const BRAND: {
   line: "var(--line)", // borders, dividers
   inset: "var(--muted)", // inset panels inside the plate
   surface: "var(--paper)", // the plate itself
+
+  /**
+   * TODO_CLIENT_MOTION — run `scripts/dissect-motion.js` against the client's
+   * page and replace every value below. The defaults here are the kit's own
+   * and WILL look foreign beside a real page: when arm5-kuote.html was
+   * measured, its stagger was 0.06s against the kit's 0.14s, and its reveals
+   * carried no blur at all against the kit's 6-7px.
+   *
+   * Measure three things in particular:
+   *   - does the page SCALE or TRANSLATE on reveal (and from what origin)
+   *   - is there any blur (most measured pages use none)
+   *   - the stagger, usually written in the page's JS as `i * <n>`
+   */
+  motion: {
+    durations: { colour: 0.18, disclosure: 0.45, hover: 0.18, layout: 0.35, morph: 0.5 },
+    ease: [0.22, 1, 0.36, 1] as const,
+    minDwellMs: 900,
+    reveal: { blurPx: 6, from: { opacity: 0, y: 8 } },
+    stagger: 0.14,
+  },
+
+  type: {
+    title: 17,
+    row: 13,
+    meta: 11,
+    micro: 9.5,
+    tracking: (size: number) => `${-(0.006 + (Math.max(size, 11) - 11) * 0.00053).toFixed(4)}em`,
+  },
+
+  // A new client has no photography until someone measures that it does.
+  ground: null,
 
   plate: {
     maxWidth: "420px",

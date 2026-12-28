@@ -1,0 +1,131 @@
+{
+ "url": "https://carbonenewyork.com/",
+ "ground": "rgb(255, 249, 240)",
+ "h1": {
+  "fontFamily": "__headingFont_5c2578, __headingFont_Fallback_5c2578",
+  "fontSize": "38px",
+  "fontWeight": "700",
+  "lineHeight": "42px",
+  "letterSpacing": "normal",
+  "color": "rgb(255, 249, 240)"
+ },
+ "h1text": "CARBONE NYC",
+ "h2": {
+  "fontFamily": "__headingFont_5c2578, __headingFont_Fallback_5c2578",
+  "fontSize": "32px",
+  "fontWeight": "700",
+  "lineHeight": "38px",
+  "letterSpacing": "normal",
+  "color": "rgb(255, 249, 240)"
+ },
+ "families": [
+  [
+   "__hoeflerFont_485799",
+   201
+  ],
+  [
+   "__headingFont_5c2578",
+   38
+  ],
+  [
+   "ui-sans-serif",
+   4
+  ]
+ ],
+ "weights": [
+  [
+   "400",
+   221
+  ],
+  [
+   "700",
+   20
+  ],
+  [
+   "500",
+   2
+  ]
+ ],
+ "colors": [
+  [
+   "rgb(255, 249, 240)",
+   181
+  ],
+  [
+   "rgb(35, 31, 32)",
+   35
+  ],
+  [
+   "rgb(10, 26, 41)",
+   22
+  ],
+  [
+   "rgb(0, 0, 0)",
+   5
+  ]
+ ],
+ "sizes": [
+  [
+   "18px",
+   191
+  ],
+  [
+   "24px",
+   16
+  ],
+  [
+   "20px",
+   15
+  ],
+  [
+   "32px",
+   12
+  ],
+  [
+   "16px",
+   4
+  ],
+  [
+   "38px",
+   2
+  ],
+  [
+   "48px",
+   1
+  ],
+  [
+   "28px",
+   1
+  ],
+  [
+   "14px",
+   1
+  ]
+ ],
+ "keyframes": [
+  "enter { 0% opacity: var(--tw-enter-opacity,1); transform: translate3d(var(--tw-enter-translate-x,0),var(--tw-enter-translate-y,0),0) scale3d(var(--tw-enter-scale,1),var(--tw-enter-scale,1),var(--tw-enter-scale,1)) rotate(var(--tw-enter-rotate,0)); }",
+  "exit { 100% opacity: var(--tw-exit-opacity,1); transform: translate3d(var(--tw-exit-translate-x,0),var(--tw-exit-translate-y,0),0) scale3d(var(--tw-exit-scale,1),var(--tw-exit-scale,1),var(--tw-exit-scale,1)) rotate(var(--tw-exit-rotate,0)); }",
+  "overlayShow { 0% opacity: 0; | 100% opacity: 1; }",
+  "contentShow { 0% opacity: 0; transform: translate(-50%, -48%) scale(0.96); | 100% opacity: 1; transform: translate(-50%, -50%) scale(1); }",
+  "popupModalOverlayShow { 0% opacity: 0; | 100% opacity: 1; }",
+  "popupModalContentShow { 0% opacity: 0; transform: translate(-50%, -48%) scale(0.96); | 100% opacity: 1; transform: translate(-50%, -50%) scale(1); }"
+ ],
+ "fontfaces": [
+  "__headingFont_5c2578 w",
+  "__headingFont_Fallback_5c2578 w",
+  "__hoeflerFont_485799 w",
+  "__hoeflerFont_485799 w700",
+  "__hoeflerFont_Fallback_485799 w"
+ ],
+ "animations": [],
+ "transitions": [],
+ "looping": [],
+ "willChange": 0,
+ "sticky": 1,
+ "sections": [],
+ "surfaces": [],
+ "docHeight": 9889,
+ "probed": 0,
+ "revealed": [],
+ "revealedCount": 0
+}

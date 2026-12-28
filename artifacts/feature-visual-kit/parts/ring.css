@@ -1,0 +1,67 @@
+/* ring — skydive's load-bearing primitive, generalised.
+   Measured: exact 360/n spacing, r = 260px in a 1054x748 box, tiles 56.9x68.6,
+   radius 7.75px, rigid orbit 5.14 deg/s (~70s/rev), no shadow at rest,
+   box-shadow .3s cubic-bezier(.4,0,.2,1) on hover.
+   Parameters: n (from the item list), centre content, ring style, overflow token.
+   Skydive reuses this same shape three times with different payloads. */
+.ring {
+  --n: 8;
+  /* skydive's radius was 260px in a 1054px-wide box = 0.247 of the width, so the
+     ratio is the real parameter and a fixed px default would break at any other
+     container size (two tiles clipped the stage on the first build). cqw is safe
+     here because translateX takes a length — unlike scale(), which needs a bare
+     number and silently computes to `none` when given calc() of a length. */
+  --r-ratio: 24.7;
+  --r: calc(var(--r-ratio) * 1cqw);
+  --tile: 6.5cqw; --spin: 70s; --tile-radius: 7.75px;
+  position: relative; width: 100%; aspect-ratio: 1054 / 748; margin-inline: auto;
+  container-type: inline-size;
+}
+.ring__guide {           /* the dashed hairline; off in the hero act, on later */
+  position: absolute; top: 50%; left: 50%;
+  width: calc(var(--r) * 2); height: calc(var(--r) * 2);
+  margin: calc(var(--r) * -1) 0 0 calc(var(--r) * -1);
+  border-radius: 50%; border: 1px dashed rgba(0,0,0,.14);
+}
+.ring[data-guide="none"] .ring__guide { display: none; }
+
+.ring__track { position: absolute; inset: 0; will-change: transform;
+  animation: ring-spin var(--spin) linear infinite; }
+.ring[data-spin="off"] .ring__track,
+.ring[data-spin="off"] .ring__face { animation: none; }
+
+.ring__slot {
+  position: absolute; top: 50%; left: 50%;
+  width: var(--tile); height: var(--tile);
+  margin: calc(var(--tile) / -2) 0 0 calc(var(--tile) / -2);
+  /* exact even placement — skydive's angles were 360/n apart to within 0.1px */
+  transform: rotate(calc(var(--i) * (360deg / var(--n)))) translateX(var(--r))
+             rotate(calc(var(--i) * (-360deg / var(--n))));
+}
+/* the track spins, so each face counter-spins to stay upright (skydive's tiles
+   never tumble: measured rotation was 0 on all of them) */
+.ring__face {
+  width: 100%; height: 100%; border-radius: var(--tile-radius); overflow: hidden;
+  background-size: cover; background-position: center;
+  box-shadow: none; transition: box-shadow .3s cubic-bezier(.4,0,.2,1);
+  will-change: transform, opacity;
+  animation: ring-spin var(--spin) linear infinite reverse;
+}
+.ring__face:hover { box-shadow: 0 8px 24px rgba(0,0,0,.16); }
+.ring__face > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ring[data-shape="circle"] .ring__face { border-radius: 50%; }
+
+.ring__centre {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  display: grid; place-items: center; text-align: center; z-index: 4;
+}
+.ring__overflow {        /* '+300' sits ON the ring as a member, not as a footnote */
+  display: grid; place-items: center; width: 100%; height: 100%;
+  border-radius: 50%; background: #fff; color: #5a5953;
+  font: 500 13px/1 Inter, system-ui, sans-serif;
+  box-shadow: 0 1px 3px rgba(0,0,0,.10);
+}
+@keyframes ring-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .ring__track, .ring__face { animation: none; }
+}

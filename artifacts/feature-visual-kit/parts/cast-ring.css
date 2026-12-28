@@ -1,0 +1,90 @@
+/* cast-ring — measured from skydive.com 2026-12-03 (real Chrome; it serves a
+   blank page to headless).
+   Measured, not guessed:
+     14 tiles, 56.9 x 68.6px, border-radius 7.75px
+     perfect circle, r = 260px in a 1054 x 748 container  (r = 0.247 x width)
+     angles exactly 360/n apart — no jitter, no size variation, no rotation
+     every tile scale 1, rotation 0  (my first write-up claimed varying sizes: wrong)
+     rigid orbit at 5.14 deg/s, one revolution ~= 70s, counter-clockwise
+     animationName is 'none' — skydive drives it from JS, so a CSS rebuild needs
+       the counter-rotation trick below
+     at rest: no shadow at all; transition is box-shadow 0.3s cubic-bezier(.4,0,.2,1)
+     will-change: transform, opacity
+   n is a parameter. Nothing here assumes 14, and nothing assumes a puppet. */
+
+.cast-ring {
+  --n: 14;              /* how many tiles */
+  --r: 260px;           /* ring radius */
+  --tile-w: 56.9px;
+  --tile-h: 68.6px;
+  --spin: 70s;          /* one revolution; 5.14 deg/s measured */
+  --radius: 7.75px;
+  --dir: normal;        /* 'reverse' for clockwise */
+  position: relative;
+  width: 1054px;
+  height: 748px;
+  margin: 0 auto;
+}
+
+.cast-ring__track {
+  position: absolute;
+  inset: 0;
+  animation: cast-ring-spin var(--spin) linear infinite var(--dir);
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.cast-ring__tile {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--tile-w);
+  height: var(--tile-h);
+  margin-top: calc(var(--tile-h) / -2);
+  margin-left: calc(var(--tile-w) / -2);
+  border-radius: var(--radius);
+  background-size: cover;
+  background-position: center;
+  box-shadow: none;
+  transition: box-shadow .3s cubic-bezier(.4, 0, .2, 1);
+  will-change: transform, opacity;
+  /* --i is set per tile; the ring is exactly even, so the angle is i * 360/n.
+     The inner counter-rotation keeps each face upright while the track spins —
+     without it the tiles tumble, which skydive's tiles never do (rotation 0). */
+  transform:
+    rotate(calc(var(--i) * (360deg / var(--n))))
+    translateX(var(--r))
+    rotate(calc(var(--i) * (-360deg / var(--n))));
+}
+
+.cast-ring__tile > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.cast-ring__tile:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .16);
+  z-index: 10;
+}
+
+/* The track spins, so every tile needs the opposite spin to stay upright. */
+.cast-ring__face {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+  animation: cast-ring-spin var(--spin) linear infinite
+             var(--dir) ;
+  animation-direction: reverse;
+  will-change: transform;
+}
+.cast-ring[data-dir="reverse"] .cast-ring__face { animation-direction: normal; }
+
+@keyframes cast-ring-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cast-ring__track, .cast-ring__face { animation: none; }
+}

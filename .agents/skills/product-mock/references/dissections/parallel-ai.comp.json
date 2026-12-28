@@ -1,0 +1,512 @@
+{
+  "url": "https://parallel.ai/",
+  "pageWidth": 1440,
+  "height": 13214,
+  "ground": "rgba(0, 0, 0, 0)",
+  "h1": "Web search built for AI scale",
+  "face": "gerstnerProgramm",
+  "sections": [
+    {
+      "i": 0,
+      "y": 198,
+      "h": 872,
+      "colsMax": 4,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.45,
+      "measure": null,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 1,
+      "heads": 2,
+      "display": 36,
+      "density": 27,
+      "look": {
+        "mShare": 1,
+        "ground": "image",
+        "bleed": "full",
+        "ui": 7,
+        "uiOver": true
+      },
+      "sig": "c1Cm1"
+    },
+    {
+      "i": 1,
+      "y": 1070,
+      "h": 241,
+      "colsMax": 1,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.5,
+      "measure": null,
+      "rep": 6,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 1,
+      "display": 20,
+      "density": 43,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c1Cr6+v"
+    },
+    {
+      "i": 2,
+      "y": 1311,
+      "h": 804,
+      "colsMax": 2,
+      "colsMedian": 1,
+      "align": "R",
+      "com": 0.705,
+      "measure": 57,
+      "rep": 6,
+      "repAxis": "h",
+      "media": 11,
+      "heads": 1,
+      "display": 32,
+      "density": 184,
+      "look": {
+        "mShare": 1,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 6,
+        "uiOver": true
+      },
+      "sig": "c1Rr6+hm3+"
+    },
+    {
+      "i": 3,
+      "y": 2115,
+      "h": 598,
+      "colsMax": 3,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.502,
+      "measure": 68,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 0,
+      "heads": 1,
+      "display": 26,
+      "density": 175,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 2,
+        "uiOver": false
+      },
+      "sig": "c2C"
+    },
+    {
+      "i": 4,
+      "y": 2713,
+      "h": 598,
+      "colsMax": 2,
+      "colsMedian": 1,
+      "align": "R",
+      "com": 0.598,
+      "measure": 44,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 0,
+      "heads": 1,
+      "display": 26,
+      "density": 63,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 3,
+        "uiOver": false
+      },
+      "sig": "c1R"
+    },
+    {
+      "i": 5,
+      "y": 3310,
+      "h": 627,
+      "colsMax": 3,
+      "colsMedian": 3,
+      "align": "L",
+      "com": 0.299,
+      "measure": 39,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 0,
+      "heads": 1,
+      "display": 26,
+      "density": 63,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 1,
+        "uiOver": false
+      },
+      "sig": "c3L"
+    },
+    {
+      "i": 6,
+      "y": 3937,
+      "h": 627,
+      "colsMax": 2,
+      "colsMedian": 1,
+      "align": "R",
+      "com": 0.657,
+      "measure": 41,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 0,
+      "heads": 1,
+      "display": 26,
+      "density": 52,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c1R"
+    },
+    {
+      "i": 7,
+      "y": 4564,
+      "h": 996,
+      "colsMax": 5,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.448,
+      "measure": 89,
+      "rep": 6,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 7,
+      "display": 32,
+      "density": 135,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 17,
+        "uiOver": false
+      },
+      "sig": "c2Cr6+v"
+    },
+    {
+      "i": 8,
+      "y": 5560,
+      "h": 830,
+      "colsMax": 6,
+      "colsMedian": 2,
+      "align": "R",
+      "com": 0.829,
+      "measure": 55,
+      "rep": 7,
+      "repAxis": "v",
+      "media": 2,
+      "heads": 4,
+      "display": 32,
+      "density": 167,
+      "look": {
+        "mShare": 0.71,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c2Rr6+vm2"
+    },
+    {
+      "i": 9,
+      "y": 6390,
+      "h": 1094,
+      "colsMax": 4,
+      "colsMedian": 2,
+      "align": "R",
+      "com": 0.647,
+      "measure": 47,
+      "rep": 4,
+      "repAxis": "v",
+      "media": 1,
+      "heads": 1,
+      "display": 32,
+      "density": 128,
+      "look": {
+        "mShare": 0.35,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 3,
+        "uiOver": false
+      },
+      "sig": "c2Rr4vm1"
+    },
+    {
+      "i": 10,
+      "y": 7484,
+      "h": 826,
+      "colsMax": 14,
+      "colsMedian": 9,
+      "align": "R",
+      "com": 1.946,
+      "measure": 29,
+      "rep": 14,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 1,
+      "display": 32,
+      "density": 384,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c9Rr6+h"
+    },
+    {
+      "i": 11,
+      "y": 8310,
+      "h": 537,
+      "colsMax": 5,
+      "colsMedian": 1,
+      "align": "L",
+      "com": 0.375,
+      "measure": 61,
+      "rep": 5,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 1,
+      "display": 32,
+      "density": 53,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c1Lr5h"
+    },
+    {
+      "i": 12,
+      "y": 8847,
+      "h": 700,
+      "colsMax": 2,
+      "colsMedian": 1,
+      "align": "R",
+      "com": 0.807,
+      "measure": 35,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 3,
+      "heads": 1,
+      "display": 26,
+      "density": 49,
+      "look": {
+        "mShare": 0.88,
+        "ground": "image",
+        "bleed": "inline",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c1Rm3+"
+    },
+    {
+      "i": 13,
+      "y": 9546,
+      "h": 700,
+      "colsMax": 2,
+      "colsMedian": 1,
+      "align": "L",
+      "com": 0.365,
+      "measure": 27,
+      "rep": 6,
+      "repAxis": "h",
+      "media": 3,
+      "heads": 1,
+      "display": 26,
+      "density": 33,
+      "look": {
+        "mShare": 1,
+        "ground": "image",
+        "bleed": "inline",
+        "ui": 1,
+        "uiOver": true
+      },
+      "sig": "c1Lr6+hm3+"
+    },
+    {
+      "i": 14,
+      "y": 10467,
+      "h": 944,
+      "colsMax": 2,
+      "colsMedian": 1,
+      "align": "R",
+      "com": 0.609,
+      "measure": 112,
+      "rep": 10,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 1,
+      "display": 20,
+      "density": 647,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 11,
+        "uiOver": false
+      },
+      "sig": "c1Rr6+v"
+    },
+    {
+      "i": 15,
+      "y": 11411,
+      "h": 684,
+      "colsMax": 2,
+      "colsMedian": 1,
+      "align": "L",
+      "com": 0.237,
+      "measure": null,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 1,
+      "heads": 1,
+      "display": 36,
+      "density": 8,
+      "look": {
+        "mShare": 0.53,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c1Lm1"
+    },
+    {
+      "i": 16,
+      "y": 12095,
+      "h": 864,
+      "colsMax": 4,
+      "colsMedian": 3,
+      "align": "R",
+      "com": 0.603,
+      "measure": null,
+      "rep": 3,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 8,
+      "display": 13,
+      "density": 80,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 1,
+        "uiOver": false
+      },
+      "sig": "c3Rr3h"
+    }
+  ],
+  "droppedShort": 47,
+  "signatures": [
+    [
+      "c1R",
+      2
+    ],
+    [
+      "c1Cm1",
+      1
+    ],
+    [
+      "c1Cr6+v",
+      1
+    ],
+    [
+      "c1Rr6+hm3+",
+      1
+    ],
+    [
+      "c2C",
+      1
+    ],
+    [
+      "c3L",
+      1
+    ],
+    [
+      "c2Cr6+v",
+      1
+    ],
+    [
+      "c2Rr6+vm2",
+      1
+    ],
+    [
+      "c2Rr4vm1",
+      1
+    ],
+    [
+      "c9Rr6+h",
+      1
+    ],
+    [
+      "c1Lr5h",
+      1
+    ],
+    [
+      "c1Rm3+",
+      1
+    ],
+    [
+      "c1Lr6+hm3+",
+      1
+    ],
+    [
+      "c1Rr6+v",
+      1
+    ],
+    [
+      "c1Lm1",
+      1
+    ],
+    [
+      "c3Rr3h",
+      1
+    ]
+  ],
+  "distinctSkeletons": 16,
+  "dominantShare": 0.12,
+  "sigSequence": "c1Cm1 c1Cr6+v c1Rr6+hm3+ c2C c1R c3L c1R c2Cr6+v c2Rr6+vm2 c2Rr4vm1 c9Rr6+h c1Lr5h c1Rm3+ c1Lr6+hm3+ c1Rr6+v c1Lm1 c3Rr3h",
+  "columnProfile": "11121312229111113",
+  "look": {
+    "carryGuess": "product-ui",
+    "why": "52 UI element(s), 3 section(s) with UI sitting over media — the product's own interface carries it",
+    "mediaShare": 0.32,
+    "mediaKinds": {
+      "video": 2,
+      "raster": 6,
+      "canvas": 1,
+      "vector": 2
+    },
+    "imageGroundSections": 3,
+    "fullBleedSections": 1,
+    "containedSections": 0,
+    "uiTotal": 52,
+    "uiOverlaySections": 3,
+    "displayMax": 36,
+    "dominantMedia": [
+      "/views/art/collage-block-orange.webp",
+      "https://parallel.ai/hero/background-compressed.mp4",
+      "https://parallel.ai/parallel_ld_3.svg"
+    ],
+    "note": "carryGuess is a signal-derived guess; photo-vs-illustration is not machine-decidable — judge dominantMedia by eye."
+  }
+}

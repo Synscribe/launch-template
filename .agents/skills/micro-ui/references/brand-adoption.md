@@ -118,6 +118,244 @@ against the rest of the site. Adjust `brand.ts` until it stops looking like a
 foreign object. _Then_ build the rest — a wrong palette replicated twenty times
 is twenty files to fix.
 
+## What NEVER transfers — read before you copy anything
+
+`brand.ts` now carries character, not just colour, which makes copying a filled-in
+one from another client actively dangerous. **Never start from another client's
+`brand.ts`.** Start from the empty template and fill it from *their* page.
+
+| Transfers to every brand | Never transfers |
+|---|---|
+| The `ground` **field** — the ability to say a client uses photography | Any particular photograph, and the scrim values tuned for it |
+| The scrim *method* — measure real contrast through every layer | The measured percentage; a different photo needs a different scrim |
+| "A photograph sits inside a frame, only where the product does its work" | **Whether this client uses photography at all** |
+| The `type` field, and that sizes come from the client's page | The sizes themselves |
+| Two-layer shadow construction, tinted not grey | The tint, the offsets, the radius |
+| The whole motion contract below | — |
+
+### `ground: null` is the DEFAULT, not the exception
+
+Most clients should have no ground. A photographic ground is a **character
+spend**, and the one-deviation rule says a brand gets exactly one — so unless
+photography *is* that client's deviation, it is `null` and their character comes
+from somewhere else entirely.
+
+kuote is the worked example and also the trap: a treated pastoral landscape,
+warm paper, quiet type. It works because it is the single unconventional thing
+on an otherwise plain page, and because a slow rural image is an odd and
+therefore memorable choice for commercial insurance. **Give the next client the
+same meadow and you have not ported a system, you have made a sibling** — which
+is the exact failure this whole kit exists to avoid.
+
+If a ground is right for them, it is *their* image, chosen from *their* three
+scans, with its own scrim measured against its own pixels. And size it properly:
+below roughly 200px square a photograph stops reading as a place and becomes a
+coloured smear, which is worse than no ground at all.
+
+## What NEVER transfers — read before you copy anything
+
+`brand.ts` now carries character, not just colour, which makes copying a filled-in
+one from another client actively dangerous. **Never start from another client's
+`brand.ts`.** Start from the empty template and fill it from *their* page.
+
+| Transfers to every brand | Never transfers |
+|---|---|
+| The `ground` **field** — the ability to say a client uses photography | Any particular photograph, and the scrim values tuned for it |
+| The scrim *method* — measure real contrast through every layer | The measured percentage; a different photo needs a different scrim |
+| "A photograph sits inside a frame, only where the product does its work" | **Whether this client uses photography at all** |
+| The `type` field, and that sizes come from the client's page | The sizes themselves |
+| Two-layer shadow construction, tinted not grey | The tint, the offsets, the radius |
+| The whole motion contract below | — |
+
+### `ground: null` is the DEFAULT, not the exception
+
+Most clients should have no ground. A photographic ground is a **character
+spend**, and the one-deviation rule says a brand gets exactly one — so unless
+photography *is* that client's deviation, it is `null` and their character comes
+from somewhere else entirely.
+
+kuote is the worked example and also the trap: a treated pastoral landscape,
+warm paper, quiet type. It works because it is the single unconventional thing
+on an otherwise plain page, and because a slow rural image is an odd and
+therefore memorable choice for commercial insurance. **Give the next client the
+same meadow and you have not ported a system, you have made a sibling** — which
+is the exact failure this whole kit exists to avoid.
+
+If a ground is right for them, it is *their* image, chosen from *their* three
+scans, with its own scrim measured against its own pixels. And size it properly:
+below roughly 200px square a photograph stops reading as a place and becomes a
+coloured smear, which is worse than no ground at all.
+
+## What NEVER transfers — read before you copy anything
+
+`brand.ts` now carries character, not just colour, which makes copying a filled-in
+one from another client actively dangerous. **Never start from another client's
+`brand.ts`.** Start from the empty template and fill it from *their* page.
+
+| Transfers to every brand | Never transfers |
+|---|---|
+| The `ground` **field** — the ability to say a client uses photography | Any particular photograph, and the scrim values tuned for it |
+| The scrim *method* — measure real contrast through every layer | The measured percentage; a different photo needs a different scrim |
+| "A photograph sits inside a frame, only where the product does its work" | **Whether this client uses photography at all** |
+| The `type` field, and that sizes come from the client's page | The sizes themselves |
+| Two-layer shadow construction, tinted not grey | The tint, the offsets, the radius |
+| The whole motion contract below | — |
+
+### `ground: null` is the DEFAULT, not the exception
+
+Most clients should have no ground. A photographic ground is a **character
+spend**, and the one-deviation rule says a brand gets exactly one — so unless
+photography *is* that client's deviation, it is `null` and their character comes
+from somewhere else entirely.
+
+kuote is the worked example and also the trap: a treated pastoral landscape,
+warm paper, quiet type. It works because it is the single unconventional thing
+on an otherwise plain page, and because a slow rural image is an odd and
+therefore memorable choice for commercial insurance. **Give the next client the
+same meadow and you have not ported a system, you have made a sibling** — which
+is the exact failure this whole kit exists to avoid.
+
+If a ground is right for them, it is *their* image, chosen from *their* three
+scans, with its own scrim measured against its own pixels. And size it properly:
+below roughly 200px square a photograph stops reading as a place and becomes a
+coloured smear, which is worse than no ground at all.
+
+## What NEVER transfers — read before you copy anything
+
+`brand.ts` now carries character, not just colour, which makes copying a filled-in
+one from another client actively dangerous. **Never start from another client's
+`brand.ts`.** Start from the empty template and fill it from *their* page.
+
+| Transfers to every brand | Never transfers |
+|---|---|
+| The `ground` **field** — the ability to say a client uses photography | Any particular photograph, and the scrim values tuned for it |
+| The scrim *method* — measure real contrast through every layer | The measured percentage; a different photo needs a different scrim |
+| "A photograph sits inside a frame, only where the product does its work" | **Whether this client uses photography at all** |
+| The `type` field, and that sizes come from the client's page | The sizes themselves |
+| Two-layer shadow construction, tinted not grey | The tint, the offsets, the radius |
+| The whole motion contract below | — |
+
+### `ground: null` is the DEFAULT, not the exception
+
+Most clients should have no ground. A photographic ground is a **character
+spend**, and the one-deviation rule says a brand gets exactly one — so unless
+photography *is* that client's deviation, it is `null` and their character comes
+from somewhere else entirely.
+
+kuote is the worked example and also the trap: a treated pastoral landscape,
+warm paper, quiet type. It works because it is the single unconventional thing
+on an otherwise plain page, and because a slow rural image is an odd and
+therefore memorable choice for commercial insurance. **Give the next client the
+same meadow and you have not ported a system, you have made a sibling** — which
+is the exact failure this whole kit exists to avoid.
+
+If a ground is right for them, it is *their* image, chosen from *their* three
+scans, with its own scrim measured against its own pixels. And size it properly:
+below roughly 200px square a photograph stops reading as a place and becomes a
+coloured smear, which is worse than no ground at all.
+
+## What NEVER transfers — read before you copy anything
+
+`brand.ts` now carries character, not just colour, which makes copying a filled-in
+one from another client actively dangerous. **Never start from another client's
+`brand.ts`.** Start from the empty template and fill it from *their* page.
+
+| Transfers to every brand | Never transfers |
+|---|---|
+| The `ground` **field** — the ability to say a client uses photography | Any particular photograph, and the scrim values tuned for it |
+| The scrim *method* — measure real contrast through every layer | The measured percentage; a different photo needs a different scrim |
+| "A photograph sits inside a frame, only where the product does its work" | **Whether this client uses photography at all** |
+| The `type` field, and that sizes come from the client's page | The sizes themselves |
+| Two-layer shadow construction, tinted not grey | The tint, the offsets, the radius |
+| The whole motion contract below | — |
+
+### `ground: null` is the DEFAULT, not the exception
+
+Most clients should have no ground. A photographic ground is a **character
+spend**, and the one-deviation rule says a brand gets exactly one — so unless
+photography *is* that client's deviation, it is `null` and their character comes
+from somewhere else entirely.
+
+kuote is the worked example and also the trap: a treated pastoral landscape,
+warm paper, quiet type. It works because it is the single unconventional thing
+on an otherwise plain page, and because a slow rural image is an odd and
+therefore memorable choice for commercial insurance. **Give the next client the
+same meadow and you have not ported a system, you have made a sibling** — which
+is the exact failure this whole kit exists to avoid.
+
+If a ground is right for them, it is *their* image, chosen from *their* three
+scans, with its own scrim measured against its own pixels. And size it properly:
+below roughly 200px square a photograph stops reading as a place and becomes a
+coloured smear, which is worse than no ground at all.
+
+## What NEVER transfers — read before you copy anything
+
+`brand.ts` now carries character, not just colour, which makes copying a filled-in
+one from another client actively dangerous. **Never start from another client's
+`brand.ts`.** Start from the empty template and fill it from *their* page.
+
+| Transfers to every brand | Never transfers |
+|---|---|
+| The `ground` **field** — the ability to say a client uses photography | Any particular photograph, and the scrim values tuned for it |
+| The scrim *method* — measure real contrast through every layer | The measured percentage; a different photo needs a different scrim |
+| "A photograph sits inside a frame, only where the product does its work" | **Whether this client uses photography at all** |
+| The `type` field, and that sizes come from the client's page | The sizes themselves |
+| Two-layer shadow construction, tinted not grey | The tint, the offsets, the radius |
+| The whole motion contract below | — |
+
+### `ground: null` is the DEFAULT, not the exception
+
+Most clients should have no ground. A photographic ground is a **character
+spend**, and the one-deviation rule says a brand gets exactly one — so unless
+photography *is* that client's deviation, it is `null` and their character comes
+from somewhere else entirely.
+
+kuote is the worked example and also the trap: a treated pastoral landscape,
+warm paper, quiet type. It works because it is the single unconventional thing
+on an otherwise plain page, and because a slow rural image is an odd and
+therefore memorable choice for commercial insurance. **Give the next client the
+same meadow and you have not ported a system, you have made a sibling** — which
+is the exact failure this whole kit exists to avoid.
+
+If a ground is right for them, it is *their* image, chosen from *their* three
+scans, with its own scrim measured against its own pixels. And size it properly:
+below roughly 200px square a photograph stops reading as a place and becomes a
+coloured smear, which is worse than no ground at all.
+
+## What NEVER transfers — read before you copy anything
+
+`brand.ts` now carries character, not just colour, which makes copying a filled-in
+one from another client actively dangerous. **Never start from another client's
+`brand.ts`.** Start from the empty template and fill it from *their* page.
+
+| Transfers to every brand | Never transfers |
+|---|---|
+| The `ground` **field** — the ability to say a client uses photography | Any particular photograph, and the scrim values tuned for it |
+| The scrim *method* — measure real contrast through every layer | The measured percentage; a different photo needs a different scrim |
+| "A photograph sits inside a frame, only where the product does its work" | **Whether this client uses photography at all** |
+| The `type` field, and that sizes come from the client's page | The sizes themselves |
+| Two-layer shadow construction, tinted not grey | The tint, the offsets, the radius |
+| The whole motion contract below | — |
+
+### `ground: null` is the DEFAULT, not the exception
+
+Most clients should have no ground. A photographic ground is a **character
+spend**, and the one-deviation rule says a brand gets exactly one — so unless
+photography *is* that client's deviation, it is `null` and their character comes
+from somewhere else entirely.
+
+kuote is the worked example and also the trap: a treated pastoral landscape,
+warm paper, quiet type. It works because it is the single unconventional thing
+on an otherwise plain page, and because a slow rural image is an odd and
+therefore memorable choice for commercial insurance. **Give the next client the
+same meadow and you have not ported a system, you have made a sibling** — which
+is the exact failure this whole kit exists to avoid.
+
+If a ground is right for them, it is *their* image, chosen from *their* three
+scans, with its own scrim measured against its own pixels. And size it properly:
+below roughly 200px square a photograph stops reading as a place and becomes a
+coloured smear, which is worse than no ground at all.
+
 ## What stays the same across every brand
 
 Do not re-tune these per brand. They are the system, and changing them is what

@@ -1,0 +1,40 @@
+{
+  "_": "kuote's, as a worked example — never defaults. Every entry comes from this client's own style guide, in its own words.",
+  "url": "http://127.0.0.1:3000/",
+  "width": 1440,
+  "forbids": [
+    { "name": "retired divider class",
+      "kind": "absent",
+      "selector": ".rule-top",
+      "reason": "the class was retired on the founder's call; an instance left behind is the rule coming back" },
+
+    { "name": "full-width hairline between sections",
+      "kind": "geometry",
+      "minWidthFraction": 0.8,
+      "maxHeightPx": 2,
+      "ignoreSelector": "table *, tbody *, .list-row",
+      "reason": "a thin line across the whole page makes the brand look cheap; sections separate by space and ground, never a rule" },
+
+    { "name": "the same hairline, drawn as a border",
+      "kind": "geometry",
+      "detect": "border",
+      "minWidthFraction": 0.8,
+      "maxHeightPx": 2,
+      "reason": "identical to a reader whether it is its own element or a border on the section above it" },
+
+    { "name": "device families",
+      "kind": "declared",
+      "selector": "[data-visual]",
+      "attribute": "data-family",
+      "allowed": ["frame", "thread", "ask"],
+      "reason": "a visual sits on one of the three objects this project owns; a fourth family arrives by the back door from a reference" },
+
+    { "name": "page column width",
+      "kind": "geometry",
+      "within": "main",
+      "minWidthFraction": 0.78,
+      "maxHeightPx": 100000,
+      "ignoreSelector": "[data-bleed], .bleed",
+      "reason": "the site is one fixed centered column; anything wider than it is sprawl unless it is a declared full-bleed band" }
+  ]
+}

@@ -38,6 +38,8 @@ export type UseCaseContent = {
   metadata: {
     slug: string;
     anchor: string;
+    /** A few words for the header menu. */
+    menuDescription: string;
     group: string;
     title: string;
     description: string;
@@ -264,6 +266,11 @@ function parseUseCase(value: unknown, fileName: string): UseCaseContent {
     metadata: {
       slug: useCaseSlug,
       anchor: text(metadata.anchor, fileName, "metadata.anchor"),
+      menuDescription: text(
+        metadata.menuDescription,
+        fileName,
+        "metadata.menuDescription",
+      ),
       group: slug(metadata.group, fileName, "metadata.group"),
       title: text(metadata.title, fileName, "metadata.title"),
       description: text(metadata.description, fileName, "metadata.description"),

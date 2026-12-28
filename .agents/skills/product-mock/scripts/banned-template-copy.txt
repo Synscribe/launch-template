@@ -1,0 +1,39 @@
+# The launch template's OWN copy, which must never survive on a client's site.
+#
+# WHY THIS FILE EXISTS
+# On 12 Dec 2026 a founder said "the whole website sucks" and he was right: two
+# routes of a client site still ended with the template's own demo band — "The
+# page can change. The launch checks stay." → "See the launch workflow" — live,
+# on the public pages, weeks into the build. check-conformance.sh already had a
+# per-route banned-copy sweep. Nothing had told it to ban these, because the
+# list was per-client and nobody writes their own template's strings into it.
+#
+# So the list ships with the harness instead. Every client's conformance config
+# points `bannedCopyFile` here and inherits it, and a string that escaped one
+# client is caught on every client after.
+#
+# One regex per line, matched case-insensitively against each route's innerText.
+# Keep each one long enough to be the template's and not ordinary English: a
+# launch-tooling client may legitimately write "release gates".
+#
+the launch checks stay
+see the launch workflow
+a launch process that stays small
+a useful launch baseline
+all the next\.js code, yours to keep
+ai website template for next\.js
+ask claude for a change, then approve it
+build my homepage\. use this site as the design reference
+clone https://yourstartup\.com
+is launch template really free
+what if i pick the wrong template again
+get the template and open claude
+template placeholder
+template status:
+launch template
+yourstartup\.com
+synscribe/launch-template
+# The template's legal scaffolds ship as placeholders and say so. A client page
+# carrying this sentence has unreviewed legal text on it, which is worse than
+# a wrong headline.
+implementation scaffold for this next\.js launch template

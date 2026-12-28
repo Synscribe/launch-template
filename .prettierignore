@@ -5,5 +5,6 @@ artifacts
 pnpm-lock.yaml
 .superpowers/
 
-# The harness is authored in little-bird and ported here verbatim.
-.agents/skills/product-mock/
+# Vendored agent skills (product-mock + micro-ui) are shared byte-for-byte across
+# repos and authored in little-bird — do not reformat any of them.
+.agents/skills/

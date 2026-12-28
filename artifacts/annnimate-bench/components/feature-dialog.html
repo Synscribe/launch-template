@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>feature-dialog</title>
+<style>
+  /* bench chrome only -- nothing here overrides the component's own CSS */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scrollbar-width: thin; }
+  body {
+    margin: 0; background: #fff; color: #17171a;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    min-height: 100%;
+  }
+  .anm-room { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+</style>
+<style>
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/Switzer-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Serif';
+  src: url('/fonts/geist-serif/GeistSerif-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+.fdg_stage {
+  --fdg-bg: #f2f2ef;
+  --fdg-tile: #fafaf8;
+  --fdg-tile-2: #e8e8e4;
+  --fdg-fg: #141314;
+  --fdg-grey: #9a9a96;
+  --fdg-line: rgba(20, 19, 20, 0.12);
+  --fdg-focus: rgba(16, 16, 16, 0.3);
+  --fdg-accent: #33452d;
+  --fdg-on-accent: #dee1da;
+  --fdg-margin: clamp(20px, 2.8vw, 48px);
+  --fdg-gutter: clamp(12px, 1.4vw, 24px);
+  --fdg-display: clamp(40px, 4.2vw, 80px);
+  --fdg-label: clamp(18px, 1.4vw, 28px);
+  --fdg-sans: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
+  --fdg-serif: 'Geist Serif', Georgia, serif;
+  --margin: var(--fdg-margin, clamp(20px, 2.8vw, 48px));
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--fdg-bg, #f2f2ef);
+  color: var(--fdg-fg, #141314);
+  padding: 80px var(--fdg-margin, clamp(20px, 2.8vw, 48px));
+  font-family: var(--fdg-sans, 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif);
+  letter-spacing: -0.02em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The orange aurora bands are retired in v3. The elements stay because the
+   timeline drifts the panel band; they simply paint nothing. */
+.fdg_gradient {
+  display: none;
+}
+
+.fdg_tile {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: calc((100% - 11 * var(--fdg-gutter, 20px)) / 12 * 6 + 5 * var(--fdg-gutter, 20px));
+  min-height: 340px;
+  border-radius: 20px;
+  background-color: var(--fdg-tile, #fafaf8);
+  overflow: hidden;
+  cursor: pointer;
+  outline: none;
+}
+
+.fdg_tile:focus-visible {
+  outline: 1px solid var(--fdg-focus, rgba(16, 16, 16, 0.3));
+  outline-offset: 2px;
+}
+
+.fdg_tile_copy {
+  position: relative;
+  flex: 1 1 55%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 24px;
+  z-index: 1;
+}
+
+.fdg_tile_label {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--fdg-grey, #9a9a96);
+}
+
+.fdg_tile_title {
+  margin: 0;
+  font-size: var(--fdg-label, clamp(18px, 1.4vw, 28px));
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--fdg-fg, #141314);
+}
+
+.fdg_tile_media {
+  position: relative;
+  flex: 0 0 40%;
+  /* top clears the 48px expand button so icon and image never overlap */
+  margin: 80px 24px 24px 0;
+  border-radius: 20px;
+  background-color: #000000;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.fdg_tile_img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.fdg_toggle {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: var(--fdg-fg, #141314);
+  cursor: pointer;
+  z-index: 2;
+  transition: background-color 0.35s cubic-bezier(0.3, 0.9, 0.1, 1), color 0.35s cubic-bezier(0.3, 0.9, 0.1, 1);
+}
+
+.fdg_toggle:hover {
+  background-color: var(--fdg-fg, #141314);
+  color: var(--fdg-tile, #fafaf8);
+}
+
+.fdg_toggle:focus-visible {
+  outline: 1px solid var(--fdg-focus, rgba(16, 16, 16, 0.3));
+  outline-offset: 2px;
+}
+
+.fdg_glyph {
+  width: 16px;
+  height: 16px;
+}
+
+/* Dark scrim: opacity stays 1 - the tint alpha and the blur radius are the
+   animated values (animating element opacity under backdrop-filter lets the
+   sharp page bleed through and the blur reads as nothing). */
+.fdg_overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(10, 10, 10, 0);
+  backdrop-filter: blur(var(--fdg-blur, 0px));
+  -webkit-backdrop-filter: blur(var(--fdg-blur, 0px));
+  pointer-events: none;
+  z-index: 40;
+}
+
+.fdg_modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 48px var(--fdg-margin, clamp(20px, 2.8vw, 48px)) 0;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.fdg_stage.is-open .fdg_modal {
+  pointer-events: auto;
+}
+
+.fdg_panel {
+  position: relative;
+  width: calc((100% - 11 * var(--fdg-gutter, 20px)) / 12 * 8 + 7 * var(--fdg-gutter, 20px));
+  margin: 0 auto;
+}
+
+.fdg_sheet {
+  position: relative;
+  z-index: 1;
+  border-radius: 20px 20px 0 0;
+  background-color: var(--fdg-tile, #fafaf8);
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.fdg_close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: var(--fdg-fg, #141314);
+  cursor: pointer;
+  z-index: 2;
+  transition: background-color 0.35s cubic-bezier(0.3, 0.9, 0.1, 1), color 0.35s cubic-bezier(0.3, 0.9, 0.1, 1);
+}
+
+.fdg_close:hover {
+  background-color: var(--fdg-fg, #141314);
+  color: var(--fdg-tile, #fafaf8);
+}
+
+.fdg_close:focus-visible {
+  outline: 1px solid var(--fdg-focus, rgba(16, 16, 16, 0.3));
+  outline-offset: 2px;
+}
+
+.fdg_sheet_inner {
+  padding: var(--fdg-margin, clamp(20px, 2.8vw, 48px));
+}
+
+.fdg_sheet_grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(24px, 3vw, 48px);
+  align-items: start;
+}
+
+.fdg_title_mask {
+  /* y-only clip: negative tracking overhangs the box and an all-axis clip chops glyph edges */
+  overflow-x: visible;
+  overflow-y: clip;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+
+.fdg_sheet_title {
+  margin: 0;
+  font-family: var(--fdg-serif, 'Geist Serif', Georgia, serif);
+  font-size: var(--fdg-display, clamp(40px, 4.2vw, 80px));
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  color: var(--fdg-fg, #141314);
+}
+
+.fdg_sheet_text {
+  margin: 24px 0 0;
+  max-width: 440px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--fdg-grey, #9a9a96);
+}
+
+.fdg_actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.fdg_btn {
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-family: var(--fdg-sans, 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  transition: background-color 0.35s cubic-bezier(0.3, 0.9, 0.1, 1), color 0.35s cubic-bezier(0.3, 0.9, 0.1, 1);
+}
+
+.fdg_btn_primary {
+  border: none;
+  background-color: var(--fdg-fg, #141314);
+  color: var(--fdg-bg, #f2f2ef);
+}
+
+.fdg_btn_primary:hover {
+  background-color: var(--fdg-accent, #33452d);
+  color: var(--fdg-on-accent, #dee1da);
+}
+
+.fdg_btn:focus-visible {
+  outline: 1px solid var(--fdg-focus, rgba(16, 16, 16, 0.3));
+  outline-offset: 2px;
+}
+
+.fdg_media_row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--fdg-gutter, clamp(12px, 1.4vw, 24px));
+  margin-top: clamp(24px, 3vw, 40px);
+}
+
+.fdg_media_cell {
+  height: 320px;
+  border-radius: 20px;
+  background-color: var(--fdg-tile-2, #e8e8e4);
+  overflow: hidden;
+}
+
+.fdg_sheet_media {
+  margin-top: clamp(24px, 3vw, 40px);
+  height: 320px;
+  border-radius: 20px;
+  background-color: #454c31;
+  overflow: hidden;
+}
+
+.fdg_sheet_img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.fdg_stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+  margin-top: clamp(32px, 4vw, 56px);
+  padding-top: clamp(24px, 3vw, 40px);
+  border-top: 1px solid var(--fdg-line, rgba(20, 19, 20, 0.12));
+}
+
+.fdg_stat_num {
+  font-family: var(--fdg-serif, 'Geist Serif', Georgia, serif);
+  font-size: var(--fdg-label, clamp(18px, 1.4vw, 28px));
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: var(--fdg-fg, #141314);
+}
+
+.fdg_stat_label {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--fdg-grey, #9a9a96);
+}
+
+.fdg_outro {
+  margin: clamp(32px, 4vw, 56px) auto 12px;
+  max-width: 520px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--fdg-grey, #9a9a96);
+}
+
+@media (max-width: 767px) {
+  .fdg_stage {
+    padding: 48px var(--fdg-margin, clamp(20px, 2.8vw, 48px));
+  }
+
+  .fdg_tile {
+    width: 100%;
+    flex-direction: column-reverse;
+    min-height: 0;
+  }
+
+  .fdg_tile_media {
+    height: 200px;
+    margin: 80px 16px 0;
+  }
+
+  .fdg_modal {
+    padding: 24px var(--fdg-margin, clamp(20px, 2.8vw, 48px)) 0;
+  }
+
+  .fdg_panel {
+    width: 100%;
+  }
+
+  .fdg_sheet {
+    max-height: calc(100vh - 40px);
+  }
+
+  .fdg_sheet_grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fdg_sheet_media {
+    height: 220px;
+  }
+
+  .fdg_media_row {
+    grid-template-columns: 1fr;
+  }
+
+  .fdg_media_cell {
+    height: 220px;
+  }
+
+  .fdg_stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="anm-room">
+<!-- Demo images are from Arqe (arqe.ai). They are placeholders: swap them for your own before going live. Using them in your own product needs your own Arqe plan. -->
+<div class="fdg_stage" data-anm-feature-dialog data-anm-duration="0.55" data-anm-ease="annnimate">
+
+  <div class="fdg_tile" data-anm-fdg-tile>
+    <div class="fdg_gradient fdg_tile_gradient"></div>
+    <div class="fdg_tile_copy">
+      <div class="fdg_tile_label">Night ball, 01</div>
+      <h3 class="fdg_tile_title">Game leather</h3>
+    </div>
+    <div class="fdg_tile_media" data-anm-fdg-tile-media>
+      <img class="fdg_tile_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/product_football_01.jpg?width=960" alt="A dark leather football on a black studio ground" loading="eager" decoding="async" />
+    </div>
+    <button type="button" class="fdg_toggle" data-anm-fdg-toggle>
+      <svg class="fdg_glyph" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path class="fdg_glyph_tr" d="M10 2H14V6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path class="fdg_glyph_bl" d="M6 14H2V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="fdg_overlay" data-anm-fdg-overlay></div>
+
+  <div class="fdg_modal" data-anm-fdg-modal>
+    <div class="fdg_gradient fdg_panel_gradient" data-anm-fdg-gradient></div>
+    <div class="fdg_panel">
+      <section class="fdg_sheet" data-anm-fdg-sheet>
+        <button type="button" class="fdg_close" data-anm-fdg-close aria-label="Close dialog">
+          <svg class="fdg_glyph" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <div class="fdg_sheet_inner">
+          <div class="fdg_sheet_grid">
+            <div class="fdg_sheet_main">
+              <div class="fdg_title_mask">
+                <h2 class="fdg_sheet_title" data-anm-fdg-title>Broken in by hand</h2>
+              </div>
+              <p class="fdg_sheet_text">Full-grain leather, worked in by hand before it ships, so the first touch feels like the hundredth.</p>
+              <div class="fdg_actions">
+                <button type="button" class="fdg_btn fdg_btn_primary">Explore the story</button>
+              </div>
+            </div>
+          </div>
+          <div class="fdg_media_row">
+            <div class="fdg_media_cell">
+              <img class="fdg_sheet_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/landscape_canyon-river_01.jpg?width=960" alt="An aerial view of a turquoise river in a rust canyon" loading="lazy" decoding="async" />
+            </div>
+            <div class="fdg_media_cell">
+              <img class="fdg_sheet_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/landscape_ocean-wave_03.jpg?width=960" alt="A wave rolling in across a slate sea at dusk" loading="lazy" decoding="async" />
+            </div>
+          </div>
+
+          <div class="fdg_stats">
+            <div class="fdg_stat">
+              <div class="fdg_stat_num">430 g</div>
+              <div class="fdg_stat_label">Weighed to the gram</div>
+            </div>
+            <div class="fdg_stat">
+              <div class="fdg_stat_num">68 cm</div>
+              <div class="fdg_stat_label">Circumference, size 5</div>
+            </div>
+            <div class="fdg_stat">
+              <div class="fdg_stat_num">0.8 bar</div>
+              <div class="fdg_stat_label">Playing pressure</div>
+            </div>
+          </div>
+
+          <div class="fdg_sheet_media">
+            <img class="fdg_sheet_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/landscape_green-valley_01.jpg?width=960" alt="A bird over a green valley" loading="lazy" decoding="async" />
+          </div>
+
+          <p class="fdg_outro">Made for the pitch behind the gym, in January, with cold hands.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/CustomEase.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  function isDisabledOnViewport(el) {
+    const disable = el.dataset.anmDisable;
+    if (!disable) return false;
+    const breakpoints = {
+      mobile: '(max-width: 479px)',
+      landscape: '(orientation: landscape) and (max-width: 767px)',
+      tablet: '(max-width: 991px)',
+      desktop: '(min-width: 992px)',
+    };
+    return disable.split(',').some(function (v) {
+      const q = breakpoints[v.trim()];
+      return q && window.matchMedia(q).matches;
+    });
+  }
+
+  function initFeatureDialog(container) {
+    if (isDisabledOnViewport(container)) return null;
+
+    // --- 1. Selectors ---
+    const tile = container.querySelector('[data-anm-fdg-tile]');
+    const toggleEl = container.querySelector('[data-anm-fdg-toggle]');
+    const overlay = container.querySelector('[data-anm-fdg-overlay]');
+    const modal = container.querySelector('[data-anm-fdg-modal]');
+    const gradient = container.querySelector('[data-anm-fdg-gradient]');
+    const sheet = container.querySelector('[data-anm-fdg-sheet]');
+    const closeBtn = container.querySelector('[data-anm-fdg-close]');
+    const titleInner = container.querySelector('[data-anm-fdg-title]');
+    const glyphTR = toggleEl ? toggleEl.querySelector('.fdg_glyph_tr') : null;
+    const glyphBL = toggleEl ? toggleEl.querySelector('.fdg_glyph_bl') : null;
+
+    if (!tile || !toggleEl || !overlay || !modal || !sheet || !closeBtn) return null;
+
+    // --- 2. Config ---
+    const duration = parseFloat(container.dataset.anmDuration || '0.55');
+    const ease = container.dataset.anmEase || 'annnimate';
+
+    // --- 3. Constants ---
+    const OPEN_CLASS = 'is-open';
+    // Overlay tint + blur endpoints. Element opacity stays 1 the whole time -
+    // fading a backdrop-filter element's own opacity washes the blur out.
+    const OVERLAY_TINT = 'rgba(10, 10, 10, 0.2)';
+    const OVERLAY_TINT_OFF = 'rgba(10, 10, 10, 0)';
+    const OVERLAY_BLUR = '6px';
+    const ENTER_DISTANCE = 128;
+    // The exit is its own, quicker leg: half the travel, dropping away.
+    const EXIT_DISTANCE = 64;
+    // Hover micro-move: the two corner arrows spread outward (SVG user units).
+    const HOVER_SHIFT = 1.75;
+    const HOVER_DUR = 0.4;
+    const TITLE_NAME = titleInner ? (titleInner.textContent || 'details').trim() : 'details';
+
+    // --- 4. State ---
+    let isOpen = false;
+    let scrollLocked = false;
+    let liveTl = null;
+
+    // --- 5. Helpers ---
+    function lockScroll() {
+      if (scrollLocked) return;
+      scrollLocked = true;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function unlockScroll() {
+      if (!scrollLocked) return;
+      scrollLocked = false;
+      document.body.style.overflow = '';
+    }
+
+    function setOpenAria(open) {
+      toggleEl.setAttribute('aria-expanded', open ? 'true' : 'false');
+      sheet.setAttribute('aria-hidden', open ? 'false' : 'true');
+      if (open) sheet.removeAttribute('inert');
+      else sheet.setAttribute('inert', '');
+    }
+
+    // --- 6. Animation routines ---
+    // Open and close are deliberately ASYMMETRIC (different travel and speed),
+    // so they are paired builds rather than one reversed timeline. Every
+    // tween is a .to() from the LIVE values, and killLive() stops whatever is
+    // in flight first - that is what makes rapid open/close interruptible.
+    function killLive() {
+      if (liveTl) { liveTl.kill(); liveTl = null; }
+      gsap.killTweensOf([overlay, modal, gradient].filter(Boolean));
+    }
+
+    function onOpenSettle() {
+      liveTl = null;
+      if (document.hasFocus()) closeBtn.focus();
+    }
+
+    function onCloseSettle() {
+      liveTl = null;
+      unlockScroll();
+      container.classList.remove(OPEN_CLASS);
+      // Re-park for the next enter while invisible: the exit only travelled
+      // half the enter distance, so the enter start position is reset here.
+      gsap.set(modal, { y: ENTER_DISTANCE });
+      if (gradient) gsap.set(gradient, { yPercent: 30 });
+      if (document.hasFocus()) toggleEl.focus();
+    }
+
+    function openSheet() {
+      if (isOpen) return liveTl;
+      isOpen = true;
+      killLive();
+      container.classList.add(OPEN_CLASS);
+      setOpenAria(true);
+      lockScroll();
+      sheet.scrollTop = 0;
+      const tl = gsap.timeline({
+        defaults: { ease: ease, force3D: true },
+        onComplete: onOpenSettle,
+      });
+      tl.to(overlay, {
+        '--fdg-blur': OVERLAY_BLUR, backgroundColor: OVERLAY_TINT,
+        duration: duration * 0.6,
+        data: { label: 'Page dims and blurs behind' },
+      }, 0);
+      tl.to(modal, {
+        y: 0, duration: duration,
+        data: { label: 'Dialog rises into place' },
+      }, 0);
+      tl.to(modal, {
+        autoAlpha: 1, duration: duration * 0.45,
+        data: { label: 'Dialog fades in fast' },
+      }, 0);
+      if (gradient) {
+        tl.to(gradient, {
+          yPercent: 0, autoAlpha: 1, duration: duration * 0.9,
+          data: { label: 'Gradient band drifts up and fades in' },
+        }, 0.1);
+      }
+      liveTl = tl;
+      return tl;
+    }
+
+    function closeSheet() {
+      if (!isOpen) return liveTl;
+      isOpen = false;
+      killLive();
+      setOpenAria(false);
+      const tl = gsap.timeline({
+        defaults: { ease: 'annnimateInOut', force3D: true },
+        onComplete: onCloseSettle,
+      });
+      tl.to(modal, {
+        y: EXIT_DISTANCE, duration: duration * 0.4,
+        data: { label: 'Dialog drops away' },
+      }, 0);
+      tl.to(modal, {
+        autoAlpha: 0, duration: duration * 0.32,
+        data: { label: 'Dialog fades out' },
+      }, 0);
+      tl.to(overlay, {
+        '--fdg-blur': '0px', backgroundColor: OVERLAY_TINT_OFF,
+        duration: duration * 0.4,
+        data: { label: 'Page sharpens again' },
+      }, 0);
+      if (gradient) {
+        tl.to(gradient, {
+          yPercent: 30, autoAlpha: 0, duration: duration * 0.35,
+          data: { label: 'Gradient band sinks out' },
+        }, 0);
+      }
+      liveTl = tl;
+      return tl;
+    }
+
+    function toggleSheet() { return isOpen ? closeSheet() : openSheet(); }
+
+    function glyphsOut() {
+      if (!glyphTR || !glyphBL) return;
+      gsap.to(glyphTR, { x: HOVER_SHIFT, y: -HOVER_SHIFT, duration: HOVER_DUR, ease: 'annnimateInOut', overwrite: 'auto' });
+      gsap.to(glyphBL, { x: -HOVER_SHIFT, y: HOVER_SHIFT, duration: HOVER_DUR, ease: 'annnimateInOut', overwrite: 'auto' });
+    }
+
+    function glyphsHome() {
+      if (!glyphTR || !glyphBL) return;
+      gsap.to([glyphTR, glyphBL], { x: 0, y: 0, duration: HOVER_DUR, ease: 'annnimateInOut', overwrite: 'auto' });
+    }
+
+    // --- 7. Event listeners ---
+    tile.addEventListener('click', function () {
+      if (!isOpen) openSheet();
+    });
+    tile.addEventListener('mouseenter', glyphsOut);
+    tile.addEventListener('mouseleave', glyphsHome);
+    tile.addEventListener('keydown', function (e) {
+      if (isOpen) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openSheet();
+      }
+    });
+    toggleEl.addEventListener('click', function (e) {
+      e.stopPropagation();
+      openSheet();
+    });
+    closeBtn.addEventListener('click', function () {
+      closeSheet();
+    });
+    modal.addEventListener('click', function (e) {
+      if (isOpen && !sheet.contains(e.target)) closeSheet();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isOpen) closeSheet();
+      // Focus trap: while open the sheet is a modal dialog, so Tab cycles
+      // within it instead of escaping to the page behind.
+      if (e.key === 'Tab' && isOpen) {
+        const focusables = sheet.querySelectorAll(
+          'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        } else if (!sheet.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) gsap.globalTimeline.pause();
+      else gsap.globalTimeline.resume();
+    });
+
+    // --- 8. Initial DOM state ---
+    tile.setAttribute('role', 'button');
+    tile.setAttribute('tabindex', '0');
+    tile.setAttribute('aria-haspopup', 'dialog');
+    sheet.setAttribute('role', 'dialog');
+    sheet.setAttribute('aria-modal', 'true');
+    sheet.setAttribute('aria-label', TITLE_NAME);
+    setOpenAria(false);
+    gsap.set(overlay, { '--fdg-blur': '0px', backgroundColor: OVERLAY_TINT_OFF });
+    gsap.set(modal, { y: ENTER_DISTANCE, autoAlpha: 0 });
+    if (gradient) gsap.set(gradient, { yPercent: 30, autoAlpha: 0 });
+
+    // --- 9. Reduced motion ---
+    gsap.matchMedia().add('(prefers-reduced-motion: reduce)', function () {
+      gsap.globalTimeline.timeScale(20);
+    });
+
+    // --- 10. Public API ---
+    return {
+      open: openSheet,
+      close: closeSheet,
+      toggle: toggleSheet,
+      // Timeline inspector demo (ADR-0011): one open -> close pass, ending
+      // back in the closed idle state. setTimeout, not gsap.delayedCall -
+      // reduced motion timeScales the global timeline and would fire a
+      // delayedCall almost immediately.
+      demo: function () {
+        if (isOpen) return null;
+        const handle = openSheet();
+        setTimeout(function () { closeSheet(); }, (duration + 0.9) * 1000);
+        return handle;
+      },
+    };
+  }
+
+  function waitForGSAP(cb, attempts) {
+    attempts = attempts || 0;
+    if (typeof gsap !== 'undefined' && typeof CustomEase !== 'undefined') {
+      cb();
+      return;
+    }
+    if (attempts < 100) setTimeout(function () { waitForGSAP(cb, attempts + 1); }, 50);
+    else console.error('[Annnimate] gsap/CustomEase failed to load');
+  }
+
+  waitForGSAP(function () {
+    gsap.registerPlugin(CustomEase);
+    CustomEase.create('annnimate', 'M0,0 C0.3,0.9 0.1,1 1,1');
+    CustomEase.create('annnimateInOut', 'M0,0 C0.7,0 0.16,1 1,1');
+
+    const instances = [];
+    document.querySelectorAll('[data-anm-feature-dialog]').forEach(function (el) {
+      const api = initFeatureDialog(el);
+      if (api) instances.push(api);
+    });
+
+    window.Anm = window.Anm || {};
+    window.Anm.FeatureDialog = {
+      refresh: function () {
+        instances.length = 0;
+        document.querySelectorAll('[data-anm-feature-dialog]').forEach(function (el) {
+          const api = initFeatureDialog(el);
+          if (api) instances.push(api);
+        });
+      },
+      open: function () { instances.forEach(function (i) { i.open(); }); },
+      close: function () { instances.forEach(function (i) { i.close(); }); },
+      demo: function () { return instances[0] ? instances[0].demo() : null; },
+    };
+  });
+})();
+
+</script>
+</body>
+</html>

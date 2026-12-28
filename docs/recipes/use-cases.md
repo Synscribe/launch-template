@@ -6,20 +6,20 @@ Use cases are ordinary, deletable content and routes. Each detail page comes fro
 
 Every JSON-backed detail page uses the same route composition, in this order:
 
-1. **Hero:** one H1, one summary, one primary action, and one `UseCaseVisual` selected by `hero.visualId`.
+1. **Hero:** one H1, one summary, one primary action that uses the `cta` label and destination, and one `UseCaseVisual` selected by `hero.visualId`.
 2. **Problem:** a short introduction and three problems the work should prevent.
-3. **Solution:** three to five capability rows. Each row has a category, title, short explanation, highlights, and one visual selected by `visualId`.
+3. **Solution:** three to five capability rows. Each row has a category, title, short explanation, highlights, and one visual selected by `visualId`. The section ends with the `cta` description and button, so a reader who is convinced here does not have to scroll to the end.
 4. **Method:** a short ordered sequence explaining how the work proceeds.
 5. **Outcomes:** concrete deliverables or states the client should have before launch.
 6. **FAQ:** native, server-rendered disclosures for real buying or delivery questions.
-7. **CTA:** one final action. Its optional `href` overrides the default `/contact` destination.
+7. **CTA:** one final action. All three buttons share it. Its optional `href` overrides the default `/contact` destination.
 
 The structure lives in `src/app/uses/[slug]/page.tsx`; it is not configurable per JSON file. If a client needs a materially different page type, build an explicit route or intentionally change the shared composition. Do not add section flags or turn the JSON into a page builder.
 
 ## Add a use case
 
 1. Copy `src/content/use-cases/website-migrations.json` to a lowercase, hyphenated filename.
-2. Set `metadata.slug` to the filename, `metadata.anchor` to the short hub title, and `metadata.group` to exactly one ID from `src/content/use-cases/groups.json`. Keep the page title and description in the same `metadata` object.
+2. Set `metadata.slug` to the filename, `metadata.anchor` to the short hub title, `metadata.menuDescription` to about 45 characters for the header menu, and `metadata.group` to exactly one ID from `src/content/use-cases/groups.json`. Keep the page title and description in the same `metadata` object.
 3. Replace every metadata, hero, problem, capability, method, outcome, FAQ, and CTA field with project-appropriate copy. Do not keep claims, outcomes, audiences, or response promises that are not true for the client.
 4. Choose one supported `visualId` for the hero and for each capability. The same field always selects the visual; the JSON never describes how it is rendered.
 5. If none of the current IDs fits, add a new visual through the resolver workflow below before referencing it in JSON.
@@ -84,7 +84,7 @@ Do not pass visual props through JSON. If a visual needs its own internal labels
 - Gated visual inventory: `src/app/dev/visuals/page.tsx`
 - Local visual files: `public/media/uses`
 - Route-local styling: `src/app/uses/[slug]/use-case.module.css`
-- Discovery: `src/app/sitemap.ts` and `src/config/site.ts`
+- Discovery: `src/config/navigation.tsx`, `src/app/sitemap.ts` and `src/config/site.ts`
 
 Adding a JSON document does not add a block type. All use cases share the same detail-page composition, and each `visualId` chooses one source from the bounded resolver. Add a new project visual only when the available IDs cannot explain a real hero, capability, or other current visual placement.
 
@@ -94,7 +94,7 @@ Adding a JSON document does not add a block type. All use cases share the same d
 2. Delete `src/content/use-cases` (including the group manifest) and `src/lib/use-cases.ts` plus its test.
 3. Delete `public/media/uses` when no other route uses those assets. Keep `src/lib/visuals.ts` and `src/components/visuals` only when `/dev/visuals`, launch assets, or another current surface still consumes them; otherwise remove those files and their tests too.
 4. Remove the use-case import and routes from `src/app/sitemap.ts`.
-5. Remove every use-case link from `src/config/site.ts`, page copy, footer, and related-content links.
+5. Remove Use Cases from `src/config/navigation.tsx`. Remove every use-case link from `src/config/site.ts`, page copy, footer, and related-content links.
 6. Remove this recipe, update `docs/features.md` and `PLAN.md`, and mark use-case-only checks `not_applicable`.
 7. Run `pnpm check`, `pnpm build`, and the launch audit. Verify old production use-case URLs receive an intentional 404/410 or relevant redirect.
 

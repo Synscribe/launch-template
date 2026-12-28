@@ -5,7 +5,8 @@
      Every row carries a Source; a row with no source is a value somebody
      made up, and the founder is entitled to ask why. Sources are measured
      sites (cite the dissection), the sampled ground image (cite where in
-     it), or a recorded founder decision (cite the words). -->
+     it), or a recorded founder decision (cite the decision and its date,
+     not a pasted chat line). -->
 
 # <company> — style guide
 

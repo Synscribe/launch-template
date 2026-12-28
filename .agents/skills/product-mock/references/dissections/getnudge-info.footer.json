@@ -1,0 +1,180 @@
+{
+  "pageHeight": 8422,
+  "linkCount": 30,
+  "chosen": {
+    "tag": "footer",
+    "cls": "border-t border-primary-200 bg-gradient-",
+    "byFallback": false,
+    "fromBottom": 0,
+    "candidates": 1
+  },
+  "footer": {
+    "height": 1295,
+    "share": 15.4,
+    "width": 1440,
+    "widthShare": 1
+  },
+  "wordmark": {
+    "inFooter": {
+      "px": 14,
+      "text": "Platform overview",
+      "family": "Inter",
+      "weight": "500",
+      "em": 0
+    },
+    "biggestHeadingOnPage": {
+      "px": 60,
+      "text": "Change begins with Nudge"
+    },
+    "ratio": 0.23
+  },
+  "columns": {
+    "count": 4,
+    "looseLinks": 4,
+    "widths": [
+      195
+    ],
+    "sameWidth": true,
+    "detail": [
+      {
+        "items": 9,
+        "width": 195,
+        "x": 403,
+        "gaps": [
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15
+        ],
+        "medianGap": 15,
+        "heading": null
+      },
+      {
+        "items": 8,
+        "width": 195,
+        "x": 622,
+        "gaps": [
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15
+        ],
+        "medianGap": 15,
+        "heading": null
+      },
+      {
+        "items": 5,
+        "width": 195,
+        "x": 842,
+        "gaps": [
+          15,
+          15,
+          15,
+          15
+        ],
+        "medianGap": 15,
+        "heading": null
+      },
+      {
+        "items": 4,
+        "width": 195,
+        "x": 1061,
+        "gaps": [
+          15,
+          15,
+          15
+        ],
+        "medianGap": 15,
+        "heading": null
+      }
+    ],
+    "track": {
+      "display": "block",
+      "cols": "none",
+      "gap": "normal"
+    }
+  },
+  "rhythm": {
+    "medianGaps": [
+      15,
+      15,
+      15,
+      15
+    ]
+  },
+  "ground": {
+    "body": "rgba(0, 0, 0, 0)",
+    "footer": "rgb(252, 253, 253)",
+    "changes": true
+  },
+  "legal": {
+    "text": "Privacy Terms",
+    "px": 16,
+    "ownBorder": false,
+    "ownGround": false,
+    "widthShare": 0.08
+  },
+  "images": [
+    {
+      "tag": "img",
+      "box": "40\u00d740",
+      "ratio": 1,
+      "share": 0.03,
+      "objectFit": "fill",
+      "role": "link/logo"
+    },
+    {
+      "tag": "svg",
+      "box": "1072\u00d7370",
+      "ratio": 2.89,
+      "share": 0.74,
+      "objectFit": "fill",
+      "role": "link/logo"
+    },
+    {
+      "tag": "img",
+      "box": "900\u00d7379",
+      "ratio": 2.38,
+      "share": 0.63,
+      "objectFit": "fill",
+      "role": "band"
+    },
+    {
+      "tag": "img",
+      "box": "900\u00d7379",
+      "ratio": 2.38,
+      "share": 0.63,
+      "objectFit": "fill",
+      "role": "band"
+    },
+    {
+      "tag": "img",
+      "box": "900\u00d7379",
+      "ratio": 2.38,
+      "share": 0.63,
+      "objectFit": "fill",
+      "role": "band"
+    },
+    {
+      "tag": "img",
+      "box": "900\u00d7379",
+      "ratio": 2.38,
+      "share": 0.63,
+      "objectFit": "fill",
+      "role": "band"
+    }
+  ],
+  "types": [
+    "28\u00d7 Inter 14px w500 0em \u2014 \"Platform overview\"",
+    "4\u00d7 Inter 12px w500 0em \u2014 \"Platform\"",
+    "1\u00d7 Inter 14px w400 0em \u2014 \"Nudge Technologies LLC\""
+  ],
+  "_url": "https://getnudge.info/"
+}

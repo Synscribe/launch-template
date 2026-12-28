@@ -1,0 +1,552 @@
+<!doctype html>
+<!-- cloned from https://www.baba.com/ · 1440x611
+     Everything client-specific is a variable:
+       {{COMPANY}} {{DOMAIN}} {{TAGLINE}} {{IMAGE}}
+       var(--ground|--ground-2|--ink|--ink-2|--line|--accent|--sans|--display)
+     Fill them from the project's design guide. The ancestor chain below is the
+     reference's own, so its layout rules apply as written. -->
+<html class=""><head><meta charset="utf-8">
+<!-- Where this footer was taken from on the live page, so a check can measure
+     the same region instead of guessing at a <footer> tag that may not exist.
+     Half these sites have no footer element; 39-bc.com's is a plain div. -->
+<meta name="fl-live-path" content="body > div > div:nth-of-type(1) > div > footer">
+<meta name="fl-live-url" content="https://www.baba.com/">
+<style>
+:root {
+  --ground: #bc2823;
+  --sans: "Atkinson Hyperlegible Next", -apple-system, "system-ui", "Segoe UI", sans-serif;
+  --display: "Atkinson Hyperlegible Next", -apple-system, "system-ui", "Segoe UI", sans-serif;
+  --c1: #bc2823;  /* the footer's own surface */
+  --c2: #ffffff;  /* text (passes contrast on the ground) */
+  --c3: oklab(0.999994 0.0000455678 0.0000200868 / 0.85);  /* text (passes contrast on the ground) */
+  --c4: #2a1d18;  /* text */
+  --c5: oklab(0.999994 0.0000455678 0.0000200868 / 0.12);  /* bg */
+  --c6: #faf9f1;  /* bg */
+  --c7: #000000;  /* text */
+  --c8: oklab(0.999994 0.0000455678 0.0000200868 / 0.2);  /* line */
+}
+html, body { margin: 0; background: var(--ground);  }
+[data-has-backdrop] { position: relative; }
+.fl-backdrop { pointer-events: none; }
+/* The wrapper holds the geometry measured on the live page; the copied nodes
+   fill it, because their own offsets are relative to a page that no longer
+   exists around them (without this the aurora sat 482px low). Resizing a node
+   moves the pivot of any rotation on it, so each one's transform-origin is
+   carried across in pixels at capture — see clone-footer.js. */
+.fl-backdrop > * {
+  position: absolute !important; inset: 0 !important;
+  width: 100% !important; height: 100% !important; margin: 0 !important;
+  max-width: none !important; max-height: none !important; }
+/* Only the group's own root is pinned. Its children lay themselves out, the
+   way they do on the live page — forcing them all to fill squashed
+   getmitra.com's 741px video into its 423px wrapper. */
+/* The layer has to sit over the footer's own background but under its
+   content. A negative z-index put the aurora BEHIND getmitra's peach ground
+   and it vanished; at the captured z-index it covered the link columns. So
+   lift the content instead and leave the layer at 0. */
+[data-has-backdrop] > *:not(.fl-backdrop) { position: relative; z-index: 1; }
+[data-footer-body] { position: relative; }
+.fl-wordmark { display: inline-flex; align-items: center; white-space: nowrap;
+  /* Colour, weight and any emboss come from the mark this replaced, carried
+     inline at clone time. Imposing a colour here painted vansita.design's
+     embossed cream wordmark solid black. */
+  font-family: var(--display); color: currentColor; font-weight: 600;
+  letter-spacing: -0.02em; line-height: 1; overflow: visible; }
+.fl-slot { display: inline-block; vertical-align: middle;
+  width: calc(var(--slot-w, 24) * 1px); height: calc(var(--slot-h, 24) * 1px);
+  background: var(--img-ground, color-mix(in srgb, currentColor 12%, transparent));
+  border-radius: 4px; font-size: 0; color: transparent; }
+</style>
+<style>
+*, ::before, ::after, ::backdrop { --tw-translate-x: 0; --tw-translate-y: 0; --tw-translate-z: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-scale-z: 1; --tw-rotate-x: initial; --tw-rotate-y: initial; --tw-rotate-z: initial; --tw-skew-x: initial; --tw-skew-y: initial; --tw-space-y-reverse: 0; --tw-divide-y-reverse: 0; --tw-border-style: solid; --tw-gradient-position: initial; --tw-gradient-from: transparent; --tw-gradient-via: transparent; --tw-gradient-to: transparent; --tw-gradient-stops: initial; --tw-gradient-via-stops: initial; --tw-gradient-from-position: 0%; --tw-gradient-via-position: 50%; --tw-gradient-to-position: 100%; --tw-leading: initial; --tw-font-weight: initial; --tw-tracking: initial; --tw-ordinal: initial; --tw-slashed-zero: initial; --tw-numeric-figure: initial; --tw-numeric-spacing: initial; --tw-numeric-fraction: initial; --tw-shadow: 0 0 transparent; --tw-shadow-color: initial; --tw-shadow-alpha: 100%; --tw-inset-shadow: 0 0 transparent; --tw-inset-shadow-color: initial; --tw-inset-shadow-alpha: 100%; --tw-ring-color: initial; --tw-ring-shadow: 0 0 transparent; --tw-inset-ring-color: initial; --tw-inset-ring-shadow: 0 0 transparent; --tw-ring-inset: initial; --tw-ring-offset-width: 0px; --tw-ring-offset-color: var(--c2); --tw-ring-offset-shadow: 0 0 transparent; --tw-outline-style: solid; --tw-blur: initial; --tw-brightness: initial; --tw-contrast: initial; --tw-grayscale: initial; --tw-hue-rotate: initial; --tw-invert: initial; --tw-opacity: initial; --tw-saturate: initial; --tw-sepia: initial; --tw-drop-shadow: initial; --tw-drop-shadow-color: initial; --tw-drop-shadow-alpha: 100%; --tw-drop-shadow-size: initial; --tw-backdrop-blur: initial; --tw-backdrop-brightness: initial; --tw-backdrop-contrast: initial; --tw-backdrop-grayscale: initial; --tw-backdrop-hue-rotate: initial; --tw-backdrop-invert: initial; --tw-backdrop-opacity: initial; --tw-backdrop-saturate: initial; --tw-backdrop-sepia: initial; --tw-duration: initial; --tw-ease: initial; --tw-content: ""; --tw-divide-x-reverse: 0; --tw-animation-delay: 0s; --tw-animation-direction: normal; --tw-animation-duration: initial; --tw-animation-fill-mode: none; --tw-animation-iteration-count: 1; --tw-enter-blur: 0; --tw-enter-opacity: 1; --tw-enter-rotate: 0; --tw-enter-scale: 1; --tw-enter-translate-x: 0; --tw-enter-translate-y: 0; --tw-exit-blur: 0; --tw-exit-opacity: 1; --tw-exit-rotate: 0; --tw-exit-scale: 1; --tw-exit-translate-x: 0; --tw-exit-translate-y: 0; --landing-ambient-x1: 15%; --landing-ambient-y1: 20%; --landing-ambient-x2: 85%; --landing-ambient-y2: 75%; }
+:root, :host { --font-sans: var(--font-sans-base); --font-serif: var(--font-serif-base); --font-mono: "SF Mono", ui-monospace, SFMono-Regular, "Cascadia Code", Menlo, Monaco, Consolas, monospace; --color-black: var(--c7); --color-white: var(--c2); --spacing: .25rem; --container-xs: 20rem; --container-sm: 24rem; --container-md: 28rem; --container-lg: 32rem; --container-xl: 36rem; --container-2xl: 42rem; --container-3xl: 48rem; --container-4xl: 56rem; --container-5xl: 64rem; --container-6xl: 72rem; --container-7xl: 80rem; --text-xs: .75rem; --text-xs--line-height: calc(1 / .75); --text-sm: .875rem; --text-sm--line-height: calc(1.25 / .875); --text-base: 1rem; --text-base--line-height: calc(1.5 / 1); --text-lg: 1.125rem; --text-lg--line-height: calc(1.75 / 1.125); --text-xl: 1.25rem; --text-xl--line-height: calc(1.75 / 1.25); --text-2xl: 1.5rem; --text-2xl--line-height: calc(2 / 1.5); --text-3xl: 1.875rem; --text-3xl--line-height: calc(2.25 / 1.875); --text-4xl: 2.25rem; --text-4xl--line-height: calc(2.5 / 2.25); --text-5xl: 3rem; --text-5xl--line-height: 1; --text-6xl: 3.75rem; --text-6xl--line-height: 1; --font-weight-normal: 400; --font-weight-medium: 500; --font-weight-semibold: 600; --tracking-tight: -.025em; --tracking-wide: .025em; --tracking-widest: .1em; --leading-tight: 1.25; --leading-snug: 1.375; --leading-normal: 1.5; --leading-relaxed: 1.625; --radius-xs: .125rem; --radius-2xl: 1rem; --radius-3xl: 1.5rem; --ease-out: cubic-bezier(0, 0, .2, 1); --ease-in-out: cubic-bezier(.4, 0, .2, 1); --animate-spin: spin 1s linear infinite; --animate-pulse: pulse 2s cubic-bezier(.4, 0, .6, 1) infinite; --blur-sm: 8px; --blur-md: 12px; --blur-2xl: 40px; --blur-3xl: 64px; --aspect-video: 16 / 9; --default-transition-duration: .15s; --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1); --default-font-family: var(--sans); --default-mono-font-family: var(--sans); --font-heading: var(--font-heading-base); --ease-out-quart: cubic-bezier(.25, 1, .5, 1); --tracking-eyebrow: .08em; --color-popover: var(--popover); --color-popover-foreground: var(--popover-foreground); --color-border: var(--border); --color-landing-home-brown: var(--c4); --color-landing-home-closing: var(--c1); --color-landing-research-blue: var(--c4); --color-landing-research-engine: var(--c3); --color-landing-research-state-blue: var(--c3); --color-landing-ink: var(--brand-ink); --color-landing-ink-soft: var(--c4); --color-landing-cream: var(--brand-cream); --color-landing-cream-warm: var(--c6); --color-landing-blush: var(--c3); --color-landing-white: var(--brand-white); --radius-landing-panel: .625rem; --color-landing-ocean: var(--c4); --color-landing-wine: var(--c4); --color-landing-note: var(--c3); --color-landing-rose: var(--c3); --color-landing-cutout: var(--c3); --color-landing-success: var(--c4); --color-landing-success-soft: var(--c6); --color-landing-coral: var(--c8); --color-landing-red-emphasis: var(--c1); --color-landing-paper: var(--c6); --color-landing-red: var(--brand-red); --color-landing-red-cta: var(--brand-red-cta); --color-landing-red-deep: var(--brand-red-deep); --color-landing-maroon-900: var(--c4); --color-landing-maroon-950: var(--c4); --font-landing-sans: "Atkinson Hyperlegible Next", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --font-landing-display: "Söhne", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --radius-landing-card: 1.5rem; --radius-landing-card-lg: 2rem; --radius-landing-card-sm: 1rem; --radius-landing-pill: 9999px; --radius-landing-button: .75rem; --ease-landing: cubic-bezier(.22, .61, .36, 1); --animate-landing-float-slow: none; --color-landing-navy: var(--c4); --color-landing-sky-900: var(--c4); --color-landing-sky-800: var(--c8); --color-landing-sky-700: var(--c3); --color-landing-sky-500: var(--c3); --color-landing-sky-300: var(--c3); --color-landing-sky-200: var(--c3); --color-landing-accent: var(--landing-accent); --color-landing-on-accent: var(--landing-on-accent); }
+*, ::after, ::before, ::backdrop { box-sizing: border-box; border: 0px solid; margin: 0px; padding: 0px; }
+::file-selector-button { box-sizing: border-box; border: 0px solid; margin: 0px; padding: 0px; }
+html, :host { text-size-adjust: 100%; tab-size: 4; line-height: 1.5; font-family: var(--sans); font-feature-settings: var(--default-font-feature-settings,normal); font-variation-settings: var(--default-font-variation-settings,normal); -webkit-tap-highlight-color: transparent; }
+h2, h3 { font-size: inherit; font-weight: inherit; }
+a { color: inherit; text-decoration: inherit; }
+img, svg { vertical-align: middle; display: block; }
+img { max-width: 100%; height: auto; }
+::file-selector-button { font: inherit; letter-spacing: inherit; color: inherit; opacity: 1; background-color: transparent; border-radius: 0px; }
+::file-selector-button { margin-inline-end: 4px; }
+::placeholder { opacity: 1; }
+::placeholder { color: currentcolor; }
+::placeholder { color: color-mix(currentcolor, transparent); }
+::-webkit-search-decoration { appearance: none; }
+::-webkit-date-and-time-value { min-height: 1lh; text-align: inherit; }
+::-webkit-datetime-edit { display: inline-flex; }
+::-webkit-datetime-edit-fields-wrapper { padding: 0px; }
+::-webkit-datetime-edit { padding-block: 0px; }
+::-webkit-datetime-edit-year-field { padding-block: 0px; }
+::-webkit-datetime-edit-month-field { padding-block: 0px; }
+::-webkit-datetime-edit-day-field { padding-block: 0px; }
+::-webkit-datetime-edit-hour-field { padding-block: 0px; }
+::-webkit-datetime-edit-minute-field { padding-block: 0px; }
+::-webkit-datetime-edit-second-field { padding-block: 0px; }
+::-webkit-datetime-edit-millisecond-field { padding-block: 0px; }
+::-webkit-datetime-edit-meridiem-field { padding-block: 0px; }
+::-webkit-calendar-picker-indicator { line-height: 1; }
+::file-selector-button { appearance: button; }
+::-webkit-inner-spin-button { height: auto; }
+::-webkit-outer-spin-button { height: auto; }
+* { border-color: var(--border); outline-color: var(--ring); }
+* { outline-color: color-mix(in oklab, var(--ring) 50%, transparent); }
+* { scrollbar-color: var(--border) transparent; }
+body { background-color: var(--background); font-family: var(--sans); color: var(--foreground); -webkit-font-smoothing: antialiased; }
+h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+h2, h3 { font-family: var(--sans); letter-spacing: -0.022em; }
+h2 { font-size: 1.5rem; font-weight: 500; line-height: 1.25; }
+h3 { letter-spacing: -0.02em; font-size: 1.25rem; font-weight: 500; line-height: 1.3; }
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
+.landing-tap { position: relative; }
+.landing-tap::after { content: ""; pointer-events: auto; width: 100%; height: max(100%, 44px); position: absolute; top: 50%; left: 0px; translate: 0px -50%; }
+.mx-auto { margin-inline: auto; }
+.mt-4 { margin-top: calc(var(--spacing) * 4); }
+.mt-5 { margin-top: calc(var(--spacing) * 5); }
+.mb-2 { margin-bottom: calc(var(--spacing) * 2); }
+.mb-8 { margin-bottom: calc(var(--spacing) * 8); }
+.ml-auto { margin-left: auto; }
+.block { display: block; }
+.flex { display: flex; }
+.grid { display: grid; }
+.hidden { display: none; }
+.inline-block { display: inline-block; }
+.inline-flex { display: inline-flex; }
+.size-\[18px\] { width: 18px; height: 18px; }
+.h-10 { height: calc(var(--spacing) * 10); }
+.h-14 { height: calc(var(--spacing) * 14); }
+.h-\[1em\] { height: 1em; }
+.min-h-10 { min-height: calc(var(--spacing) * 10); }
+.min-h-screen { min-height: 100vh; }
+.w-10 { width: calc(var(--spacing) * 10); }
+.w-auto { width: auto; }
+.max-w-5xl { max-width: var(--container-5xl); }
+.max-w-\[17rem\] { max-width: 17rem; }
+.max-w-\[1200px\] { max-width: 1200px; }
+.flex-wrap { flex-wrap: wrap; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-start { justify-content: flex-start; }
+.gap-2 { gap: calc(var(--spacing) * 2); }
+.gap-3 { gap: calc(var(--spacing) * 3); }
+.gap-10 { gap: calc(var(--spacing) * 10); }
+.gap-x-8 { column-gap: calc(var(--spacing) * 8); }
+.gap-y-3 { row-gap: calc(var(--spacing) * 3); }
+.rounded-full { border-radius: 2.14748e+09px; }
+.rounded-sm { border-radius: calc(var(--radius) - 4px); }
+.border-t { border-top-style: var(--tw-border-style); border-top-width: 1px; }
+.border-landing-white\/20 { border-color: var(--color-landing-white); }
+.border-landing-white\/20 { border-color: color-mix(in oklab, var(--color-landing-white) 20%, transparent); }
+.bg-landing-cream { background-color: var(--color-landing-cream); }
+.bg-landing-red-deep { background-color: var(--color-landing-red-deep); }
+.bg-landing-white\/12 { background-color: var(--color-landing-white); }
+.bg-landing-white\/12 { background-color: color-mix(in oklab, var(--color-landing-white) 12%, transparent); }
+.px-4 { padding-inline: calc(var(--spacing) * 4); }
+.py-0\.5 { padding-block: calc(var(--spacing) * .5); }
+.py-2 { padding-block: calc(var(--spacing) * 2); }
+.py-8 { padding-block: calc(var(--spacing) * 8); }
+.py-16 { padding-block: calc(var(--spacing) * 16); }
+.pt-1 { padding-top: calc(var(--spacing) * 1); }
+.pb-14 { padding-bottom: calc(var(--spacing) * 14); }
+.font-landing-sans { font-family: var(--sans); }
+.text-sm { font-size: var(--text-sm); line-height: var(--tw-leading,var(--text-sm--line-height)); }
+.text-xs { font-size: var(--text-xs); line-height: var(--tw-leading,var(--text-xs--line-height)); }
+.text-\[13px\] { font-size: 13px; }
+.text-\[15px\] { font-size: 15px; }
+.leading-relaxed { --tw-leading: var(--leading-relaxed); line-height: var(--leading-relaxed); }
+.font-medium { --tw-font-weight: var(--font-weight-medium); font-weight: var(--font-weight-medium); }
+.tracking-wide { --tw-tracking: var(--tracking-wide); letter-spacing: var(--tracking-wide); }
+.text-landing-ink { color: var(--color-landing-ink); }
+.text-landing-white { color: var(--color-landing-white); }
+.text-landing-white\/85 { color: var(--color-landing-white); }
+.text-landing-white\/85 { color: color-mix(in oklab, var(--color-landing-white) 85%, transparent); }
+.antialiased { -webkit-font-smoothing: antialiased; }
+.transition { transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events; transition-timing-function: var(--tw-ease,var(--default-transition-timing-function)); transition-duration: var(--tw-duration,var(--default-transition-duration)); }
+@media (hover: hover) {
+  .hover\:bg-landing-white\/20:hover { background-color: var(--color-landing-white); }
+  .hover\:text-landing-white:hover, .hover\:text-landing-white\/70:hover { color: var(--color-landing-white); }
+  .hover\:opacity-80:hover { opacity: 0.8; }
+}
+.focus-visible\:ring-2:focus-visible { --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor); box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow); }
+.focus-visible\:ring-landing-white\/40:focus-visible { --tw-ring-color: var(--color-landing-white); }
+.focus-visible\:ring-landing-white\/40:focus-visible { --tw-ring-color: color-mix(in oklab, var(--color-landing-white) 40%, transparent); }
+.focus-visible\:outline-none:focus-visible { --tw-outline-style: none; outline-style: none; }
+@media (min-width: 40rem) {
+  .sm\:px-6 { padding-inline: calc(var(--spacing) * 6); }
+}
+@media (min-width: 64rem) {
+  .lg\:block { display: block; }
+  .lg\:flex { display: flex; }
+  .lg\:hidden { display: none; }
+  .lg\:grid-cols-\[minmax\(280px\,1fr\)_2fr\] { grid-template-columns: minmax(280px, 1fr) 2fr; }
+  .lg\:items-start { align-items: flex-start; }
+  .lg\:justify-end { justify-content: flex-end; }
+  .lg\:gap-16 { gap: calc(var(--spacing) * 16); }
+  .lg\:gap-x-16 { column-gap: calc(var(--spacing) * 16); }
+  .lg\:px-8 { padding-inline: calc(var(--spacing) * 8); }
+  .lg\:py-20 { padding-block: calc(var(--spacing) * 20); }
+}
+@media (min-width: 80rem) {
+  .xl\:gap-20 { gap: calc(var(--spacing) * 20); }
+  .xl\:gap-x-20 { column-gap: calc(var(--spacing) * 20); }
+}
+:is(.\*\:\[a\]\:underline > *):is(a) { text-decoration-line: underline; }
+:is(.\*\:\[a\]\:underline-offset-3 > *):is(a) { text-underline-offset: 3px; }
+@media (hover: hover) {
+  :is(.\*\:\[a\]\:hover\:text-foreground > *):is(a):hover { color: var(--foreground); }
+}
+:is(.\*\:\[span\]\:last\:flex > *):is(span):last-child { display: flex; }
+:is(.\*\:\[span\]\:last\:items-center > *):is(span):last-child { align-items: center; }
+:is(.\*\:\[span\]\:last\:gap-2 > *):is(span):last-child { gap: calc(var(--spacing) * 2); }
+:is(.data-\[variant\=destructive\]\:\*\:\[svg\]\:\!text-destructive[data-variant="destructive"] > *):is(svg) { color: var(--destructive) !important; }
+:root { --brand-red: var(--c1); --brand-red-cta: var(--c1); --brand-red-deep: var(--c1); --brand-cream: var(--c6); --brand-ink: var(--c4); --brand-white: var(--c2); --primary-hover: var(--c1); --control-height: 2.25rem; --control-height-sm: 2rem; --control-height-lg: 2.5rem; --control-font-size: .875rem; --card-radius: .875rem; --card-padding: 1.5rem; --radius: .625rem; --font-sans-base: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif; --font-heading-base: "Söhne", ui-sans-serif, system-ui, sans-serif; --font-serif-base: "Söhne", ui-sans-serif, system-ui, sans-serif; --font-brand-base: "Söhne", ui-sans-serif, system-ui, sans-serif; --font-section-base: "Söhne", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif; --background: var(--c2); --foreground: var(--c4); --workspace-selection: var(--brand-ink); --card: var(--c2); --card-foreground: var(--c4); --popover: var(--c2); --popover-foreground: var(--c4); --primary: var(--c1); --primary-action: var(--c1); --primary-foreground: var(--c2); --secondary: var(--c6); --secondary-foreground: var(--c4); --muted: var(--c6); --muted-foreground: var(--c8); --accent: var(--c6); --accent-foreground: var(--c1); --destructive: var(--c4); --border: var(--c3); --input: var(--c3); --ring: var(--c1); --chart-1: var(--c1); --chart-2: var(--c4); --chart-3: var(--c3); --chart-4: var(--c1); --chart-5: var(--c8); --cohort-ramp-1: var(--c5); --cohort-ramp-2: var(--c5); --cohort-ramp-3: var(--c4); --cohort-ramp-4: var(--c4); --cohort-ramp-5: var(--c8); --sidebar: var(--c2); --sidebar-foreground: var(--c4); --sidebar-primary: var(--c6); --sidebar-primary-foreground: var(--c1); --sidebar-accent: var(--c6); --sidebar-accent-foreground: var(--c1); --sidebar-border: var(--c3); --sidebar-ring: var(--c1); --calendar-follow-up: var(--c3); --calendar-care-coordination: var(--c3); --calendar-check-in: var(--c4); --warning: var(--c5); --success: var(--c4); --success-foreground: var(--c4); --success-muted: var(--c6); --warning-foreground: var(--c1); --warning-muted: var(--c3); --info: var(--c3); --info-foreground: var(--c4); --info-muted: var(--c6); --destructive-foreground: var(--c4); --destructive-muted: var(--c3); --category-blue: var(--c3); --category-blue-muted: var(--c6); --category-blue-foreground: var(--c4); --category-purple: var(--c3); --category-purple-muted: var(--c2); --category-purple-foreground: var(--c8); --category-teal: var(--c4); --category-teal-muted: var(--c6); --category-teal-foreground: var(--c4); --category-amber: var(--c8); --category-amber-muted: var(--c6); --category-amber-foreground: var(--c1); --category-indigo: var(--c3); --category-indigo-muted: var(--c6); --category-indigo-foreground: var(--c4); --urgent-pulse-color: color-mix(in srgb, var(--c1) 15%, transparent); --notification-pulse-color: var(--c1)4d; --notification-pulse-color-fade: var(--c1)00; }
+:root { --urgent-pulse-color: lab(63.8362% 45.6826 32.0579/.15); }
+body:has([data-design-root][data-design-variant="client"]) { --control-height: 2.75rem; --control-height-sm: 2.75rem; --control-height-lg: 3rem; --control-font-size: 1rem; --card-radius: 1rem; --card-padding: 1.25rem; }
+@media (min-width: 40rem) {
+  body:has([data-design-root][data-design-variant="client"]) { --card-padding: 1.5rem; }
+}
+[data-design-variant="marketing"] { --background: var(--brand-cream); --foreground: var(--brand-ink); --control-height: 2.75rem; --control-height-sm: 2.25rem; --control-height-lg: 3rem; --control-font-size: 1rem; }
+:root { --landing-field: var(--color-landing-cream); --landing-field-2: var(--color-landing-white); --landing-on-field: var(--color-landing-ink); --landing-accent: var(--color-landing-red-cta); --landing-accent-hover: var(--color-landing-red-deep); --landing-on-accent: var(--color-landing-white); --landing-blob-a: var(--c8); --landing-blob-b: var(--c8); --landing-nav-h: 73px; }
+::selection { background-color: var(--color-landing-red); color: var(--color-landing-white); }
+@keyframes urgent-pulse { 
+  0%, 100% { background-color: transparent; }
+  50% { background-color: var(--urgent-pulse-color); }
+}
+@keyframes notification-pulse { 
+  0% { box-shadow: 0 0 4px 0 var(--notification-pulse-color); }
+  100% { box-shadow: 0 0 8px 10px var(--notification-pulse-color-fade); }
+}
+@keyframes spin { 
+  100% { transform: rotate(360deg); }
+}
+@keyframes pulse { 
+  50% { opacity: 0.5; }
+}
+@keyframes enter { 
+  0% { opacity: var(--tw-enter-opacity,1); transform: translate3d(var(--tw-enter-translate-x,0),var(--tw-enter-translate-y,0),0)scale3d(var(--tw-enter-scale,1),var(--tw-enter-scale,1),var(--tw-enter-scale,1))rotate(var(--tw-enter-rotate,0)); filter: blur(var(--tw-enter-blur,0)); }
+}
+@keyframes exit { 
+  100% { opacity: var(--tw-exit-opacity,1); transform: translate3d(var(--tw-exit-translate-x,0),var(--tw-exit-translate-y,0),0)scale3d(var(--tw-exit-scale,1),var(--tw-exit-scale,1),var(--tw-exit-scale,1))rotate(var(--tw-exit-rotate,0)); filter: blur(var(--tw-exit-blur,0)); }
+}
+</style></head>
+<body class=""><div><div><div class="bg-landing-cream font-landing-sans text-landing-ink min-h-screen antialiased">
+
+<footer data-fidelity-subject class="bg-landing-red-deep font-landing-sans text-landing-white"><!--[0--><div class="px-4 py-16 sm:px-6 lg:px-8 lg:py-20"><div class="mx-auto grid max-w-[1200px] gap-10 lg:grid-cols-[minmax(280px,1fr)_2fr] lg:items-start lg:gap-16 xl:gap-20"><div class="space-y-6"><a href="/" class="focus-visible:ring-landing-white/40 inline-block rounded-sm transition hover:opacity-80 focus-visible:ring-2 focus-visible:outline-none" aria-label="{{COMPANY}} home"><span class="fl-wordmark" data-brand="company" style="width:167px;height:56px;color:var(--c2);-webkit-text-stroke:0px var(--c2);opacity:1;font-weight:400">{{COMPANY}}</span></a> <p class="text-landing-white/85 max-w-[17rem] text-[15px] leading-relaxed">For every healthcare journey.</p> <div class="pt-1"><nav class="flex flex-wrap gap-3" aria-label="Follow us"><!--[--><a href="#" target="_blank" rel="noopener" aria-label="linkedin" class="bg-landing-white/12 text-landing-white hover:bg-landing-white/20 focus-visible:ring-landing-white/40 flex h-10 w-10 items-center justify-center rounded-full transition focus-visible:ring-2 focus-visible:outline-none"><!--[0--><svg aria-hidden="true" class="size-[18px]" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.552V9h3.567v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg><!--]--></a><a href="#" target="_blank" rel="noopener" aria-label="instagram" class="bg-landing-white/12 text-landing-white hover:bg-landing-white/20 focus-visible:ring-landing-white/40 flex h-10 w-10 items-center justify-center rounded-full transition focus-visible:ring-2 focus-visible:outline-none"><!--[1--><svg aria-hidden="true" class="size-[18px]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C8.74 0 8.333.014 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.014 8.333 0 8.74 0 12s.014 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.986 8.74 24 12 24s3.667-.014 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.058-1.28.072-1.687.072-4.947s-.014-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.014 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.846-10.405a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"></path></svg><!--]--></a><a href="#" target="_blank" rel="noopener" aria-label="facebook" class="bg-landing-white/12 text-landing-white hover:bg-landing-white/20 focus-visible:ring-landing-white/40 flex h-10 w-10 items-center justify-center rounded-full transition focus-visible:ring-2 focus-visible:outline-none"><!--[-1--><svg aria-hidden="true" class="size-[18px]" viewBox="0 0 24 24" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.01c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.298h3.919l-.386 1.987-.323 1.68h-3.21v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"></path></svg><!--]--></a><!--]--></nav></div></div> <div class="lg:flex lg:justify-end lg:gap-x-16 xl:gap-x-20"><!--[--><div class="mb-8 lg:hidden"><span class="text-landing-white mb-2 block text-[15px] font-medium">Get started</span> <nav aria-label="Get started"><!--[--><a href="/what-is-an-advocate/" class="text-landing-white/85 hover:text-landing-white focus-visible:ring-landing-white/40 landing-tap block min-h-10 py-2 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">What we do</a><a href="/insurance/" class="text-landing-white/85 hover:text-landing-white focus-visible:ring-landing-white/40 landing-tap block min-h-10 py-2 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Am I covered?</a><a href="/payment-responsibility/" class="text-landing-white/85 hover:text-landing-white focus-visible:ring-landing-white/40 landing-tap block min-h-10 py-2 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Payment responsibility</a><!--]--></nav> <!--[0--><div class="mt-5"><h3 class="text-landing-white mb-2 text-[15px] font-medium">Partners</h3> <nav aria-label="Partners"><!--[--><a href="/refer/" class="text-landing-white/85 hover:text-landing-white focus-visible:ring-landing-white/40 landing-tap block min-h-10 py-2 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Refer a client</a><a href="/for/providers/" class="text-landing-white/85 hover:text-landing-white focus-visible:ring-landing-white/40 landing-tap block min-h-10 py-2 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Providers</a><a href="/for/payors/" class="text-landing-white/85 hover:text-landing-white focus-visible:ring-landing-white/40 landing-tap block min-h-10 py-2 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Payers</a><!--]--></nav></div><!--]--></div> <div class="hidden lg:block"><h2 class="font-landing-sans text-landing-white/85 mb-2 text-[13px] font-medium tracking-wide">Get started</h2> <nav aria-label="Get started"><!--[--><a href="/what-is-an-advocate/" class="text-landing-white hover:text-landing-white/70 focus-visible:ring-landing-white/40 landing-tap block py-0.5 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">What we do</a><a href="/insurance/" class="text-landing-white hover:text-landing-white/70 focus-visible:ring-landing-white/40 landing-tap block py-0.5 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Am I covered?</a><a href="/payment-responsibility/" class="text-landing-white hover:text-landing-white/70 focus-visible:ring-landing-white/40 landing-tap block py-0.5 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Payment responsibility</a><!--]--></nav> <!--[0--><div class="mt-4"><h2 class="font-landing-sans text-landing-white/85 mb-2 text-[13px] font-medium tracking-wide">Partners</h2> <nav aria-label="Partners"><!--[--><a href="/refer/" class="text-landing-white hover:text-landing-white/70 focus-visible:ring-landing-white/40 landing-tap block py-0.5 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Refer a client</a><a href="/for/providers/" class="text-landing-white hover:text-landing-white/70 focus-visible:ring-landing-white/40 landing-tap block py-0.5 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Providers</a><a href="/for/payors/" class="text-landing-white hover:text-landing-white/70 focus-visible:ring-landing-white/40 landing-tap block py-0.5 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Payers</a><!--]--></nav></div><!--]--></div><div class="mb-8 lg:hidden"><span class="text-landing-white mb-2 block text-[15px] font-medium">Company</span> <nav aria-label="Company"><!--[--><a href="/about/" class="text-landing-white/85 hover:text-landing-white focus-visible:ring-landing-white/40 landing-tap block min-h-10 py-2 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">About us</a><a href="/join/" class="text-landing-white/85 hover:text-landing-white focus-visible:ring-landing-white/40 landing-tap block min-h-10 py-2 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Join our team</a><a href="/bench/" class="text-landing-white/85 hover:text-landing-white focus-visible:ring-landing-white/40 landing-tap block min-h-10 py-2 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Research</a><a href="/blog/" class="text-landing-white/85 hover:text-landing-white focus-visible:ring-landing-white/40 landing-tap block min-h-10 py-2 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Blog</a><a href="/updates/" class="text-landing-white/85 hover:text-landing-white focus-visible:ring-landing-white/40 landing-tap block min-h-10 py-2 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Updates</a><a href="/contact-us/" class="text-landing-white/85 hover:text-landing-white focus-visible:ring-landing-white/40 landing-tap block min-h-10 py-2 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Contact us</a><!--]--></nav> <!--[-1--><!--]--></div> <div class="hidden lg:block"><h2 class="font-landing-sans text-landing-white/85 mb-2 text-[13px] font-medium tracking-wide">Company</h2> <nav aria-label="Company"><!--[--><a href="/about/" class="text-landing-white hover:text-landing-white/70 focus-visible:ring-landing-white/40 landing-tap block py-0.5 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">About us</a><a href="/join/" class="text-landing-white hover:text-landing-white/70 focus-visible:ring-landing-white/40 landing-tap block py-0.5 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Join our team</a><a href="/bench/" class="text-landing-white hover:text-landing-white/70 focus-visible:ring-landing-white/40 landing-tap block py-0.5 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Research</a><a href="/blog/" class="text-landing-white hover:text-landing-white/70 focus-visible:ring-landing-white/40 landing-tap block py-0.5 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Blog</a><a href="/updates/" class="text-landing-white hover:text-landing-white/70 focus-visible:ring-landing-white/40 landing-tap block py-0.5 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Updates</a><a href="/contact-us/" class="text-landing-white hover:text-landing-white/70 focus-visible:ring-landing-white/40 landing-tap block py-0.5 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Contact us</a><!--]--></nav> <!--[-1--><!--]--></div><div class="mb-8 lg:hidden"><span class="text-landing-white mb-2 block text-[15px] font-medium">Our focus</span> <nav aria-label="Our focus"><!--[--><a href="/services/" class="text-landing-white/85 hover:text-landing-white focus-visible:ring-landing-white/40 landing-tap block min-h-10 py-2 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">All focus areas</a><a href="/services/kidney-disease/" class="text-landing-white/85 hover:text-landing-white focus-visible:ring-landing-white/40 landing-tap block min-h-10 py-2 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Kidney disease</a><a href="/services/dementia/" class="text-landing-white/85 hover:text-landing-white focus-visible:ring-landing-white/40 landing-tap block min-h-10 py-2 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Dementia</a><a href="/services/cancer/" class="text-landing-white/85 hover:text-landing-white focus-visible:ring-landing-white/40 landing-tap block min-h-10 py-2 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Cancer</a><a href="/services/parkinsons/" class="text-landing-white/85 hover:text-landing-white focus-visible:ring-landing-white/40 landing-tap block min-h-10 py-2 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Parkinson's</a><a href="/services/chf/" class="text-landing-white/85 hover:text-landing-white focus-visible:ring-landing-white/40 landing-tap block min-h-10 py-2 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">CHF</a><a href="/services/alzheimers/" class="text-landing-white/85 hover:text-landing-white focus-visible:ring-landing-white/40 landing-tap block min-h-10 py-2 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Alzheimer's</a><a href="/services/chronic-pain/" class="text-landing-white/85 hover:text-landing-white focus-visible:ring-landing-white/40 landing-tap block min-h-10 py-2 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Chronic pain</a><!--]--></nav> <!--[-1--><!--]--></div> <div class="hidden lg:block"><h2 class="font-landing-sans text-landing-white/85 mb-2 text-[13px] font-medium tracking-wide">Our focus</h2> <nav aria-label="Our focus"><!--[--><a href="/services/" class="text-landing-white hover:text-landing-white/70 focus-visible:ring-landing-white/40 landing-tap block py-0.5 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">All focus areas</a><a href="/services/kidney-disease/" class="text-landing-white hover:text-landing-white/70 focus-visible:ring-landing-white/40 landing-tap block py-0.5 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Kidney disease</a><a href="/services/dementia/" class="text-landing-white hover:text-landing-white/70 focus-visible:ring-landing-white/40 landing-tap block py-0.5 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Dementia</a><a href="/services/cancer/" class="text-landing-white hover:text-landing-white/70 focus-visible:ring-landing-white/40 landing-tap block py-0.5 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Cancer</a><a href="/services/parkinsons/" class="text-landing-white hover:text-landing-white/70 focus-visible:ring-landing-white/40 landing-tap block py-0.5 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Parkinson's</a><a href="/services/chf/" class="text-landing-white hover:text-landing-white/70 focus-visible:ring-landing-white/40 landing-tap block py-0.5 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">CHF</a><a href="/services/alzheimers/" class="text-landing-white hover:text-landing-white/70 focus-visible:ring-landing-white/40 landing-tap block py-0.5 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Alzheimer's</a><a href="/services/chronic-pain/" class="text-landing-white hover:text-landing-white/70 focus-visible:ring-landing-white/40 landing-tap block py-0.5 text-[15px] leading-relaxed transition focus-visible:ring-2 focus-visible:outline-none">Chronic pain</a><!--]--></nav> <!--[-1--><!--]--></div><!--]--></div></div></div><!--]--> <div class="px-4 sm:px-6 lg:px-8"><div class="mx-auto max-w-[1200px]"><div class="border-landing-white/20 text-landing-white/85 flex flex-wrap items-center justify-start gap-x-8 gap-y-3 border-t py-8 text-sm"><nav class="flex flex-wrap gap-x-8 gap-y-3" aria-label="Legal"><!--[--><a href="/go?to=%2Fterms" class="hover:text-landing-white focus-visible:ring-landing-white/40 landing-tap inline-flex items-center gap-2 transition focus-visible:ring-2 focus-visible:outline-none">Terms &amp; Conditions <!--[-1--><!--]--></a><a href="/go?to=%2Fprivacy" class="hover:text-landing-white focus-visible:ring-landing-white/40 landing-tap inline-flex items-center gap-2 transition focus-visible:ring-2 focus-visible:outline-none">Privacy Policy <!--[-1--><!--]--></a><a href="/compliance/" class="hover:text-landing-white focus-visible:ring-landing-white/40 landing-tap inline-flex items-center gap-2 transition focus-visible:ring-2 focus-visible:outline-none">Compliance <!--[-1--><!--]--></a><a href="/your-privacy-choices/" class="hover:text-landing-white focus-visible:ring-landing-white/40 landing-tap inline-flex items-center gap-2 transition focus-visible:ring-2 focus-visible:outline-none">Your Privacy Choices <!--[0--><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2030%2014'%20role='img'%20aria-label='Privacy%20choices%20opt-out%20icon'%3e%3cpath%20d='M7.5.5h15a6.5%206.5%200%200%201%200%2013h-15a6.5%206.5%200%200%201%200-13Z'%20fill='%23fff'%20stroke='%23fff'%20stroke-width='1'/%3e%3cpath%20d='M7.5.5H15v13H7.5a6.5%206.5%200%200%201%200-13Z'%20fill='%23fff'/%3e%3cpath%20d='M5.1%207.3l1.9%201.9%203.3-4'%20fill='none'%20stroke='%23bc2823'%20stroke-width='1.5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3cpath%20d='M19.8%204.7l4.6%204.6m0-4.6l-4.6%204.6'%20fill='none'%20stroke='%23bc2823'%20stroke-width='1.5'%20stroke-linecap='round'/%3e%3c/svg%3e" alt="" class="h-[1em] w-auto" loading="eager" decoding="sync" data-fl-w="30" data-fl-h="14" data-slot="image"><!--]--></a><!--]--></nav> <!--[-1--><!--]--> <p class="ml-auto">{{COMPANY}} Care, 2026</p></div> <p class="text-landing-white/85 max-w-5xl pb-14 text-xs leading-relaxed">{{COMPANY}} Care, Inc. is a private online software technology company not affiliated with nor endorsed by any Government agency. {{COMPANY}} Care, Inc. does not charge clients for any official Government forms; however, we charge fees for the use of {{COMPANY}} Care, Inc. software in assisting clients with accurately completing such forms. {{COMPANY}} Care, Inc. is not a financial, accounting or law firm and does not provide legal or financial advice.</p></div></div></footer>
+</div></div></div>
+<script>
+/* Makes the clone self-sufficient: drop it anywhere, call applyBrand(), and it
+   wears that project's name and palette. The placeholders are wrapped at load
+   so they can be rewritten any number of times without reparsing, which is what
+   lets one control panel restyle a whole library at once. */
+(function () {
+  var ROLE = { COMPANY: "company", TAGLINE: "tagline", DOMAIN: "domain" };
+  var re = /\{\{(COMPANY|TAGLINE|DOMAIN)\}\}/g;
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  var hits = [];
+  while (walker.nextNode()) {
+    re.lastIndex = 0;
+    var par = walker.currentNode.parentElement;
+    // An HTML <span> inside an <svg> is in the wrong namespace and draws
+    // nothing, and an element already marked as a brand slot sets its own
+    // text. Both are handled elsewhere.
+    if (!par || par.closest("svg") || par.hasAttribute("data-brand")) continue;
+    if (re.test(walker.currentNode.nodeValue)) hits.push(walker.currentNode);
+  }
+  hits.forEach(function (node) {
+    var s = node.nodeValue, frag = document.createDocumentFragment(), last = 0, m;
+    re.lastIndex = 0;
+    while ((m = re.exec(s))) {
+      if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+      var sp = document.createElement("span");
+      sp.setAttribute("data-brand", ROLE[m[1]]);
+      sp.textContent = "{{" + m[1] + "}}";
+      frag.appendChild(sp);
+      last = re.lastIndex;
+    }
+    if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  });
+  window.applyBrand = function (b) {
+    b = b || {};
+    if (b.tokens) {
+      for (var k in b.tokens) document.documentElement.style.setProperty(k, b.tokens[k]);
+    }
+    var map = { company: b.company, tagline: b.tagline, domain: b.domain };
+    document.querySelectorAll("[data-brand]").forEach(function (el) {
+      var v = map[el.getAttribute("data-brand")];
+      if (v != null && v !== "") el.textContent = v;
+    });
+    if (b.domain) {
+      document.querySelectorAll('a[href*="DOMAIN"]').forEach(function (a) {
+        a.setAttribute("href", a.getAttribute("href").replace(/\{\{DOMAIN\}\}/g, b.domain));
+      });
+    }
+    // Fit each wordmark to the box the reference's own mark occupied. The new
+    // name is rarely the old one's length — "Peekshifts" against "Mitra" — so a
+    // fixed size would either overflow the footer or sit lost inside it. Start
+    // from the height, then shrink until the width fits.
+    // SVG wordmark: the <text> replaced outlined letterforms, so the viewBox
+    // has to follow the new name's measured advance width or the glyphs are
+    // squeezed into the old name's proportions.
+    // A giant display wordmark KEEPS its frame and crops, the way cooldock's
+    // and vansita's do on the live sites. A small logo in a row of links must
+    // not: "Peekshifts" in luffu.com's frame, built for "Luffu", came out as
+    // "Acl". So the small ones grow sideways — height held, never shrunk,
+    // which is the move a real rebrand would make.
+    document.querySelectorAll('svg[data-wordmark="svg"]').forEach(function (svg) {
+      var t = svg.querySelector('[data-brand="company"]');
+      if (!t || !t.getBBox) return;
+      var box = svg.getBoundingClientRect();
+      if (box.height > 90 || box.width > window.innerWidth * 0.45) {
+        // NEVER crop sideways when there is room. The frame grows to hold the
+        // new name, and max-width scales the whole mark down uniformly if the
+        // footer is narrower than that — smaller type, every letter present,
+        // and the mark still centred in the space it has. (The bottom crop,
+        // which is the reference's own, comes from the frame's height and is
+        // untouched by this.)
+        try {
+          var dvb = (svg.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+          if (dvb.length !== 4) return;
+          var db = t.getBBox();
+          if (!db.width) return;
+          var inset = Math.max(0, parseFloat(t.getAttribute("x") || dvb[0]) - dvb[0]);
+          var need = (db.x - dvb[0]) + db.width + inset;
+          if (need > dvb[2]) {
+            svg.setAttribute("viewBox", dvb[0] + " " + dvb[1] + " " + need + " " + dvb[3]);
+            if (box.height > 2) svg.style.width = (box.height * (need / dvb[3])) + "px";
+          }
+          svg.style.maxWidth = "100%";
+        } catch (e) { }
+        return;
+      }
+      try {
+        var bb = t.getBBox();
+        if (!bb.width || !bb.height) return;
+        var vb = (svg.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+        if (vb.length !== 4) return;
+        var need = (bb.x + bb.width) + vb[3] * 0.06;
+        if (need <= vb[2]) return;                       // the name already fits
+        svg.setAttribute("viewBox", vb[0] + " " + vb[1] + " " + need + " " + vb[3]);
+        if (box.height > 2) svg.style.width = (box.height * (need / vb[3])) + "px";
+      } catch (e) { /* a detached svg cannot be measured */ }
+    });
+
+    // Mask wordmark: the box behind it — its gradient, its animation — is left
+    // exactly as the reference wrote it. Only the mask is rebuilt, from the new
+    // name set as SVG text, so the effect shows through the new letters.
+    // cooldock.app's word is an HTML <p> in a <foreignObject>, sized in CSS,
+    // so it overflows rather than scaling. Same rule: shrink it until the
+    // whole name is on screen.
+    document.querySelectorAll('svg[data-wordmark="svg-html"]').forEach(function (svg) {
+      var el = svg.querySelector('[data-brand="company"]');
+      if (!el) return;
+      var fo = svg.querySelector("foreignObject");
+      var room = fo ? parseFloat(fo.getAttribute("width") || "0") : 0;
+      if (!room) return;
+      el.style.whiteSpace = "nowrap";
+      el.style.textAlign = "center";
+      for (var i = 0; i < 14 && el.scrollWidth > room; i++) {
+        var fs = parseFloat(getComputedStyle(el).fontSize);
+        if (!fs) break;
+        el.style.fontSize = (fs * Math.max(0.78, room / el.scrollWidth)) + "px";
+      }
+    });
+
+    document.querySelectorAll('[data-wordmark="mask"]').forEach(function (el) {
+      var name = (b.company || "Company");
+      var box = (el.getAttribute("data-brand-box") || "0x0").split("x").map(Number);
+      var boxH = box[1] || el.getBoundingClientRect().height || 40;
+      var face = getComputedStyle(el).getPropertyValue("--display").trim()
+                 || "Georgia, serif";
+      // Measure the name before writing the mask: the viewBox must be the
+      // name's own bounding box or the letters come out stretched.
+      var ns = "http://www.w3.org/2000/svg";
+      var probe = document.createElementNS(ns, "svg");
+      probe.setAttribute("style",
+        "position:absolute;left:-9999px;top:0;width:10px;height:10px;overflow:visible");
+      var pt = document.createElementNS(ns, "text");
+      pt.setAttribute("font-size", "100");
+      pt.setAttribute("font-family", face);
+      pt.setAttribute("font-weight", "700");
+      pt.textContent = name;
+      probe.appendChild(pt);
+      document.body.appendChild(probe);
+      var bb;
+      try { bb = pt.getBBox(); } catch (e) { bb = null; }
+      document.body.removeChild(probe);
+      if (!bb || !bb.width || !bb.height) return;
+
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' +
+                bb.x + " " + bb.y + " " + bb.width + " " + bb.height +
+                '"><text x="0" y="0" font-size="100" font-family="' +
+                face.replace(/"/g, "'") + '" font-weight="700" fill="#fff">' +
+                name.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</text></svg>";
+      var url = 'url("data:image/svg+xml,' + encodeURIComponent(svg).replace(/'/g, "%27") + '")';
+      el.style.maskImage = url;
+      el.style.webkitMaskImage = url;
+      el.style.maskRepeat = el.style.webkitMaskRepeat = "no-repeat";
+      el.style.maskSize = el.style.webkitMaskSize = "100% 100%";
+      el.style.maskPosition = el.style.webkitMaskPosition = "left center";
+      // Same height as the reference's mark, width as the new name needs —
+      // but never past the edge of the screen. getmitra.com's mark starts at
+      // x=620 inside a 660px parent with overflow visible, so the width the
+      // new name wanted put 328px of "Peekshifts" off the right of a 1440px
+      // window and the clone read "Peeks". Clamp the width to the room there
+      // actually is and take the height down with it, so the letterforms
+      // stay the shape the reference drew.
+      var wantW = boxH * (bb.width / bb.height);
+      var mb = el.getBoundingClientRect();
+      var lim = document.documentElement.clientWidth;
+      for (var a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+        var ov = getComputedStyle(a);
+        if (/hidden|clip|scroll|auto/.test(ov.overflowX + ov.overflow)) {
+          lim = a.getBoundingClientRect().right;
+          break;
+        }
+      }
+      var maskRoom = Math.max(40, Math.floor(lim - mb.left - 16));
+      // Shrinking is the LAST resort. getmitra.com's "Mitra" is cut off by the
+      // footer's bottom edge — that crop is the design — and scaling the mark
+      // down to make a longer name fit sideways throws it away. There are
+      // 600-odd empty pixels to the mark's left, so slide into those first,
+      // which is the move a real rebrand would make, and keep the reference's
+      // size and its bottom crop intact.
+      var shift = 0;
+      if (wantW > maskRoom) {
+        var stage = el.closest("[data-fidelity-subject]") || document.body;
+        var leftFloor = stage.getBoundingClientRect().left + 24;
+        shift = Math.min(wantW - maskRoom, Math.max(0, mb.left - leftFloor));
+        if (shift > 0) {
+          var had = el.style.transform || "";
+          el.style.transform = (had ? had + " " : "") + "translateX(" + (-shift) + "px)";
+          maskRoom += shift;
+        }
+      }
+      var scale = wantW > maskRoom ? maskRoom / wantW : 1;
+      el.style.height = (boxH * scale) + "px";
+      el.style.width = (wantW * scale) + "px";
+      el.style.aspectRatio = "auto";
+    });
+
+    document.querySelectorAll(".fl-wordmark").forEach(function (el) {
+      var boxH = parseFloat(el.style.height) || el.clientHeight || 40;
+      var boxW = parseFloat(el.style.width) || el.clientWidth || 200;
+      // Fill the HEIGHT the reference's letterforms filled. Do not GUESS the
+      // ratio of font size to ink: assuming caps are 0.72 of the size pushed
+      // every mark to about 140% of its box, because the ink measured here runs
+      // ascender to descender, not cap height. Set a size, measure what it
+      // actually drew, and scale once by the error. Exact in one step, and it
+      // stays exact whatever typeface the project picks.
+      var size = boxH;
+      // Width is bounded by the room actually available, not by the old mark's
+      // width. "Peekshifts" is ten letters where "Arlo" was four; measuring
+      // against Arlo's box shrank it to half height while the space to its
+      // right sat empty. Overflow is visible, so it may use that space.
+      // The room is the page's right edge, not the old mark's box. A giant
+      // wordmark sits in a band with empty space beside it; measuring against
+      // the parent alone left joinarlo's name at 55% of its height with half
+      // the footer blank to its right.
+      var eb = el.getBoundingClientRect();
+      // Stop at the first ancestor that would CUT the name off, and use its
+      // edge. Measuring to the viewport let cooldock's name run 93px past a
+      // footer with overflow hidden, so the fit said 94% while the reader saw
+      // the last letters sliced away.
+      var edge = document.documentElement.clientWidth;
+      for (var a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+        var o = getComputedStyle(a);
+        if (/hidden|clip|scroll|auto/.test(o.overflowX + o.overflow)) {
+          edge = a.getBoundingClientRect().right;
+          break;
+        }
+      }
+      // What is actually on screen, NOT the reference's own box. boxW was cut
+      // to the REFERENCE's name: keeping it as a floor sliced baseten's small
+      // mark in half (91px of box, 178px of word) and pushed its giant one
+      // 300px off a 1100px window, because the loop below saw "enough room".
+      var room = Math.max(40, Math.floor(edge - eb.left - 16));
+      el.style.width = "auto";
+      el.style.maxWidth = room + "px";
+      el.style.fontSize = size + "px";
+      var rng = document.createRange();
+      rng.selectNodeContents(el);
+      var ink = rng.getBoundingClientRect().height;
+      if (ink > 1) {
+        size = size * (boxH / ink);
+        el.style.fontSize = size + "px";
+      }
+      // Only now, and only if it is too wide for the room, give up some height.
+      for (var i = 0; i < 60 && el.scrollWidth > room && size > 6; i++) {
+        size *= 0.97;
+        el.style.fontSize = size + "px";
+      }
+    });
+    // LAST: sit the new letters where the reference's letters sat.
+    //
+    // Every branch above fits the name INSIDE the mark's box and stops there,
+    // which assumes the new type fills the box the way the old type did. It
+    // does not — descender depth is a property of the typeface. getmitra.com's
+    // "Mitra" is cut flush by the footer's bottom edge and good-fella's word
+    // all but touches it, while ours floated well above both. So measure the
+    // ink that actually got drawn and drop it until its bottom lands on the
+    // box bottom: where the reference clipped, this clips too.
+    document.querySelectorAll("[data-wordmark]").forEach(function (el) {
+      var ink = el.querySelector('[data-brand="company"]');
+      if (!ink || !ink.getBoundingClientRect) return;
+      var box = el.getBoundingClientRect();
+      var ib = ink.getBoundingClientRect();
+      if (!ib.height || box.height < 90) return;   // display marks only
+      var dy = box.bottom - ib.bottom;
+      if (Math.abs(dy) < 1.5) return;
+      if (ink.namespaceURI === "http://www.w3.org/2000/svg") {
+        // SVG user units, not screen pixels: the frame is scaled.
+        var vb = (el.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+        var k = (vb.length === 4 && box.height) ? vb[3] / box.height : 1;
+        ink.setAttribute("transform", "translate(0," + (dy * k) + ")");
+      } else {
+        var had = ink.style.transform || "";
+        ink.style.transform = (had ? had + " " : "") + "translateY(" + dy + "px)";
+      }
+    });
+
+    // A .fl-wordmark span holds its name as plain text, so it has no inner
+    // [data-brand] node for the pass above to measure — joinarlo.com's word
+    // kept a band of empty footer under it. Measure the text itself.
+    document.querySelectorAll(".fl-wordmark").forEach(function (el) {
+      var box = el.getBoundingClientRect();
+      if (box.height < 90) return;
+      var rng = document.createRange();
+      rng.selectNodeContents(el);
+      var ib = rng.getBoundingClientRect();
+      if (!ib.height) return;
+      var dy = box.bottom - ib.bottom;
+      if (Math.abs(dy) < 1.5) return;
+      var had = el.style.transform || "";
+      el.style.transform = (had ? had + " " : "") + "translateY(" + dy + "px)";
+    });
+
+    document.documentElement.setAttribute("data-branded", "1");
+    window.__flBrand = b;
+  };
+
+  /* Fitting a wordmark means MEASURING it, and the measurement only holds for
+     the font and the window it was taken in. The webfont settles after the
+     first pass and the frame is whatever width the browser is, so a name
+     fitted at load came out overflowing a moment later. */
+  var refit = null;
+  function reflow() {
+    if (!window.__flBrand) return;
+    clearTimeout(refit);
+    refit = setTimeout(function () { window.applyBrand(window.__flBrand); }, 60);
+  }
+  window.addEventListener("resize", reflow);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reflow);
+  /* A clone opened on its own still has to look like something, so it brands
+     itself with the defaults rather than showing raw {{COMPANY}} braces. */
+  window.applyBrand({ company: "Acme", tagline: "The one line that says what it does.",
+                      domain: "acme.com" });
+})();
+</script>
+</body></html>

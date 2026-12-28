@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>diagonal-gallery</title>
+<style>
+  /* bench chrome only -- nothing here overrides the component's own CSS */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scrollbar-width: thin; }
+  body {
+    margin: 0; background: #fff; color: #17171a;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    
+  }
+  .anm-room { min-height: 100vh; padding-bottom: 110vh; }
+</style>
+<style>
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/Switzer-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Serif';
+  src: url('/fonts/geist-serif/GeistSerif-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+.dia_wrap {
+  --dia-bg: #f2f2ef;
+  --dia-ink: #141314;
+  --dia-grey: #9a9a96;
+  --dia-margin: clamp(20px, 2.8vw, 48px);
+  --dia-gutter: clamp(12px, 1.4vw, 24px);
+  --dia-display: clamp(40px, 4.2vw, 80px);
+  --dia-h: min(64vh, 60vw);
+  --dia-h: min(64svh, 60vw);
+  /* The large photo's bottom edge lines up with the bottom of the step number. */
+  --dia-top: calc(100% - var(--dia-margin, 40px) - var(--dia-h, 600px));
+  --dia-w: calc(var(--dia-h, 600px) * 0.75);
+  --dia-length: 350vh;
+  position: relative;
+  width: 100%;
+  height: calc(100vh + var(--dia-length, 350vh));
+  background: var(--dia-bg, #f2f2ef);
+  color: var(--dia-ink, #141314);
+  font-family: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dia_stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+}
+
+/* Starts on the large photo's left edge and sits a gap above it. */
+.dia_headline {
+  position: absolute;
+  left: calc(50% - var(--dia-w, 450px) / 2);
+  bottom: calc(100% - var(--dia-top, 240px) + var(--dia-gutter, 20px) * 2);
+  margin: 0;
+  font-family: 'Geist Serif', Georgia, serif;
+  font-size: var(--dia-display, 60px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+.dia_headline > span {
+  display: block;
+}
+
+.dia_dim {
+  color: var(--dia-grey, #9a9a96);
+}
+
+/* Every photo is laid out at the large slot; the JS moves and scales it into the queue around it. */
+.dia_photo {
+  position: absolute;
+  left: calc(50% - var(--dia-w, 450px) / 2);
+  top: var(--dia-top, 240px);
+  width: var(--dia-w, 450px);
+  height: var(--dia-h, 600px);
+  margin: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  will-change: transform;
+}
+
+.dia_img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dia_copy {
+  position: absolute;
+  left: calc(50% + var(--dia-w, 450px) / 2 + var(--dia-gutter, 20px) * 1.5);
+  top: var(--dia-top, 240px);
+  width: min(300px, calc(50% - var(--dia-w, 450px) / 2 - var(--dia-margin, 40px) - var(--dia-gutter, 20px) * 1.5));
+}
+
+.dia_title,
+.dia_text {
+  margin: 0;
+  overflow: clip;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+
+.dia_title {
+  font-size: clamp(18px, 1.4vw, 28px);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.dia_text {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--dia-grey, #9a9a96);
+}
+
+.dia_text b {
+  font-weight: 400;
+  color: var(--dia-ink, #141314);
+}
+
+.dia_line {
+  display: block;
+}
+
+.dia_count {
+  position: absolute;
+  left: var(--dia-margin, 40px);
+  bottom: var(--dia-margin, 40px);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+}
+
+.dia_number {
+  display: inline-flex;
+  font-family: 'Geist Serif', Georgia, serif;
+  font-size: clamp(64px, 7vw, 128px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  /* Drops the line box by the space under the digits, so the glyphs sit on the photo's bottom edge. */
+  margin-bottom: -0.125em;
+}
+
+/* One digit column per place: a 1em window over a stack of 0-9 that rolls. */
+.dia_digit {
+  display: inline-block;
+  height: 1em;
+  overflow: clip;
+}
+
+.dia_digit_col {
+  display: block;
+  will-change: transform;
+}
+
+.dia_digit_col > span {
+  display: block;
+  height: 1em;
+}
+
+.dia_total {
+  font-size: 14px;
+  color: var(--dia-grey, #9a9a96);
+}
+
+@media (max-width: 767px) {
+  .dia_wrap {
+    --dia-h: min(44vh, 76vw);
+    --dia-h: min(44svh, 76vw);
+    --dia-top: calc(50% - var(--dia-h, 400px) / 2);
+  }
+
+  .dia_copy {
+    left: var(--dia-margin, 20px);
+    right: var(--dia-margin, 20px);
+    top: calc(var(--dia-top, 200px) + var(--dia-h, 400px) + 20px);
+    width: auto;
+  }
+
+  .dia_count {
+    display: none;
+  }
+
+  .dia_headline {
+    left: var(--dia-margin, 20px);
+    top: calc(var(--dia-margin, 20px) * 1.5);
+    bottom: auto;
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="anm-room">
+<!-- Demo images are from Arqe (arqe.ai). They are placeholders: swap them for your own before going live. Using them in your own product needs your own Arqe plan. -->
+<div class="dia_wrap" data-anm-diagonal-gallery data-anm-step="110" data-anm-duration="0.9" data-anm-thumb="22">
+  <div class="dia_stage" data-anm-dia-stage>
+    <h2 class="dia_headline"><span>Five days</span> <span class="dia_dim">on the high road</span></h2>
+    <div class="dia_photos">
+      <figure class="dia_photo" data-anm-dia-photo data-title="Day one" data-text="Gravel out of Girona, ninety kilometres and <b>one long climb</b>.">
+        <img class="dia_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/action_gravel-cyclist_01.jpg?width=900&amp;format=auto" alt="A cyclist riding a cream gravel bike down a white stone track" decoding="async">
+      </figure>
+      <figure class="dia_photo" data-anm-dia-photo data-title="Day two" data-text="A ridge walk above the cloud line, <b>bikes left at the hut</b>.">
+        <img class="dia_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/landscape_mountain-figure_01.jpg?width=900&amp;format=auto" alt="A walker in a blue jacket looking across misty hills" decoding="async">
+      </figure>
+      <figure class="dia_photo" data-anm-dia-photo data-title="Day three" data-text="Camp at the col, with dinner cooked <b>before the light goes</b>.">
+        <img class="dia_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/landscape_alpine-tent_01.jpg?width=900&amp;format=auto" alt="The open door of a tent looking out over snowy peaks and clouds" decoding="async">
+      </figure>
+      <figure class="dia_photo" data-anm-dia-photo data-title="Day four" data-text="Down the canyon road, the fastest descent of <b>the whole week</b>.">
+        <img class="dia_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/landscape_canyon-bird_01.jpg?width=900&amp;format=auto" alt="A bird crossing a green canyon seen from above" decoding="async">
+      </figure>
+      <figure class="dia_photo" data-anm-dia-photo data-title="Day five" data-text="The coast by evening and <b>a swim before dinner</b>.">
+        <img class="dia_img" src="https://annnimate.b-cdn.net/preview-assets/arqe/landscape_sailboat_01.jpg?width=900&amp;format=auto" alt="A sailboat alone on a calm sea" decoding="async">
+      </figure>
+    </div>
+    <div class="dia_copy">
+      <p class="dia_title"><span class="dia_line" data-anm-dia-title>Day one</span></p>
+      <p class="dia_text"><span class="dia_line" data-anm-dia-text>Gravel out of Girona, ninety kilometres and <b>one long climb</b>.</span></p>
+    </div>
+    <p class="dia_count" aria-hidden="true"><span class="dia_number" data-anm-dia-number></span> <span class="dia_total" data-anm-dia-total></span></p>
+  </div>
+</div>
+
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/CustomEase.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  function initDiagonalGallery(container) {
+    // --- 1. Selectors ---
+    const photos = Array.from(container.querySelectorAll('[data-anm-dia-photo]'));
+
+    if (photos.length < 2) return null;
+
+    const titleLine = container.querySelector('[data-anm-dia-title]');
+    const textLine = container.querySelector('[data-anm-dia-text]');
+    const numberEl = container.querySelector('[data-anm-dia-number]');
+    const totalEl = container.querySelector('[data-anm-dia-total]');
+
+    // --- 2. Config ---
+    const step = Math.min(200, Math.max(40, parseFloat(container.dataset.anmStep || '110')));
+    const duration = Math.min(1.4, Math.max(0.4, parseFloat(container.dataset.anmDuration || '0.9')));
+    const thumb = Math.min(34, Math.max(12, parseFloat(container.dataset.anmThumb || '22'))) / 100;
+
+    // --- 3. Constants ---
+    // The gap between the large photo and its neighbours, as a share of the large photo's width.
+    const GAP = 0.06;
+    // A photo leaving the queue drifts half a thumbnail further up and left as it shrinks away.
+    const LEAVE_DRIFT = 0.5;
+    const COPY_OUT = 0.25;
+    const COPY_IN = 0.6;
+    const COPY_STAGGER = 0.06;
+    const LINE_PARK = 110;
+    const RESIZE_DEBOUNCE = 150;
+
+    // --- 4. State ---
+    const count = photos.length;
+    let index = 0;
+    let w = 0;
+    let h = 0;
+    let moving = null;
+    let copyTl = null;
+    let digits = [];
+    let trigger = null;
+    let reduced = false;
+    let resizeTimer = null;
+
+    // --- 5. Helpers ---
+    function measure() {
+      w = photos[0].offsetWidth;
+      h = photos[0].offsetHeight;
+    }
+
+    // Where a photo sits relative to the current one: 0 large in the middle, 1 waiting small at the
+    // bottom right, -1 small at the top left, further out shrunk to nothing beyond those spots.
+    function pose(rel) {
+      const sw = w * thumb;
+      const sh = h * thumb;
+      const nx = w / 2 + w * GAP + sw / 2;
+      const ny = h / 2 - sh / 2;
+      if (rel === 0) return { x: 0, y: 0, scale: 1, zIndex: 3 };
+      if (rel === 1) return { x: nx, y: ny, scale: thumb, zIndex: 2 };
+      if (rel === -1) return { x: -nx, y: -ny, scale: thumb, zIndex: 1 };
+      if (rel > 1) return { x: nx, y: ny, scale: 0, zIndex: 0 };
+      const drift = (sw + w * GAP) * LEAVE_DRIFT;
+      return { x: -nx - drift, y: -ny - drift, scale: 0, zIndex: 0 };
+    }
+
+    function buildDigits() {
+      if (!numberEl) return;
+      const places = String(count).length < 2 ? 2 : String(count).length;
+      numberEl.textContent = '';
+      digits = Array.from({ length: places }, () => {
+        const wrap = document.createElement('span');
+        wrap.className = 'dia_digit';
+        const col = document.createElement('span');
+        col.className = 'dia_digit_col';
+        for (let d = 0; d <= 9; d++) {
+          const n = document.createElement('span');
+          n.textContent = String(d);
+          col.appendChild(n);
+        }
+        wrap.appendChild(col);
+        numberEl.appendChild(wrap);
+        return col;
+      });
+      if (totalEl) totalEl.textContent = '/ ' + String(count).padStart(places, '0');
+    }
+
+    // --- 6. Animation routines ---
+    function place(k, animate) {
+      const retarget = !!(moving && moving.some((tw) => tw.isActive()));
+      moving = photos.map((photo, i) => {
+        const p = pose(i - k);
+        gsap.set(photo, { zIndex: p.zIndex });
+        if (!animate) return gsap.set(photo, { x: p.x, y: p.y, scale: p.scale, force3D: true });
+        // A step that lands while the queue is still moving carries on from where it is, without a slow start.
+        return gsap.to(photo, { x: p.x, y: p.y, scale: p.scale, duration, ease: retarget ? 'annnimate' : 'annnimateInOut', overwrite: true, force3D: true });
+      });
+    }
+
+    function rollNumber(k, animate) {
+      const places = digits.length;
+      const value = String(k + 1).padStart(places, '0');
+      digits.forEach((col, p) => {
+        const d = Number(value[p]);
+        if (animate) gsap.to(col, { yPercent: -d * 10, duration, ease: 'annnimateInOut', overwrite: true });
+        else gsap.set(col, { yPercent: -d * 10 });
+      });
+    }
+
+    function swapCopy(k) {
+      const lines = [titleLine, textLine].filter(Boolean);
+      if (!lines.length) return;
+      if (copyTl) copyTl.kill();
+      const photo = photos[k];
+      copyTl = gsap.timeline()
+        .to(lines, { yPercent: -LINE_PARK, duration: COPY_OUT, ease: 'annnimateInOut', overwrite: true })
+        .call(() => {
+          if (titleLine) titleLine.textContent = photo.getAttribute('data-title') || '';
+          if (textLine) textLine.innerHTML = photo.getAttribute('data-text') || '';
+        })
+        // immediateRender off: parked at build time, the incoming lines jumped out of view before the exit ran.
+        .fromTo(lines, { yPercent: LINE_PARK }, { yPercent: 0, duration: COPY_IN, ease: 'annnimate', stagger: COPY_STAGGER, immediateRender: false });
+    }
+
+    function goTo(k) {
+      if (k === index) return;
+      index = k;
+      place(k, !reduced);
+      rollNumber(k, !reduced);
+      if (reduced) {
+        if (titleLine) titleLine.textContent = photos[k].getAttribute('data-title') || '';
+        if (textLine) textLine.innerHTML = photos[k].getAttribute('data-text') || '';
+      } else {
+        swapCopy(k);
+      }
+    }
+
+    // The steps play on their own clock; the scrubbed proxy only gives the Timeline inspector one row per step.
+    function buildScroll() {
+      if (trigger) trigger.kill();
+      const proxy = {};
+      const tl = gsap.timeline({ paused: true });
+      photos.slice(1).forEach((photo, i) => {
+        tl.to(proxy, { duration: 1, data: { label: (photo.getAttribute('data-title') || 'Photo ' + (i + 2)) + ' takes the centre' } });
+      });
+      tl.to(proxy, { duration: 1 });
+      trigger = ScrollTrigger.create({
+        trigger: container,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: 0.5,
+        animation: tl,
+        onUpdate: (self) => goTo(Math.min(count - 1, Math.floor(self.progress * count))),
+      });
+    }
+
+    // --- 7. Event listeners ---
+    function handleResize() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        measure();
+        place(index, false);
+        ScrollTrigger.refresh();
+      }, RESIZE_DEBOUNCE);
+    }
+
+    function handleVisibility() {
+      if (document.hidden) gsap.globalTimeline.pause();
+      else gsap.globalTimeline.resume();
+    }
+
+    window.addEventListener('resize', handleResize);
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    // --- 8. Initial DOM state ---
+    container.style.setProperty('--dia-length', count * step + 'vh');
+    measure();
+    buildDigits();
+    place(0, false);
+    rollNumber(0, false);
+
+    // --- 9. Reduced motion ---
+    // Reduced motion keeps the steps but swaps them in place instead of moving the photos.
+    const mm = gsap.matchMedia();
+    mm.add({ motion: '(prefers-reduced-motion: no-preference)', reduce: '(prefers-reduced-motion: reduce)' }, (ctx) => {
+      reduced = !!ctx.conditions.reduce;
+      buildScroll();
+      return () => {
+        if (trigger) trigger.kill();
+        trigger = null;
+      };
+    });
+
+    // --- 10. Public API ---
+    function refresh() {
+      measure();
+      place(index, false);
+      ScrollTrigger.refresh();
+    }
+
+    function kill() {
+      window.removeEventListener('resize', handleResize);
+      document.removeEventListener('visibilitychange', handleVisibility);
+      clearTimeout(resizeTimer);
+      mm.revert();
+      if (copyTl) copyTl.kill();
+      gsap.killTweensOf(photos.concat(digits));
+      gsap.set(photos.concat(digits), { clearProps: 'all' });
+      container.style.removeProperty('--dia-length');
+    }
+
+    return { refresh, kill };
+  }
+
+  function waitForGSAP(cb, attempts) {
+    attempts = attempts || 0;
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && typeof CustomEase !== 'undefined') { cb(); return; }
+    if (attempts < 100) setTimeout(() => waitForGSAP(cb, attempts + 1), 50);
+    else console.error('[Annnimate] gsap/ScrollTrigger/CustomEase failed to load');
+  }
+
+  waitForGSAP(() => {
+    gsap.registerPlugin(ScrollTrigger, CustomEase);
+    CustomEase.create('annnimate', 'M0,0 C0.3,0.9 0.1,1 1,1');
+    CustomEase.create('annnimateInOut', 'M0,0 C0.7,0 0.16,1 1,1');
+
+    const instances = [];
+    document.querySelectorAll('[data-anm-diagonal-gallery]').forEach((el) => {
+      const api = initDiagonalGallery(el);
+      if (api) instances.push(api);
+    });
+    window.Anm = window.Anm || {};
+    window.Anm.DiagonalGallery = {
+      refresh: () => instances.forEach((i) => i.refresh()),
+      kill: () => instances.forEach((i) => i.kill()),
+    };
+  });
+
+})();
+
+</script>
+</body>
+</html>

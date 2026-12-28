@@ -148,6 +148,38 @@ export function htmlToMarkdown(html: string): string {
       return normalized ? `\n\n${normalized.trim()}\n\n` : content;
     },
   });
+  // Tables become pipe tables so each value stays beside its row and column.
+  turndown.addRule("table-cell", {
+    filter: ["th", "td"],
+    replacement: (content) =>
+      ` ${content
+        .trim()
+        .replace(/\s*\n+\s*/g, " ")
+        .replace(/\|/g, "\\|")} |`,
+  });
+  turndown.addRule("table-row", {
+    filter: "tr",
+    replacement: (content, node) => {
+      const row = `|${content}\n`;
+      const table = node.closest("table");
+      if (table?.querySelector("tr") !== node) return row;
+
+      const columns = node.querySelectorAll("th, td").length;
+      return `${row}|${" --- |".repeat(columns)}\n`;
+    },
+  });
+  turndown.addRule("table", {
+    filter: "table",
+    replacement: (content) => `\n\n${content.trim()}\n\n`,
+  });
+  turndown.addRule("table-section", {
+    filter: ["thead", "tbody", "tfoot"],
+    replacement: (content) => content,
+  });
+  turndown.addRule("table-caption", {
+    filter: "caption",
+    replacement: () => "",
+  });
   turndown.addRule("remove-aria-hidden", {
     filter: (node) => node.getAttribute("aria-hidden") === "true",
     replacement: () => "",

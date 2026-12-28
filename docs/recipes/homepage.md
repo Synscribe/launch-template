@@ -161,7 +161,7 @@ The ten beats are a line of reasoning. Render fewer sections when the content ca
 
 Never invent a customer, logo, number, quote, role, company, or approval to complete the layout. Omit a proof section when the project has no approved input, and tell the owner what is missing so the gap is a known decision. Do not publish sample logos as decoration.
 
-The template's homepage shows only sites the owner has identified as Launch Template projects. A client site must replace or remove those names. Never style technology names as customer logos or carry template proof into a client project.
+The template's homepage shows only sites the owner has identified as Launch Template projects. They are listed in `src/config/launched-sites.ts`, which the comparison pages also use. A client site must replace or remove those names. Never style technology names as customer logos or carry template proof into a client project.
 
 The default proof position is directly after the hero. Use a claim or title with the logos, not unexplained logos alone. Keep logos, outcome numbers, and quotes together instead of scattering weak proof across the page. Record the placement decision in the homepage source.
 
@@ -210,11 +210,11 @@ Run these on the draft copy before building, and again on the rendered page.
 - Route-local visuals and components: `src/app/(marketing)/_components/`
 - Route-local styling: `src/app/(marketing)/home.module.css`
 - Canonical positioning sentence, public configuration, and the primary action's label and destination: `src/config/site.ts`
-- Shared header and its action: `src/components/site-header.tsx`
+- Shared header and its action: `src/components/site-header.tsx`, with its menus in [`header.md`](header.md)
 - Metadata and FAQ/WebSite structured data: `src/lib/seo.ts`
 - Canonical readiness checks: `docs/launch/checklist.json`
 
-Keep new homepage sections route-local. Promote a component only after a second real use. Do not add proof flags or a serialized section schema. Other pages may link to homepage section ids such as `/#how-it-works`, so search for a section id before renaming it.
+Keep new homepage sections route-local. Promote a component only after a second real use. Do not add proof flags or a serialized section schema. The header menu and other pages link to homepage section ids such as `/#how-it-works`, so search for a section id before renaming it.
 
 ## Verification
 

@@ -32,5 +32,12 @@
   "bannedCopyCaseSensitive": [
     "\\bBound\\b",
     "\\bSubmitted\\b"
-  ]
+  ],
+  "families": [
+    "Inter",
+    "Instrument Serif"
+  ],
+  "minContrast": 4.5,
+  "contrastIgnore": [],
+  "bannedCopyFile": "banned-template-copy.txt"
 }

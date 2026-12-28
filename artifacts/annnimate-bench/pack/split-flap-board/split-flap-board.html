@@ -1,0 +1,24 @@
+<!-- Split Flap Board - Merid departures board.
+     Root carries data-anm-split-flap-board. The hidden [data-anm-sfb-sets]
+     block is the content: one entry per result set, lines separated by "|".
+     JS builds the board (one row of flap tiles per line) and the control
+     pill into [data-anm-sfb-stage]. The first set is shown at rest; click
+     the board, use the arrows, or press left/right to flap to the next set.
+     No autoplay. -->
+
+<section class="sfb_wrap" data-anm-split-flap-board
+  data-anm-duration="0.36"
+  data-anm-stagger="0.015"
+  data-anm-cycles="2"
+  data-anm-bounce="32">
+
+  <div class="sfb_sets" data-anm-sfb-sets hidden>
+    <div data-anm-sfb-set data-lines="Canyon road|Guided ride|06:10"></div>
+    <div data-anm-sfb-set data-lines="The col|Hut to hut|07:40"></div>
+    <div data-anm-sfb-set data-lines="Coast|Swim club|09:15"></div>
+    <div data-anm-sfb-set data-lines="Ridge camp|Gravel|11:30"></div>
+  </div>
+
+  <div class="sfb_stage" data-anm-sfb-stage></div>
+
+</section>

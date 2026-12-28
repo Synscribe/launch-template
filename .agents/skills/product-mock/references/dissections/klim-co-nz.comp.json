@@ -1,0 +1,67 @@
+{
+  "url": "https://klim.co.nz/",
+  "pageWidth": 1440,
+  "height": 11124,
+  "ground": "rgba(0, 0, 0, 0)",
+  "h1": null,
+  "face": null,
+  "sections": [
+    {
+      "i": 0,
+      "y": 0,
+      "h": 11124,
+      "colsMax": 6,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.467,
+      "measure": 55,
+      "rep": 26,
+      "repAxis": "v",
+      "media": 28,
+      "heads": 0,
+      "display": 36,
+      "density": 26,
+      "look": {
+        "mShare": 0.71,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 2,
+        "uiOver": false
+      },
+      "sig": "c2Cr6+vm3+"
+    }
+  ],
+  "droppedShort": 9,
+  "signatures": [
+    [
+      "c2Cr6+vm3+",
+      1
+    ]
+  ],
+  "distinctSkeletons": 1,
+  "dominantShare": 1,
+  "sigSequence": "c2Cr6+vm3+",
+  "columnProfile": "2",
+  "look": {
+    "carryGuess": "mixed",
+    "why": "no single family dominates (media 71%, 0 image grounds, 2 UI)",
+    "mediaShare": 0.71,
+    "mediaKinds": {
+      "video": 2,
+      "canvas": 1,
+      "raster": 19,
+      "vector": 6
+    },
+    "imageGroundSections": 0,
+    "fullBleedSections": 0,
+    "containedSections": 0,
+    "uiTotal": 2,
+    "uiOverlaySections": 0,
+    "displayMax": 36,
+    "dominantMedia": [
+      "https://player.vimeo.com/progressive_redirect/playback/1118593301/rendition/2160p/file.mp4?loc=external&oauth2_token_id=1286526621&signature",
+      "https://player.vimeo.com/progressive_redirect/playback/800989314/rendition/1080p/file.mp4?loc=external&oauth2_token_id=1286526621&signature="
+    ],
+    "note": "carryGuess is a signal-derived guess; photo-vs-illustration is not machine-decidable — judge dominantMedia by eye."
+  }
+}

@@ -17,11 +17,11 @@ The single source of truth for launch readiness and technical SEO is `docs/launc
 
 ## By stage
 
-| Stage          | Items                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| before publish | BRAND-01 — production identity is intentional<br>BRAND-02 — template placeholder visuals are removed<br>BRAND-03 — organization logo is client artwork<br>HOME-01 — the homepage keeps one primary action within reach<br>HOME-02 — homepage proof is real, sourced, and approved<br>HOME-03 — the homepage defines the offer once and consistently<br>ROUTE-01 — every internal destination works<br>ROUTE-02 — missing and removed URLs have honest status codes<br>SEO-01 — production can be crawled and indexed<br>SEO-02 — page meaning is clear in the right order<br>SEO-03 — each indexable page declares a consistent canonical URL<br>SEO-04 — robots policy points to the canonical sitemap<br>SEO-05 — the sitemap lists canonical HTML pages<br>SEO-06 — important content and links exist in rendered HTML<br>SEO-07 — URL policy is consistent<br>PERF-01 — media and rendering do not sabotage the opening experience<br>PERF-02 — representative mobile performance has no severe regression<br>SEC-01 — client data and production configuration are safe<br>LEGAL-01 — legal content describes the real site<br>FORM-02 — form input and output are bounded<br>FORM-03 — abuse and retention match the risk<br>FORM-04 — attribution is minimized<br>SEO-08 — structured data is accurate and applicable<br>SOCIAL-01 — important pages unfurl correctly<br>A11Y-01 — accessibility review<br>IMAGE-01 — image sources and treatments are intentional<br>LLM-01 — `llms.txt` is client-specific, useful, and current<br>LLM-03 — public pages negotiate a useful Markdown representation<br>LLM-02 — explicit `.md` URLs match negotiated Markdown<br>LP-01 — 10-15 landing pages exist and are all linked<br>LP-02 — landing page slug, title, description and keyword all match<br>LP-03 — landing pages have the must-have sections<br>BLOG-01 — 3-8 blog posts exist in Wisp<br>BLOG-02 — no internal or prompt wording in blog posts<br>BLOG-03 — blog summary and closing are intact and end with a call to action<br>CTA-01 — calls to action link to the homepage and contact page<br>VIS-01 — every feature has its own unique micro UI<br>VIS-02 — micro UIs and animations work on phones and match the brand<br>LANG-01 — copy reads like a person wrote it |
-| at cutover     | OPS-01 — the launch has a rollback path<br>QA-01 — preview passes before cutover<br>FORM-01 — the primary conversion path works end to end<br>ANALYTICS-01 — analytics is configured and privacy-aware<br>INDEX-01 — IndexNow ownership key is unique and verifiable<br>MOLE-01 — keywords are tracked in Mole<br>MOLE-02 — 3-5 prompts are tracked in Mole<br>MOLE-03 — live URLs match what Mole will submit for indexing<br>MOLE-05 — Mole site audit has run on the key pages                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| after publish  | MON-01 — post-launch signals are checked<br>PR-01 — internal launch post exists and is featured<br>PR-02 — press release and listicle are live and link to the site<br>PR-03 — press URLs are saved where the team can find them<br>MOLE-04 — indexing is submitted                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Stage          | Items                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| before publish | BRAND-01 — production identity is intentional<br>BRAND-02 — template placeholder visuals are removed<br>BRAND-03 — organization logo is client artwork<br>BRAND-04 — template comparison pages are replaced or removed<br>BRAND-05 — header menus and footer content fit the client<br>HOME-01 — the homepage keeps one primary action within reach<br>HOME-02 — homepage proof is real, sourced, and approved<br>HOME-03 — the homepage defines the offer once and consistently<br>ROUTE-01 — every internal destination works<br>ROUTE-02 — missing and removed URLs have honest status codes<br>SEO-01 — production can be crawled and indexed<br>SEO-02 — page meaning is clear in the right order<br>SEO-03 — each indexable page declares a consistent canonical URL<br>SEO-04 — robots policy points to the canonical sitemap<br>SEO-05 — the sitemap lists canonical HTML pages<br>SEO-06 — important content and links exist in rendered HTML<br>SEO-07 — URL policy is consistent<br>PERF-01 — media and rendering do not sabotage the opening experience<br>PERF-02 — representative mobile performance has no severe regression<br>SEC-01 — client data and production configuration are safe<br>SEC-02 — the shared mail credential stays internal<br>LEGAL-01 — legal content describes the real site<br>LEGAL-02 — legal pages no longer use the template wording<br>FORM-02 — form input and output are bounded<br>FORM-03 — abuse and retention match the risk<br>FORM-04 — attribution is minimized<br>SEO-08 — structured data is accurate and applicable<br>SOCIAL-01 — important pages unfurl correctly<br>A11Y-01 — accessibility review<br>IMAGE-01 — image sources and treatments are intentional<br>LLM-01 — `llms.txt` is client-specific, useful, and current<br>LLM-03 — public pages negotiate a useful Markdown representation<br>LLM-02 — explicit `.md` URLs match negotiated Markdown<br>LP-01 — 10-15 landing pages exist and are all linked<br>LP-02 — landing page slug, title, description and keyword all match<br>LP-03 — landing pages have the must-have sections<br>BLOG-01 — 3-8 blog posts exist in Wisp<br>BLOG-02 — no internal or prompt wording in blog posts<br>BLOG-03 — blog summary and closing are intact and end with a call to action<br>CTA-01 — calls to action link to the homepage and contact page<br>VIS-01 — every feature has its own unique micro UI<br>VIS-02 — micro UIs and animations work on phones and match the brand<br>VIS-03 — every page follows the design book and its spacing<br>LANG-01 — copy reads like a person wrote it |
+| at cutover     | OPS-01 — the launch has a rollback path<br>QA-01 — preview passes before cutover<br>FORM-01 — the primary conversion path works end to end<br>ANALYTICS-01 — analytics is configured and privacy-aware<br>INDEX-01 — IndexNow ownership key is unique and verifiable<br>MOLE-01 — keywords are tracked in Mole<br>MOLE-02 — 3-5 prompts are tracked in Mole<br>MOLE-03 — live URLs match what Mole will submit for indexing<br>MOLE-05 — Mole site audit has run on the key pages                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| after publish  | MON-01 — post-launch signals are checked<br>PR-01 — internal launch post exists and is featured<br>PR-02 — press release and listicle are live and link to the site<br>PR-03 — press URLs are saved where the team can find them<br>MOLE-04 — indexing is submitted                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 
 ## P0 — every site
 
@@ -100,6 +100,54 @@ Check:
 - Confirm the deployed `Organization` JSON-LD resolves the logo URL with a 200 response.
 
 `pnpm launch:verify` fails while the template mark or its marker remains.
+
+### BRAND-04 — template comparison pages are replaced or removed
+
+- [ ] **Automated**
+- Stage: before publish
+- Automated check: `no-template-placeholders`
+- Files:
+  - `src/app/vs`
+  - `src/config/comparisons.ts`
+  - `src/config/launched-sites.ts`
+
+Why it matters: the `/vs` pages that ship with this template sell Launch Template against ShipFast, MakerKit and supastarter. Left in place, a client's website would promote the wrong product to the wrong buyers and show customers the client does not have.
+
+Check:
+
+- Decide whether the client wants comparison pages. If not, remove the whole section using `docs/recipes/comparisons.md`.
+- If they do, replace every template comparison with one about the client's own competitors. Follow the same recipe, and never reuse the template's claims, sources or pictures.
+- Rewrite the shared “What you get” section, the `/vs` title, description and main heading, and the entries in `src/config/comparisons.ts`.
+- Replace the customer logos in `src/config/launched-sites.ts`, or remove them with the sections that show them.
+- Update the comparison links in `public/llms.txt` and check the footer and sitemap.
+- Delete each `TEMPLATE_PLACEHOLDER_COMPARISON` and `TEMPLATE_PLACEHOLDER_CUSTOMERS` marker only after its file holds the client's content.
+
+The production launch audit fails while any of these markers remain.
+
+### BRAND-05 — header menus and footer content fit the client
+
+- [ ] **Automated**
+- Stage: before publish
+- Recipe: [docs/recipes/header.md](../recipes/header.md)
+- Automated check: `no-template-placeholders`
+- Files:
+  - `src/config/navigation.tsx`
+  - `src/config/site.ts`
+
+Why it matters: the header and footer are on every page. The ones that ship with this template describe Launch Template, so a client's website would introduce the wrong product everywhere.
+
+Check:
+
+- Name the menu items in the client's own words, such as Services or Industries, and keep the header to five items or fewer.
+- Rewrite the sentence in each dropdown, the short description of every page in it, and the icons or photos.
+- Replace the template's features in `src/config/site.ts`. Link to the client's feature pages when they exist.
+- Update the footer columns. Link every landing page from the header or the footer (`LP-01`).
+- Write the paragraph beside the footer logo. It comes from the site description in `src/config/site.ts`, it appears on every page, and search engines read it there, so say what the company does and who it is for in plain words. Do not leave it as the tagline or as template wording.
+- Open each menu with a mouse, a tap and the keyboard, on a computer and a phone. Check that no text is cut off.
+- Check that the header button matches the client's main action (`HOME-01`) and that every link works (`ROUTE-01`).
+- Delete each `TEMPLATE_PLACEHOLDER_NAVIGATION` marker only after its file holds the client's content.
+
+The production launch audit fails while any of these markers remain. Follow `docs/recipes/header.md`.
 
 ### HOME-01 — the homepage keeps one primary action within reach
 
@@ -334,6 +382,31 @@ Check representative homepage, listing, detail, and conversion routes on mobile.
 
 Check secrets are server-only and uncommitted, dependencies are reviewed, external scripts are intentional, security headers fit the deployment, and public environment values contain nothing confidential. A marketing site still needs an abuse model for forms and APIs.
 
+### SEC-02 — the shared mail credential stays internal
+
+- [ ] **Automated**
+- Stage: before publish
+- Owner: Agent
+- Recipe: [docs/recipes/contact.md](../recipes/contact.md)
+- Automated check: `internal-mail-credential`
+- Files:
+  - `.env.example`
+  - `src/lib/contact-delivery.ts`
+  - `scripts/checks/internal-mail-credential.ts`
+
+Why it matters: the contact form's mail account is a shared internal resource. Reusing it across sites we build and operate ourselves is fine. Handing it to a client, an external operator, or a repository we do not control is not, and the way it gets handed over is by being committed.
+
+Check:
+
+- The six mail values live in a local env file or a deployment variable, never in a tracked file.
+- Every `.env*.local` that holds them is git-ignored, so staging everything cannot publish them.
+- `.env.example` documents shape only, with the placeholders from the recipe.
+- No tracked file carries a credential shape: an AWS access key id, an SES SMTP endpoint, or an assigned `MAIL_PASS`.
+
+The automated check reads the live values from the environment and from the local env files, then searches every tracked file for them, so it searches for this key rather than guessing what a key looks like. It fails when it examined no files.
+
+Rotate the credential when it has been committed, pasted into a log or transcript, or shared outside the team.
+
 ### LEGAL-01 — legal content describes the real site
 
 - [ ] **Todo**
@@ -342,9 +415,32 @@ Check secrets are server-only and uncommitted, dependencies are reviewed, extern
   - `src/app/privacy/page.tsx`
   - `src/app/terms/page.tsx`
 
-Why it matters: generic terms cannot truthfully describe the entity, service, data collection, processors, rights, or jurisdictions.
+Why it matters: the Terms and Privacy pages ship with generic startup wording. It cannot know the company, service, data collection, processors, customers, or countries involved. A privacy policy that does not match what the site does is a legal risk in itself.
 
-Check privacy/terms/cookie disclosures as applicable, effective dates, company/contact identity, analytics and form data, subprocessors, retention, user rights, commercial terms, and recorded client/counsel approval. `TODO_CLIENT_LEGAL_REVIEW` blocks production.
+Check:
+
+- Compare the privacy page with the real site and product: form fields, analytics, cookies, browser storage, providers, retention, international transfers, and any account or payment data. Remove what does not apply and add what is missing.
+- Confirm the promises the template makes are true, especially “We do not sell your personal information”. Advertising and retargeting tools can count as selling or sharing data.
+- Decide whether visitors must agree to cookies or analytics first, for example in the EU or UK. The template has no cookie consent banner, and PostHog starts on page load once its token is set.
+- Compare the terms with the real offer: subscriptions, renewal, cancellation, refunds, service changes, liability limits, and any signed customer agreement.
+- Add the details the template leaves out on purpose: legal entity name, registered address, privacy contact, effective date, and the specific governing law and courts. Add only real values supplied by the client.
+- Confirm `/contact` works, because both pages send legal and privacy requests there. If the contact page is removed, give people another way to reach the company.
+- Record approval from the client and the client's own lawyer. Mark this item `done` only when that approval exists.
+
+### LEGAL-02 — legal pages no longer use the template wording
+
+- [ ] **Automated**
+- Stage: before publish
+- Automated check: `legal-template-unchanged`
+- Files:
+  - `src/app/privacy/page.tsx`
+  - `src/app/terms/page.tsx`
+
+**WARNING: do not treat the included Terms and Privacy pages as finished legal documents.** They are generic defaults, they are not legal advice, and no lawyer has reviewed them for this company. The company that publishes them is responsible for them. The template's authors and contributors accept no liability for their use.
+
+`pnpm launch:verify` and `pnpm launch:audit` print a `LEGAL RISK` warning for each page that still contains the template's wording, including pages that were only partly edited. The warning does not block the launch, so a person must read it and act on it. `LEGAL-01` still blocks production until the review is recorded.
+
+If the company's own lawyer has approved the wording as it stands, record that approval under `LEGAL-01` and set this item to `not_applicable` to stop the warning. Do not silence it for any other reason.
 
 ### OPS-01 — the launch has a rollback path
 
@@ -445,6 +541,8 @@ Verify old and new Search Console properties and host variants. Use Search Conso
 
 Test production delivery, the actual recipient or CRM, confirmation, failure handling, reply path, and monitoring. A form returning 200 is not enough if nobody receives the lead.
 
+Confirm the email shows this client's name as the sender and as the subject tag. Set `MAIL_SENDER_NAME`, especially when several sites share one mail account.
+
 ### FORM-02 — form input and output are bounded
 
 - [ ] **Todo**
@@ -488,7 +586,7 @@ The included honeypot, completion-time check, same-origin check, and in-memory p
 
 Collect only useful attribution fields, document first/recent-page storage, avoid sensitive query values, and align analytics/storage with the privacy decision.
 
-The default keeps first-touch UTM fields, an external referrer without its query string, the first landing page, and at most five same-site paths. It drops all other query values, expires browser context after 90 days, validates it again on the server, and sends no form values or attribution to PostHog.
+The default keeps first-touch UTM fields, an external referrer without its query string, the first landing page, and at most five same-site paths. It drops all other query values, expires browser context after 90 days, validates it again on the server, and sends no attribution to PostHog. PostHog does get the email, name, company and website of a person who submits the form, but never the message.
 
 ## P0 — every site
 
@@ -646,6 +744,21 @@ Check by eye, in the visuals gallery and on live pages:
 - Micro UIs, animations and effects work at phone width.
 - Spacing is neither too big nor squished.
 - Everything follows the brand brief and looks consistent across pages.
+
+### VIS-03 — every page follows the design book and its spacing
+
+- [ ] **Todo**
+- Stage: before publish
+- Owner: Agent
+
+Why it matters: pages that drift from the approved design book (different gaps between sections, different side margins, off-brand colors or type) make the site look assembled from parts. The eye misses a 16 pixel drift; the design checks measure it.
+
+Check:
+
+- The site has a design book at `brand/style-guide.md` and design check settings in `gates/`, both made by the design harness (the `product-mock` skill).
+- `.agents/skills/product-mock/scripts/preflight-build.sh . <site URL>` ends in `VERDICT: PASS`.
+- That run includes the section spacing check (`section-spacing.json`): on every page, at desktop and phone width, the gaps between sections and the side margins match the design book.
+- No check was deleted or loosened to get the pass.
 
 ### PR-01 — internal launch post exists and is featured
 
@@ -827,7 +940,7 @@ For launch assets, inspect the exact reduced-motion PNGs emitted by `pnpm launch
 - Stage: at cutover
 - Recipe: [docs/recipes/posthog.md](../recipes/posthog.md)
 
-PostHog is included by default but inactive without a token. Verify the production project, pageviews and named conversion events, internal/staff exclusions, consent behavior where required, session-replay policy, retention, and that sensitive form values are not captured. If analytics is unused, follow the recipe to remove it.
+PostHog is included by default but inactive without a token. Verify the production project, pageviews and named conversion events, internal/staff exclusions, consent behavior where required, session-replay policy, retention, that a submitted form creates a person with the right email and name, and that the message text is not captured. If analytics is unused, follow the recipe to remove it.
 
 When Markdown negotiation is kept, request one `.md` URL and `/llms.txt` in production and confirm a `markdown_served` event arrives for each with the right path, user agent, and client IP. Confirm the privacy policy covers this collection.
 

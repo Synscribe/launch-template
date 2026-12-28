@@ -1,0 +1,53 @@
+{
+  "pageHeight": 9019,
+  "linkCount": 3,
+  "chosen": {
+    "tag": "div",
+    "cls": "framer-uxs6p3",
+    "byFallback": true,
+    "fromBottom": 350,
+    "candidates": 6
+  },
+  "footer": {
+    "height": 93,
+    "share": 1,
+    "width": 74,
+    "widthShare": 0.05
+  },
+  "wordmark": {
+    "inFooter": {
+      "px": 16,
+      "text": "Contact",
+      "family": "Inter",
+      "weight": "400",
+      "em": -0.02
+    },
+    "biggestHeadingOnPage": {
+      "px": 48,
+      "text": "Grow your freelance business with Po"
+    },
+    "ratio": 0.33
+  },
+  "columns": {
+    "count": 0,
+    "looseLinks": 0,
+    "widths": [],
+    "sameWidth": false,
+    "detail": [],
+    "track": null
+  },
+  "rhythm": {
+    "medianGaps": []
+  },
+  "ground": {
+    "body": "rgb(247, 247, 247)",
+    "footer": "rgb(247, 247, 247)",
+    "changes": false
+  },
+  "legal": null,
+  "images": [],
+  "types": [
+    "3\u00d7 Inter 16px w400 -0.02em \u2014 \"Contact\""
+  ],
+  "_url": "https://useportal.net/"
+}

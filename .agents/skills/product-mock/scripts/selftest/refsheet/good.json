@@ -1,0 +1,30 @@
+{
+  "rows": [
+    {
+      "slug": "fixture-peer-com",
+      "url": "https://fixture-peer.com",
+      "role": "peer",
+      "why": "the buyer has already been shown pages like this"
+    },
+    {
+      "slug": "fixture-ceiling-com",
+      "url": "https://fixture-ceiling.com",
+      "role": "ceiling",
+      "why": "11 sections, the craft ceiling"
+    },
+    {
+      "slug": "fixture-archive-org",
+      "url": "https://fixture-archive.org",
+      "role": "character",
+      "why": "outside the category — an archive reading room, where the character comes from"
+    }
+  ],
+  "ruledOut": [
+    {
+      "url": "https://fixture-numerals.com",
+      "constraint": "hierarchy is carried entirely by numerals; this client may publish no figure"
+    }
+  ],
+  "client": "Fixture",
+  "dissections": "diss"
+}

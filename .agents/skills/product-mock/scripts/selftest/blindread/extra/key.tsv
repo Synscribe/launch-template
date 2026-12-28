@@ -1,0 +1,4 @@
+id	feature	accept	reject
+kds	Kitchen display	kitchen|ticket|expo	dining room|reservation
+loyalty	Loyalty messaging	phone|message|thread	dashboard|receipt
+turns	Turn times	table|clock|timer	kitchen

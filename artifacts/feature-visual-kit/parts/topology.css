@@ -1,0 +1,111 @@
+/* TOPOLOGY — the grammars that draw a relationship rather than a surface.
+   Measured on telli.com, biograph.com, cal.com and littlebird. */
+
+/* --- 11/12. WIRED HUB (telli) -------------------------------------------
+   Measured: hub at the EXACT centre 220,120 of a 440x240 viewBox, five cubic
+   paths, stroke rgba(37,37,37,.533) at 1.2px, and `dasharray: 1` on a
+   pathLength-normalised path so every wire draws in unison regardless of its
+   real length. The character comes from one number: the first control handle
+   sits only 20-50px off the hub, so the line LEAVES STRAIGHT and bends late.
+   (An earlier rebuild of mine put both handles on the horizontal midpoint,
+   which reads as a slack cable instead of a routed trace.) */
+.wired-hub { position: relative; width: 100%; aspect-ratio: 440 / 240; }
+.wired-hub__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.wired-hub__wire {
+  fill: none;
+  stroke: var(--wire, rgba(37,37,37,.533));
+  stroke-width: var(--wire-w, 1.2);
+  /* pathLength=1 makes dasharray/offset length-independent: all wires draw
+     together instead of the long ones lagging. */
+  stroke-dasharray: 1;
+  stroke-dashoffset: var(--draw, 0);
+  transition: stroke-dashoffset .9s cubic-bezier(.19,1,.22,1);
+}
+.wired-hub__joint {
+  fill: #fff;
+  stroke: var(--wire, rgba(37,37,37,.533));
+  stroke-width: var(--wire-w, 1.2);
+}
+.wired-hub__node {
+  position: absolute; transform: translate(-50%, -50%);
+  display: flex; align-items: center; gap: 6px;
+  background: #fff; border-radius: 999px; padding: 5px 11px 5px 7px;
+  font-size: 12.5px; white-space: nowrap;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.07), 0 2px 7px rgba(0,0,0,.05);
+}
+.wired-hub__hub {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: grid; place-items: center; z-index: 2;
+}
+
+/* --- 14. LABELLED POINTS ALONG AN ARC (biograph) ------------------------
+   Measured: 24 tiles, radius 174.0px (173.5-175.3), angular step EXACTLY
+   15.0deg, first at 2.3deg from 12 o'clock, diameters cycling
+   26-32-35-36-34-30 with a period of 6 positions, four times around.
+   Two findings that matter:
+   1. It is a FULL CIRCLE that is cropped, not an arc. The centre sits above
+      the window, so only the lower run renders. Build the whole ring and let
+      the window cut it.
+   2. The "fade at both ends" is not opacity — the crop-edge tiles are simply
+      the smallest in the diameter cycle. Size does the work. */
+.arc-points {
+  position: relative; overflow: clip;
+  width: 100%; aspect-ratio: var(--win, 433 / 533);
+}
+.arc-points__ring {
+  position: absolute; left: 50%; top: var(--centre-y, 6%);
+  /* The centre must sit just INSIDE the window's top, not far above it. At
+     -32% of a 533px window the ring's lowest point lands at y=4px and only a
+     sliver renders; biograph shows roughly the lower half. Rule: centre-y such
+     that centre + radius falls around two thirds down the window. */
+  width: 0; height: 0;
+}
+/* Each tile is positioned by rotating its OWN wrapper, as biograph does, so
+   there is no trig in the code and the step stays exactly 360/n. */
+.arc-points__slot {
+  position: absolute; left: 0; top: 0;
+  transform: rotate(var(--a)) translateY(calc(var(--r, 174px) * -1)) rotate(calc(var(--a) * -1));
+}
+.arc-points__tile {
+  width: var(--d); height: var(--d); margin: calc(var(--d) / -2);
+  border-radius: 50%; overflow: hidden; background: #e8e6e1;
+  box-shadow: 0 1px 4px rgba(0,0,0,.1);
+}
+.arc-points__tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* --- 16. SEQUENCE CONNECTOR (cal.com) -----------------------------------
+   Measured: `span.mx-auto.block.h-5.w-px` — 1 x 20px, rgb(222,225,230),
+   filling a 20px gap EXACTLY, centred on the card. No arrow, no SVG, no
+   gradient. The restraint is the point: the gap already implies sequence, so
+   the line only has to confirm it. */
+.sequence { display: flex; flex-direction: column; align-items: center; }
+.sequence__link {
+  display: block; width: 1px; height: var(--gap, 20px);
+  background: var(--rule, rgb(222,225,230)); flex: none;
+}
+
+/* --- 15. CLUSTER AROUND A MARK (biograph) ------------------------------- */
+.mark-cluster { position: relative; width: 100%; aspect-ratio: 1; }
+.mark-cluster__mark {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  z-index: 2;
+}
+.mark-cluster__a {
+  position: absolute; left: 50%; top: 50%;
+  width: var(--d, 34px); height: var(--d, 34px); margin: calc(var(--d, 34px) / -2);
+  border-radius: 50%; overflow: hidden;
+  transform: rotate(var(--a)) translateY(calc(var(--r) * -1)) rotate(calc(var(--a) * -1));
+  box-shadow: 0 0 0 2px #fff, 0 1px 5px rgba(0,0,0,.12);
+}
+
+/* --- 20. THE STATISTIC AS THE VISUAL (littlebird) -----------------------
+   No chart, no card: the number IS the illustration, set large enough that it
+   stops being text. The unit and the caption stay small so the figure keeps
+   all the weight. */
+.stat { display: grid; justify-items: var(--align, start); gap: 2px; }
+.stat__n {
+  font-size: var(--size, 92px); font-weight: 500; letter-spacing: -.05em;
+  line-height: .95; font-variant-numeric: tabular-nums;
+}
+.stat__u { font-size: var(--size-u, 26px); font-weight: 500; letter-spacing: -.02em; opacity: .4; }
+.stat__c { font-size: 13px; color: #6f6d66; max-width: 26ch; }

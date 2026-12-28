@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>two-level-drawer</title>
+<style>
+  /* bench chrome only -- nothing here overrides the component's own CSS */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scrollbar-width: thin; }
+  body {
+    margin: 0; background: #fff; color: #17171a;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    min-height: 100%;
+  }
+  .anm-room { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+</style>
+<style>
+/* Two-level drawer — the mechanism the nav library was missing: what the FIRST
+   panel does when a second one covers it.
+   Every number measured from designeer.xyz, not invented. See
+   product-mock/references/dissections/designeer-xyz.md. */
+[data-anm-two-level-drawer] {
+  --list-in: .42s;                              /* a panel arriving */
+  --list-out: .3s;                              /* a panel leaving */
+  --list-lag: 30ms;                             /* arriving panel vs the covered one */
+  --ease-drawer: cubic-bezier(.32, .72, 0, 1);
+  --panel-w: 340px;
+  position: relative;
+  height: 100%;
+  font: 400 14px/1.5 Inter, ui-sans-serif, system-ui, sans-serif;
+  color: #17171a;
+}
+.tld_page { position: absolute; inset: 0; background: #fff; padding: 40px 48px; }
+.tld_page h1 { font-size: 34px; font-weight: 500; letter-spacing: -.8px; margin: 0 0 10px; }
+.tld_page p { color: #5d5d66; max-width: 46ch; margin: 0; }
+
+.tld_toggle {
+  position: absolute; top: 24px; right: 24px; z-index: 4;
+  display: flex; align-items: center; gap: 9px;
+  background: #17171a; color: #fff; border: 0; cursor: pointer;
+  padding: 9px 15px; border-radius: 22px; font: inherit; font-size: 13px;
+}
+.tld_toggle i { display: block; width: 15px; height: 1.5px; background: currentColor; }
+.tld_burger { display: grid; gap: 4px; }
+
+.tld_scrim {
+  position: absolute; inset: 0; z-index: 1; border: 0; padding: 0;
+  background: rgba(10, 10, 12, .28); opacity: 0;
+  pointer-events: none; transition: opacity var(--list-out) var(--ease-drawer);
+}
+[data-open] .tld_scrim { opacity: 1; pointer-events: auto; }
+
+.tld_stack { position: absolute; top: 0; right: 0; bottom: 0; z-index: 2; width: var(--panel-w); overflow: hidden; }
+.tld_panel {
+  position: absolute; inset: 0;
+  background: #fbfaf8; padding: 26px 24px;
+  display: flex; flex-direction: column; gap: 2px;
+  translate: 100%;
+  /* `both` holds the end state, so a closed panel stays off-stage instead of
+     snapping back to translate:0 when the animation finishes */
+  animation: tld-out var(--list-out) var(--ease-drawer) both;
+}
+[data-open] .tld_panel--root { animation: tld-in var(--list-in) var(--ease-drawer) both; }
+/* the covered panel does not just sit there: it recedes, 30ms after the
+   second one starts arriving */
+[data-level="2"] .tld_panel--root { animation: tld-cover var(--list-in) var(--ease-drawer) var(--list-lag) both; }
+[data-level="2"] .tld_panel--sub { animation: tld-in var(--list-in) var(--ease-drawer) var(--list-lag) both; }
+
+.tld_row {
+  display: flex; justify-content: space-between; align-items: center;
+  background: none; border: 0; padding: 11px 2px; cursor: pointer;
+  font: inherit; color: inherit; text-align: left;
+  border-bottom: 1px solid rgba(0,0,0,.07);
+}
+.tld_row:last-child { border-bottom: 0; }
+.tld_row span { color: #8a8a93; }
+.tld_head { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: #8a8a93; margin: 0 0 10px; }
+[data-open] .tld_row { animation: tld-row-in .28s var(--ease-drawer) both; }
+[data-open] .tld_row:nth-child(2) { animation-delay: 40ms; }
+[data-open] .tld_row:nth-child(3) { animation-delay: 80ms; }
+[data-open] .tld_row:nth-child(4) { animation-delay: 120ms; }
+
+@keyframes tld-in     { 0%   { translate: 100%; } 100% { translate: 0; } }
+@keyframes tld-out    { 0%   { translate: 0; }    100% { translate: 100%; } }
+@keyframes tld-cover  { 100% { opacity: .5; filter: blur(2px); scale: .975; } }
+@keyframes tld-row-in { 0%   { opacity: 0; translate: 0 -10px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tld_panel, [data-open] .tld_row { animation-duration: 1ms !important; }
+}
+
+</style>
+</head>
+<body>
+<div class="anm-room">
+<!-- Two-level drawer — a second panel slides in beside the first, and the first recedes -->
+<div class="tld_wrap" data-anm-two-level-drawer>
+  <div class="tld_page">
+    <h1>Past the last road</h1>
+    <p>Every object we make is weighed by hand, ridden for a year and only then given a name.</p>
+  </div>
+  <button class="tld_scrim" data-anm-tld-scrim aria-label="Close menu" tabindex="-1"></button>
+  <div class="tld_stack">
+    <nav class="tld_panel tld_panel--root" data-anm-tld-root aria-label="Menu">
+      <p class="tld_head">Menu</p>
+      <button class="tld_row" data-anm-tld-into="bikes">Bikes <span>&rsaquo;</span></button>
+      <button class="tld_row" data-anm-tld-into="kit">Kit <span>&rsaquo;</span></button>
+      <button class="tld_row">Journal</button>
+      <button class="tld_row">Stockists</button>
+    </nav>
+    <nav class="tld_panel tld_panel--sub" data-anm-tld-sub aria-label="Submenu">
+      <button class="tld_row" data-anm-tld-back><span>&lsaquo;</span> Back</button>
+      <button class="tld_row">Gravel</button>
+      <button class="tld_row">Road</button>
+      <button class="tld_row">Frameset only</button>
+    </nav>
+  </div>
+  <button class="tld_toggle" data-anm-tld-toggle aria-expanded="false">
+    <span class="tld_burger"><i></i><i></i></span>
+    <span data-anm-tld-label>Menu</span>
+  </button>
+</div>
+
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script>
+'use strict';
+// Two-level drawer. No GSAP: the motion is CSS, driven by data-open and
+// data-level on the container, so the timing stays in one place (the tokens
+// at the top of the stylesheet) rather than being split between CSS and JS.
+(function () {
+  function init(root) {
+    const toggle = root.querySelector('[data-anm-tld-toggle]');
+    const scrim = root.querySelector('[data-anm-tld-scrim]');
+    const label = root.querySelector('[data-anm-tld-label]');
+    const back = root.querySelector('[data-anm-tld-back]');
+    if (!toggle) return null;
+
+    function setOpen(open) {
+      if (open) root.setAttribute('data-open', '');
+      else { root.removeAttribute('data-open'); root.removeAttribute('data-level'); }
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (label) label.textContent = open ? 'Close' : 'Menu';
+    }
+
+    toggle.addEventListener('click', () => setOpen(!root.hasAttribute('data-open')));
+    if (scrim) scrim.addEventListener('click', () => setOpen(false));
+    if (back) back.addEventListener('click', () => root.removeAttribute('data-level'));
+    root.querySelectorAll('[data-anm-tld-into]').forEach((b) =>
+      b.addEventListener('click', () => root.setAttribute('data-level', '2'))
+    );
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+    return { close: () => setOpen(false) };
+  }
+
+  function boot() {
+    document.querySelectorAll('[data-anm-two-level-drawer]').forEach(init);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+
+  window.Anm = window.Anm || {};
+  window.Anm.TwoLevelDrawer = { refresh: boot };
+})();
+
+</script>
+</body>
+</html>

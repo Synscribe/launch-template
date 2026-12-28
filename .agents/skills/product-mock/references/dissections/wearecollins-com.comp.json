@@ -1,0 +1,173 @@
+{
+  "url": "https://wearecollins.com/",
+  "pageWidth": 1440,
+  "height": 5642,
+  "ground": "rgba(0, 0, 0, 0)",
+  "h1": "Rewrite your worth.",
+  "face": "COLLINS Portrait Text Web",
+  "sections": [
+    {
+      "i": 0,
+      "y": 0,
+      "h": 900,
+      "colsMax": 4,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.501,
+      "measure": null,
+      "rep": 7,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 1,
+      "display": 72,
+      "density": 13,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c1Cr6+v"
+    },
+    {
+      "i": 2,
+      "y": 1780,
+      "h": 852,
+      "colsMax": 2,
+      "colsMedian": 2,
+      "align": "L",
+      "com": 0.375,
+      "measure": null,
+      "rep": 4,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 1,
+      "display": 36,
+      "density": 34,
+      "look": {
+        "mShare": 0,
+        "ground": "flat",
+        "bleed": "none",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c2Lr4v"
+    },
+    {
+      "i": 3,
+      "y": 2631,
+      "h": 991,
+      "colsMax": 1,
+      "colsMedian": 1,
+      "align": "L",
+      "com": 0.228,
+      "measure": null,
+      "rep": 3,
+      "repAxis": "h",
+      "media": 9,
+      "heads": 1,
+      "display": 36,
+      "density": 7,
+      "look": {
+        "mShare": 1,
+        "ground": "flat",
+        "bleed": "contained",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c1Lr3hm3+"
+    },
+    {
+      "i": 4,
+      "y": 3704,
+      "h": 940,
+      "colsMax": 1,
+      "colsMedian": 1,
+      "align": "L",
+      "com": 0.311,
+      "measure": null,
+      "rep": 3,
+      "repAxis": "h",
+      "media": 4,
+      "heads": 1,
+      "display": 40,
+      "density": 6,
+      "look": {
+        "mShare": 1,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c1Lr3hm3+"
+    },
+    {
+      "i": 5,
+      "y": 4642,
+      "h": 1000,
+      "colsMax": 4,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.53,
+      "measure": null,
+      "rep": 3,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 0,
+      "display": 72,
+      "density": 11,
+      "look": {
+        "mShare": 1,
+        "ground": "flat",
+        "bleed": "inline",
+        "ui": 3,
+        "uiOver": false
+      },
+      "sig": "c1Cr3h"
+    }
+  ],
+  "droppedShort": 1,
+  "signatures": [
+    [
+      "c1Lr3hm3+",
+      2
+    ],
+    [
+      "c1Cr6+v",
+      1
+    ],
+    [
+      "c2Lr4v",
+      1
+    ],
+    [
+      "c1Cr3h",
+      1
+    ]
+  ],
+  "distinctSkeletons": 4,
+  "dominantShare": 0.4,
+  "sigSequence": "c1Cr6+v c2Lr4v c1Lr3hm3+ c1Lr3hm3+ c1Cr3h",
+  "columnProfile": "12111",
+  "look": {
+    "carryGuess": "mixed",
+    "why": "no single family dominates (media 60%, 0 image grounds, 3 UI)",
+    "mediaShare": 0.6,
+    "mediaKinds": {
+      "raster": 15
+    },
+    "imageGroundSections": 0,
+    "fullBleedSections": 0,
+    "containedSections": 1,
+    "uiTotal": 3,
+    "uiOverlaySections": 0,
+    "displayMax": 72,
+    "dominantMedia": [
+      "data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoG",
+      "data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoG",
+      "data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoG"
+    ],
+    "note": "carryGuess is a signal-derived guess; photo-vs-illustration is not machine-decidable — judge dominantMedia by eye."
+  }
+}

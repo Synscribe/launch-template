@@ -60,17 +60,45 @@ export const INSET = BRAND.inset;
  * Under reduced motion the loop never starts and the visual holds its last
  * phase, which is always the "resolved" state.
  */
-export function useLoop(phases: number, phaseMs = 1100) {
+/**
+ * `phaseMs` takes one duration, or one per phase.
+ *
+ * A uniform interval makes every beat equally long, which is the usual reason a
+ * loop feels slow: the beats that carry information need to be quick and the
+ * settled state needs to be held. An array lets a visual land its steps fast
+ * and then rest on the result.
+ *
+ * See `references/motion-contract.md` — a phase must be at least
+ * `morph + stagger × (siblings - 1)` or the transition inside it is truncated.
+ */
+export function useLoop(phases: number, phaseMs: number | number[] = 1100) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { margin: "200px" });
   const reduce = useReducedMotion();
 
-  const [phase, setPhase] = useState(reduce ? phases - 1 : 0);
+  // Always 0 on the first render. useReducedMotion() is null on the server and
+  // resolved on the client, so seeding state from it makes SSR and hydration
+  // disagree the moment a visual renders TEXT that depends on the phase, and
+  // React throws #418. Do not "optimise" this back.
+  const [phase, setPhase] = useState(0);
   const [cycle, setCycle] = useState(0);
 
+  // A caller passing an array literal would hand us a new identity every render
+  // and restart the timer each time.
+  const schedule = Array.isArray(phaseMs) ? phaseMs.join(",") : String(phaseMs);
+
   useEffect(() => {
-    if (reduce || !inView) return;
-    const id = window.setInterval(() => {
+    if (reduce) {
+      // Settle on the end state rather than a half-finished first beat.
+      setPhase(phases - 1);
+      return;
+    }
+    if (!inView) return;
+
+    const steps = schedule.split(",").map(Number);
+    const ms = steps.length === 1 ? steps[0] : (steps[phase] ?? steps[steps.length - 1]);
+
+    const id = window.setTimeout(() => {
       setPhase((p) => {
         if (p + 1 >= phases) {
           setCycle((c) => c + 1);
@@ -78,11 +106,26 @@ export function useLoop(phases: number, phaseMs = 1100) {
         }
         return p + 1;
       });
-    }, phaseMs);
-    return () => window.clearInterval(id);
-  }, [reduce, inView, phases, phaseMs]);
+    }, ms);
+    return () => window.clearTimeout(id);
+  }, [phase, reduce, inView, phases, schedule]);
 
   return { ref, phase, cycle, running: !reduce && inView, reduce: !!reduce };
+}
+
+/**
+ * Reduced motion, safely. `useReducedMotion()` is null during SSR, so branching
+ * the DOM on it directly makes the first client render disagree with the
+ * server. Gate it behind mount instead.
+ *
+ * This bug shipped twice in one session — once in useLoop above, once in a
+ * field-row component — both times for the same reason.
+ */
+export function useSafeReducedMotion() {
+  const prefersReduced = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  return mounted && !!prefersReduced;
 }
 
 /* ── entry gesture ───────────────────────────────────────────────────── */

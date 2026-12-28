@@ -1,0 +1,37 @@
+{
+  "forbids": [
+    {
+      "name": "retired divider class",
+      "kind": "absent",
+      "selector": ".rule-top",
+      "reason": "the class was retired; an instance left behind is the rule coming back"
+    },
+    {
+      "name": "full-width hairline",
+      "kind": "geometry",
+      "minWidthFraction": 0.8,
+      "maxHeightPx": 2,
+      "reason": "a thin line across the page makes the brand look cheap"
+    },
+    {
+      "name": "full-width hairline drawn as a border",
+      "kind": "geometry",
+      "detect": "border",
+      "minWidthFraction": 0.8,
+      "maxHeightPx": 2,
+      "reason": "same rule, drawn as a border instead of its own element"
+    },
+    {
+      "name": "device families",
+      "kind": "declared",
+      "selector": "[data-visual]",
+      "attribute": "data-family",
+      "allowed": [
+        "frame",
+        "thread",
+        "ask"
+      ],
+      "reason": "a visual sits on one of the three objects this project owns, never a fourth"
+    }
+  ]
+}

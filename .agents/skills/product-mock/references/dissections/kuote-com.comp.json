@@ -1,0 +1,247 @@
+{
+  "url": "https://trykuote.com/",
+  "pageWidth": 1440,
+  "height": 12450,
+  "ground": "rgb(243, 240, 232)",
+  "h1": "AI for insurance agencies that speeds up quoting.",
+  "face": "Inter",
+  "sections": [
+    {
+      "i": 0,
+      "y": 920,
+      "h": 230,
+      "colsMax": 3,
+      "colsMedian": 3,
+      "align": "C",
+      "com": 0.518,
+      "measure": null,
+      "rep": 3,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 0,
+      "display": 64,
+      "density": 48,
+      "sig": "c3Cr3h"
+    },
+    {
+      "i": 1,
+      "y": 1150,
+      "h": 651,
+      "colsMax": 3,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.449,
+      "measure": 52,
+      "rep": 3,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 4,
+      "display": 34,
+      "density": 82,
+      "sig": "c2Cr3h"
+    },
+    {
+      "i": 2,
+      "y": 1801,
+      "h": 4000,
+      "colsMax": 6,
+      "colsMedian": 3,
+      "align": "C",
+      "com": 0.528,
+      "measure": null,
+      "rep": 6,
+      "repAxis": "h",
+      "media": 4,
+      "heads": 1,
+      "display": 34,
+      "density": 28,
+      "sig": "c3Cr6+hm3+"
+    },
+    {
+      "i": 3,
+      "y": 6128,
+      "h": 1181,
+      "colsMax": 6,
+      "colsMedian": 3,
+      "align": "C",
+      "com": 0.495,
+      "measure": null,
+      "rep": 3,
+      "repAxis": "h",
+      "media": 6,
+      "heads": 7,
+      "display": 19,
+      "density": 153,
+      "sig": "c3Cr3hm3+"
+    },
+    {
+      "i": 4,
+      "y": 7309,
+      "h": 832,
+      "colsMax": 2,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.478,
+      "measure": null,
+      "rep": 4,
+      "repAxis": "v",
+      "media": 1,
+      "heads": 5,
+      "display": 19,
+      "density": 65,
+      "sig": "c2Cr4vm1"
+    },
+    {
+      "i": 5,
+      "y": 8141,
+      "h": 723,
+      "colsMax": 2,
+      "colsMedian": 1,
+      "align": "L",
+      "com": 0.4,
+      "measure": 58,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 1,
+      "heads": 2,
+      "display": 30,
+      "density": 48,
+      "sig": "c1Lm1"
+    },
+    {
+      "i": 6,
+      "y": 8864,
+      "h": 528,
+      "colsMax": 2,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.506,
+      "measure": 65,
+      "rep": 4,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 5,
+      "display": 17,
+      "density": 97,
+      "sig": "c2Cr4v"
+    },
+    {
+      "i": 7,
+      "y": 9392,
+      "h": 1202,
+      "colsMax": 3,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.544,
+      "measure": null,
+      "rep": 4,
+      "repAxis": "v",
+      "media": 4,
+      "heads": 1,
+      "display": 24,
+      "density": 22,
+      "sig": "c2Cr4vm3+"
+    },
+    {
+      "i": 8,
+      "y": 10594,
+      "h": 785,
+      "colsMax": 1,
+      "colsMedian": 1,
+      "align": "L",
+      "com": 0.385,
+      "measure": 21,
+      "rep": 4,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 1,
+      "display": 17,
+      "density": 125,
+      "sig": "c1Lr4v"
+    },
+    {
+      "i": 9,
+      "y": 11379,
+      "h": 439,
+      "colsMax": 2,
+      "colsMedian": 2,
+      "align": "L",
+      "com": 0.403,
+      "measure": null,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 1,
+      "heads": 1,
+      "display": 30,
+      "density": 22,
+      "sig": "c2Lm1"
+    },
+    {
+      "i": 10,
+      "y": 11818,
+      "h": 632,
+      "colsMax": 4,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.481,
+      "measure": null,
+      "rep": 3,
+      "repAxis": "h",
+      "media": 2,
+      "heads": 0,
+      "display": 15,
+      "density": 19,
+      "sig": "c2Cr3hm2"
+    }
+  ],
+  "signatures": [
+    [
+      "c3Cr3h",
+      1
+    ],
+    [
+      "c2Cr3h",
+      1
+    ],
+    [
+      "c3Cr6+hm3+",
+      1
+    ],
+    [
+      "c3Cr3hm3+",
+      1
+    ],
+    [
+      "c2Cr4vm1",
+      1
+    ],
+    [
+      "c1Lm1",
+      1
+    ],
+    [
+      "c2Cr4v",
+      1
+    ],
+    [
+      "c2Cr4vm3+",
+      1
+    ],
+    [
+      "c1Lr4v",
+      1
+    ],
+    [
+      "c2Lm1",
+      1
+    ],
+    [
+      "c2Cr3hm2",
+      1
+    ]
+  ],
+  "distinctSkeletons": 11,
+  "dominantShare": 0.09,
+  "sigSequence": "c3Cr3h c2Cr3h c3Cr6+hm3+ c3Cr3hm3+ c2Cr4vm1 c1Lm1 c2Cr4v c2Cr4vm3+ c1Lr4v c2Lm1 c2Cr3hm2",
+  "columnProfile": "32332122122"
+}

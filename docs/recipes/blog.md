@@ -47,7 +47,7 @@ The article table of contents uses sanitized `h2` and `h3` headings. Keep meanin
 3. Remove `WISP_BLOG_ID` from `.env.example`, `src/config/env.ts`, and every deployment environment.
 4. Remove `@wisp-cms/client`, `sanitize-html`, and `@types/sanitize-html`, then reinstall dependencies.
 5. Remove the Wisp image delivery pattern from `next.config.ts` if no remaining page uses it.
-6. Remove Blog from `src/config/site.ts` and `src/components/site-footer.tsx`.
+6. Remove Blog from `src/config/navigation.tsx` and `src/config/site.ts`.
 7. Remove the blog imports, index route, and article entries from `src/app/sitemap.ts`.
 8. Remove `buildArticleJsonLd` and its tests from `src/lib/seo.ts` only if no remaining article-like route uses it.
 9. Update `docs/features.md`, `README.md`, this recipes index, and any blog-only checklist statuses.

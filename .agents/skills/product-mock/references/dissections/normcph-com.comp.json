@@ -1,0 +1,58 @@
+{
+  "url": "https://normcph.com/",
+  "pageWidth": 1440,
+  "height": 9895,
+  "ground": "rgb(245, 241, 229)",
+  "h1": null,
+  "face": null,
+  "sections": [
+    {
+      "i": 0,
+      "y": -1,
+      "h": 9525,
+      "colsMax": 8,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.498,
+      "measure": null,
+      "rep": 5,
+      "repAxis": "v",
+      "media": 21,
+      "heads": 59,
+      "display": 13,
+      "density": 53,
+      "sig": "c2Cr5vm3+"
+    },
+    {
+      "i": 1,
+      "y": 9524,
+      "h": 372,
+      "colsMax": 3,
+      "colsMedian": 3,
+      "align": "C",
+      "com": 0.557,
+      "measure": null,
+      "rep": 5,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 0,
+      "display": 11,
+      "density": 27,
+      "sig": "c3Cr5v"
+    }
+  ],
+  "signatures": [
+    [
+      "c2Cr5vm3+",
+      1
+    ],
+    [
+      "c3Cr5v",
+      1
+    ]
+  ],
+  "distinctSkeletons": 2,
+  "dominantShare": 0.5,
+  "sigSequence": "c2Cr5vm3+ c3Cr5v",
+  "columnProfile": "23"
+}

@@ -1,0 +1,150 @@
+{
+  "url": "https://tapbots.com/",
+  "pageWidth": 1440,
+  "height": 4194,
+  "ground": "rgba(0, 0, 0, 0)",
+  "h1": "Tapbots",
+  "face": "helvetica neue",
+  "sections": [
+    {
+      "i": 0,
+      "y": 0,
+      "h": 2095,
+      "colsMax": 4,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.526,
+      "measure": null,
+      "rep": 4,
+      "repAxis": "h",
+      "media": 5,
+      "heads": 6,
+      "display": 86,
+      "density": 13,
+      "look": {
+        "mShare": 1,
+        "ground": "image",
+        "bleed": "full",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c1Cr4hm3+"
+    },
+    {
+      "i": 1,
+      "y": 1943,
+      "h": 1167,
+      "colsMax": 2,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.544,
+      "measure": 58,
+      "rep": 3,
+      "repAxis": "v",
+      "media": 0,
+      "heads": 1,
+      "display": 86,
+      "density": 51,
+      "look": {
+        "mShare": 1,
+        "ground": "image",
+        "bleed": "full",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c1Cr3v"
+    },
+    {
+      "i": 2,
+      "y": 2883,
+      "h": 904,
+      "colsMax": 1,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.493,
+      "measure": null,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 0,
+      "heads": 1,
+      "display": 101,
+      "density": 15,
+      "look": {
+        "mShare": 1,
+        "ground": "image",
+        "bleed": "full",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c1C"
+    },
+    {
+      "i": 3,
+      "y": 3636,
+      "h": 558,
+      "colsMax": 2,
+      "colsMedian": 2,
+      "align": "C",
+      "com": 0.501,
+      "measure": null,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 0,
+      "heads": 0,
+      "display": 22,
+      "density": 11,
+      "look": {
+        "mShare": 1,
+        "ground": "image",
+        "bleed": "full",
+        "ui": 0,
+        "uiOver": false
+      },
+      "sig": "c2C"
+    }
+  ],
+  "droppedShort": 0,
+  "signatures": [
+    [
+      "c1Cr4hm3+",
+      1
+    ],
+    [
+      "c1Cr3v",
+      1
+    ],
+    [
+      "c1C",
+      1
+    ],
+    [
+      "c2C",
+      1
+    ]
+  ],
+  "distinctSkeletons": 4,
+  "dominantShare": 0.25,
+  "sigSequence": "c1Cr4hm3+ c1Cr3v c1C c2C",
+  "columnProfile": "1112",
+  "look": {
+    "carryGuess": "image",
+    "why": "4/4 sections stand on an image ground (4 full-bleed) — photo vs illustration needs an eye",
+    "mediaShare": 1,
+    "mediaKinds": {
+      "vector": 1,
+      "raster": 9
+    },
+    "imageGroundSections": 4,
+    "fullBleedSections": 4,
+    "containedSections": 0,
+    "uiTotal": 0,
+    "uiOverlaySections": 0,
+    "displayMax": 101,
+    "dominantMedia": [
+      "https://tapbots.com/img/header_bg.jpg",
+      "https://tapbots.com/img/grid.png",
+      "https://tapbots.com/img/wrench.png"
+    ],
+    "note": "carryGuess is a signal-derived guess; photo-vs-illustration is not machine-decidable — judge dominantMedia by eye."
+  }
+}

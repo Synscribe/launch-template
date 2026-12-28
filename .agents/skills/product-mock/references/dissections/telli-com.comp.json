@@ -1,0 +1,223 @@
+{
+  "url": "https://www.telli.com/",
+  "pageWidth": 1440,
+  "height": 7332,
+  "ground": "oklch(0.985 0.007 88.6)",
+  "h1": "Every customer interaction, handled by AI.",
+  "face": "Tiempos",
+  "sections": [
+    {
+      "i": 0,
+      "y": 14,
+      "h": 660,
+      "colsMax": 7,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.531,
+      "measure": 41,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 2,
+      "heads": 1,
+      "display": 48,
+      "density": 40,
+      "sig": "c1Cm2"
+    },
+    {
+      "i": 1,
+      "y": 674,
+      "h": 357,
+      "colsMax": 4,
+      "colsMedian": 1,
+      "align": "R",
+      "com": 0.708,
+      "measure": 56,
+      "rep": 18,
+      "repAxis": "v",
+      "media": 11,
+      "heads": 0,
+      "display": 16,
+      "density": 81,
+      "sig": "c1Rr6+vm3+"
+    },
+    {
+      "i": 2,
+      "y": 1031,
+      "h": 784,
+      "colsMax": 2,
+      "colsMedian": 2,
+      "align": "L",
+      "com": 0.403,
+      "measure": 42,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 2,
+      "heads": 3,
+      "display": 36,
+      "density": 31,
+      "sig": "c2Lm2"
+    },
+    {
+      "i": 3,
+      "y": 1815,
+      "h": 1017,
+      "colsMax": 4,
+      "colsMedian": 3,
+      "align": "C",
+      "com": 0.459,
+      "measure": 43,
+      "rep": 4,
+      "repAxis": "h",
+      "media": 6,
+      "heads": 1,
+      "display": 36,
+      "density": 77,
+      "sig": "c3Cr4hm3+"
+    },
+    {
+      "i": 4,
+      "y": 2832,
+      "h": 786,
+      "colsMax": 2,
+      "colsMedian": 2,
+      "align": "L",
+      "com": 0.404,
+      "measure": 37,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 2,
+      "heads": 2,
+      "display": 36,
+      "density": 45,
+      "sig": "c2Lm2"
+    },
+    {
+      "i": 5,
+      "y": 3618,
+      "h": 1047,
+      "colsMax": 5,
+      "colsMedian": 2,
+      "align": "R",
+      "com": 0.604,
+      "measure": 37,
+      "rep": 4,
+      "repAxis": "h",
+      "media": 3,
+      "heads": 4,
+      "display": 36,
+      "density": 86,
+      "sig": "c2Rr4hm3+"
+    },
+    {
+      "i": 6,
+      "y": 4665,
+      "h": 291,
+      "colsMax": 1,
+      "colsMedian": 1,
+      "align": "L",
+      "com": 0.306,
+      "measure": 58,
+      "rep": 5,
+      "repAxis": "h",
+      "media": 1,
+      "heads": 1,
+      "display": 32,
+      "density": 66,
+      "sig": "c1Lr5hm1"
+    },
+    {
+      "i": 7,
+      "y": 4957,
+      "h": 653,
+      "colsMax": 4,
+      "colsMedian": 3,
+      "align": "C",
+      "com": 0.566,
+      "measure": 29,
+      "rep": 4,
+      "repAxis": "h",
+      "media": 0,
+      "heads": 1,
+      "display": 36,
+      "density": 148,
+      "sig": "c3Cr4h"
+    },
+    {
+      "i": 8,
+      "y": 5610,
+      "h": 700,
+      "colsMax": 1,
+      "colsMedian": 1,
+      "align": "C",
+      "com": 0.502,
+      "measure": 47,
+      "rep": 0,
+      "repAxis": "-",
+      "media": 1,
+      "heads": 1,
+      "display": 40,
+      "density": 29,
+      "sig": "c1Cm1"
+    },
+    {
+      "i": 9,
+      "y": 6310,
+      "h": 1022,
+      "colsMax": 5,
+      "colsMedian": 3,
+      "align": "C",
+      "com": 0.546,
+      "measure": null,
+      "rep": 14,
+      "repAxis": "v",
+      "media": 2,
+      "heads": 0,
+      "display": 14,
+      "density": 48,
+      "sig": "c3Cr6+vm2"
+    }
+  ],
+  "droppedShort": 1,
+  "signatures": [
+    [
+      "c2Lm2",
+      2
+    ],
+    [
+      "c1Cm2",
+      1
+    ],
+    [
+      "c1Rr6+vm3+",
+      1
+    ],
+    [
+      "c3Cr4hm3+",
+      1
+    ],
+    [
+      "c2Rr4hm3+",
+      1
+    ],
+    [
+      "c1Lr5hm1",
+      1
+    ],
+    [
+      "c3Cr4h",
+      1
+    ],
+    [
+      "c1Cm1",
+      1
+    ],
+    [
+      "c3Cr6+vm2",
+      1
+    ]
+  ],
+  "distinctSkeletons": 9,
+  "dominantShare": 0.2,
+  "sigSequence": "c1Cm2 c1Rr6+vm3+ c2Lm2 c3Cr4hm3+ c2Lm2 c2Rr4hm3+ c1Lr5hm1 c3Cr4h c1Cm1 c3Cr6+vm2",
+  "columnProfile": "1123221313"
+}

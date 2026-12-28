@@ -18,8 +18,9 @@ let fails = 0;
 for (const url of CFG.urls) {
   await page.goto(url, { waitUntil: "load" });
   await page.waitForTimeout(1500);
-  const groups = await page.evaluate((scopes) => {
+  const { groups, anchors } = await page.evaluate((scopes) => {
     const seen = new Map(); // dest -> Map(label -> count)
+    let anchors = 0;
     for (const scope of scopes) {
       for (const root of document.querySelectorAll(scope)) {
         for (const a of root.querySelectorAll("a[href]")) {
@@ -29,14 +30,27 @@ for (const url of CFG.urls) {
           const key = (dest.pathname.replace(/\/$/, "") || "/") + dest.search;
           const label = (a.textContent.trim() || a.getAttribute("aria-label") || "").trim().toLowerCase();
           if (!label) continue; // image-only logo anchors
+          anchors++;
           if (!seen.has(key)) seen.set(key, {});
           seen.get(key)[label] = (seen.get(key)[label] || 0) + 1;
         }
       }
     }
-    return [...seen.entries()].map(([dest, labels]) => ({ dest, labels: Object.keys(labels) }));
+    return { anchors, groups: [...seen.entries()].map(([dest, labels]) => ({ dest, labels: Object.keys(labels) })) };
   }, SCOPES);
 
+  // Zero anchors examined is not a clean page. This fixture proves it: a page
+  // with two labels on one destination, placed outside header/footer, got
+  // "every chrome destination has one label" and a PASS. The scope was wrong
+  // and the gate reported on the part it did look at as though that were all
+  // of it. Found by selftest.sh, 10 Dec 2026.
+  if (anchors === 0) {
+    console.log(`FAIL  ${url} — no labelled links inside [${SCOPES.join(", ")}]. `
+      + `Nothing was examined, so this page has not been checked. Pass "scopes" `
+      + `for this page's own chrome markup.`);
+    fails++;
+    continue;
+  }
   let pageFails = 0;
   for (const g of groups) {
     if (g.labels.length < 2) continue;
@@ -45,7 +59,7 @@ for (const url of CFG.urls) {
     pageFails++; fails++;
     console.log(`FAIL  ${url} — "${g.labels.join('" and "')}" both lead to ${g.dest}; two labels, one page reads as two offers`);
   }
-  if (!pageFails) console.log(`ok    ${url} — every chrome destination has one label`);
+  if (!pageFails) console.log(`ok    ${url} — ${anchors} chrome link(s) examined, every destination has one label`);
 }
 
 console.log(`checked ${CFG.urls.length} page(s); ${fails} duplicate destination(s)`);

@@ -1,0 +1,19 @@
+/* held-frame — skydive's "Chat anywhere": ONE frame, payload cycles.
+   The heading, the chips and the copy never move; only the contents change, and
+   the chips name the cycle. Crossfade measured by eye as a soft dissolve, so the
+   part exposes it as a parameter rather than inventing a number. */
+.held-frame { position: relative; }
+.held-frame__stage { position: relative; overflow: hidden; }
+.held-frame__payload {
+  position: absolute; inset: 0; opacity: 0;
+  transition: opacity var(--swap, .45s) cubic-bezier(.4, 0, .2, 1);
+}
+.held-frame__payload[data-active="true"] { opacity: 1; }
+.held-frame__chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.held-frame__chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 12px; border-radius: 999px; font-size: 13.5px;
+  background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08);
+  cursor: pointer; transition: box-shadow .2s, color .2s;
+}
+.held-frame__chip[aria-selected="true"] { box-shadow: 0 0 0 1.5px rgba(0,0,0,.42); }

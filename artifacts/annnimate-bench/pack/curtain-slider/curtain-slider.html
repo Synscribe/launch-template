@@ -1,0 +1,35 @@
+<!-- Demo images are from Arqe (arqe.ai). They are placeholders: swap them for your own before going live. Using them in your own product needs your own Arqe plan. -->
+<!-- Curtain Slider - Merid editorial demo.
+     Root carries data-anm-curtain-slider. Each data-anm-cs-slide is
+     buyer-editable: swap the title/label data attributes and the <img> src
+     to reuse. JS reads these slides once at init, then builds the stage
+     (layer stack, label, title, index roller, progress hairline, pill) into
+     the [data-anm-cs-stage] mount. -->
+
+<div class="cs_wrap" data-anm-curtain-slider
+  data-anm-duration="1.1"
+  data-anm-ease="annnimate"
+  data-anm-columns="12"
+  data-anm-auto="0"
+  data-anm-drag="true"
+  data-anm-stagger="0.0125">
+
+  <div class="cs_slides" data-anm-cs-slides hidden>
+    <div data-anm-cs-slide data-title="The col" data-label="Day three">
+      <img src="https://annnimate.b-cdn.net/preview-assets/arqe/landscape_alpine-tent_01.jpg?width=1920&amp;format=auto" alt="Tent door opening onto snowy peaks" />
+    </div>
+
+    <div data-anm-cs-slide data-title="Open water" data-label="Day five">
+      <img src="https://annnimate.b-cdn.net/preview-assets/arqe/landscape_ocean-wave_03.jpg?width=1920&amp;format=auto" alt="A wave rolling in at dusk" />
+    </div>
+
+    <div data-anm-cs-slide data-title="Canyon road" data-label="Day four">
+      <img src="https://annnimate.b-cdn.net/preview-assets/arqe/landscape_canyon-bird_01.jpg?width=1920&amp;format=auto" alt="Bird over a green canyon" />
+    </div>
+  </div>
+
+  <!-- Stage: JS builds the layer stack, label, title, index roller,
+       progress hairline and control pill here from the slide data above. -->
+  <div class="cs_stage" data-anm-cs-stage></div>
+
+</div>

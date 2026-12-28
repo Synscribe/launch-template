@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feature Visual Kit</title>
+<link rel="stylesheet" href="parts/cast-ring.css?v=1796273281">
+<link rel="stylesheet" href="parts/ring.css?v=1796273281">
+<link rel="stylesheet" href="parts/held-frame.css?v=1796273281">
+<link rel="stylesheet" href="parts/accretion.css?v=1796273281">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:#fbfbfa;color:#17181a;
+    font:400 15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:44px 24px 90px}
+  h1{font-size:27px;font-weight:400;letter-spacing:-.6px;margin:0 0 8px}
+  .lede{color:#5a5953;max-width:74ch;margin:0 0 8px}
+  .lede code{background:rgba(0,0,0,.05);padding:1px 5px;border-radius:4px;font-size:13px}
+  section{margin-top:40px;padding-top:28px;border-top:1px solid rgba(0,0,0,.08)}
+  h2{font-size:17px;font-weight:500;margin:0 0 4px;letter-spacing:-.2px}
+  .note{color:#6f6d66;font-size:13.5px;margin:0 0 6px}
+  .stage{position:relative;overflow:hidden;border-radius:14px;background:#fff;
+    box-shadow:0 0 0 1px rgba(0,0,0,.07)}
+  .claim{position:absolute;inset:0;display:grid;place-content:center;text-align:center;
+    pointer-events:none;z-index:5}
+  .claim h3{font-size:30px;font-weight:500;letter-spacing:-.8px;margin:0 0 14px;line-height:1.15}
+  .claim .cta{display:inline-block;background:#17181a;color:#fff;border-radius:999px;
+    padding:11px 22px;font-size:14.5px}
+  table{border-collapse:collapse;font-size:13.5px;margin-top:10px}
+  td,th{text-align:left;padding:4px 18px 4px 0;vertical-align:top}
+  th{font-weight:500;color:#6f6d66}
+</style></head>
+<body><div class="wrap">
+  <h1>Feature Visual Kit</h1>
+  <p class="lede">The measured grammars from
+  <code>references/feature-visual-language.md</code>, rebuilt as parts that take
+  <strong>any n items of any content</strong>. A grammar isn't reusable until the
+  numbers are in the CSS and the item list is an argument — the write-up alone
+  only lets you admire it.</p>
+
+  <section>
+    <h2>cast-ring — four plain images</h2>
+    <p class="note">The question this answers: skydive uses 14 puppet portraits.
+    Here are 4 flat-colour images and nothing else changed but the array.</p>
+    <div class="stage" id="s4" style="height:470px">
+      <div class="claim"><h3>Four of them,<br>same ring</h3><span class="cta">No puppets required</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>cast-ring — fourteen, skydive's own n</h2>
+    <p class="note">Same part, same CSS, longer array. Angles stay exactly 360/n apart.</p>
+    <div class="stage" id="s14" style="height:470px">
+      <div class="claim"><h3>Agents that live<br>in the cloud</h3><span class="cta">Make your first agent</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>cast-ring — seven, reversed, faster</h2>
+    <p class="note">Overrides: <code>{dir:'reverse', spin:'28s', radius:'150px'}</code>.
+    Proof the measured values are defaults, not hard-coded.</p>
+    <div class="stage" id="s7" style="height:380px">
+      <div class="claim"><h3>Seven, clockwise</h3></div>
+    </div>
+  </section>
+
+
+  <section>
+    <h2>ring — one primitive, skydive's three payloads</h2>
+    <p class="note">Same part three times. Only the payload, the centre, the ring
+    style and the overflow token change — which is the actual reusable unit, not
+    "sixteen puppets".</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+      <div class="stage" id="r1" style="aspect-ratio:1054/748"></div>
+      <div class="stage" id="r2" style="aspect-ratio:1054/748"></div>
+      <div class="stage" id="r3" style="aspect-ratio:1054/748"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>held-frame — one frame, payload cycles</h2>
+    <p class="note">skydive's "Chat anywhere": the heading, the chips and the copy
+    never move; only the contents change, and the chips name the cycle. Click a
+    chip, or watch it cycle.</p>
+    <div class="stage" id="hf" style="padding:18px"></div>
+  </section>
+
+  <section>
+    <h2>accretion — a base surface gains satellites</h2>
+    <p class="note">Each layer enters from its own corner and the earlier ones
+    recede, so the newest arrival reads as the subject. Stepping automatically.</p>
+    <div class="stage" id="acc" style="height:330px;padding:18px"></div>
+  </section>
+
+  <section>
+    <h2>What was measured</h2>
+    <table>
+      <tr><th>tiles</th><td>14 &middot; 56.9 &times; 68.6px &middot; radius 7.75px</td></tr>
+      <tr><th>ring</th><td>perfect circle, r = 260px in a 1054 &times; 748 box (r = 0.247 &times; width)</td></tr>
+      <tr><th>angles</th><td>exactly 360/n apart &mdash; 25.7&deg; steps, no jitter</td></tr>
+      <tr><th>per-tile</th><td>scale 1, rotation 0 for all 14 (my write-up said "varying sizes" &mdash; wrong)</td></tr>
+      <tr><th>motion</th><td>rigid orbit, 5.14&deg;/s, one revolution &asymp; 70s, counter-clockwise</td></tr>
+      <tr><th>driver</th><td><code>animation-name: none</code> &mdash; skydive runs it from JS, so the faces need a counter-spin in a CSS rebuild</td></tr>
+      <tr><th>rest / hover</th><td>no shadow at rest; <code>box-shadow .3s cubic-bezier(.4,0,.2,1)</code> on hover, z raised</td></tr>
+    </table>
+  </section>
+</div>
+
+<script type="module">
+import { castRing } from './parts/cast-ring.js?v=1796273281';
+
+// Plain images, generated so the page has no external dependency. Any URL works.
+const img = (h, label) =>
+  'data:image/svg+xml;utf8,' + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="114" height="138">
+       <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+         <stop offset="0" stop-color="hsl(${h} 62% 72%)"/>
+         <stop offset="1" stop-color="hsl(${h + 18} 55% 54%)"/>
+       </linearGradient></defs>
+       <rect width="114" height="138" fill="url(#g)"/>
+       <text x="57" y="80" font-family="Inter,sans-serif" font-size="34" font-weight="600"
+             fill="rgba(255,255,255,.92)" text-anchor="middle">${label}</text>
+     </svg>`);
+
+const four = [0, 90, 180, 270].map((h, i) => img(h, i + 1));
+castRing(document.getElementById('s4'), four, { radius: '168px', size: [1054, 470] });
+
+const fourteen = Array.from({ length: 14 }, (_, i) => img(i * 26, ''));
+castRing(document.getElementById('s14'), fourteen, { radius: '196px', size: [1054, 470] });
+
+const seven = Array.from({ length: 7 }, (_, i) => img(200 + i * 14, i + 1));
+castRing(document.getElementById('s7'), seven,
+         { dir: 'reverse', spin: '28s', radius: '150px', size: [1054, 380] });
+
+import { ring, heldFrame, accretion } from './parts/kit.js?v=1796273281';
+
+const face = (h, label) =>
+  'data:image/svg+xml;utf8,' + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140">
+       <rect width="140" height="140" fill="hsl(${h} 58% 70%)"/>
+       <text x="70" y="86" font-family="Inter,sans-serif" font-size="40" font-weight="600"
+             fill="rgba(255,255,255,.95)" text-anchor="middle">${label}</text>
+     </svg>`);
+
+// 1 — hero: portraits around a claim, no visible ring
+ring(document.getElementById('r1'),
+     Array.from({ length: 9 }, (_, i) => face(i * 40, '')),
+     { spinSeconds: 70,
+       centre: '<div style="font:500 17px/1.2 Inter;letter-spacing:-.4px">Nine of them<br><span style="font-size:12.5px;color:#6f6d66">no visible ring</span></div>' });
+
+// 2 — integrations: one thing centred, tools on a dashed ring
+ring(document.getElementById('r2'),
+     Array.from({ length: 6 }, (_, i) => face(190 + i * 12, '')),
+     { guide: 'dashed', shape: 'circle', spinSeconds: 90,
+       centre: `<img src="${face(10, '')}" width="62" height="62" style="border-radius:50%">` });
+
+// 3 — team: mixed payload, brand mark centred, +300 closing the ring
+ring(document.getElementById('r3'),
+     Array.from({ length: 8 }, (_, i) => face(i * 45 + 20, '')),
+     { guide: 'dashed', shape: 'circle', spinSeconds: 110,
+       overflow: '+300',
+       centre: '<div style="width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.14)"></div>' });
+
+// held-frame: three payloads, chips name the cycle
+const bubble = (who, text, mine) => `
+  <div style="display:flex;justify-content:${mine ? 'flex-end' : 'flex-start'};margin:0 0 9px">
+    <div style="max-width:76%;padding:9px 13px;border-radius:15px;font-size:13.5px;
+      background:${mine ? '#17181a' : '#fff'};color:${mine ? '#fff' : '#17181a'};
+      box-shadow:0 0 0 1px rgba(0,0,0,.07)">${text}</div></div>`;
+heldFrame(document.getElementById('hf'), [
+  { label: 'Channel A', html: `<div style="padding:14px">${bubble('', 'Can you take the queue this week?', true)}${bubble('', 'On it. I will flag anything sensitive first.', false)}</div>` },
+  { label: 'Channel B', html: `<div style="padding:14px"><div style="font-size:12px;color:#6f6d66;margin-bottom:9px">support · 34 members</div>${bubble('', 'Queue is clear. 34 resolved today.', false)}${bubble('', 'amazing work', false)}</div>` },
+  { label: 'Channel C', html: `<div style="padding:14px"><div style="font-size:12px;color:#6f6d66">Tuesday, June 27</div><div style="font:500 22px/1.2 Inter;margin:6px 0 10px">9:41</div><div style="font-size:13.5px">Weekly recap, ready for review</div></div>` }
+], { height: '190px', cycleMs: 2600 });
+
+// accretion: base card plus three satellites from three corners
+const panel = (title, body) => `
+  <div style="background:#fff;border-radius:11px;padding:12px 14px;
+    box-shadow:0 0 0 1px rgba(0,0,0,.07),0 6px 18px rgba(0,0,0,.07);min-width:190px">
+    <div style="font:500 12.5px/1.3 Inter;margin-bottom:5px">${title}</div>
+    <div style="font-size:12px;color:#6f6d66;line-height:1.45">${body}</div></div>`;
+const acc = accretion(document.getElementById('acc'),
+  panel('Base surface', 'The thing the claim is about. Stays put while satellites arrive.'),
+  [{ corner: 'br', html: panel('Files', 'Arrives bottom-right') },
+   { corner: 'bl', html: panel('Terminal', 'Arrives bottom-left') },
+   { corner: 'tr', html: panel('Memory', 'Arrives top-right, newest in focus') }]);
+let k = -1;
+setInterval(() => { k = (k + 1) % (acc.count + 1); acc.step(k - 1 < -1 ? -1 : k); }, 1500);
+
+</script>
+</body></html>
